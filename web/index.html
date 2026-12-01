@@ -3,24 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>LinkMap: who owns this company</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <header>
-      <h1>LinkMap</h1>
-      <p class="tagline">Who owns this company, and is it blocked under the US OFAC 50 Percent Rule or owned or controlled under UK sanctions. Computed in your browser on Relate.</p>
+    <a class="skip" href="#memo">Skip to the memo</a>
+    <header class="bar">
+      <span class="wordmark">LinkMap</span>
+      <span class="doc-kind">Screening memo</span>
     </header>
-    <p class="subset-notice" id="subset-notice">This page runs a subset of the register; any company works through the CLI and MCP.</p>
-    <p class="disclaimer">Not legal advice. A lead list for a compliance analyst, every line re-runnable.</p>
-    <section id="banner" class="banner" aria-live="polite"></section>
-    <form id="search" autocomplete="off">
-      <input id="query" type="search" placeholder="Company number (00186222) or part of a name" aria-label="Company number or name" disabled />
-      <button type="submit" disabled>Look up</button>
-    </form>
-    <div id="examples" class="examples" aria-label="Example companies"></div>
-    <div id="suggestions"></div>
-    <main id="memo"></main>
+    <section class="hero">
+      <h1>Who owns this company, and is it sanctioned?</h1>
+      <form id="search" autocomplete="off" role="search">
+        <label class="visually-hidden" for="query">Company number or name</label>
+        <input id="query" type="search" placeholder="Company number or name" />
+        <button type="submit" id="search-button">Screen</button>
+      </form>
+      <p class="examples-lead" id="examples-lead">Or start from an example</p>
+      <div id="examples" class="examples" role="group" aria-labelledby="examples-lead"></div>
+      <div class="load" id="load">
+        <div class="bar-track" id="progress" role="progressbar" aria-label="Loading the graph" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="progress-fill"></div></div>
+        <p class="load-text" id="load-text" role="status">Loading the graph into your browser.</p>
+      </div>
+    </section>
+    <div id="suggestions" aria-live="polite"></div>
+    <main id="memo" tabindex="-1"></main>
+    <footer class="foot">
+      <p id="subset-notice">This page runs a subset of the register; any company works through the CLI and MCP.</p>
+      <p class="disclaimer">Not legal advice. A lead list for a compliance analyst, every line re-runnable.</p>
+      <details class="provenance" id="provenance" hidden>
+        <summary>Where the numbers come from</summary>
+        <div id="provenance-body"></div>
+      </details>
+    </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

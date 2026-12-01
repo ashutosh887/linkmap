@@ -1,0 +1,96 @@
+reference counts: graph_counts.txt
+extension store: ext_test.rl (relate run linkmap)
+key | reference | extension | verdict
+== graph counts ==
+chain paths | 465724 | 465724 | match
+nodes Company | 1011214 | 1011214 | match
+nodes Company external=true | 288408 | 288408 | match
+nodes Company with null name | 201955 | 201955 | match
+nodes Flag | 26 | 26 | match
+nodes Person | 327872 | 327872 | match
+nodes Sanctioned | 17717 | 17717 | match
+nodes UKDesignated | 5764 | 5764 | match
+relationships CONTROLS | 175439 | 175439 | match
+relationships HAS_FLAG | 23594 | 23594 | match
+relationships LISTED_AS | 226 | 226 | match
+relationships OWNS | 1028575 | 1028575 | match
+relationships UK_LISTED_AS | 107 | 107 | match
+reference store: linkmap_new.rl
+== listed-as counts ==
+LISTED_AS Company exact_id | nodes 46, edges 46 | nodes 46, edges 46 | match
+LISTED_AS Company strong_name | nodes 26, edges 26 | nodes 26, edges 26 | match
+LISTED_AS Company weak_name | nodes 42, edges 44 | nodes 42, edges 44 | match
+LISTED_AS Person exact_id | nodes 0, edges 0 | nodes 0, edges 0 | match
+LISTED_AS Person strong_name | nodes 55, edges 55 | nodes 55, edges 55 | match
+LISTED_AS Person weak_name | nodes 52, edges 55 | nodes 52, edges 55 | match
+UK_LISTED_AS Company exact_id | nodes 11, edges 11 | nodes 11, edges 11 | match
+UK_LISTED_AS Company strong_name | nodes 5, edges 5 | nodes 5, edges 5 | match
+UK_LISTED_AS Company weak_name | nodes 40, edges 45 | nodes 40, edges 45 | match
+UK_LISTED_AS Person exact_id | nodes 0, edges 0 | nodes 0, edges 0 | match
+UK_LISTED_AS Person strong_name | nodes 16, edges 16 | nodes 16, edges 16 | match
+UK_LISTED_AS Person weak_name | nodes 30, edges 30 | nodes 30, edges 30 | match
+== property counts ==
+node Company.external set | 1011214 | 1011214 | match
+node Company.id set | 1011214 | 1011214 | match
+node Company.name set | 809259 | 809259 | match
+node Company.number set | 1011214 | 1011214 | match
+node Company.status set | 722806 | 722806 | match
+node Flag.category set | 26 | 26 | match
+node Flag.description set | 26 | 26 | match
+node Flag.id set | 26 | 26 | match
+node Flag.type set | 26 | 26 | match
+node Person.birth_month set | 327866 | 327866 | match
+node Person.birth_year set | 327866 | 327866 | match
+node Person.id set | 327872 | 327872 | match
+node Person.key set | 327872 | 327872 | match
+node Person.name set | 327872 | 327872 | match
+node Sanctioned.id set | 17717 | 17717 | match
+node Sanctioned.name set | 17717 | 17717 | match
+node Sanctioned.programs set | 17717 | 17717 | match
+node Sanctioned.sdn_id set | 17717 | 17717 | match
+node Sanctioned.type set | 17717 | 17717 | match
+node UKDesignated.designation_source set | 5764 | 5764 | match
+node UKDesignated.id set | 5764 | 5764 | match
+node UKDesignated.name set | 5764 | 5764 | match
+node UKDesignated.regime set | 5764 | 5764 | match
+node UKDesignated.sanctions_imposed set | 5764 | 5764 | match
+node UKDesignated.type set | 5764 | 5764 | match
+node UKDesignated.uk_id set | 5764 | 5764 | match
+relationship CONTROLS.appoints set | 175439 | 175439 | match
+relationship CONTROLS.influence set | 175439 | 175439 | match
+relationship CONTROLS.notified_on set | 175439 | 175439 | match
+relationship CONTROLS.voting_hi set | 23495 | 23495 | match
+relationship CONTROLS.voting_lo set | 23495 | 23495 | match
+relationship HAS_FLAG.since set | 23467 | 23467 | match
+relationship LISTED_AS.alias_only set | 226 | 226 | match
+relationship LISTED_AS.candidates set | 226 | 226 | match
+relationship LISTED_AS.confidence set | 226 | 226 | match
+relationship LISTED_AS.exact_id set | 226 | 226 | match
+relationship LISTED_AS.method set | 226 | 226 | match
+relationship LISTED_AS.normalised_name set | 226 | 226 | match
+relationship OWNS.appoints set | 1028575 | 1028575 | match
+relationship OWNS.influence set | 1028575 | 1028575 | match
+relationship OWNS.notified_on set | 1028575 | 1028575 | match
+relationship OWNS.shares_hi set | 1028575 | 1028575 | match
+relationship OWNS.shares_lo set | 1028575 | 1028575 | match
+relationship OWNS.voting_hi set | 852016 | 852016 | match
+relationship OWNS.voting_lo set | 852016 | 852016 | match
+relationship UK_LISTED_AS.alias_only set | 107 | 107 | match
+relationship UK_LISTED_AS.candidates set | 107 | 107 | match
+relationship UK_LISTED_AS.confidence set | 107 | 107 | match
+relationship UK_LISTED_AS.exact_id set | 107 | 107 | match
+relationship UK_LISTED_AS.method set | 107 | 107 | match
+relationship UK_LISTED_AS.normalised_name set | 107 | 107 | match
+== indexes ==
+["FULLTEXT", ["Company"], ["name"]] | 1 | 1 | match
+["LOOKUP", null, null] | 1 | 1 | match
+["RANGE", ["Company"], ["id"]] | 1 | 1 | match
+["RANGE", ["Company"], ["number"]] | 1 | 1 | match
+["RANGE", ["Flag"], ["id"]] | 1 | 1 | match
+["RANGE", ["Flag"], ["type"]] | 1 | 1 | match
+["RANGE", ["Person"], ["id"]] | 1 | 1 | match
+["RANGE", ["Person"], ["key"]] | 1 | 1 | match
+["RANGE", ["Sanctioned"], ["id"]] | 1 | 1 | match
+["RANGE", ["UKDesignated"], ["id"]] | 1 | 1 | match
+store bytes (not compared): extension 306929664, reference 86585344
+verdict: MATCH

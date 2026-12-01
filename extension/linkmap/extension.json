@@ -1,0 +1,14 @@
+{
+  "kind": "command",
+  "name": "linkmap",
+  "version": "1.0.0",
+  "protocol": "2025-06-18",
+  "flags": [
+    {"kind": "string", "name": "work-dir", "default": ""},
+    {"kind": "integer", "name": "max-companies", "default": 0},
+    {"kind": "boolean", "name": "keep-csv", "default": false}
+  ],
+  "commit": "per-batch",
+  "requires-fresh-store": true,
+  "executable": "linkmap.pyz"
+}

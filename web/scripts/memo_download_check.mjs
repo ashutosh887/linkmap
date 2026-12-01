@@ -4,8 +4,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
 
+const storeInfo = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'store-info.json'), 'utf8'));
+
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
-const number = process.argv[2] ?? '00186222';
+const number = process.argv[2] ?? '07387595';
 const outFile = process.argv[3] ?? `/tmp/web_memo_${number}.md`;
 const server = await serve([['/', join(web, 'dist')]]);
 const base = `http://127.0.0.1:${server.address().port}/`;
@@ -27,7 +29,7 @@ for (const width of [390, 1280]) {
   if (width === 1280) writeFileSync(outFile, text);
   const checks = {
     filename: download.suggestedFilename() === `linkmap-memo-${number}.md`,
-    sha: text.includes('1231d8ceb0ff545815f53aeda9250ade5aaef0abada134f538622d45d664e889'),
+    sha: text.includes(storeInfo.sha256),
     date: text.includes('Snapshot date: 2026-12-01'),
     command: text.includes("relate --database './web/public/linkmap-web.rl' --read-only --mode envelope"),
     notLegal: text.includes('Not legal advice.'),

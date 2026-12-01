@@ -15,6 +15,7 @@ COLUMNS = [
     "company_number", "kind", "name", "birth_year", "birth_month", "registration_number",
     "shares_lo", "shares_hi", "voting_lo", "voting_hi", "appoints", "influence", "notified_on",
 ]
+CEASED_COLUMNS = COLUMNS + ["ceased_on"]
 
 
 def bands(natures):
@@ -60,33 +61,56 @@ def extract_statements(zip_path, out_path):
     return kept
 
 
-def extract(zip_path, out_path):
+def record_row(record, kind, data):
+    shares, voting, appoints, influence = bands(data.get("natures_of_control", []))
+    birth = data.get("date_of_birth") or {}
+    registration = (data.get("identification") or {}).get("registration_number", "")
+    return [
+        record["company_number"], kind, data.get("name", "").replace("\t", " "),
+        birth.get("year", ""), birth.get("month", ""), registration,
+        shares[0], shares[1], voting[0], voting[1], appoints, influence,
+        data.get("notified_on", ""),
+    ]
+
+
+def extract(zip_path, out_path, ceased_path=None):
     kept = 0
+    ceased = 0
     with zipfile.ZipFile(zip_path) as archive, open(out_path, "w", newline="") as sink:
         writer = csv.writer(sink, delimiter="\t", quoting=csv.QUOTE_MINIMAL)
         writer.writerow(COLUMNS)
-        for member in archive.namelist():
-            with archive.open(member) as handle:
-                for line in handle:
-                    record = json.loads(line)
-                    data = record["data"]
-                    kind = KINDS.get(data.get("kind"))
-                    if kind is None or "ceased_on" in data:
-                        continue
-                    shares, voting, appoints, influence = bands(data.get("natures_of_control", []))
-                    birth = data.get("date_of_birth") or {}
-                    registration = (data.get("identification") or {}).get("registration_number", "")
-                    writer.writerow([
-                        record["company_number"], kind, data.get("name", "").replace("\t", " "),
-                        birth.get("year", ""), birth.get("month", ""), registration,
-                        shares[0], shares[1], voting[0], voting[1], appoints, influence,
-                        data.get("notified_on", ""),
-                    ])
-                    kept += 1
-    return kept
+        ceased_sink = open(ceased_path, "w", newline="") if ceased_path else None
+        ceased_writer = None
+        if ceased_sink:
+            ceased_writer = csv.writer(ceased_sink, delimiter="\t", quoting=csv.QUOTE_MINIMAL)
+            ceased_writer.writerow(CEASED_COLUMNS)
+        try:
+            for member in archive.namelist():
+                with archive.open(member) as handle:
+                    for line in handle:
+                        record = json.loads(line)
+                        data = record["data"]
+                        kind = KINDS.get(data.get("kind"))
+                        if kind is None:
+                            continue
+                        if "ceased_on" in data:
+                            if ceased_writer:
+                                ceased_writer.writerow(record_row(record, kind, data) + [data["ceased_on"]])
+                                ceased += 1
+                            continue
+                        writer.writerow(record_row(record, kind, data))
+                        kept += 1
+        finally:
+            if ceased_sink:
+                ceased_sink.close()
+    return kept, ceased
 
 
 if __name__ == "__main__":
-    print(extract(Path(sys.argv[1]), Path(sys.argv[2])))
+    ceased_target = Path(sys.argv[4]) if len(sys.argv) > 4 else None
+    active_count, ceased_count = extract(Path(sys.argv[1]), Path(sys.argv[2]), ceased_target)
+    print(active_count)
     if len(sys.argv) > 3:
         print(extract_statements(Path(sys.argv[1]), Path(sys.argv[3])))
+    if ceased_target:
+        print(ceased_count)

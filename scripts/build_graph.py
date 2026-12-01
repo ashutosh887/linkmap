@@ -15,19 +15,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_sanctions import normalise
 
 ROOT = Path(__file__).resolve().parent.parent
-WORK = ROOT / "data" / "work"
-CSV_DIR = WORK / "csv"
+CSV_DIR = ROOT / "data" / "work" / "csv"
 DATABASE = ROOT / "linkmap.rl"
 COUNTS_FILE = ROOT / "results" / "graph_counts.txt"
 JOIN_COUNTS_FILE = ROOT / "results" / "sanctions_join_counts.txt"
-NAMES_FILE = WORK / "company_names.csv"
-SANCTIONS_FILE = WORK / "sanctions.csv"
-SANCTION_IDS_FILE = WORK / "sanction_ids.csv"
-UK_NAMES_FILE = WORK / "uk_sanctions.csv"
-UK_IDS_FILE = WORK / "uk_sanction_ids.csv"
-UK_DESIGNATIONS_FILE = WORK / "uk_designations.csv"
 FLAG_COUNTS_FILE = ROOT / "results" / "psc_flags_counts.txt"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
+
+NODE_FILES = {
+    "Company": "companies.csv",
+    "Person": "persons.csv",
+    "Sanctioned": "sanctioned.csv",
+    "UKDesignated": "ukdesignated.csv",
+    "Flag": "flags.csv",
+}
+
+INDEX_STATEMENTS = (
+    "CREATE INDEX FOR (c:Company) ON (c.number)",
+    "CREATE INDEX FOR (p:Person) ON (p.key)",
+    "CREATE INDEX FOR (f:Flag) ON (f.type)",
+)
+
+
+def use_work_dir(work):
+    global WORK, NAMES_FILE, SANCTIONS_FILE, SANCTION_IDS_FILE, UK_NAMES_FILE, UK_IDS_FILE, UK_DESIGNATIONS_FILE
+    WORK = Path(work)
+    NAMES_FILE = WORK / "company_names.csv"
+    SANCTIONS_FILE = WORK / "sanctions.csv"
+    SANCTION_IDS_FILE = WORK / "sanction_ids.csv"
+    UK_NAMES_FILE = WORK / "uk_sanctions.csv"
+    UK_IDS_FILE = WORK / "uk_sanction_ids.csv"
+    UK_DESIGNATIONS_FILE = WORK / "uk_designations.csv"
+
+
+use_work_dir(ROOT / "data" / "work")
 
 FLAG_CATEGORIES = {
     "no-individual-or-entity-with-signficant-control": "no-registrable-person",
@@ -382,21 +403,15 @@ def write_graph(parts, registered, companies, corporate_edges, registry, stats, 
 def run_import(files, database, csv_dir):
     if database.exists():
         shutil.rmtree(database) if database.is_dir() else database.unlink()
-    command = [RELATE, "import", "--database", str(database),
-               "--nodes", f"Company={csv_dir / 'companies.csv'}",
-               "--nodes", f"Person={csv_dir / 'persons.csv'}",
-               "--nodes", f"Sanctioned={csv_dir / 'sanctioned.csv'}",
-               "--nodes", f"UKDesignated={csv_dir / 'ukdesignated.csv'}",
-               "--nodes", f"Flag={csv_dir / 'flags.csv'}"]
+    command = [RELATE, "import", "--database", str(database)]
+    for label, name in NODE_FILES.items():
+        command += ["--nodes", f"{label}={csv_dir / name}"]
     for kind, paths in files.items():
         if paths:
             command += ["--relationships", f"{kind}={','.join(str(p) for p in paths)}"]
     print(" ".join(command))
     subprocess.run(command, check=True)
-    for statement in ("CREATE INDEX FOR (c:Company) ON (c.number)",
-                      "CREATE INDEX FOR (p:Person) ON (p.key)",
-                      "CREATE INDEX FOR (f:Flag) ON (f.type)",
-                      (ROOT / "scripts" / "create_indexes.cypher").read_text()):
+    for statement in (*INDEX_STATEMENTS, (ROOT / "scripts" / "create_indexes.cypher").read_text()):
         subprocess.run([RELATE, "--database", str(database), statement], check=True)
 
 
@@ -495,7 +510,7 @@ def main():
     parser.add_argument("--csv-dir", type=Path, default=CSV_DIR)
     parser.add_argument("--counts-file", type=Path, default=COUNTS_FILE)
     args = parser.parse_args()
-    parts = args.parts or sorted(glob.glob(str(WORK / "psc_*.tsv")))
+    parts = args.parts or sorted(str(p) for p in WORK.glob("psc_*.tsv") if p.stem.split("_")[1].isdigit())
     if not parts:
         sys.exit("no psc_N.tsv parts found")
     started = time.time()

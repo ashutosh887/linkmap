@@ -1,3 +1,5 @@
+import { band, pct } from './dom.js';
+
 const cap = (value) => (value > 100 ? 100 : value);
 const byName = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 const describePath = (path) => path.map(String).join(' > ');
@@ -13,7 +15,15 @@ export const UK_RULE = 'OFSI general guidance 4.1: an entity is owned or control
 export const UK_RULE_URL = 'https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance';
 
 const basisOf = (blocker) => (blocker.exact_id ? 'registration number' : blocker.kind === 'Person' ? 'name lead' : 'name match');
-const fixed = (value) => Number(value).toFixed(2);
+const BASIS_WORDS = {
+  'registration number': 'matched by registration number',
+  'name lead': 'name match, a lead to verify',
+  'name match': 'matched by name',
+};
+const kindWord = (kind) => (kind ? kind.toLowerCase() : 'party');
+const chainsWord = (count) => `${count} chain${Number(count) === 1 ? '' : 's'}`;
+const blockerLabel = (blocker) => `${blocker.name} (${kindWord(blocker.kind)}, ${BASIS_WORDS[basisOf(blocker)]})`;
+const blockerValues = (blocker) => ({ name: blocker.name, kind: blocker.kind ?? '?', basis: basisOf(blocker), lo: pct(blocker.lo_pct), hi: pct(blocker.hi_pct) });
 
 export function ofacView(row) {
   if (!row) return null;
@@ -41,52 +51,69 @@ export function ukView(row) {
   };
 }
 
-const pyBool = (value) => (value ? 'True' : 'False');
+const HOPS = 'ownership chains of up to 6 hops';
 
-export function describeOfac(view) {
-  if (!view) return { headline: 'OFAC: no stake held by a listed party through OWNS chains of up to 6 hops', blockers: [] };
+export function describeOfac(view, listedDirectly = false) {
+  if (!view) {
+    return {
+      status: listedDirectly ? 'blocked' : 'ok',
+      values: { verdict: 'none' },
+      headline: listedDirectly ? `No other listed party holds a stake through ${HOPS}.` : `No listed party holds a stake through ${HOPS}.`,
+      blockers: [],
+    };
+  }
   return {
-    headline: `OFAC: ${view.verdict}, aggregate ${fixed(view.lo)}% to ${fixed(view.hi)}% (50% or more in aggregate); directly listed: ${pyBool(view.directlyListed)}`,
+    status: view.verdict === 'blocked' ? 'blocked' : 'possible',
+    values: { verdict: view.verdict, lo: pct(view.lo), hi: pct(view.hi), direct: Boolean(view.directlyListed) },
+    headline: `Listed parties hold ${band(view.lo, view.hi)} in aggregate; the rule applies at 50% or more.${view.directlyListed ? '' : ' Not listed itself.'}`,
     blockers: view.blockers.map((blocker) => ({
-      line: `${blocker.name} [${blocker.kind ?? '?'}, ${basisOf(blocker)}]: ${fixed(blocker.lo_pct)}% to ${fixed(blocker.hi_pct)}% over ${blocker.chains} chain(s)`,
+      values: { ...blockerValues(blocker), chains: Number(blocker.chains) },
+      line: `${blockerLabel(blocker)}: ${band(blocker.lo_pct, blocker.hi_pct)} over ${chainsWord(blocker.chains)}`,
       paths: [...blocker.paths].sort(byPath).map(describePath),
     })),
   };
 }
 
-export function describeUk(view, ofac) {
+export function describeUk(view, ofac, designatedDirectly = false) {
   if (!view) {
-    if (ofac && ofac.verdict === 'blocked' && ofac.largestSingleLo <= 50) {
-      return {
-        headline: `UK: not owned or controlled by any one designated person. The largest single holding is ${fixed(ofac.largestSingleLo)}% and there is no control limb; OFAC adds separate holdings together, OFSI 4.1.4 does not.`,
-        blockers: [],
-      };
+    let headline = designatedDirectly
+      ? 'No other designated person holds more than 50% or controls this company.'
+      : 'No UK-designated person holds more than 50% or controls this company.';
+    if (!designatedDirectly && ofac && ofac.verdict === 'blocked' && ofac.largestSingleLo <= 50) {
+      headline = `No single designated person holds more than 50%: the largest single holding is ${pct(ofac.largestSingleLo)}%, and none has control. OFAC adds separate holdings together; OFSI 4.1.4 does not.`;
     }
-    return { headline: 'UK: no UK-designated person holds more than 50% or controls this company', blockers: [] };
+    return { status: designatedDirectly ? 'blocked' : 'ok', values: { verdict: 'none' }, headline, blockers: [] };
   }
   return {
-    headline: `UK: ${view.verdict} (more than 50% held by one designated person, or control); directly designated: ${pyBool(view.directlyDesignated)}`,
+    status: view.verdict === 'owned or controlled' ? 'blocked' : 'possible',
+    values: { verdict: view.verdict, direct: Boolean(view.directlyDesignated) },
+    headline: `${view.verdict === 'owned or controlled' ? 'One designated person holds more than 50%, or has control.' : 'One designated person may hold more than 50%.'}${view.directlyDesignated ? '' : ' Not designated itself.'}`,
     blockers: view.blockers.map((blocker) => {
       const parts = [];
-      if (blocker.holds_over_50) parts.push(`holds ${fixed(blocker.lo_pct)}% to ${fixed(blocker.hi_pct)}%, more than 50% for certain`);
-      else if (blocker.may_hold_over_50) parts.push(`may hold more than 50% (${fixed(blocker.lo_pct)}% to ${fixed(blocker.hi_pct)}%)`);
-      parts.push(...[...new Set(blocker.control_basis)].sort());
+      if (blocker.holds_over_50) parts.push(`holds ${band(blocker.lo_pct, blocker.hi_pct)}, more than 50% for certain`);
+      else if (blocker.may_hold_over_50) parts.push(`may hold more than 50% (${band(blocker.lo_pct, blocker.hi_pct)})`);
+      const control = [...new Set(blocker.control_basis)].sort();
+      parts.push(...control);
+      const share = blocker.holds_over_50 ? 'certain' : blocker.may_hold_over_50 ? 'may' : null;
+      const { lo, hi, ...identity } = blockerValues(blocker);
       return {
-        line: `${blocker.name} [${blocker.kind ?? '?'}, ${basisOf(blocker)}]: ${parts.join('; ')}`,
+        values: { ...identity, ...(share ? { share, lo, hi } : {}), control },
+        line: `${blockerLabel(blocker)}: ${parts.join('; ')}`,
         paths: [...blocker.paths].filter((path) => path.length > 1).sort(byPath).map(describePath),
       };
     }),
   };
 }
 
-export const statusOf = (headline) => {
-  if (/: blocked|owned or controlled \(/.test(headline)) return 'blocked';
-  if (/possibly/.test(headline)) return 'possible';
-  return 'ok';
-};
-
 export function flagLine(flag) {
-  const since = flag.since ? ` (since ${flag.since})` : '';
-  const until = flag.until ? ` (until ${flag.until})` : '';
-  return `[${flag.category}] ${flag.type}: ${flag.description}${since}${until}`;
+  const keepTogether = (date) => String(date).replaceAll('-', '\u2011');
+  const since = flag.since ? ` Since ${keepTogether(flag.since)}.` : '';
+  const until = flag.until ? ` Until ${keepTogether(flag.until)}.` : '';
+  const text = String(flag.description ?? flag.type).replace(/\.?$/, '.');
+  const description = text.charAt(0).toUpperCase() + text.slice(1);
+  return `${description}${since}${until}`;
+}
+
+export function flagValues(flag) {
+  return { category: flag.category, type: flag.type, description: flag.description, since: flag.since ?? null, until: flag.until ?? null };
 }

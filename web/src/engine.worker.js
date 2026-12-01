@@ -1,5 +1,6 @@
 const engineUrl = (file) => new URL(`../relate/${file}`, self.location.href).href;
 const BATCH = 5000;
+const FETCH_SHARE = 0.2;
 const OWN_FIELDS = 'shares_lo: r[2], shares_hi: r[3], voting_lo: r[4], voting_hi: r[5], appoints: r[6], influence: r[7], notified_on: r[8]';
 const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], candidates: r[5], alias_only: r[6], exact_id: r[7]';
 const FULLTEXT_STATEMENT = "CREATE FULLTEXT INDEX company_name IF NOT EXISTS FOR (c:Company) ON EACH [c.name] OPTIONS {indexConfig: {`fulltext.analyzer`: 'standard-folding'}}";
@@ -57,12 +58,21 @@ const execute = (statement, params) => {
   return envelope;
 };
 
-async function fetchPayload(url) {
+async function fetchPayload(url, id) {
   const started = performance.now();
   const response = await fetch(url);
   if (!response.ok) throw new Error(`fetch ${url}: ${response.status}`);
   const compressed = url.endsWith('.gz');
-  const stream = compressed ? response.body.pipeThrough(new DecompressionStream('gzip')) : response.body;
+  const expectedBytes = Number(response.headers.get('content-length')) || 0;
+  let receivedBytes = 0;
+  const counted = response.body.pipeThrough(new TransformStream({
+    transform(chunk, controller) {
+      receivedBytes += chunk.byteLength;
+      if (expectedBytes) send({ id, progress: { fraction: FETCH_SHARE * Math.min(receivedBytes / expectedBytes, 1) } });
+      controller.enqueue(chunk);
+    },
+  }));
+  const stream = compressed ? counted.pipeThrough(new DecompressionStream('gzip')) : counted;
   const text = await new Response(stream).text();
   const fetchMs = performance.now() - started;
   const parseStarted = performance.now();
@@ -71,11 +81,16 @@ async function fetchPayload(url) {
 }
 
 function ingest(payload, id) {
+  const tables = [...NODE_STATEMENTS, ...RELATIONSHIP_STATEMENTS].map(([name]) => name);
+  const totalRows = tables.reduce((sum, name) => sum + payload[name].length, 0);
+  let doneRows = 0;
   const run = (name, statement) => {
     const rows = payload[name];
     for (let offset = 0; offset < rows.length; offset += BATCH) {
-      execute(statement, { rows: rows.slice(offset, offset + BATCH) });
-      send({ id, progress: `${name} ${Math.min(offset + BATCH, rows.length)}/${rows.length}` });
+      const batch = rows.slice(offset, offset + BATCH);
+      execute(statement, { rows: batch });
+      doneRows += batch.length;
+      send({ id, progress: { fraction: FETCH_SHARE + (1 - FETCH_SHARE) * (doneRows / totalRows) } });
     }
   };
   for (const [name, statement] of NODE_STATEMENTS) run(name, statement);
@@ -113,7 +128,7 @@ async function load({ id, url, storage, version: storeVersion }) {
     stats.cached = true;
   } else {
     if (meta.length || execute('MATCH (n) RETURN count(n) AS n').rows[0].n > 0) db.reset();
-    const fetched = await fetchPayload(url);
+    const fetched = await fetchPayload(url, id);
     Object.assign(stats, { fetchMs: fetched.fetchMs, parseMs: fetched.parseMs, jsonBytes: fetched.jsonBytes });
     const importStarted = performance.now();
     ingest(fetched.payload, id);
