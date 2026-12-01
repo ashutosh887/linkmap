@@ -1,0 +1,50 @@
+date: 2026-12-01T16:33:12.477Z
+host: darwin arm64, 17179869184 bytes RAM
+file linkmap.rl bytes: 86577152
+file linkmap-web.rl bytes: 15974400
+file linkmap-web.json.gz bytes: 6495775
+file linkmap-full.json.gz bytes: 35398122
+--- web subset, first visit, OPFS
+wall seconds until memo shown: 9.1
+browser peak resident memory (all processes of this profile) MB: 1191
+backing: opfs; cached: false
+engine start ms: 22
+fetch+gunzip ms: 47; JSON.parse ms: 48; UNWIND import ms: 8121; json chars: 25735433
+total load ms: 8321
+wasm linear memory MB: 611
+nodes: [{"label":"Company","n":159638},{"label":"Flag","n":26},{"label":"Person","n":72009},{"label":"Sanctioned","n":173},{"label":"UKDesignated","n":85}]
+relationships: [{"type":"CONTROLS","n":14543},{"type":"HAS_FLAG","n":23594},{"type":"LISTED_AS","n":226},{"type":"OWNS","n":154004},{"type":"UK_LISTED_AS","n":107}]
+memo 00186222: wall ms 194, sum of query ms 191
+--- web subset, second visit, OPFS copy reused
+wall seconds until memo shown: 3.6
+browser peak resident memory (all processes of this profile) MB: 810
+backing: opfs; cached: true
+engine start ms: 20
+total load ms: 2860
+wasm linear memory MB: 364
+nodes: [{"label":"Company","n":159638},{"label":"Flag","n":26},{"label":"Person","n":72009},{"label":"Sanctioned","n":173},{"label":"UKDesignated","n":85}]
+relationships: [{"type":"CONTROLS","n":14543},{"type":"HAS_FLAG","n":23594},{"type":"LISTED_AS","n":226},{"type":"OWNS","n":154004},{"type":"UK_LISTED_AS","n":107}]
+memo 00186222: wall ms 196, sum of query ms 193
+--- web subset, in memory
+wall seconds until memo shown: 8.1
+browser peak resident memory (all processes of this profile) MB: 996
+backing: memory; cached: false
+engine start ms: 19
+fetch+gunzip ms: 43; JSON.parse ms: 48; UNWIND import ms: 7159; json chars: 25735433
+total load ms: 7290
+wasm linear memory MB: 400
+nodes: [{"label":"Company","n":159638},{"label":"Flag","n":26},{"label":"Person","n":72009},{"label":"Sanctioned","n":173},{"label":"UKDesignated","n":85}]
+relationships: [{"type":"CONTROLS","n":14543},{"type":"HAS_FLAG","n":23594},{"type":"LISTED_AS","n":226},{"type":"OWNS","n":154004},{"type":"UK_LISTED_AS","n":107}]
+memo 00186222: wall ms 193, sum of query ms 191
+--- full store, in memory
+wall seconds until memo shown: 54.3
+browser peak resident memory (all processes of this profile) MB: 3076
+backing: memory; cached: false
+engine start ms: 19
+fetch+gunzip ms: 212; JSON.parse ms: 297; UNWIND import ms: 49703; json chars: 150764897
+total load ms: 50251
+wasm linear memory MB: 2123
+nodes: [{"label":"Company","n":1011214},{"label":"Flag","n":26},{"label":"Person","n":327872},{"label":"Sanctioned","n":17717},{"label":"UKDesignated","n":5764}]
+relationships: [{"type":"CONTROLS","n":175439},{"type":"HAS_FLAG","n":23594},{"type":"LISTED_AS","n":226},{"type":"OWNS","n":1028575},{"type":"UK_LISTED_AS","n":107}]
+memo 00186222: wall ms 1217, sum of query ms 1200
+chromium: 159.0.8154.6

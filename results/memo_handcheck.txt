@@ -1,0 +1,15 @@
+Hand check for company 00186222
+Raw rows read from data/work/csv/owns_company.csv and owns_person.csv
+
+chain Pfrancine mary meggett jeffs|1957|9 -> C01853649 -> C00186222
+  lo = 75/100 x 50/100 = 37.5%
+  hi = 100/100 x 75/100 = 75.0%
+chain Pfrancine mary meggett jeffs|1957|9 -> C01194026 -> C00186222
+  lo = 75/100 x 25/100 = 18.75%
+  hi = 100/100 x 50/100 = 50.0%
+
+owner totals: by hand (sum across chains, cap at 100) vs Relate memo
+  francine mary meggett jeffs|1957|9: by hand lo=56.25 hi=125.0 capped 56.25-100.0
+    relate: lo=56.25 hi=100.0
+
+MATCH

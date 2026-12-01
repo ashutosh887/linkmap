@@ -1,0 +1,108 @@
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATABASE = ROOT / "linkmap.rl"
+DATABASE_IN_USE = DATABASE
+QUERIES = ROOT / "queries"
+COUNTS_FILE = ROOT / "results" / "ofac50_counts.txt"
+WEAK_FILE = ROOT / "results" / "sanctions_weak_matches.txt"
+RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
+RULE_URL = "https://ofac.treasury.gov/faqs/topic/1521"
+RULE_TEXT = ("OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or "
+             "indirectly, by one or more blocked persons are themselves blocked.")
+ENTITY_BLOCKERS_ONLY = ("MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)", "MATCH (blocker:Company)-[l:LISTED_AS]->(:Sanctioned)")
+WEAK_RULE = ("strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, "
+             "not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops")
+STRONG = "(coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))"
+
+
+def run(statement, parameters=None):
+    command = [RELATE, "--database", str(DATABASE_IN_USE), "--read-only", "--mode", "jsonl", "--timeout", "600000"]
+    for name, value in (parameters or {}).items():
+        command += ["--param", f"{name}={json.dumps(value)}"]
+    result = subprocess.run(command + [statement], check=True, capture_output=True, text=True)
+    return [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+
+
+def memo(number):
+    rows = run((QUERIES / "ofac_50.cypher").read_text(), {"number": number})
+    print(f"rule: {RULE_TEXT}\nsource: {RULE_URL}\nweak-match rule: {WEAK_RULE}")
+    if not rows:
+        print(f"{number}: no stake held by a listed party through OWNS chains of up to 6 hops")
+        return
+    row = rows[0]
+    verdict = "blocked (confirmed)" if row["confirmed"] else "possibly blocked" if row["possible"] else "not blocked"
+    print(f"{row['number']} {row['name']}: aggregate {row['lo_pct']:.2f}% to {row['hi_pct']:.2f}% -> {verdict}; "
+          f"directly listed: {row['directly_listed']}")
+    for blocker in row["blockers"]:
+        print(f"  {blocker['name']}: {blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}% over {blocker['chains']} chain(s)")
+
+
+def summarise(label, rows):
+    confirmed = [row for row in rows if row["confirmed"]]
+    possible_only = [row for row in rows if not row["confirmed"]]
+    return [
+        f"{label} companies with aggregate hi>=50 (confirmed or possible): {len(rows)}",
+        f"{label} confirmed (lo>=50): {len(confirmed)}",
+        f"{label} possible only (lo<50, hi>=50): {len(possible_only)}",
+        f"{label} confirmed and directly listed: {sum(row['directly_listed'] for row in confirmed)}",
+        f"{label} confirmed, blocked but on no list: {sum(not row['directly_listed'] for row in confirmed)}",
+        f"{label} possible only, on no list: {sum(not row['directly_listed'] for row in possible_only)}",
+        f"{label} blocked-or-possible but on no list: {sum(not row['directly_listed'] for row in rows)}",
+        f"{label} aggregate lo at the 100 cap: {sum(row['lo_pct'] >= 100 for row in rows)}",
+        f"{label} aggregate hi at the 100 cap: {sum(row['hi_pct'] >= 100 for row in rows)}",
+    ]
+
+
+def store_wide():
+    statement = (QUERIES / "ofac_50_all.cypher").read_text()
+    lines = [f"rule: {RULE_TEXT}", f"source: {RULE_URL}",
+             "convention: per chain lo = product of shares_lo/100, hi = product of shares_hi/100; summed across chains; "
+             "up to 6 OWNS hops; aggregate lo and hi each capped at 100; chains through another strongly listed party are not counted",
+             f"weak-match rule: {WEAK_RULE}"]
+    listed = run("MATCH (n)-[l:LISTED_AS]->(:Sanctioned) RETURN labels(n)[0] AS label, count(DISTINCT n) AS n ORDER BY label")
+    lines += [f"listed nodes {row['label']}: {row['n']}" for row in listed]
+    strong = run(f"MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE {STRONG} RETURN labels(n)[0] AS label, count(DISTINCT n) AS n ORDER BY label")
+    lines += [f"strongly listed nodes {row['label']}: {row['n']}" for row in strong]
+    exact = run("MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE coalesce(l.exact_id, false) RETURN labels(n)[0] AS label, count(DISTINCT n) AS n ORDER BY label")
+    lines += [f"of which listed by exact registration number {row['label']}: {row['n']}" for row in exact]
+    weak = run(f"MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE NOT ({STRONG}) RETURN labels(n)[0] AS label, count(DISTINCT n) AS n ORDER BY label")
+    lines += [f"weakly listed nodes (excluded) {row['label']}: {row['n']}" for row in weak]
+    lines += summarise("all-blockers", run(statement))
+    lines += summarise("company-blockers-only", run(statement.replace(*ENTITY_BLOCKERS_ONLY)))
+    reasons = run("MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE NOT coalesce(l.exact_id, false) "
+                  "RETURN labels(n)[0] AS label, l.candidates > 1 AS ambiguous, "
+                  "l.alias_only AS alias_only, size(split(l.normalised_name, ' ')) < 2 AS single_token, count(*) AS edges "
+                  "ORDER BY label, ambiguous, alias_only, single_token")
+    weak_lines = [f"weak-match rule: {WEAK_RULE}"]
+    weak_lines += [f"{row['label']} edges ambiguous={row['ambiguous']} alias_only={row['alias_only']} "
+                   f"single_token={row['single_token']}: {row['edges']}" for row in reasons]
+    WEAK_FILE.write_text("\n".join(weak_lines) + "\n")
+    COUNTS_FILE.parent.mkdir(exist_ok=True)
+    COUNTS_FILE.write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("number", nargs="?")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--database", type=Path, default=DATABASE)
+    args = parser.parse_args()
+    global DATABASE_IN_USE
+    DATABASE_IN_USE = args.database
+    if args.all:
+        store_wide()
+    elif args.number:
+        memo(args.number.zfill(8) if args.number.isdigit() else args.number.upper())
+    else:
+        sys.exit("give a company number or --all")
+
+
+if __name__ == "__main__":
+    main()

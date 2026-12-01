@@ -1,0 +1,9 @@
+*
+!web
+!web/**
+web/node_modules
+web/dist
+!vercel.json
+!package*.json
+!queries
+!queries/*.cypher

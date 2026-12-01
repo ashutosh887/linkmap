@@ -1,0 +1,8 @@
+rows_entity=21530
+rows_individual=16231
+distinct_sdn_ids_entity=10144
+distinct_sdn_ids_individual=7573
+sdn_entries_with_uk_number=90
+sdn_uk_numbers=91
+alias_rows=20044
+rows_total=37761

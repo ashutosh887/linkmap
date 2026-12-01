@@ -1,0 +1,7 @@
+uk_list_date_generated=01/12/2026
+designations_entity=1685
+designations_individual=4079
+designations_ship_skipped=694
+name_rows=15039
+entities_with_uk_number=16
+uk_numbers=16

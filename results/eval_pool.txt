@@ -1,0 +1,10 @@
+database: eval.rl (copy of linkmap.rl)
+seed: 887
+max chain depth: 4
+direct person declarations with shares_lo >= 25: 329150
+of those, company-person pairs with exactly one direct edge: 328427
+candidate pool (single direct edge and a 2+ hop chain also present): 10591
+distinct companies in pool: 9119
+requested sample size: 500
+frozen set size: 500
+sha256: f35209dbfc737b37b910b63114784e4cfa60bac7b3dac2b69c5a5898379d5837

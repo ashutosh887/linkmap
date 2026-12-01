@@ -1,0 +1,37 @@
+companies in store: 1011214
+companies in store with at least one current flag: 23420
+HAS_FLAG edges: 23594
+per type: type | category | register current records | register companies | store companies
+all-beneficial-owners-identified | overseas-entity-statement | 30247 | 30091 | 58
+at-least-one-beneficial-owner-unidentified | overseas-entity-statement | 454 | 454 | 1
+at-least-one-beneficial-owner-unidentified-and-information-not-provided-for-at-least-one-beneficial-owner | overseas-entity-statement | 6 | 6 | 0
+awaiting-confirmation-from-psc | psc-unresolved | 932 | 861 | 50
+change-beneficial-owner-relevant-period | overseas-entity-statement | 3 | 3 | 0
+disclosure-transparency-rules-chapter-five-applies | exemption | 80 | 80 | 36
+information-not-provided-for-at-least-one-beneficial-owner | overseas-entity-statement | 5 | 5 | 0
+no-beneficial-owner-identified | overseas-entity-statement | 3249 | 3244 | 14
+no-individual-or-entity-with-signficant-control | no-registrable-person | 478111 | 478094 | 22641
+no-individual-or-entity-with-signficant-control-partnership | no-registrable-person | 1873 | 1873 | 154
+nobody-has-become-or-ceased-to-be-a-beneficial-owner | overseas-entity-statement | 29477 | 29392 | 68
+psc-contacted-but-no-response | psc-unresolved | 1469 | 1303 | 50
+psc-contacted-but-no-response-partnership | psc-unresolved | 4 | 4 | 0
+psc-details-not-confirmed | psc-unresolved | 7389 | 7191 | 101
+psc-details-not-confirmed-partnership | psc-unresolved | 582 | 580 | 77
+psc-exempt-as-shares-admitted-on-market | exemption | 67 | 67 | 21
+psc-exempt-as-trading-on-regulated-market | exemption | 19 | 19 | 1
+psc-exists-but-not-identified | psc-unresolved | 4257 | 4153 | 79
+psc-exists-but-not-identified-partnership | psc-unresolved | 364 | 360 | 0
+psc-has-failed-to-confirm-changed-details | psc-unresolved | 32 | 31 | 3
+restrictions-notice-issued-to-psc | psc-unresolved | 59 | 56 | 4
+somebody-has-become-or-ceased-to-be-a-beneficial-owner | overseas-entity-statement | 1657 | 1656 | 2
+steps-to-find-psc-not-yet-completed | steps-not-completed | 5680 | 5680 | 94
+steps-to-find-psc-not-yet-completed-partnership | steps-not-completed | 2637 | 2637 | 18
+super-secure-beneficial-owner | super-secure | 162 | 105 | 0
+super-secure-person-with-significant-control | super-secure | 285 | 211 | 59
+per category: category | store companies
+exemption | 38
+no-registrable-person | 22795
+overseas-entity-statement | 73
+psc-unresolved | 353
+steps-not-completed | 112
+super-secure | 59

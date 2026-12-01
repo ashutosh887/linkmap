@@ -1,0 +1,60 @@
+import argparse
+import gzip
+import json
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
+
+OWN_FIELDS = "r.shares_lo, r.shares_hi, r.voting_lo, r.voting_hi, r.appoints, r.influence, r.notified_on"
+LISTED_FIELDS = "r.method, r.normalised_name, r.confidence, r.candidates, r.alias_only, r.exact_id"
+
+EXPORTS = {
+    "companies": "MATCH (c:Company) RETURN c.number, c.name, c.external, c.status",
+    "persons": "MATCH (p:Person) RETURN p.key, p.name, p.birth_year, p.birth_month",
+    "sanctioned": "MATCH (s:Sanctioned) RETURN s.sdn_id, s.name, s.type, s.programs",
+    "ukdesignated": "MATCH (u:UKDesignated) RETURN u.id, u.uk_id, u.name, u.type, u.regime, u.designation_source, u.sanctions_imposed",
+    "flags": "MATCH (f:Flag) RETURN f.id, f.type, f.category, f.description",
+    "owns_company": f"MATCH (a:Company)-[r:OWNS]->(b:Company) RETURN a.number, b.number, {OWN_FIELDS}",
+    "owns_person": f"MATCH (a:Person)-[r:OWNS]->(b:Company) RETURN a.key, b.number, {OWN_FIELDS}",
+    "controls_company": f"MATCH (a:Company)-[r:CONTROLS]->(b:Company) RETURN a.number, b.number, {OWN_FIELDS}",
+    "controls_person": f"MATCH (a:Person)-[r:CONTROLS]->(b:Company) RETURN a.key, b.number, {OWN_FIELDS}",
+    "listed_company": f"MATCH (a:Company)-[r:LISTED_AS]->(s:Sanctioned) RETURN a.number, s.sdn_id, {LISTED_FIELDS}",
+    "listed_person": f"MATCH (a:Person)-[r:LISTED_AS]->(s:Sanctioned) RETURN a.key, s.sdn_id, {LISTED_FIELDS}",
+    "uk_listed_company": f"MATCH (a:Company)-[r:UK_LISTED_AS]->(u:UKDesignated) RETURN a.number, u.id, {LISTED_FIELDS}",
+    "uk_listed_person": f"MATCH (a:Person)-[r:UK_LISTED_AS]->(u:UKDesignated) RETURN a.key, u.id, {LISTED_FIELDS}",
+    "has_flag": "MATCH (c:Company)-[h:HAS_FLAG]->(f:Flag) RETURN c.number, f.id, h.since, h.until",
+}
+
+
+def run_rows(database, statement):
+    result = subprocess.run(
+        [RELATE, "--database", str(database), "--read-only", "--expression-memory-limit", "none", "--mode", "jsonl", statement],
+        check=True, capture_output=True, text=True)
+    rows = []
+    for line in result.stdout.splitlines():
+        if line.strip():
+            rows.append(list(json.loads(line).values()))
+    return rows
+
+
+def export(database, out):
+    payload = {name: run_rows(database, statement) for name, statement in EXPORTS.items()}
+    payload["counts"] = {name: len(rows) for name, rows in payload.items()}
+    with gzip.open(out, "wt", encoding="utf-8", compresslevel=9) as sink:
+        json.dump(payload, sink, separators=(",", ":"))
+    return payload["counts"]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--database", required=True)
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+    print(export(args.database, args.out))
+
+
+if __name__ == "__main__":
+    main()

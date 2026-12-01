@@ -1,0 +1,223 @@
+import argparse
+import csv
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATABASE = ROOT / "linkmap.rl"
+QUERIES = ROOT / "queries"
+RESULTS = ROOT / "results"
+RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
+OFAC_QUERY = "ofac_50"
+UK_QUERY = "uk_owned_or_controlled"
+OFAC_RULE = ("OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or indirectly, "
+             "by one or more blocked persons are themselves blocked. https://ofac.treasury.gov/faqs/topic/1521")
+UK_RULE = ("OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% "
+           "of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable "
+           "to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes. "
+           "OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons\u2019 holdings in a company, unless, for example, "
+           "the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\" "
+           "https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance")
+SCOPES = ("all-blockers", "company-blockers-only")
+
+
+def run(database, statement, parameters=None):
+    command = [RELATE, "--database", str(database), "--read-only", "--mode", "jsonl", "--timeout", "600000"]
+    for name, value in (parameters or {}).items():
+        command += ["--param", f"{name}={json.dumps(value)}"]
+    result = subprocess.run(command + [statement], check=True, capture_output=True, text=True)
+    return [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+
+
+def load_statement(name):
+    return (QUERIES / f"{name}.cypher").read_text()
+
+
+def in_scope(blocker, scope):
+    return scope == "all-blockers" or blocker.get("kind") == "Company"
+
+
+def cap(value):
+    return 100.0 if value > 100 else value
+
+
+def ofac_view(row, scope="all-blockers"):
+    if row is None:
+        return None
+    blockers = sorted((b for b in row["blockers"] if in_scope(b, scope)), key=lambda b: b["name"])
+    if not blockers:
+        return None
+    lo = cap(sum(b["lo_pct"] for b in blockers))
+    hi = cap(sum(b["hi_pct"] for b in blockers))
+    if hi < 50:
+        return None
+    return {"number": row["number"], "name": row["name"], "lo_pct": lo, "hi_pct": hi,
+            "verdict": "blocked" if lo >= 50 else "possibly blocked",
+            "directly_listed": row["directly_listed"], "blockers": blockers,
+            "largest_single_lo": max(b["lo_pct"] for b in blockers)}
+
+
+def uk_view(row, scope="all-blockers"):
+    if row is None:
+        return None
+    blockers = sorted((b for b in row["blockers"] if in_scope(b, scope)), key=lambda b: b["name"])
+    owned = any(b["holds_over_50"] for b in blockers)
+    possible = any(b["may_hold_over_50"] for b in blockers)
+    controlled = any(b["controls"] for b in blockers)
+    if not (possible or controlled):
+        return None
+    verdict = "owned or controlled" if owned or controlled else "possibly owned"
+    return {"number": row["number"], "name": row["name"], "verdict": verdict, "owned": owned, "possible": possible,
+            "controlled": controlled, "directly_designated": row["directly_designated"], "blockers": blockers}
+
+
+def describe_path(path):
+    return " > ".join(str(name) for name in path)
+
+
+def describe_ofac(view):
+    if view is None:
+        return "OFAC: no stake held by a listed party through OWNS chains of up to 6 hops"
+    lines = [f"OFAC: {view['verdict']}, aggregate {view['lo_pct']:.2f}% to {view['hi_pct']:.2f}% "
+             f"(50% or more in aggregate); directly listed: {view['directly_listed']}"]
+    for blocker in view["blockers"]:
+        basis = "registration number" if blocker.get("exact_id") else "name lead" if blocker.get("kind") == "Person" else "name match"
+        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis}]: "
+                     f"{blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}% over {blocker['chains']} chain(s)")
+        lines += [f"        {describe_path(path)}" for path in sorted(blocker.get("paths", []), key=describe_path)]
+    return "\n".join(lines)
+
+
+def describe_uk(view, ofac):
+    if view is None:
+        if ofac is not None and ofac["verdict"] == "blocked" and ofac["largest_single_lo"] <= 50:
+            return (f"UK: not owned or controlled by any one designated person. The largest single holding is "
+                    f"{ofac['largest_single_lo']:.2f}% and there is no control limb; OFAC adds separate holdings together, "
+                    "OFSI 4.1.4 does not.")
+        return "UK: no UK-designated person holds more than 50% or controls this company"
+    lines = [f"UK: {view['verdict']} (more than 50% held by one designated person, or control); "
+             f"directly designated: {view['directly_designated']}"]
+    for blocker in view["blockers"]:
+        basis = "registration number" if blocker.get("exact_id") else "name lead" if blocker.get("kind") == "Person" else "name match"
+        parts = []
+        if blocker["holds_over_50"]:
+            parts.append(f"holds {blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}%, more than 50% for certain")
+        elif blocker["may_hold_over_50"]:
+            parts.append(f"may hold more than 50% ({blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}%)")
+        parts += sorted(set(blocker["control_basis"]))
+        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis}]: {'; '.join(parts)}")
+        lines += [f"        {describe_path(path)}" for path in sorted(blocker["paths"], key=describe_path) if len(path) > 1]
+    return "\n".join(lines)
+
+
+def company_verdicts(database, number):
+    ofac_rows = run(database, load_statement(OFAC_QUERY), {"number": number})
+    uk_rows = run(database, load_statement(UK_QUERY), {"number": number})
+    return ofac_view(ofac_rows[0] if ofac_rows else None), uk_view(uk_rows[0] if uk_rows else None)
+
+
+def render(ofac, uk):
+    return "\n".join([describe_ofac(ofac), describe_uk(uk, ofac)])
+
+
+def store_wide_rows(database):
+    ofac_statement = load_statement(OFAC_QUERY).replace("(target:Company {number: $number})", "(target:Company)")
+    ofac_rows = {row["number"]: row for row in run(database, ofac_statement)}
+    uk_rows = {row["number"]: row for row in run(database, load_statement("uk_owned_or_controlled_all"))}
+    return ofac_rows, uk_rows
+
+
+def combine(ofac_rows, uk_rows, scope):
+    combined = []
+    for number in sorted(set(ofac_rows) | set(uk_rows)):
+        ofac = ofac_view(ofac_rows.get(number), scope)
+        uk = uk_view(uk_rows.get(number), scope)
+        if ofac or uk:
+            combined.append((number, ofac, uk))
+    return combined
+
+
+def ofac_label(view):
+    return view["verdict"] if view else "not blocked"
+
+
+def uk_label(view):
+    return view["verdict"] if view else "not owned or controlled"
+
+
+def count_lines(scope, combined):
+    lines = [f"[{scope}] companies with a verdict under either regime: {len(combined)}"]
+    crosstab = {}
+    for _, ofac, uk in combined:
+        key = (ofac_label(ofac), uk_label(uk))
+        crosstab[key] = crosstab.get(key, 0) + 1
+    for (ofac_text, uk_text), count in sorted(crosstab.items()):
+        lines.append(f"[{scope}] OFAC {ofac_text} / UK {uk_text}: {count}")
+    ofac_blocked = [item for item in combined if item[1] and item[1]["verdict"] == "blocked"]
+    uk_owned = [item for item in combined if item[2] and item[2]["verdict"] == "owned or controlled"]
+    lines += [
+        f"[{scope}] OFAC blocked (aggregate lo >= 50): {len(ofac_blocked)}",
+        f"[{scope}] UK owned or controlled by a single designated person: {len(uk_owned)}",
+        f"[{scope}] OFAC blocked and UK not owned or controlled: {sum(1 for _, o, u in ofac_blocked if not u or u['verdict'] != 'owned or controlled')}",
+        f"[{scope}] OFAC blocked and UK owned or controlled: {sum(1 for _, o, u in ofac_blocked if u and u['verdict'] == 'owned or controlled')}",
+        f"[{scope}] UK owned or controlled and OFAC not blocked: {sum(1 for _, o, u in uk_owned if not o or o['verdict'] != 'blocked')}",
+        f"[{scope}] OFAC blocked only by aggregation (no single OFAC blocker has lo above 50): "
+        f"{sum(1 for _, o, _u in ofac_blocked if o['largest_single_lo'] <= 50)}",
+        f"[{scope}] OFAC directly listed: {sum(1 for _, o, _u in combined if o and o['directly_listed'])}",
+        f"[{scope}] UK owned or controlled through the control limb: {sum(1 for _, _o, u in combined if u and u['controlled'])}",
+    ]
+    return lines
+
+
+def tsv_rows(combined):
+    for number, ofac, uk in combined:
+        name = (ofac or uk)["name"] or ""
+        yield [number, name,
+               ofac_label(ofac), f"{ofac['lo_pct']:.2f}" if ofac else "", f"{ofac['hi_pct']:.2f}" if ofac else "",
+               " | ".join(describe_path(p) for b in (ofac["blockers"] if ofac else []) for p in sorted(b["paths"], key=describe_path)),
+               uk_label(uk), "; ".join(sorted({basis for b in (uk["blockers"] if uk else []) for basis in b["control_basis"]})),
+               " | ".join(describe_path(p) for b in (uk["blockers"] if uk else []) for p in sorted(b["paths"], key=describe_path) if len(p) > 1)]
+
+
+def store_wide(database):
+    ofac_rows, uk_rows = store_wide_rows(database)
+    lines = [f"rule OFAC: {OFAC_RULE}", f"rule UK: {UK_RULE}",
+             "UK limbs: more than 50% held by one designated person, summed over that person's own chains only; "
+             "control limb = a direct edge with right to appoint or remove directors, significant influence or control, or voting rights over 50%; "
+             "PSC share bands have an exclusive lower bound at 25 and 50, so the 50-to-75 band counts as more than 50%",
+             "blockers: registration-number matches and strong name matches; Person blockers are name-only leads"]
+    for scope in SCOPES:
+        combined = combine(ofac_rows, uk_rows, scope)
+        lines += count_lines(scope, combined)
+        if scope == "all-blockers":
+            RESULTS.mkdir(exist_ok=True)
+            with open(RESULTS / "sanctions_verdicts.tsv", "w", newline="") as handle:
+                writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+                writer.writerow(["number", "name", "ofac_verdict", "ofac_lo_pct", "ofac_hi_pct", "ofac_paths",
+                                 "uk_verdict", "uk_control_basis", "uk_paths"])
+                writer.writerows(tsv_rows(combined))
+    (RESULTS / "sanctions_verdict_counts.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("number", nargs="?")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--database", type=Path, default=DATABASE)
+    args = parser.parse_args()
+    if args.all:
+        store_wide(args.database)
+    elif args.number:
+        number = args.number.zfill(8) if args.number.isdigit() else args.number.upper()
+        ofac, uk = company_verdicts(args.database, number)
+        print(f"{number}\n{render(ofac, uk)}")
+    else:
+        sys.exit("give a company number or --all")
+
+
+if __name__ == "__main__":
+    main()

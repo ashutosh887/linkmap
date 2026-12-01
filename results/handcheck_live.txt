@@ -1,0 +1,167 @@
+20 of 20 still standing
+check date: 2026-12-01
+frozen set: evals/handcheck_live_set.csv sha256 509ade9adea66cdef96cc5fd903bc8c4d61e230c92d7560b7092e987458f3a32 (seed 887, produced by scripts/handcheck_live_select.py)
+still standing = every link's PSC is Active on the live register and its share band equals the snapshot band
+looser reading, live PSC Active and at 50% or more on every link: 20 of 20
+scope: ownership links and PSC status only; whether each owner is the same entity as its sanctions-list entry is not tested here (of the nine UK owners spot-checked in the store, only Nord Gold Plc matches by registration number; the rest are name matches)
+source: https://find-and-update.company-information.service.gov.uk/company/<number>/persons-with-significant-control, fetched once per page at 1 request per second, cached in data/work/live_psc/
+
+01689568  WARBRICK PROPERTY COMPANY LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/01689568/persons-with-significant-control
+  live PSC register: 3 entries parsed, header says 1 PSC / 0 statements
+  chain: DGD INVESTMENTS LIMITED (05851974) > 01689568
+    link 05851974 -> 01689568: snapshot 75-100%, notified 2016-11-01
+      STANDING: active, share band 75-100% unchanged: Dgd Investments Limited [Active, notified 1 November 2016] Ownership of shares – 75% or more
+  overall: STANDING
+
+03466083  (name not in snapshot)  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/03466083/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: M.C.S. International, S.A. (00043089) > 03466083
+    link 00043089 -> 03466083: snapshot 75-100%, notified 2016-04-06
+      STANDING: active, share band 75-100% unchanged: M.C.S. International, S.A. [no tag, listed as current, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+03690496  BUOYANT UPHOLSTERY LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/03690496/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: BUOYANT HOLDINGS LIMITED (04552089) > 03690496
+    link 04552089 -> 03690496: snapshot 75-100%, notified 2016-04-06
+      STANDING: active, share band 75-100% unchanged: Buoyant Holdings Limited [Active, notified 6 April 2016] Ownership of shares – 75% or more
+  overall: STANDING
+
+04076734  KINGSTON LEASING LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/04076734/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: KINGSTON HOLDING LIMITED (07525345) > 04076734
+    link 07525345 -> 04076734: snapshot 75-100%, notified 2016-04-06
+      STANDING: active, share band 75-100% unchanged: Kingston Holding Limited [Active, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
+  overall: STANDING
+
+05716547  (name not in snapshot)  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/05716547/persons-with-significant-control
+  live PSC register: 2 entries parsed, header says 1 PSC / 0 statements
+  chain: Nord Gold Plc (13287342) > 05716547
+    link 13287342 -> 05716547: snapshot 75-100%, notified 2016-04-06
+      STANDING: active, share band 75-100% unchanged: Nord Gold Plc [no tag, listed as current, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+06562582  (name not in snapshot)  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/06562582/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: Sb Securities Ltd (10308475) > 06562582
+    link 10308475 -> 06562582: snapshot 75-100%, notified 2016-04-06
+      STANDING: active, share band 75-100% unchanged: Sb Securities Ltd [no tag, listed as current, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+07510124  (name not in snapshot)  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/07510124/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: KINGSTON HOLDING LIMITED (07525345) > 07510124
+    link 07525345 -> 07510124: snapshot 75-100%, notified 2016-04-06
+      STANDING: active, share band 75-100% unchanged: Kingston Holding Limited [no tag, listed as current, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
+  overall: STANDING
+
+07967035  ST&R LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/07967035/persons-with-significant-control
+  live PSC register: 3 entries parsed, header says 1 PSC / 0 statements
+  chain: JST GROUP LTD (11156466) > 07967035
+    link 11156466 -> 07967035: snapshot 75-100%, notified 2018-06-20
+      STANDING: active, share band 75-100% unchanged: Jst Group Ltd [Active, notified 20 June 2018] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+09979110  LIFE QUOTE DIRECT LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/09979110/persons-with-significant-control
+  live PSC register: 3 entries parsed, header says 3 PSC / 0 statements
+  chain: JST GROUP LTD (11156466) > 09979110
+    link 11156466 -> 09979110: snapshot 75-100%, notified 2025-08-27
+      STANDING: active, share band 75-100% unchanged: Jst Group Ltd [Active, notified 27 August 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+10300733  DAVID NAVIN HOLDINGS LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/10300733/persons-with-significant-control
+  live PSC register: 4 entries parsed, header says 1 PSC / 0 statements
+  chain: DGD INVESTMENTS LIMITED (05851974) > 10300733
+    link 05851974 -> 10300733: snapshot 75-100%, notified 2016-11-01
+      STANDING: active, share band 75-100% unchanged: Dgd Investments Limited [Active, notified 1 November 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
+  overall: STANDING
+
+10430636  (name not in snapshot)  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/10430636/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: Nord Gold Plc (13287342) > 10430636
+    link 13287342 -> 10430636: snapshot 75-100%, notified 2016-10-17
+      STANDING: active, share band 75-100% unchanged: Nord Gold Plc [no tag, listed as current, notified 17 October 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+11357330  IREVIEW LTD  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/11357330/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: JST GROUP LTD (11156466) > 11357330
+    link 11156466 -> 11357330: snapshot 75-100%, notified 2018-05-11
+      STANDING: active, share band 75-100% unchanged: Jst Group Ltd [Active, notified 11 May 2018] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+11581765  GROWTH TRADING PROPERTIES LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/11581765/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: GROWTH TRADING LTD (10981345) > 11581765
+    link 10981345 -> 11581765: snapshot 75-100%, notified 2018-09-21
+      STANDING: active, share band 75-100% unchanged: Growth Trading Limited [Active, notified 21 September 2018] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+12783886  (name not in snapshot)  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/12783886/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: Golden Wings Aviation Llc (1010641262) > 12783886
+    link 1010641262 -> 12783886: snapshot 75-100%, notified 2020-07-31
+      STANDING: active, share band 75-100% unchanged: Golden Wings Aviation Llc [no tag, listed as current, notified 31 July 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+12838116  FORTIFIX LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/12838116/persons-with-significant-control
+  live PSC register: 2 entries parsed, header says 1 PSC / 0 statements
+  chain: JST GROUP LTD (11156466) > 12838116
+    link 11156466 -> 12838116: snapshot 75-100%, notified 2020-08-26
+      STANDING: active, share band 75-100% unchanged: Jst Group Ltd [Active, notified 26 August 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
+  overall: STANDING
+
+13034694  FF UK PROPERTY LTD  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/13034694/persons-with-significant-control
+  live PSC register: 3 entries parsed, header says 1 PSC / 0 statements
+  chain: Atlas Holding Gmbh (HRB 20215) > 13034694
+    link HRB 20215 -> 13034694: snapshot 75-100%, notified 2020-11-20
+      STANDING: active, share band 75-100% unchanged: Atlas Holding Gmbh [Active, notified 20 November 2020] Ownership of shares – 75% or more
+  overall: STANDING
+
+15797443  THAAM LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 50.0-75.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/15797443/persons-with-significant-control
+  live PSC register: 2 entries parsed, header says 2 PSC / 0 statements
+  chain: LEISURE FOCUS LIMITED (13393994) > 15797443
+    link 13393994 -> 15797443: snapshot 50-75%, notified 2024-06-23
+      STANDING: active, share band 50-75% unchanged: Leisure Focus Limited [Active, notified 23 June 2024] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%; Right to appoint or remove directors
+  overall: STANDING
+
+16170485  RENOVA GAS (NW) LTD  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/16170485/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: RENOVA GROUP LTD (15993801) > 16170485
+    link 15993801 -> 16170485: snapshot 75-100%, notified 2025-01-08
+      STANDING: active, share band 75-100% unchanged: Renova Group Ltd [Active, notified 8 January 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+16257639  RENOVA ELECTRICAL LTD  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/16257639/persons-with-significant-control
+  live PSC register: 2 entries parsed, header says 2 PSC / 0 statements
+  chain: RENOVA GROUP LTD (15993801) > 16257639
+    link 15993801 -> 16257639: snapshot 75-100%, notified 2025-02-17
+      STANDING: active, share band 75-100% unchanged: Renova Group Ltd [Active, notified 17 February 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+17337405  ST&R ELITE LIMITED  [company-blocker, not listed]  snapshot OFAC aggregate 75.0-100.0%
+  live page: https://find-and-update.company-information.service.gov.uk/company/17337405/persons-with-significant-control
+  live PSC register: 1 entries parsed, header says 1 PSC / 0 statements
+  chain: JST GROUP LTD (11156466) > 17337405
+    link 11156466 -> 17337405: snapshot 75-100%, notified 2026-07-13
+      STANDING: active, share band 75-100% unchanged: Jst Group Limited [Active, notified 13 July 2026] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING

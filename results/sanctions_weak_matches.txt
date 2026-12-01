@@ -1,0 +1,11 @@
+weak-match rule: strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops
+Company edges ambiguous=False alias_only=False single_token=False: 26
+Company edges ambiguous=False alias_only=False single_token=True: 12
+Company edges ambiguous=False alias_only=True single_token=False: 9
+Company edges ambiguous=False alias_only=True single_token=True: 18
+Company edges ambiguous=True alias_only=False single_token=False: 4
+Company edges ambiguous=True alias_only=True single_token=False: 1
+Person edges ambiguous=False alias_only=False single_token=False: 55
+Person edges ambiguous=False alias_only=True single_token=False: 49
+Person edges ambiguous=True alias_only=False single_token=False: 2
+Person edges ambiguous=True alias_only=True single_token=False: 4

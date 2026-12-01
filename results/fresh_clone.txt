@@ -1,0 +1,43 @@
+$ git clone git@github-ashutosh887:ashutosh887/linkmap.git
+git clone -q git@github-ashutosh887:ashutosh887/linkmap.git  2.90s user 0.80s system 5% cpu 1:06.84 total
+$ ./setup.sh
+relate: Relate v1.5.0
+companies in store: 1011214
+
+Ownership memo for company 00186222 (depth cap 4)
+
+Mrs Francine Mary Meggett Jeffs [Person] 56.25-100% verdict: confirmed  witness: 4 of 1204014
+    Mrs Francine Mary Meggett Jeffs -> LASERARCH PROPERTIES LIMITED -> STONEWOOD SECURITIES LIMITED
+      75-100% x 50-75% = 37.5-75%
+    Mrs Francine Mary Meggett Jeffs -> ACEHART LIMITED -> STONEWOOD SECURITIES LIMITED
+      75-100% x 25-50% = 18.75-50%
+
+Control paths (not multiplied, not part of the share):
+    none
+
+Register flags (current PSC statements, super-secure records and exemptions):
+    none
+
+Sanctions screening (one graph, two regimes; person-name matches are leads, registration-number matches are matches):
+OFAC: no stake held by a listed party through OWNS chains of up to 6 hops
+UK: no UK-designated person holds more than 50% or controls this company
+
+Cypher used:
+--- effective_ownership (0.6 ms)
+MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
+WHERE NOT EXISTS { (o)<-[:OWNS]-() }
+  AND all(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))
+WITH o,
+     reduce(s = 1.0, x IN relationships(p) | s * x.shares_lo / 100.0) * 100 AS chain_lo,
+     reduce(s = 1.0, x IN relationships(p) | s * x.shares_hi / 100.0) * 100 AS chain_hi
+WITH o, count(*) AS chains, sum(chain_lo) AS raw_lo, sum(chain_hi) AS raw_hi
+RETURN coalesce(o.key, o.number) AS owner_id,
+       o.name AS owner_name,
+       labels(o)[0] AS owner_type,
+       chains,
+       CASE WHEN raw_lo > 100 THEN 100.0 ELSE raw_lo END AS eff_lo,
+       CASE WHEN raw_hi > 100 THEN 100.0 ELSE raw_hi END AS eff_hi
+ORDER BY eff_hi DESC, owner_id
+--- threshold_25 (0.2 ms)
+MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
+WHERE NOT EXISTS { (o)<-[:OWNS]-() }

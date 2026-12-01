@@ -1,0 +1,26 @@
+seed: 887
+fill_edges_target: 150000
+frozen_set_companies_requested: 494
+listed_parties_in_full_store (OFAC and UK, Company and Person): 285
+flagged_companies_in_full_store: 23420
+example_companies_forced_in: 5
+listed_descendant_hops: 6
+owner_closure: every owner of every selected company, at any depth
+selected_nodes seeds_with_all_owners: 27292
+selected_nodes after_fill: 222518
+nodes Company: 159638
+nodes Flag: 26
+nodes Person: 72009
+nodes Sanctioned: 173
+nodes UKDesignated: 85
+relationships CONTROLS: 14543
+relationships HAS_FLAG: 23594
+relationships LISTED_AS: 226
+relationships OWNS: 154004
+relationships UK_LISTED_AS: 107
+companies_with_a_flag: 23420
+companies_exact_id_listed (OFAC): 46
+companies_uk_designated_match: 55
+frozen_set_companies_present: 494
+linkmap-web.rl bytes: 15974400
+linkmap-web.json.gz bytes: 6495775

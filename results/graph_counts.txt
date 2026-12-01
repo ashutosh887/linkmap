@@ -1,0 +1,18 @@
+parts: 33
+max_companies: none
+nodes Company: 1011214
+nodes Flag: 26
+nodes Person: 327872
+nodes Sanctioned: 17717
+nodes UKDesignated: 5764
+nodes Company external=true: 288408
+relationships CONTROLS: 175439
+relationships HAS_FLAG: 23594
+relationships LISTED_AS: 226
+relationships OWNS: 1028575
+relationships UK_LISTED_AS: 107
+chain Person-OWNS->Company-OWNS->Company sample: ['Mr Stuart William Piccaver', '00492990', '14555944', '75', '100', '75', '100']
+chain paths: 465724
+nodes Company with null name: 201955
+linkmap_new.rl bytes: 86585344
+rebuild seconds: 93

@@ -1,0 +1,11 @@
+data/raw/
+data/work/
+__pycache__/
+*.pyc
+.env
+web/node_modules/
+web/dist/
+web/public/relate/
+data/spike/
+.vercel
+.env*

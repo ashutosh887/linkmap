@@ -1,0 +1,10 @@
+database: linkmap.rl, read-only, index company_name FULLTEXT on Company.name (standard-folding)
+search: scripts/search.py logic, queries/search_company.cypher, AND query then OR fallback, 5 process runs per term
+search_ms is the sum of relate execute timings for the statements run; wall_ms includes process start and store open
+'kentstone properties': rows 1, matched query 'kentstone AND properties', search_ms median 1630 (min 1477, max 1751), wall_ms median 6278
+'selvic shipping': rows 1, matched query 'selvic AND shipping', search_ms median 1514 (min 1362, max 1819), wall_ms median 6142
+'Müller cafe': rows 10, matched query 'Müller OR cafe', search_ms median 3206 (min 3094, max 3468), wall_ms median 12787
+'kala limited': rows 7, matched query 'kala AND limited', search_ms median 1577 (min 1536, max 1825), wall_ms median 6347
+'zzqxv unmatched': rows 0, matched query None, search_ms median 3225 (min 2870, max 3405), wall_ms median 12613
+end to end, search.py 'selvic shipping' --pick 1 (search plus memo.py): exit 0, 17395 ms wall
+search.py first output line: Ownership memo for company 01295372 (depth cap 4)
