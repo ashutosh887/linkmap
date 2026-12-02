@@ -31,7 +31,7 @@ for (const width of [390, 1280]) {
     filename: download.suggestedFilename() === `linkmap-memo-${number}.md`,
     sha: text.includes(storeInfo.sha256),
     date: text.includes('Snapshot date: 2026-12-01'),
-    command: text.includes("relate --database './web/public/linkmap-web.rl' --read-only --mode envelope"),
+    command: text.includes("relate --database './linkmap.rl' --read-only --mode envelope"),
     notLegal: text.includes('Not legal advice.'),
     noCourt: !/court-ready/i.test(text),
     visible: box && box.width > 0 && box.x >= 0 && box.x + box.width <= width,

@@ -1,11 +1,9 @@
 {
-  "label": "subset store (capped, the file the web page opens)",
-  "path": "./web/public/linkmap-web.rl",
-  "sha256": "a611bf689477162f692d3ba20687a1e4c9fd73fdba2f01b784cec6f7b0dc7ea8",
-  "bytes": 15974400,
+  "label": "full store",
+  "path": "./linkmap.rl",
+  "sha256": "c1e7dca7873ad23bb8708cc9e3a02fab3b3eb78b3b6bcd250be0d2d92ba78e54",
+  "bytes": 86577152,
   "snapshot_date": "2026-12-01",
-  "subset": true,
-  "note": "This is the subset store. For the full store run `python3 scripts/store_info.py --database linkmap.rl` and use `./linkmap.rl` as the database in the command below.",
-  "companies_in_subset": 159638,
-  "companies_in_full_store": 1011214
+  "subset": false,
+  "note": "This is the full store."
 }

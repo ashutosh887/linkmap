@@ -7,3 +7,5 @@ web/dist
 !package*.json
 !queries
 !queries/*.cypher
+web/public/linkmap-web.rl
+web/public/linkmap-web.json.gz

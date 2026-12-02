@@ -1,0 +1,28 @@
+live https://trylinkmap.vercel.app, headless Chromium on a home connection
+base: https://trylinkmap.vercel.app/
+page errors: 0
+engine load (wasm instantiate), ms: 1902
+cold: navigation to first memo on screen, ms: 4053 (page script clock 3976)
+cold: first shard, wire bytes 357461, json bytes 1391486
+memos opened: 387 (301 needed a shard fetch, 86 reused a cached shard)
+shard fetch ms over uncached opens: median 369, p95 857, max 23302
+warm: pull a closure from a cached shard (extract + import), ms: median 2.9
+memo query time in WASM, ms: median 7.0, p95 10.7, max 14.4
+open to memo data (pull, import and all queries), ms wall: median 163, p95 920, max 23380
+shard wire bytes: min 81573, median 365481, max 391565
+nodes pulled per memo: min 1, median 4, max 10
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 883 ms
+search 'tesco': 25 hits of 98, 1 name chunk(s), 636 ms
+search 'willett hotel': 0 hits of 0, 1 name chunk(s), 521 ms
+search 'saderat': 0 hits of 0, 1 name chunk(s), 763 ms
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 3 ms
+search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 306 ms
+search 'ab': 0 hits of None, None name chunk(s), 6 ms
+
+option A spike (Vercel Python function, relate-db 1.5.0, linkmap.rl in the bundle):
+local: opening linkmap.rl read-only takes 3.0 s and peaks at 2,635,055,104 bytes resident (macOS maximum resident set size)
+local: closure query for one company, warm: 4 to 10 ms, 348 to 1,123 byte JSON
+Vercel Hobby: 3 of 3 requests to /api/subgraph?number=12838116 failed after 14.8 to 16.7 s with "instance was killed because it ran out of available memory"
+decision: option B, static shards (planning/DECISIONS.md)
+
+note on the live run above: the largest shard fetch (23.3 s) is a stalled request that the page aborted after 6 s and retried; curl fetches of the same shard take 0.19 to 0.29 s each. Two earlier live runs stalled the same way from this machine, so the page now times out each fetch at 6 s and retries up to 4 times.

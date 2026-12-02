@@ -1,0 +1,7 @@
+companies in linkmap.rl: 1011214
+sampled (seed 887, from all companies): 200, of which 172 have owners
+path: closure shard fetched in the page, imported into the WASM store, the memo statements run there
+compared with scripts/memo.py on linkmap.rl (order of blockers and of paths inside a verdict ignored, because path enumeration order is not defined): owners (id, lo, hi, 25% verdict, chain count, witness k), OFAC row, UK row, register flags, control paths (relationship ids excluded)
+base: https://trylinkmap.vercel.app/
+memos identical, random sample: 200/200
+memos identical, companies with an OFAC or UK verdict (results/sanctions_verdicts.tsv): 187/187

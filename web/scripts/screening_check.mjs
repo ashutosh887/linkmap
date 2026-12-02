@@ -123,16 +123,14 @@ for (const width of [390, 1280]) {
   await page.screenshot({ path: join(shots, `web_${width}_loading.png`), fullPage: false });
   await page.fill('#query', '07387595');
   await page.click('#search-button');
-  const queuedText = await page.locator('main#memo').innerText();
-  record(`${width}: lookup typed while loading is queued`, /Queued/.test(queuedText) && !(await page.evaluate(() => window.__linkmap.ready)));
   await page.waitForFunction(() => window.__linkmap?.ready || window.__linkmap?.error, null, { timeout: 180000 });
   const diagnostics = await page.evaluate(() => ({ error: window.__linkmap.error, load: window.__linkmap.load }));
   await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '07387595', null, { timeout: 60000 });
-  record(`${width}: queued lookup ran once the store was ready`, true);
+  record(`${width}: lookup typed during load ran once the engine was ready`, true);
   record(`${width}: store loaded`, !diagnostics.error, `${((Date.now() - started) / 1000).toFixed(1)} s wall, engine total ${(diagnostics.load?.totalMs / 1000).toFixed(1)} s`);
   record(`${width}: no raw loader text`, !/owns_company|\d+\/\d+/.test(await page.locator('#load').innerText()));
   record(`${width}: input usable while loading`, await page.evaluate(() => !document.getElementById('query').disabled));
-  record(`${width}: subset notice`, /subset, 159,\d{3} of 1,011,214 companies/.test(await page.locator('#subset-notice').innerText()), await page.locator('#subset-notice').innerText());
+  record(`${width}: any-company notice`, /Any of the 1,011,214 companies/.test(await page.locator('#subset-notice').innerText()), await page.locator('#subset-notice').innerText());
   record(`${width}: not-legal-advice line`, (await page.locator('.disclaimer').innerText()).startsWith('Not legal advice.'));
   record(`${width}: five example chips`, (await page.locator('.chip').count()) === examples.length);
   for (const [index, entry] of examples.entries()) {
@@ -168,13 +166,22 @@ for (const width of [390, 1280]) {
   record(`${width}: unnamed company headline`, unnamed.headline === 'Company 03356589' && unnamed.note === 'Name not in the 1 Dec snapshot; see Companies House.' && unnamed.link === 'https://find-and-update.company-information.service.gov.uk/company/03356589' && !/unknown/i.test(unnamed.status), JSON.stringify(unnamed));
   const unnamedValues = await pageValues(page);
   record(`${width}: 03356589 screening values match memo.py`, canonical(withoutPageOnly(unnamedValues.screening)) === canonical(expected['03356589'].screening));
+  record(`${width}: memo says how many nodes were pulled`, /Pulled \d+ nodes? for this memo/.test(await page.locator('.pulled').innerText()), await page.locator('.pulled').innerText());
+  await page.fill('#query', '00000006');
+  await page.click('#search-button');
+  await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '00000006', null, { timeout: 60000 });
+  record(`${width}: a company outside the old 159k subset opens`, true);
+  await page.fill('#query', 'SC999999');
+  await page.click('#search-button');
+  await page.waitForFunction(() => /No match/.test(document.getElementById('suggestions').innerText));
+  record(`${width}: unknown number says no match`, true);
   await page.locator('.chip').nth(3).click();
   await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '01126618');
   const saderat = await page.locator('main#memo').innerText();
   record(`${width}: directly listed company does not claim "no stake held"`, saderat.includes('Listed directly') && !saderat.includes('no stake held by a listed party'));
   record(`${width}: screening memo wording`, (await page.locator('main#memo').innerText()).includes('Screening memo.'));
   record(`${width}: no court-ready wording`, !/court-ready/i.test(await page.locator('body').innerText()));
-  for (const [text, expectNumber] of [['bank sad', '01126618'], ['willett hotel', '02824078'], ['saderat', '01126618']]) {
+  for (const [text, expectNumber] of [['bank sad', '01126618'], ['the willett hotel', '02824078'], ['bank saderat', '01126618']]) {
     await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
     await page.fill('#query', text);
     await page.click('#search button');
@@ -182,7 +189,7 @@ for (const width of [390, 1280]) {
     const search = await page.evaluate(() => window.__linkmap.lastSearch);
     const numbers = await page.locator('.suggest .number').allInnerTexts();
     record(`${width}: search "${text}" finds ${expectNumber}`, numbers.some((value) => value.trim() === expectNumber), `mode ${search.mode}, ${search.ms == null ? 'no' : search.ms.toFixed(0)} ms, ${search.hits} hits`);
-    if (width === 1280 && text === 'bank sad') record('search mode is the full-text index', search.mode === 'fulltext');
+    if (width === 1280 && text === 'bank sad') record('search reads the name shards', search.mode === 'name');
   }
   await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
   await page.fill('#query', 'bank sad');

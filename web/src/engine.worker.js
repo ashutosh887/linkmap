@@ -1,9 +1,9 @@
+import { extractClosure, indexShard, hasOwners, shardFile, shardPosition, TABLE_NAMES } from './closure.js';
+
 const engineUrl = (file) => new URL(`../relate/${file}`, self.location.href).href;
 const BATCH = 5000;
-const FETCH_SHARE = 0.2;
 const OWN_FIELDS = 'shares_lo: r[2], shares_hi: r[3], voting_lo: r[4], voting_hi: r[5], appoints: r[6], influence: r[7], notified_on: r[8]';
 const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], candidates: r[5], alias_only: r[6], exact_id: r[7]';
-const FULLTEXT_STATEMENT = "CREATE FULLTEXT INDEX company_name IF NOT EXISTS FOR (c:Company) ON EACH [c.name] OPTIONS {indexConfig: {`fulltext.analyzer`: 'standard-folding'}}";
 
 const NODE_STATEMENTS = [
   ['companies', 'UNWIND $rows AS r CREATE (:Company {number: r[0], name: r[1], external: r[2], status: r[3]})'],
@@ -11,15 +11,6 @@ const NODE_STATEMENTS = [
   ['sanctioned', 'UNWIND $rows AS r CREATE (:Sanctioned {sdn_id: r[0], name: r[1], type: r[2], programs: r[3]})'],
   ['ukdesignated', 'UNWIND $rows AS r CREATE (:UKDesignated {id: r[0], uk_id: r[1], name: r[2], type: r[3], regime: r[4], designation_source: r[5], sanctions_imposed: r[6]})'],
   ['flags', 'UNWIND $rows AS r CREATE (:Flag {id: r[0], type: r[1], category: r[2], description: r[3]})'],
-];
-
-const INDEX_STATEMENTS = [
-  'CREATE INDEX FOR (c:Company) ON (c.number)',
-  'CREATE INDEX FOR (p:Person) ON (p.key)',
-  'CREATE INDEX FOR (s:Sanctioned) ON (s.sdn_id)',
-  'CREATE INDEX FOR (u:UKDesignated) ON (u.id)',
-  'CREATE INDEX FOR (f:Flag) ON (f.id)',
-  FULLTEXT_STATEMENT,
 ];
 
 const relationshipStatement = (type, from, fromProperty, to, toProperty, fields) =>
@@ -41,8 +32,12 @@ let relate;
 let isWasmTrap = () => false;
 let db;
 let wasmMemory;
+let manifest;
+const shardCache = new Map();
+const SHARD_CACHE_LIMIT = 3;
 
 const send = (message) => self.postMessage(message);
+const shardUrl = (name) => new URL(`../shards/${name}`, self.location.href).href;
 
 async function loadEngine() {
   const [engine, trap] = await Promise.all([import(/* @vite-ignore */ engineUrl('relate.js')), import(/* @vite-ignore */ engineUrl('trap.js'))]);
@@ -58,94 +53,132 @@ const execute = (statement, params) => {
   return envelope;
 };
 
-async function fetchPayload(url, id) {
-  const started = performance.now();
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`fetch ${url}: ${response.status}`);
-  const compressed = url.endsWith('.gz');
-  const expectedBytes = Number(response.headers.get('content-length')) || 0;
-  let receivedBytes = 0;
-  const counted = response.body.pipeThrough(new TransformStream({
-    transform(chunk, controller) {
-      receivedBytes += chunk.byteLength;
-      if (expectedBytes) send({ id, progress: { fraction: FETCH_SHARE * Math.min(receivedBytes / expectedBytes, 1) } });
-      controller.enqueue(chunk);
-    },
-  }));
-  const stream = compressed ? counted.pipeThrough(new DecompressionStream('gzip')) : counted;
-  const text = await new Response(stream).text();
-  const fetchMs = performance.now() - started;
-  const parseStarted = performance.now();
-  const payload = JSON.parse(text);
-  return { payload, fetchMs, parseMs: performance.now() - parseStarted, jsonBytes: text.length };
+const FETCH_ATTEMPTS = 4;
+const FETCH_TIMEOUT_MS = 6000;
+
+async function fetchBytes(url) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(attempt === 1 ? url : `${url}?retry=${attempt}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!response.ok) throw new Error(`fetch ${url}: ${response.status}`);
+      return new Uint8Array(await response.arrayBuffer());
+    } catch (error) {
+      if (attempt === FETCH_ATTEMPTS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+    }
+  }
 }
 
-function ingest(payload, id) {
-  const tables = [...NODE_STATEMENTS, ...RELATIONSHIP_STATEMENTS].map(([name]) => name);
-  const totalRows = tables.reduce((sum, name) => sum + payload[name].length, 0);
-  let doneRows = 0;
+async function fetchGzipJson(url) {
+  const started = performance.now();
+  const bytes = await fetchBytes(url);
+  const fetchMs = performance.now() - started;
+  const parseStarted = performance.now();
+  const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  const value = JSON.parse(text);
+  return { value, fetchMs, parseMs: performance.now() - parseStarted, wireBytes: bytes.byteLength, jsonBytes: text.length };
+}
+
+async function loadManifest() {
+  if (!manifest) {
+    const response = await fetch(shardUrl('manifest.json'));
+    if (!response.ok) throw new Error(`shard manifest: ${response.status}`);
+    manifest = await response.json();
+  }
+  return manifest;
+}
+
+async function shardFor(number) {
+  const { starts } = await loadManifest();
+  const position = shardPosition(starts, number);
+  const name = shardFile(position);
+  if (shardCache.has(name)) {
+    const cached = shardCache.get(name);
+    shardCache.delete(name);
+    shardCache.set(name, cached);
+    return { ...cached, name, cached: true };
+  }
+  const loaded = await fetchGzipJson(shardUrl(name));
+  const indexStarted = performance.now();
+  const entry = { indexed: indexShard(loaded.value), wireBytes: loaded.wireBytes, jsonBytes: loaded.jsonBytes, fetchMs: loaded.fetchMs, parseMs: loaded.parseMs };
+  entry.indexMs = performance.now() - indexStarted;
+  shardCache.set(name, entry);
+  if (shardCache.size > SHARD_CACHE_LIMIT) shardCache.delete(shardCache.keys().next().value);
+  return { ...entry, name, cached: false };
+}
+
+function ingest(payload) {
   const run = (name, statement) => {
     const rows = payload[name];
-    for (let offset = 0; offset < rows.length; offset += BATCH) {
-      const batch = rows.slice(offset, offset + BATCH);
-      execute(statement, { rows: batch });
-      doneRows += batch.length;
-      send({ id, progress: { fraction: FETCH_SHARE + (1 - FETCH_SHARE) * (doneRows / totalRows) } });
-    }
+    for (let offset = 0; offset < rows.length; offset += BATCH) execute(statement, { rows: rows.slice(offset, offset + BATCH) });
   };
   for (const [name, statement] of NODE_STATEMENTS) run(name, statement);
-  for (const statement of INDEX_STATEMENTS) execute(statement);
   for (const [name, statement] of RELATIONSHIP_STATEMENTS) run(name, statement);
 }
 
 const counts = () => {
-  const nodes = execute('MATCH (n) WHERE NOT n:Meta RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label').rows;
+  const nodes = execute('MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label').rows;
   const relationships = execute('MATCH ()-[r]->() RETURN type(r) AS type, count(*) AS n ORDER BY type').rows;
   return { nodes, relationships };
 };
 
-async function openStore(storage) {
-  if (storage === 'opfs') {
-    try {
-      return { handle: await relate.RelateDb.open('opfs://linkmap'), backing: 'opfs' };
-    } catch (error) {
-      return { handle: new relate.RelateDb(), backing: `memory (opfs unavailable: ${error.message})` };
-    }
-  }
-  return { handle: new relate.RelateDb(), backing: 'memory' };
-}
-
-async function load({ id, url, storage, version: storeVersion }) {
+async function init() {
   const started = performance.now();
   await loadEngine();
   const engineMs = performance.now() - started;
-  const opened = await openStore(storage);
-  db = opened.handle;
-  const stats = { backing: opened.backing, engineMs, cached: false };
-  const version = `${url}#${storeVersion ?? ''}`;
-  const meta = execute('MATCH (m:Meta) RETURN m.version AS version').rows;
-  if (meta.length && meta[0].version === version) {
-    stats.cached = true;
-  } else {
-    if (meta.length || execute('MATCH (n) RETURN count(n) AS n').rows[0].n > 0) db.reset();
-    const fetched = await fetchPayload(url, id);
-    Object.assign(stats, { fetchMs: fetched.fetchMs, parseMs: fetched.parseMs, jsonBytes: fetched.jsonBytes });
-    const importStarted = performance.now();
-    ingest(fetched.payload, id);
-    stats.importMs = performance.now() - importStarted;
-    execute('CREATE (:Meta {version: $version})', { version });
+  db = new relate.RelateDb();
+  const { companies, witness_total_edges: witnessTotalEdges } = await loadManifest();
+  return { engineMs, companies, witnessTotalEdges, totalMs: performance.now() - started };
+}
+
+async function find({ candidates }) {
+  for (const number of candidates) {
+    const shard = await shardFor(number);
+    const row = shard.indexed.companies.get(number);
+    if (row) return { number, name: row[1], has_owners: hasOwners(shard.indexed, number) };
   }
-  stats.totalMs = performance.now() - started;
-  stats.wasmMemoryBytes = wasmMemory.buffer.byteLength;
-  stats.counts = counts();
-  return stats;
+  return null;
+}
+
+async function openCompany({ number }) {
+  const started = performance.now();
+  const shard = await shardFor(number);
+  const extractStarted = performance.now();
+  const payload = extractClosure(shard.indexed, number);
+  if (!payload) return { found: false };
+  const extractMs = performance.now() - extractStarted;
+  const importStarted = performance.now();
+  db.free();
+  db = new relate.RelateDb();
+  ingest(payload);
+  const importMs = performance.now() - importStarted;
+  return {
+    found: true,
+    nodes: payload.nodes,
+    rows: Object.fromEntries(TABLE_NAMES.map((name) => [name, payload[name].length])),
+    shard: shard.name,
+    shardCached: shard.cached,
+    shardWireBytes: shard.wireBytes,
+    shardJsonBytes: shard.jsonBytes,
+    fetchMs: shard.cached ? 0 : shard.fetchMs,
+    parseMs: shard.cached ? 0 : shard.parseMs + shard.indexMs,
+    extractMs,
+    importMs,
+    totalMs: performance.now() - started,
+    counts: counts(),
+    wasmMemoryBytes: wasmMemory.buffer.byteLength,
+  };
 }
 
 self.onmessage = async (event) => {
   const message = event.data;
   try {
-    if (message.op === 'load') {
-      send({ id: message.id, result: await load(message) });
+    if (message.op === 'init') {
+      send({ id: message.id, result: await init() });
+    } else if (message.op === 'find') {
+      send({ id: message.id, result: await find(message) });
+    } else if (message.op === 'open') {
+      send({ id: message.id, result: await openCompany(message) });
     } else if (message.op === 'run') {
       const envelope = execute(message.statement, message.params);
       send({ id: message.id, result: envelope, wasmMemoryBytes: wasmMemory.buffer.byteLength });

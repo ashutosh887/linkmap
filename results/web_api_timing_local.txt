@@ -1,0 +1,20 @@
+local build served from web/dist
+base: http://127.0.0.1:60652/
+page errors: 0
+engine load (wasm instantiate), ms: 20
+cold: navigation to first memo on screen, ms: 164 (page script clock 128)
+cold: first shard, fetch ms 0, parse and index ms 0, wire bytes 357461, json bytes 1391486
+memos opened: 387 (301 needed a shard fetch, 86 reused a cached shard)
+shard fetch ms over uncached opens: median 1, p95 3, max 5
+warm: pull a closure from a cached shard (extract + import), ms: median 1.0
+memo query time in WASM, ms: median 2.8, p95 3.5, max 7.0
+open to memo data (pull, import and all queries), ms wall: median 13, p95 19, max 24
+shard wire bytes: min 81573, median 365481, max 391565
+nodes pulled per memo: min 1, median 4, max 10
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 8 ms
+search 'tesco': 25 hits of 98, 1 name chunk(s), 5 ms
+search 'willett hotel': 0 hits of 0, 1 name chunk(s), 4 ms
+search 'saderat': 0 hits of 0, 1 name chunk(s), 8 ms
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 1 ms
+search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 3 ms
+search 'ab': 0 hits of None, None name chunk(s), 0 ms

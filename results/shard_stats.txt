@@ -1,0 +1,13 @@
+companies: 1011214
+companies_per_shard: 5000
+witness_total_edges: 1204014
+shard_files: 204
+shard_bytes_total: 70669814
+shard_bytes_largest: 391565
+shard_bytes_median: 364705
+name_files: 103
+name_entries: 809259
+name_bytes: 10327463
+name_biggest_file_bytes: 116477
+files_total: 307
+bytes_total: 80997277

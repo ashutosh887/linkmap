@@ -6,12 +6,11 @@ import witness from '../../queries/witness.cypher?raw';
 import ofac50 from '../../queries/ofac_50.cypher?raw';
 import ukOwnedOrControlled from '../../queries/uk_owned_or_controlled.cypher?raw';
 import pscFlags from '../../queries/psc_flags.cypher?raw';
-import searchCompany from '../../queries/search_company.cypher?raw';
 import graphEdges from '../queries/graph_edges.cypher?raw';
-import findCompany from '../queries/find_company.cypher?raw';
 import listedParty from '../queries/listed_party.cypher?raw';
 import ukListedParty from '../queries/uk_listed_party.cypher?raw';
-import { run } from './engine.js';
+import { run, findCompany } from './engine.js';
+import { searchNames } from './names.js';
 
 const DEPTH_PATTERN = /\*1\.\.\d+/;
 export const DEPTH = 4;
@@ -30,6 +29,9 @@ export const STATEMENTS = {
   graph_edges: withDepth(graphEdges),
 };
 
+const WITNESS_COUNT_BLOCK = /CALL \{.*?\}\s*(?=MATCH p)/s;
+const RUN_STATEMENTS = { witness: STATEMENTS.witness.replace(WITNESS_COUNT_BLOCK, 'WITH $total AS n\n') };
+
 export const SOURCES = {
   effective_ownership: 'queries/effective_ownership.cypher',
   threshold_25: 'queries/threshold_25.cypher',
@@ -47,41 +49,25 @@ export const normaliseNumber = (text) => {
   return /^\d+$/.test(value) ? value.padStart(8, '0') : value;
 };
 
-const FULLTEXT_SLOW_MS = 1500;
-let fulltextUsable = true;
-
-const fulltextQuery = (text) => {
-  const tokens = text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
-  return tokens.length ? `${tokens.slice(0, -1).join(' ')} ${tokens.at(-1)}*`.trim() : '';
+export const numberCandidates = (text) => {
+  const raw = text.trim().toUpperCase();
+  const padded = normaliseNumber(text);
+  return padded === raw ? [raw] : [padded, raw];
 };
 
 export async function search(text) {
   const trimmed = text.trim();
-  const query = normaliseNumber(trimmed);
-  if (/^[A-Z0-9]{6,8}$/.test(query)) {
-    const byNumber = (await run(findCompany.trim(), { query })).rows;
-    if (byNumber.length) return { rows: byNumber, mode: 'number' };
-  }
   const started = performance.now();
-  if (fulltextUsable) {
-    try {
-      const q = fulltextQuery(trimmed);
-      const rows = q ? (await run(searchCompany.trim(), { q })).rows : [];
-      const elapsed = performance.now() - started;
-      if (elapsed > FULLTEXT_SLOW_MS) fulltextUsable = false;
-      if (rows.length) return { rows, mode: 'fulltext', ms: elapsed };
-    } catch {
-      fulltextUsable = false;
-    }
-  }
-  const rows = (await run(findCompany.trim(), { query: trimmed })).rows;
-  return { rows, mode: 'contains', ms: performance.now() - started };
+  const found = await findCompany(numberCandidates(trimmed));
+  if (found) return { rows: [found], mode: 'number', ms: performance.now() - started };
+  const { rows, tooShort, ms, total, chunks } = await searchNames(trimmed);
+  return { rows, mode: 'name', tooShort, ms: ms ?? performance.now() - started, total, chunks };
 }
 
-export async function buildMemo(number) {
+export async function buildMemo(number, witnessTotalEdges) {
   const names = Object.keys(STATEMENTS);
   const envelopes = {};
-  for (const name of names) envelopes[name] = await run(STATEMENTS[name], { number });
+  for (const name of names) envelopes[name] = await run(RUN_STATEMENTS[name] ?? STATEMENTS[name], name === 'witness' ? { number, total: witnessTotalEdges } : { number });
   const rows = (name) => envelopes[name].rows;
   const verdicts = new Map(rows('threshold_25').map((row) => [row.owner_id, row]));
   const witnesses = new Map(rows('witness').map((row) => [row.owner_id, row]));

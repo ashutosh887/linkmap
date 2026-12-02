@@ -1,0 +1,108 @@
+export const OWNER_HOPS = 6;
+
+export const TABLE_NAMES = [
+  'companies', 'persons', 'sanctioned', 'ukdesignated', 'flags',
+  'owns_person', 'owns_company', 'controls_person', 'controls_company',
+  'listed_person', 'listed_company', 'uk_listed_person', 'uk_listed_company', 'has_flag',
+];
+
+const LISTING_TABLES = [
+  ['listed_company', 'companies', 'sanctioned'],
+  ['listed_person', 'persons', 'sanctioned'],
+  ['uk_listed_company', 'companies', 'ukdesignated'],
+  ['uk_listed_person', 'persons', 'ukdesignated'],
+];
+
+const byFirst = (rows) => new Map(rows.map((row) => [row[0], row]));
+
+export function indexShard(shard) {
+  const incoming = new Map();
+  for (const table of ['owns_company', 'owns_person']) {
+    for (const row of shard[table]) {
+      if (!incoming.has(row[1])) incoming.set(row[1], []);
+      incoming.get(row[1]).push([table, row]);
+    }
+  }
+  return {
+    shard,
+    incoming,
+    companies: byFirst(shard.companies),
+    persons: byFirst(shard.persons),
+    sanctioned: byFirst(shard.sanctioned),
+    ukdesignated: byFirst(shard.ukdesignated),
+    flags: byFirst(shard.flags),
+  };
+}
+
+export const hasOwners = (indexed, number) => indexed.incoming.has(number);
+
+export function extractClosure(indexed, number) {
+  const payload = Object.fromEntries(TABLE_NAMES.map((name) => [name, []]));
+  if (!indexed.companies.has(number)) return null;
+  const companies = new Set([number]);
+  const persons = new Set();
+  const seen = new Set([number]);
+  let frontier = [number];
+  for (let hop = 0; hop < OWNER_HOPS && frontier.length; hop += 1) {
+    const following = [];
+    for (const target of frontier) {
+      for (const [table, row] of indexed.incoming.get(target) ?? []) {
+        payload[table].push(row);
+        if (table === 'owns_company') {
+          companies.add(row[0]);
+          if (!seen.has(row[0])) {
+            seen.add(row[0]);
+            following.push(row[0]);
+          }
+        } else {
+          persons.add(row[0]);
+        }
+      }
+    }
+    frontier = following;
+  }
+  for (const table of ['controls_company', 'controls_person']) {
+    for (const row of indexed.shard[table]) {
+      if (row[1] !== number) continue;
+      payload[table].push(row);
+      (table === 'controls_company' ? companies : persons).add(row[0]);
+    }
+  }
+  const sanctioned = new Set();
+  const ukdesignated = new Set();
+  for (const [table, nodeKind, listKind] of LISTING_TABLES) {
+    const scope = nodeKind === 'companies' ? companies : persons;
+    for (const row of indexed.shard[table]) {
+      if (!scope.has(row[0])) continue;
+      payload[table].push(row);
+      (listKind === 'sanctioned' ? sanctioned : ukdesignated).add(row[1]);
+    }
+  }
+  const flagIds = new Set();
+  for (const row of indexed.shard.has_flag) {
+    if (row[0] !== number) continue;
+    payload.has_flag.push(row);
+    flagIds.add(row[1]);
+  }
+  const pick = (map, ids) => [...ids].map((id) => map.get(id)).filter(Boolean);
+  payload.companies = pick(indexed.companies, companies);
+  payload.persons = pick(indexed.persons, persons);
+  payload.sanctioned = pick(indexed.sanctioned, sanctioned);
+  payload.ukdesignated = pick(indexed.ukdesignated, ukdesignated);
+  payload.flags = pick(indexed.flags, flagIds);
+  payload.nodes = payload.companies.length + payload.persons.length + payload.sanctioned.length + payload.ukdesignated.length + payload.flags.length;
+  return payload;
+}
+
+export const shardPosition = (starts, number) => {
+  let low = 0;
+  let high = starts.length - 1;
+  while (low < high) {
+    const middle = (low + high + 1) >> 1;
+    if (starts[middle] <= number) low = middle;
+    else high = middle - 1;
+  }
+  return low;
+};
+
+export const shardFile = (position) => `${String(position).padStart(4, '0')}.json.gz`;

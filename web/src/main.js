@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
-import { loadStore } from './engine.js';
+import { initEngine, openCompany as pullCompany } from './engine.js';
 import { buildMemo, search, normaliseNumber, STATEMENTS, SOURCES, DEPTH } from './memo.js';
 import { buildMarkdown, loadStoreInfo } from './memo_markdown.js';
 import { drawGraph } from './graph.js';
@@ -12,9 +12,6 @@ import { ofacView, ukView, describeOfac, describeUk, flagLine, flagValues, OFAC_
 import { el, band, pct } from './dom.js';
 
 const params = new URLSearchParams(location.search);
-const dataUrl = params.get('data') ?? new URL('linkmap-web.json.gz', document.baseURI).href;
-const storage = params.get('store') === 'memory' ? 'memory' : 'opfs';
-const storeFileUrl = new URL('linkmap-web.rl', document.baseURI).href;
 
 const form = document.getElementById('search');
 const input = document.getElementById('query');
@@ -26,7 +23,7 @@ const progress = document.getElementById('progress');
 const progressFill = document.getElementById('progress-fill');
 const loadText = document.getElementById('load-text');
 const provenance = document.getElementById('provenance');
-const diagnostics = { storage, dataUrl };
+const diagnostics = {};
 window.__linkmap = diagnostics;
 
 const formatCount = (value) => Number(value).toLocaleString('en-GB');
@@ -41,22 +38,19 @@ function setProgress(fraction) {
   progress.setAttribute('aria-valuenow', String(percent));
 }
 
-function renderProvenance(stats) {
-  const counts = Object.fromEntries(stats.counts.nodes.map((row) => [row.label, row.n]));
-  const links = Object.fromEntries(stats.counts.relationships.map((row) => [row.type, row.n]));
-  const loadNote = stats.cached
-    ? `opened from this browser's OPFS copy in ${(stats.totalMs / 1000).toFixed(1)} s`
-    : `loaded in ${(stats.totalMs / 1000).toFixed(1)} s (${stats.backing})`;
+function renderProvenance(stats, info) {
   document.getElementById('provenance-body').replaceChildren(
     el('p', {},
       el('strong', {}, 'Live. '),
-      `Every number on the page is computed in this browser by the Relate WebAssembly engine, from a store of ${formatCount(counts.Company)} companies, ${formatCount(counts.Person)} people, ${formatCount(links.OWNS)} OWNS and ${formatCount(links.CONTROLS)} CONTROLS relationships; ${loadNote}. The Cypher behind each figure is shown under the memo. No server, no keys, no LLM.`),
+      `Every number on the page is computed in this browser by the Relate WebAssembly engine. Opening a company pulls its upstream ownership closure (owners at any depth up to 6 hops, their sanctions links, the company's flags) from a static shard of the register, loads it into a fresh in-browser store and runs the Cypher shown under the memo. The register has ${formatCount(stats.companies)} companies. The Cypher behind each figure is shown under the memo. No server, no keys, no LLM.`),
     el('p', {},
       el('strong', {}, 'Recorded. '),
       'Ownership and register flags come from the Companies House PSC snapshot of 2026-12-01. Sanctions come from the OFAC SDN list (downloaded 1 Dec 2026) and the UK Sanctions List. A company is matched to a list entry by its registration number where the entry carries one, otherwise by name; people are matched by name only and are leads, never identities. The matching is done at build time and is not recomputed here. ',
-      'This page holds a capped subset of the full register: ',
-      el('a', { href: storeFileUrl }, 'linkmap-web.rl'),
-      ' (committed, the same file the CLI and MCP open). The browser build cannot open a .rl file, so the page loads rows exported from it by scripts/export_web_data.py.'));
+      'The shards are written from the full store ',
+      el('code', {}, info.path),
+      ' (committed, sha256 ',
+      el('code', {}, info.sha256.slice(0, 12)),
+      ') by scripts/build_shards.py, and the memo is checked against the command line on 200 random companies in results/web_api_parity.txt.'));
   provenance.hidden = false;
 }
 
@@ -219,7 +213,8 @@ function renderMemo(memo, selection, { reveal = false } = {}) {
     el('header', { class: 'memo-head' },
       el('h2', { class: 'company' }, title, el('span', { class: 'number' }, memo.number)),
       named ? null : el('p', { class: 'note unnamed' }, 'Name not in the 1 Dec snapshot; ', el('a', { href: registerUrl }, 'see Companies House'), '.'),
-      el('p', { class: 'status-line' }, `Screening memo. ${companyStatus}${confirmed} owner${confirmed === 1 ? '' : 's'} confirmed at 25% or more, ${possible} possible. Computed in ${memo.totalMs.toFixed(0)} ms, depth cap ${DEPTH} hops.`)),
+      el('p', { class: 'status-line' }, `Screening memo. ${companyStatus}${confirmed} owner${confirmed === 1 ? '' : 's'} confirmed at 25% or more, ${possible} possible. Computed in ${memo.totalMs.toFixed(0)} ms, depth cap ${DEPTH} hops.`),
+      memo.pulled ? el('p', { class: 'note pulled' }, `Pulled ${formatCount(memo.pulled.nodes)} node${memo.pulled.nodes === 1 ? '' : 's'} for this memo (${(memo.pulled.shardWireBytes / 1024).toFixed(0)} KB shard${memo.pulled.shardCached ? ', already in this tab' : ''}, ${memo.pulled.totalMs.toFixed(0)} ms).`) : null),
     rulingSection(memo),
     el('section', { class: 'block graph-block' }, el('h3', {}, 'Ownership graph'),
       el('p', { class: 'note' }, 'Percentages are the stake along each link. Select an owner to trace the chains behind its share.'),
@@ -257,19 +252,24 @@ function queuedNotice(text) {
 async function openCompany(number) {
   const request = ++latestRequest;
   suggestions.replaceChildren();
-  if (!diagnostics.ready) queuedNotice(`Queued: ${number} will run as soon as the graph has loaded.`);
+  if (!diagnostics.ready) queuedNotice(`Queued: ${number} will run as soon as the engine has loaded.`);
   await whenReady;
   if (request !== latestRequest) return;
-  queuedNotice(`Computing the memo for ${number}.`);
+  queuedNotice(`Pulling the ownership closure for ${number}.`);
   const started = performance.now();
-  const memo = await buildMemo(number);
+  const pulled = await pullCompany(number);
   if (request !== latestRequest) return;
-  diagnostics.lastMemoMs = performance.now() - started;
-  diagnostics.lastMemoQueryMs = memo.totalMs;
-  if (!memo.company) {
+  if (!pulled.found) {
     queuedNotice(`No company ${number} in this store.`);
     return;
   }
+  const memo = await buildMemo(number, diagnostics.witnessTotalEdges);
+  if (request !== latestRequest) return;
+  memo.pulled = pulled;
+  diagnostics.lastMemoMs = performance.now() - started;
+  diagnostics.lastMemoQueryMs = memo.totalMs;
+  diagnostics.lastPulled = pulled;
+  diagnostics.firstMemoMs ??= performance.now();
   const first = memo.owners.find((owner) => owner.verdict === 'confirmed') ?? memo.owners[0];
   renderMemo(memo, first?.ownerId ?? null, { reveal: true });
   history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(params), company: number })}`);
@@ -283,18 +283,18 @@ async function lookup(text) {
   const request = ++latestRequest;
   if (!diagnostics.ready) {
     suggestions.replaceChildren();
-    queuedNotice(`Queued: "${trimmed}" will run as soon as the graph has loaded.`);
+    queuedNotice(`Queued: "${trimmed}" will run as soon as the engine has loaded.`);
   }
   await whenReady;
   if (request !== latestRequest) return;
-  const { rows, mode, ms } = await search(trimmed);
+  const { rows, mode, ms, tooShort } = await search(trimmed);
   if (request !== latestRequest) return;
   diagnostics.lastSearch = { mode, ms, hits: rows.length };
   const exact = rows.find((row) => row.number === normaliseNumber(trimmed));
   if (exact) return openCompany(exact.number);
   memoRoot.replaceChildren();
   if (rows.length === 0) {
-    suggestions.replaceChildren(el('p', { class: 'note' }, 'No match in this subset.'));
+    suggestions.replaceChildren(el('p', { class: 'note' }, tooShort ? 'Type at least 3 letters of the company name, or the full company number.' : 'No match. Name search matches the start of a company name, or a company number.'));
     return;
   }
   suggestions.replaceChildren(
@@ -327,25 +327,46 @@ function renderExamples() {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+async function memoSummary(number) {
+  const pulled = await pullCompany(number);
+  if (!pulled.found) return { number, found: false };
+  const memo = await buildMemo(number, diagnostics.witnessTotalEdges);
+  return {
+    number,
+    found: true,
+    pulled,
+    queryMs: memo.totalMs,
+    owners: memo.owners.map((owner) => ({ id: owner.ownerId, lo: owner.lo, hi: owner.hi, verdict: owner.verdict, chains: owner.chains.length, witnessK: owner.witnessK })),
+    ofac: memo.ofac,
+    uk: memo.uk,
+    flags: memo.flags,
+    controls: memo.controls.map(({ rel_id: _, ...control }) => control),
+  };
+}
+
 async function start() {
   renderExamples();
   const info = await loadStoreInfo();
-  document.getElementById('subset-notice').textContent =
-    `This page runs a subset, ${formatCount(info.companies_in_subset)} of ${formatCount(info.companies_in_full_store)} companies; any company works through the CLI and MCP.`;
-  loadText.textContent = `Loading ${formatCount(info.companies_in_subset)} companies into your browser. First visit takes about 8 s, repeat visits about 3 s.`;
-  const stats = await loadStore(dataUrl, storage, (message) => setProgress(message.fraction), info.sha256);
+  loadText.textContent = 'Loading the Relate engine (WebAssembly) into your browser.';
+  setProgress(0.1);
+  const stats = await initEngine();
   diagnostics.load = stats;
+  diagnostics.witnessTotalEdges = stats.witnessTotalEdges;
+  document.getElementById('subset-notice').textContent =
+    `Any of the ${formatCount(stats.companies)} companies in the register opens here. Search by company number, or by the start of a company name.`;
   setProgress(1);
-  renderProvenance(stats);
-  const owns = stats.counts.relationships.find((row) => row.type === 'OWNS')?.n ?? 0;
-  loadText.textContent = `Ready. ${formatCount(info.companies_in_subset)} companies and ${formatCount(owns)} ownership links are in this browser, loaded in ${(stats.totalMs / 1000).toFixed(1)} s.`;
+  renderProvenance(stats, info);
+  loadText.textContent = `Ready. The engine loaded in ${(stats.totalMs / 1000).toFixed(1)} s. Opening a company pulls only its own ownership closure.`;
   loadBox.classList.add('done');
+  diagnostics.memoFor = memoSummary;
+  diagnostics.searchFor = search;
   diagnostics.ready = true;
   resolveReady();
   const company = params.get('company');
   if (company && !latestRequest) {
     input.value = company;
-    await openCompany(normaliseNumber(company));
+    const found = await search(company);
+    await openCompany(found.rows[0]?.number ?? normaliseNumber(company));
   }
 }
 

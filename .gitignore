@@ -9,3 +9,5 @@ web/public/relate/
 data/spike/
 .vercel
 .env*
+web/public/shards/
+web/public/names/
