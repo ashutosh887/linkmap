@@ -10,7 +10,7 @@ const repo = join(web, '..');
 const companyCount = JSON.parse(readFileSync(join(web, 'public', 'shards', 'manifest.json'), 'utf8')).companies.toLocaleString('en-US');
 const remote = process.argv[2] || undefined;
 const shots = process.argv[3] ?? join(repo, 'submission');
-const examples = JSON.parse(readFileSync(join(web, 'src', 'examples.json'), 'utf8'));
+const examples = JSON.parse(readFileSync(join(web, 'src', 'data', 'examples.json'), 'utf8'));
 const results = [];
 const record = (name, ok, detail = '') => {
   results.push({ name, ok });
@@ -117,11 +117,11 @@ const pageValues = (page) => page.evaluate(() => {
   };
   const flagItems = [...document.querySelectorAll('ul.flags > li')];
   return {
-    screening: { ofac: regime(document.querySelector('.regime.ofac')), uk: regime(document.querySelector('.regime.uk')) },
+    screening: { ofac: regime(document.querySelector('[data-testid="regime-ofac"]')), uk: regime(document.querySelector('[data-testid="regime-uk"]')) },
     flags: flagItems.map((item) => JSON.parse(item.dataset.values)),
     designation: [...document.querySelectorAll('ul.designated > li')].map((item) => JSON.parse(item.dataset.values)),
     flagTextShowsDescription: flagItems.every((item) => item.textContent.toLowerCase().includes(JSON.parse(item.dataset.values).description.toLowerCase().replace(/\.$/, ''))),
-    memoText: document.getElementById('memo').innerText,
+    memoText: (document.getElementById('memo')?.innerText ?? ''),
   };
 });
 
@@ -145,7 +145,7 @@ for (const width of [390, 1280]) {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const started = Date.now();
-  await page.goto(`${base}?store=memory`);
+  await page.goto(`${base}screen`);
   await page.waitForSelector('#load-text');
   await page.screenshot({ path: join(shots, `web_${width}_loading.png`), fullPage: false });
   await page.fill('#query', '07387595');
@@ -155,11 +155,11 @@ for (const width of [390, 1280]) {
   await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '07387595', null, { timeout: 60000 });
   record(`${width}: lookup typed during load ran once the engine was ready`, true);
   record(`${width}: store loaded`, !diagnostics.error, `${((Date.now() - started) / 1000).toFixed(1)} s wall, engine total ${(diagnostics.load?.totalMs / 1000).toFixed(1)} s`);
-  record(`${width}: no raw loader text`, !/owns_company|\d+\/\d+/.test(await page.locator('#load').innerText()));
+  record(`${width}: no raw loader text`, !/owns_company|\d+\/\d+/.test(await page.locator('#load-text').innerText()));
   record(`${width}: input usable while loading`, await page.evaluate(() => !document.getElementById('query').disabled));
-  record(`${width}: any-company notice`, (await page.locator('#subset-notice').innerText()).includes(`Any of the ${companyCount} companies`), await page.locator('#subset-notice').innerText());
-  record(`${width}: not-legal-advice line`, (await page.locator('.disclaimer').innerText()).startsWith('Not legal advice.'));
-  record(`${width}: five example chips`, (await page.locator('.chip').count()) === examples.length);
+  record(`${width}: any-company notice`, (await page.locator('#subset-notice').textContent()).includes(`Any of the ${companyCount} companies`), await page.locator('#subset-notice').textContent());
+  record(`${width}: not-legal-advice line`, (await page.locator('footer').innerText()).includes('Not legal advice. A lead list for a compliance analyst, every line re-runnable.'));
+  record(`${width}: every example chip shown`, (await page.locator('.chip').count()) === examples.length);
   for (const [index, entry] of examples.entries()) {
     await page.locator('.chip').nth(index).click();
     await page.waitForFunction((number) => document.querySelector('h2.company .number')?.textContent.trim() === number, entry.number, { timeout: 60000 });
@@ -203,37 +203,38 @@ for (const width of [390, 1280]) {
   record(`${width}: a company outside the old 159k subset opens`, true);
   await page.fill('#query', 'SC999999');
   await page.click('#search-button');
-  await page.waitForFunction(() => /No match/.test(document.getElementById('suggestions').innerText));
+  await page.waitForFunction(() => /No match/.test((document.getElementById('suggestions')?.innerText ?? '')));
   record(`${width}: unknown number says no match`, true);
   await page.locator('.chip').nth(3).click();
   await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '01126618');
-  const saderat = await page.locator('main#memo').innerText();
+  const saderat = await page.locator('#memo').innerText();
   record(`${width}: directly listed company does not claim "no stake held"`, saderat.includes('Listed directly') && !saderat.includes('no stake held by a listed party'));
-  record(`${width}: screening memo wording`, (await page.locator('main#memo').innerText()).includes('Screening memo.'));
+  record(`${width}: screening memo wording`, (await page.locator('#memo').innerText()).includes('Screening memo.'));
   record(`${width}: no court-ready wording`, !/court-ready/i.test(await page.locator('body').innerText()));
-  await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
+  await page.fill('#query', '');
   await page.fill('#query', 'saderat');
   await page.click('#search-button');
-  await page.waitForFunction(() => /No match for "saderat"/.test(document.getElementById('suggestions').innerText));
+  await page.waitForFunction(() => /No match for "saderat"/.test((document.getElementById('suggestions')?.innerText ?? '')));
   record(`${width}: empty search explains prefix matching`, /start of a company name or its number\. Try "bank saderat"/.test(await page.locator('#suggestions').innerText()));
   await page.screenshot({ path: join(shots, `web_${width}_search_empty.png`), fullPage: false });
   await page.locator('#suggestions .action').click();
-  await page.waitForFunction(() => /any word in the name/.test(document.getElementById('suggestions').innerText), null, { timeout: 120000 });
+  await page.waitForFunction(() => /any word in the name/.test((document.getElementById('suggestions')?.innerText ?? '')), null, { timeout: 120000 });
   const everyWord = await page.locator('.suggest .number').allInnerTexts();
   record(`${width}: search every word finds "saderat"`, everyWord.some((value) => value.trim() === '01126618'), `${everyWord.length} hits`);
   for (const [text, expectNumber] of [['bank sad', '01126618'], ['the willett hotel', '02824078'], ['bank saderat', '01126618']]) {
-    await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
+    await page.fill('#query', '');
     await page.fill('#query', text);
-    await page.click('#search button');
-    await page.waitForSelector('.suggest button');
+    await page.evaluate(() => { window.__linkmap.lastSearch = null; });
+    await page.click('#search-button');
+    await page.waitForFunction(() => window.__linkmap.lastSearch && document.querySelector('[data-testid="suggestion"]'));
     const search = await page.evaluate(() => window.__linkmap.lastSearch);
     const numbers = await page.locator('.suggest .number').allInnerTexts();
     record(`${width}: search "${text}" finds ${expectNumber}`, numbers.some((value) => value.trim() === expectNumber), `mode ${search.mode}, ${search.ms == null ? 'no' : search.ms.toFixed(0)} ms, ${search.hits} hits`);
     if (width === 1280 && text === 'bank sad') record('search reads the name shards', search.mode === 'name');
   }
-  await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
+  await page.fill('#query', '');
   await page.fill('#query', 'bank sad');
-  await page.click('#search button');
+  await page.click('#search-button');
   await page.waitForFunction(() => document.querySelector('.suggest-head')?.textContent.includes('"bank sad"'));
   await page.screenshot({ path: join(shots, `web_${width}_search.png`), fullPage: false });
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), (async () => {
@@ -246,19 +247,19 @@ for (const width of [390, 1280]) {
   const downloaded = readFileSync(await download.path(), 'utf8');
   record(`${width}: downloaded memo carries all eight statements`, ['uk_owned_or_controlled', 'psc_flags', 'ofac_50'].every((name) => downloaded.includes(`### ${name}`)));
   record(`${width}: no page errors`, errors.length === 0, errors.join('; '));
-  await page.goto(`${base}?company=SC999999`);
-  await page.waitForFunction(() => /No company numbered SC999999/.test(document.getElementById('memo').innerText), null, { timeout: 120000 });
+  await page.goto(`${base}screen?company=SC999999`);
+  await page.waitForFunction(() => /No company numbered SC999999/.test((document.getElementById('memo')?.innerText ?? '')), null, { timeout: 120000 });
   record(`${width}: unknown company number shows its own state`, true);
   await page.screenshot({ path: join(shots, `web_${width}_unknown.png`), fullPage: false });
   await page.context().route(/\/shards\/\d{4}\.json\.gz/, (route) => route.abort());
   await page.fill('#query', '00000006');
   await page.click('#search-button');
-  await page.waitForFunction(() => /Could not reach the register data/.test(document.getElementById('memo').innerText), null, { timeout: 90000 });
+  await page.waitForFunction(() => /Could not reach the register data/.test((document.getElementById('memo')?.innerText ?? '')), null, { timeout: 90000 });
   record(`${width}: network failure shows an error with Try again`, (await page.locator('#memo .action').innerText()) === 'Try again');
   await page.screenshot({ path: join(shots, `web_${width}_network_error.png`), fullPage: false });
   await page.close();
   const idle = await browser.newPage({ viewport: { width, height: 900 } });
-  await idle.goto(`${base}?store=memory`);
+  await idle.goto(`${base}screen`);
   await idle.waitForFunction(() => window.__linkmap?.ready || window.__linkmap?.error, null, { timeout: 180000 });
   await idle.screenshot({ path: join(shots, `web_${width}_idle.png`), fullPage: true });
   await idle.close();

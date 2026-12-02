@@ -1,42 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>LinkMap: who owns this company</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta name="theme-color" content="#0b2d30" />
+    <title>LinkMap</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LinkMap" />
+    <meta property="og:image" content="https://trylinkmap.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://trylinkmap.vercel.app/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LinkMap for language models" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <style>.prerender{max-width:72ch;margin:0 auto;padding:1.5rem;font-family:system-ui,sans-serif;color:#14262a;line-height:1.55}.prerender nav a{margin-right:1rem}.prerender footer{margin-top:200vh}</style>
   </head>
   <body>
-    <a class="skip" href="#memo">Skip to the memo</a>
-    <header class="bar">
-      <span class="wordmark">LinkMap</span>
-      <span class="doc-kind">Screening memo</span>
-    </header>
-    <section class="hero">
-      <h1>Who owns this company, and is it sanctioned?</h1>
-      <form id="search" autocomplete="off" role="search">
-        <label class="visually-hidden" for="query">Company number or name</label>
-        <input id="query" type="search" placeholder="Company number or name" />
-        <button type="submit" id="search-button">Screen</button>
-      </form>
-      <p class="examples-lead" id="examples-lead">Or start from an example</p>
-      <div id="examples" class="examples" role="group" aria-labelledby="examples-lead"></div>
-      <div class="load" id="load">
-        <div class="bar-track" id="progress" role="progressbar" aria-label="Loading the graph" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="progress-fill"></div></div>
-        <p class="load-text" id="load-text" role="status">Loading the graph into your browser.</p>
-      </div>
-    </section>
-    <div id="suggestions" aria-live="polite"></div>
-    <main id="memo" tabindex="-1"></main>
-    <footer class="foot">
-      <p id="subset-notice">Any company in the register opens here. Search by company number, or by the start of a company name.</p>
-      <p class="disclaimer">Not legal advice. A lead list for a compliance analyst, every line re-runnable.</p>
-      <details class="provenance" id="provenance" hidden>
-        <summary>Where the numbers come from</summary>
-        <div id="provenance-body"></div>
-      </details>
-    </footer>
-    <script type="module" src="/src/main.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

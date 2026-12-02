@@ -1,0 +1,141 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Plugin } from 'vite';
+import { content } from '../src/content';
+import { ORIGIN, ROUTES, type RouteMeta } from '../src/lib/routes';
+
+const escape = (text: string | number) =>
+  String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+const repoFile = (path: string) => `${content.site.repoUrl}/blob/main/${path}`;
+const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
+const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: content.faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+};
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'LinkMap',
+  url: ORIGIN,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any modern browser',
+  description: ROUTES.home.description,
+  isAccessibleForFree: true,
+  license: `${content.site.repoUrl}/blob/main/LICENSE`,
+  codeRepository: content.site.repoUrl,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+};
+
+const datasetLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'LinkMap ownership and sanctions graph (linkmap.rl)',
+  description: `${content.storeFacts.note} UK People with Significant Control register, BasicCompanyData, the OFAC SDN list and the UK Sanctions List, as of ${content.storeFacts.snapshot}.`,
+  url: `${ORIGIN}/how-it-works`,
+  isBasedOn: content.dataSources.map((source) => source.url),
+  temporalCoverage: content.storeFacts.snapshot,
+  encodingFormat: 'application/x-relate',
+  distribution: { '@type': 'DataDownload', contentUrl: `${content.site.repoUrl}/blob/main/linkmap.rl`, encodingFormat: 'Relate single-file store' },
+};
+
+const bodies: Record<keyof typeof ROUTES, () => string> = {
+  home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p>
+<h2>Why a register page is not enough</h2>${list(content.problems.map((problem) => `<strong>${escape(problem.title)}</strong>. ${escape(problem.body)} ${escape(problem.number.value)}: ${escape(problem.number.label)}. Source: <a href="${repoFile(problem.source.file)}">${escape(problem.source.file)}</a>`))}
+<h2>What the memo tells you</h2>${list(content.features.map((feature) => `<strong>${escape(feature.title)}</strong>. ${escape(feature.body)}`))}
+<h2>Six real companies</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}. ${escape(example.story)}`))}`,
+  screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC and UK tests. The page needs JavaScript and WebAssembly.</p>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}`,
+  howItWorks: () => `<h1>How LinkMap works</h1>${content.howItWorks.map((section) => `<h2>${escape(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}`).join('')}
+<h2>How it uses Relate</h2>${list(content.relateUsage.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.why)} <code>${escape(surface.code)}</code>`))}
+<h2>What the graph holds</h2>${list(content.schemaCounts.map((row) => `${escape(row.name)} (${row.kind}): ${row.count.toLocaleString('en-GB')}. ${escape(row.description)}`))}
+<h2>Questions</h2>${content.faq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
+  results: () => `<h1>Results</h1><p>Every number comes from a script in the repository, with its output under results/.</p>${list(content.results.map((result) => `<strong>${escape(result.value)}</strong> ${escape(result.label)}. ${escape(result.detail)} Script <a href="${repoFile(result.source.script)}">${escape(result.source.script)}</a>, output <a href="${repoFile(result.source.file)}">${escape(result.source.file)}</a>`))}
+<h2>Limits</h2>${list(content.limits.map((limit) => `<strong>${escape(limit.title)}</strong>. ${escape(limit.body)}`))}`,
+};
+
+const ldFor: Record<keyof typeof ROUTES, object[]> = {
+  home: [appLd, datasetLd],
+  screen: [appLd],
+  howItWorks: [datasetLd, faqLd],
+  results: [datasetLd],
+};
+
+function page(template: string, key: keyof typeof ROUTES): string {
+  const route: RouteMeta = ROUTES[key];
+  const url = `${ORIGIN}${route.path}`;
+  const head = [
+    `<title>${escape(route.title)}</title>`,
+    `<meta name="description" content="${escape(route.description)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:title" content="${escape(route.title)}" />`,
+    `<meta property="og:description" content="${escape(route.description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta name="twitter:title" content="${escape(route.title)}" />`,
+    `<meta name="twitter:description" content="${escape(route.description)}" />`,
+    ...ldFor[key].map((data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`),
+  ].join('\n    ');
+  return template
+    .replace(/<title>.*?<\/title>/s, head)
+    .replace('<div id="root"></div>', `<div id="root"><div class="prerender">${nav}<main>${bodies[key]()}</main>${footer}</div></div>`);
+}
+
+function llmsText(): string {
+  const lines = [
+    '# LinkMap',
+    '',
+    `> ${ROUTES.home.description}`,
+    '',
+    content.site.disclaimer,
+    '',
+    '## Pages',
+    ...Object.values(ROUTES).map((route) => `- [${route.title}](${ORIGIN}${route.path}): ${route.description}`),
+    `- [Source code and the store linkmap.rl](${content.site.repoUrl})`,
+    '',
+    '## Example companies',
+    ...content.examples.map((example) => `- [${example.name} (${example.number})](${ORIGIN}/screen/${example.number}): ${example.chip}. ${example.story}`),
+    '',
+    '## Measured results',
+    ...content.results.map((result) => `- ${result.value}: ${result.label}. ${result.detail} (script ${result.source.script}, output ${result.source.file})`),
+    '',
+    '## How it uses Relate',
+    ...content.relateUsage.map((surface) => `- ${surface.title}: ${surface.why}`),
+    '',
+    '## Questions',
+    ...content.faq.flatMap((item) => [`### ${item.question}`, item.answer, '']),
+    '## Data sources',
+    ...content.dataSources.map((source) => `- [${source.name}](${source.url}), ${source.publisher}, snapshot ${source.snapshot}, ${source.licence}`),
+    '',
+  ];
+  return lines.join('\n');
+}
+
+export function prerender(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'linkmap-prerender',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      const template = readFileSync(join(outDir, 'index.html'), 'utf8');
+      for (const key of Object.keys(ROUTES) as (keyof typeof ROUTES)[]) {
+        const route = ROUTES[key];
+        const dir = route.path === '/' ? outDir : join(outDir, route.path.slice(1));
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'index.html'), page(template, key));
+      }
+      writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
+        ...Object.values(ROUTES).map((route) => route.path),
+        ...content.examples.map((example) => `/screen/${example.number}`),
+      ].map((path) => `  <url><loc>${ORIGIN}${path}</loc><lastmod>2026-12-02</lastmod></url>`).join('\n')}\n</urlset>\n`);
+      writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /shards/\nDisallow: /names/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+      writeFileSync(join(outDir, 'llms.txt'), llmsText());
+    },
+  };
+}

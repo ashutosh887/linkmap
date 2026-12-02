@@ -9,15 +9,16 @@ const storeInfo = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const number = process.argv[2] ?? '07387595';
 const outFile = process.argv[3] ?? `/tmp/web_memo_${number}.md`;
-const server = await serve([['/', join(web, 'dist')]]);
-const base = `http://127.0.0.1:${server.address().port}/`;
+const live = process.env.LINKMAP_URL;
+const server = live ? null : await serve([['/', join(web, 'dist')]]);
+const base = live ?? `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 let failed = false;
 for (const width of [390, 1280]) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, acceptDownloads: true });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${base}?store=memory&company=${number}`);
+  await page.goto(`${base}screen/${number}`);
   await page.waitForFunction(() => window.__linkmap?.ready || window.__linkmap?.error, null, { timeout: 120000 });
   await page.waitForSelector('#download-memo');
   const box = await page.locator('#download-memo').boundingBox();
@@ -44,5 +45,5 @@ for (const width of [390, 1280]) {
   await page.close();
 }
 await browser.close();
-server.close();
+server?.close();
 process.exit(failed ? 1 : 0);

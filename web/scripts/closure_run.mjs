@@ -15,7 +15,7 @@ const errors = [];
 page.on('pageerror', (error) => errors.push(error.message));
 
 const navigated = Date.now();
-await page.goto(`${base}?company=${numbers[0]}`);
+await page.goto(`${base}screen/${numbers[0]}`);
 await page.waitForFunction(() => window.__linkmap?.firstMemoMs || window.__linkmap?.error, null, { timeout: 120000 });
 const first = await page.evaluate(() => ({ error: window.__linkmap.error, firstMemoMs: window.__linkmap.firstMemoMs, load: window.__linkmap.load, pulled: window.__linkmap.lastPulled, wallMs: 0 }));
 first.wallMs = Date.now() - navigated;

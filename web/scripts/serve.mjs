@@ -4,7 +4,7 @@ import { extname, join, normalize } from 'node:path';
 
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
-  '.wasm': 'application/wasm', '.json': 'application/json', '.gz': 'application/gzip', '.rl': 'application/octet-stream',
+  '.wasm': 'application/wasm', '.json': 'application/json', '.gz': 'application/gzip', '.rl': 'application/octet-stream', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain', '.xml': 'application/xml', '.woff2': 'font/woff2',
 };
 
 export function serve(mounts, port = 0) {
@@ -18,6 +18,13 @@ export function serve(mounts, port = 0) {
       if (!existsSync(file)) continue;
       response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size });
       createReadStream(file).pipe(response);
+      return;
+    }
+    const spa = mounts.find(([prefix]) => prefix === '/');
+    const fallback = spa && !extname(pathname) ? join(spa[1], 'index.html') : null;
+    if (fallback && existsSync(fallback)) {
+      response.writeHead(200, { 'content-type': 'text/html', 'content-length': statSync(fallback).size });
+      createReadStream(fallback).pipe(response);
       return;
     }
     response.writeHead(404).end('not found');

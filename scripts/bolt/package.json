@@ -1,0 +1,7 @@
+{
+  "name": "linkmap-bolt-check",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node bolt_check.mjs" },
+  "dependencies": { "neo4j-driver": "^6.3.2" }
+}

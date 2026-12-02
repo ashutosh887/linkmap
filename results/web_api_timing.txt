@@ -1,4 +1,4 @@
-https://trylinkmap.vercel.app
+live https://trylinkmap.vercel.app
 base: https://trylinkmap.vercel.app/
 page errors: 0
 engine load (wasm instantiate), ms: 1902

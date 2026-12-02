@@ -1,0 +1,3 @@
+Lighthouse (local npx lighthouse, mobile emulation, simulated throttling) against https://trylinkmap.vercel.app, 2 Dec 2026
+/ {'performance': 98, 'accessibility': 100, 'best-practices': 100, 'seo': 100} FCP 0.9 s LCP 2.3 s CLS 0.001 TBT 0 ms
+/screen/01544410 {'performance': 97, 'accessibility': 100, 'best-practices': 100, 'seo': 100} FCP 0.9 s LCP 2.6 s CLS 0 TBT 0 ms
