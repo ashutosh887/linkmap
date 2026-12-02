@@ -1,4 +1,4 @@
-export const OWNER_HOPS = 6;
+export const OWNER_HOPS = 7;
 
 export const TABLE_NAMES = [
   'companies', 'persons', 'sanctioned', 'ukdesignated', 'flags',
@@ -67,7 +67,7 @@ export function extractClosure(indexed, number) {
   }
   for (const table of ['controls_company', 'controls_person']) {
     for (const row of indexed.shard[table]) {
-      if (row[1] !== number) continue;
+      if (!companies.has(row[1])) continue;
       payload[table].push(row);
       (table === 'controls_company' ? companies : persons).add(row[0]);
     }
@@ -84,7 +84,7 @@ export function extractClosure(indexed, number) {
   }
   const flagIds = new Set();
   for (const row of indexed.shard.has_flag) {
-    if (row[0] !== number) continue;
+    if (!companies.has(row[0])) continue;
     payload.has_flag.push(row);
     flagIds.add(row[1]);
   }

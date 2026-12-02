@@ -64,6 +64,47 @@ export interface ControlRow {
   rel_id: string;
 }
 
+export interface IncompleteRow {
+  owner_id: string;
+  owner_name: string | null;
+  external: boolean | null;
+  beyond_cap: boolean;
+  flag_types: string[];
+  controlled: boolean;
+  chains: number;
+  hops: number;
+}
+
+export interface IncompleteBranch {
+  ownerId: string;
+  ownerName: string | null;
+  external: boolean;
+  beyondCap: boolean;
+  flagTypes: string[];
+  controlled: boolean;
+  chains: number;
+  hops: number;
+}
+
+export type RootGap = 'no_record' | 'control_only' | 'owner_unknown_statement';
+
+export interface IncompleteView {
+  branches: IncompleteBranch[];
+  rootGap: RootGap | null;
+  rootFlagTypes: string[];
+}
+
+export interface OneAwayRow {
+  party_id: string;
+  party_name: string | null;
+  party_kind: 'Person' | 'Company';
+  lo_pct: number;
+}
+
+export interface OneAwayParty extends OneAwayRow {
+  what_if_rank: number | null;
+}
+
 export interface WitnessRow {
   owner_id: string;
   k: number;
@@ -181,6 +222,8 @@ export interface Memo {
   number: string;
   company: CompanyRecord | undefined;
   owners: Owner[];
+  incomplete: IncompleteView;
+  oneAway: OneAwayParty[];
   controls: ControlRow[];
   ofac: OfacRow | null;
   uk: UkRow | null;

@@ -1,4 +1,5 @@
 import { pullCompany } from '@/engine/client';
+import { incompleteCount } from '@/engine/incomplete';
 import { buildMemo } from '@/engine/memo';
 import { ensureEngine } from '@/engine/store';
 import { ofacView, ukView } from '@/engine/verdicts';
@@ -25,6 +26,7 @@ export interface PortfolioRow {
   flags: number;
   flagTypes: string[];
   loops: number;
+  incomplete: boolean;
   owners: number;
   shard: string;
   ms: number;
@@ -109,7 +111,7 @@ export async function groupByShard(numbers: string[]): Promise<string[]> {
 
 const missing = (number: string, ms: number): PortfolioRow => ({
   number, found: false, name: null, ofac: 'none', ofacLo: null, ofacHi: null, ofacDirect: false,
-  uk: 'none', ukDirect: false, listedOfac: false, listedUk: false, flags: 0, flagTypes: [], loops: 0, owners: 0, shard: '', ms,
+  uk: 'none', ukDirect: false, listedOfac: false, listedUk: false, flags: 0, flagTypes: [], loops: 0, incomplete: false, owners: 0, shard: '', ms,
 });
 
 export async function screenOne(number: string, witnessTotalEdges: number) {
@@ -134,6 +136,7 @@ export async function screenOne(number: string, witnessTotalEdges: number) {
     flags: memo.flags.length,
     flagTypes: memo.flags.map((flag) => flag.type),
     loops: memo.loops.length,
+    incomplete: incompleteCount(memo.incomplete) > 0,
     owners: memo.owners.length,
     shard: pulled.shard,
     ms: performance.now() - started,

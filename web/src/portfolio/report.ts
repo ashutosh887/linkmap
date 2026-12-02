@@ -3,17 +3,41 @@ import { site } from '@/content';
 import type { StoreInfo } from '@/engine/types';
 import type { PortfolioProgress, PortfolioRow } from './screenPortfolio';
 
-export type RiskLevel = 'hit' | 'review' | 'clear' | 'missing';
+export type RiskLevel = 'hit' | 'review' | 'incomplete' | 'clear' | 'missing';
 
 export const riskOf = (row: PortfolioRow): RiskLevel => {
   if (!row.found) return 'missing';
   if (row.ofac === 'blocked' || row.uk === 'owned or controlled' || row.listedOfac || row.listedUk) return 'hit';
   if (row.ofac === 'possibly blocked' || row.uk === 'possibly owned' || row.flags > 0 || row.loops > 0) return 'review';
+  if (row.incomplete) return 'incomplete';
   return 'clear';
 };
 
-export const RISK_ORDER: RiskLevel[] = ['hit', 'review', 'clear', 'missing'];
-export const RISK_WORDS: Record<RiskLevel, string> = { hit: 'Sanctions hit', review: 'To review', clear: 'Clear', missing: 'Not found' };
+export const RISK_ORDER: RiskLevel[] = ['hit', 'review', 'incomplete', 'clear', 'missing'];
+export const RISK_WORDS: Record<RiskLevel, string> = { hit: 'Sanctions hit', review: 'To review', incomplete: 'No hit found, incomplete', clear: 'Clear', missing: 'Not found' };
+
+export interface PortfolioSummary {
+  total: number;
+  risk: Record<RiskLevel, number>;
+  ofacBlocked: number;
+  ofacPossible: number;
+  ukOwned: number;
+  ukPossible: number;
+  incomplete: number;
+}
+
+export const summarise = (rows: PortfolioRow[]): PortfolioSummary => {
+  const summary: PortfolioSummary = { total: rows.length, risk: { hit: 0, review: 0, incomplete: 0, clear: 0, missing: 0 }, ofacBlocked: 0, ofacPossible: 0, ukOwned: 0, ukPossible: 0, incomplete: 0 };
+  for (const row of rows) {
+    summary.risk[riskOf(row)] += 1;
+    if (row.ofac === 'blocked') summary.ofacBlocked += 1;
+    if (row.ofac === 'possibly blocked') summary.ofacPossible += 1;
+    if (row.uk === 'owned or controlled') summary.ukOwned += 1;
+    if (row.uk === 'possibly owned') summary.ukPossible += 1;
+    if (row.incomplete) summary.incomplete += 1;
+  }
+  return summary;
+};
 
 export const ofacText = (row: PortfolioRow) => {
   if (!row.found) return '';
@@ -46,7 +70,8 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
     '',
     info ? `Store: ${info.label}, snapshot ${info.snapshot_date}, sha256 ${info.sha256}.` : '',
     '',
-    `Companies screened: ${rows.length}. Sanctions hits: ${count('hit')}. To review: ${count('review')}. Clear: ${count('clear')}. Not found: ${count('missing')}.`,
+    `Companies screened: ${rows.length}. Sanctions hits: ${count('hit')}. To review: ${count('review')}. No hit found, incomplete: ${count('incomplete')}. Clear: ${count('clear')}. Not found: ${count('missing')}.`,
+    `INCOMPLETE companies (all rows with the label, including those listed above under hits or review): ${rows.filter((row) => row.incomplete).length}. For these the ownership record stops or is unknown, so no hit found does not cover the owners behind. Clear means no hit, no flag, no loop and no INCOMPLETE label, which is not a guarantee that every owner was found.`,
     `Run time: ${(progress.ms / 1000).toFixed(1)} s; shard downloads: ${progress.shardFetches} for ${progress.shards} shards.`,
     '',
     'OFAC: the 50 Percent Rule, listed parties\' stakes added together through chains of up to 6 hops; blocked at 50% or more for certain, possibly blocked when the upper band reaches 50%.',
@@ -66,10 +91,10 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
 }
 
 export function buildPortfolioCsv(progress: PortfolioProgress): string {
-  const header = ['number', 'name', 'found', 'result', 'ofac_verdict', 'ofac_lo_pct', 'ofac_hi_pct', 'ofac_listed_directly', 'uk_verdict', 'uk_designated_directly', 'flags', 'flag_types', 'loops', 'memo_url'];
+  const header = ['number', 'name', 'found', 'result', 'ofac_verdict', 'ofac_lo_pct', 'ofac_hi_pct', 'ofac_listed_directly', 'uk_verdict', 'uk_designated_directly', 'flags', 'flag_types', 'loops', 'incomplete', 'memo_url'];
   const rows = sortForReport(progress.rows).map((row) => [
     row.number, row.name, row.found, RISK_WORDS[riskOf(row)], row.found ? row.ofac : '', row.ofacLo?.toFixed(2) ?? '', row.ofacHi?.toFixed(2) ?? '',
-    row.listedOfac, row.found ? row.uk : '', row.listedUk, row.flags, [...new Set(row.flagTypes)].join('; '), row.loops,
+    row.listedOfac, row.found ? row.uk : '', row.listedUk, row.flags, [...new Set(row.flagTypes)].join('; '), row.loops, row.incomplete,
     row.found ? `${ORIGIN}/screen/${row.number}` : '',
   ].map(csvCell).join(','));
   return `${[header.join(','), ...rows].join('\n')}\n`;

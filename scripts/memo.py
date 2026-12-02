@@ -13,10 +13,16 @@ from store_info import store_info
 ROOT = Path(__file__).resolve().parent.parent
 QUERY_DIR = ROOT / "queries"
 RELATE = Path.home() / ".local" / "bin" / "relate"
-QUERY_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness"]
-SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date"]
+QUERY_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness", "incomplete_branches"]
+SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date", "one_designation_away"]
 DEPTH_PATTERN = re.compile(r"\*1\.\.\d+")
+FIXED_DEPTH_STATEMENTS = {"incomplete_branches"}
+INCOMPLETE_DEPTH = 6
+STATEMENTS = json.loads((ROOT / "web" / "src" / "data" / "register_statements.json").read_text())
+NO_OWNER_STATEMENTS = set(STATEMENTS["noOwnerOrExempt"])
+OWNER_UNKNOWN_STATEMENTS = set(STATEMENTS["ownerUnknown"])
 WITNESS_COUNT_BLOCK = re.compile(r"CALL \{.*?\}\s*(?=MATCH p)", re.DOTALL)
+WHAT_IF_DATA = ROOT / "web" / "src" / "data" / "what_if.json"
 LOOPS_QUERY = ROOT / "web" / "queries" / "ownership_loops.cypher"
 EDGE_COUNT_STATEMENT = "MATCH ()-[r:OWNS|CONTROLS]->() RETURN count(r) AS n"
 _edge_count_cache = {}
@@ -24,7 +30,8 @@ _edge_count_cache = {}
 
 def load_query(name, depth):
     text = (QUERY_DIR / f"{name}.cypher").read_text().strip()
-    text = DEPTH_PATTERN.sub(f"*1..{depth}", text)
+    if name not in FIXED_DEPTH_STATEMENTS:
+        text = DEPTH_PATTERN.sub(f"*1..{depth}", text)
     if name == "witness":
         text = WITNESS_COUNT_BLOCK.sub("WITH $total AS n\n", text)
     return text
@@ -56,6 +63,108 @@ def run_statements(database, statements, number, total):
     if completed.returncode != 0:
         raise RuntimeError(completed.stdout + completed.stderr)
     return [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+
+
+def incomplete_view(branch_rows, has_owners, flag_types, has_controls):
+    branches = [
+        {"owner_id": row["owner_id"], "owner_name": row["owner_name"], "external": bool(row["external"]),
+         "beyond_cap": bool(row["beyond_cap"]), "flag_types": sorted(row["flag_types"] or []), "controlled": bool(row["controlled"]),
+         "chains": row["chains"], "hops": row["hops"]}
+        for row in branch_rows
+    ]
+    unknown = sorted({kind for kind in flag_types if kind in OWNER_UNKNOWN_STATEMENTS})
+    explained = any(kind in NO_OWNER_STATEMENTS for kind in flag_types)
+    if unknown:
+        gap = "owner_unknown_statement"
+    elif not has_owners and not branches and not explained:
+        gap = "control_only" if has_controls else "no_record"
+    else:
+        gap = None
+    return {"branches": branches, "root_gap": gap, "root_flag_types": unknown}
+
+
+def incomplete_count(incomplete):
+    return len(incomplete["branches"]) + (1 if incomplete["root_gap"] else 0)
+
+
+def plural(count, word):
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def statement_words(kinds):
+    return ", ".join(kind.replace("-", " ") for kind in kinds)
+
+
+def incomplete_root_line(incomplete):
+    gap = incomplete["root_gap"]
+    if gap == "no_record":
+        return "this company: no owner is recorded and the register carries no statement about why"
+    if gap == "control_only":
+        return "this company: no ownership stake is recorded, only a control record (see control paths), so its owners are not known"
+    return f"this company: the register says its owner is unknown or unconfirmed ({statement_words(incomplete['root_flag_types'])})"
+
+
+def incomplete_branch_reason(branch):
+    if branch["beyond_cap"]:
+        return f"the chain continues past the {INCOMPLETE_DEPTH}-hop screening limit, so the owners above it were not screened"
+    if branch["external"]:
+        return "outside the UK register data (foreign or unresolved)"
+    unknown = [kind for kind in branch["flag_types"] if kind in OWNER_UNKNOWN_STATEMENTS]
+    if unknown:
+        return f"the register says its owner is unknown or unconfirmed ({statement_words(unknown)})"
+    if branch["flag_types"]:
+        return f"the register states {statement_words(branch['flag_types'])}, and names no owner above it"
+    if branch["controlled"]:
+        return "no ownership stake is recorded above it, only a control record"
+    return "no PSC record held for it"
+
+
+def incomplete_headline(incomplete):
+    count = incomplete_count(incomplete)
+    return f"INCOMPLETE: the screen stops at {plural(count, 'point')} where ownership is missing or unknown. A verdict of not blocked does not cover what sits behind"
+
+
+INCOMPLETE_ABSENT_NOTE = "No INCOMPLETE label does not mean the ownership record is complete. It means the screen found no missing or unknown owner within its limits."
+
+
+def incomplete_lines(incomplete):
+    if not incomplete_count(incomplete):
+        return []
+    lines = [incomplete_headline(incomplete)]
+    if incomplete["root_gap"]:
+        lines.append(f"    {incomplete_root_line(incomplete)}")
+    for branch in incomplete["branches"]:
+        lines.append(f"    {branch['owner_name'] or branch['owner_id']} ({branch['owner_id']}): {incomplete_branch_reason(branch)}; {plural(branch['chains'], 'chain')}, nearest at {plural(branch['hops'], 'hop')}")
+    return lines
+
+
+def what_if_ranks():
+    rows = json.loads(WHAT_IF_DATA.read_text())["rows"]
+    return {row["memo"]: row["rank"] for row in rows if row["memo"]}
+
+
+def one_away_view(rows, blocked):
+    if blocked:
+        return []
+    ranks = what_if_ranks()
+    return [
+        {"party_id": row["party_id"], "party_name": row["party_name"], "party_kind": row["party_kind"], "lo_pct": row["lo_pct"],
+         "what_if_rank": ranks.get(row["party_id"]) if row["party_kind"] == "Company" else None}
+        for row in rows
+    ]
+
+
+def one_away_lines(parties):
+    if not parties:
+        return []
+    lines = [
+        "One designation away (leads to review, not findings): a single new designation of one of these parties could put this company at a confirmed 50% or more under the OFAC rule. What-if page: /what-if",
+        "    A lower bound: it lists at most 5 parties, skips ownership links that publish no percentage band, does not add the new party's stake to stakes already held by listed parties, and multiplies stakes along the chain, which is not OFAC's link-by-link test. Not being listed here does not mean no single designation could reach this company.",
+    ]
+    for party in parties:
+        rank = f"; rank {party['what_if_rank']} on /what-if" if party["what_if_rank"] else ""
+        lines.append(f"    {party['party_name'] or party['party_id']} ({party['party_kind']}, {party['party_id']}): {format_pct(party['lo_pct'])}% lower bound{rank}")
+    return lines
 
 
 def build_memo(database, number, depth):
@@ -105,9 +214,14 @@ def build_memo(database, number, depth):
                 for chain in chains_by_owner.get(owner_id, [])
             ],
         })
+    psc_flags = extra["psc_flags"]["rows"]
+    one_away = one_away_view(extra["one_designation_away"]["rows"], bool(ofac and ofac["verdict"] == "blocked"))
+    incomplete = incomplete_view(results["incomplete_branches"], bool(owners), [flag["type"] for flag in psc_flags], bool(results["control_paths"]))
     return {
         "company_number": number,
         "depth_cap": depth,
+        "incomplete": incomplete,
+        "one_designation_away": one_away,
         "owners": owners,
         "control_paths": results["control_paths"],
         "psc_flags": extra["psc_flags"]["rows"],
@@ -131,6 +245,8 @@ def format_pct(value):
 
 def render_text(memo):
     lines = [f"Ownership memo for company {memo['company_number']} (depth cap {memo['depth_cap']})", ""]
+    lines.extend(incomplete_lines(memo["incomplete"]) or [INCOMPLETE_ABSENT_NOTE])
+    lines.append("")
     if not memo["owners"]:
         lines.append("No ultimate owners found in the store.")
     for owner in memo["owners"]:
@@ -190,6 +306,10 @@ def render_text(memo):
     lines.append("")
     lines.append("Sanctions screening (one graph, two regimes; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):")
     lines.append(sanctions_verdicts.render(memo["sanctions"]["ofac"], memo["sanctions"]["uk"]))
+    one_away = one_away_lines(memo["one_designation_away"])
+    if one_away:
+        lines.append("")
+        lines.extend(one_away)
     lines.append("")
     lines.append("Cypher used:")
     for name, statement in memo["cypher"].items():
@@ -207,8 +327,8 @@ def render_text(memo):
     return "\n".join(lines)
 
 
-WEB_SOURCE = ROOT / "web" / "src"
-MARKDOWN_STATEMENTS = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness", "ofac_50",
+WEB_SOURCE = ROOT / "web" / "src" / "engine"
+MARKDOWN_STATEMENTS = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness", "incomplete_branches", "ofac_50",
                        "uk_owned_or_controlled", "psc_flags"]
 DEPTH_FREE_STATEMENTS = {"control_paths", "ofac_50", "uk_owned_or_controlled", "psc_flags"}
 
@@ -223,7 +343,7 @@ def shell_quote(text):
 
 def markdown_statement(name, depth):
     text = (QUERY_DIR / f"{name}.cypher").read_text().strip()
-    return text if name in DEPTH_FREE_STATEMENTS else DEPTH_PATTERN.sub(f"*1..{depth}", text, count=1)
+    return text if name in DEPTH_FREE_STATEMENTS or name in FIXED_DEPTH_STATEMENTS else DEPTH_PATTERN.sub(f"*1..{depth}", text, count=1)
 
 
 def render_markdown(database, number, depth):

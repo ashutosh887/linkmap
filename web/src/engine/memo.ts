@@ -1,5 +1,7 @@
 import effectiveOwnership from '../../../queries/effective_ownership.cypher?raw';
 import threshold25 from '../../../queries/threshold_25.cypher?raw';
+import incompleteBranches from '../../../queries/incomplete_branches.cypher?raw';
+import oneDesignationAway from '../../../queries/one_designation_away.cypher?raw';
 import ownershipChains from '../../../queries/ownership_chains.cypher?raw';
 import controlPaths from '../../../queries/control_paths.cypher?raw';
 import witness from '../../../queries/witness.cypher?raw';
@@ -12,9 +14,11 @@ import listedParty from '../../queries/listed_party.cypher?raw';
 import ukListedParty from '../../queries/uk_listed_party.cypher?raw';
 import { OWNERSHIP_LOOPS_SOURCE, OWNERSHIP_LOOPS_STATEMENT, type LoopRow } from '../features/rings';
 import { findCompany, run } from './client';
+import { incompleteView } from './incomplete';
+import { oneAwayView } from './oneAway';
 import { searchNames, searchEveryWord, type NameSearch } from './names';
 import type {
-  ChainRow, CompanyHit, CompanyRecord, ControlRow, DesignationRow, Envelope, FlagRow, GraphEdgeRow, Listing, Memo, OfacRow,
+  ChainRow, CompanyHit, CompanyRecord, ControlRow, DesignationRow, Envelope, FlagRow, GraphEdgeRow, IncompleteRow, Listing, Memo, OfacRow, OneAwayRow,
   OwnerRow, UkRow, VerdictRow, WitnessRow,
 } from './types';
 
@@ -31,10 +35,12 @@ export const STATEMENTS = {
   ownership_chains: withDepth(ownershipChains),
   control_paths: controlPaths.trim(),
   witness: withDepth(witness),
+  incomplete_branches: incompleteBranches.trim(),
   ofac_50: ofac50.trim(),
   uk_owned_or_controlled: ukOwnedOrControlled.trim(),
   psc_flags: pscFlags.trim(),
   owners_on_designation_date: ownersOnDesignationDate.trim(),
+  one_designation_away: oneDesignationAway.trim(),
   ownership_loops: OWNERSHIP_LOOPS_STATEMENT,
   graph_edges: withDepth(graphEdges),
 };
@@ -52,10 +58,12 @@ export const SOURCES: Record<StatementName, string> = {
   ownership_chains: 'queries/ownership_chains.cypher',
   control_paths: 'queries/control_paths.cypher',
   witness: 'queries/witness.cypher',
+  incomplete_branches: 'queries/incomplete_branches.cypher',
   ofac_50: 'queries/ofac_50.cypher',
   uk_owned_or_controlled: 'queries/uk_owned_or_controlled.cypher',
   psc_flags: 'queries/psc_flags.cypher',
   owners_on_designation_date: 'queries/owners_on_designation_date.cypher',
+  one_designation_away: 'queries/one_designation_away.cypher',
   ownership_loops: OWNERSHIP_LOOPS_SOURCE,
   graph_edges: 'web/queries/graph_edges.cypher (drawing only)',
 };
@@ -125,18 +133,22 @@ export async function buildMemo(number: string, witnessTotalEdges: number): Prom
     };
   });
   const company = (await run<CompanyRecord>('MATCH (c:Company {number: $number}) RETURN c.number AS number, c.name AS name, c.status AS status, c.external AS external', { number })).rows[0];
+  const ofac = rows<OfacRow>('ofac_50')[0] ?? null;
+  const directListings = (await run<Listing>(listedParty.trim(), { owner_id: number })).rows;
   const timings = Object.fromEntries(names.map((name) => [name, envelopes[name].elapsed_ms]));
   return {
     number,
     company,
     owners,
+    incomplete: incompleteView(rows<IncompleteRow>('incomplete_branches'), owners.length > 0, rows<FlagRow>('psc_flags').map((flag) => flag.type), rows<ControlRow>('control_paths').length > 0),
+    oneAway: oneAwayView(rows<OneAwayRow>('one_designation_away'), ofac),
     controls: rows<ControlRow>('control_paths'),
-    ofac: rows<OfacRow>('ofac_50')[0] ?? null,
+    ofac,
     uk: rows<UkRow>('uk_owned_or_controlled')[0] ?? null,
     flags: rows<FlagRow>('psc_flags'),
     loops: rows<LoopRow>('ownership_loops'),
     onDesignationDate: rows<DesignationRow>('owners_on_designation_date'),
-    directListings: (await run<Listing>(listedParty.trim(), { owner_id: number })).rows,
+    directListings,
     directUkListings: (await run<Listing>(ukListedParty.trim(), { owner_id: number })).rows,
     edges: rows<GraphEdgeRow>('graph_edges'),
     timings,

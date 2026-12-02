@@ -36,6 +36,8 @@ export type MemoSummary =
     pulled: PullStats;
     queryMs: number;
     owners: { id: string; lo: number; hi: number; verdict: string; chains: number; witnessK: number }[];
+    incomplete: Memo['incomplete'];
+    oneAway: Memo['oneAway'];
     ofac: Memo['ofac'];
     uk: Memo['uk'];
     flags: Memo['flags'];
@@ -53,6 +55,8 @@ async function memoSummary(number: string, witnessTotalEdges: number): Promise<M
     pulled,
     queryMs: memo.totalMs,
     owners: memo.owners.map((owner) => ({ id: owner.ownerId, lo: owner.lo, hi: owner.hi, verdict: owner.verdict, chains: owner.chains.length, witnessK: owner.witnessK })),
+    incomplete: memo.incomplete,
+    oneAway: memo.oneAway,
     ofac: memo.ofac,
     uk: memo.uk,
     flags: memo.flags,

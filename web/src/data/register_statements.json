@@ -1,0 +1,24 @@
+{
+  "noOwnerOrExempt": [
+    "no-individual-or-entity-with-signficant-control",
+    "no-individual-or-entity-with-signficant-control-partnership",
+    "psc-exempt-as-shares-admitted-on-market",
+    "psc-exempt-as-trading-on-regulated-market",
+    "psc-exempt-as-trading-on-eu-regulated-market",
+    "psc-exempt-as-trading-on-uk-regulated-market",
+    "disclosure-transparency-rules-chapter-five-applies"
+  ],
+  "ownerUnknown": [
+    "steps-to-find-psc-not-yet-completed",
+    "steps-to-find-psc-not-yet-completed-partnership",
+    "psc-exists-but-not-identified",
+    "super-secure-person-with-significant-control",
+    "psc-contacted-but-no-response",
+    "awaiting-confirmation-from-psc",
+    "psc-details-not-confirmed",
+    "psc-details-not-confirmed-partnership",
+    "psc-has-failed-to-confirm-changed-details",
+    "no-beneficial-owner-identified",
+    "at-least-one-beneficial-owner-unidentified"
+  ]
+}

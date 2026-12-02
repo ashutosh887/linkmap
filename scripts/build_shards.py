@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FULL_STORE = ROOT / "linkmap.rl"
 OUT_DIR = ROOT / "web" / "public"
 STATS_FILE = ROOT / "results" / "shard_stats.txt"
-OWNER_HOPS = 6
+OWNER_HOPS = 7
 DEFAULT_SHARD_COMPANIES = 5000
 NAME_CHUNK = 8000
 NODE_TABLES = ("companies", "persons", "sanctioned", "ukdesignated", "flags")
@@ -98,12 +98,12 @@ def build_shard(members, tables, index, incoming, controls, listings, flags, pre
             for table, position in previous.get(target, ()):
                 rows[table].add(position)
                 nodes["companies" if table == "owned_company" else "persons"].add(tables[table][position][0])
-        for table, position in controls.get(member, ()):
-            rows[table].add(position)
-            nodes["companies" if table == "controls_company" else "persons"].add(tables[table][position][0])
-        for position in flags.get(member, ()):
-            rows["has_flag"].add(position)
-            nodes["flags"].add(tables["has_flag"][position][1])
+            for table, position in controls.get(target, ()):
+                rows[table].add(position)
+                nodes["companies" if table == "controls_company" else "persons"].add(tables[table][position][0])
+            for position in flags.get(target, ()):
+                rows["has_flag"].add(position)
+                nodes["flags"].add(tables["has_flag"][position][1])
     for kind in ("companies", "persons"):
         for key in nodes[kind]:
             for table, position in listings.get((kind, key), ()):
