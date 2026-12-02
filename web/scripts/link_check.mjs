@@ -7,12 +7,16 @@ const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
 const tracked = new Set(execFileSync('git', ['ls-files'], { cwd: repo, encoding: 'utf8' }).split('\n'));
 const routes = new Set(['/', '/screen', '/portfolio', '/what-if', '/how-it-works', '/results']);
+const isRoute = (target) => {
+  const path = target.split('#')[0].split('?')[0];
+  return routes.has(path) || /^\/screen\/[0-9A-Z]{8}$/.test(path);
+};
 const files = readdirSync(join(web, 'src', 'content')).filter((name) => name.endsWith('.ts'));
 const repoPaths = new Set();
 for (const name of files) {
   const text = readFileSync(join(web, 'src', 'content', name), 'utf8');
   for (const match of text.matchAll(/(?:script|file|source): '([^']+)'/g)) repoPaths.add(match[1]);
-  for (const match of text.matchAll(/to: '([^']+)'/g)) if (!routes.has(match[1].split('#')[0])) repoPaths.add(`route ${match[1]}`);
+  for (const match of text.matchAll(/to: '([^']+)'/g)) if (!isRoute(match[1])) repoPaths.add(`route ${match[1]}`);
 }
 const lines = [];
 let failed = 0;
