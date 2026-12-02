@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ensureEngine } from '@/engine/store';
 import { MemoView } from '@/screen/MemoView';
 import { SearchPanel } from '@/screen/SearchPanel';
+import { TourLauncher } from '@/tour/TourLauncher';
 import { NETWORK_FAILURE, useCompanyMemo, useSuggestions } from '@/screen/useScreening';
 import { normaliseNumber, search } from '@/engine/memo';
 
@@ -139,7 +140,7 @@ export default function Screen() {
         {failure ? null : <>
         {state.kind === 'queued' ? <MemoSkeleton text={`Queued: ${state.label} will open as soon as the engine has loaded.`} /> : null}
         {state.kind === 'loading' ? <MemoSkeleton text={`Fetching the ownership closure for ${state.number} from the register shards, then running the memo.`} /> : null}
-        {state.kind === 'ready' ? <MemoView key={state.memo.number} memo={state.memo} /> : null}
+        {state.kind === 'ready' ? <><TourLauncher ready /><MemoView key={state.memo.number} memo={state.memo} /></> : null}
         {state.kind === 'notfound' ? (
           <Alert data-testid="notfound">
             <SearchXIcon />

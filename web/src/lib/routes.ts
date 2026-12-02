@@ -19,6 +19,16 @@ export const ROUTES = {
     title: 'Screen a UK company for sanctions ownership | LinkMap',
     description: 'Enter a Companies House number or name. LinkMap traces owners through chains, rules on the OFAC 50% rule and the UK OFSI test, and gives a downloadable memo with every Cypher statement.',
   },
+  portfolio: {
+    path: '/portfolio',
+    title: 'Screen a portfolio of UK companies for sanctions ownership | LinkMap',
+    description: 'Paste or drop up to 500 Companies House numbers. Each gets the OFAC 50% and UK owned-or-controlled ruling, register flags and ownership loops, in your browser. Nothing is uploaded. Download a Markdown or CSV report.',
+  },
+  whatIf: {
+    path: '/what-if',
+    title: 'What if one party were designated? Top 200 by companies blocked | LinkMap',
+    description: 'For each owner in the UK PSC register, how many companies the OFAC 50 Percent Rule would newly block if that one party were designated. Found in a rolled-back Relate transaction, checked 8 of 8 and 9 of 9 against live pages.',
+  },
   howItWorks: {
     path: '/how-it-works',
     title: 'How LinkMap works: Relate, Cypher and the ownership graph | LinkMap',
@@ -34,7 +44,7 @@ export const ROUTES = {
 export type RouteKey = keyof typeof ROUTES;
 
 export const NOT_FOUND_TITLE = 'Page not found | LinkMap';
-export const NOT_FOUND_DESCRIPTION = 'No page exists at this address. LinkMap has a landing page, a company screening page, a how-it-works page and a results page.';
+export const NOT_FOUND_DESCRIPTION = 'No page exists at this address. LinkMap has a landing page, a company screening page, a portfolio screening page, a what-if page, a how-it-works page and a results page.';
 
 export const exampleFor = (number: string) => examplesContent.find((example) => example.number === number);
 

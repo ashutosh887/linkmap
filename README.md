@@ -32,7 +32,7 @@ The idea comes from Michael Hunger's relate-ideas list, under "Investigate & Exp
 
 ## Try it three ways in a minute
 
-**Web.** Open https://trylinkmap.vercel.app, type the start of a company name or its number (try `01544410`), or click one of the real example companies, and read the memo. The site is a React app with a page per memo (`/screen/01544410`), `/how-it-works` and `/results`, and each memo has a download as markdown. Nothing is installed and no company name is sent to a server. Unknown addresses return a real HTTP 404 (`results/web_status_codes.txt`).
+**Web.** Open https://trylinkmap.vercel.app, type the start of a company name or its number (try `01544410`), or click one of the real example companies, and read the memo. The site is a React app with a page per memo (`/screen/01544410`), `/portfolio`, `/what-if`, `/how-it-works` and `/results`, and each memo has a download as markdown. Two more things to try in the browser: `/screen/01544410?tour=1` for the guided tour of a memo, and the "Open the console" button at the bottom of any memo. Nothing is installed and no company name is sent to a server. Unknown addresses return a real HTTP 404 (`results/web_status_codes.txt`).
 
 **CLI.** With `relate` installed (`curl -sSfL https://relatedb.ai/install.sh | bash`):
 
@@ -182,6 +182,55 @@ https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The site (`w
 Parity with the CLI is checked by comparing screening values, not sentences: owners with bands, verdicts, chains, witness counts, OFAC and UK rows, flags and control paths. 200 of 200 random companies and 64 of 64 screened companies match (`results/web_api_parity.txt`).
 
 **Why a Vercel function failed.** The first design ran `relate` and `linkmap.rl` in a Vercel Python function. It was killed for running out of memory on 3 of 3 requests (14.8 to 16.7 s each), because the store loads fully into RAM, 2.6 GB at peak, and the Hobby plan gives 2 GB. Static shards need no memory beyond the browser's.
+
+## Portfolio screening
+
+`/portfolio` screens a list of up to 500 Companies House numbers in the browser. Paste them, drop a CSV with a `number` or `company_number` column, or press "Load 25 sample companies". Each company gets the OFAC and UK rulings, register flags and ownership loops, a link to its memo, and a Markdown or CSV report to download. The list is not uploaded and every Cypher statement runs in Relate compiled to WebAssembly.
+
+Check (`web/scripts/portfolio_check.mjs`, `results/portfolio_check.txt`, seed 887, run 2 Dec 2026): 100 of 100 companies screened in the page give the same verdict as the command-line memo, with no mismatches and no page error. The whole batch took 1.6 s, median 16.4 ms per company, 76 shard fetches.
+
+```
+node web/scripts/portfolio_check.mjs
+```
+
+## Cypher console and tour on the memo
+
+Every memo ends with a console (button "Open the console", anchor `#run-cypher`). It holds the exact statements behind the memo, editable, with `$number` and `$total` as parameters. It is read-only, has a 5 s limit and shows the first 200 rows. Ctrl or Cmd + Enter runs the statement. It runs against the graph loaded in the tab, so nothing leaves the browser.
+
+The tour (`/screen/01544410?tour=1`, or "Take the tour" on the landing page) walks through the memo in six steps: the verdict, the ownership chain, the two laws, register flags, ownership loops and the console.
+
+## What if one party were designated (`/what-if`)
+
+`/what-if` shows the top 200 rows of `results/designation_impact.tsv` as a searchable table. Companies link to their memo (`/screen/<number>`). The page explains the method (a transaction on a copy of the store, rolled back) and shows the checks from `results/what_if_check.txt` and `results/what_if_handcheck.txt`: 8 of 8 top parties match the ranking with a clean rollback, and 9 of 9 sampled reached companies still show the designated party at its snapshot band on the live Companies House page. The table is generated, not typed: `node web/scripts/build_what_if_data.mjs` reads the TSV and the two check files and writes `web/src/data/what_if.json`. The method and commands are in the next section.
+
+## Designation what-if: which companies would one designation block?
+
+For any party in the store, LinkMap can answer: if this one party were designated, which companies would the OFAC 50 Percent Rule newly block? `scripts/what_if.py` works on a copy of the store inside one transaction. It sets `autocommit = False`, creates a `LISTED_AS` edge from the party to a new `Sanctioned` node, reruns `queries/ofac_50_all.cypher`, calls `rollback()`, then proves the store is unchanged: no what-if node is left and the screening rows equal those from before. The screening inside the transaction includes stakes held through other blockers.
+
+`scripts/designation_impact.py` ranks every party by how many companies its designation alone would put at a confirmed 50% or more (lower bound). Install the driver with `pip install relate-db`.
+
+```
+pip install relate-db
+python scripts/designation_impact.py
+python scripts/what_if.py 07343707
+python scripts/what_if.py 1017856 --person
+python scripts/what_if_check.py
+python scripts/what_if_handcheck.py
+```
+
+Top 5 (`results/designation_impact.txt`, full ranking in `results/designation_impact.tsv`):
+
+| Rank | Party | Companies at confirmed 50% or more |
+|---|---|---|
+| 1 | HARKERS ASSOCIATES LIMITED (07343707) | 1233 |
+| 2 | Pleasington Golf Club | 1217 |
+| 3 | Mr Andrew Simon Davis | 1114 |
+| 4 | SPECSAVERS UK HOLDINGS LIMITED (10837649) | 908 |
+| 5 | CSC CORPORATE SERVICES (UK) LIMITED (10831084) | 826 |
+
+Checks. The transaction agrees with the ranking for 8 of 8 top parties, each with a clean rollback (`scripts/what_if_check.py`, `results/what_if_check.txt`). A live hand-check took 3 reached companies for each of 3 top parties (seed 887, 10 requests to Companies House) and found 9 of 9 still showing every link as an active PSC at the store's share band (`scripts/what_if_handcheck.py`, `results/what_if_handcheck.txt`). Only 1 of the 9 goes through an intermediate company, and the `/filing` pages were not fetched.
+
+Caveats. Large holding groups and corporate-services nominees top the list, so the ranking measures how much a party holds, not how likely a designation is. The result is a lead for analysts, not an accusation. The ranking counts ignore stakes held through other blockers; the transaction includes them.
 
 ## Person matching: name, birth month and year
 
@@ -344,6 +393,20 @@ Relate ships an agent skill. `relate skill install` copies it into every coding 
 9. **Ceased owners.** `OWNED` edges and the UK designation date give the owners on the day of designation.
 
 The browser page (`web/`) runs the same statements in the tab on a closure shard for the opened company, with no server and no keys.
+
+## Independent implementation check
+
+`scripts/independent_walk.py` re-computes the OFAC 50% aggregate in plain Python from the raw Companies House PSC snapshot (33 zips, current share-band records only), without the store's graph or any Cypher. The store supplies only the 72 company and 11 person strong listings, once. It uses the same convention as `scripts/ofac50.py`: product of share bands per chain, summed, 6 hops, capped at 100, chains stop at strongly listed parties.
+
+It matches the store on 364 of 364 companies (300 seeded random plus the 64 sanctions-verdict companies), on all 59 companies with a blocker chain (lo and hi and chain count), and on the 59 companies at hi 50 or more (44 at lo 50 or more). Note: all 300 random companies have no blocker chain, so the 64 verdict companies carry the signal. Output: `results/independent_walk.txt`. Run: `python3 scripts/independent_walk.py` (about 70 seconds).
+
+## Agents over MCP, recorded
+
+`relate serve --mcp stdio --database ./linkmap.rl --read-only` exposes 2 tools, `read_cypher` and `get_schema`. A write attempt returns "Only MATCH queries are allowed for read-query". `results/mcp_transcript.txt` records three analyst questions with the exact tool calls and answers: a 25% threshold through a company chain (00186222), OFAC versus UK on 01573317, and a name search then memo for "selvic shipping". Run: `python3 scripts/mcp_transcript.py`.
+
+## Agent skill install
+
+`relate skill install [--agent NAME]` copies Relate's embedded skill bundle (SKILL.md plus 18 reference files, 135,910 bytes, version 1.5.0) into each detected agent's skills directory, for example `~/.claude/skills/relate`. `list` and `check` report state and drift, `remove` deletes only marker-owned directories. There is no dry-run flag. Tested with `HOME=/tmp/skillhome`; install, list, check ("up to date") and remove all worked.
 
 ## Limits
 

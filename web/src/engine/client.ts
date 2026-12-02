@@ -44,3 +44,40 @@ export const findCompany = (candidates: string[]) => call<CompanyHit | null>({ o
 export const pullCompany = (number: string) => call<PullStats>({ op: 'open', number });
 export const run = <Row>(statement: string, params?: Record<string, unknown>) =>
   call<Envelope<Row>>({ op: 'run', statement, params });
+
+export interface ConsoleResult {
+  rows: Record<string, unknown>[];
+  total: number;
+  capped: boolean;
+  elapsedMs: number;
+}
+
+export const CONSOLE_TIMEOUT_MS = 5000;
+
+export async function runConsole(statement: string, params: Record<string, unknown>, reopen: string): Promise<ConsoleResult> {
+  const target = worker;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('timeout')), CONSOLE_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([call<ConsoleResult>({ op: 'console', statement, params }), timeout]);
+  } catch (error) {
+    if (error instanceof Error && error.message === 'timeout') {
+      if (worker === target) {
+        worker?.terminate();
+        worker = undefined;
+        for (const [id, entry] of pending) {
+          pending.delete(id);
+          entry.reject(new Error('The engine was restarted after a query timed out.'));
+        }
+        await initEngine();
+        await pullCompany(reopen);
+      }
+      throw new Error(`Stopped after ${CONSOLE_TIMEOUT_MS / 1000} s. The store for ${reopen} was reloaded; add a LIMIT or a shorter path bound and run again.`);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}

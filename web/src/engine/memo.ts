@@ -44,6 +44,8 @@ export type StatementName = keyof typeof STATEMENTS;
 const WITNESS_COUNT_BLOCK = /CALL \{.*?\}\s*(?=MATCH p)/s;
 const RUN_STATEMENTS: Partial<Record<StatementName, string>> = { witness: STATEMENTS.witness.replace(WITNESS_COUNT_BLOCK, 'WITH $total AS n\n') };
 
+export const ranStatement = (name: StatementName): string => RUN_STATEMENTS[name] ?? STATEMENTS[name];
+
 export const SOURCES: Record<StatementName, string> = {
   effective_ownership: 'queries/effective_ownership.cypher',
   threshold_25: 'queries/threshold_25.cypher',
@@ -87,7 +89,7 @@ export async function buildMemo(number: string, witnessTotalEdges: number): Prom
   const names = Object.keys(STATEMENTS) as StatementName[];
   const envelopes = {} as Record<StatementName, Envelope<unknown>>;
   for (const name of names) {
-    envelopes[name] = await run(RUN_STATEMENTS[name] ?? STATEMENTS[name], name === 'witness' ? { number, total: witnessTotalEdges } : { number });
+    envelopes[name] = await run(ranStatement(name), name === 'witness' ? { number, total: witnessTotalEdges } : { number });
   }
   const rows = <Row>(name: StatementName) => envelopes[name].rows as Row[];
   const verdicts = new Map(rows<VerdictRow>('threshold_25').map((row) => [row.owner_id, row]));

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Memo } from '@/engine/types';
 import { ControlsSection, DesignationSection, FlagsSection } from './DetailSections';
 import { CypherSection } from './CypherSection';
+import { ConsoleSection } from './ConsoleSection';
 import { LoopsSection } from '@/features/rings';
 import { OwnersSection } from './OwnersSection';
 import { RulingSection } from './RulingSection';
@@ -23,6 +24,7 @@ export function MemoView({ memo }: { memo: Memo }) {
         <FlagsSection memo={memo} />
         <ControlsSection memo={memo} />
         <CypherSection memo={memo} />
+        <ConsoleSection number={memo.number} />
       </div>
     </div>
   );

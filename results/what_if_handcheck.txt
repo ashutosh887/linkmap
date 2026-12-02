@@ -1,0 +1,48 @@
+9 of 9 sampled reached companies still show the designated party at its snapshot band on every link of every chain
+of those, reached through an intermediate company: 1
+check date: 2026-12-02
+sample: 3 confirmed reached companies for each of 3 top-ranked parties, seed 887
+STANDING = the PSC entry is Active on the live persons-with-significant-control page and its share band equals the store's band
+live requests: 0 fresh GETs (limit 30), 1 per second, cached in data/work/live_psc/
+scope: ownership links and PSC status; /filing pages were not fetched; the what-if designation is hypothetical, no real party is accused
+
+party 07343707 HARKERS ASSOCIATES LIMITED: 1233 companies newly blocked at a confirmed 50% or more in the what-if
+  reached 14079544 None: 1 chain(s) in the store
+    chain: HARKERS ASSOCIATES LIMITED (07343707) > None (14079544)
+    link 07343707 -> 14079544: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Harkers Associates Limited [no tag, listed as current, notified 30 April 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+  reached 13895572 None: 1 chain(s) in the store
+    chain: HARKERS ASSOCIATES LIMITED (07343707) > None (13895572)
+    link 07343707 -> 13895572: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Harkers Associates Limited [no tag, listed as current, notified 4 February 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+  reached 14075719 None: 1 chain(s) in the store
+    chain: HARKERS ASSOCIATES LIMITED (07343707) > None (14075719)
+    link 07343707 -> 14075719: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Harkers Associates Limited [no tag, listed as current, notified 28 April 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+party 10837649 SPECSAVERS UK HOLDINGS LIMITED: 908 companies newly blocked at a confirmed 50% or more in the what-if
+  reached 16895514 CHIPPING NORTON SPECSAVERS LIMITED: 1 chain(s) in the store
+    chain: SPECSAVERS UK HOLDINGS LIMITED (10837649) > CHIPPING NORTON SPECSAVERS LIMITED (16895514)
+    link 10837649 -> 16895514: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Specsavers Uk Holdings Limited [Active, notified 8 December 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+  reached 06287688 MORPETH VISIONPLUS LIMITED: 1 chain(s) in the store
+    chain: SPECSAVERS UK HOLDINGS LIMITED (10837649) > MORPETH SPECSAVERS LIMITED (06287675) > MORPETH VISIONPLUS LIMITED (06287688)
+    link 10837649 -> 06287675: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Specsavers Uk Holdings Limited [Active, notified 14 November 2017] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    link 06287675 -> 06287688: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Morpeth Specsavers Limited [Active, notified 26 June 2018] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+  reached 06425662 DALKEITH SPECSAVERS LIMITED: 1 chain(s) in the store
+    chain: SPECSAVERS UK HOLDINGS LIMITED (10837649) > DALKEITH SPECSAVERS LIMITED (06425662)
+    link 10837649 -> 06425662: snapshot 50-75%: STANDING: active, share band 50-75% unchanged: Specsavers Uk Holdings Limited [Active, notified 17 November 2017] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%
+    overall: STANDING
+party 10831084 CSC CORPORATE SERVICES (UK) LIMITED: 826 companies newly blocked at a confirmed 50% or more in the what-if
+  reached 17567048 WARATAH FINANCE LIMITED: 1 chain(s) in the store
+    chain: CSC CORPORATE SERVICES (UK) LIMITED (10831084) > WARATAH FINANCE LIMITED (17567048)
+    link 10831084 -> 17567048: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Csc Corporate Services (Uk) Limited [Active, notified 6 November 2026] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+  reached 15065565 FAGUS TOPCO LIMITED: 1 chain(s) in the store
+    chain: CSC CORPORATE SERVICES (UK) LIMITED (10831084) > FAGUS TOPCO LIMITED (15065565)
+    link 10831084 -> 15065565: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Csc Corporate Services (Uk) Limited [Active, notified 11 August 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING
+  reached 16823819 KNIGHTSBRIDGE FUNDING LTD: 1 chain(s) in the store
+    chain: CSC CORPORATE SERVICES (UK) LIMITED (10831084) > KNIGHTSBRIDGE FUNDING LTD (16823819)
+    link 10831084 -> 16823819: snapshot 75-100%: STANDING: active, share band 75-100% unchanged: Csc Corporate Services (Uk) Limited [Active, notified 31 October 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+    overall: STANDING

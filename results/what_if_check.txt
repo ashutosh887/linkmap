@@ -1,0 +1,10 @@
+what-if transaction against the impact ranking, top 8 parties (designation_impact.tsv)
+1. HARKERS ASSOCIATES LIMITED: ranking 1233, transaction 1233, rollback clean True
+2. Pleasington Golf Club: ranking 1217, transaction 1217, rollback clean True
+3. Mr Andrew Simon Davis: ranking 1114, transaction 1114, rollback clean True
+4. SPECSAVERS UK HOLDINGS LIMITED: ranking 908, transaction 908, rollback clean True
+5. CSC CORPORATE SERVICES (UK) LIMITED: ranking 826, transaction 826, rollback clean True
+6. CSC CORPORATE SERVICES (LONDON) LIMITED: ranking 808, transaction 808, rollback clean True
+7. Fd Secretarial Ltd: ranking 650, transaction 650, rollback clean True
+8. OSTREA PARTICIPATIONS LIMITED: ranking 631, transaction 631, rollback clean True
+agree with a clean rollback: 8 of 8

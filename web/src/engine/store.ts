@@ -3,6 +3,7 @@ import { initEngine, pullCompany } from './client';
 import { buildMemo, search, type SearchOutcome } from './memo';
 import type { ControlRow, EngineStats, Memo, PullStats, StoreInfo } from './types';
 import { loadStoreInfo } from './markdown';
+import type { PortfolioProgress } from '@/portfolio/screenPortfolio';
 
 export type EngineState =
   | { kind: 'idle' }
@@ -24,6 +25,7 @@ export interface Diagnostics {
   firstMemoMs?: number;
   memoFor?: (number: string) => Promise<MemoSummary>;
   searchFor?: (text: string) => Promise<SearchOutcome>;
+  portfolio?: PortfolioProgress;
 }
 
 export type MemoSummary =

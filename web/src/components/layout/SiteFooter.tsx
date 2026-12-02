@@ -30,6 +30,8 @@ export function SiteFooter() {
           <h2 className="font-sans text-sm font-semibold text-white">Explore</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link to="/screen" className={linkClass}>Screen a company</Link></li>
+            <li><Link to="/portfolio" className={linkClass}>Screen a portfolio</Link></li>
+            <li><Link to="/what-if" className={linkClass}>What if one party were designated</Link></li>
             <li><Link to="/how-it-works" className={linkClass}>How it works</Link></li>
             <li><Link to="/results" className={linkClass}>Results</Link></li>
             <li><a href={site.repoUrl} className={linkClass}>Source on GitHub</a></li>

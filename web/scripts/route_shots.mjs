@@ -16,6 +16,8 @@ const routes = [
   ['screen', '/screen'],
   ['memo', '/screen/01544410'],
   ['chain', '/screen/07387595'],
+  ['portfolio', '/portfolio'],
+  ['what-if', '/what-if'],
   ['how', '/how-it-works'],
   ['results', '/results'],
 ].filter(([name]) => !only || only.split(',').includes(name));

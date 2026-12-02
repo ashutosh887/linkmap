@@ -1,3 +1,4 @@
+import { TourLink } from '@/tour/TourLauncher';
 import { Seo } from '@/components/Seo';
 import { ROUTES } from '@/lib/routes';
 import { useState, type FormEvent } from 'react';
@@ -73,6 +74,7 @@ export default function Landing() {
               <Link to={hero.secondary.to} className="font-medium text-teal underline underline-offset-4">{hero.secondary.label}</Link>
               <a href={site.repoUrl} className="font-medium text-teal underline underline-offset-4">Read the source</a>
             </p>
+            <TourLink className="mt-6" />
           </div>
           <HeroDossier />
         </div>

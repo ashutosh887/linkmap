@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
+import whatIf from '../src/data/what_if.json';
 import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
 
 const escape = (text: string | number) =>
@@ -9,7 +10,7 @@ const escape = (text: string | number) =>
 
 const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 const repoFile = (path: string) => `${content.site.repoUrl}/blob/main/${path}`;
-const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
+const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
 const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
 
 const faqLd = {
@@ -75,6 +76,11 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <h2>What the memo tells you</h2>${list(content.features.map((feature) => `<strong>${escape(feature.title)}</strong>. ${escape(feature.body)}`))}
 <h2>Six real companies</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}. ${escape(example.story)}`))}`,
   screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC and UK tests. The page needs JavaScript and WebAssembly.</p>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}`,
+  portfolio: () => `<h1>Screen a portfolio</h1><p>Paste or drop a list of up to 500 UK company numbers, one per line or as a CSV with a number or company_number column. Each company gets the OFAC 50 Percent Rule and UK owned-or-controlled ruling, register flags and ownership loops, with a link to its memo and a downloadable Markdown and CSV report. Nothing is uploaded: the list stays in the browser and every Cypher statement runs locally in Relate compiled to WebAssembly. The page needs JavaScript and WebAssembly.</p>`,
+  whatIf: () => `<h1>What if one party were designated?</h1><p>For every owner in the UK PSC register, how many companies the OFAC 50 Percent Rule would newly block if that one party alone were designated. Each what-if runs in a Relate transaction on a copy of the store and is rolled back. The top of the list is leads for an analyst: large holding groups and nominee or corporate-services firms. No real party is accused.</p>
+<p>Checks: the transaction matches the ranking for ${whatIf.transaction.agreed} of ${whatIf.transaction.of} top parties with a clean rollback, and ${whatIf.handCheck.standing} of ${whatIf.handCheck.of} sampled reached companies still show the designated party at its snapshot band on the live Companies House page.</p>
+<h2>Top ${whatIf.rows.length} parties</h2>${list(whatIf.rows.map((row) => `${row.rank}. ${row.memo ? `<a href="/screen/${row.memo}">${escape(row.party)} (${row.memo})</a>` : escape(row.party)}: ${row.confirmed.toLocaleString('en-GB')} companies at a confirmed 50% or more`))}
+<h2>Reproduce</h2><p><code>python scripts/designation_impact.py</code> then <code>python scripts/what_if.py 07343707</code></p>`,
   howItWorks: () => `<h1>How LinkMap works</h1>${content.howItWorks.map((section) => `<h2>${escape(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}`).join('')}
 <h2>How it uses Relate</h2>${list(content.relateUsage.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.why)} <code>${escape(surface.code)}</code>`))}
 <h2>What the graph holds</h2>${list(content.schemaCounts.map((row) => `${escape(row.name)} (${row.kind}): ${row.count.toLocaleString('en-GB')}. ${escape(row.description)}`))}
@@ -86,6 +92,8 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 const ldFor: Record<keyof typeof ROUTES, object[]> = {
   home: [appLd, datasetLd],
   screen: [appLd],
+  portfolio: [appLd],
+  whatIf: [datasetLd],
   howItWorks: [datasetLd, faqLd],
   results: [datasetLd],
 };

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
 const tracked = new Set(execFileSync('git', ['ls-files'], { cwd: repo, encoding: 'utf8' }).split('\n'));
-const routes = new Set(['/', '/screen', '/how-it-works', '/results']);
+const routes = new Set(['/', '/screen', '/portfolio', '/what-if', '/how-it-works', '/results']);
 const files = readdirSync(join(web, 'src', 'content')).filter((name) => name.endsWith('.ts'));
 const repoPaths = new Set();
 for (const name of files) {

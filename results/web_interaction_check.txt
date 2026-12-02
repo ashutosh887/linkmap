@@ -1,11 +1,14 @@
 PASS 390: / link / 200
 PASS 390: / link /screen 200
+PASS 390: / link /portfolio 200
+PASS 390: / link /what-if 200
 PASS 390: / link /how-it-works 200
 PASS 390: / link /results 200
 PASS 390: / link /screen/07387595 200
 PASS 390: / link /screen/02873779 200
 PASS 390: / link /screen/16268871 200
 PASS 390: / link /screen/01126618 200
+PASS 390: / link /screen/02873779?tour=1 200
 PASS 390: / link /screen/01544410 200
 PASS 390: / link /screen/08539171 200
 PASS 390: / anchor #main has a target
@@ -14,6 +17,8 @@ PASS 390: / every link and button has a name 0 unnamed
 PASS 390: / one h1
 PASS 390: /screen link / 200
 PASS 390: /screen link /screen 200
+PASS 390: /screen link /portfolio 200
+PASS 390: /screen link /what-if 200
 PASS 390: /screen link /how-it-works 200
 PASS 390: /screen link /results 200
 PASS 390: /screen anchor #main has a target
@@ -22,6 +27,8 @@ PASS 390: /screen every link and button has a name 0 unnamed
 PASS 390: /screen one h1
 PASS 390: /screen/01544410 link / 200
 PASS 390: /screen/01544410 link /screen 200
+PASS 390: /screen/01544410 link /portfolio 200
+PASS 390: /screen/01544410 link /what-if 200
 PASS 390: /screen/01544410 link /how-it-works 200
 PASS 390: /screen/01544410 link /results 200
 PASS 390: /screen/01544410 anchor #main has a target
@@ -37,8 +44,205 @@ PASS 390: /screen/01544410 anchor #cypher has a target
 PASS 390: /screen/01544410 external links are https 8 links
 PASS 390: /screen/01544410 every link and button has a name 0 unnamed
 PASS 390: /screen/01544410 one h1
+PASS 390: /portfolio link / 200
+PASS 390: /portfolio link /screen 200
+PASS 390: /portfolio link /portfolio 200
+PASS 390: /portfolio link /what-if 200
+PASS 390: /portfolio link /how-it-works 200
+PASS 390: /portfolio link /results 200
+PASS 390: /portfolio anchor #main has a target
+PASS 390: /portfolio external links are https 8 links
+PASS 390: /portfolio every link and button has a name 0 unnamed
+PASS 390: /portfolio one h1
+PASS 390: /what-if link / 200
+PASS 390: /what-if link /screen 200
+PASS 390: /what-if link /portfolio 200
+PASS 390: /what-if link /what-if 200
+PASS 390: /what-if link /how-it-works 200
+PASS 390: /what-if link /results 200
+PASS 390: /what-if link /screen/07343707 200
+PASS 390: /what-if link /screen/10837649 200
+PASS 390: /what-if link /screen/10831084 200
+PASS 390: /what-if link /screen/03920255 200
+PASS 390: /what-if link /screen/09361466 200
+PASS 390: /what-if link /screen/09438960 200
+PASS 390: /what-if link /screen/10780001 200
+PASS 390: /what-if link /screen/06035106 200
+PASS 390: /what-if link /screen/03853947 200
+PASS 390: /what-if link /screen/03382553 200
+PASS 390: /what-if link /screen/00122154 200
+PASS 390: /what-if link /screen/03603617 200
+PASS 390: /what-if link /screen/07168188 200
+PASS 390: /what-if link /screen/07746795 200
+PASS 390: /what-if link /screen/02767493 200
+PASS 390: /what-if link /screen/10505083 200
+PASS 390: /what-if link /screen/05476134 200
+PASS 390: /what-if link /screen/03106525 200
+PASS 390: /what-if link /screen/01454064 200
+PASS 390: /what-if link /screen/02548079 200
+PASS 390: /what-if link /screen/15470952 200
+PASS 390: /what-if link /screen/03018173 200
+PASS 390: /what-if link /screen/06037774 200
+PASS 390: /what-if link /screen/05583075 200
+PASS 390: /what-if link /screen/03368629 200
+PASS 390: /what-if link /screen/09069696 200
+PASS 390: /what-if link /screen/OC332179 200
+PASS 390: /what-if link /screen/01899316 200
+PASS 390: /what-if link /screen/02189915 200
+PASS 390: /what-if link /screen/09090984 200
+PASS 390: /what-if link /screen/05104525 200
+PASS 390: /what-if link /screen/10402528 200
+PASS 390: /what-if link /screen/08902485 200
+PASS 390: /what-if link /screen/02798284 200
+PASS 390: /what-if link /screen/09060483 200
+PASS 390: /what-if link /screen/06620888 200
+PASS 390: /what-if link /screen/04330127 200
+PASS 390: /what-if link /screen/13938562 200
+PASS 390: /what-if link /screen/13591056 200
+PASS 390: /what-if link /screen/02244395 200
+PASS 390: /what-if link /screen/01721624 200
+PASS 390: /what-if link /screen/12657076 200
+PASS 390: /what-if link /screen/01837522 200
+PASS 390: /what-if link /screen/04100612 200
+PASS 390: /what-if link /screen/09836654 200
+PASS 390: /what-if link /screen/00029423 200
+PASS 390: /what-if link /screen/SC115530 200
+PASS 390: /what-if link /screen/14953589 200
+PASS 390: /what-if link /screen/00789476 200
+PASS 390: /what-if link /screen/07533961 200
+PASS 390: /what-if link /screen/11354408 200
+PASS 390: /what-if link /screen/07447367 200
+PASS 390: /what-if link /screen/05075022 200
+PASS 390: /what-if link /screen/09452808 200
+PASS 390: /what-if link /screen/03880081 200
+PASS 390: /what-if link /screen/06525088 200
+PASS 390: /what-if link /screen/03573626 200
+PASS 390: /what-if link /screen/OC318149 200
+PASS 390: /what-if link /screen/07300180 200
+PASS 390: /what-if link /screen/05572093 200
+PASS 390: /what-if link /screen/00824821 200
+PASS 390: /what-if link /screen/12875660 200
+PASS 390: /what-if link /screen/00156663 200
+PASS 390: /what-if link /screen/00453791 200
+PASS 390: /what-if link /screen/03100815 200
+PASS 390: /what-if link /screen/09023753 200
+PASS 390: /what-if link /screen/05656601 200
+PASS 390: /what-if link /screen/00002065 200
+PASS 390: /what-if link /screen/05837428 200
+PASS 390: /what-if link /screen/00929027 200
+PASS 390: /what-if link /screen/00030397 200
+PASS 390: /what-if link /screen/02886378 200
+PASS 390: /what-if link /screen/00998314 200
+PASS 390: /what-if link /screen/03944915 200
+PASS 390: /what-if link /screen/05972500 200
+PASS 390: /what-if link /screen/02746621 200
+PASS 390: /what-if link /screen/07947946 200
+PASS 390: /what-if link /screen/10777970 200
+PASS 390: /what-if link /screen/01451007 200
+PASS 390: /what-if link /screen/14475048 200
+PASS 390: /what-if link /screen/03966729 200
+PASS 390: /what-if link /screen/01525148 200
+PASS 390: /what-if link /screen/16216093 200
+PASS 390: /what-if link /screen/09325602 200
+PASS 390: /what-if link /screen/00167591 200
+PASS 390: /what-if link /screen/05674101 200
+PASS 390: /what-if link /screen/SC373580 200
+PASS 390: /what-if link /screen/03481736 200
+PASS 390: /what-if link /screen/02598228 200
+PASS 390: /what-if link /screen/06890768 200
+PASS 390: /what-if link /screen/10849889 200
+PASS 390: /what-if link /screen/03367023 200
+PASS 390: /what-if link /screen/15589813 200
+PASS 390: /what-if link /screen/13281166 200
+PASS 390: /what-if link /screen/06596787 200
+PASS 390: /what-if link /screen/05172586 200
+PASS 390: /what-if link /screen/04365195 200
+PASS 390: /what-if link /screen/14830247 200
+PASS 390: /what-if link /screen/05933192 200
+PASS 390: /what-if link /screen/08820870 200
+PASS 390: /what-if link /screen/12359612 200
+PASS 390: /what-if link /screen/06043483 200
+PASS 390: /what-if link /screen/01048359 200
+PASS 390: /what-if link /screen/10026837 200
+PASS 390: /what-if link /screen/03140521 200
+PASS 390: /what-if link /screen/00770813 200
+PASS 390: /what-if link /screen/02127410 200
+PASS 390: /what-if link /screen/03430230 200
+PASS 390: /what-if link /screen/02343760 200
+PASS 390: /what-if link /screen/09571824 200
+PASS 390: /what-if link /screen/06740579 200
+PASS 390: /what-if link /screen/06027254 200
+PASS 390: /what-if link /screen/13834919 200
+PASS 390: /what-if link /screen/02528877 200
+PASS 390: /what-if link /screen/10849859 200
+PASS 390: /what-if link /screen/02670617 200
+PASS 390: /what-if link /screen/07181686 200
+PASS 390: /what-if link /screen/02539870 200
+PASS 390: /what-if link /screen/03777473 200
+PASS 390: /what-if link /screen/07124797 200
+PASS 390: /what-if link /screen/11396754 200
+PASS 390: /what-if link /screen/02694983 200
+PASS 390: /what-if link /screen/07479960 200
+PASS 390: /what-if link /screen/10026937 200
+PASS 390: /what-if link /screen/01676637 200
+PASS 390: /what-if link /screen/08595290 200
+PASS 390: /what-if link /screen/03199160 200
+PASS 390: /what-if link /screen/00479564 200
+PASS 390: /what-if link /screen/14706567 200
+PASS 390: /what-if link /screen/04141142 200
+PASS 390: /what-if link /screen/14331775 200
+PASS 390: /what-if link /screen/09280068 200
+PASS 390: /what-if link /screen/13679264 200
+PASS 390: /what-if link /screen/02625007 200
+PASS 390: /what-if link /screen/15615429 200
+PASS 390: /what-if link /screen/SC157176 200
+PASS 390: /what-if link /screen/05384799 200
+PASS 390: /what-if link /screen/03243002 200
+PASS 390: /what-if link /screen/04088248 200
+PASS 390: /what-if link /screen/09213529 200
+PASS 390: /what-if link /screen/00239726 200
+PASS 390: /what-if link /screen/00633480 200
+PASS 390: /what-if link /screen/01026167 200
+PASS 390: /what-if link /screen/11513275 200
+PASS 390: /what-if link /screen/05657372 200
+PASS 390: /what-if link /screen/00048839 200
+PASS 390: /what-if link /screen/09206065 200
+PASS 390: /what-if link /screen/03520497 200
+PASS 390: /what-if link /screen/01690574 200
+PASS 390: /what-if link /screen/06599571 200
+PASS 390: /what-if link /screen/06312831 200
+PASS 390: /what-if link /screen/03406347 200
+PASS 390: /what-if link /screen/00617987 200
+PASS 390: /what-if link /screen/09149995 200
+PASS 390: /what-if link /screen/06195309 200
+PASS 390: /what-if link /screen/11393433 200
+PASS 390: /what-if link /screen/00448911 200
+PASS 390: /what-if link /screen/04542138 200
+PASS 390: /what-if link /screen/05322518 200
+PASS 390: /what-if link /screen/06457838 200
+PASS 390: /what-if link /screen/04771242 200
+PASS 390: /what-if link /screen/05091707 200
+PASS 390: /what-if link /screen/03782379 200
+PASS 390: /what-if link /screen/09422850 200
+PASS 390: /what-if link /screen/01003653 200
+PASS 390: /what-if link /screen/SC036854 200
+PASS 390: /what-if link /screen/02845335 200
+PASS 390: /what-if link /screen/02869547 200
+PASS 390: /what-if link /screen/00243011 200
+PASS 390: /what-if link /screen/04120344 200
+PASS 390: /what-if link /screen/08668819 200
+PASS 390: /what-if link /screen/04108747 200
+PASS 390: /what-if link /screen/SC327000 200
+PASS 390: /what-if link /screen/03033634 200
+PASS 390: /what-if link /screen/03104285 200
+PASS 390: /what-if anchor #main has a target
+PASS 390: /what-if external links are https 16 links
+PASS 390: /what-if every link and button has a name 0 unnamed
+PASS 390: /what-if one h1
 PASS 390: /how-it-works link / 200
 PASS 390: /how-it-works link /screen 200
+PASS 390: /how-it-works link /portfolio 200
+PASS 390: /how-it-works link /what-if 200
 PASS 390: /how-it-works link /how-it-works 200
 PASS 390: /how-it-works link /results 200
 PASS 390: /how-it-works anchor #main has a target
@@ -61,6 +265,8 @@ PASS 390: /how-it-works every link and button has a name 0 unnamed
 PASS 390: /how-it-works one h1
 PASS 390: /results link / 200
 PASS 390: /results link /screen 200
+PASS 390: /results link /portfolio 200
+PASS 390: /results link /what-if 200
 PASS 390: /results link /how-it-works 200
 PASS 390: /results link /results 200
 PASS 390: /results anchor #main has a target
@@ -69,6 +275,8 @@ PASS 390: /results every link and button has a name 0 unnamed
 PASS 390: /results one h1
 PASS 390: mobile menu has Home
 PASS 390: mobile menu has Screen
+PASS 390: mobile menu has Portfolio
+PASS 390: mobile menu has What if
 PASS 390: mobile menu has How it works
 PASS 390: mobile menu has Results
 PASS 390: mobile menu has GitHub
@@ -80,6 +288,12 @@ PASS 390: tab 3 selected
 PASS 390: tabs show different panels
 PASS 390: copy button puts the command on the clipboard 01544410
 PASS 390: focus ring visible on Tab
+PASS 390: what-if shows 200 rows
+PASS 390: what-if search filters the table 1
+PASS 390: what-if company links to its memo
+PASS 390: what-if memo link opens the memo
+PASS 390: what-if search with no match shows none
+PASS 390: what-if shows the verified numbers
 PASS 390: accordion expands
 PASS 390: accordion collapses
 PASS 390: search is compact above an open memo 98 px
@@ -95,19 +309,41 @@ PASS 390: graph is visible
 PASS 390: graph text is legible 9.0 px
 PASS 390: graph owner toggles by keyboard
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://127.0.0.1:65355/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:51535/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
+PASS 390: console chunk not loaded before opening
+PASS 390: tour chunk not loaded before starting
+PASS 390: console toggle expands
+PASS 390: console shows the memo statement
+PASS 390: console runs the memo's ofac_50 query 1 row in 2.6 ms. 1 rows shown
+PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
+PASS 390: console caps rows at 200 500 rows in 2.4 ms, showing the first 200. 200
+PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
+PASS 390: store unchanged after the refused write 1
+PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
+PASS 390: tour opens from the landing page
+PASS 390: tour starts on the verdict The verdict
+PASS 390: tour focuses its Next button
+PASS 390: tour advances by keyboard The ownership chain
+PASS 390: tour has 5 or 6 steps 6
+PASS 390: tour closes on Escape
+PASS 390: tour dismissal remembered
+PASS 390: tour ends on the console Run the Cypher yourself
+PASS 390: tour Done closes
 PASS 390: no page errors
 PASS 1280: / link / 200
 PASS 1280: / link /screen 200
+PASS 1280: / link /portfolio 200
+PASS 1280: / link /what-if 200
 PASS 1280: / link /how-it-works 200
 PASS 1280: / link /results 200
 PASS 1280: / link /screen/07387595 200
 PASS 1280: / link /screen/02873779 200
 PASS 1280: / link /screen/16268871 200
 PASS 1280: / link /screen/01126618 200
+PASS 1280: / link /screen/02873779?tour=1 200
 PASS 1280: / link /screen/01544410 200
 PASS 1280: / link /screen/08539171 200
 PASS 1280: / anchor #main has a target
@@ -116,6 +352,8 @@ PASS 1280: / every link and button has a name 0 unnamed
 PASS 1280: / one h1
 PASS 1280: /screen link / 200
 PASS 1280: /screen link /screen 200
+PASS 1280: /screen link /portfolio 200
+PASS 1280: /screen link /what-if 200
 PASS 1280: /screen link /how-it-works 200
 PASS 1280: /screen link /results 200
 PASS 1280: /screen anchor #main has a target
@@ -124,6 +362,8 @@ PASS 1280: /screen every link and button has a name 0 unnamed
 PASS 1280: /screen one h1
 PASS 1280: /screen/01544410 link / 200
 PASS 1280: /screen/01544410 link /screen 200
+PASS 1280: /screen/01544410 link /portfolio 200
+PASS 1280: /screen/01544410 link /what-if 200
 PASS 1280: /screen/01544410 link /how-it-works 200
 PASS 1280: /screen/01544410 link /results 200
 PASS 1280: /screen/01544410 anchor #main has a target
@@ -139,8 +379,205 @@ PASS 1280: /screen/01544410 anchor #cypher has a target
 PASS 1280: /screen/01544410 external links are https 8 links
 PASS 1280: /screen/01544410 every link and button has a name 0 unnamed
 PASS 1280: /screen/01544410 one h1
+PASS 1280: /portfolio link / 200
+PASS 1280: /portfolio link /screen 200
+PASS 1280: /portfolio link /portfolio 200
+PASS 1280: /portfolio link /what-if 200
+PASS 1280: /portfolio link /how-it-works 200
+PASS 1280: /portfolio link /results 200
+PASS 1280: /portfolio anchor #main has a target
+PASS 1280: /portfolio external links are https 8 links
+PASS 1280: /portfolio every link and button has a name 0 unnamed
+PASS 1280: /portfolio one h1
+PASS 1280: /what-if link / 200
+PASS 1280: /what-if link /screen 200
+PASS 1280: /what-if link /portfolio 200
+PASS 1280: /what-if link /what-if 200
+PASS 1280: /what-if link /how-it-works 200
+PASS 1280: /what-if link /results 200
+PASS 1280: /what-if link /screen/07343707 200
+PASS 1280: /what-if link /screen/10837649 200
+PASS 1280: /what-if link /screen/10831084 200
+PASS 1280: /what-if link /screen/03920255 200
+PASS 1280: /what-if link /screen/09361466 200
+PASS 1280: /what-if link /screen/09438960 200
+PASS 1280: /what-if link /screen/10780001 200
+PASS 1280: /what-if link /screen/06035106 200
+PASS 1280: /what-if link /screen/03853947 200
+PASS 1280: /what-if link /screen/03382553 200
+PASS 1280: /what-if link /screen/00122154 200
+PASS 1280: /what-if link /screen/03603617 200
+PASS 1280: /what-if link /screen/07168188 200
+PASS 1280: /what-if link /screen/07746795 200
+PASS 1280: /what-if link /screen/02767493 200
+PASS 1280: /what-if link /screen/10505083 200
+PASS 1280: /what-if link /screen/05476134 200
+PASS 1280: /what-if link /screen/03106525 200
+PASS 1280: /what-if link /screen/01454064 200
+PASS 1280: /what-if link /screen/02548079 200
+PASS 1280: /what-if link /screen/15470952 200
+PASS 1280: /what-if link /screen/03018173 200
+PASS 1280: /what-if link /screen/06037774 200
+PASS 1280: /what-if link /screen/05583075 200
+PASS 1280: /what-if link /screen/03368629 200
+PASS 1280: /what-if link /screen/09069696 200
+PASS 1280: /what-if link /screen/OC332179 200
+PASS 1280: /what-if link /screen/01899316 200
+PASS 1280: /what-if link /screen/02189915 200
+PASS 1280: /what-if link /screen/09090984 200
+PASS 1280: /what-if link /screen/05104525 200
+PASS 1280: /what-if link /screen/10402528 200
+PASS 1280: /what-if link /screen/08902485 200
+PASS 1280: /what-if link /screen/02798284 200
+PASS 1280: /what-if link /screen/09060483 200
+PASS 1280: /what-if link /screen/06620888 200
+PASS 1280: /what-if link /screen/04330127 200
+PASS 1280: /what-if link /screen/13938562 200
+PASS 1280: /what-if link /screen/13591056 200
+PASS 1280: /what-if link /screen/02244395 200
+PASS 1280: /what-if link /screen/01721624 200
+PASS 1280: /what-if link /screen/12657076 200
+PASS 1280: /what-if link /screen/01837522 200
+PASS 1280: /what-if link /screen/04100612 200
+PASS 1280: /what-if link /screen/09836654 200
+PASS 1280: /what-if link /screen/00029423 200
+PASS 1280: /what-if link /screen/SC115530 200
+PASS 1280: /what-if link /screen/14953589 200
+PASS 1280: /what-if link /screen/00789476 200
+PASS 1280: /what-if link /screen/07533961 200
+PASS 1280: /what-if link /screen/11354408 200
+PASS 1280: /what-if link /screen/07447367 200
+PASS 1280: /what-if link /screen/05075022 200
+PASS 1280: /what-if link /screen/09452808 200
+PASS 1280: /what-if link /screen/03880081 200
+PASS 1280: /what-if link /screen/06525088 200
+PASS 1280: /what-if link /screen/03573626 200
+PASS 1280: /what-if link /screen/OC318149 200
+PASS 1280: /what-if link /screen/07300180 200
+PASS 1280: /what-if link /screen/05572093 200
+PASS 1280: /what-if link /screen/00824821 200
+PASS 1280: /what-if link /screen/12875660 200
+PASS 1280: /what-if link /screen/00156663 200
+PASS 1280: /what-if link /screen/00453791 200
+PASS 1280: /what-if link /screen/03100815 200
+PASS 1280: /what-if link /screen/09023753 200
+PASS 1280: /what-if link /screen/05656601 200
+PASS 1280: /what-if link /screen/00002065 200
+PASS 1280: /what-if link /screen/05837428 200
+PASS 1280: /what-if link /screen/00929027 200
+PASS 1280: /what-if link /screen/00030397 200
+PASS 1280: /what-if link /screen/02886378 200
+PASS 1280: /what-if link /screen/00998314 200
+PASS 1280: /what-if link /screen/03944915 200
+PASS 1280: /what-if link /screen/05972500 200
+PASS 1280: /what-if link /screen/02746621 200
+PASS 1280: /what-if link /screen/07947946 200
+PASS 1280: /what-if link /screen/10777970 200
+PASS 1280: /what-if link /screen/01451007 200
+PASS 1280: /what-if link /screen/14475048 200
+PASS 1280: /what-if link /screen/03966729 200
+PASS 1280: /what-if link /screen/01525148 200
+PASS 1280: /what-if link /screen/16216093 200
+PASS 1280: /what-if link /screen/09325602 200
+PASS 1280: /what-if link /screen/00167591 200
+PASS 1280: /what-if link /screen/05674101 200
+PASS 1280: /what-if link /screen/SC373580 200
+PASS 1280: /what-if link /screen/03481736 200
+PASS 1280: /what-if link /screen/02598228 200
+PASS 1280: /what-if link /screen/06890768 200
+PASS 1280: /what-if link /screen/10849889 200
+PASS 1280: /what-if link /screen/03367023 200
+PASS 1280: /what-if link /screen/15589813 200
+PASS 1280: /what-if link /screen/13281166 200
+PASS 1280: /what-if link /screen/06596787 200
+PASS 1280: /what-if link /screen/05172586 200
+PASS 1280: /what-if link /screen/04365195 200
+PASS 1280: /what-if link /screen/14830247 200
+PASS 1280: /what-if link /screen/05933192 200
+PASS 1280: /what-if link /screen/08820870 200
+PASS 1280: /what-if link /screen/12359612 200
+PASS 1280: /what-if link /screen/06043483 200
+PASS 1280: /what-if link /screen/01048359 200
+PASS 1280: /what-if link /screen/10026837 200
+PASS 1280: /what-if link /screen/03140521 200
+PASS 1280: /what-if link /screen/00770813 200
+PASS 1280: /what-if link /screen/02127410 200
+PASS 1280: /what-if link /screen/03430230 200
+PASS 1280: /what-if link /screen/02343760 200
+PASS 1280: /what-if link /screen/09571824 200
+PASS 1280: /what-if link /screen/06740579 200
+PASS 1280: /what-if link /screen/06027254 200
+PASS 1280: /what-if link /screen/13834919 200
+PASS 1280: /what-if link /screen/02528877 200
+PASS 1280: /what-if link /screen/10849859 200
+PASS 1280: /what-if link /screen/02670617 200
+PASS 1280: /what-if link /screen/07181686 200
+PASS 1280: /what-if link /screen/02539870 200
+PASS 1280: /what-if link /screen/03777473 200
+PASS 1280: /what-if link /screen/07124797 200
+PASS 1280: /what-if link /screen/11396754 200
+PASS 1280: /what-if link /screen/02694983 200
+PASS 1280: /what-if link /screen/07479960 200
+PASS 1280: /what-if link /screen/10026937 200
+PASS 1280: /what-if link /screen/01676637 200
+PASS 1280: /what-if link /screen/08595290 200
+PASS 1280: /what-if link /screen/03199160 200
+PASS 1280: /what-if link /screen/00479564 200
+PASS 1280: /what-if link /screen/14706567 200
+PASS 1280: /what-if link /screen/04141142 200
+PASS 1280: /what-if link /screen/14331775 200
+PASS 1280: /what-if link /screen/09280068 200
+PASS 1280: /what-if link /screen/13679264 200
+PASS 1280: /what-if link /screen/02625007 200
+PASS 1280: /what-if link /screen/15615429 200
+PASS 1280: /what-if link /screen/SC157176 200
+PASS 1280: /what-if link /screen/05384799 200
+PASS 1280: /what-if link /screen/03243002 200
+PASS 1280: /what-if link /screen/04088248 200
+PASS 1280: /what-if link /screen/09213529 200
+PASS 1280: /what-if link /screen/00239726 200
+PASS 1280: /what-if link /screen/00633480 200
+PASS 1280: /what-if link /screen/01026167 200
+PASS 1280: /what-if link /screen/11513275 200
+PASS 1280: /what-if link /screen/05657372 200
+PASS 1280: /what-if link /screen/00048839 200
+PASS 1280: /what-if link /screen/09206065 200
+PASS 1280: /what-if link /screen/03520497 200
+PASS 1280: /what-if link /screen/01690574 200
+PASS 1280: /what-if link /screen/06599571 200
+PASS 1280: /what-if link /screen/06312831 200
+PASS 1280: /what-if link /screen/03406347 200
+PASS 1280: /what-if link /screen/00617987 200
+PASS 1280: /what-if link /screen/09149995 200
+PASS 1280: /what-if link /screen/06195309 200
+PASS 1280: /what-if link /screen/11393433 200
+PASS 1280: /what-if link /screen/00448911 200
+PASS 1280: /what-if link /screen/04542138 200
+PASS 1280: /what-if link /screen/05322518 200
+PASS 1280: /what-if link /screen/06457838 200
+PASS 1280: /what-if link /screen/04771242 200
+PASS 1280: /what-if link /screen/05091707 200
+PASS 1280: /what-if link /screen/03782379 200
+PASS 1280: /what-if link /screen/09422850 200
+PASS 1280: /what-if link /screen/01003653 200
+PASS 1280: /what-if link /screen/SC036854 200
+PASS 1280: /what-if link /screen/02845335 200
+PASS 1280: /what-if link /screen/02869547 200
+PASS 1280: /what-if link /screen/00243011 200
+PASS 1280: /what-if link /screen/04120344 200
+PASS 1280: /what-if link /screen/08668819 200
+PASS 1280: /what-if link /screen/04108747 200
+PASS 1280: /what-if link /screen/SC327000 200
+PASS 1280: /what-if link /screen/03033634 200
+PASS 1280: /what-if link /screen/03104285 200
+PASS 1280: /what-if anchor #main has a target
+PASS 1280: /what-if external links are https 16 links
+PASS 1280: /what-if every link and button has a name 0 unnamed
+PASS 1280: /what-if one h1
 PASS 1280: /how-it-works link / 200
 PASS 1280: /how-it-works link /screen 200
+PASS 1280: /how-it-works link /portfolio 200
+PASS 1280: /how-it-works link /what-if 200
 PASS 1280: /how-it-works link /how-it-works 200
 PASS 1280: /how-it-works link /results 200
 PASS 1280: /how-it-works anchor #main has a target
@@ -163,6 +600,8 @@ PASS 1280: /how-it-works every link and button has a name 0 unnamed
 PASS 1280: /how-it-works one h1
 PASS 1280: /results link / 200
 PASS 1280: /results link /screen 200
+PASS 1280: /results link /portfolio 200
+PASS 1280: /results link /what-if 200
 PASS 1280: /results link /how-it-works 200
 PASS 1280: /results link /results 200
 PASS 1280: /results anchor #main has a target
@@ -170,6 +609,8 @@ PASS 1280: /results external links are https 44 links
 PASS 1280: /results every link and button has a name 0 unnamed
 PASS 1280: /results one h1
 PASS 1280: header nav Screen
+PASS 1280: header nav Portfolio
+PASS 1280: header nav What if
 PASS 1280: header nav How it works
 PASS 1280: header nav Results
 PASS 1280: wordmark returns home
@@ -180,6 +621,12 @@ PASS 1280: tab 3 selected
 PASS 1280: tabs show different panels
 PASS 1280: copy button puts the command on the clipboard 01544410
 PASS 1280: focus ring visible on Tab
+PASS 1280: what-if shows 200 rows
+PASS 1280: what-if search filters the table 1
+PASS 1280: what-if company links to its memo
+PASS 1280: what-if memo link opens the memo
+PASS 1280: what-if search with no match shows none
+PASS 1280: what-if shows the verified numbers
 PASS 1280: accordion expands
 PASS 1280: accordion collapses
 PASS 1280: search is compact above an open memo 98 px
@@ -188,16 +635,35 @@ PASS 1280: #ruling clears the sticky header 160 px
 PASS 1280: #graph clears the sticky header 160 px
 PASS 1280: #owners clears the sticky header 160 px
 PASS 1280: #designation clears the sticky header 160 px
-PASS 1280: #cypher clears the sticky header 207 px
+PASS 1280: #cypher clears the sticky header 160 px
 PASS 1280: designation finding shown
 PASS 1280: confirmed badge is not red rgb(14, 90, 90)
 PASS 1280: graph is visible
 PASS 1280: graph text is legible 15.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://127.0.0.1:65355/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:51535/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
+PASS 1280: console chunk not loaded before opening
+PASS 1280: tour chunk not loaded before starting
+PASS 1280: console toggle expands
+PASS 1280: console shows the memo statement
+PASS 1280: console runs the memo's ofac_50 query 1 row in 2.0 ms. 1 rows shown
+PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
+PASS 1280: console caps rows at 200 500 rows in 1.7 ms, showing the first 200. 200
+PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
+PASS 1280: store unchanged after the refused write 1
+PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
+PASS 1280: tour opens from the landing page
+PASS 1280: tour starts on the verdict The verdict
+PASS 1280: tour focuses its Next button
+PASS 1280: tour advances by keyboard The ownership chain
+PASS 1280: tour has 5 or 6 steps 6
+PASS 1280: tour closes on Escape
+PASS 1280: tour dismissal remembered
+PASS 1280: tour ends on the console Run the Cypher yourself
+PASS 1280: tour Done closes
 PASS 1280: no page errors
 0 failed

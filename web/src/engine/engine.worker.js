@@ -178,6 +178,25 @@ async function openCompany({ number }) {
   };
 }
 
+const WRITE_CLAUSE = /\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|FOREACH|LOAD\s+CSV|ALTER|GRANT|DENY|REVOKE)\b/i;
+const CONSOLE_ROW_CAP = 200;
+
+const withoutLiterals = (statement) => statement
+  .replace(/\/\*[\s\S]*?\*\//g, ' ')
+  .replace(/\/\/[^\n]*/g, ' ')
+  .replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`[^`]*`/g, "''");
+
+function consoleRun({ statement, params }) {
+  const bare = withoutLiterals(statement);
+  const write = bare.match(WRITE_CLAUSE);
+  if (write) throw new Error(`Read-only console: ${write[1].toUpperCase()} would change the store, so it was not run. Use MATCH, WITH, UNWIND, CALL subqueries and RETURN.`);
+  if (/;\s*\S/.test(bare)) throw new Error('Run one statement at a time.');
+  const started = performance.now();
+  const envelope = execute(statement.trim().replace(/;\s*$/, ''), params);
+  const rows = envelope.rows ?? [];
+  return { rows: rows.slice(0, CONSOLE_ROW_CAP), total: rows.length, capped: rows.length > CONSOLE_ROW_CAP, elapsedMs: envelope.elapsed_ms ?? performance.now() - started };
+}
+
 self.onmessage = async (event) => {
   const message = event.data;
   try {
@@ -187,6 +206,8 @@ self.onmessage = async (event) => {
       send({ id: message.id, result: await find(message) });
     } else if (message.op === 'open') {
       send({ id: message.id, result: await openCompany(message) });
+    } else if (message.op === 'console') {
+      send({ id: message.id, result: consoleRun(message) });
     } else if (message.op === 'run') {
       const envelope = execute(message.statement, message.params);
       send({ id: message.id, result: envelope, wasmMemoryBytes: wasmMemory.buffer.byteLength });

@@ -1,0 +1,30 @@
+parties that own a company with a share band: 640983
+parties whose designation alone would reach 50% (upper bound) in at least one company: 640953
+parties that would put 2 or more companies at a confirmed 50% or more: 194759
+parties that would put 10 or more companies at a confirmed 50% or more: 11924
+convention: per chain lo = product of shares_lo/100, summed across chains, up to 6 OWNS hops, chains stop at strongly listed parties; counts exclude the party itself and ignore stakes held through other blockers (the what-if transaction adds those)
+1. Company HARKERS ASSOCIATES LIMITED 07343707 (node 330961): 1233 confirmed, 1233 possible, 1233 reached
+2. Company Pleasington Golf Club N/A (node 2009): 1217 confirmed, 1735 possible, 1739 reached
+3. Person Mr Andrew Simon Davis  (node 1017856): 1114 confirmed, 1268 possible, 1269 reached
+4. Company SPECSAVERS UK HOLDINGS LIMITED 10837649 (node 20991): 908 confirmed, 1816 possible, 1817 reached
+5. Company CSC CORPORATE SERVICES (UK) LIMITED 10831084 (node 305138): 826 confirmed, 843 possible, 843 reached
+6. Company CSC CORPORATE SERVICES (LONDON) LIMITED 03920255 (node 153848): 808 confirmed, 819 possible, 819 reached
+7. Company Fd Secretarial Ltd 09361466 (node 468577): 650 confirmed, 651 possible, 651 reached
+8. Company OSTREA PARTICIPATIONS LIMITED 09438960 (node 188885): 631 confirmed, 634 possible, 634 reached
+9. Person Radovan Koljevic  (node 1096216): 630 confirmed, 661 possible, 661 reached
+10. Company CSC CAPITAL MARKETS UK LIMITED 10780001 (node 500217): 583 confirmed, 850 possible, 850 reached
+11. Company FRASERS GROUP PLC 06035106 (node 38384): 568 confirmed, 775 possible, 775 reached
+12. Company CSC MANAGEMENT SERVICES (UK) LIMITED 03853947 (node 90320): 520 confirmed, 832 possible, 832 reached
+13. Company NOMINA PLC 03382553 (node 132959): 510 confirmed, 510 possible, 510 reached
+14. Company Iwg Plc 00122154 (node 71950): 484 confirmed, 485 possible, 485 reached
+15. Company NOMINA SERVICES LIMITED 03603617 (node 105766): 466 confirmed, 466 possible, 466 reached
+16. Company Pitney Bowes Inc 00000000 (node 3878): 430 confirmed, 536 possible, 540 reached
+17. Company Woodberry Secretarial Limited 07168188 (node 139368): 416 confirmed, 416 possible, 416 reached
+18. Company The Chelmsford Club ( Assocated) NOT APPLICABLE (node 220): 351 confirmed, 554 possible, 557 reached
+19. Company INSPIRING VET CARE LIMITED 07746795 (node 48308): 335 confirmed, 344 possible, 344 reached
+20. Company FRS ESTATES LIMITED 02767493 (node 100124): 318 confirmed, 318 possible, 318 reached
+21. Company IVC ACQUISITION LTD 10505083 (node 188167): 317 confirmed, 356 possible, 356 reached
+22. Company HO2 MANAGEMENT LIMITED 05476134 (node 3367): 316 confirmed, 511 possible, 519 reached
+23. Company ITV STUDIOS LIMITED 03106525 (node 17541): 297 confirmed, 383 possible, 384 reached
+24. Company BERKELEY GROUP PLC(THE) 01454064 (node 26951): 292 confirmed, 426 possible, 426 reached
+25. Company WILMINGTON TRUST SP SERVICES (LONDON) LIMITED 02548079 (node 75155): 292 confirmed, 297 possible, 297 reached

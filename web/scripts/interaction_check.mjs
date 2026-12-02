@@ -17,7 +17,7 @@ const check = (name, ok, detail = '') => {
   lines.push(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ` ${detail}` : ''}`);
 };
 const ready = (page) => page.waitForFunction(() => window.__linkmap?.ready || window.__linkmap?.error, null, { timeout: 120000 });
-const routes = ['/', '/screen', '/screen/01544410', '/how-it-works', '/results'];
+const routes = ['/', '/screen', '/screen/01544410', '/portfolio', '/what-if', '/how-it-works', '/results'];
 
 for (const width of [390, 1280]) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
@@ -58,7 +58,7 @@ for (const width of [390, 1280]) {
       await page.getByRole('button', { name: 'Open menu' }).click();
       const dialog = page.getByRole('dialog');
       await dialog.waitFor();
-      for (const name of ['Home', 'Screen', 'How it works', 'Results', 'GitHub']) {
+      for (const name of ['Home', 'Screen', 'Portfolio', 'What if', 'How it works', 'Results', 'GitHub']) {
         check(`${tag} mobile menu has ${name}`, (await dialog.getByRole('link', { name }).count()) > 0);
       }
       await dialog.getByRole('link', { name: 'How it works' }).click();
@@ -66,7 +66,7 @@ for (const width of [390, 1280]) {
       await page.waitForTimeout(600);
       check(`${tag} mobile menu navigates and closes`, (await page.getByRole('dialog').count()) === 0);
     } else {
-      for (const [name, url] of [['Screen', '/screen'], ['How it works', '/how-it-works'], ['Results', '/results']]) {
+      for (const [name, url] of [['Screen', '/screen'], ['Portfolio', '/portfolio'], ['What if', '/what-if'], ['How it works', '/how-it-works'], ['Results', '/results']]) {
         await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click();
         await page.waitForURL(`**${url}`);
         check(`${tag} header nav ${name}`, page.url().endsWith(url));
@@ -111,6 +111,27 @@ for (const width of [390, 1280]) {
       return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2;
     });
     check(`${tag} focus ring visible on Tab`, focused);
+    await page.close();
+  }
+
+  {
+    const page = await open('/what-if');
+    await page.waitForSelector('[data-testid="what-if-row"]');
+    check(`${tag} what-if shows 200 rows`, (await page.locator('[data-testid="what-if-row"]').count()) === 200);
+    await page.fill('#what-if-search', 'specsavers uk holdings');
+    await page.waitForTimeout(200);
+    const filtered = await page.locator('[data-testid="what-if-row"]').count();
+    check(`${tag} what-if search filters the table`, filtered >= 1 && filtered < 200, String(filtered));
+    const memoLink = page.locator('[data-testid="what-if-row"] a[href="/screen/10837649"]');
+    check(`${tag} what-if company links to its memo`, (await memoLink.count()) === 1);
+    await memoLink.click();
+    await page.waitForURL('**/screen/10837649');
+    check(`${tag} what-if memo link opens the memo`, page.url().endsWith('/screen/10837649'));
+    await page.goBack();
+    await page.fill('#what-if-search', 'zzzz no such party');
+    await page.waitForTimeout(200);
+    check(`${tag} what-if search with no match shows none`, (await page.locator('[data-testid="what-if-row"]').count()) === 0);
+    check(`${tag} what-if shows the verified numbers`, (await page.locator('[data-testid="what-if-number"]').count()) === 3);
     await page.close();
   }
 
@@ -190,6 +211,83 @@ for (const width of [390, 1280]) {
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
     check(`${tag} direct load and refresh of /screen/01544410`, (await page.locator('[data-testid="company-number"]').innerText()).includes('01544410'));
+    await page.close();
+  }
+
+  {
+    const page = await open('/screen/02873779');
+    const chunks = [];
+    page.on('request', (request) => chunks.push(request.url()));
+    await ready(page);
+    await page.waitForSelector('[data-testid="company-number"]');
+    check(`${tag} console chunk not loaded before opening`, !chunks.some((url) => url.includes('CypherConsole')));
+    check(`${tag} tour chunk not loaded before starting`, !chunks.some((url) => /\/Tour-[^/]*\.js/.test(url)));
+    const toggle = page.locator('[data-testid="console-toggle"]');
+    await toggle.click();
+    check(`${tag} console toggle expands`, (await toggle.getAttribute('aria-expanded')) === 'true');
+    const editor = page.locator('[data-testid="console-editor"]');
+    await editor.waitFor();
+    check(`${tag} console shows the memo statement`, (await editor.inputValue()).includes('MATCH'));
+    const runAndWait = async (statement) => {
+      if (statement !== undefined) await editor.fill(statement);
+      await page.locator('[data-testid="console-run"]').click();
+      await page.waitForFunction(() => document.querySelector('[data-testid="console-status"], [data-testid="console-error"]') && !document.querySelector('[data-testid="console-run"]')?.disabled, null, { timeout: 30000 });
+    };
+    await runAndWait();
+    const ofacStatus = await page.locator('[data-testid="console-status"]').innerText().catch(() => '');
+    const ofacRows = await page.locator('[data-testid="console-table"] tbody tr').count();
+    check(`${tag} console runs the memo's ofac_50 query`, /\d+ rows? in/.test(ofacStatus) && ofacRows > 0, `${ofacStatus} ${ofacRows} rows shown`);
+    await runAndWait('MATCH (c:Company {number: $number}) RETURN c.number AS number, c.name AS name');
+    const cell = await page.locator('[data-testid="console-table"] tbody tr').first().innerText().catch(() => '');
+    check(`${tag} console runs an edited query`, cell.includes('02873779'), cell.replace(/\s+/g, ' '));
+    await runAndWait('UNWIND range(1, 500) AS i RETURN i');
+    const capped = await page.locator('[data-testid="console-status"]').innerText();
+    const cappedRows = await page.locator('[data-testid="console-table"] tbody tr').count();
+    check(`${tag} console caps rows at 200`, cappedRows === 200 && capped.includes('500 rows') && capped.includes('first 200'), `${capped} ${cappedRows}`);
+    await runAndWait("CREATE (:Company {number: 'X'}) RETURN 1 AS one");
+    const refusal = await page.locator('[data-testid="console-error"]').innerText().catch(() => '');
+    check(`${tag} console rejects a write`, refusal.includes('Read-only console') && refusal.includes('CREATE'), refusal.replace(/\s+/g, ' ').slice(0, 80));
+    await runAndWait('MATCH (c:Company) WHERE c.number = $number RETURN count(c) AS still');
+    const still = await page.locator('[data-testid="console-table"] tbody tr').first().innerText().catch(() => '');
+    check(`${tag} store unchanged after the refused write`, still.trim() === '1', still);
+    await page.locator('[data-testid="console-editor"]').fill('MATCH (n) RETURN count(n) AS n');
+    await page.getByRole('button', { name: 'Copy the query' }).click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    check(`${tag} console copy puts the query on the clipboard`, copied === 'MATCH (n) RETURN count(n) AS n', copied);
+    await page.close();
+  }
+
+  {
+    const page = await open('/');
+    await page.evaluate(() => localStorage.removeItem('linkmap.tour.dismissed'));
+    await page.waitForTimeout(400);
+    await page.locator('[data-testid="tour-start"]').first().click();
+    await page.waitForURL(/\/screen\/02873779/);
+    await ready(page);
+    const tour = page.locator('[data-testid="tour"]');
+    await tour.waitFor({ timeout: 60000 });
+    const dialog = tour.getByRole('dialog');
+    check(`${tag} tour opens from the landing page`, await dialog.isVisible());
+    const firstTitle = await dialog.locator('#tour-title').innerText();
+    check(`${tag} tour starts on the verdict`, firstTitle === 'The verdict', firstTitle);
+    check(`${tag} tour focuses its Next button`, await page.evaluate(() => document.activeElement?.getAttribute('data-testid') === 'tour-next'));
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(300);
+    const second = await dialog.locator('#tour-title').innerText();
+    check(`${tag} tour advances by keyboard`, second === 'The ownership chain', second);
+    const steps = (await dialog.innerText()).match(/of (\d+)/)?.[1];
+    check(`${tag} tour has 5 or 6 steps`, steps === '5' || steps === '6', steps);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    check(`${tag} tour closes on Escape`, (await page.locator('[data-testid="tour"]').count()) === 0);
+    check(`${tag} tour dismissal remembered`, (await page.evaluate(() => localStorage.getItem('linkmap.tour.dismissed'))) === '1');
+    await page.locator('[data-testid="tour-start"]').click();
+    await tour.waitFor();
+    for (let step = 0; step < Number(steps) - 1; step += 1) await page.locator('[data-testid="tour-next"]').click();
+    const lastTitle = await dialog.locator('#tour-title').innerText();
+    check(`${tag} tour ends on the console`, lastTitle === 'Run the Cypher yourself', lastTitle);
+    await page.locator('[data-testid="tour-next"]').click();
+    check(`${tag} tour Done closes`, (await page.locator('[data-testid="tour"]').count()) === 0);
     await page.close();
   }
 
