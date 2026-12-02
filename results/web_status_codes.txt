@@ -1,0 +1,12 @@
+HTTP status codes from https://trylinkmap.vercel.app, 2026-12-02
+200 /
+200 /screen
+200 /screen/02873779
+200 /screen/00238937
+200 /how-it-works
+200 /results
+200 /sitemap.xml
+200 /robots.txt
+200 /llms.txt
+404 /nonexistent
+404 /screen/nonexistent

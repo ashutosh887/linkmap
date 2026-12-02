@@ -1,0 +1,56 @@
+5 of 5 ownership loops still standing on the live Companies House pages
+check date: 2026-12-02
+frozen set: evals/rings_live_set.csv sha256 84ee43462b59fd7a37215ddd11cd744807bf2c3e20bb0a6db76e3a9fb0193bea (seed 887, drawn from results/ownership_rings.tsv by scripts/rings_handcheck_live.py)
+still standing = for every link round the loop, the owned company's PSC page lists the owner as an Active PSC with the share band equal to the snapshot band
+scope: confirms that the register still shows each link. It does not say whether the loop is an error or a legitimate structure
+source: https://find-and-update.company-information.service.gov.uk/company/<number>/persons-with-significant-control, one request per second, cached in data/work/live_rings/
+
+loop rank 101, 2 companies: DECEMBER GROUP LIMITED (06708809) > DECEMBER GROUP TRUSTEE LIMITED (16034641) > DECEMBER GROUP LIMITED
+  snapshot links: 75-100% > 75-100%
+  link 06708809 (DECEMBER GROUP LIMITED) -> 16034641 (DECEMBER GROUP TRUSTEE LIMITED): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/16034641/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: December Group Limited [Active, notified 22 October 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  link 16034641 (DECEMBER GROUP TRUSTEE LIMITED) -> 06708809 (DECEMBER GROUP LIMITED): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/06708809/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: December Group Trustee Limited [Active, notified 28 October 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+loop rank 103, 2 companies: GIPPING PROJECTS LIMITED (06855720) > GIPPING TRUSTEES LIMITED (15047063) > GIPPING PROJECTS LIMITED
+  snapshot links: 75-100% > 75-100%
+  link 06855720 (GIPPING PROJECTS LIMITED) -> 15047063 (GIPPING TRUSTEES LIMITED): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/15047063/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: Gipping Projects Limited [Active, notified 3 August 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  link 15047063 (GIPPING TRUSTEES LIMITED) -> 06855720 (GIPPING PROJECTS LIMITED): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/06855720/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: Gipping Trustees Limited [Active, notified 24 August 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  overall: STANDING
+
+loop rank 195, 2 companies: CS CREATIVE LTD (14199215) > SSOCM HOLDINGS LTD (17063942) > CS CREATIVE LTD
+  snapshot links: 75-100% > 75-100%
+  link 14199215 (CS CREATIVE LTD) -> 17063942 (SSOCM HOLDINGS LTD): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/17063942/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: Cs Creative Ltd [Active, notified 16 April 2026] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
+  link 17063942 (SSOCM HOLDINGS LTD) -> 14199215 (CS CREATIVE LTD): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/14199215/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: Ssocm Holdings Ltd [Active, notified 16 April 2026] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
+  overall: STANDING
+
+loop rank 250, 2 companies: SPACE WORKPLACE LIMITED (04008485) > SPACE WORKPLACE TRUSTEES LIMITED (17539433) > SPACE WORKPLACE LIMITED
+  snapshot links: 75-100% > 50-75%
+  link 04008485 (SPACE WORKPLACE LIMITED) -> 17539433 (SPACE WORKPLACE TRUSTEES LIMITED): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/17539433/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: Space Workplace Limited [Active, notified 24 October 2026] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  link 17539433 (SPACE WORKPLACE TRUSTEES LIMITED) -> 04008485 (SPACE WORKPLACE LIMITED): snapshot 50-75%
+    live page: https://find-and-update.company-information.service.gov.uk/company/04008485/persons-with-significant-control
+    STANDING: active, share band 50-75% unchanged: Space Workplace Trustees Limited [Active, notified 27 October 2026] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%
+  overall: STANDING
+
+loop rank 254, 2 companies: MIA 18 LIMITED (04513261) > FUTURE DESIGNS EOT LIMITED (13377208) > MIA 18 LIMITED
+  snapshot links: 75-100% > 50-75%
+  link 04513261 (MIA 18 LIMITED) -> 13377208 (FUTURE DESIGNS EOT LIMITED): snapshot 75-100%
+    live page: https://find-and-update.company-information.service.gov.uk/company/13377208/persons-with-significant-control
+    STANDING: active, share band 75-100% unchanged: Mia 18 Limited [Active, notified 5 May 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+  link 13377208 (FUTURE DESIGNS EOT LIMITED) -> 04513261 (MIA 18 LIMITED): snapshot 50-75%
+    live page: https://find-and-update.company-information.service.gov.uk/company/04513261/persons-with-significant-control
+    STANDING: active, share band 50-75% unchanged: Future Designs Eot Limited [Active, notified 12 July 2021] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%; Right to appoint or remove directors
+  overall: STANDING

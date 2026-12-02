@@ -1,3 +1,5 @@
+import type { LoopRow } from '@/features/rings/types';
+
 export interface EngineStats {
   engineMs: number;
   companies: number;
@@ -183,6 +185,7 @@ export interface Memo {
   ofac: OfacRow | null;
   uk: UkRow | null;
   flags: FlagRow[];
+  loops: LoopRow[];
   onDesignationDate: DesignationRow[];
   directListings: Listing[];
   directUkListings: Listing[];

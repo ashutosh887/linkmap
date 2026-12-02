@@ -58,6 +58,16 @@ export const features = [
     source: { script: 'scripts/transfers.py', file: 'results/post_designation_transfers.txt' },
   },
   {
+    id: 'ownership-loops',
+    title: 'Ownership loops to review',
+    body: 'Companies that own each other, in pairs or in threes, are found with one Cypher pattern that returns to its start. Each loop shows its stake bands and its circular stake. Many are legitimate group structures or register errors, so the memo calls each one a loop to review.',
+    icon: 'graph',
+    to: '/screen',
+    relateFeature: 'Cyclic path patterns in Cypher over OWNS, with UNION ALL and CALL subqueries',
+    measured: { value: '389 loops', label: '362 pairs (272 with a lower bound of 50% or more both ways) and 27 three-company loops on 759 companies; 249 have a trustee, nominee or EOT company in them' },
+    source: { script: 'scripts/ownership_rings.py', file: 'results/ownership_rings.txt' },
+  },
+  {
     id: 'any-company',
     title: 'Any company in the browser',
     body: 'The page fetches one closure shard for the company, loads it into a Relate engine in the tab and runs the memo Cypher there. No server runs queries.',

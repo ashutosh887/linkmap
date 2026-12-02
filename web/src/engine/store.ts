@@ -37,6 +37,7 @@ export type MemoSummary =
     ofac: Memo['ofac'];
     uk: Memo['uk'];
     flags: Memo['flags'];
+    loops: Memo['loops'];
     controls: Omit<ControlRow, 'rel_id'>[];
   };
 
@@ -53,6 +54,7 @@ async function memoSummary(number: string, witnessTotalEdges: number): Promise<M
     ofac: memo.ofac,
     uk: memo.uk,
     flags: memo.flags,
+    loops: memo.loops,
     controls: memo.controls.map(({ rel_id: _, ...control }) => control),
   };
 }

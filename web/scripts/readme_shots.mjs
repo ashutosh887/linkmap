@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const base = process.env.LINKMAP_URL ?? 'https://trylinkmap.vercel.app';
+const shots = [
+  ['linkmap-site-home', '/'],
+  ['linkmap-memo-02873779', '/screen/02873779'],
+  ['linkmap-memo-01544410', '/screen/01544410'],
+];
+const browser = await chromium.launch();
+for (const [name, path] of shots) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(`${base}${path}`);
+  if (path.startsWith('/screen/')) await page.waitForSelector('[data-testid="company-number"]', { timeout: 120000 });
+  await page.waitForTimeout(1500);
+  const file = join(root, 'assets', 'readme', `${name}.png`);
+  await page.screenshot({ path: file, clip: { x: 0, y: 0, width: 1280, height: 800 } });
+  console.log(file);
+  await page.close();
+}
+await browser.close();

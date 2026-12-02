@@ -1,0 +1,40 @@
+Neo4j 2026.10.2 community in Docker (neo4j:community), Query API on localhost:7475
+Relate v1.5.0
+Case: 02873779 (ROBINBEST LIMITED), scope: scripts/bolt/closure_02873779.cypher
+Source: a temporary copy of linkmap.rl with name_vec removed from 27 Person nodes. Neo4j Community stores no VECTOR properties (aligned and standard formats; block is Enterprise). No memo statement reads name_vec.
+
+relate push (17.4 s):
+  entity                                total  created  updated  skipped  warn  merge key  policy  batches
+  Company                                   2        2        0        0     0  id         add           1
+  Person                                    1        1        0        0     0  id         add           1
+  Sanctioned                                3        3        0        0     0  id         add           1
+  (Company)-[:LISTED_AS]->(Sanctioned)      2        2        0        0     0             add           1
+  (Person)-[:LISTED_AS]->(Sanctioned)       1        1        0        0     0             add           1
+  (Company)-[:OWNS]->(Company)              1        1        0        0     0             add           1
+  (Person)-[:OWNS]->(Company)               1        1        0        0     0             add           1
+  pushed 11 rows in 7 statements (6505 bytes) in 5007 ms
+second push of the same scope (0 created: every row merges on its key):
+  entity                                total  created  updated  skipped  warn  merge key  policy  batches
+  Company                                   2        0        2        0     0  id         add           1
+  Person                                    1        0        1        0     0  id         add           1
+  Sanctioned                                3        0        3        0     0  id         add           1
+  (Company)-[:LISTED_AS]->(Sanctioned)      2        0        2        0     0             add           1
+  (Person)-[:LISTED_AS]->(Sanctioned)       1        0        1        0     0             add           1
+  (Company)-[:OWNS]->(Company)              1        0        1        0     0             add           1
+  (Person)-[:OWNS]->(Company)               1        0        1        0     0             add           1
+  pushed 11 rows in 7 statements (6505 bytes) in 799 ms
+
+relate pull (0.5 s): pulled 6 new / 0 reused nodes, 5 new / 0 reused rels (+ 0 constraints, 0 indexes; 0 schema skipped) into a new .rl
+
+counts       source closure   pulled back
+  node Company               2            2
+  node Person                1            1
+  node Sanctioned            3            3
+  rel  LISTED_AS             3            3
+  rel  OWNS                  2            2
+counts match: True
+
+memo (scripts/memo.py --format json, timings, statement text, element ids and whole-store edge totals removed):
+  source verdicts: OFAC blocked, owners [('Mr Salim Ahmed Said', 56.25, 100.0, 'confirmed')]
+  pulled verdicts: OFAC blocked, owners [('Mr Salim Ahmed Said', 56.25, 100.0, 'confirmed')]
+memo identical: True

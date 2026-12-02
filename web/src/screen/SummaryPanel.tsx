@@ -16,6 +16,7 @@ const SECTIONS = [
   { id: 'graph', label: 'Ownership graph' },
   { id: 'owners', label: 'Owners at 25%' },
   { id: 'designation', label: 'Owners on designation date' },
+  { id: 'loops', label: 'Ownership loops' },
   { id: 'flags', label: 'Register flags' },
   { id: 'control', label: 'Control paths' },
   { id: 'cypher', label: 'Cypher' },

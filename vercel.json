@@ -8,8 +8,7 @@
   },
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/screen/:number", "destination": "/screen/index.html" },
-    { "source": "/((?!assets/|shards/|names/|relate/|.*\\.[a-z0-9]+$).*)", "destination": "/index.html" }
+    { "source": "/screen/:number([A-Za-z0-9]{8})", "destination": "/screen/index.html" }
   ],
   "headers": [
     {

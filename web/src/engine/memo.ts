@@ -10,6 +10,7 @@ import pscFlags from '../../../queries/psc_flags.cypher?raw';
 import graphEdges from '../../queries/graph_edges.cypher?raw';
 import listedParty from '../../queries/listed_party.cypher?raw';
 import ukListedParty from '../../queries/uk_listed_party.cypher?raw';
+import { OWNERSHIP_LOOPS_SOURCE, OWNERSHIP_LOOPS_STATEMENT, type LoopRow } from '../features/rings';
 import { findCompany, run } from './client';
 import { searchNames, searchEveryWord, type NameSearch } from './names';
 import type {
@@ -34,6 +35,7 @@ export const STATEMENTS = {
   uk_owned_or_controlled: ukOwnedOrControlled.trim(),
   psc_flags: pscFlags.trim(),
   owners_on_designation_date: ownersOnDesignationDate.trim(),
+  ownership_loops: OWNERSHIP_LOOPS_STATEMENT,
   graph_edges: withDepth(graphEdges),
 };
 
@@ -52,6 +54,7 @@ export const SOURCES: Record<StatementName, string> = {
   uk_owned_or_controlled: 'queries/uk_owned_or_controlled.cypher',
   psc_flags: 'queries/psc_flags.cypher',
   owners_on_designation_date: 'queries/owners_on_designation_date.cypher',
+  ownership_loops: OWNERSHIP_LOOPS_SOURCE,
   graph_edges: 'web/queries/graph_edges.cypher (drawing only)',
 };
 
@@ -129,6 +132,7 @@ export async function buildMemo(number: string, witnessTotalEdges: number): Prom
     ofac: rows<OfacRow>('ofac_50')[0] ?? null,
     uk: rows<UkRow>('uk_owned_or_controlled')[0] ?? null,
     flags: rows<FlagRow>('psc_flags'),
+    loops: rows<LoopRow>('ownership_loops'),
     onDesignationDate: rows<DesignationRow>('owners_on_designation_date'),
     directListings: (await run<Listing>(listedParty.trim(), { owner_id: number })).rows,
     directUkListings: (await run<Listing>(ukListedParty.trim(), { owner_id: number })).rows,

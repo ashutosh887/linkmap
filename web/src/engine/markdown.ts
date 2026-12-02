@@ -5,7 +5,7 @@ import { STATEMENTS, SOURCES, DEPTH, type StatementName } from './memo';
 import type { StoreInfo } from './types';
 
 export const MEMO_STATEMENTS: StatementName[] = ['effective_ownership', 'threshold_25', 'ownership_chains', 'control_paths', 'witness', 'ofac_50',
-  'uk_owned_or_controlled', 'psc_flags', 'owners_on_designation_date'];
+  'uk_owned_or_controlled', 'psc_flags', 'owners_on_designation_date', 'ownership_loops'];
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key]));
 const shellQuote = (text: string) => `'${text.replaceAll("'", "'\\''")}'`;

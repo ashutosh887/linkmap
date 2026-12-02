@@ -6,6 +6,18 @@ Live page: https://trylinkmap.vercel.app (any company opens there; see "Any comp
 
 Not legal advice. A lead list for a compliance analyst, every line re-runnable.
 
+[![The live screening memo for ROBINBEST LIMITED (02873779): OFAC blocked, UK not owned or controlled](assets/readme/linkmap-memo-02873779.png)](https://trylinkmap.vercel.app/screen/02873779)
+
+*Robinbest Limited (02873779) on the live site: blocked under the OFAC 50 Percent Rule, not owned or controlled under the UK test, from the same ownership graph.*
+
+[![The live screening memo for CEVA GROUND LOGISTICS UK LIMITED (01544410)](assets/readme/linkmap-memo-01544410.png)](https://trylinkmap.vercel.app/screen/01544410)
+
+*CEVA Ground Logistics UK (01544410): the owner at designation, and when its stake ended.*
+
+![The LinkMap landing page with a real memo and real example companies](assets/readme/linkmap-site-home.png)
+
+Screenshots are the first screen of the live pages at 1280 px wide (`web/scripts/readme_shots.mjs`).
+
 ## Use case
 
 A bank, a lawyer or a journalist who has to know who stands behind a UK company opens its Companies House page and sees the direct owners. Often the only owner shown is another company, and the chain above it has to be followed by hand. The sanctions rules make this matter in two ways.
@@ -20,7 +32,7 @@ The idea comes from Michael Hunger's relate-ideas list, under "Investigate & Exp
 
 ## Try it three ways in a minute
 
-**Web.** Open https://trylinkmap.vercel.app, type the start of a company name or its number (try `01544410`), and read the memo. Nothing is installed and no company name is sent to a server.
+**Web.** Open https://trylinkmap.vercel.app, type the start of a company name or its number (try `01544410`), or click one of the real example companies, and read the memo. The site is a React app with a page per memo (`/screen/01544410`), `/how-it-works` and `/results`, and each memo has a download as markdown. Nothing is installed and no company name is sent to a server. Unknown addresses return a real HTTP 404 (`results/web_status_codes.txt`).
 
 **CLI.** With `relate` installed (`curl -sSfL https://relatedb.ai/install.sh | bash`):
 
@@ -50,6 +62,8 @@ relate skill install
 ```
 
 Then ask: "Using linkmap.rl, who owned company 01544410 when JSC Russian Railways was designated, and when did that stake end?" More in "MCP worked questions" and "Ask your own coding agent".
+
+**Neo4j.** The same store opens in Neo4j Browser and the official Neo4j drivers over Bolt, with saved queries to import: `relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap`. See "Neo4j: Browser, driver, push and pull".
 
 ## How it uses Relate
 
@@ -147,6 +161,10 @@ Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 
 **20 of 20 checked chains still stand on the live Companies House pages**, checked on 2026-12-01 against the earlier store. The set (checksum unchanged) was not fetched again after the rebuild. These are seeded, frozen company-blocked entities that no list names. Script: `scripts/handcheck_live_select.py` and `scripts/handcheck_live_check.py`. Output: `results/handcheck_live.txt`, set checksum in `evals/handcheck_live_set.sha256`. See Limits for what this does and does not test.
 
+**Ownership loops to review.** 389 loops of companies that own each other through OWNS edges on 759 companies: 362 pairs (A owns B and B owns A), 272 of them with a lower bound of 50% or more both ways, and 27 three-company loops (14 at 50% or more on every link). 0 loops have a member with a strong sanctions listing. 5 of 5 loops in a frozen sample still stand on the live Companies House pages. Script: `scripts/ownership_rings.py` (statement `queries/ownership_rings.cypher`). Output: `results/ownership_rings.txt`, `results/ownership_rings.tsv`. Live check: `scripts/rings_handcheck_live.py`, set `evals/rings_live_set.csv`, output `results/rings_handcheck_live.txt`. See "Ownership loops to review".
+
+**Site checks.** Lighthouse on the live site, mobile emulation: `/` scores 98 performance, 100 accessibility, 100 best practices, 100 SEO; `/screen/01544410` scores 97, 100, 100, 100 (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The browser interaction check passes with 0 failures (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), the link check finds 41 of 41 linked repo paths and routes (`web/scripts/link_check.mjs`, `results/web_link_check.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`).
+
 **One graph, two laws.** Of the 42 companies with a verdict under either regime when only company blockers are used, 25 are OFAC-blocked and not owned or controlled under the UK test, 3 are both, and 4 are UK-only. When people whose name and birth month and year match a list entry also count as blockers, 63 companies have a verdict: 35 OFAC only, 9 both, 4 UK only, and 15 more are possibly blocked by OFAC. With every person lead counted, as the memo does, it is 64 companies, 44 of them blocked by OFAC. On the earlier store, before the date-of-birth step dropped name-only leads, it was 187 companies and 91 blocked. Script: `scripts/sanctions_verdicts.py`. Output: `results/sanctions_verdict_counts.txt`, `results/sanctions_verdicts.tsv`.
 
 **Sanctions join.** 46 of 91 UK company numbers parsed from SDN entries are found in Companies House and joined by exact number; 45 are not in it and are counted, not joined. Script: `scripts/build_graph.py`. Output: `results/sanctions_join_counts.txt`.
@@ -159,7 +177,7 @@ Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 
 ## Any company on the web
 
-https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The page holds no server code. `scripts/build_shards.py` cuts the store into 204 closure shards of 5,000 companies each (median 364,860 bytes) and 103 name files (10,327,588 bytes in all), 307 files and 81,013,143 bytes (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership closure (up to 6 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. Memos opened this way: median 163 ms from click to data once the engine is loaded, memo statements in WASM median 7.0 ms; the first memo after a cold load took 4,053 ms (`results/web_api_timing.txt`, headless Chromium, `scripts/web_api_parity.py`).
+https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The site (`web/`: React, TypeScript, Vite, Tailwind) holds no server code. Every route is prerendered with its own title, description, canonical link and structured data, plus a sitemap, `robots.txt` and `llms.txt`. `scripts/build_shards.py` cuts the store into 204 closure shards of 5,000 companies each (median 364,860 bytes) and 103 name files (10,327,588 bytes in all), 307 files and 81,013,143 bytes (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership closure (up to 6 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. Memos opened this way: median 163 ms from click to data once the engine is loaded, memo statements in WASM median 7.0 ms; the first memo after a cold load took 4,053 ms (`results/web_api_timing.txt`, headless Chromium, `scripts/web_api_parity.py`).
 
 Parity with the CLI is checked by comparing screening values, not sentences: owners with bands, verdicts, chains, witness counts, OFAC and UK rows, flags and control paths. 200 of 200 random companies and 64 of 64 screened companies match (`results/web_api_parity.txt`).
 
@@ -207,6 +225,14 @@ UK: no UK-designated person holds more than 50% or controls this company
 
 The current owner is not sanctioned. The memo shows who owned the company on 24 March 2022, the day of designation, and that the stake ended 14 days later.
 
+## Ownership loops to review
+
+The "company ownership rings" of Michael Hunger's list, as a section of the memo. `queries/ownership_rings.cypher` finds companies that own each other through OWNS: A owns B and B owns A, or A owns B, B owns C and C owns A. A loop is listed once, from its lowest company number, and the memo shows the circular stake, the product of the stakes round the loop for the lower and the upper bounds.
+
+Result (`results/ownership_rings.txt`): 389 loops on 759 companies. 362 are pairs, 272 of them with a lower bound of 50% or more both ways. 27 are three-company loops, 14 with 50% or more on every link. 0 loops have a member with a strong sanctions listing and 1 has a weak alias-name lead. 8 touch a company with a register flag. 249 have a trustee, nominee, custodian or employee-ownership-trust company among the members, by name.
+
+These are loops to review, and many are legitimate. The first is JOHN LEWIS PARTNERSHIP PLC (00238937) and JOHN LEWIS PARTNERSHIP TRUST LIMITED (00481406), each shown with 75-100% of the other, a circular stake of 56.25-100%. A trust that holds a company's shares for its employees while the company funds the trust looks like this on the register. Other loops will be filing errors. The data cannot say which. The check on the live Companies House pages (`results/rings_handcheck_live.txt`, 5 of 5 loops, every link an Active PSC with the same band, 10 fetches, 2026-12-02) shows only that the register still says what the store says. The site opens the first loop as a chip: https://trylinkmap.vercel.app/screen/00238937.
+
 ## The Relate extension
 
 LinkMap ships a `linkmap` importer for `relate run`. Install it from the release, point `RELATE_LOAD_CSV_DIR` at the folder that holds the extracted sources (`psc_N.tsv`, `company_names.csv`, `sanctions.csv`, `uk_designations.csv` and their id files), and run it into a new store:
@@ -220,6 +246,36 @@ relate clone my.rl linkmap.rl
 `--max-companies N` builds a subset and `--keep-csv` keeps the staged CSVs. The files are in `extension/`; `scripts/build_extension.py` builds the archive. The run took 118 s to stage and wrote a 306.9 MB store that `relate clone` compacts. `scripts/extension_counts.py` compares it with the reference build in `results/extension_counts.txt`.
 
 **What it does not do yet.** The extension runs the graph build only. It lacks the person-matching step (25,931 `ListedName` nodes, `match_strength`, the vector indexes, and dropping name-only edges: LISTED_AS stays 226 and UK_LISTED_AS 107, against 136 and 74 in `linkmap.rl`) and the ceased-owner step (652 `OWNED` edges, 21 extra Company nodes, 257 extra Person nodes, `designated_on`). The person step needs the store path, which an extension is never given; the ceased step reads files the extension does not stage. The verdict in `results/extension_counts.txt` against the final store is MISMATCH, with 8 differing lines. The `--github` install has not been tested from a public release.
+
+## Neo4j: Browser, driver, push and pull
+
+The same `linkmap.rl` opens in Neo4j's own tools. `relate serve` speaks Bolt, so Neo4j Browser and the official drivers connect to it without an export.
+
+**Neo4j Browser.** Serve the store read-only and connect the hosted Browser:
+
+```
+relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap
+```
+
+Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. In the Queries panel, press Upload and choose `scripts/bolt/linkmap_saved_queries.csv`. It adds a LinkMap folder with 16 saved queries: three graph pictures, three `:param number` setters, and the 10 statements in `queries/`. The CSV is Browser's own export format, written by `scripts/bolt/browser_saved_queries.py`. Steps: `scripts/bolt/browser_guide.md`. The screenshots come from `scripts/bolt/browser_shots.mjs`.
+
+![The OFAC 50% path to Robinbest (02873779) in Neo4j Browser](assets/readme/neo4j-browser-50-percent-02873779.png)
+
+![Saved query ofac_50 run for 02873779 in Neo4j Browser](assets/readme/neo4j-browser-saved-queries.png)
+
+![The 25% chain to 32 Dental Care (07387595) in Neo4j Browser](assets/readme/neo4j-browser-chain-07387595.png)
+
+![The designation of JSC Russian Railways and the owner of 01544410 in Neo4j Browser](assets/readme/neo4j-browser-designation-01544410.png)
+
+**Driver.** `scripts/bolt/bolt_check.mjs` reads the store with the official `neo4j-driver` 6 over Bolt 5.4 (server agent Relate/1.5.0), counts the nodes and runs the designation query for 01544410 (`results/bolt_check.txt`).
+
+**Push and pull.** `scripts/bolt/neo4j_roundtrip.py` pushes one case, the ownership closure of Robinbest (02873779), into Neo4j Community 2026.10.2 in Docker with `relate push`, pushes it again (0 created, 11 updated), pulls it back into a new store with `relate pull`, and runs the memo on both. Node and relationship counts match (2 Company, 1 Person, 3 Sanctioned, 3 LISTED_AS, 2 OWNS) and the memo verdicts are identical (`results/neo4j_roundtrip.txt`).
+
+Caveats:
+
+- `relate push` in Relate 1.5.0 sends `application/vnd.neo4j.query.v1.2`. Neo4j 5.26 and 2025.12 answer HTTP 415. Neo4j 2026.10 accepts it.
+- Neo4j Community cannot store vector properties, so the script drops `name_vec` (read only by `scripts/person_matching.py`, never by a memo statement) from a temporary copy before pushing. `linkmap.rl` is untouched. Aura was not tried, so the push to Aura is untested.
+- Chrome's Local Network Access check can block https://browser.neo4j.io from reaching `ws://localhost` until you allow it. The screenshot script turns the check off with Chromium flags.
 
 ## MCP worked questions
 
@@ -304,7 +360,10 @@ The browser page (`web/`) runs the same statements in the tab on a closure shard
 - **Hold-out is not independent.** The 158 of 500 comes from the same register as the declarations; a company that also declares its parent chain is the favourable case (`results/eval_results.txt`). The direct-only baseline scores 0% on the hold-out because the declared edge is removed, which is true by construction and says nothing about LinkMap.
 - **Foreign owners end the chain.** A foreign parent has no register entry above it, so a chain stops there. 66,423 of the 460,100 corporate-only companies have no complete chain within 4 hops, and 154,565 more have chains that end at a company.
 - **Snapshot.** Everything is as of 2026-12-01. The store is not updated.
-- **Browsers.** The page was tested in headless Chromium only (`results/web_api_timing.txt`): 4,053 ms from navigation to the first memo on a cold load, median 163 ms to open a company afterwards. Other browsers are untested.
+- **Browsers.** The site was tested in headless Chromium only (`results/web_api_timing.txt`, `results/web_interaction_check_live.txt`): 4,053 ms from navigation to the first memo on a cold load, median 163 ms to open a company afterwards. Lighthouse scores (`results/lighthouse.txt`) are one mobile-emulation run each on two pages. Other browsers are untested.
+- **Loops are not findings.** An ownership loop is a structure to review. The store cannot tell an employee trust from a filing error, and the live check covers 5 loops of 389.
+- **Neo4j push is tested on one case.** The round trip covers the 02873779 closure on Neo4j Community in Docker. Whole-store push, Aura and vector properties are untested (see "Neo4j: Browser, driver, push and pull").
+- **GitHub links.** The repository is private until it is made public for the submission, so links from the site to files on GitHub open only for signed-in collaborators until then.
 - **Not legal advice.** A screening memo is a lead list for a compliance analyst. It is not a sanctions determination.
 
 ## Licences

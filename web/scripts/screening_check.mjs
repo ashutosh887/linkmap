@@ -161,6 +161,7 @@ for (const width of [390, 1280]) {
   record(`${width}: not-legal-advice line`, (await page.locator('footer').innerText()).includes('Not legal advice. A lead list for a compliance analyst, every line re-runnable.'));
   record(`${width}: every example chip shown`, (await page.locator('.chip').count()) === examples.length);
   for (const [index, entry] of examples.entries()) {
+    await page.evaluate(() => document.querySelectorAll('details').forEach((item) => { item.open = true; }));
     await page.locator('.chip').nth(index).click();
     await page.waitForFunction((number) => document.querySelector('h2.company .number')?.textContent.trim() === number, entry.number, { timeout: 60000 });
     const fadeStarted = Date.now();

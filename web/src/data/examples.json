@@ -4,5 +4,6 @@
   { "number": "16268871", "label": "Control path", "name": "Atlas UK Investments" },
   { "number": "01126618", "label": "Listed directly", "name": "Bank Saderat PLC" },
   { "number": "01544410", "label": "Stake sold after designation", "name": "CEVA Ground Logistics UK" },
-  { "number": "08539171", "label": "Register red flag", "name": "Posh Dinosaur Productions" }
+  { "number": "08539171", "label": "Register red flag", "name": "Posh Dinosaur Productions" },
+  { "number": "00238937", "label": "Ownership loop to review", "name": "John Lewis Partnership PLC" }
 ]

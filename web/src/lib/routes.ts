@@ -1,3 +1,5 @@
+import { examples as examplesContent } from '../content/examples';
+
 export const ORIGIN = 'https://trylinkmap.vercel.app';
 
 export interface RouteMeta {
@@ -31,8 +33,19 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES;
 
-export const companyMeta = (number: string, name?: string | null): RouteMeta => ({
-  path: `/screen/${number}`,
-  title: `${name ?? `Company ${number}`} (${number}): ownership and sanctions screening | LinkMap`,
-  description: `Who owns ${name ?? `company ${number}`} through chains of companies, and whether the OFAC 50 Percent Rule or the UK owned-or-controlled test reaches it.`,
-});
+export const NOT_FOUND_TITLE = 'Page not found | LinkMap';
+export const NOT_FOUND_DESCRIPTION = 'No page exists at this address. LinkMap has a landing page, a company screening page, a how-it-works page and a results page.';
+
+export const exampleFor = (number: string) => examplesContent.find((example) => example.number === number);
+
+export const companyMeta = (number: string, name?: string | null): RouteMeta => {
+  const example = exampleFor(number);
+  const label = example?.name ?? name ?? `Company ${number}`;
+  return {
+    path: `/screen/${number}`,
+    title: `${label} (${number}): screening memo | LinkMap`,
+    description: example
+      ? `${label} (${number}), ${example.chip.toLowerCase()}. ${example.story}`
+      : `Who owns ${label} (${number}) through chains of companies, and whether the OFAC 50 Percent Rule or the UK owned-or-controlled test reaches it.`,
+  };
+};

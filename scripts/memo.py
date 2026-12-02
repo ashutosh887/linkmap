@@ -17,6 +17,7 @@ QUERY_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "contr
 SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date"]
 DEPTH_PATTERN = re.compile(r"\*1\.\.\d+")
 WITNESS_COUNT_BLOCK = re.compile(r"CALL \{.*?\}\s*(?=MATCH p)", re.DOTALL)
+LOOPS_QUERY = ROOT / "web" / "queries" / "ownership_loops.cypher"
 EDGE_COUNT_STATEMENT = "MATCH ()-[r:OWNS|CONTROLS]->() RETURN count(r) AS n"
 _edge_count_cache = {}
 
@@ -60,8 +61,10 @@ def run_statements(database, statements, number, total):
 def build_memo(database, number, depth):
     statements = {name: load_query(name, depth) for name in QUERY_NAMES}
     screening = {name: (QUERY_DIR / f"{name}.cypher").read_text().strip() for name in SCREENING_QUERY_NAMES}
+    loops_statement = LOOPS_QUERY.read_text().strip()
     total, count_ms = edge_count(database)
-    envelopes = run_statements(database, list(statements.values()) + list(screening.values()), number, total)
+    envelopes = run_statements(database, list(statements.values()) + list(screening.values()) + [loops_statement], number, total)
+    loops = sorted(envelopes[-1]["rows"], key=lambda loop: (loop["size"], loop["numbers"]))
     core = envelopes[:len(QUERY_NAMES)]
     results = {name: envelope["rows"] for name, envelope in zip(QUERY_NAMES, core)}
     timings = {name: envelope["timings"]["elapsed_ms"] for name, envelope in zip(QUERY_NAMES, core)}
@@ -108,6 +111,7 @@ def build_memo(database, number, depth):
         "owners": owners,
         "control_paths": results["control_paths"],
         "psc_flags": extra["psc_flags"]["rows"],
+        "ownership_loops": loops,
         "owners_on_designation_date": extra["owners_on_designation_date"]["rows"],
         "sanctions": {"ofac": ofac, "uk": uk, "ofac_rule": sanctions_verdicts.OFAC_RULE, "uk_rule": sanctions_verdicts.UK_RULE},
         "cypher": statements,
@@ -166,6 +170,15 @@ def render_text(memo):
         if control["voting_lo"] is not None:
             flags.append(f"voting {control['voting_lo']}-{control['voting_hi']}%")
         lines.append(f"    {control['controller_name']}: {', '.join(flags) or 'control'}")
+    lines.append("")
+    lines.append("Ownership loops to review (companies that own each other round a loop through this company; many are legitimate group structures or register errors):")
+    if not memo["ownership_loops"]:
+        lines.append("    none")
+    for loop in memo["ownership_loops"]:
+        members = " > ".join(f"{name or number} ({number})" for number, name in zip(loop["numbers"], loop["names"]))
+        stakes = " > ".join(f"{lo}-{hi}%" for lo, hi in zip(loop["lo_stakes"], loop["hi_stakes"]))
+        lines.append(f"    {loop['size']} companies: {members} > {loop['names'][0] or loop['numbers'][0]}")
+        lines.append(f"      links {stakes}; circular stake {format_pct(loop['circular_lo'])}-{format_pct(loop['circular_hi'])}%")
     lines.append("")
     lines.append("Register flags (current PSC statements, super-secure records and exemptions):")
     if not memo["psc_flags"]:

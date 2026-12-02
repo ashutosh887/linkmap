@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
-import { ORIGIN, ROUTES, type RouteMeta } from '../src/lib/routes';
+import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
 
 const escape = (text: string | number) =>
   String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -41,8 +41,33 @@ const datasetLd = {
   isBasedOn: content.dataSources.map((source) => source.url),
   temporalCoverage: content.storeFacts.snapshot,
   encodingFormat: 'application/x-relate',
-  distribution: { '@type': 'DataDownload', contentUrl: `${content.site.repoUrl}/blob/main/linkmap.rl`, encodingFormat: 'Relate single-file store' },
+  identifier: `sha256:${content.storeFacts.sha256}`,
+  version: content.storeFacts.snapshot,
+  license: `${content.site.repoUrl}/blob/main/LICENSE`,
+  creator: { '@type': 'Person', name: 'ashutosh887', url: 'https://github.com/ashutosh887' },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      name: content.storeFacts.file,
+      contentUrl: `${content.site.repoUrl}/blob/main/${content.storeFacts.file}`,
+      encodingFormat: 'application/x-relate',
+      contentSize: `${content.storeFacts.bytes} B`,
+      sha256: content.storeFacts.sha256,
+    },
+    { '@type': 'DataDownload', name: 'store-info.json', contentUrl: `${ORIGIN}/store-info.json`, encodingFormat: 'application/json' },
+  ],
 };
+
+const companyLd = (number: string, route: RouteMeta, name: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: route.title,
+  description: route.description,
+  url: `${ORIGIN}${route.path}`,
+  isPartOf: { '@type': 'WebSite', name: 'LinkMap', url: ORIGIN },
+  about: { '@type': 'Organization', name, identifier: { '@type': 'PropertyValue', propertyID: 'Companies House company number', value: number } },
+  isBasedOn: { '@type': 'Dataset', name: datasetLd.name, identifier: datasetLd.identifier },
+});
 
 const bodies: Record<keyof typeof ROUTES, () => string> = {
   home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p>
@@ -65,23 +90,38 @@ const ldFor: Record<keyof typeof ROUTES, object[]> = {
   results: [datasetLd],
 };
 
-function page(template: string, key: keyof typeof ROUTES): string {
-  const route: RouteMeta = ROUTES[key];
+const ldScript = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+function render(template: string, route: RouteMeta, body: string, lds: object[], indexable = true): string {
   const url = `${ORIGIN}${route.path}`;
   const head = [
     `<title>${escape(route.title)}</title>`,
     `<meta name="description" content="${escape(route.description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    indexable ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex" />',
     `<meta property="og:title" content="${escape(route.title)}" />`,
     `<meta property="og:description" content="${escape(route.description)}" />`,
-    `<meta property="og:url" content="${url}" />`,
+    ...(indexable ? [`<meta property="og:url" content="${url}" />`] : []),
     `<meta name="twitter:title" content="${escape(route.title)}" />`,
     `<meta name="twitter:description" content="${escape(route.description)}" />`,
-    ...ldFor[key].map((data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`),
+    ...lds.map(ldScript),
   ].join('\n    ');
   return template
     .replace(/<title>.*?<\/title>/s, head)
-    .replace('<div id="root"></div>', `<div id="root"><div class="prerender">${nav}<main>${bodies[key]()}</main>${footer}</div></div>`);
+    .replace('<div id="root"></div>', `<div id="root"><div class="prerender">${nav}<main>${body}</main>${footer}</div></div>`);
+}
+
+const page = (template: string, key: keyof typeof ROUTES) => render(template, ROUTES[key], bodies[key](), ldFor[key]);
+
+function companyPage(template: string, example: (typeof content.examples)[number]): string {
+  const route = companyMeta(example.number);
+  const body = `<h1>${escape(example.name)} (${example.number}): screening memo</h1><p>${escape(example.chip)}. ${escape(example.story)}</p><p><a href="/screen/${example.number}">Open the live memo</a> for the OFAC and UK rulings, the ownership graph and the Cypher behind each figure. The memo needs JavaScript and WebAssembly.</p>`;
+  return render(template, route, body, [companyLd(example.number, route, example.name), datasetLd]);
+}
+
+function notFoundPage(template: string): string {
+  const route: RouteMeta = { path: '/404', title: NOT_FOUND_TITLE, description: NOT_FOUND_DESCRIPTION };
+  const body = `<h1>This address is not in the register</h1><p>No page exists here. Company memos live at /screen/ followed by the 8-character company number.</p>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>`))}`;
+  return render(template, route, body, [], false);
 }
 
 function llmsText(): string {
@@ -130,6 +170,12 @@ export function prerender(): Plugin {
         mkdirSync(dir, { recursive: true });
         writeFileSync(join(dir, 'index.html'), page(template, key));
       }
+      for (const example of content.examples) {
+        const dir = join(outDir, 'screen', example.number);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'index.html'), companyPage(template, example));
+      }
+      writeFileSync(join(outDir, '404.html'), notFoundPage(template));
       writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
         ...Object.values(ROUTES).map((route) => route.path),
         ...content.examples.map((example) => `/screen/${example.number}`),
