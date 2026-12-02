@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
+import { openInMcp, openInNeo4j } from '../src/content/open-in';
 import whatIf from '../src/data/what_if.json';
 import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
 
@@ -10,7 +11,7 @@ const escape = (text: string | number) =>
 
 const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 const repoFile = (path: string) => `${content.site.repoUrl}/blob/main/${path}`;
-const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
+const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/how-it-works#open-in">Open in Neo4j</a> <a href="/screen/01544410?tour=1">Tour</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
 const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
 
 const faqLd = {
@@ -83,6 +84,8 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <h2>Reproduce</h2><p><code>python scripts/designation_impact.py</code> then <code>python scripts/what_if.py 07343707</code></p>`,
   howItWorks: () => `<h1>How LinkMap works</h1>${content.howItWorks.map((section) => `<h2>${escape(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}`).join('')}
 <h2>How it uses Relate</h2>${list(content.relateUsage.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.why)} <code>${escape(surface.code)}</code>`))}
+<h2>Open in Neo4j, or in your agent</h2>${list(openInNeo4j.steps.map((step) => `${escape(step.text)}${step.command ? ` <code>${escape(step.command)}</code>` : ''}`))}${list(openInNeo4j.facts.map((fact) => `<strong>${escape(fact.value)}</strong> ${escape(fact.label)} (${escape(fact.source)})`))}
+<h3>MCP, read-only</h3><p><code>${escape(openInMcp.command)}</code></p>${list(openInMcp.questions.map((item) => `<strong>${escape(item.question)}</strong> ${escape(item.answer)}`))}<p>${escape(openInMcp.skill.note)} <code>${escape(openInMcp.skill.command)}</code></p>
 <h2>What the graph holds</h2>${list(content.schemaCounts.map((row) => `${escape(row.name)} (${row.kind}): ${row.count.toLocaleString('en-GB')}. ${escape(row.description)}`))}
 <h2>Questions</h2>${content.faq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
   results: () => `<h1>Results</h1><p>Every number comes from a script in the repository, with its output under results/.</p>${list(content.results.map((result) => `<strong>${escape(result.value)}</strong> ${escape(result.label)}. ${escape(result.detail)} Script <a href="${repoFile(result.source.script)}">${escape(result.source.script)}</a>, output <a href="${repoFile(result.source.file)}">${escape(result.source.file)}</a>`))}
@@ -149,6 +152,12 @@ function llmsText(): string {
     '',
     '## Measured results',
     ...content.results.map((result) => `- ${result.value}: ${result.label}. ${result.detail} (script ${result.source.script}, output ${result.source.file})`),
+    '',
+    '## Open in Neo4j or your agent',
+    ...openInNeo4j.steps.map((step) => `- ${step.text}${step.command ? ` \`${step.command}\`` : ''}`),
+    `- MCP, read-only: \`${openInMcp.command}\``,
+    ...openInMcp.questions.map((item) => `- ${item.question} ${item.answer}`),
+    `- Agent skill: \`${openInMcp.skill.command}\`. ${openInMcp.skill.note}`,
     '',
     '## How it uses Relate',
     ...content.relateUsage.map((surface) => `- ${surface.title}: ${surface.why}`),

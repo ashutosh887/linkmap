@@ -1,51 +1,59 @@
 import { Link } from 'react-router-dom';
 import { Wordmark } from '@/components/Wordmark';
-import { Separator } from '@/components/ui/separator';
 import { dataSources, site } from '@/content';
 
-const linkClass = 'text-[#c9dbd6] underline decoration-[#5f8a84] underline-offset-4 hover:text-white';
+const linkClass = 'link inline-flex min-h-11 items-center text-sm';
+
+const explore = [
+  { to: '/screen', label: 'Screen a company' },
+  { to: '/portfolio', label: 'Screen a portfolio' },
+  { to: '/what-if', label: 'What if one party were designated' },
+  { to: '/screen/01544410#run-cypher', label: 'Run the Cypher console' },
+  { to: '/how-it-works', label: 'How it works' },
+  { to: '/how-it-works#open-in', label: 'Open in Neo4j or your agent' },
+  { to: '/results', label: 'Results' },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-teal-deep text-[#d7e5e1]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.1fr_1.6fr_0.8fr]">
+    <footer className="mt-12 border-t border-rule bg-paper">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.4fr_1fr]">
         <div className="space-y-4">
-          <Wordmark className="text-white" />
-          <p className="prose-measure text-sm leading-relaxed text-[#b4cbc5]">{site.tagline}</p>
-          <p className="text-sm font-medium text-white">{site.disclaimer}</p>
+          <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-teal-deep">
+            <Wordmark />
+          </Link>
+          <p className="prose-measure text-sm text-ink-soft">{site.tagline}</p>
+          <p className="text-sm font-medium">{site.disclaimer}</p>
         </div>
         <div>
-          <h2 className="font-sans text-sm font-semibold text-white">Data sources and licences</h2>
-          <ul className="mt-3 space-y-2 text-sm">
+          <h2 className="eyebrow">Data sources and licences</h2>
+          <ul className="mt-4 divide-y divide-rule border-y border-rule text-sm">
             {dataSources.map((source) => (
-              <li key={source.id}>
+              <li key={source.id} className="flex flex-wrap items-center justify-between gap-x-4">
                 <a href={source.url} className={linkClass}>{source.name}</a>
-                <span className="text-[#9db8b1]">, {source.publisher}, snapshot {source.snapshot}. </span>
-                <a href={source.licenceUrl} className={linkClass}>{source.licence}</a>
+                <a href={source.licenceUrl} className="link inline-flex min-h-11 items-center text-sm text-ink-soft">{source.licence}</a>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="font-sans text-sm font-semibold text-white">Explore</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link to="/screen" className={linkClass}>Screen a company</Link></li>
-            <li><Link to="/portfolio" className={linkClass}>Screen a portfolio</Link></li>
-            <li><Link to="/what-if" className={linkClass}>What if one party were designated</Link></li>
-            <li><Link to="/how-it-works" className={linkClass}>How it works</Link></li>
-            <li><Link to="/results" className={linkClass}>Results</Link></li>
-            <li><a href={site.repoUrl} className={linkClass}>Source on GitHub</a></li>
+          <h2 className="eyebrow">Explore</h2>
+          <ul className="mt-4 border-t border-rule">
+            {explore.map((item) => (
+              <li key={item.to} className="border-b border-rule"><Link to={item.to} className={linkClass}>{item.label}</Link></li>
+            ))}
+            <li className="border-b border-rule"><a href={site.repoUrl} className={linkClass}>Source on GitHub</a></li>
           </ul>
         </div>
       </div>
-      <Separator className="bg-[#2a5558]" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-[#9db8b1] sm:flex-row sm:justify-between sm:px-6">
-        <p>
-          {site.relateNote} <a href="https://relatedb.ai" className={linkClass}>relatedb.ai</a>
-        </p>
-        <p>
-          {site.hackathon}. {site.licence} licence.
-        </p>
+      <div className="border-t border-rule">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-sm text-ink-soft sm:flex-row sm:justify-between sm:px-6">
+          <p className="flex flex-wrap items-center gap-x-2">
+            {site.relateNote}
+            <a href="https://relatedb.ai" className={linkClass}>relatedb.ai</a>
+          </p>
+          <p className="flex items-center">{site.hackathon}. {site.licence} licence.</p>
+        </div>
       </div>
     </footer>
   );

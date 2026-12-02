@@ -5,48 +5,56 @@ import { heroCase } from '@/content/hero-case';
 
 export function HeroDossier() {
   const [owner, holding] = heroCase.chain;
+  const links = [owner, holding];
   return (
-    <figure className="relative">
-      <div className="overflow-hidden rounded-md border border-rule bg-sheet shadow-[6px_6px_0_0_color-mix(in_oklab,var(--teal)_14%,transparent)]">
-        <div className="flex items-center justify-between border-b border-rule px-4 py-2.5 text-sm">
-          <span className="font-medium">Real screening memo</span>
-          <span className="num text-ink-soft">{heroCase.number}</span>
+    <figure>
+      <div className="rounded-md border border-rule bg-sheet">
+        <div className="flex items-baseline justify-between gap-4 border-b border-rule px-6 py-4">
+          <p className="eyebrow">Screening memo</p>
+          <p className="num font-mono text-[0.8125rem] text-ink-soft">{heroCase.number}</p>
         </div>
-        <div className="space-y-4 p-4">
-          <h2 className="font-heading text-2xl leading-tight font-semibold">{heroCase.name}</h2>
-          <ol className="space-y-0 text-sm" aria-label="Ownership chain, owner first">
-            {[owner, holding].map((link, index) => (
-              <li key={link.name}>
-                <div className={`rounded-md border-2 px-3 py-2 ${index === 1 ? 'border-stamp bg-stamp-tint' : 'border-ink-soft bg-sheet'}`}>
-                  <p className="font-semibold">{link.name}</p>
-                  <p className="text-ink-soft">{link.kind}, {link.note}</p>
+        <div className="px-6 pt-6">
+          <h2 className="font-heading text-2xl font-medium">{heroCase.name}</h2>
+          <ol className="mt-6" aria-label="Ownership chain, owner first">
+            {links.map((link, index) => (
+              <li key={link.name} className="grid grid-cols-[1.5rem_1fr] gap-x-4">
+                <span aria-hidden="true" className="flex flex-col items-center">
+                  <span className={`mt-1.5 size-2.5 border ${index === 1 ? 'border-stamp bg-stamp' : 'border-ink bg-sheet'}`} />
+                  <span className="w-px flex-1 bg-teal" />
+                </span>
+                <div className="pb-4">
+                  <p className="text-sm font-semibold">{link.name}</p>
+                  <p className="text-sm text-ink-soft">{link.kind}, {link.note}</p>
+                  <p className="num mt-2 text-sm font-medium text-teal">holds {link.stake} of the next</p>
                 </div>
-                <p className="num my-1.5 ml-4 border-l-2 border-teal pl-3 font-semibold text-teal">holds {link.stake} of the next</p>
               </li>
             ))}
-            <li>
-              <div className="rounded-md border-2 border-teal-deep bg-teal-deep px-3 py-2 text-white">
-                <p className="font-semibold">{heroCase.name}</p>
-                <p className="num text-[#b4cbc5]">Effective share of the owner: {heroCase.effective}</p>
+            <li className="grid grid-cols-[1.5rem_1fr] gap-x-4">
+              <span aria-hidden="true" className="flex justify-center"><span className="mt-1.5 size-2.5 bg-teal-deep" /></span>
+              <div>
+                <p className="text-sm font-semibold">{heroCase.name}</p>
+                <p className="num text-sm text-ink-soft">Effective share of the owner: <span className="font-semibold text-ink">{heroCase.effective}</span></p>
               </div>
             </li>
           </ol>
-          <div className="grid gap-4 border-t border-rule pt-4 sm:grid-cols-2">
-            <div>
-              <p className="mb-2 text-sm text-ink-soft">United States, OFAC</p>
-              <Stamp tone="blocked" size="lg" animate>{heroCase.ofac.word}</Stamp>
-            </div>
-            <div>
-              <p className="mb-2 text-sm text-ink-soft">United Kingdom, OFSI</p>
-              <Stamp tone="clear" size="lg" animate>{heroCase.uk.word}</Stamp>
-            </div>
+        </div>
+        <dl className="mt-6 grid grid-cols-2 divide-x divide-rule border-t border-rule">
+          <div className="space-y-2 px-6 py-4">
+            <dt className="eyebrow">United States, OFAC</dt>
+            <dd><Stamp tone="blocked" size="md" animate>{heroCase.ofac.word}</Stamp></dd>
           </div>
-          <Link to={`/screen/${heroCase.number}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-teal underline underline-offset-4">
+          <div className="space-y-2 px-6 py-4">
+            <dt className="eyebrow">United Kingdom, OFSI</dt>
+            <dd><Stamp tone="clear" size="md" animate>{heroCase.uk.word}</Stamp></dd>
+          </div>
+        </dl>
+        <div className="border-t border-rule px-6">
+          <Link to={`/screen/${heroCase.number}`} className="link inline-flex min-h-11 items-center gap-2 text-sm font-medium">
             Open the full memo <ArrowRightIcon className="size-4" />
           </Link>
         </div>
       </div>
-      <figcaption className="mt-3 text-sm text-ink-soft">{heroCase.caption}</figcaption>
+      <figcaption className="mt-4 text-sm text-ink-soft">From the 1 December 2026 register. The Willett Hotel is on the OFAC list, so the 50% rule blocks Robinbest. The UK test finds no designated person above 50% or in control.</figcaption>
     </figure>
   );
 }

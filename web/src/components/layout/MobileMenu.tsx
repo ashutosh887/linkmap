@@ -13,8 +13,9 @@ export default function MobileMenu() {
   return (
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
-            className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-10 md:hidden')}
+            className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 md:hidden')}
             aria-label="Open menu"
+            aria-expanded={open}
           >
             <MenuIcon />
           </SheetTrigger>
@@ -31,7 +32,7 @@ export default function MobileMenu() {
                       to={item.to}
                       end={item.to === '/'}
                       className={({ isActive }) =>
-                        cn('border-b border-rule py-3 font-heading text-xl', isActive ? 'text-teal' : 'text-ink')
+                        cn('flex min-h-11 items-center border-b border-rule py-3 font-heading text-xl', isActive ? 'text-teal' : 'text-ink')
                       }
                     />
                   }
@@ -39,7 +40,7 @@ export default function MobileMenu() {
                   {item.label}
                 </SheetClose>
               ))}
-              <a href={site.repoUrl} className="flex items-center gap-2 py-3 font-heading text-xl text-ink">
+              <a href={site.repoUrl} className="flex min-h-11 items-center gap-2 py-3 font-heading text-xl text-ink">
                 <GithubMark className="size-5" />
                 GitHub
               </a>

@@ -4,13 +4,30 @@ import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (!pathname.startsWith('/screen')) window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      if (!pathname.startsWith('/screen')) window.scrollTo(0, 0);
+      return;
+    }
+    const id = decodeURIComponent(hash.slice(1));
+    const deadline = Date.now() + 8000;
+    let frame = 0;
+    let settleUntil = 0;
+    const seek = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        if (!settleUntil) settleUntil = Date.now() + 800;
+        target.scrollIntoView();
+        if (Date.now() < settleUntil) frame = requestAnimationFrame(seek);
+      } else if (Date.now() < deadline) frame = requestAnimationFrame(seek);
+    };
+    seek();
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-teal-deep focus:px-3 focus:py-2 focus:text-white">
+      <a href="#main" className="fixed top-2 left-2 z-50 inline-flex min-h-11 -translate-y-20 items-center bg-ink px-4 text-paper transition-none focus:translate-y-0">
         Skip to the content
       </a>
       <SiteHeader />

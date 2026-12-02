@@ -6,6 +6,7 @@ import { Stamp } from '@/components/Stamp';
 import { DEPTH } from '@/engine/memo';
 import { buildMarkdown, loadStoreInfo } from '@/engine/markdown';
 import type { Memo } from '@/engine/types';
+import { incompleteCount } from '@/engine/incomplete';
 import { formatCount } from '@/lib/format';
 import { toneOf, type Rulings } from './rulingModel';
 
@@ -15,10 +16,12 @@ const SECTIONS = [
   { id: 'ruling', label: 'Ruling' },
   { id: 'graph', label: 'Ownership graph' },
   { id: 'owners', label: 'Owners at 25%' },
+  { id: 'one-away', label: 'One designation away' },
   { id: 'designation', label: 'Owners on designation date' },
   { id: 'loops', label: 'Ownership loops' },
   { id: 'flags', label: 'Register flags' },
   { id: 'control', label: 'Control paths' },
+  { id: 'badge', label: 'Embed badge' },
   { id: 'cypher', label: 'Cypher' },
 ] as const;
 
@@ -102,6 +105,11 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
             <Stamp tone={toneOf(rulings.uk.description.status)} size="lg" animate>{rulings.uk.word}</Stamp>
           </div>
           <p className="text-sm font-medium">{rulings.summary}.</p>
+          {incompleteCount(memo.incomplete) ? (
+            <p data-testid="incomplete-summary" className="text-sm font-semibold text-review">
+              INCOMPLETE for {incompleteCount(memo.incomplete)} reason{incompleteCount(memo.incomplete) === 1 ? '' : 's'}: see the ruling section.
+            </p>
+          ) : null}
         </div>
         <Separator />
         <dl className="divide-y divide-rule px-5 py-2">

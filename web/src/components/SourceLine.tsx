@@ -2,11 +2,13 @@ import { site } from '@/content';
 
 export const repoFile = (path: string) => `${site.repoUrl}/blob/main/${path}`;
 
+const linkClass = 'inline-flex min-h-11 items-center break-all font-mono text-teal underline underline-offset-2';
+
 export function SourceLine({ script, file }: { script: string; file: string }) {
   return (
-    <p className="text-xs text-ink-soft">
-      Script <a href={repoFile(script)} className="font-mono text-teal underline underline-offset-2">{script}</a>
-      , output <a href={repoFile(file)} className="font-mono text-teal underline underline-offset-2">{file}</a>
-    </p>
+    <div className="text-xs text-ink-soft">
+      <p className="flex flex-wrap items-center gap-x-2">Script <a href={repoFile(script)} className={linkClass}>{script}</a></p>
+      <p className="flex flex-wrap items-center gap-x-2">Output <a href={repoFile(file)} className={linkClass}>{file}</a></p>
+    </div>
   );
 }

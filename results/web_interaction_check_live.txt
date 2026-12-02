@@ -7,10 +7,11 @@ PASS 390: / link /results 200
 PASS 390: / link /screen/07387595 200
 PASS 390: / link /screen/02873779 200
 PASS 390: / link /screen/16268871 200
-PASS 390: / link /screen/01126618 200
 PASS 390: / link /screen/02873779?tour=1 200
+PASS 390: / link /screen/01126618 200
 PASS 390: / link /screen/01544410 200
 PASS 390: / link /screen/08539171 200
+PASS 390: / link /screen/01544410?tour=1 200
 PASS 390: / anchor #main has a target
 PASS 390: / external links are https 14 links
 PASS 390: / every link and button has a name 0 unnamed
@@ -21,6 +22,7 @@ PASS 390: /screen link /portfolio 200
 PASS 390: /screen link /what-if 200
 PASS 390: /screen link /how-it-works 200
 PASS 390: /screen link /results 200
+PASS 390: /screen link /screen/01544410 200
 PASS 390: /screen anchor #main has a target
 PASS 390: /screen external links are https 8 links
 PASS 390: /screen every link and button has a name 0 unnamed
@@ -31,8 +33,19 @@ PASS 390: /screen/01544410 link /portfolio 200
 PASS 390: /screen/01544410 link /what-if 200
 PASS 390: /screen/01544410 link /how-it-works 200
 PASS 390: /screen/01544410 link /results 200
+PASS 390: /screen/01544410 link /screen/01544410 200
 PASS 390: /screen/01544410 anchor #main has a target
 PASS 390: /screen/01544410 anchor #memo has a target
+PASS 390: /screen/01544410 anchor #ruling has a target
+PASS 390: /screen/01544410 anchor #graph has a target
+PASS 390: /screen/01544410 anchor #owners has a target
+PASS 390: /screen/01544410 anchor #one-away has a target
+PASS 390: /screen/01544410 anchor #designation has a target
+PASS 390: /screen/01544410 anchor #loops has a target
+PASS 390: /screen/01544410 anchor #flags has a target
+PASS 390: /screen/01544410 anchor #control has a target
+PASS 390: /screen/01544410 anchor #badge has a target
+PASS 390: /screen/01544410 anchor #cypher has a target
 PASS 390: /screen/01544410 external links are https 8 links
 PASS 390: /screen/01544410 every link and button has a name 0 unnamed
 PASS 390: /screen/01544410 one h1
@@ -42,6 +55,7 @@ PASS 390: /portfolio link /portfolio 200
 PASS 390: /portfolio link /what-if 200
 PASS 390: /portfolio link /how-it-works 200
 PASS 390: /portfolio link /results 200
+PASS 390: /portfolio link /screen/01544410 200
 PASS 390: /portfolio anchor #main has a target
 PASS 390: /portfolio external links are https 8 links
 PASS 390: /portfolio every link and button has a name 0 unnamed
@@ -227,6 +241,7 @@ PASS 390: /what-if link /screen/04108747 200
 PASS 390: /what-if link /screen/SC327000 200
 PASS 390: /what-if link /screen/03033634 200
 PASS 390: /what-if link /screen/03104285 200
+PASS 390: /what-if link /screen/01544410 200
 PASS 390: /what-if anchor #main has a target
 PASS 390: /what-if external links are https 16 links
 PASS 390: /what-if every link and button has a name 0 unnamed
@@ -237,22 +252,18 @@ PASS 390: /how-it-works link /portfolio 200
 PASS 390: /how-it-works link /what-if 200
 PASS 390: /how-it-works link /how-it-works 200
 PASS 390: /how-it-works link /results 200
+PASS 390: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
+PASS 390: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
+PASS 390: /how-it-works link /screen/01544410 200
 PASS 390: /how-it-works anchor #main has a target
 PASS 390: /how-it-works anchor #store has a target
-PASS 390: /how-it-works anchor #relate has a target
-PASS 390: /how-it-works anchor #build has a target
-PASS 390: /how-it-works anchor #match has a target
-PASS 390: /how-it-works anchor #chains has a target
-PASS 390: /how-it-works anchor #verdicts has a target
-PASS 390: /how-it-works anchor #witness has a target
-PASS 390: /how-it-works anchor #people has a target
-PASS 390: /how-it-works anchor #ceased has a target
-PASS 390: /how-it-works anchor #browser has a target
 PASS 390: /how-it-works anchor #schema has a target
+PASS 390: /how-it-works anchor #memo has a target
+PASS 390: /how-it-works anchor #relate has a target
+PASS 390: /how-it-works anchor #open-in has a target
 PASS 390: /how-it-works anchor #sources has a target
-PASS 390: /how-it-works anchor #try has a target
 PASS 390: /how-it-works anchor #faq has a target
-PASS 390: /how-it-works external links are https 8 links
+PASS 390: /how-it-works external links are https 14 links
 PASS 390: /how-it-works every link and button has a name 0 unnamed
 PASS 390: /how-it-works one h1
 PASS 390: /results link / 200
@@ -261,8 +272,14 @@ PASS 390: /results link /portfolio 200
 PASS 390: /results link /what-if 200
 PASS 390: /results link /how-it-works 200
 PASS 390: /results link /results 200
+PASS 390: /results link /screen/01544410 200
 PASS 390: /results anchor #main has a target
-PASS 390: /results external links are https 44 links
+PASS 390: /results anchor #headline has a target
+PASS 390: /results anchor #coverage has a target
+PASS 390: /results anchor #performance has a target
+PASS 390: /results anchor #parity has a target
+PASS 390: /results anchor #limits has a target
+PASS 390: /results external links are https 60 links
 PASS 390: /results every link and button has a name 0 unnamed
 PASS 390: /results one h1
 PASS 390: mobile menu has Home
@@ -289,19 +306,19 @@ PASS 390: what-if shows the verified numbers
 PASS 390: accordion expands
 PASS 390: accordion collapses
 PASS 390: search is compact above an open memo 98 px
-PASS 390: skip link lands below the sticky header memo top 160 px, header 57 px
+PASS 390: skip link lands below the sticky header memo top 160 px, header 65 px
 PASS 390: #ruling clears the sticky header 160 px
 PASS 390: #graph clears the sticky header 160 px
 PASS 390: #owners clears the sticky header 160 px
 PASS 390: #designation clears the sticky header 160 px
 PASS 390: #cypher clears the sticky header 160 px
 PASS 390: designation finding shown
-PASS 390: confirmed badge is not red rgb(14, 90, 90)
+PASS 390: confirmed badge is not red rgb(15, 79, 76)
 PASS 390: graph is visible
 PASS 390: graph text is legible 9.0 px
 PASS 390: graph owner toggles by keyboard
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion https://trylinkmap.vercel.app/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:5320/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -309,10 +326,11 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 2.1 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 1.9 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 2.2 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.4 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
+PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
 PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 390: tour opens from the landing page
@@ -324,6 +342,12 @@ PASS 390: tour closes on Escape
 PASS 390: tour dismissal remembered
 PASS 390: tour ends on the console Run the Cypher yourself
 PASS 390: tour Done closes
+PASS 390: /portfolio returns 200 200
+PASS 390: /portfolio renders a heading
+PASS 390: /portfolio has no console errors
+PASS 390: /what-if returns 200 200
+PASS 390: /what-if renders a heading
+PASS 390: /what-if has no console errors
 PASS 390: no page errors
 PASS 1280: / link / 200
 PASS 1280: / link /screen 200
@@ -334,10 +358,11 @@ PASS 1280: / link /results 200
 PASS 1280: / link /screen/07387595 200
 PASS 1280: / link /screen/02873779 200
 PASS 1280: / link /screen/16268871 200
-PASS 1280: / link /screen/01126618 200
 PASS 1280: / link /screen/02873779?tour=1 200
+PASS 1280: / link /screen/01126618 200
 PASS 1280: / link /screen/01544410 200
 PASS 1280: / link /screen/08539171 200
+PASS 1280: / link /screen/01544410?tour=1 200
 PASS 1280: / anchor #main has a target
 PASS 1280: / external links are https 14 links
 PASS 1280: / every link and button has a name 0 unnamed
@@ -348,6 +373,7 @@ PASS 1280: /screen link /portfolio 200
 PASS 1280: /screen link /what-if 200
 PASS 1280: /screen link /how-it-works 200
 PASS 1280: /screen link /results 200
+PASS 1280: /screen link /screen/01544410 200
 PASS 1280: /screen anchor #main has a target
 PASS 1280: /screen external links are https 8 links
 PASS 1280: /screen every link and button has a name 0 unnamed
@@ -358,15 +384,18 @@ PASS 1280: /screen/01544410 link /portfolio 200
 PASS 1280: /screen/01544410 link /what-if 200
 PASS 1280: /screen/01544410 link /how-it-works 200
 PASS 1280: /screen/01544410 link /results 200
+PASS 1280: /screen/01544410 link /screen/01544410 200
 PASS 1280: /screen/01544410 anchor #main has a target
 PASS 1280: /screen/01544410 anchor #memo has a target
 PASS 1280: /screen/01544410 anchor #ruling has a target
 PASS 1280: /screen/01544410 anchor #graph has a target
 PASS 1280: /screen/01544410 anchor #owners has a target
+PASS 1280: /screen/01544410 anchor #one-away has a target
 PASS 1280: /screen/01544410 anchor #designation has a target
 PASS 1280: /screen/01544410 anchor #loops has a target
 PASS 1280: /screen/01544410 anchor #flags has a target
 PASS 1280: /screen/01544410 anchor #control has a target
+PASS 1280: /screen/01544410 anchor #badge has a target
 PASS 1280: /screen/01544410 anchor #cypher has a target
 PASS 1280: /screen/01544410 external links are https 8 links
 PASS 1280: /screen/01544410 every link and button has a name 0 unnamed
@@ -377,6 +406,7 @@ PASS 1280: /portfolio link /portfolio 200
 PASS 1280: /portfolio link /what-if 200
 PASS 1280: /portfolio link /how-it-works 200
 PASS 1280: /portfolio link /results 200
+PASS 1280: /portfolio link /screen/01544410 200
 PASS 1280: /portfolio anchor #main has a target
 PASS 1280: /portfolio external links are https 8 links
 PASS 1280: /portfolio every link and button has a name 0 unnamed
@@ -562,6 +592,7 @@ PASS 1280: /what-if link /screen/04108747 200
 PASS 1280: /what-if link /screen/SC327000 200
 PASS 1280: /what-if link /screen/03033634 200
 PASS 1280: /what-if link /screen/03104285 200
+PASS 1280: /what-if link /screen/01544410 200
 PASS 1280: /what-if anchor #main has a target
 PASS 1280: /what-if external links are https 16 links
 PASS 1280: /what-if every link and button has a name 0 unnamed
@@ -572,22 +603,18 @@ PASS 1280: /how-it-works link /portfolio 200
 PASS 1280: /how-it-works link /what-if 200
 PASS 1280: /how-it-works link /how-it-works 200
 PASS 1280: /how-it-works link /results 200
+PASS 1280: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
+PASS 1280: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
+PASS 1280: /how-it-works link /screen/01544410 200
 PASS 1280: /how-it-works anchor #main has a target
 PASS 1280: /how-it-works anchor #store has a target
-PASS 1280: /how-it-works anchor #relate has a target
-PASS 1280: /how-it-works anchor #build has a target
-PASS 1280: /how-it-works anchor #match has a target
-PASS 1280: /how-it-works anchor #chains has a target
-PASS 1280: /how-it-works anchor #verdicts has a target
-PASS 1280: /how-it-works anchor #witness has a target
-PASS 1280: /how-it-works anchor #people has a target
-PASS 1280: /how-it-works anchor #ceased has a target
-PASS 1280: /how-it-works anchor #browser has a target
 PASS 1280: /how-it-works anchor #schema has a target
+PASS 1280: /how-it-works anchor #memo has a target
+PASS 1280: /how-it-works anchor #relate has a target
+PASS 1280: /how-it-works anchor #open-in has a target
 PASS 1280: /how-it-works anchor #sources has a target
-PASS 1280: /how-it-works anchor #try has a target
 PASS 1280: /how-it-works anchor #faq has a target
-PASS 1280: /how-it-works external links are https 8 links
+PASS 1280: /how-it-works external links are https 14 links
 PASS 1280: /how-it-works every link and button has a name 0 unnamed
 PASS 1280: /how-it-works one h1
 PASS 1280: /results link / 200
@@ -596,8 +623,14 @@ PASS 1280: /results link /portfolio 200
 PASS 1280: /results link /what-if 200
 PASS 1280: /results link /how-it-works 200
 PASS 1280: /results link /results 200
+PASS 1280: /results link /screen/01544410 200
 PASS 1280: /results anchor #main has a target
-PASS 1280: /results external links are https 44 links
+PASS 1280: /results anchor #headline has a target
+PASS 1280: /results anchor #coverage has a target
+PASS 1280: /results anchor #performance has a target
+PASS 1280: /results anchor #parity has a target
+PASS 1280: /results anchor #limits has a target
+PASS 1280: /results external links are https 60 links
 PASS 1280: /results every link and button has a name 0 unnamed
 PASS 1280: /results one h1
 PASS 1280: header nav Screen
@@ -622,19 +655,19 @@ PASS 1280: what-if shows the verified numbers
 PASS 1280: accordion expands
 PASS 1280: accordion collapses
 PASS 1280: search is compact above an open memo 98 px
-PASS 1280: skip link lands below the sticky header memo top 160 px, header 57 px
+PASS 1280: skip link lands below the sticky header memo top 160 px, header 65 px
 PASS 1280: #ruling clears the sticky header 160 px
 PASS 1280: #graph clears the sticky header 160 px
 PASS 1280: #owners clears the sticky header 160 px
 PASS 1280: #designation clears the sticky header 160 px
 PASS 1280: #cypher clears the sticky header 160 px
 PASS 1280: designation finding shown
-PASS 1280: confirmed badge is not red rgb(14, 90, 90)
+PASS 1280: confirmed badge is not red rgb(15, 79, 76)
 PASS 1280: graph is visible
 PASS 1280: graph text is legible 15.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion https://trylinkmap.vercel.app/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:5320/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -644,8 +677,9 @@ PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
 PASS 1280: console runs the memo's ofac_50 query 1 row in 2.2 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 2.1 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 1.5 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
+PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
 PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 1280: tour opens from the landing page
@@ -657,5 +691,11 @@ PASS 1280: tour closes on Escape
 PASS 1280: tour dismissal remembered
 PASS 1280: tour ends on the console Run the Cypher yourself
 PASS 1280: tour Done closes
+PASS 1280: /portfolio returns 200 200
+PASS 1280: /portfolio renders a heading
+PASS 1280: /portfolio has no console errors
+PASS 1280: /what-if returns 200 200
+PASS 1280: /what-if renders a heading
+PASS 1280: /what-if has no console errors
 PASS 1280: no page errors
 0 failed

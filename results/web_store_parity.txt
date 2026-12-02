@@ -2,6 +2,6 @@ web store companies with owners: 124681
 sampled (seed 887): 100
 memo signature: owner, lo, hi, 25% verdict, chains, witness k, OFAC view, UK view, register flags, control paths (internal relationship ids excluded)
 memos identical between linkmap.rl and linkmap-web.rl, random sample: 100/100
-companies with an OFAC or UK verdict in the full store (results/sanctions_verdicts.tsv): 187
-of those, present in the web store: 187
-memos identical between linkmap.rl and linkmap-web.rl, screened companies: 187/187
+companies with an OFAC or UK verdict in the full store (results/sanctions_verdicts.tsv): 64
+of those, present in the web store: 64
+memos identical between linkmap.rl and linkmap-web.rl, screened companies: 40/64

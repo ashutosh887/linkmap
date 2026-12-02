@@ -25,4 +25,28 @@ export const faq = [
     question: 'What are the limits?',
     answer: 'The data is a snapshot of 2026-12-01 and is not updated. Stakes are bands. A foreign parent ends a chain because it has no register entry above it. Designation dates cover the UK list only. Person matches are to review, never identities. See the limits on the results page for the full list.',
   },
+  {
+    question: 'What does INCOMPLETE on a memo mean?',
+    answer: 'The screen reached an owner with no ownership record above it: a company outside the UK register data, or a UK company with no PSC record. The memo names that owner and how many hops away it is. A verdict of not blocked does not cover what sits behind it. A company with no owner and no register statement is INCOMPLETE as well. 384,404 of 1,011,235 companies carry the label.',
+  },
+  {
+    question: 'What is the One designation away section?',
+    answer: 'Up to 5 parties whose designation alone would put the company at a confirmed 50% or more under the OFAC rule. Any parent that holds 50% or more counts, so the section shows on 730,092 companies. It is a lower bound of what one designation would reach. It is not a risk score and it accuses no one.',
+  },
+  {
+    question: 'Can I put the verdict on my own page?',
+    answer: 'Yes. Each memo makes an SVG badge with the OFAC and UK rulings, and INCOMPLETE when it applies. Copy it as Markdown or HTML, or download the file. The badge links back to the memo. It is a screening lead, not a determination.',
+  },
+  {
+    question: 'Is a portfolio uploaded anywhere?',
+    answer: 'No. On the portfolio page the list of up to 500 company numbers stays in the browser. Each company is screened with the same Cypher as its memo, in Relate compiled to WebAssembly, and the page makes only static file requests for closure shards. In a check of 100 companies the verdicts equalled the command-line memo on all 100.',
+  },
+  {
+    question: 'What does the what-if page show?',
+    answer: 'For each owner in the register, how many companies the OFAC 50 Percent Rule would newly put at a confirmed 50% or more if that one party were designated. Each case runs in a Relate transaction on a copy of the store and is rolled back. It measures how much a party holds, not how likely a designation is. The entries are leads for an analyst and no party is accused.',
+  },
+  {
+    question: 'Can I open the store in Neo4j or from my own agent?',
+    answer: 'Yes. relate serve --bolt lets Neo4j Browser and the official Neo4j drivers read linkmap.rl, with 16 saved queries to import. relate serve --mcp stdio gives an MCP client two read-only tools, and relate skill install teaches a coding agent Relate. Steps and three recorded agent questions are on the how-it-works page. A push of one case to Neo4j Community round-trips; pushing the whole store or to Aura is untested.',
+  },
 ] satisfies FaqItem[];

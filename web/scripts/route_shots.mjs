@@ -8,8 +8,8 @@ const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.argv[2] ?? '/tmp/linkmap-shots';
 const only = process.argv[3];
 mkdirSync(out, { recursive: true });
-const server = await serve([['/', join(web, 'dist')]]);
-const base = `http://127.0.0.1:${server.address().port}`;
+const server = process.env.LINKMAP_URL ? null : await serve([['/', join(web, 'dist')]]);
+const base = process.env.LINKMAP_URL ?? `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 const routes = [
   ['home', '/'],
@@ -19,6 +19,7 @@ const routes = [
   ['portfolio', '/portfolio'],
   ['what-if', '/what-if'],
   ['how', '/how-it-works'],
+  ['open-in', '/how-it-works#open-in'],
   ['results', '/results'],
 ].filter(([name]) => !only || only.split(',').includes(name));
 const errors = [];
@@ -38,4 +39,4 @@ for (const width of [390, 1280]) {
 }
 console.log(errors.length ? errors.join('\n') : 'no page errors');
 await browser.close();
-server.close();
+server?.close();

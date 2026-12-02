@@ -1,0 +1,51 @@
+LinkMap UI audit, base http://127.0.0.1:5303, 2026-12-02T19:40:55.250Z
+
+route@vw | axe nodes | axe rules | h-overflow | <44 | <24 | no-ring | headings | unnamed | tables
+/ @390 | 0 | 0 | no | 0 | 0 | 0/60 | h1=1 skips=0 | 0 | -
+/portfolio @390 | 0 | 0 | no | 0 | 2 | 0/60 | h1=1 skips=0 | 0 | 1t/1scroll/0bad
+/what-if @390 | 0 | 0 | no | 0 | 15 | 0/60 | h1=1 skips=0 | 0 | 1t/1scroll/0bad
+/results @390 | 0 | 0 | no | 0 | 1 | 0/60 | h1=1 skips=0 | 0 | -
+/how-it-works @390 | 0 | 0 | no | 0 | 0 | 0/60 | h1=1 skips=0 | 0 | 2t/2scroll/0bad
+/ @1280 | 0 | 0 | no | 0 | 0 | 0/60 | h1=1 skips=0 | 0 | -
+/portfolio @1280 | 0 | 0 | no | 0 | 3 | 0/60 | h1=1 skips=0 | 0 | 1t/1scroll/0bad
+/what-if @1280 | 0 | 0 | no | 0 | 182 | 0/60 | h1=1 skips=0 | 0 | 1t/1scroll/0bad
+/results @1280 | 0 | 0 | no | 0 | 1 | 0/60 | h1=1 skips=0 | 0 | -
+/how-it-works @1280 | 0 | 0 | no | 0 | 0 | 0/60 | h1=1 skips=0 | 0 | 2t/2scroll/0bad
+
+TOTALS
+axe violating nodes: 0
+axe by rule: none
+color-contrast nodes: 0
+horizontal overflow route/viewports: 0
+targets <44 (standalone): 0
+targets <24: 204
+focus without visible ring: 0
+heading issues: 0
+unnamed controls: 0
+wide tables without scroll container: 0
+
+DETAILS
+== / @390
+== /portfolio @390
+  <24: div.mx-auto.max-w-6xl>p.text-sm.text-ink-soft>a.text-teal.underline 133x16 ; div.mx-auto.max-w-6xl>p.text-sm.text-ink-soft>a.text-teal.underline 113x16
+  table #portfolio-table: wide=true scrolls=true scrollable=true
+== /what-if @390
+  <24: section>p.mt-4.max-w-3xl>a.font-mono.text-teal 152x16 ; section>p.mt-4.max-w-3xl>a.font-mono.text-teal 244x16 ; section>p.mt-1.max-w-prose>a.font-mono.text-teal 289x19 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 87x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 47x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 85x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 37x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 94x16
+  table section>div.mt-4.overflow-x-auto>table.w-full.min-w-[40rem]: wide=true scrolls=true scrollable=true
+== /results @390
+  <24: div.mx-auto.max-w-6xl>p.max-w-prose.text-sm>a.text-teal.underline 81x16
+== /how-it-works @390
+  table div.overflow-hidden.rounded-md>div.relative.w-full>table.w-full.caption-bottom: wide=false scrolls=true scrollable=false
+  table div.overflow-hidden.rounded-md>div.relative.w-full>table.w-full.caption-bottom: wide=false scrolls=true scrollable=false
+== / @1280
+== /portfolio @1280
+  <24: div.mx-auto.max-w-6xl>p.text-sm.text-ink-soft>a.text-teal.underline 133x16 ; div.mx-auto.max-w-6xl>p.text-sm.text-ink-soft>a.text-teal.underline 220x16 ; div.mx-auto.max-w-6xl>p.text-sm.text-ink-soft>a.text-teal.underline 113x16
+  table #portfolio-table: wide=false scrolls=true scrollable=false
+== /what-if @1280
+  <24: section>p.mt-4.max-w-3xl>a.font-mono.text-teal 152x16 ; section>p.mt-4.max-w-3xl>a.font-mono.text-teal 244x16 ; section>p.mt-1.max-w-prose>a.font-mono.text-teal 289x19 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 216x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 248x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 277x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 317x16 ; tr.border-b.transition-colors>td.p-2.align-middle>a.text-teal.underline 116x16
+  table section>div.mt-4.overflow-x-auto>table.w-full.min-w-[40rem]: wide=false scrolls=true scrollable=false
+== /results @1280
+  <24: div.mx-auto.max-w-6xl>p.max-w-prose.text-sm>a.text-teal.underline 81x16
+== /how-it-works @1280
+  table div.overflow-hidden.rounded-md>div.relative.w-full>table.w-full.caption-bottom: wide=false scrolls=true scrollable=false
+  table div.overflow-hidden.rounded-md>div.relative.w-full>table.w-full.caption-bottom: wide=false scrolls=true scrollable=false

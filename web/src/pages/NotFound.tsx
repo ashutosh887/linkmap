@@ -20,25 +20,27 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="survey-grid">
-      <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-        <p className="inline-block -rotate-1 border-2 border-stamp px-3 py-1 font-heading text-lg font-semibold text-stamp">404 No such page</p>
-        <h1 className="mt-5 font-heading text-4xl leading-[1.08] font-semibold sm:text-5xl">This address is not in the register</h1>
-        <p className="mt-3 max-w-prose text-lg leading-relaxed text-ink-soft">No page exists here. Company memos live at /screen/ followed by the 8-character company number, such as 01126618.</p>
+    <div className="survey-grid min-h-[60vh]">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <p className="num font-mono text-sm text-ink-soft">Error 404</p>
+        <h1 className="mt-2 max-w-3xl font-heading text-3xl leading-[1.1] font-semibold sm:text-4xl">This page is not in the register</h1>
+        <p className="mt-3 max-w-prose leading-relaxed text-ink-soft">No page exists at this address. Company memos live at /screen/ followed by the company number, such as 01126618.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/" className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5')}>Back to the start</Link>
-          <Link to="/screen" className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5')}>Screen a company</Link>
+          <Link to="/screen" className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5')}>Screen a company</Link>
+          <Link to="/" className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5')}>Back to the start</Link>
         </div>
-        <h2 className="mt-10 font-heading text-xl font-semibold">Open a real memo</h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        <h2 className="mt-12 font-heading text-xl font-semibold">Or open a real memo</h2>
+        <ul className="mt-3 max-w-3xl divide-y divide-rule border-y border-ink bg-paper/80">
           {content.examples.map((example) => (
             <li key={example.number}>
-              <Link to={`/screen/${example.number}`} className="text-teal underline underline-offset-2">{example.name}</Link>
-              <span className="text-ink-soft"> ({example.number}), {example.chip.toLowerCase()}</span>
+              <Link to={`/screen/${example.number}`} className="grid min-h-11 items-center gap-x-4 py-2 hover:bg-muted sm:grid-cols-[minmax(0,1fr)_6rem_minmax(0,14rem)]">
+                <span className="font-medium text-teal underline underline-offset-2">{example.name}</span>
+                <span className="num font-mono text-sm text-ink-soft">{example.number}</span>
+                <span className="text-sm text-ink-soft">{example.chip}</span>
+              </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-ink-soft"><Link to="/how-it-works" className="text-teal underline underline-offset-2">How it works</Link> and <Link to="/results" className="text-teal underline underline-offset-2">measured results</Link>.</p>
       </div>
     </div>
   );

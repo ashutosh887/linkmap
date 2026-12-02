@@ -37,7 +37,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: '#run-cypher',
     title: 'Run the Cypher yourself',
-    body: 'Open the console to read, edit and rerun the exact statements behind this memo against the graph in your browser. It is read-only.',
+    body: 'Open the console to read, edit and rerun the statements behind this memo, or pick another query from the repo. It is read-only. Copy a link to share the query, or copy the relate command that runs it on linkmap.rl.',
   },
 ];
 

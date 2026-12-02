@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { Memo } from '@/engine/types';
+import { BadgeSection } from './BadgeSection';
+import { OneAwaySection } from './OneAwaySection';
 import { ControlsSection, DesignationSection, FlagsSection } from './DetailSections';
 import { CypherSection } from './CypherSection';
 import { ConsoleSection } from './ConsoleSection';
@@ -19,10 +21,12 @@ export function MemoView({ memo }: { memo: Memo }) {
       <div className="min-w-0 space-y-12">
         <RulingSection memo={memo} rulings={rulings} />
         <OwnersSection memo={memo} selectedId={selectedId} onSelect={setSelectedId} />
+        <OneAwaySection memo={memo} />
         <DesignationSection memo={memo} />
         <LoopsSection loops={memo.loops} currentNumber={memo.number} />
         <FlagsSection memo={memo} />
         <ControlsSection memo={memo} />
+        <BadgeSection memo={memo} rulings={rulings} />
         <CypherSection memo={memo} />
         <ConsoleSection number={memo.number} />
       </div>

@@ -1,40 +1,14 @@
 # LinkMap
 
-LinkMap turns the UK register of People with Significant Control (PSC) into a screening memo for one company: who owns it through chains of other companies, and whether a sanctions regime treats it as blocked. Every line of the memo is a Cypher statement you can run again. The product contains no language model.
-
-Live page: https://trylinkmap.vercel.app (any company opens there; see "Any company on the web")
+Type a UK company and get a screening memo: who owns it through chains of other companies, and whether the US or UK sanctions rules treat it as blocked. Every line is a Cypher statement over one Relate file in this repo.
 
 Not legal advice. A lead list for a compliance analyst, every line re-runnable.
 
-[![The live screening memo for ROBINBEST LIMITED (02873779): OFAC blocked, UK not owned or controlled](assets/readme/linkmap-memo-02873779.png)](https://trylinkmap.vercel.app/screen/02873779)
+## Try it in 30 seconds
 
-*Robinbest Limited (02873779) on the live site: blocked under the OFAC 50 Percent Rule, not owned or controlled under the UK test, from the same ownership graph.*
-
-[![The live screening memo for CEVA GROUND LOGISTICS UK LIMITED (01544410)](assets/readme/linkmap-memo-01544410.png)](https://trylinkmap.vercel.app/screen/01544410)
-
-*CEVA Ground Logistics UK (01544410): the owner at designation, and when its stake ended.*
-
-![The LinkMap landing page with a real memo and real example companies](assets/readme/linkmap-site-home.png)
-
-Screenshots are the first screen of the live pages at 1280 px wide (`web/scripts/readme_shots.mjs`).
-
-## Use case
-
-A bank, a lawyer or a journalist who has to know who stands behind a UK company opens its Companies House page and sees the direct owners. Often the only owner shown is another company, and the chain above it has to be followed by hand. The sanctions rules make this matter in two ways.
-
-- **The 25% rule (FATF, and the UK PSC regime).** Beneficial ownership is defined at a 25% threshold. A person who holds 50% of a company that holds 50% of the target owns 25% of the target, and the register page for the target does not show that person. FATF's guidance on beneficial ownership of legal persons describes the 25% threshold and the need to look through ownership chains: https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html
-- **The OFAC 50 Percent Rule.** Entities owned 50 percent or more, in the aggregate, directly or indirectly, by one or more blocked persons are themselves blocked, even when no list names them. OFAC's guidance and worked examples are in FAQ 401: https://ofac.treasury.gov/faqs/topic/1521
-- **The UK test differs.** OFSI's general guidance (section 4.1.4) says: "OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another." The UK limb is "more than 50%", or control. The memo gives both verdicts for the same graph. The guidance: https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance. The verbatim quotes used are in `data/work/ofsi_guidance_quotes.md`, which is not committed. The 4.1.4 text above is copied from it.
-
-The relationships that matter are ownership with a stake band (OWNS), control without a stake (CONTROLS: right to appoint directors, significant influence, voting rights), and the link from a company or person to a sanctions-list entry.
-
-The idea comes from Michael Hunger's relate-ideas list, under "Investigate & Expose": "Company Ownership Rings" and "Sanctions & Supply-Chain Screening". https://github.com/jexp/relate-ideas
-
-## Try it three ways in a minute
-
-**Web.** Open https://trylinkmap.vercel.app, type the start of a company name or its number (try `01544410`), or click one of the real example companies, and read the memo. The site is a React app with a page per memo (`/screen/01544410`), `/portfolio`, `/what-if`, `/how-it-works` and `/results`, and each memo has a download as markdown. Two more things to try in the browser: `/screen/01544410?tour=1` for the guided tour of a memo, and the "Open the console" button at the bottom of any memo. Nothing is installed and no company name is sent to a server. Unknown addresses return a real HTTP 404 (`results/web_status_codes.txt`).
-
-**CLI.** With `relate` installed (`curl -sSfL https://relatedb.ai/install.sh | bash`):
+- **Browser, nothing to install:** open https://trylinkmap.vercel.app/screen/01544410. The owner on the day of a UK designation, and the day its stake ended.
+- **Two laws, one graph:** https://trylinkmap.vercel.app/screen/02873779. OFAC says blocked, the UK test says not owned or controlled.
+- **Command line:** with [Relate](https://relatedb.ai/docs/get-started/install) installed,
 
 ```
 git clone git@github.com:ashutosh887/linkmap.git
@@ -42,36 +16,29 @@ cd linkmap
 ./setup.sh 01544410
 ```
 
-`setup.sh` checks `relate` and `python3`, confirms the store opens and prints the screening memo for that company number.
+`setup.sh` checks `relate` and `python3`, opens `linkmap.rl` read-only, prints the company count and the memo for that number.
 
-**Your agent.** Give an MCP client the store, read-only, and install Relate's agent skill:
+[![The live screening memo for ROBINBEST LIMITED (02873779): OFAC blocked, UK not owned or controlled](assets/readme/linkmap-memo-02873779.png)](https://trylinkmap.vercel.app/screen/02873779)
 
-```json
-{
-  "mcpServers": {
-    "linkmap": {
-      "command": "/Users/you/.local/bin/relate",
-      "args": ["serve", "--mcp", "stdio", "--database", "/path/to/linkmap/linkmap.rl", "--read-only"]
-    }
-  }
-}
-```
+*Robinbest Limited (02873779) on the live site: blocked under the OFAC 50 Percent Rule, not owned or controlled under the UK test, from the same graph.*
 
-```
-relate skill install
-```
+## Use case
 
-Then ask: "Using linkmap.rl, who owned company 01544410 when JSC Russian Railways was designated, and when did that stake end?" More in "MCP worked questions" and "Ask your own coding agent".
+A bank, a lawyer or a journalist has to know who stands behind a UK company. The Companies House page shows the direct owners. Often the only owner shown is another company, and the chain above it has to be followed by hand. The sanctions rules make this matter in two ways.
 
-**Neo4j.** The same store opens in Neo4j Browser and the official Neo4j drivers over Bolt, with saved queries to import: `relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap`. See "Neo4j: Browser, driver, push and pull".
+- **The 25% rule (FATF, and the UK PSC regime).** Beneficial ownership starts at 25%. A person who holds 50% of a company that holds 50% of the target owns 25% of the target, and the target's register page does not show that person. FATF guidance on beneficial ownership of legal persons: https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html
+- **The OFAC 50 Percent Rule.** A company owned 50% or more in aggregate, directly or indirectly, by blocked persons is itself blocked, even when no list names it. OFAC FAQ 401: https://ofac.treasury.gov/faqs/topic/1521
+- **The UK test differs.** OFSI's general guidance (section 4.1.4) says: "OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another." The UK limb is "more than 50%", or control. The memo gives both verdicts from the same graph. Guidance: https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance
+
+The relationships that matter are ownership with a stake band (OWNS), control without a stake (CONTROLS: right to appoint directors, significant influence, voting rights), past ownership (OWNED, with the date it ceased) and the link from a company or person to a sanctions-list entry (LISTED_AS, UK_LISTED_AS).
+
+The idea comes from judge Michael Hunger's relate-ideas list, under "Investigate & Expose": "Company Ownership Rings" and "Sanctions & Supply-Chain Screening". https://github.com/jexp/relate-ideas
 
 ## How it uses Relate
 
-**Mode: single file.** The store is `linkmap.rl` at the repo root, 92.7 MB (92,684,288 bytes), opened with `--read-only`.
-
-**Why this mode.** A judge, an analyst or an agent gets the whole graph by cloning the repo. There is no server to start, no credentials, and no company name leaves the machine. The same file is opened by the CLI, served read-only over MCP with `relate serve`, and the WASM build in the browser loads the part of it that one company needs. A memo is a set of read-only statements, so a single file with no writer lease is enough.
-
-**What the graph models.**
+- **Mode:** single file. `linkmap.rl` at the repo root, 92,684,288 bytes (`results/store_info.json`), always opened with `--read-only`.
+- **Why this mode:** a judge, an analyst or an agent gets the whole graph by cloning the repo. There is no server to start and no credentials, and no company name leaves the machine. A memo is a set of read-only statements, so one file with no writer lease is enough. The same file is opened by the CLI and the Python driver, served read-only over MCP and Bolt by `relate serve`, and cut into per-company closures for the WASM build in the browser. The what-if runs its writes inside a transaction on a copy and rolls them back.
+- **What the graph models:** UK companies and the people who own or control them, past owners with the date their stake ended, and the US and UK sanctions lists, with the matches between them. Counts from `results/graph_counts.txt`:
 
 | Nodes | Count | Relationships | Count |
 |---|---|---|---|
@@ -98,39 +65,53 @@ graph LR
   Person -->|"UK_LISTED_AS 74"| UKDesignated
 ```
 
-Company nodes also own, control and are listed, so each of those relationships starts at a Person or a Company; the diagram draws each once. There are 465,724 Person, Company, Company chain paths.
+Company nodes also own, control and are listed, so each of those relationships starts at a Person or a Company; the diagram draws each once. There are 465,724 Person, Company, Company chain paths. Built by `scripts/build_graph.py`, with `scripts/person_matching.py` and `scripts/transfers.py`.
 
-Source: `scripts/build_graph.py` (with `scripts/person_matching.py` and `scripts/transfers.py`), `results/graph_counts.txt`.
+Relate features in use, and where:
 
-The queries are in `queries/`: `effective_ownership`, `threshold_25`, `ownership_chains`, `control_paths`, `witness`, `ofac_50`, `uk_owned_or_controlled`, `psc_flags` and `search_company` (a full-text index on `Company.name`). Stakes are published as bands (for example 25-50%), so each chain is an interval: the product of the lower bounds and the product of the upper bounds. Chains sum per owner and cap at 100. A person is **confirmed** when the lower bound reaches the threshold and **possible** when only the upper bound does.
+| Relate feature | Where LinkMap uses it |
+|---|---|
+| Variable-length and cyclic Cypher paths | every memo statement in `queries/`, ownership loops |
+| Vector index and `SEARCH` with a filter inside it | person matching by name and birth month (`scripts/person_matching.py`) |
+| Full-text index | company name search (`queries/search_company.cypher`) |
+| Python driver `relate-db`, transactions with rollback | the designation what-if (`scripts/what_if.py`) |
+| WASM build `@relate/relate-wasm` | the memo, console and portfolio in the browser (`web/`) |
+| `relate serve --mcp stdio` | agents ask questions over MCP (`results/mcp_transcript.txt`) |
+| `relate serve --bolt` | Neo4j Browser and `neo4j-driver` (`results/bolt_check.txt`) |
+| `relate push` and `relate pull` | round trip through Neo4j Community (`results/neo4j_roundtrip.txt`) |
+| `relate run` extension | the `linkmap` importer (`extension/`) |
+| `relate skill install` | teaches your coding agent Relate |
+
+The queries are in `queries/`. Stakes are published as bands (for example 25-50%), so each chain is an interval: the product of the lower bounds and the product of the upper bounds. Chains sum per owner and cap at 100. A person is **confirmed** when the lower bound reaches the threshold and **possible** when only the upper bound does.
 
 ## Setup and run
 
-Install Relate, then clone and run one command:
+Prerequisites: `git`, `python3` and Relate. Node only for the web checks, and `pip install relate-db` only for the what-if scripts.
 
 ```
 curl -sSfL https://relatedb.ai/install.sh | bash
 git clone git@github.com:ashutosh887/linkmap.git
 cd linkmap
-./setup.sh
+./setup.sh 01544410
 ```
 
-`setup.sh [company_number]` checks that `relate` and `python3` are present, confirms the store opens, and prints the screening memo for the company number (default `00186222`). 
+`setup.sh [company_number]` prints the memo for the number (default `00186222`). First result: the memo for CEVA GROUND LOGISTICS UK LIMITED, shown in "A memo, as text" below.
 
 Other entry points:
 
 ```
-python3 scripts/memo.py 00186222
+python3 scripts/memo.py 02873779
 python3 scripts/search.py "selvic shipping" --pick 1
-python3 scripts/mcp_demo.py
 relate --database ./linkmap.rl --read-only --mode envelope "MATCH (n) RETURN count(n) AS n"
+relate serve --mcp stdio --database ./linkmap.rl --read-only
+relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap
 ```
 
-The browser version needs nothing: https://trylinkmap.vercel.app. It runs the same Cypher on `@relate/relate-wasm` 1.5.0 over the part of the register that one company needs (see "Any company on the web"). Its source is in `web/`.
+The browser version needs nothing: https://trylinkmap.vercel.app. Its source is in `web/`.
 
 ## Where the data lives
 
-`linkmap.rl` is committed at the repo root, 92.7 MB (92,684,288 bytes), so a judge can open it without rebuilding. Rebuild steps are in `scripts/` (`fetch_psc.sh`, `build_graph.py`, `build_sanctions.py`, `build_uk_sanctions.py`); the raw downloads and intermediate files are not committed.
+`linkmap.rl` is committed at the repo root, 92.7 MB (92,684,288 bytes), so a judge can open it without rebuilding. Rebuild steps are in `scripts/` (`scripts/fetch_psc.sh`, `scripts/build_graph.py`, `scripts/build_sanctions.py`, `scripts/build_uk_sanctions.py`); the raw downloads and intermediate files are not committed. Every measured number has its output in `results/`.
 
 | Source | Snapshot | Licence |
 |---|---|---|
@@ -140,6 +121,26 @@ The browser version needs nothing: https://trylinkmap.vercel.app. It runs the sa
 | UK Sanctions List (FCDO) | report date 01-Dec-2026 | Open Government Licence v3.0, assumed (see Limits) |
 
 Full source lines and licence notes are in `data/LICENCES.md`.
+
+## What the memo shows
+
+Each item is a section of the memo on the site and in `scripts/memo.py`.
+
+- **Owners at 25% or more** through chains of up to 4 hops, each with its band, its chains and a witness count (`k of N` ownership relationships).
+- **OFAC and UK verdicts** side by side, with the chain and the match strength of each blocker.
+- **Owners on the designation date** and stakes that ended after a UK designation, as divestments to review.
+- **Control paths, register flags and ownership loops to review.**
+- **INCOMPLETE** when a chain stops at an owner with no ownership record. The memo names that owner. A verdict of not blocked does not cover what sits behind it.
+- **One designation away:** up to 5 parties whose designation alone would put the company at a confirmed 50% or more. A lower bound, not a risk score.
+- **A verdict badge** to embed, a Cypher console with the memo's statements, and a Markdown download.
+
+Around the memo: `/portfolio` screens up to 500 numbers in the browser, `/what-if` ranks parties by what one designation would reach, and `/how-it-works` has an "Open in Neo4j or your agent" block with the Bolt and MCP steps.
+
+![The LinkMap landing page with a real memo and real example companies](assets/readme/linkmap-site-home.png)
+
+[![The live screening memo for CEVA GROUND LOGISTICS UK LIMITED (01544410)](assets/readme/linkmap-memo-01544410.png)](https://trylinkmap.vercel.app/screen/01544410)
+
+*CEVA Ground Logistics UK (01544410): the owner at designation, and when its stake ended. Screenshots are the first screen of the live pages at 1280 px wide (`web/scripts/readme_shots.mjs`), taken before the INCOMPLETE label and the badge were added.*
 
 ## Results
 
@@ -163,9 +164,17 @@ Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 
 **Ownership loops to review.** 389 loops of companies that own each other through OWNS edges on 759 companies: 362 pairs (A owns B and B owns A), 272 of them with a lower bound of 50% or more both ways, and 27 three-company loops (14 at 50% or more on every link). 0 loops have a member with a strong sanctions listing. 5 of 5 loops in a frozen sample still stand on the live Companies House pages. Script: `scripts/ownership_rings.py` (statement `queries/ownership_rings.cypher`). Output: `results/ownership_rings.txt`, `results/ownership_rings.tsv`. Live check: `scripts/rings_handcheck_live.py`, set `evals/rings_live_set.csv`, output `results/rings_handcheck_live.txt`. See "Ownership loops to review".
 
-**Site checks.** Lighthouse on the live site, mobile emulation: `/` scores 98 performance, 100 accessibility, 100 best practices, 100 SEO; `/screen/01544410` scores 97, 100, 100, 100 (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The browser interaction check passes with 0 failures (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), the link check finds 41 of 41 linked repo paths and routes (`web/scripts/link_check.mjs`, `results/web_link_check.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`).
+**Site checks.** Lighthouse on the live site, mobile emulation: `/` scores 98 performance, 100 accessibility, 100 best practices, 100 SEO; `/screen/01544410` scores 97, 100, 100, 100 (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The browser interaction check passes with 0 failures (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`).
 
-**One graph, two laws.** Of the 42 companies with a verdict under either regime when only company blockers are used, 25 are OFAC-blocked and not owned or controlled under the UK test, 3 are both, and 4 are UK-only. When people whose name and birth month and year match a list entry also count as blockers, 63 companies have a verdict: 35 OFAC only, 9 both, 4 UK only, and 15 more are possibly blocked by OFAC. With every person lead counted, as the memo does, it is 64 companies, 44 of them blocked by OFAC. On the earlier store, before the date-of-birth step dropped name-only leads, it was 187 companies and 91 blocked. Script: `scripts/sanctions_verdicts.py`. Output: `results/sanctions_verdict_counts.txt`, `results/sanctions_verdicts.tsv`.
+**One graph, two laws.** Of the 42 companies with a verdict under either regime when only company blockers are used, 25 are OFAC-blocked and not owned or controlled under the UK test, 3 are both, and 4 are UK-only. When people whose name and birth month and year match a list entry also count as blockers, 63 companies have a verdict: 35 OFAC only, 9 both, 4 UK only, and 15 more are possibly blocked by OFAC. With every person lead counted, as the memo does, it is 64 companies, 44 of them blocked by OFAC. On the earlier store, before the date-of-birth step dropped name-only leads, it was 187 companies and 91 blocked (`results/rebuild_diff.txt`). Script: `scripts/sanctions_verdicts.py`. Output: `results/sanctions_verdict_counts.txt`, `results/sanctions_verdicts.tsv`.
+
+**INCOMPLETE.** 384,404 of 1,011,235 companies (38.01%) carry the label. 258,537 (25.57%) have a branch within 4 hops that ends at an owner with no ownership record: 88,286 at a company outside the UK register data and 171,824 at a UK company with no PSC record (a company can have both). The other 125,867 have no owner and no register statement. Script: `scripts/incomplete_counts.py` (statement `queries/incomplete_branches.cypher`). Output: `results/incomplete_counts.txt`.
+
+**One designation away.** 730,092 of 1,011,235 companies (72.20%) have at least one party whose designation alone would put them at a confirmed 50% or more; 315,107 have at least 2. This share is high because any parent with 50% or more counts. It is a lower bound, not a risk score (see Limits). Script: `scripts/one_away_counts.py` (statement `queries/one_designation_away.cypher`). Output: `results/one_away_counts.txt`.
+
+**Verdict badge.** 5 of 5 example memos pass the badge check: the image is 24 px high, its text names the company and both rulings, INCOMPLETE appears only when the memo says so, and the copied Markdown and HTML link to the memo. Script: `web/scripts/badge_check.mjs`. Output: `results/badge_check.txt`.
+
+**Independent walk.** A plain Python walk over the raw PSC zips agrees with the store on the OFAC 50% aggregate for 364 of 364 companies. See "Independent implementation check". Output: `results/independent_walk.txt`.
 
 **Sanctions join.** 46 of 91 UK company numbers parsed from SDN entries are found in Companies House and joined by exact number; 45 are not in it and are counted, not joined. Script: `scripts/build_graph.py`. Output: `results/sanctions_join_counts.txt`.
 
@@ -177,7 +186,7 @@ Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 
 ## Any company on the web
 
-https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The site (`web/`: React, TypeScript, Vite, Tailwind) holds no server code. Every route is prerendered with its own title, description, canonical link and structured data, plus a sitemap, `robots.txt` and `llms.txt`. `scripts/build_shards.py` cuts the store into 204 closure shards of 5,000 companies each (median 364,860 bytes) and 103 name files (10,327,588 bytes in all), 307 files and 81,013,143 bytes (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership closure (up to 6 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. Memos opened this way: median 163 ms from click to data once the engine is loaded, memo statements in WASM median 7.0 ms; the first memo after a cold load took 4,053 ms (`results/web_api_timing.txt`, headless Chromium, `scripts/web_api_parity.py`).
+https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The site (`web/`: React, TypeScript, Vite, Tailwind) holds no server code. Every route is prerendered with its own title, description, canonical link and structured data, plus `/sitemap.xml`, `/robots.txt` and `/llms.txt`. `scripts/build_shards.py` cuts the store into 204 closure shards of 5,000 companies each (median 364,860 bytes) and 103 name files (10,327,588 bytes in all), 307 files and 81,013,143 bytes (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership closure (up to 6 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. Memos opened this way: median 163 ms from click to data once the engine is loaded, memo statements in WASM median 7.0 ms; the first memo after a cold load took 4,053 ms (`results/web_api_timing.txt`, headless Chromium, `scripts/web_api_parity.py`).
 
 Parity with the CLI is checked by comparing screening values, not sentences: owners with bands, verdicts, chains, witness counts, OFAC and UK rows, flags and control paths. 200 of 200 random companies and 64 of 64 screened companies match (`results/web_api_parity.txt`).
 
@@ -198,10 +207,6 @@ node web/scripts/portfolio_check.mjs
 Every memo ends with a console (button "Open the console", anchor `#run-cypher`). It holds the exact statements behind the memo, editable, with `$number` and `$total` as parameters. It is read-only, has a 5 s limit and shows the first 200 rows. Ctrl or Cmd + Enter runs the statement. It runs against the graph loaded in the tab, so nothing leaves the browser.
 
 The tour (`/screen/01544410?tour=1`, or "Take the tour" on the landing page) walks through the memo in six steps: the verdict, the ownership chain, the two laws, register flags, ownership loops and the console.
-
-## What if one party were designated (`/what-if`)
-
-`/what-if` shows the top 200 rows of `results/designation_impact.tsv` as a searchable table. Companies link to their memo (`/screen/<number>`). The page explains the method (a transaction on a copy of the store, rolled back) and shows the checks from `results/what_if_check.txt` and `results/what_if_handcheck.txt`: 8 of 8 top parties match the ranking with a clean rollback, and 9 of 9 sampled reached companies still show the designated party at its snapshot band on the live Companies House page. The table is generated, not typed: `node web/scripts/build_what_if_data.mjs` reads the TSV and the two check files and writes `web/src/data/what_if.json`. The method and commands are in the next section.
 
 ## Designation what-if: which companies would one designation block?
 
@@ -232,6 +237,8 @@ Checks. The transaction agrees with the ranking for 8 of 8 top parties, each wit
 
 Caveats. Large holding groups and corporate-services nominees top the list, so the ranking measures how much a party holds, not how likely a designation is. The result is a lead for analysts, not an accusation. The ranking counts ignore stakes held through other blockers; the transaction includes them.
 
+**On the site.** `/what-if` shows the top 200 rows of `results/designation_impact.tsv` as a searchable table. Companies link to their memo (`/screen/<number>`). The page explains the method (a transaction on a copy of the store, rolled back) and shows the checks from `results/what_if_check.txt` and `results/what_if_handcheck.txt`: 8 of 8 top parties match the ranking with a clean rollback, and 9 of 9 sampled reached companies still show the designated party at its snapshot band on the live Companies House page. The table is generated, not typed: `node web/scripts/build_what_if_data.mjs` reads the TSV and the two check files and writes `web/src/data/what_if.json`.
+
 ## Person matching: name, birth month and year
 
 A person is no longer matched to a list entry by name alone. Each listed individual's names and aliases are `ListedName` nodes with a 128-dimension hashed trigram vector and the list's dates of birth. `scripts/person_matching.py` runs Relate vector `SEARCH` from each listed name into a Person vector index filtered to the list's birth month, then keeps a candidate only when at least 2 name tokens agree and the PSC surname appears in the list name (cosine 0.8 or more). A date fixes the month when it is a full date, a month and year, or a range of 12 months or less. A person edge is `dob_match` when the register's birth month and year fall inside such a date, and is dropped when every list date excludes it.
@@ -248,11 +255,12 @@ Result (`results/post_designation_transfers.txt`): 10 cases at any lag, 1 within
 
 ## A memo, as text
 
-`python3 scripts/memo.py 01544410` (first lines; each line is produced by a Cypher statement printed under "Cypher used"):
+`python3 scripts/memo.py 01544410` (first lines; each line comes from a Cypher statement printed under "Cypher used"):
 
 ```
 Ownership memo for company 01544410 (depth cap 4)
-
+INCOMPLETE: the screen stops at 1 owner with no ownership record. A verdict of not blocked does not cover what sits behind
+    Cma Cgm S.A. (562 024 422 RCS MARSEILLE): outside the UK register data (foreign or unresolved); 1 chain, nearest at 1 hop
 Cma Cgm S.A. [Company] 75-100% verdict: confirmed  witness: 1 of 1204014
     Cma Cgm S.A. -> CEVA GROUND LOGISTICS UK LIMITED
       75-100% = 75-100%
@@ -264,15 +272,21 @@ Owners on the designation date (UK 'Date Designated'; stakes that ceased later a
 Control paths (not multiplied, not part of the share):
     none
 
+Ownership loops to review (companies that own each other round a loop through this company; many are legitimate group structures or register errors):
+    none
+
 Register flags (current PSC statements, super-secure records and exemptions):
     none
 
 Sanctions screening (one graph, two regimes; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):
 OFAC: no stake held by a listed party through OWNS chains of up to 6 hops
 UK: no UK-designated person holds more than 50% or controls this company
+
+One designation away (leads to review, not findings): a single new designation of one of these parties would put this company at a confirmed 50% or more under the OFAC rule. What-if page: /what-if
+    Cma Cgm S.A. (Company, 562 024 422 RCS MARSEILLE): 75% lower bound
 ```
 
-The current owner is not sanctioned. The memo shows who owned the company on 24 March 2022, the day of designation, and that the stake ended 14 days later.
+The current owner is not sanctioned. The memo shows who owned the company on 24 March 2022, the day of designation, and that the stake ended 14 days later. The owner now is a French company with no UK register entry, so the memo says INCOMPLETE: nothing above CMA CGM S.A. was screened.
 
 ## Ownership loops to review
 
@@ -281,6 +295,18 @@ The "company ownership rings" of Michael Hunger's list, as a section of the memo
 Result (`results/ownership_rings.txt`): 389 loops on 759 companies. 362 are pairs, 272 of them with a lower bound of 50% or more both ways. 27 are three-company loops, 14 with 50% or more on every link. 0 loops have a member with a strong sanctions listing and 1 has a weak alias-name lead. 8 touch a company with a register flag. 249 have a trustee, nominee, custodian or employee-ownership-trust company among the members, by name.
 
 These are loops to review, and many are legitimate. The first is JOHN LEWIS PARTNERSHIP PLC (00238937) and JOHN LEWIS PARTNERSHIP TRUST LIMITED (00481406), each shown with 75-100% of the other, a circular stake of 56.25-100%. A trust that holds a company's shares for its employees while the company funds the trust looks like this on the register. Other loops will be filing errors. The data cannot say which. The check on the live Companies House pages (`results/rings_handcheck_live.txt`, 5 of 5 loops, every link an Active PSC with the same band, 10 fetches, 2026-12-02) shows only that the register still says what the store says. The site opens the first loop as a chip: https://trylinkmap.vercel.app/screen/00238937.
+
+## INCOMPLETE when the chain runs out
+
+A chain can stop at an owner that has no ownership record: a foreign or unresolved company outside the UK register data, or a UK company with no PSC record. A verdict of not blocked says nothing about what sits behind that owner, so the memo opens with INCOMPLETE and names each such owner, with its chain count and the nearest hop. A company with no owner and no register statement about why is INCOMPLETE as well. The statement is `queries/incomplete_branches.cypher`; the site uses the same rule (`web/src/engine/incomplete.ts`). Counts are in Results.
+
+## One designation away
+
+The memo lists up to 5 parties whose designation alone would put the company at a confirmed 50% or more under the OFAC rule, through chains of up to 6 hops. It uses the same walk as `scripts/designation_impact.py`, and a company party in the top 200 shows its rank with a link to `/what-if`. The section is hidden when the company is already blocked or listed. Most entries are ordinary parent companies, so read it as "how exposed is this company to one more designation", not as a finding about any party. Statement: `queries/one_designation_away.cypher`.
+
+## Verdict badge
+
+Each memo on the site builds an SVG badge in the tab: the company number, the OFAC ruling, the UK ruling, and INCOMPLETE when it applies. Copy HTML, Copy Markdown and Download SVG buttons sit under it, and the snippets link back to `https://trylinkmap.vercel.app/screen/<number>`. The snippets carry the badge as a data URL, so it needs no server. GitHub strips inline data images from READMEs, so on GitHub download the SVG and commit it. Check: `web/scripts/badge_check.mjs`, output `results/badge_check.txt`.
 
 ## The Relate extension
 
@@ -298,7 +324,7 @@ relate clone my.rl linkmap.rl
 
 ## Neo4j: Browser, driver, push and pull
 
-The same `linkmap.rl` opens in Neo4j's own tools. `relate serve` speaks Bolt, so Neo4j Browser and the official drivers connect to it without an export.
+The same `linkmap.rl` opens in Neo4j's own tools. `relate serve` speaks Bolt, so Neo4j Browser and the official drivers connect to it without an export. The same steps, with the MCP setup and the three recorded agent questions, are the "Open in Neo4j or your agent" block on https://trylinkmap.vercel.app/how-it-works#open-in.
 
 **Neo4j Browser.** Serve the store read-only and connect the hosted Browser:
 
@@ -376,9 +402,13 @@ Statements: `queries/ofac_50.cypher` and `queries/uk_owned_or_controlled.cypher`
 **3. Which company is "selvic shipping", and what does its screening memo say?**
 Statements: `queries/search_company.cypher` with `q = "selvic AND shipping"`, then `effective_ownership`, `ofac_50`, `uk_owned_or_controlled` and `psc_flags` for the top hit. Answer: the hit is 01295372, SELVIC SHIPPING SERVICES LIMITED. Mr Alexey Maximchuk owns 56.25-100% through one chain. OFAC returns no row. The UK query says owned and controlled through M9 LOGISTICS LIMITED, which holds voting rights over 50%. That company is matched to the UK list by name, not by registration number, so treat it as a lead.
 
+**Recorded transcript.** `relate serve --mcp stdio --database ./linkmap.rl --read-only` exposes 2 tools, `read_cypher` and `get_schema`. A write attempt returns "Only MATCH queries are allowed for read-query". `results/mcp_transcript.txt` records three analyst questions with the exact tool calls and answers: a 25% threshold through a company chain (00186222), OFAC versus UK on 01573317, and a name search then memo for "selvic shipping". Run: `python3 scripts/mcp_transcript.py`.
+
 ## Ask your own coding agent
 
 Relate ships an agent skill. `relate skill install` copies it into every coding agent it detects (`--agent NAME` targets one; `relate skill list` shows the install state). After that, ask your own coding agent about the store in plain language, for example: "Using linkmap.rl, who owns company 00186222 and does anyone cross 25%?" The agent writes Cypher against the store with `--read-only` and `--mode envelope`, binds values as parameters, and can use `queries/` as the reference statements. The same store is available to MCP clients through the configuration above.
+
+`relate skill install [--agent NAME]` copies Relate's embedded skill bundle (SKILL.md plus 18 reference files, 135,910 bytes, version 1.5.0) into each detected agent's skills directory, for example `~/.claude/skills/relate`. `list` and `check` report state and drift, `remove` deletes only marker-owned directories. There is no dry-run flag. Tested with `HOME=/tmp/skillhome`; install, list, check ("up to date") and remove all worked.
 
 ## How it works
 
@@ -400,14 +430,6 @@ The browser page (`web/`) runs the same statements in the tab on a closure shard
 
 It matches the store on 364 of 364 companies (300 seeded random plus the 64 sanctions-verdict companies), on all 59 companies with a blocker chain (lo and hi and chain count), and on the 59 companies at hi 50 or more (44 at lo 50 or more). Note: all 300 random companies have no blocker chain, so the 64 verdict companies carry the signal. Output: `results/independent_walk.txt`. Run: `python3 scripts/independent_walk.py` (about 70 seconds).
 
-## Agents over MCP, recorded
-
-`relate serve --mcp stdio --database ./linkmap.rl --read-only` exposes 2 tools, `read_cypher` and `get_schema`. A write attempt returns "Only MATCH queries are allowed for read-query". `results/mcp_transcript.txt` records three analyst questions with the exact tool calls and answers: a 25% threshold through a company chain (00186222), OFAC versus UK on 01573317, and a name search then memo for "selvic shipping". Run: `python3 scripts/mcp_transcript.py`.
-
-## Agent skill install
-
-`relate skill install [--agent NAME]` copies Relate's embedded skill bundle (SKILL.md plus 18 reference files, 135,910 bytes, version 1.5.0) into each detected agent's skills directory, for example `~/.claude/skills/relate`. `list` and `check` report state and drift, `remove` deletes only marker-owned directories. There is no dry-run flag. Tested with `HOME=/tmp/skillhome`; install, list, check ("up to date") and remove all worked.
-
 ## Limits
 
 - **Bands, not exact stakes.** The register publishes bands, so results are intervals. Confirmed uses lower bounds and is conservative; many results are possible only (68.4% in the hold-out).
@@ -424,6 +446,8 @@ It matches the store on 364 of 364 companies (300 seeded random plus the 64 sanc
 - **Foreign owners end the chain.** A foreign parent has no register entry above it, so a chain stops there. 66,423 of the 460,100 corporate-only companies have no complete chain within 4 hops, and 154,565 more have chains that end at a company.
 - **Snapshot.** Everything is as of 2026-12-01. The store is not updated.
 - **Browsers.** The site was tested in headless Chromium only (`results/web_api_timing.txt`, `results/web_interaction_check_live.txt`): 4,053 ms from navigation to the first memo on a cold load, median 163 ms to open a company afterwards. Lighthouse scores (`results/lighthouse.txt`) are one mobile-emulation run each on two pages. Other browsers are untested.
+- **One designation away is a lower bound, not a risk score.** It lists parties whose single designation would reach a confirmed 50%. Any parent with 50% or more counts, so it shows on 730,092 companies (72.20%, `results/one_away_counts.txt`). It says nothing about how likely a designation is, and no party is accused. The memo lists at most 5 parties; 155 companies have more.
+- **INCOMPLETE marks where the screen stopped.** 384,404 companies (38.01%, `results/incomplete_counts.txt`) carry it. For 88,286 of them a branch ends at a company outside the UK register data, often a foreign parent. The label marks where the screen stopped. It does not mean anything is hidden.
 - **Loops are not findings.** An ownership loop is a structure to review. The store cannot tell an employee trust from a filing error, and the live check covers 5 loops of 389.
 - **Neo4j push is tested on one case.** The round trip covers the 02873779 closure on Neo4j Community in Docker. Whole-store push, Aura and vector properties are untested (see "Neo4j: Browser, driver, push and pull").
 - **GitHub links.** The repository is private until it is made public for the submission, so links from the site to files on GitHub open only for signed-in collaborators until then.

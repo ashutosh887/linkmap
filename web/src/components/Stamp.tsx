@@ -23,9 +23,9 @@ export function Stamp({ tone, children, size = 'md', animate = false, className 
     <span
       data-tone={tone}
       className={cn(
-        'inline-flex -rotate-[1.5deg] items-center border-2 font-heading font-semibold leading-none tracking-[0.02em] outline-1 -outline-offset-[5px] outline-current/45',
-        size === 'lg' ? 'px-4 py-2.5 text-2xl' : 'px-2.5 py-1.5 text-base',
-        animate && 'motion-safe:animate-[ink-down_380ms_cubic-bezier(.2,.8,.3,1)_both]',
+        'inline-flex items-center rounded-md border font-sans font-semibold leading-none',
+        size === 'lg' ? 'px-3 py-2 text-lg' : 'px-2 py-1 text-sm',
+        animate && 'motion-safe:animate-[ink-down_240ms_ease-out_both]',
         TONES[tone],
         className,
       )}

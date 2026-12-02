@@ -3,6 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import type { Memo } from '@/engine/types';
 import { OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL } from '@/engine/verdicts';
 import { cn } from '@/lib/utils';
+import { IncompleteNotice } from './IncompleteNotice';
 import { leadNotes, listingText } from './helpers';
 import { toneOf, type Ruling, type Rulings } from './rulingModel';
 import type { Listing } from '@/engine/types';
@@ -75,7 +76,10 @@ export function RulingSection({ memo, rulings }: { memo: Memo; rulings: Rulings 
       <p className="mt-1 max-w-prose text-sm text-ink-soft">
         The same ownership graph under the US and the UK test. They can disagree, and each ruling lists its own paths.
       </p>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-4">
+        <IncompleteNotice incomplete={memo.incomplete} />
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
         <RegimePanel regime="ofac" title="OFAC" subtitle="United States, 50 Percent Rule" ruling={rulings.ofac} rule={OFAC_RULE} ruleUrl={OFAC_RULE_URL} directNote={directNote(memo.directListings, 'Listed directly')} />
         <RegimePanel regime="uk" title="UK" subtitle="OFSI, owned or controlled" ruling={rulings.uk} rule={UK_RULE} ruleUrl={UK_RULE_URL} directNote={directNote(memo.directUkListings, 'Designated directly')} />
       </div>

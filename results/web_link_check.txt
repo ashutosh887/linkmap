@@ -1,15 +1,22 @@
 PASS data/LICENCES.md
 PASS linkmap.rl
+FAIL results/badge_check.txt (not tracked in git, so the GitHub link 404s)
+PASS results/bolt_check.txt
 PASS results/ceased_edges_counts.txt
 PASS results/eval_results.txt
 PASS results/extension_counts.txt
 PASS results/graph_counts.txt
 PASS results/handcheck_live.txt
-PASS results/mcp_questions.txt
+FAIL results/incomplete_counts.txt (not tracked in git, so the GitHub link 404s)
+PASS results/independent_walk.txt
+PASS results/mcp_transcript.txt
 PASS results/memo_timing.txt
+PASS results/neo4j_roundtrip.txt
 PASS results/ofac50_counts.txt
+FAIL results/one_away_counts.txt (not tracked in git, so the GitHub link 404s)
 PASS results/ownership_rings.txt
 PASS results/person_matching.txt
+PASS results/portfolio_check.txt
 PASS results/post_designation_transfers.txt
 PASS results/psc_flags_counts.txt
 PASS results/rings_handcheck_live.txt
@@ -21,13 +28,20 @@ PASS results/store_info.json
 PASS results/usefulness.txt
 PASS results/web_api_parity.txt
 PASS results/web_api_timing.txt
+PASS results/what_if_check.txt
+PASS results/what_if_handcheck.txt
+PASS scripts/bolt/bolt_check.mjs
+PASS scripts/bolt/neo4j_roundtrip.py
 PASS scripts/build_graph.py
 PASS scripts/build_shards.py
 PASS scripts/eval_run.py
 PASS scripts/extension_counts.py
 PASS scripts/handcheck_live_check.py
-PASS scripts/mcp_demo.py
+FAIL scripts/incomplete_counts.py (not tracked in git, so the GitHub link 404s)
+PASS scripts/independent_walk.py
+PASS scripts/mcp_transcript.py
 PASS scripts/ofac50.py
+FAIL scripts/one_away_counts.py (not tracked in git, so the GitHub link 404s)
 PASS scripts/ownership_rings.py
 PASS scripts/person_matching.py
 PASS scripts/person_matching_report.py
@@ -39,4 +53,8 @@ PASS scripts/time_search.py
 PASS scripts/transfers.py
 PASS scripts/usefulness.py
 PASS scripts/web_api_parity.py
-41 of 41 linked repo paths and routes exist
+PASS scripts/what_if_check.py
+PASS scripts/what_if_handcheck.py
+FAIL web/scripts/badge_check.mjs (not tracked in git, so the GitHub link 404s)
+PASS web/scripts/portfolio_check.mjs
+53 of 59 linked repo paths and routes exist

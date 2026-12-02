@@ -10,16 +10,15 @@ import { cn } from '@/lib/utils';
 
 const MobileMenu = lazy(() => import('./MobileMenu'));
 
-
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'relative px-3 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:text-ink',
-    isActive && 'text-ink after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:bg-teal-mid',
+    'relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium text-ink-soft transition-colors hover:text-ink',
+    isActive && 'text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-px after:bg-teal',
   );
 
 function MenuButton({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label="Open menu" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-10 md:hidden')}>
+    <button type="button" onClick={onClick} aria-label="Open menu" aria-expanded={false} className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 md:hidden')}>
       <MenuIcon />
     </button>
   );
@@ -28,9 +27,9 @@ function MenuButton({ onClick }: { onClick: () => void }) {
 export function SiteHeader() {
   const [requested, setRequested] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link to="/" className="text-teal-deep" aria-label="LinkMap home">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link to="/" className="-mx-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1 text-teal-deep" aria-label="LinkMap home">
           <Wordmark />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -41,7 +40,7 @@ export function SiteHeader() {
           ))}
           <a
             href={site.repoUrl}
-            className={cn(buttonVariants({ variant: 'outline', size: 'default' }), 'ml-3 h-9 gap-2 px-3')}
+            className={cn(buttonVariants({ variant: 'outline', size: 'default' }), 'ml-4 min-w-11 gap-2 bg-sheet px-4')}
           >
             <GithubMark className="size-4" />
             GitHub

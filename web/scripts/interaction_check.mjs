@@ -247,6 +247,11 @@ for (const width of [390, 1280]) {
     await runAndWait("CREATE (:Company {number: 'X'}) RETURN 1 AS one");
     const refusal = await page.locator('[data-testid="console-error"]').innerText().catch(() => '');
     check(`${tag} console rejects a write`, refusal.includes('Read-only console') && refusal.includes('CREATE'), refusal.replace(/\s+/g, ' ').slice(0, 80));
+    const slowStarted = Date.now();
+    await runAndWait('UNWIND range(1, 2000000000) AS i RETURN count(i) AS n');
+    const slowSeconds = (Date.now() - slowStarted) / 1000;
+    const timeoutMessage = await page.locator('[data-testid="console-error"]').innerText().catch(() => '');
+    check(`${tag} console stops a slow query after 5 s`, timeoutMessage.includes('Stopped after 5 s') && slowSeconds >= 4.5 && slowSeconds < 15, `${slowSeconds.toFixed(1)} s, ${timeoutMessage.replace(/\s+/g, ' ').slice(0, 90)}`);
     await runAndWait('MATCH (c:Company) WHERE c.number = $number RETURN count(c) AS still');
     const still = await page.locator('[data-testid="console-table"] tbody tr').first().innerText().catch(() => '');
     check(`${tag} store unchanged after the refused write`, still.trim() === '1', still);
@@ -288,6 +293,19 @@ for (const width of [390, 1280]) {
     check(`${tag} tour ends on the console`, lastTitle === 'Run the Cypher yourself', lastTitle);
     await page.locator('[data-testid="tour-next"]').click();
     check(`${tag} tour Done closes`, (await page.locator('[data-testid="tour"]').count()) === 0);
+    await page.close();
+  }
+
+  for (const route of ['/portfolio', '/what-if']) {
+    const page = await context.newPage();
+    const consoleErrors = [];
+    page.on('pageerror', (error) => consoleErrors.push(error.message));
+    page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+    const response = await page.goto(`${base}${route.slice(1)}`);
+    await page.waitForTimeout(1500);
+    check(`${tag} ${route} returns 200`, response.status() === 200, String(response.status()));
+    check(`${tag} ${route} renders a heading`, (await page.locator('main h1').first().innerText()).trim().length > 0);
+    check(`${tag} ${route} has no console errors`, consoleErrors.length === 0, consoleErrors.join('; '));
     await page.close();
   }
 

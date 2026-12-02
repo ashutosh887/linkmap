@@ -29,6 +29,8 @@ export interface Feature {
   body: string;
   icon: FeatureIcon;
   to?: string;
+  action?: string;
+  around?: boolean;
   relateFeature?: string;
   measured?: { value: string; label: string };
   source?: ResultSource;
@@ -159,4 +161,32 @@ export interface SiteContent {
   storeFacts: StoreFacts;
   relateUsage: RelateSurface[];
   examples: ExampleCompany[];
+}
+
+export interface OpenInStep {
+  text: string;
+  command?: string;
+}
+
+export interface McpQuestion {
+  question: string;
+  calls: number;
+  answer: string;
+}
+
+export interface OpenInNeo4j {
+  steps: OpenInStep[];
+  facts: { value: string; label: string; source: string }[];
+  shots: { src: string; alt: string; width: number; height: number }[];
+  caveats: string[];
+  source: ResultSource;
+}
+
+export interface OpenInMcp {
+  command: string;
+  tools: { name: string; what: string }[];
+  questions: McpQuestion[];
+  writeAttempt: string;
+  skill: { command: string; note: string };
+  source: ResultSource;
 }

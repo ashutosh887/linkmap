@@ -1,0 +1,27 @@
+LinkMap UI audit, 2 Dec 2026. Script: web/scripts/ui_audit.mjs (playwright + axe-core 4, tags wcag2a wcag2aa wcag21aa best-practice).
+Routes /, /portfolio (after screening the 25 samples), /what-if, /results, /how-it-works at 390x844 and 1280x800.
+Run: node web/scripts/dev_raw_gz.mjs 5303 & LINKMAP_URL=http://127.0.0.1:5303 node web/scripts/ui_audit.mjs --out results/ui_audit_after.txt
+Full detail: results/ui_audit_before.txt, results/ui_audit_after.txt
+
+check                                   before  after
+axe violating nodes                          0      0
+color-contrast nodes (axe, 4.5:1)            0      0
+horizontal overflow route/viewports          0      0
+standalone targets under 44px              175      0
+targets under 24px (any, incl. inline)     624    204
+focusable without visible focus ring        76      0
+heading order issues (skips, h1 count)       0      0
+controls without an accessible name          2      0
+wide tables without a scroll container       0      0
+
+Fixed
+- Header: logo, nav links, GitHub button and menu button at least 44x44; aria-current on the active link; aria-expanded on the menu button; skip link is a 44px link shown on focus.
+- Footer: every link a 44px standalone link.
+- Landing, Results, How it works: CTA, "Read more", example, contents, data source and script/output links at min-h-11; CodeBlock copy button 44x44; SourceLine shows Script and Output as two tappable links.
+- Portfolio: filter chips and sort header buttons kept a visible focus ring (outline-none removed), sort buttons at least 44x44, hidden file input named.
+- What-if: sortable columns as real buttons in th with aria-sort, filter field at 44px with a label and a clear button, table in a labelled focusable scroll region.
+
+Not changed
+- The 204 targets under 24px are inline text links: in sentences (WCAG 2.5.8 inline exception) and the party name links in What-if table rows (rows are more than 24px apart, spacing exception). At 390 most What-if rows lie in the horizontal scroll region outside the viewport, which is why 390 reports fewer than 1280.
+- The audit also counted one hidden, unfocusable file input as a target, so the script now skips aria-hidden elements with tabIndex -1. That accounts for 2 of the 175 to 0 change in standalone targets.
+- Interaction check against the dev server: 712 PASS, 6 FAIL. All 6 are Vite HMR websocket errors because port 24678 is held by the other dev server; none are app errors.

@@ -1,4 +1,5 @@
 import { describeOfac, describeUk, designationView, ofacView, ukView, type Description, type Status } from '@/engine/verdicts';
+import { incompleteCount } from '@/engine/incomplete';
 import { band, keepDate } from '@/lib/format';
 import type { Memo } from '@/engine/types';
 import { OFAC_WORDS, UK_WORDS } from './helpers';
@@ -56,9 +57,12 @@ export function rulingsOf(memo: Memo): Rulings {
   const ofacText = describeOfac(ofac, listed);
   const ukText = describeUk(uk, ofac, designated);
   const { lines: finding, divestments } = designationFindings(memo);
+  const incomplete = incompleteCount(memo.incomplete) > 0;
   const bothClear = ofacText.status === 'ok' && ukText.status === 'ok';
   const summary = bothClear
-    ? divestments > 0 ? 'No listed owner today, but a designated owner left after designation' : 'Neither law finds a listed owner'
+    ? divestments > 0 ? 'No listed owner in this snapshot, but a designated owner left after designation'
+      : incomplete ? 'Neither law finds a listed owner among the owners the screen could see'
+      : 'Neither law finds a listed owner'
     : ofacText.status === ukText.status ? 'Both laws reach the same answer' : 'The two laws disagree';
   return {
     ofac: { word: ofac ? OFAC_WORDS[ofac.verdict] : listed ? 'Listed directly' : 'Not blocked', description: ofacText },
