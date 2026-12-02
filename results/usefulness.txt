@@ -31,4 +31,4 @@ Limits
 - Bands, not exact stakes. Confirmed uses the lower bounds, so it is conservative.
 - This counts names LinkMap returns. It does not check them against an independent source; the live Companies House hand-check is a separate script.
 
-Runtime: 1015.4 s total, 999.2 s for the measurement over 460100 companies.
+Runtime: 872.0 s total, 854.2 s for the measurement over 460100 companies.

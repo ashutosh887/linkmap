@@ -1,0 +1,5 @@
+budget: 95 MB (95,000,000 bytes) after relate clone
+scope relevant, f4_test.rl as built: 86638592 bytes
+scope relevant, after relate clone: 86630400 bytes
+scope all (459,874 OWNED edges), after relate clone: 110493696 bytes
+decision: scope relevant. scope all is 110.5 MB, over budget.

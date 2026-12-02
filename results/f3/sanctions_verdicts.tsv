@@ -1,0 +1,65 @@
+number	name	ofac_verdict	ofac_lo_pct	ofac_hi_pct	ofac_paths	uk_verdict	uk_control_basis	uk_paths
+01295372	SELVIC SHIPPING SERVICES LIMITED	not blocked				owned or controlled	voting rights over 50%	M9 LOGISTICS LIMITED > SELVIC SHIPPING SERVICES LIMITED
+01517853	KALA LIMITED	blocked	75.00	100.00	National Iranian Oil Company > KALA LIMITED	not owned or controlled		
+01573317	KALA PENSION TRUST LIMITED	blocked	75.00	100.00	KALA LIMITED > KALA PENSION TRUST LIMITED	not owned or controlled		
+01689568	WARBRICK PROPERTY COMPANY LIMITED	blocked	75.00	100.00	DGD INVESTMENTS LIMITED > WARBRICK PROPERTY COMPANY LIMITED	not owned or controlled		
+02824078	THE WILLETT HOTEL LIMITED	blocked	75.00	100.00	Mr Salim Ahmed Said > THE WILLETT HOTEL LIMITED	not owned or controlled		
+02831201	SELVIC HANDLING & WAREHOUSING LIMITED	not blocked				owned or controlled		M9 LOGISTICS LIMITED > SELVIC HANDLING & WAREHOUSING LIMITED
+02873779	ROBINBEST LIMITED	blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > ROBINBEST LIMITED	not owned or controlled		
+03356589		blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > 03356589	not owned or controlled		
+03466083		blocked	75.00	100.00	M.C.S. International, S.A. > 03466083	not owned or controlled		
+03690496	BUOYANT UPHOLSTERY LIMITED	blocked	75.00	100.00	BUOYANT HOLDINGS LIMITED > BUOYANT UPHOLSTERY LIMITED	not owned or controlled		
+03818292		blocked	75.00	100.00	Nord Gold Plc > 03818292	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 03818292 | Nord Gold Plc > 03818292
+04076734	KINGSTON LEASING LIMITED	blocked	75.00	100.00	KINGSTON HOLDING LIMITED > KINGSTON LEASING LIMITED	not owned or controlled		
+04218020	PERSIA INTERNATIONAL BANK PLC	possibly blocked	25.00	50.00	Bank Tejarat > PERSIA INTERNATIONAL BANK PLC	not owned or controlled		
+04735023	CRYSTAL CLOVER LTD	possibly blocked	18.75	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > CRYSTAL CLOVER LTD	not owned or controlled		
+05716547		blocked	75.00	100.00	Nord Gold Plc > 05716547	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 05716547 | Nord Gold Plc > 05716547
+06414048		possibly blocked	18.75	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > 06414048	not owned or controlled		
+06562582		blocked	75.00	100.00	Sb Securities Ltd > 06562582	not owned or controlled		
+06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	25.00	50.00	Mr John Anthony Fallon > MADE IN ITALY MOTORCYCLES LIMITED	not owned or controlled		
+07510124		blocked	75.00	100.00	KINGSTON HOLDING LIMITED > 07510124	not owned or controlled		
+07967035	ST&R LIMITED	blocked	75.00	100.00	JST GROUP LTD > ST&R LIMITED	not owned or controlled		
+08142575		blocked	75.00	100.00	JST GROUP LTD > 08142575	not owned or controlled		
+08311287	EVRAZ NORTH AMERICA PLC	not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC
+08336970		not blocked				owned or controlled		EVRAZ PLC > EVRAZ NORTH AMERICA PLC > 08336970
+09728782	SUNTANG INTERNATIONAL LIMITED	possibly blocked	25.00	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED	not owned or controlled		
+09979110	LIFE QUOTE DIRECT LIMITED	blocked	75.00	100.00	JST GROUP LTD > LIFE QUOTE DIRECT LIMITED	not owned or controlled		
+10300733	DAVID NAVIN HOLDINGS LIMITED	blocked	75.00	100.00	DGD INVESTMENTS LIMITED > DAVID NAVIN HOLDINGS LIMITED	not owned or controlled		
+10430636		blocked	75.00	100.00	Nord Gold Plc > 10430636	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 10430636 | Nord Gold Plc > 10430636
+10695706	POLYUS FINANCE PLC	possibly blocked	25.00	50.00	"Joint Stock Company ""Polyus Krasnoyarsk"" > POLYUS FINANCE PLC"	not owned or controlled		
+11357330	IREVIEW LTD	blocked	75.00	100.00	JST GROUP LTD > IREVIEW LTD	not owned or controlled		
+11581765	GROWTH TRADING PROPERTIES LIMITED	blocked	75.00	100.00	GROWTH TRADING LTD > GROWTH TRADING PROPERTIES LIMITED	not owned or controlled		
+11608958	RIBBLE VALLEY ACCOUNTANTS LTD	blocked	75.00	100.00	KB INVESTMENTS LTD > RIBBLE VALLEY ACCOUNTANTS LTD	not owned or controlled		
+11648866	SANOVO LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SANOVO LTD	not owned or controlled		
+12116526	SAMARIA DEVELOPMENTS LIMITED	possibly blocked	25.00	50.00	SAMARIA HOLDINGS LIMITED > SAMARIA DEVELOPMENTS LIMITED	not owned or controlled		
+12122640	TERRA COTTA WARRIORS ISLE OF DOGS LTD	blocked	75.00	100.00	Mr Ka On Kong > TERRA COTTA WARRIORS ISLE OF DOGS LTD	not owned or controlled		
+12170407	LMJ TRADING LTD	possibly blocked	25.00	50.00	Mr John Anthony Fallon > LMJ TRADING LTD	not owned or controlled		
+12640220	PERKINS ESTATE AGENTS LIMITED	not blocked				owned or controlled	significant influence or control	
+12783886		blocked	75.00	100.00	Golden Wings Aviation Llc > 12783886	not owned or controlled		
+12838116	FORTIFIX LIMITED	blocked	75.00	100.00	JST GROUP LTD > FORTIFIX LIMITED	not owned or controlled		
+13034694	FF UK PROPERTY LTD	blocked	75.00	100.00	Atlas Holding Gmbh > FF UK PROPERTY LTD	not owned or controlled		
+13114202	SHUQUN LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SHUQUN LTD	not owned or controlled		
+13287342	Nord Gold Plc	blocked	50.00	75.00	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc	owned or controlled		Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc
+13337949	HENG YU ZHU GROUP CO LTD	blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD	owned or controlled	voting rights over 50%	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD
+13636430		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430
+13645992	ZHONG YUN LTD	blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD
+13648003		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003
+13749638		possibly blocked	25.00	50.00	ARCH CONSULTING LIMITED > 13749638	not owned or controlled		
+13788264		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264
+14278434	MINGMEN LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > MINGMEN LONDON LTD	not owned or controlled		
+14575184	EAST LINK LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > EAST LINK LONDON LTD	not owned or controlled		
+14752579	CHASCA LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHASCA LONDON LIMITED	not owned or controlled		
+15217074	LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	blocked	75.00	100.00	Mr Ka On Kong > LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	not owned or controlled		
+15343690		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15343690	not owned or controlled		
+15346359		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15346359	not owned or controlled		
+15348851		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15348851	not owned or controlled		
+15348896		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15348896	not owned or controlled		
+15350299	TACOSMASH BIRMINGHAM LTD	possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > TACOSMASH BIRMINGHAM LTD	not owned or controlled		
+15350342		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15350342	not owned or controlled		
+15797443	THAAM LIMITED	blocked	50.00	75.00	LEISURE FOCUS LIMITED > THAAM LIMITED	not owned or controlled		
+15817972	CHARCO CHARCO HOLBORN LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHARCO CHARCO HOLBORN LIMITED	not owned or controlled		
+15928462	CUCUMBER SWEET WAVES LTD	blocked	75.00	100.00	Mr Oscar Guillermo Juraidini Silva > CUCUMBER SWEET WAVES LTD	not owned or controlled		
+16170485	RENOVA GAS (NW) LTD	blocked	75.00	100.00	RENOVA GROUP LTD > RENOVA GAS (NW) LTD	not owned or controlled		
+16257639	RENOVA ELECTRICAL LTD	blocked	75.00	100.00	RENOVA GROUP LTD > RENOVA ELECTRICAL LTD	not owned or controlled		
+17259870	3K SMILES LTD	blocked	75.00	100.00	3K GROUP LTD > 3K SMILES LTD	not owned or controlled		
+17337405	ST&R ELITE LIMITED	blocked	75.00	100.00	JST GROUP LTD > ST&R ELITE LIMITED	not owned or controlled		

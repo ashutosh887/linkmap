@@ -3,7 +3,7 @@ base: http://127.0.0.1:60652/
 page errors: 0
 engine load (wasm instantiate), ms: 20
 cold: navigation to first memo on screen, ms: 164 (page script clock 128)
-cold: first shard, fetch ms 0, parse and index ms 0, wire bytes 357461, json bytes 1391486
+cold: first shard, wire bytes 357461, json bytes 1391486
 memos opened: 387 (301 needed a shard fetch, 86 reused a cached shard)
 shard fetch ms over uncached opens: median 1, p95 3, max 5
 warm: pull a closure from a cached shard (extract + import), ms: median 1.0

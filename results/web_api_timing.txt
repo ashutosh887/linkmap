@@ -1,4 +1,4 @@
-live https://trylinkmap.vercel.app, headless Chromium on a home connection
+https://trylinkmap.vercel.app
 base: https://trylinkmap.vercel.app/
 page errors: 0
 engine load (wasm instantiate), ms: 1902
@@ -18,11 +18,3 @@ search 'saderat': 0 hits of 0, 1 name chunk(s), 763 ms
 search 'bank saderat': 1 hits of 1, 1 name chunk(s), 3 ms
 search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 306 ms
 search 'ab': 0 hits of None, None name chunk(s), 6 ms
-
-option A spike (Vercel Python function, relate-db 1.5.0, linkmap.rl in the bundle):
-local: opening linkmap.rl read-only takes 3.0 s and peaks at 2,635,055,104 bytes resident (macOS maximum resident set size)
-local: closure query for one company, warm: 4 to 10 ms, 348 to 1,123 byte JSON
-Vercel Hobby: 3 of 3 requests to /api/subgraph?number=12838116 failed after 14.8 to 16.7 s with "instance was killed because it ran out of available memory"
-decision: option B, static shards (planning/DECISIONS.md)
-
-note on the live run above: the largest shard fetch (23.3 s) is a stalled request that the page aborted after 6 s and retried; curl fetches of the same shard take 0.19 to 0.29 s each. Two earlier live runs stalled the same way from this machine, so the page now times out each fetch at 6 s and retries up to 4 times.

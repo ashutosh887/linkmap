@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUERY_DIR = ROOT / "queries"
 RELATE = Path.home() / ".local" / "bin" / "relate"
 QUERY_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness"]
-SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled"]
+SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date"]
 DEPTH_PATTERN = re.compile(r"\*1\.\.\d+")
 WITNESS_COUNT_BLOCK = re.compile(r"CALL \{.*?\}\s*(?=MATCH p)", re.DOTALL)
 EDGE_COUNT_STATEMENT = "MATCH ()-[r:OWNS|CONTROLS]->() RETURN count(r) AS n"
@@ -108,6 +108,7 @@ def build_memo(database, number, depth):
         "owners": owners,
         "control_paths": results["control_paths"],
         "psc_flags": extra["psc_flags"]["rows"],
+        "owners_on_designation_date": extra["owners_on_designation_date"]["rows"],
         "sanctions": {"ofac": ofac, "uk": uk, "ofac_rule": sanctions_verdicts.OFAC_RULE, "uk_rule": sanctions_verdicts.UK_RULE},
         "cypher": statements,
         "cypher_screening": screening,
@@ -142,6 +143,17 @@ def render_text(memo):
                 f"{format_pct(chain['chain_lo_pct'])}-{format_pct(chain['chain_hi_pct'])}%"
             )
     lines.append("")
+    lines.append("Owners on the designation date (UK 'Date Designated'; stakes that ceased later are shown with their end date):")
+    if not memo["owners_on_designation_date"]:
+        lines.append("    no UK-designated party in this company's ownership chain, or no ceased-stake records kept for it")
+    for party in memo["owners_on_designation_date"]:
+        lines.append(f"    {party['designated_party']} designated {party['designated_on']} ({party['strength']})")
+        if not party["owners"]:
+            lines.append("      no owner on record on that date")
+        for holder in party["owners"]:
+            ended = f", ceased {holder['ceased_on']}" if holder["ceased_on"] else ", still current"
+            lines.append(f"      {holder['name']} {holder['shares_lo']}-{holder['shares_hi']}% (notified {holder['notified_on']}{ended})")
+    lines.append("")
     lines.append("Control paths (not multiplied, not part of the share):")
     if not memo["control_paths"]:
         lines.append("    none")
@@ -163,7 +175,7 @@ def render_text(memo):
         dates += f" (until {flag['until']})" if flag["until"] else ""
         lines.append(f"    [{flag['category']}] {flag['type']}: {flag['description']}{dates}")
     lines.append("")
-    lines.append("Sanctions screening (one graph, two regimes; person-name matches are leads, registration-number matches are matches):")
+    lines.append("Sanctions screening (one graph, two regimes; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):")
     lines.append(sanctions_verdicts.render(memo["sanctions"]["ofac"], memo["sanctions"]["uk"]))
     lines.append("")
     lines.append("Cypher used:")

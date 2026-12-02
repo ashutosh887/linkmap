@@ -21,7 +21,7 @@ UK_RULE = ("OFSI general guidance 4.1: an entity is owned or controlled when the
            "OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons\u2019 holdings in a company, unless, for example, "
            "the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\" "
            "https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance")
-SCOPES = ("all-blockers", "company-blockers-only")
+SCOPES = ("all-blockers", "company-blockers-only", "company-and-dob-matched-person-blockers")
 
 
 def run(database, statement, parameters=None):
@@ -37,7 +37,9 @@ def load_statement(name):
 
 
 def in_scope(blocker, scope):
-    return scope == "all-blockers" or blocker.get("kind") == "Company"
+    if scope == "all-blockers" or blocker.get("kind") == "Company":
+        return True
+    return scope == "company-and-dob-matched-person-blockers" and bool(blocker.get("dob_match"))
 
 
 def cap(value):
@@ -74,6 +76,14 @@ def uk_view(row, scope="all-blockers"):
             "controlled": controlled, "directly_designated": row["directly_designated"], "blockers": blockers}
 
 
+def basis(blocker):
+    if blocker.get("exact_id"):
+        return "registration number"
+    if blocker.get("kind") != "Person":
+        return "name match"
+    return "name + DOB month/year match, to review" if blocker.get("dob_match") else "name lead"
+
+
 def describe_path(path):
     return " > ".join(str(name) for name in path)
 
@@ -84,8 +94,7 @@ def describe_ofac(view):
     lines = [f"OFAC: {view['verdict']}, aggregate {view['lo_pct']:.2f}% to {view['hi_pct']:.2f}% "
              f"(50% or more in aggregate); directly listed: {view['directly_listed']}"]
     for blocker in view["blockers"]:
-        basis = "registration number" if blocker.get("exact_id") else "name lead" if blocker.get("kind") == "Person" else "name match"
-        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis}]: "
+        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis(blocker)}]: "
                      f"{blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}% over {blocker['chains']} chain(s)")
         lines += [f"        {describe_path(path)}" for path in sorted(blocker.get("paths", []), key=describe_path)]
     return "\n".join(lines)
@@ -101,14 +110,13 @@ def describe_uk(view, ofac):
     lines = [f"UK: {view['verdict']} (more than 50% held by one designated person, or control); "
              f"directly designated: {view['directly_designated']}"]
     for blocker in view["blockers"]:
-        basis = "registration number" if blocker.get("exact_id") else "name lead" if blocker.get("kind") == "Person" else "name match"
         parts = []
         if blocker["holds_over_50"]:
             parts.append(f"holds {blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}%, more than 50% for certain")
         elif blocker["may_hold_over_50"]:
             parts.append(f"may hold more than 50% ({blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}%)")
         parts += sorted(set(blocker["control_basis"]))
-        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis}]: {'; '.join(parts)}")
+        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis(blocker)}]: {'; '.join(parts)}")
         lines += [f"        {describe_path(path)}" for path in sorted(blocker["paths"], key=describe_path) if len(path) > 1]
     return "\n".join(lines)
 
@@ -182,24 +190,25 @@ def tsv_rows(combined):
                " | ".join(describe_path(p) for b in (uk["blockers"] if uk else []) for p in sorted(b["paths"], key=describe_path) if len(p) > 1)]
 
 
-def store_wide(database):
+def store_wide(database, counts_file=RESULTS / "sanctions_verdict_counts.txt", tsv_file=RESULTS / "sanctions_verdicts.tsv"):
     ofac_rows, uk_rows = store_wide_rows(database)
     lines = [f"rule OFAC: {OFAC_RULE}", f"rule UK: {UK_RULE}",
              "UK limbs: more than 50% held by one designated person, summed over that person's own chains only; "
              "control limb = a direct edge with right to appoint or remove directors, significant influence or control, or voting rights over 50%; "
              "PSC share bands have an exclusive lower bound at 25 and 50, so the 50-to-75 band counts as more than 50%",
-             "blockers: registration-number matches and strong name matches; Person blockers are name-only leads"]
+             "blockers: registration-number matches and strong name matches; Person blockers are name-only leads unless the edge has match_strength dob_match (name plus birth month and year agree with the list), which is still a match to review",
+             "scopes: all-blockers; company-blockers-only (no person blockers); company-and-dob-matched-person-blockers (persons only where birth month and year agree)"]
     for scope in SCOPES:
         combined = combine(ofac_rows, uk_rows, scope)
         lines += count_lines(scope, combined)
         if scope == "all-blockers":
             RESULTS.mkdir(exist_ok=True)
-            with open(RESULTS / "sanctions_verdicts.tsv", "w", newline="") as handle:
+            with open(tsv_file, "w", newline="") as handle:
                 writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
                 writer.writerow(["number", "name", "ofac_verdict", "ofac_lo_pct", "ofac_hi_pct", "ofac_paths",
                                  "uk_verdict", "uk_control_basis", "uk_paths"])
                 writer.writerows(tsv_rows(combined))
-    (RESULTS / "sanctions_verdict_counts.txt").write_text("\n".join(lines) + "\n")
+    counts_file.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
@@ -208,9 +217,11 @@ def main():
     parser.add_argument("number", nargs="?")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--database", type=Path, default=DATABASE)
+    parser.add_argument("--counts-file", type=Path, default=RESULTS / "sanctions_verdict_counts.txt")
+    parser.add_argument("--tsv-file", type=Path, default=RESULTS / "sanctions_verdicts.tsv")
     args = parser.parse_args()
     if args.all:
-        store_wide(args.database)
+        store_wide(args.database, args.counts_file, args.tsv_file)
     elif args.number:
         number = args.number.zfill(8) if args.number.isdigit() else args.number.upper()
         ofac, uk = company_verdicts(args.database, number)

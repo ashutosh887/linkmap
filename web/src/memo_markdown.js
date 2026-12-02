@@ -3,7 +3,7 @@ import statementTemplate from './memo_statement.md?raw';
 import { STATEMENTS, SOURCES, DEPTH } from './memo.js';
 
 export const MEMO_STATEMENTS = ['effective_ownership', 'threshold_25', 'ownership_chains', 'control_paths', 'witness', 'ofac_50',
-  'uk_owned_or_controlled', 'psc_flags'];
+  'uk_owned_or_controlled', 'psc_flags', 'owners_on_designation_date'];
 
 const fill = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
 const shellQuote = (text) => `'${text.replaceAll("'", "'\\''")}'`;

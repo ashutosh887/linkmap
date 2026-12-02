@@ -7,6 +7,7 @@ import { serve } from './serve.mjs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
+const companyCount = JSON.parse(readFileSync(join(web, 'public', 'shards', 'manifest.json'), 'utf8')).companies.toLocaleString('en-US');
 const remote = process.argv[2] || undefined;
 const shots = process.argv[3] ?? join(repo, 'submission');
 const examples = JSON.parse(readFileSync(join(web, 'src', 'examples.json'), 'utf8'));
@@ -17,7 +18,7 @@ const record = (name, ok, detail = '') => {
 };
 
 const two = (value) => Number(value).toFixed(2);
-const BASIS = '(registration number|name lead|name match)';
+const BASIS = '(registration number|name \\+ DOB month/year match, to review|name lead|name match)';
 const BLOCKER = new RegExp(`^(.*) \\[(\\w+|\\?), ${BASIS}\\]: (.*)$`);
 const DEBUG_TEXT = /[:=(,] ?(True|False|None)\b|\b(undefined|null|NaN)\b|chain\(s\)|\[(Company|Person)|rl-id|\d\.\d\d% to \d/;
 
@@ -57,6 +58,30 @@ const parseFlag = (line) => {
   return { category: match[1], type: match[2], description: match[3], since: match[4] ?? null, until: match[5] ?? null };
 };
 
+const orNull = (text) => (text === 'None' ? null : text);
+const byName = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+
+const parseDesignation = (lines) => {
+  const from = lines.findIndex((line) => line.startsWith('Owners on the designation date'));
+  const rest = lines.slice(from + 1);
+  const section = rest.slice(0, rest.findIndex((line) => line.startsWith('Control paths')));
+  const parties = [];
+  for (const line of section) {
+    const party = line.match(/^ {4}(\S.*) designated (\S+) \((.*)\)$/);
+    if (party) {
+      parties.push({ party: party[1], designated_on: party[2], strength: party[3], owners: [] });
+      continue;
+    }
+    const owner = line.match(/^ {6}(\S.*) (\S+)-(\S+)% \(notified (.*?), (?:ceased (\S+)|still current)\)$/);
+    if (owner) {
+      const number = (text) => (orNull(text) == null ? null : Number(text));
+      parties.at(-1).owners.push({ name: owner[1], lo: number(owner[2]), hi: number(owner[3]), notified_on: orNull(owner[4]), ceased_on: owner[5] ?? null });
+    }
+  }
+  for (const party of parties) party.owners.sort(byName);
+  return parties;
+};
+
 const memoValues = (number) => {
   const text = execFileSync('python3', [join(repo, 'scripts', 'memo.py'), number], { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const lines = text.split('\n');
@@ -72,6 +97,7 @@ const memoValues = (number) => {
   return {
     screening: { ofac: parseRegime(screening.slice(0, ukAt), 'OFAC'), uk: parseRegime(screening.slice(ukAt), 'UK') },
     flags: flags.map(parseFlag),
+    designation: parseDesignation(lines),
   };
 };
 
@@ -93,6 +119,7 @@ const pageValues = (page) => page.evaluate(() => {
   return {
     screening: { ofac: regime(document.querySelector('.regime.ofac')), uk: regime(document.querySelector('.regime.uk')) },
     flags: flagItems.map((item) => JSON.parse(item.dataset.values)),
+    designation: [...document.querySelectorAll('ul.designated > li')].map((item) => JSON.parse(item.dataset.values)),
     flagTextShowsDescription: flagItems.every((item) => item.textContent.toLowerCase().includes(JSON.parse(item.dataset.values).description.toLowerCase().replace(/\.$/, ''))),
     memoText: document.getElementById('memo').innerText,
   };
@@ -130,7 +157,7 @@ for (const width of [390, 1280]) {
   record(`${width}: store loaded`, !diagnostics.error, `${((Date.now() - started) / 1000).toFixed(1)} s wall, engine total ${(diagnostics.load?.totalMs / 1000).toFixed(1)} s`);
   record(`${width}: no raw loader text`, !/owns_company|\d+\/\d+/.test(await page.locator('#load').innerText()));
   record(`${width}: input usable while loading`, await page.evaluate(() => !document.getElementById('query').disabled));
-  record(`${width}: any-company notice`, /Any of the 1,011,214 companies/.test(await page.locator('#subset-notice').innerText()), await page.locator('#subset-notice').innerText());
+  record(`${width}: any-company notice`, (await page.locator('#subset-notice').innerText()).includes(`Any of the ${companyCount} companies`), await page.locator('#subset-notice').innerText());
   record(`${width}: not-legal-advice line`, (await page.locator('.disclaimer').innerText()).startsWith('Not legal advice.'));
   record(`${width}: five example chips`, (await page.locator('.chip').count()) === examples.length);
   for (const [index, entry] of examples.entries()) {
@@ -148,6 +175,9 @@ for (const width of [390, 1280]) {
     const flagsOk = canonical(got.flags) === canonical(want.flags) && got.flagTextShowsDescription;
     record(`${width}: ${entry.number} register flags match memo.py`, flagsOk);
     if (!flagsOk) console.log(JSON.stringify({ got: got.flags, want: want.flags }, null, 1));
+    const designationOk = canonical(got.designation) === canonical(want.designation);
+    record(`${width}: ${entry.number} owners on the designation date match memo.py`, designationOk, `${got.designation.length} designated parties`);
+    if (!designationOk) console.log(JSON.stringify({ got: got.designation, want: want.designation }, null, 1));
     const debug = got.memoText.match(DEBUG_TEXT);
     record(`${width}: ${entry.number} no debug text`, !debug, debug ? `found "${debug[0]}"` : '');
     record(`${width}: ${entry.number} no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)));
@@ -181,6 +211,16 @@ for (const width of [390, 1280]) {
   record(`${width}: directly listed company does not claim "no stake held"`, saderat.includes('Listed directly') && !saderat.includes('no stake held by a listed party'));
   record(`${width}: screening memo wording`, (await page.locator('main#memo').innerText()).includes('Screening memo.'));
   record(`${width}: no court-ready wording`, !/court-ready/i.test(await page.locator('body').innerText()));
+  await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
+  await page.fill('#query', 'saderat');
+  await page.click('#search-button');
+  await page.waitForFunction(() => /No match for "saderat"/.test(document.getElementById('suggestions').innerText));
+  record(`${width}: empty search explains prefix matching`, /start of a company name or its number\. Try "bank saderat"/.test(await page.locator('#suggestions').innerText()));
+  await page.screenshot({ path: join(shots, `web_${width}_search_empty.png`), fullPage: false });
+  await page.locator('#suggestions .action').click();
+  await page.waitForFunction(() => /any word in the name/.test(document.getElementById('suggestions').innerText), null, { timeout: 120000 });
+  const everyWord = await page.locator('.suggest .number').allInnerTexts();
+  record(`${width}: search every word finds "saderat"`, everyWord.some((value) => value.trim() === '01126618'), `${everyWord.length} hits`);
   for (const [text, expectNumber] of [['bank sad', '01126618'], ['the willett hotel', '02824078'], ['bank saderat', '01126618']]) {
     await page.evaluate(() => document.getElementById('suggestions').replaceChildren());
     await page.fill('#query', text);
@@ -206,6 +246,16 @@ for (const width of [390, 1280]) {
   const downloaded = readFileSync(await download.path(), 'utf8');
   record(`${width}: downloaded memo carries all eight statements`, ['uk_owned_or_controlled', 'psc_flags', 'ofac_50'].every((name) => downloaded.includes(`### ${name}`)));
   record(`${width}: no page errors`, errors.length === 0, errors.join('; '));
+  await page.goto(`${base}?company=SC999999`);
+  await page.waitForFunction(() => /No company numbered SC999999/.test(document.getElementById('memo').innerText), null, { timeout: 120000 });
+  record(`${width}: unknown company number shows its own state`, true);
+  await page.screenshot({ path: join(shots, `web_${width}_unknown.png`), fullPage: false });
+  await page.context().route(/\/shards\/\d{4}\.json\.gz/, (route) => route.abort());
+  await page.fill('#query', '00000006');
+  await page.click('#search-button');
+  await page.waitForFunction(() => /Could not reach the register data/.test(document.getElementById('memo').innerText), null, { timeout: 90000 });
+  record(`${width}: network failure shows an error with Try again`, (await page.locator('#memo .action').innerText()) === 'Try again');
+  await page.screenshot({ path: join(shots, `web_${width}_network_error.png`), fullPage: false });
   await page.close();
   const idle = await browser.newPage({ viewport: { width, height: 900 } });
   await idle.goto(`${base}?store=memory`);

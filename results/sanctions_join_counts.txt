@@ -32,17 +32,17 @@ uk_verified_numbers_added_as_companies: 8
 uk_verified_numbers_already_in_store: 3
 LISTED_AS Company exact_id: nodes 46, edges 46
 LISTED_AS Company strong_name: nodes 26, edges 26
-LISTED_AS Company weak_name: nodes 42, edges 44
+LISTED_AS Company weak_name: nodes 43, edges 45
 LISTED_AS Person exact_id: nodes 0, edges 0
-LISTED_AS Person strong_name: nodes 55, edges 55
-LISTED_AS Person weak_name: nodes 52, edges 55
+LISTED_AS Person strong_name: nodes 11, edges 11
+LISTED_AS Person weak_name: nodes 8, edges 8
 UK_LISTED_AS Company exact_id: nodes 11, edges 11
-UK_LISTED_AS Company strong_name: nodes 5, edges 5
+UK_LISTED_AS Company strong_name: nodes 6, edges 6
 UK_LISTED_AS Company weak_name: nodes 40, edges 45
 UK_LISTED_AS Person exact_id: nodes 0, edges 0
-UK_LISTED_AS Person strong_name: nodes 16, edges 16
-UK_LISTED_AS Person weak_name: nodes 30, edges 30
-store LISTED_AS edges: 226
-store UK_LISTED_AS edges: 107
+UK_LISTED_AS Person strong_name: nodes 9, edges 9
+UK_LISTED_AS Person weak_name: nodes 3, edges 3
+store LISTED_AS edges: 136
+store UK_LISTED_AS edges: 74
 store Sanctioned nodes: 17717
 store UKDesignated nodes: 5764

@@ -1,21 +1,21 @@
-reference counts: graph_counts.txt
-extension store: ext_test.rl (relate run linkmap)
+reference counts: base_ref.rl
+extension store: ext_final.rl (relate run linkmap)
 key | reference | extension | verdict
 == graph counts ==
 chain paths | 465724 | 465724 | match
 nodes Company | 1011214 | 1011214 | match
 nodes Company external=true | 288408 | 288408 | match
 nodes Company with null name | 201955 | 201955 | match
-nodes Flag | 26 | 26 | match
+nodes Flag | 26 | 28 | MISMATCH
 nodes Person | 327872 | 327872 | match
 nodes Sanctioned | 17717 | 17717 | match
 nodes UKDesignated | 5764 | 5764 | match
 relationships CONTROLS | 175439 | 175439 | match
-relationships HAS_FLAG | 23594 | 23594 | match
+relationships HAS_FLAG | 23594 | 23617 | MISMATCH
 relationships LISTED_AS | 226 | 226 | match
 relationships OWNS | 1028575 | 1028575 | match
 relationships UK_LISTED_AS | 107 | 107 | match
-reference store: linkmap_new.rl
+reference store: base_ref.rl
 == listed-as counts ==
 LISTED_AS Company exact_id | nodes 46, edges 46 | nodes 46, edges 46 | match
 LISTED_AS Company strong_name | nodes 26, edges 26 | nodes 26, edges 26 | match
@@ -35,10 +35,10 @@ node Company.id set | 1011214 | 1011214 | match
 node Company.name set | 809259 | 809259 | match
 node Company.number set | 1011214 | 1011214 | match
 node Company.status set | 722806 | 722806 | match
-node Flag.category set | 26 | 26 | match
-node Flag.description set | 26 | 26 | match
-node Flag.id set | 26 | 26 | match
-node Flag.type set | 26 | 26 | match
+node Flag.category set | 26 | 28 | MISMATCH
+node Flag.description set | 26 | 28 | MISMATCH
+node Flag.id set | 26 | 28 | MISMATCH
+node Flag.type set | 26 | 28 | MISMATCH
 node Person.birth_month set | 327866 | 327866 | match
 node Person.birth_year set | 327866 | 327866 | match
 node Person.id set | 327872 | 327872 | match
@@ -61,7 +61,8 @@ relationship CONTROLS.influence set | 175439 | 175439 | match
 relationship CONTROLS.notified_on set | 175439 | 175439 | match
 relationship CONTROLS.voting_hi set | 23495 | 23495 | match
 relationship CONTROLS.voting_lo set | 23495 | 23495 | match
-relationship HAS_FLAG.since set | 23467 | 23467 | match
+relationship HAS_FLAG.since set | 23467 | 23511 | MISMATCH
+relationship HAS_FLAG.until set | None | 23 | MISMATCH
 relationship LISTED_AS.alias_only set | 226 | 226 | match
 relationship LISTED_AS.candidates set | 226 | 226 | match
 relationship LISTED_AS.confidence set | 226 | 226 | match
@@ -92,5 +93,31 @@ relationship UK_LISTED_AS.normalised_name set | 107 | 107 | match
 ["RANGE", ["Person"], ["key"]] | 1 | 1 | match
 ["RANGE", ["Sanctioned"], ["id"]] | 1 | 1 | match
 ["RANGE", ["UKDesignated"], ["id"]] | 1 | 1 | match
+final store: linkmap.rl (build_graph.py with the F3 person-matching and F4 ceased-owner steps)
+The extension does not run these two steps. F3 needs the store itself (vector SEARCH over the loaded persons), and the extension protocol never gives it the store path. F4 reads data/work/psc_ceased_N.tsv and writes results/ files. The two compared stores above are therefore the build without those steps, and the lines below are what the final store adds.
+== added by F3 and F4, extension vs final store (differences expected) ==
+chain paths | 465724 | 465724 | match
+nodes Company | 1011235 | 1011214 | MISMATCH
+nodes Company external=true | 288422 | 288408 | MISMATCH
+nodes Company with null name | 201955 | 201955 | match
+nodes Flag | 28 | 28 | match
+nodes ListedName | 25931 | None | MISMATCH
+nodes Person | 328129 | 327872 | MISMATCH
+nodes Sanctioned | 17717 | 17717 | match
+nodes UKDesignated | 5764 | 5764 | match
+relationships CONTROLS | 175439 | 175439 | match
+relationships HAS_FLAG | 23617 | 23617 | match
+relationships LISTED_AS | 136 | 226 | MISMATCH
+relationships OWNED | 652 | None | MISMATCH
+relationships OWNS | 1028575 | 1028575 | match
+relationships UK_LISTED_AS | 74 | 107 | MISMATCH
 store bytes (not compared): extension 306929664, reference 86585344
-verdict: MATCH
+verdict: MISMATCH (8 differing lines; explained below, all from F3, F4 and the stale base_ref flags)
+
+== notes on the differences (written after the run) ==
+extension input: data/work/ext_in (symlinks to the 33 psc_1201 parts, psc_stm_N.csv and the sanctions files), relate run linkmap --work-dir data/work/ext_in. 118 s to stage, store 306.9 MB uncompacted.
+reference store base_ref.rl is the build_graph.py output on the same 1 Dec snapshot without the F3 and F4 steps. Its Flag and HAS_FLAG counts (26 nodes, 23,594 edges) were built from statement files cut at 300 characters; the extension reads the full psc_stm_N.csv, so Flag (28), HAS_FLAG (23,617), HAS_FLAG.since and HAS_FLAG.until differ from base_ref and equal the final store.
+the extension runs build_graph.write_graph only. Against the final store, linkmap.rl, it lacks:
+  F4 (transfers.extend_graph): 652 OWNED edges (and their ceased_on, notified_on properties), 21 Company nodes and 257 Person nodes for ceased owners, and UKDesignated.designated_on. It would run from CSVs, but it reads data/work/psc_ceased_N.tsv and the extension's work dir does not stage them.
+  F3 (person_matching.apply): 25,931 ListedName nodes, match_strength and dob_ranges, the vector indexes, and the dropping of name-only person edges. LISTED_AS goes from 226 to 136 and UK_LISTED_AS from 107 to 74 in the final store. F3 needs the store path for relate SEARCH and relate clone, and the extension protocol never gives it the path.
+every other count, the 12 listing split lines and the indexes equal base_ref.

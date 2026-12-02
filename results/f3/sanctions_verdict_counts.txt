@@ -1,0 +1,44 @@
+rule OFAC: OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or indirectly, by one or more blocked persons are themselves blocked. https://ofac.treasury.gov/faqs/topic/1521
+rule UK: OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes. OFSI 4.1.4: "OFSI would not simply aggregate different designated persons’ holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another." https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance
+UK limbs: more than 50% held by one designated person, summed over that person's own chains only; control limb = a direct edge with right to appoint or remove directors, significant influence or control, or voting rights over 50%; PSC share bands have an exclusive lower bound at 25 and 50, so the 50-to-75 band counts as more than 50%
+blockers: registration-number matches and strong name matches; Person blockers are name-only leads unless the edge has match_strength dob_match (name plus birth month and year agree with the list), which is still a match to review
+scopes: all-blockers; company-blockers-only (no person blockers); company-and-dob-matched-person-blockers (persons only where birth month and year agree)
+[all-blockers] companies with a verdict under either regime: 64
+[all-blockers] OFAC blocked / UK not owned or controlled: 35
+[all-blockers] OFAC blocked / UK owned or controlled: 9
+[all-blockers] OFAC not blocked / UK owned or controlled: 5
+[all-blockers] OFAC possibly blocked / UK not owned or controlled: 15
+[all-blockers] OFAC blocked (aggregate lo >= 50): 44
+[all-blockers] UK owned or controlled by a single designated person: 14
+[all-blockers] OFAC blocked and UK not owned or controlled: 35
+[all-blockers] OFAC blocked and UK owned or controlled: 9
+[all-blockers] UK owned or controlled and OFAC not blocked: 5
+[all-blockers] OFAC blocked only by aggregation (no single OFAC blocker has lo above 50): 2
+[all-blockers] OFAC directly listed: 17
+[all-blockers] UK owned or controlled through the control limb: 7
+[company-blockers-only] companies with a verdict under either regime: 42
+[company-blockers-only] OFAC blocked / UK not owned or controlled: 25
+[company-blockers-only] OFAC blocked / UK owned or controlled: 3
+[company-blockers-only] OFAC not blocked / UK owned or controlled: 4
+[company-blockers-only] OFAC possibly blocked / UK not owned or controlled: 10
+[company-blockers-only] OFAC blocked (aggregate lo >= 50): 28
+[company-blockers-only] UK owned or controlled by a single designated person: 7
+[company-blockers-only] OFAC blocked and UK not owned or controlled: 25
+[company-blockers-only] OFAC blocked and UK owned or controlled: 3
+[company-blockers-only] UK owned or controlled and OFAC not blocked: 4
+[company-blockers-only] OFAC blocked only by aggregation (no single OFAC blocker has lo above 50): 1
+[company-blockers-only] OFAC directly listed: 4
+[company-blockers-only] UK owned or controlled through the control limb: 5
+[company-and-dob-matched-person-blockers] companies with a verdict under either regime: 63
+[company-and-dob-matched-person-blockers] OFAC blocked / UK not owned or controlled: 35
+[company-and-dob-matched-person-blockers] OFAC blocked / UK owned or controlled: 9
+[company-and-dob-matched-person-blockers] OFAC not blocked / UK owned or controlled: 4
+[company-and-dob-matched-person-blockers] OFAC possibly blocked / UK not owned or controlled: 15
+[company-and-dob-matched-person-blockers] OFAC blocked (aggregate lo >= 50): 44
+[company-and-dob-matched-person-blockers] UK owned or controlled by a single designated person: 13
+[company-and-dob-matched-person-blockers] OFAC blocked and UK not owned or controlled: 35
+[company-and-dob-matched-person-blockers] OFAC blocked and UK owned or controlled: 9
+[company-and-dob-matched-person-blockers] UK owned or controlled and OFAC not blocked: 4
+[company-and-dob-matched-person-blockers] OFAC blocked only by aggregation (no single OFAC blocker has lo above 50): 2
+[company-and-dob-matched-person-blockers] OFAC directly listed: 17
+[company-and-dob-matched-person-blockers] UK owned or controlled through the control limb: 6

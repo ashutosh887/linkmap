@@ -1,0 +1,21 @@
+list,list_id,list_name,list_dob_text,person_name,person_birth_year,person_birth_month,method,similarity,companies,check_name,check_dob,check_verdict
+OFAC SDN,27472,"LI, Yi",DOB 23 Feb 1975,Mr Yi Li,1975,2,name-only,,09728782,same name,month and year agree,match to review
+OFAC SDN,35061,"BERNOVA, Evgeniya Vladimirovna",DOB 26 Mar 1974,Mrs Evgeniya Bernova,1974,3,name-vector+dob,0.9200,SL033858,same name,month and year agree,match to review
+OFAC SDN,35283,"USMANOV, Alisher Burhanovich",DOB 09 Sep 1953,Mr Alisher Burkhanovich Usmanov,1953,9,name-only,,,same name,month and year agree,match to review
+OFAC SDN,37500,"MORDASHOVA, Marina Aleksandrovna",DOB 17 May 1979,Mrs Marina Aleksandrovna Mordashova,1979,5,name-only,,13287342,same name,month and year agree,match to review
+OFAC SDN,42735,"SCHMUCKI, Anselm Oskar",DOB 21 Nov 1969,Anselm Oskar Schmucki,1969,11,name-only,,SL026856 SL026857 SL026873,same name,month and year agree,match to review
+OFAC SDN,52181,"VIKTOROV, Maksim Valeryevich",DOB 22 Jun 1972,Mr Maxim Viktorov,1972,6,name-only,,04092367,partial name: VIKTOROV,month and year agree,doubtful
+OFAC SDN,53942,"JURAIDINI SILVA, Oscar Guillermo",DOB 01 Sep 1984,Mr Oscar Guillermo Juraidini Silva,1984,9,name-only,,15928462,same name,month and year agree,match to review
+OFAC SDN,54401,"SAID, Salim Ahmed",DOB 04 Dec 1977,Mr Salim Ahmed Said,1977,12,name-only,,02824078,same name,month and year agree,match to review
+OFAC SDN,54898,"DEMASURE, Yves Leon Agnes",DOB 11 Sep 1975,Mr Yves Demasure,1975,9,name-only,,15828824 OC452987,same name,month and year agree,match to review
+OFAC SDN,55956,"ZHU, Zhongbiao",DOB 23 Dec 1981,Mr Zhongbiao Zhu,1981,12,name-only,,13337949,same name,month and year agree,match to review
+OFAC SDN,56373,"FALLON, John Anthony",DOB 13 Jun 1962,Mr John Anthony Fallon,1962,6,name-only,,06991327 12170407,same name,month and year agree,match to review
+OFAC SDN,57850,"KONG, Ka On",DOB 03 Jun 1983,Mr Ka On Kong,1983,6,name-only,,12122640 14278434 14575184 14752579 15217074 15817972,same name,month and year agree,match to review
+OFAC SDN,58522,"MAHRAN, Ibrahim Ali Mohamed Mohamed",DOB 01 Mar 1986,Mr Ibrahim Ali Mohamed Mohamed Mahran,1986,3,name-only,,15510916,same name,month and year agree,match to review
+UK list,GHR0167,Zhongbiao Zhu,23/12/1981,Mr Zhongbiao Zhu,1981,12,name-only,,13337949,same name,month and year agree,match to review
+UK list,RUS0266,Alisher Burkhanovich USMANOV,09/09/1953,Mr Alisher Burkhanovich Usmanov,1953,9,name-only,,,same name,month and year agree,match to review
+UK list,RUS0269,Oleg Vladimirovich DERIPASKA,02/01/1968,Mr Oleg Deripaska,1968,1,name-only,,,same name,month and year agree,match to review
+UK list,RUS0270,Roman Arkadyevich ABRAMOVICH,24/10/1966,Mr Roman Abramovich,1966,10,name-only,,04784127,same name,month and year agree,match to review
+UK list,RUS1964,Anselm Oskar SCHMUCKI,21/11/1969,Anselm Oskar Schmucki,1969,11,name-only,,SL026856 SL026857 SL026873,same name,month and year agree,match to review
+UK list,RUS2001,Marina Aleksandrovna Mordashova,17/05/1979,Mrs Marina Aleksandrovna Mordashova,1979,5,name-only,,13287342,same name,month and year agree,match to review
+UK list,RUS2404,Igor Vladimirovich KIM,12/01/1966,Mr Igor Vladimirovich Kim,1966,1,name-only,,,same name,month and year agree,match to review

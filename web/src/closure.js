@@ -2,7 +2,7 @@ export const OWNER_HOPS = 6;
 
 export const TABLE_NAMES = [
   'companies', 'persons', 'sanctioned', 'ukdesignated', 'flags',
-  'owns_person', 'owns_company', 'controls_person', 'controls_company',
+  'owns_person', 'owns_company', 'owned_person', 'owned_company', 'controls_person', 'controls_company',
   'listed_person', 'listed_company', 'uk_listed_person', 'uk_listed_company', 'has_flag',
 ];
 
@@ -13,11 +13,15 @@ const LISTING_TABLES = [
   ['uk_listed_person', 'persons', 'ukdesignated'],
 ];
 
+const OWNERSHIP_TABLES = ['owns_company', 'owns_person', 'owned_company', 'owned_person'];
+const COMPANY_OWNER_TABLES = new Set(['owns_company', 'owned_company']);
+
 const byFirst = (rows) => new Map(rows.map((row) => [row[0], row]));
 
-export function indexShard(shard) {
+export function indexShard(raw) {
+  const shard = Object.fromEntries(TABLE_NAMES.map((name) => [name, raw[name] ?? []]));
   const incoming = new Map();
-  for (const table of ['owns_company', 'owns_person']) {
+  for (const table of OWNERSHIP_TABLES) {
     for (const row of shard[table]) {
       if (!incoming.has(row[1])) incoming.set(row[1], []);
       incoming.get(row[1]).push([table, row]);
@@ -48,7 +52,7 @@ export function extractClosure(indexed, number) {
     for (const target of frontier) {
       for (const [table, row] of indexed.incoming.get(target) ?? []) {
         payload[table].push(row);
-        if (table === 'owns_company') {
+        if (COMPANY_OWNER_TABLES.has(table)) {
           companies.add(row[0]);
           if (!seen.has(row[0])) {
             seen.add(row[0]);

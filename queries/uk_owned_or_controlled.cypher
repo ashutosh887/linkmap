@@ -19,6 +19,7 @@ WHERE hi_pct > 50 OR size(control_edges) > 0
 WITH target,
      collect({name: blocker.name, kind: labels(blocker)[0],
               exact_id: EXISTS { MATCH (blocker)-[x:UK_LISTED_AS]->(:UKDesignated) WHERE coalesce(x.exact_id, false) },
+              dob_match: EXISTS { MATCH (blocker)-[x:UK_LISTED_AS]->(:UKDesignated) WHERE x.match_strength = 'dob_match' },
               lo_pct: lo_pct, hi_pct: hi_pct,
               holds_over_50: lo_pct > 50, may_hold_over_50: hi_pct > 50,
               controls: size(control_edges) > 0,

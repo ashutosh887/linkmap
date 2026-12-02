@@ -65,3 +65,44 @@ export async function searchNames(text) {
   rows.sort((a, b) => Number(b.has_owners) - Number(a.has_owners) || a.name.length - b.name.length || (a.name < b.name ? -1 : 1));
   return { rows: rows.slice(0, RESULT_LIMIT).map(({ number, name, has_owners }) => ({ number, name, has_owners })), total: rows.length, chunks: positions.length, ms: performance.now() - started, tooShort: false };
 }
+
+const WORD_SPLIT = /[^A-Z0-9]+/;
+const SCAN_WORKERS = 6;
+
+const wordsOf = (text) => text.toUpperCase().split(WORD_SPLIT).filter(Boolean);
+
+export const everyWordMatches = (queryWords, name) => {
+  const words = wordsOf(name);
+  return queryWords.every((queryWord) => words.some((word) => word.startsWith(queryWord)));
+};
+
+async function scanChunk(position, queryWords) {
+  const file = `${String(position).padStart(3, '0')}.json.gz`;
+  const bytes = await fetchWithRetry(nameUrl(file));
+  const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(text)
+    .filter(([, name]) => everyWordMatches(queryWords, name))
+    .map(([number, name, owned]) => ({ number, name, has_owners: owned === 1 }));
+}
+
+export async function searchEveryWord(text, onProgress = () => {}) {
+  const queryWords = wordsOf(text);
+  if (normaliseName(text).length < MIN_QUERY_LENGTH) return { rows: [], tooShort: true, ms: 0 };
+  const started = performance.now();
+  const { starts } = await manifest();
+  const found = [];
+  let next = 0;
+  let done = 0;
+  const worker = async () => {
+    while (next < starts.length) {
+      const position = next;
+      next += 1;
+      found.push(...await scanChunk(position, queryWords));
+      done += 1;
+      onProgress(done / starts.length);
+    }
+  };
+  await Promise.all(Array.from({ length: SCAN_WORKERS }, worker));
+  found.sort((a, b) => Number(b.has_owners) - Number(a.has_owners) || a.name.length - b.name.length || (a.name < b.name ? -1 : 1));
+  return { rows: found.slice(0, RESULT_LIMIT), total: found.length, ms: performance.now() - started, tooShort: false };
+}

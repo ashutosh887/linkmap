@@ -23,12 +23,12 @@
     "memos_with_undeclared_extra_owner": 14,
     "memos_with_undeclared_extra_owner_pct": 2.8,
     "excluded_edge_in_returned_chains": 0,
-    "memo_ms_median": 0.6,
-    "memo_ms_p95": 1.7,
+    "memo_ms_median": 0.5,
+    "memo_ms_p95": 0.9,
     "effective_ownership_ms_median": 0.2,
-    "effective_ownership_ms_p95": 0.9,
-    "rl_bytes": 86577152,
-    "rl_mb": 86.6
+    "effective_ownership_ms_p95": 0.3,
+    "rl_bytes": 92684288,
+    "rl_mb": 92.7
   },
   "members": [
     {
@@ -49,8 +49,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.594708,
-      "effective_ownership_ms": 1.0175830000000001
+      "memo_ms": 8.061,
+      "effective_ownership_ms": 7.38675
     },
     {
       "company_number": "00829248",
@@ -70,8 +70,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.69725,
-      "effective_ownership_ms": 0.254458
+      "memo_ms": 0.606166,
+      "effective_ownership_ms": 0.176375
     },
     {
       "company_number": "00845196",
@@ -91,8 +91,8 @@
       "confirmed_owner_count": 3,
       "undeclared_extra_owners": 2,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.786333,
-      "effective_ownership_ms": 0.252083
+      "memo_ms": 0.667625,
+      "effective_ownership_ms": 0.19020800000000002
     },
     {
       "company_number": "01011673",
@@ -112,8 +112,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5802499999999999,
-      "effective_ownership_ms": 0.204833
+      "memo_ms": 0.603249,
+      "effective_ownership_ms": 0.195666
     },
     {
       "company_number": "01024026",
@@ -133,8 +133,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.540167,
-      "effective_ownership_ms": 0.181083
+      "memo_ms": 0.508749,
+      "effective_ownership_ms": 0.162583
     },
     {
       "company_number": "01134778",
@@ -154,8 +154,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.822876,
-      "effective_ownership_ms": 0.287542
+      "memo_ms": 0.73625,
+      "effective_ownership_ms": 0.215125
     },
     {
       "company_number": "01237565",
@@ -175,8 +175,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.782875,
-      "effective_ownership_ms": 0.2655
+      "memo_ms": 0.5368329999999999,
+      "effective_ownership_ms": 0.16108299999999998
     },
     {
       "company_number": "01405070",
@@ -196,8 +196,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.617958,
-      "effective_ownership_ms": 0.200208
+      "memo_ms": 0.552167,
+      "effective_ownership_ms": 0.157084
     },
     {
       "company_number": "01479516",
@@ -217,8 +217,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.609584,
-      "effective_ownership_ms": 0.201541
+      "memo_ms": 0.5567479999999999,
+      "effective_ownership_ms": 0.165333
     },
     {
       "company_number": "01642722",
@@ -238,8 +238,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.918042,
-      "effective_ownership_ms": 0.388042
+      "memo_ms": 0.624541,
+      "effective_ownership_ms": 0.191708
     },
     {
       "company_number": "01720555",
@@ -259,8 +259,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.633374,
-      "effective_ownership_ms": 0.22949999999999998
+      "memo_ms": 0.632209,
+      "effective_ownership_ms": 0.20675000000000002
     },
     {
       "company_number": "01926541",
@@ -280,8 +280,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.544832,
-      "effective_ownership_ms": 0.192833
+      "memo_ms": 0.516958,
+      "effective_ownership_ms": 0.15395799999999998
     },
     {
       "company_number": "01966286",
@@ -301,8 +301,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5192910000000001,
-      "effective_ownership_ms": 0.17625
+      "memo_ms": 0.501708,
+      "effective_ownership_ms": 0.153542
     },
     {
       "company_number": "02021491",
@@ -322,8 +322,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5918740000000001,
-      "effective_ownership_ms": 0.195708
+      "memo_ms": 0.5187080000000001,
+      "effective_ownership_ms": 0.15075
     },
     {
       "company_number": "02112939",
@@ -343,8 +343,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.54196,
-      "effective_ownership_ms": 0.192209
+      "memo_ms": 0.495959,
+      "effective_ownership_ms": 0.14387499999999998
     },
     {
       "company_number": "02300003",
@@ -364,8 +364,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5856250000000001,
-      "effective_ownership_ms": 0.215083
+      "memo_ms": 0.519459,
+      "effective_ownership_ms": 0.1545
     },
     {
       "company_number": "02311835",
@@ -385,8 +385,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.502124,
-      "effective_ownership_ms": 0.17041699999999999
+      "memo_ms": 0.46729100000000007,
+      "effective_ownership_ms": 0.138375
     },
     {
       "company_number": "02324955",
@@ -406,8 +406,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5231669999999999,
-      "effective_ownership_ms": 0.1695
+      "memo_ms": 0.49900000000000005,
+      "effective_ownership_ms": 0.147833
     },
     {
       "company_number": "02379419",
@@ -427,8 +427,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.57875,
-      "effective_ownership_ms": 0.198625
+      "memo_ms": 0.526293,
+      "effective_ownership_ms": 0.155875
     },
     {
       "company_number": "02494697",
@@ -448,8 +448,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5439590000000001,
-      "effective_ownership_ms": 0.186
+      "memo_ms": 0.498415,
+      "effective_ownership_ms": 0.147291
     },
     {
       "company_number": "02632267",
@@ -469,8 +469,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 4.111667,
-      "effective_ownership_ms": 1.500625
+      "memo_ms": 1.2006649999999999,
+      "effective_ownership_ms": 0.659125
     },
     {
       "company_number": "02683085",
@@ -490,8 +490,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.9744579999999999,
-      "effective_ownership_ms": 0.30408300000000005
+      "memo_ms": 0.622833,
+      "effective_ownership_ms": 0.189417
     },
     {
       "company_number": "02780711",
@@ -511,8 +511,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.344834,
-      "effective_ownership_ms": 1.2622499999999999
+      "memo_ms": 0.595126,
+      "effective_ownership_ms": 0.165459
     },
     {
       "company_number": "02843808",
@@ -532,8 +532,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.518124,
-      "effective_ownership_ms": 0.662833
+      "memo_ms": 0.5095,
+      "effective_ownership_ms": 0.1495
     },
     {
       "company_number": "02848966",
@@ -553,8 +553,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.979583,
-      "effective_ownership_ms": 0.459125
+      "memo_ms": 0.5637920000000001,
+      "effective_ownership_ms": 0.161
     },
     {
       "company_number": "02864289",
@@ -574,8 +574,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.069168,
-      "effective_ownership_ms": 0.350334
+      "memo_ms": 0.495499,
+      "effective_ownership_ms": 0.14408300000000002
     },
     {
       "company_number": "02895811",
@@ -595,8 +595,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.013794,
-      "effective_ownership_ms": 0.570084
+      "memo_ms": 0.48924899999999993,
+      "effective_ownership_ms": 0.141333
     },
     {
       "company_number": "03140962",
@@ -616,8 +616,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.883293,
-      "effective_ownership_ms": 0.434167
+      "memo_ms": 0.496084,
+      "effective_ownership_ms": 0.144084
     },
     {
       "company_number": "03306934",
@@ -637,8 +637,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.919707,
-      "effective_ownership_ms": 0.474208
+      "memo_ms": 0.537375,
+      "effective_ownership_ms": 0.159209
     },
     {
       "company_number": "03347803",
@@ -658,8 +658,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.672791,
-      "effective_ownership_ms": 0.233125
+      "memo_ms": 0.548917,
+      "effective_ownership_ms": 0.160292
     },
     {
       "company_number": "03352600",
@@ -679,8 +679,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.05221,
-      "effective_ownership_ms": 0.204042
+      "memo_ms": 0.5550430000000001,
+      "effective_ownership_ms": 0.16612500000000002
     },
     {
       "company_number": "03370400",
@@ -700,8 +700,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.616417,
-      "effective_ownership_ms": 0.212458
+      "memo_ms": 0.480417,
+      "effective_ownership_ms": 0.141459
     },
     {
       "company_number": "03424311",
@@ -721,8 +721,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.624043,
-      "effective_ownership_ms": 0.21229199999999998
+      "memo_ms": 0.481583,
+      "effective_ownership_ms": 0.14024999999999999
     },
     {
       "company_number": "03539025",
@@ -742,8 +742,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.729957,
-      "effective_ownership_ms": 0.280458
+      "memo_ms": 0.539918,
+      "effective_ownership_ms": 0.158291
     },
     {
       "company_number": "03544656",
@@ -763,8 +763,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.795917,
-      "effective_ownership_ms": 0.336709
+      "memo_ms": 0.4764589999999999,
+      "effective_ownership_ms": 0.13983299999999999
     },
     {
       "company_number": "03600356",
@@ -784,8 +784,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.70625,
-      "effective_ownership_ms": 0.308084
+      "memo_ms": 0.4929590000000001,
+      "effective_ownership_ms": 0.152792
     },
     {
       "company_number": "03742284",
@@ -805,8 +805,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.192916,
-      "effective_ownership_ms": 0.612541
+      "memo_ms": 0.47287500000000005,
+      "effective_ownership_ms": 0.13975
     },
     {
       "company_number": "03786100",
@@ -826,8 +826,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.199915,
-      "effective_ownership_ms": 0.44675
+      "memo_ms": 0.47374900000000003,
+      "effective_ownership_ms": 0.137333
     },
     {
       "company_number": "03803255",
@@ -847,8 +847,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.642667,
-      "effective_ownership_ms": 0.221375
+      "memo_ms": 0.511791,
+      "effective_ownership_ms": 0.148167
     },
     {
       "company_number": "03928141",
@@ -868,8 +868,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.678292,
-      "effective_ownership_ms": 0.206084
+      "memo_ms": 0.5215,
+      "effective_ownership_ms": 0.1525
     },
     {
       "company_number": "03932731",
@@ -889,8 +889,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.717625,
-      "effective_ownership_ms": 1.6502080000000001
+      "memo_ms": 1.1947919999999999,
+      "effective_ownership_ms": 0.650667
     },
     {
       "company_number": "03976580",
@@ -910,8 +910,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.005375,
-      "effective_ownership_ms": 0.34204199999999996
+      "memo_ms": 0.618416,
+      "effective_ownership_ms": 0.182708
     },
     {
       "company_number": "04066819",
@@ -931,8 +931,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.141377,
-      "effective_ownership_ms": 0.217084
+      "memo_ms": 0.515249,
+      "effective_ownership_ms": 0.146833
     },
     {
       "company_number": "04081722",
@@ -952,8 +952,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.5565430000000002,
-      "effective_ownership_ms": 0.515417
+      "memo_ms": 0.49870899999999996,
+      "effective_ownership_ms": 0.143667
     },
     {
       "company_number": "04090131",
@@ -973,8 +973,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.6299169999999998,
-      "effective_ownership_ms": 0.5045419999999999
+      "memo_ms": 0.514042,
+      "effective_ownership_ms": 0.151833
     },
     {
       "company_number": "04125277",
@@ -994,8 +994,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.1142490000000003,
-      "effective_ownership_ms": 0.6348750000000001
+      "memo_ms": 0.659458,
+      "effective_ownership_ms": 0.229375
     },
     {
       "company_number": "04127358",
@@ -1015,8 +1015,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.569206,
-      "effective_ownership_ms": 0.182541
+      "memo_ms": 0.533581,
+      "effective_ownership_ms": 0.160416
     },
     {
       "company_number": "04224184",
@@ -1036,8 +1036,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.620209,
-      "effective_ownership_ms": 0.20475
+      "memo_ms": 0.5518750000000001,
+      "effective_ownership_ms": 0.162166
     },
     {
       "company_number": "04230784",
@@ -1057,8 +1057,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.545999,
-      "effective_ownership_ms": 0.179375
+      "memo_ms": 0.587667,
+      "effective_ownership_ms": 0.202125
     },
     {
       "company_number": "04252516",
@@ -1078,8 +1078,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.793916,
-      "effective_ownership_ms": 0.208333
+      "memo_ms": 0.580708,
+      "effective_ownership_ms": 0.170542
     },
     {
       "company_number": "04287871",
@@ -1099,8 +1099,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.3363329999999998,
-      "effective_ownership_ms": 0.44499999999999995
+      "memo_ms": 0.545168,
+      "effective_ownership_ms": 0.16158399999999998
     },
     {
       "company_number": "04306276",
@@ -1120,8 +1120,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.2177900000000002,
-      "effective_ownership_ms": 0.373791
+      "memo_ms": 0.559333,
+      "effective_ownership_ms": 0.169791
     },
     {
       "company_number": "04352507",
@@ -1141,8 +1141,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.767459,
-      "effective_ownership_ms": 0.24312499999999998
+      "memo_ms": 0.48312499999999997,
+      "effective_ownership_ms": 0.13941699999999999
     },
     {
       "company_number": "04360969",
@@ -1162,8 +1162,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.644166,
-      "effective_ownership_ms": 0.212875
+      "memo_ms": 0.538292,
+      "effective_ownership_ms": 0.15920800000000002
     },
     {
       "company_number": "04382379",
@@ -1183,8 +1183,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.720624,
-      "effective_ownership_ms": 0.252458
+      "memo_ms": 0.570876,
+      "effective_ownership_ms": 0.170542
     },
     {
       "company_number": "04389605",
@@ -1204,8 +1204,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.617333,
-      "effective_ownership_ms": 0.197709
+      "memo_ms": 0.5352079999999999,
+      "effective_ownership_ms": 0.158333
     },
     {
       "company_number": "04395586",
@@ -1225,8 +1225,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.577875,
-      "effective_ownership_ms": 0.183334
+      "memo_ms": 0.524709,
+      "effective_ownership_ms": 0.152542
     },
     {
       "company_number": "04421104",
@@ -1246,8 +1246,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6122909999999999,
-      "effective_ownership_ms": 0.198625
+      "memo_ms": 0.554167,
+      "effective_ownership_ms": 0.173458
     },
     {
       "company_number": "04647765",
@@ -1267,8 +1267,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.585791,
-      "effective_ownership_ms": 0.197042
+      "memo_ms": 0.516374,
+      "effective_ownership_ms": 0.151083
     },
     {
       "company_number": "04679238",
@@ -1288,8 +1288,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.691209,
-      "effective_ownership_ms": 0.24312499999999998
+      "memo_ms": 0.5862499999999999,
+      "effective_ownership_ms": 0.172917
     },
     {
       "company_number": "04797856",
@@ -1309,8 +1309,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.2756250000000002,
-      "effective_ownership_ms": 1.009666
+      "memo_ms": 1.228416,
+      "effective_ownership_ms": 0.654875
     },
     {
       "company_number": "04877852",
@@ -1330,8 +1330,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.5691249999999999,
-      "effective_ownership_ms": 0.443208
+      "memo_ms": 0.706625,
+      "effective_ownership_ms": 0.18212499999999998
     },
     {
       "company_number": "05201553",
@@ -1351,8 +1351,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8135000000000001,
-      "effective_ownership_ms": 0.24566600000000002
+      "memo_ms": 0.5642079999999999,
+      "effective_ownership_ms": 0.174125
     },
     {
       "company_number": "05202396",
@@ -1372,8 +1372,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.921583,
-      "effective_ownership_ms": 0.7428750000000001
+      "memo_ms": 0.6673759999999999,
+      "effective_ownership_ms": 0.200625
     },
     {
       "company_number": "05274998",
@@ -1393,8 +1393,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.146083,
-      "effective_ownership_ms": 0.32658299999999996
+      "memo_ms": 0.554959,
+      "effective_ownership_ms": 0.16595800000000002
     },
     {
       "company_number": "05357842",
@@ -1414,8 +1414,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.762959,
-      "effective_ownership_ms": 0.276834
+      "memo_ms": 0.512333,
+      "effective_ownership_ms": 0.149083
     },
     {
       "company_number": "05419263",
@@ -1435,8 +1435,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.9879580000000001,
-      "effective_ownership_ms": 0.7513329999999999
+      "memo_ms": 0.503625,
+      "effective_ownership_ms": 0.149292
     },
     {
       "company_number": "05500202",
@@ -1456,8 +1456,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.418749,
-      "effective_ownership_ms": 0.31629199999999996
+      "memo_ms": 0.548083,
+      "effective_ownership_ms": 0.165833
     },
     {
       "company_number": "05571261",
@@ -1477,8 +1477,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.307124,
-      "effective_ownership_ms": 0.972625
+      "memo_ms": 0.6261249999999999,
+      "effective_ownership_ms": 0.184833
     },
     {
       "company_number": "05633273",
@@ -1498,8 +1498,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.620041,
-      "effective_ownership_ms": 0.5584159999999999
+      "memo_ms": 0.489875,
+      "effective_ownership_ms": 0.14275
     },
     {
       "company_number": "05676768",
@@ -1519,8 +1519,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.665542,
-      "effective_ownership_ms": 0.528625
+      "memo_ms": 0.528917,
+      "effective_ownership_ms": 0.1575
     },
     {
       "company_number": "05773604",
@@ -1540,8 +1540,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.309875,
-      "effective_ownership_ms": 0.457083
+      "memo_ms": 0.482418,
+      "effective_ownership_ms": 0.141459
     },
     {
       "company_number": "05857390",
@@ -1561,8 +1561,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.666543,
-      "effective_ownership_ms": 0.25116700000000003
+      "memo_ms": 0.491458,
+      "effective_ownership_ms": 0.143958
     },
     {
       "company_number": "05876592",
@@ -1582,8 +1582,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.9969589999999999,
-      "effective_ownership_ms": 0.235584
+      "memo_ms": 0.49987499999999996,
+      "effective_ownership_ms": 0.14675
     },
     {
       "company_number": "05954936",
@@ -1603,8 +1603,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.461666,
-      "effective_ownership_ms": 0.533333
+      "memo_ms": 0.644251,
+      "effective_ownership_ms": 0.21779199999999999
     },
     {
       "company_number": "06044485",
@@ -1624,8 +1624,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.2884580000000003,
-      "effective_ownership_ms": 0.422709
+      "memo_ms": 0.554125,
+      "effective_ownership_ms": 0.167709
     },
     {
       "company_number": "06069805",
@@ -1645,8 +1645,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.3687920000000002,
-      "effective_ownership_ms": 0.417542
+      "memo_ms": 0.529207,
+      "effective_ownership_ms": 0.14962499999999998
     },
     {
       "company_number": "06071845",
@@ -1666,8 +1666,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.117083,
-      "effective_ownership_ms": 0.36312500000000003
+      "memo_ms": 0.471709,
+      "effective_ownership_ms": 0.137417
     },
     {
       "company_number": "06077742",
@@ -1687,8 +1687,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.0824580000000001,
-      "effective_ownership_ms": 0.356208
+      "memo_ms": 0.489541,
+      "effective_ownership_ms": 0.142958
     },
     {
       "company_number": "06112646",
@@ -1708,8 +1708,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.054543,
-      "effective_ownership_ms": 0.356417
+      "memo_ms": 0.481541,
+      "effective_ownership_ms": 0.141291
     },
     {
       "company_number": "06130574",
@@ -1729,8 +1729,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.234041,
-      "effective_ownership_ms": 0.9889580000000001
+      "memo_ms": 1.1422910000000002,
+      "effective_ownership_ms": 0.6474160000000001
     },
     {
       "company_number": "06203048",
@@ -1750,8 +1750,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.960707,
-      "effective_ownership_ms": 0.263625
+      "memo_ms": 0.540999,
+      "effective_ownership_ms": 0.162583
     },
     {
       "company_number": "06204333",
@@ -1771,8 +1771,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.198584,
-      "effective_ownership_ms": 0.48862500000000003
+      "memo_ms": 0.577167,
+      "effective_ownership_ms": 0.168083
     },
     {
       "company_number": "06327337",
@@ -1792,8 +1792,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.509458,
-      "effective_ownership_ms": 0.386583
+      "memo_ms": 0.549959,
+      "effective_ownership_ms": 0.165125
     },
     {
       "company_number": "06340953",
@@ -1813,8 +1813,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.2647089999999999,
-      "effective_ownership_ms": 0.625417
+      "memo_ms": 0.5402939999999999,
+      "effective_ownership_ms": 0.160042
     },
     {
       "company_number": "06344221",
@@ -1834,8 +1834,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.5713329999999999,
-      "effective_ownership_ms": 0.527167
+      "memo_ms": 0.705874,
+      "effective_ownership_ms": 0.250917
     },
     {
       "company_number": "06357208",
@@ -1855,8 +1855,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.225791,
-      "effective_ownership_ms": 0.533208
+      "memo_ms": 0.6594170000000001,
+      "effective_ownership_ms": 0.21125000000000002
     },
     {
       "company_number": "06407922",
@@ -1876,8 +1876,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.086292,
-      "effective_ownership_ms": 0.233458
+      "memo_ms": 0.557333,
+      "effective_ownership_ms": 0.16425
     },
     {
       "company_number": "06411572",
@@ -1897,8 +1897,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.169001,
-      "effective_ownership_ms": 0.645292
+      "memo_ms": 0.561084,
+      "effective_ownership_ms": 0.17
     },
     {
       "company_number": "06441532",
@@ -1918,8 +1918,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.528376,
-      "effective_ownership_ms": 0.514667
+      "memo_ms": 0.560417,
+      "effective_ownership_ms": 0.168917
     },
     {
       "company_number": "06451242",
@@ -1939,8 +1939,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.090792,
-      "effective_ownership_ms": 0.275292
+      "memo_ms": 0.5776660000000001,
+      "effective_ownership_ms": 0.172583
     },
     {
       "company_number": "06490720",
@@ -1960,8 +1960,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.759208,
-      "effective_ownership_ms": 0.606916
+      "memo_ms": 0.649498,
+      "effective_ownership_ms": 0.193583
     },
     {
       "company_number": "06518353",
@@ -1981,8 +1981,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.722751,
-      "effective_ownership_ms": 0.300709
+      "memo_ms": 0.56896,
+      "effective_ownership_ms": 0.165959
     },
     {
       "company_number": "06542411",
@@ -2002,8 +2002,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.881375,
-      "effective_ownership_ms": 0.281833
+      "memo_ms": 0.623,
+      "effective_ownership_ms": 0.186167
     },
     {
       "company_number": "06668202",
@@ -2023,8 +2023,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.9608329999999999,
-      "effective_ownership_ms": 0.27504199999999995
+      "memo_ms": 0.553292,
+      "effective_ownership_ms": 0.163625
     },
     {
       "company_number": "06680199",
@@ -2044,8 +2044,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.19175,
-      "effective_ownership_ms": 0.27875000000000005
+      "memo_ms": 0.538001,
+      "effective_ownership_ms": 0.163
     },
     {
       "company_number": "06708529",
@@ -2065,8 +2065,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.746876,
-      "effective_ownership_ms": 0.715584
+      "memo_ms": 0.4881670000000001,
+      "effective_ownership_ms": 0.140875
     },
     {
       "company_number": "06736054",
@@ -2086,8 +2086,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.788167,
-      "effective_ownership_ms": 0.853584
+      "memo_ms": 0.474875,
+      "effective_ownership_ms": 0.14091700000000001
     },
     {
       "company_number": "06747815",
@@ -2107,8 +2107,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.6342919999999999,
-      "effective_ownership_ms": 0.516833
+      "memo_ms": 0.603208,
+      "effective_ownership_ms": 0.176375
     },
     {
       "company_number": "06759840",
@@ -2128,8 +2128,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.0199989999999999,
-      "effective_ownership_ms": 0.573833
+      "memo_ms": 0.470458,
+      "effective_ownership_ms": 0.139125
     },
     {
       "company_number": "06761451",
@@ -2149,8 +2149,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.49625,
-      "effective_ownership_ms": 0.916542
+      "memo_ms": 1.1730420000000001,
+      "effective_ownership_ms": 0.612083
     },
     {
       "company_number": "06765256",
@@ -2170,8 +2170,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.713834,
-      "effective_ownership_ms": 0.261
+      "memo_ms": 0.652584,
+      "effective_ownership_ms": 0.197333
     },
     {
       "company_number": "06791620",
@@ -2191,8 +2191,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8711659999999999,
-      "effective_ownership_ms": 0.242208
+      "memo_ms": 0.6927930000000001,
+      "effective_ownership_ms": 0.204292
     },
     {
       "company_number": "06811292",
@@ -2212,8 +2212,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6149600000000001,
-      "effective_ownership_ms": 0.21016700000000002
+      "memo_ms": 0.5140410000000001,
+      "effective_ownership_ms": 0.15275
     },
     {
       "company_number": "06820248",
@@ -2233,8 +2233,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5542499999999999,
-      "effective_ownership_ms": 0.170375
+      "memo_ms": 0.560291,
+      "effective_ownership_ms": 0.160583
     },
     {
       "company_number": "06828203",
@@ -2254,8 +2254,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.673082,
-      "effective_ownership_ms": 0.20641600000000002
+      "memo_ms": 0.636875,
+      "effective_ownership_ms": 0.18525
     },
     {
       "company_number": "06834976",
@@ -2275,8 +2275,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.865,
-      "effective_ownership_ms": 0.295791
+      "memo_ms": 0.645501,
+      "effective_ownership_ms": 0.178417
     },
     {
       "company_number": "06834976",
@@ -2296,8 +2296,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6891229999999999,
-      "effective_ownership_ms": 0.199416
+      "memo_ms": 0.6239999999999999,
+      "effective_ownership_ms": 0.1735
     },
     {
       "company_number": "06863903",
@@ -2317,8 +2317,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.689416,
-      "effective_ownership_ms": 0.219084
+      "memo_ms": 0.631084,
+      "effective_ownership_ms": 0.184167
     },
     {
       "company_number": "06984612",
@@ -2338,8 +2338,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5355829999999999,
-      "effective_ownership_ms": 0.176625
+      "memo_ms": 0.509083,
+      "effective_ownership_ms": 0.153792
     },
     {
       "company_number": "07010028",
@@ -2359,8 +2359,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5314169999999999,
-      "effective_ownership_ms": 0.17275
+      "memo_ms": 0.701291,
+      "effective_ownership_ms": 0.24899999999999997
     },
     {
       "company_number": "07013793",
@@ -2380,8 +2380,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6612910000000001,
-      "effective_ownership_ms": 0.198708
+      "memo_ms": 0.684543,
+      "effective_ownership_ms": 0.204792
     },
     {
       "company_number": "07079151",
@@ -2401,8 +2401,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.598668,
-      "effective_ownership_ms": 0.19816699999999998
+      "memo_ms": 0.553958,
+      "effective_ownership_ms": 0.164958
     },
     {
       "company_number": "07087540",
@@ -2422,8 +2422,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.535668,
-      "effective_ownership_ms": 0.184042
+      "memo_ms": 0.488292,
+      "effective_ownership_ms": 0.145167
     },
     {
       "company_number": "07102548",
@@ -2443,8 +2443,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6117520000000001,
-      "effective_ownership_ms": 0.196
+      "memo_ms": 0.5764159999999999,
+      "effective_ownership_ms": 0.17625
     },
     {
       "company_number": "07132283",
@@ -2464,8 +2464,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6212089999999999,
-      "effective_ownership_ms": 0.203208
+      "memo_ms": 0.5827910000000001,
+      "effective_ownership_ms": 0.17049999999999998
     },
     {
       "company_number": "07191072",
@@ -2485,8 +2485,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.580958,
-      "effective_ownership_ms": 0.185083
+      "memo_ms": 0.555207,
+      "effective_ownership_ms": 0.167458
     },
     {
       "company_number": "07390471",
@@ -2506,8 +2506,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.536293,
-      "effective_ownership_ms": 0.17545899999999998
+      "memo_ms": 0.5081249999999999,
+      "effective_ownership_ms": 0.147417
     },
     {
       "company_number": "07440739",
@@ -2527,8 +2527,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.540376,
-      "effective_ownership_ms": 0.17512499999999998
+      "memo_ms": 0.519,
+      "effective_ownership_ms": 0.152167
     },
     {
       "company_number": "07450068",
@@ -2548,8 +2548,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.49983399999999995,
-      "effective_ownership_ms": 0.162542
+      "memo_ms": 0.469333,
+      "effective_ownership_ms": 0.137541
     },
     {
       "company_number": "07455234",
@@ -2569,8 +2569,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.226334,
-      "effective_ownership_ms": 0.689292
+      "memo_ms": 1.2185000000000001,
+      "effective_ownership_ms": 0.645083
     },
     {
       "company_number": "07498832",
@@ -2590,8 +2590,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6728740000000001,
-      "effective_ownership_ms": 0.202458
+      "memo_ms": 0.655458,
+      "effective_ownership_ms": 0.201
     },
     {
       "company_number": "07519803",
@@ -2611,8 +2611,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.580041,
-      "effective_ownership_ms": 0.17441700000000002
+      "memo_ms": 0.55825,
+      "effective_ownership_ms": 0.164
     },
     {
       "company_number": "07522730",
@@ -2632,8 +2632,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.666541,
-      "effective_ownership_ms": 0.219875
+      "memo_ms": 0.511208,
+      "effective_ownership_ms": 0.149
     },
     {
       "company_number": "07555355",
@@ -2653,8 +2653,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.630958,
-      "effective_ownership_ms": 0.18837500000000001
+      "memo_ms": 0.5552090000000001,
+      "effective_ownership_ms": 0.16349999999999998
     },
     {
       "company_number": "07631460",
@@ -2674,8 +2674,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5452920000000001,
-      "effective_ownership_ms": 0.16275
+      "memo_ms": 0.49949899999999997,
+      "effective_ownership_ms": 0.146958
     },
     {
       "company_number": "07676538",
@@ -2695,8 +2695,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6019169999999999,
-      "effective_ownership_ms": 0.179208
+      "memo_ms": 0.6715,
+      "effective_ownership_ms": 0.21679199999999998
     },
     {
       "company_number": "07692708",
@@ -2716,8 +2716,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.618458,
-      "effective_ownership_ms": 0.18295799999999998
+      "memo_ms": 0.58454,
+      "effective_ownership_ms": 0.174541
     },
     {
       "company_number": "07706063",
@@ -2737,8 +2737,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5731660000000001,
-      "effective_ownership_ms": 0.171583
+      "memo_ms": 0.5292100000000001,
+      "effective_ownership_ms": 0.155042
     },
     {
       "company_number": "07731230",
@@ -2758,8 +2758,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6074990000000001,
-      "effective_ownership_ms": 0.17433300000000002
+      "memo_ms": 0.6861259999999999,
+      "effective_ownership_ms": 0.23191699999999998
     },
     {
       "company_number": "07734054",
@@ -2779,8 +2779,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.589959,
-      "effective_ownership_ms": 0.17737499999999998
+      "memo_ms": 0.562667,
+      "effective_ownership_ms": 0.166625
     },
     {
       "company_number": "07748829",
@@ -2800,8 +2800,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.59475,
-      "effective_ownership_ms": 0.175792
+      "memo_ms": 0.568207,
+      "effective_ownership_ms": 0.172041
     },
     {
       "company_number": "07762545",
@@ -2821,8 +2821,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.592041,
-      "effective_ownership_ms": 0.176334
+      "memo_ms": 0.5382920000000001,
+      "effective_ownership_ms": 0.162292
     },
     {
       "company_number": "07775030",
@@ -2842,8 +2842,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6187090000000001,
-      "effective_ownership_ms": 0.17550000000000002
+      "memo_ms": 0.548166,
+      "effective_ownership_ms": 0.171209
     },
     {
       "company_number": "07792108",
@@ -2863,8 +2863,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.525416,
-      "effective_ownership_ms": 0.158208
+      "memo_ms": 0.46441699999999997,
+      "effective_ownership_ms": 0.135417
     },
     {
       "company_number": "07825427",
@@ -2884,8 +2884,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6415000000000001,
-      "effective_ownership_ms": 0.214458
+      "memo_ms": 0.563417,
+      "effective_ownership_ms": 0.16883299999999998
     },
     {
       "company_number": "07839594",
@@ -2905,8 +2905,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.614958,
-      "effective_ownership_ms": 0.187166
+      "memo_ms": 0.5651250000000001,
+      "effective_ownership_ms": 0.1655
     },
     {
       "company_number": "07876194",
@@ -2926,8 +2926,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.588168,
-      "effective_ownership_ms": 0.17458400000000002
+      "memo_ms": 0.551333,
+      "effective_ownership_ms": 0.16375
     },
     {
       "company_number": "07882106",
@@ -2947,8 +2947,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.652748,
-      "effective_ownership_ms": 0.237041
+      "memo_ms": 0.552666,
+      "effective_ownership_ms": 0.153333
     },
     {
       "company_number": "07955462",
@@ -2968,8 +2968,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.646624,
-      "effective_ownership_ms": 0.192833
+      "memo_ms": 0.6063740000000001,
+      "effective_ownership_ms": 0.151458
     },
     {
       "company_number": "07956369",
@@ -2989,8 +2989,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.311709,
-      "effective_ownership_ms": 0.723167
+      "memo_ms": 1.210708,
+      "effective_ownership_ms": 0.650917
     },
     {
       "company_number": "07974782",
@@ -3010,8 +3010,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.794625,
-      "effective_ownership_ms": 0.277417
+      "memo_ms": 0.6132070000000001,
+      "effective_ownership_ms": 0.178666
     },
     {
       "company_number": "08013525",
@@ -3031,8 +3031,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.625708,
-      "effective_ownership_ms": 0.185916
+      "memo_ms": 0.5942080000000001,
+      "effective_ownership_ms": 0.178208
     },
     {
       "company_number": "08081509",
@@ -3052,8 +3052,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.536208,
-      "effective_ownership_ms": 0.16333299999999998
+      "memo_ms": 0.520042,
+      "effective_ownership_ms": 0.15287499999999998
     },
     {
       "company_number": "08087285",
@@ -3073,8 +3073,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.652293,
-      "effective_ownership_ms": 0.191292
+      "memo_ms": 0.626792,
+      "effective_ownership_ms": 0.183417
     },
     {
       "company_number": "08087285",
@@ -3094,8 +3094,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.632916,
-      "effective_ownership_ms": 0.180584
+      "memo_ms": 0.613084,
+      "effective_ownership_ms": 0.17325000000000002
     },
     {
       "company_number": "08126489",
@@ -3115,8 +3115,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5584579999999999,
-      "effective_ownership_ms": 0.16329100000000002
+      "memo_ms": 0.542042,
+      "effective_ownership_ms": 0.157167
     },
     {
       "company_number": "08164906",
@@ -3136,8 +3136,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.603209,
-      "effective_ownership_ms": 0.196208
+      "memo_ms": 0.49912500000000004,
+      "effective_ownership_ms": 0.144958
     },
     {
       "company_number": "08278195",
@@ -3157,8 +3157,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.652541,
-      "effective_ownership_ms": 0.19870900000000002
+      "memo_ms": 0.602459,
+      "effective_ownership_ms": 0.179542
     },
     {
       "company_number": "08313101",
@@ -3178,8 +3178,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5777070000000001,
-      "effective_ownership_ms": 0.17508300000000002
+      "memo_ms": 0.559208,
+      "effective_ownership_ms": 0.1605
     },
     {
       "company_number": "08370884",
@@ -3199,8 +3199,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.571251,
-      "effective_ownership_ms": 0.174125
+      "memo_ms": 0.8336659999999999,
+      "effective_ownership_ms": 0.2685
     },
     {
       "company_number": "08405434",
@@ -3220,8 +3220,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.573625,
-      "effective_ownership_ms": 0.170125
+      "memo_ms": 0.6559999999999999,
+      "effective_ownership_ms": 0.19195900000000002
     },
     {
       "company_number": "08414038",
@@ -3241,8 +3241,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6653330000000001,
-      "effective_ownership_ms": 0.204541
+      "memo_ms": 0.6633749999999998,
+      "effective_ownership_ms": 0.20024999999999998
     },
     {
       "company_number": "08424659",
@@ -3262,8 +3262,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.551583,
-      "effective_ownership_ms": 0.164833
+      "memo_ms": 0.596126,
+      "effective_ownership_ms": 0.183084
     },
     {
       "company_number": "08477591",
@@ -3283,8 +3283,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.543376,
-      "effective_ownership_ms": 0.168625
+      "memo_ms": 0.541291,
+      "effective_ownership_ms": 0.159917
     },
     {
       "company_number": "08526515",
@@ -3304,8 +3304,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.502209,
-      "effective_ownership_ms": 0.147958
+      "memo_ms": 0.505375,
+      "effective_ownership_ms": 0.149125
     },
     {
       "company_number": "08562553",
@@ -3325,8 +3325,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.49308399999999997,
-      "effective_ownership_ms": 0.149958
+      "memo_ms": 0.48579200000000006,
+      "effective_ownership_ms": 0.141541
     },
     {
       "company_number": "08619924",
@@ -3346,8 +3346,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.480417,
-      "effective_ownership_ms": 0.1405
+      "memo_ms": 0.492959,
+      "effective_ownership_ms": 0.13816699999999998
     },
     {
       "company_number": "08662187",
@@ -3367,8 +3367,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.576667,
-      "effective_ownership_ms": 0.182833
+      "memo_ms": 0.541041,
+      "effective_ownership_ms": 0.158667
     },
     {
       "company_number": "08675587",
@@ -3388,8 +3388,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.549166,
-      "effective_ownership_ms": 0.160583
+      "memo_ms": 0.523875,
+      "effective_ownership_ms": 0.154
     },
     {
       "company_number": "08738729",
@@ -3409,8 +3409,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.496166,
-      "effective_ownership_ms": 0.759125
+      "memo_ms": 1.293792,
+      "effective_ownership_ms": 0.6980000000000001
     },
     {
       "company_number": "08818618",
@@ -3430,8 +3430,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.724375,
-      "effective_ownership_ms": 0.239084
+      "memo_ms": 0.6094579999999999,
+      "effective_ownership_ms": 0.178208
     },
     {
       "company_number": "08859158",
@@ -3451,8 +3451,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.651583,
-      "effective_ownership_ms": 0.18525
+      "memo_ms": 0.758457,
+      "effective_ownership_ms": 0.185
     },
     {
       "company_number": "08866816",
@@ -3472,8 +3472,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.615208,
-      "effective_ownership_ms": 0.18175
+      "memo_ms": 0.618583,
+      "effective_ownership_ms": 0.186833
     },
     {
       "company_number": "08943276",
@@ -3493,8 +3493,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6031669999999999,
-      "effective_ownership_ms": 0.177125
+      "memo_ms": 0.58675,
+      "effective_ownership_ms": 0.176334
     },
     {
       "company_number": "08991697",
@@ -3514,8 +3514,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.731416,
-      "effective_ownership_ms": 0.298
+      "memo_ms": 0.574875,
+      "effective_ownership_ms": 0.167042
     },
     {
       "company_number": "09004819",
@@ -3535,8 +3535,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6851250000000001,
-      "effective_ownership_ms": 0.199042
+      "memo_ms": 0.636418,
+      "effective_ownership_ms": 0.18450000000000003
     },
     {
       "company_number": "09071966",
@@ -3556,8 +3556,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.60675,
-      "effective_ownership_ms": 0.182542
+      "memo_ms": 0.691958,
+      "effective_ownership_ms": 0.22379100000000002
     },
     {
       "company_number": "09127426",
@@ -3577,8 +3577,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.593084,
-      "effective_ownership_ms": 0.18454199999999998
+      "memo_ms": 0.523708,
+      "effective_ownership_ms": 0.155042
     },
     {
       "company_number": "09134634",
@@ -3598,8 +3598,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.545042,
-      "effective_ownership_ms": 0.16162500000000002
+      "memo_ms": 0.518625,
+      "effective_ownership_ms": 0.15925
     },
     {
       "company_number": "09141223",
@@ -3619,8 +3619,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.550293,
-      "effective_ownership_ms": 0.15575
+      "memo_ms": 0.546501,
+      "effective_ownership_ms": 0.158875
     },
     {
       "company_number": "09153895",
@@ -3640,8 +3640,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.536792,
-      "effective_ownership_ms": 0.152583
+      "memo_ms": 0.5051249999999999,
+      "effective_ownership_ms": 0.152416
     },
     {
       "company_number": "09227971",
@@ -3661,8 +3661,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.606208,
-      "effective_ownership_ms": 0.180958
+      "memo_ms": 0.5440830000000001,
+      "effective_ownership_ms": 0.156833
     },
     {
       "company_number": "09240985",
@@ -3682,8 +3682,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.560001,
-      "effective_ownership_ms": 0.16733399999999998
+      "memo_ms": 0.537293,
+      "effective_ownership_ms": 0.169667
     },
     {
       "company_number": "09246282",
@@ -3703,8 +3703,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5273749999999999,
-      "effective_ownership_ms": 0.155583
+      "memo_ms": 0.47454,
+      "effective_ownership_ms": 0.138125
     },
     {
       "company_number": "09306566",
@@ -3724,8 +3724,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.584541,
-      "effective_ownership_ms": 0.177792
+      "memo_ms": 0.522543,
+      "effective_ownership_ms": 0.15320899999999998
     },
     {
       "company_number": "09327525",
@@ -3745,8 +3745,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.504375,
-      "effective_ownership_ms": 0.152041
+      "memo_ms": 0.49299999999999994,
+      "effective_ownership_ms": 0.14541700000000002
     },
     {
       "company_number": "09382024",
@@ -3766,8 +3766,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.502708,
-      "effective_ownership_ms": 0.151542
+      "memo_ms": 0.47812400000000005,
+      "effective_ownership_ms": 0.13937500000000003
     },
     {
       "company_number": "09403380",
@@ -3787,8 +3787,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.517042,
-      "effective_ownership_ms": 0.15675
+      "memo_ms": 0.468875,
+      "effective_ownership_ms": 0.134167
     },
     {
       "company_number": "09413596",
@@ -3808,8 +3808,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.510041,
-      "effective_ownership_ms": 0.155541
+      "memo_ms": 0.46662499999999996,
+      "effective_ownership_ms": 0.13475
     },
     {
       "company_number": "09428639",
@@ -3829,8 +3829,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.199583,
-      "effective_ownership_ms": 0.684375
+      "memo_ms": 1.1569999999999998,
+      "effective_ownership_ms": 0.650375
     },
     {
       "company_number": "09452821",
@@ -3850,8 +3850,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.54471,
-      "effective_ownership_ms": 0.163084
+      "memo_ms": 0.546333,
+      "effective_ownership_ms": 0.158208
     },
     {
       "company_number": "09455664",
@@ -3871,8 +3871,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.708958,
-      "effective_ownership_ms": 0.255375
+      "memo_ms": 0.5134179999999999,
+      "effective_ownership_ms": 0.145959
     },
     {
       "company_number": "09470871",
@@ -3892,8 +3892,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.582166,
-      "effective_ownership_ms": 0.177
+      "memo_ms": 0.791833,
+      "effective_ownership_ms": 0.257708
     },
     {
       "company_number": "09471470",
@@ -3913,8 +3913,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.574541,
-      "effective_ownership_ms": 0.19233299999999998
+      "memo_ms": 0.563834,
+      "effective_ownership_ms": 0.17024999999999998
     },
     {
       "company_number": "09495363",
@@ -3934,8 +3934,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5748329999999999,
-      "effective_ownership_ms": 0.177458
+      "memo_ms": 0.5202089999999999,
+      "effective_ownership_ms": 0.151083
     },
     {
       "company_number": "09555384",
@@ -3955,8 +3955,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.568665,
-      "effective_ownership_ms": 0.171041
+      "memo_ms": 0.572292,
+      "effective_ownership_ms": 0.176084
     },
     {
       "company_number": "09686451",
@@ -3976,8 +3976,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.506541,
-      "effective_ownership_ms": 0.15425
+      "memo_ms": 0.505375,
+      "effective_ownership_ms": 0.147958
     },
     {
       "company_number": "09740619",
@@ -3997,8 +3997,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.506709,
-      "effective_ownership_ms": 0.16054200000000002
+      "memo_ms": 0.554667,
+      "effective_ownership_ms": 0.163791
     },
     {
       "company_number": "09741187",
@@ -4018,8 +4018,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.497291,
-      "effective_ownership_ms": 0.14316700000000002
+      "memo_ms": 0.5078349999999999,
+      "effective_ownership_ms": 0.147334
     },
     {
       "company_number": "09753714",
@@ -4039,8 +4039,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.556125,
-      "effective_ownership_ms": 0.16370800000000002
+      "memo_ms": 0.5693759999999999,
+      "effective_ownership_ms": 0.162125
     },
     {
       "company_number": "09811829",
@@ -4060,8 +4060,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.536291,
-      "effective_ownership_ms": 0.157208
+      "memo_ms": 0.556875,
+      "effective_ownership_ms": 0.165625
     },
     {
       "company_number": "09830840",
@@ -4081,8 +4081,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.492375,
-      "effective_ownership_ms": 0.14891700000000002
+      "memo_ms": 0.484917,
+      "effective_ownership_ms": 0.143042
     },
     {
       "company_number": "09850820",
@@ -4102,8 +4102,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.553917,
-      "effective_ownership_ms": 0.16525
+      "memo_ms": 0.552084,
+      "effective_ownership_ms": 0.15975
     },
     {
       "company_number": "09851047",
@@ -4123,8 +4123,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.549167,
-      "effective_ownership_ms": 0.166166
+      "memo_ms": 0.588126,
+      "effective_ownership_ms": 0.18025
     },
     {
       "company_number": "09889757",
@@ -4144,8 +4144,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.547709,
-      "effective_ownership_ms": 0.16504200000000002
+      "memo_ms": 0.5502509999999999,
+      "effective_ownership_ms": 0.162709
     },
     {
       "company_number": "09914322",
@@ -4165,8 +4165,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.550708,
-      "effective_ownership_ms": 0.163125
+      "memo_ms": 0.552874,
+      "effective_ownership_ms": 0.164208
     },
     {
       "company_number": "09947211",
@@ -4186,8 +4186,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.47933299999999995,
-      "effective_ownership_ms": 0.14354099999999997
+      "memo_ms": 0.472502,
+      "effective_ownership_ms": 0.139834
     },
     {
       "company_number": "09976040",
@@ -4207,8 +4207,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.507209,
-      "effective_ownership_ms": 0.155625
+      "memo_ms": 0.5138739999999999,
+      "effective_ownership_ms": 0.152375
     },
     {
       "company_number": "09999503",
@@ -4228,8 +4228,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.4720000000000001,
-      "effective_ownership_ms": 0.14325000000000002
+      "memo_ms": 0.496501,
+      "effective_ownership_ms": 0.147083
     },
     {
       "company_number": "10046413",
@@ -4249,8 +4249,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.2515830000000001,
-      "effective_ownership_ms": 0.692708
+      "memo_ms": 1.148207,
+      "effective_ownership_ms": 0.648041
     },
     {
       "company_number": "10145345",
@@ -4270,8 +4270,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.7307919999999999,
-      "effective_ownership_ms": 0.25387499999999996
+      "memo_ms": 0.616083,
+      "effective_ownership_ms": 0.181333
     },
     {
       "company_number": "10193616",
@@ -4291,8 +4291,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5634589999999999,
-      "effective_ownership_ms": 0.176417
+      "memo_ms": 0.518792,
+      "effective_ownership_ms": 0.148292
     },
     {
       "company_number": "10211449",
@@ -4312,8 +4312,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.68325,
-      "effective_ownership_ms": 0.22008299999999997
+      "memo_ms": 0.637418,
+      "effective_ownership_ms": 0.1875
     },
     {
       "company_number": "10211449",
@@ -4333,8 +4333,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.682833,
-      "effective_ownership_ms": 0.19908299999999998
+      "memo_ms": 0.608875,
+      "effective_ownership_ms": 0.172834
     },
     {
       "company_number": "10279915",
@@ -4354,8 +4354,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5211659999999999,
-      "effective_ownership_ms": 0.159458
+      "memo_ms": 0.497042,
+      "effective_ownership_ms": 0.14525000000000002
     },
     {
       "company_number": "10290851",
@@ -4375,8 +4375,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.619792,
-      "effective_ownership_ms": 0.18925
+      "memo_ms": 0.72429,
+      "effective_ownership_ms": 0.23558300000000001
     },
     {
       "company_number": "10312637",
@@ -4396,8 +4396,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.582209,
-      "effective_ownership_ms": 0.178
+      "memo_ms": 0.587334,
+      "effective_ownership_ms": 0.174459
     },
     {
       "company_number": "10312637",
@@ -4417,8 +4417,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.682,
-      "effective_ownership_ms": 0.21825
+      "memo_ms": 0.583418,
+      "effective_ownership_ms": 0.18345899999999998
     },
     {
       "company_number": "10317780",
@@ -4438,8 +4438,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.533834,
-      "effective_ownership_ms": 0.158584
+      "memo_ms": 0.49524999999999997,
+      "effective_ownership_ms": 0.146167
     },
     {
       "company_number": "10339429",
@@ -4459,8 +4459,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.523999,
-      "effective_ownership_ms": 0.162666
+      "memo_ms": 0.49116499999999996,
+      "effective_ownership_ms": 0.1425
     },
     {
       "company_number": "10356563",
@@ -4480,8 +4480,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.593749,
-      "effective_ownership_ms": 0.189166
+      "memo_ms": 0.554249,
+      "effective_ownership_ms": 0.163167
     },
     {
       "company_number": "10372352",
@@ -4501,8 +4501,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.504332,
-      "effective_ownership_ms": 0.153333
+      "memo_ms": 0.492708,
+      "effective_ownership_ms": 0.14275
     },
     {
       "company_number": "10381308",
@@ -4522,8 +4522,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6445409999999999,
-      "effective_ownership_ms": 0.22008299999999997
+      "memo_ms": 0.553458,
+      "effective_ownership_ms": 0.15920800000000002
     },
     {
       "company_number": "10423056",
@@ -4543,8 +4543,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6131249999999999,
-      "effective_ownership_ms": 0.18512499999999998
+      "memo_ms": 0.5783750000000001,
+      "effective_ownership_ms": 0.17858300000000002
     },
     {
       "company_number": "10459467",
@@ -4564,8 +4564,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.559667,
-      "effective_ownership_ms": 0.17875000000000002
+      "memo_ms": 0.508541,
+      "effective_ownership_ms": 0.147833
     },
     {
       "company_number": "10475939",
@@ -4585,8 +4585,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5538759999999999,
-      "effective_ownership_ms": 0.171125
+      "memo_ms": 0.537375,
+      "effective_ownership_ms": 0.15575
     },
     {
       "company_number": "10497827",
@@ -4606,8 +4606,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5776239999999999,
-      "effective_ownership_ms": 0.183208
+      "memo_ms": 0.541333,
+      "effective_ownership_ms": 0.155833
     },
     {
       "company_number": "10516166",
@@ -4627,8 +4627,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.54625,
-      "effective_ownership_ms": 0.166042
+      "memo_ms": 0.53629,
+      "effective_ownership_ms": 0.15575
     },
     {
       "company_number": "10564509",
@@ -4648,8 +4648,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5060000000000001,
-      "effective_ownership_ms": 0.166333
+      "memo_ms": 0.47012500000000007,
+      "effective_ownership_ms": 0.137667
     },
     {
       "company_number": "10604513",
@@ -4669,8 +4669,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.341916,
-      "effective_ownership_ms": 0.7737080000000001
+      "memo_ms": 1.2954590000000001,
+      "effective_ownership_ms": 0.66525
     },
     {
       "company_number": "10612750",
@@ -4690,8 +4690,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.731876,
-      "effective_ownership_ms": 0.218208
+      "memo_ms": 0.6868340000000001,
+      "effective_ownership_ms": 0.20525
     },
     {
       "company_number": "10626501",
@@ -4711,8 +4711,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.554167,
-      "effective_ownership_ms": 0.16716699999999998
+      "memo_ms": 0.5211669999999999,
+      "effective_ownership_ms": 0.15525
     },
     {
       "company_number": "10627038",
@@ -4732,8 +4732,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8314989999999999,
-      "effective_ownership_ms": 0.24741599999999997
+      "memo_ms": 0.55946,
+      "effective_ownership_ms": 0.162875
     },
     {
       "company_number": "10664067",
@@ -4753,8 +4753,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.640209,
-      "effective_ownership_ms": 0.217583
+      "memo_ms": 0.651833,
+      "effective_ownership_ms": 0.21329199999999998
     },
     {
       "company_number": "10665393",
@@ -4774,8 +4774,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6514570000000001,
-      "effective_ownership_ms": 0.234292
+      "memo_ms": 0.5892499999999999,
+      "effective_ownership_ms": 0.175583
     },
     {
       "company_number": "10682215",
@@ -4795,8 +4795,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.600042,
-      "effective_ownership_ms": 0.19287500000000002
+      "memo_ms": 0.570833,
+      "effective_ownership_ms": 0.167875
     },
     {
       "company_number": "10687229",
@@ -4816,8 +4816,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5757909999999999,
-      "effective_ownership_ms": 0.163625
+      "memo_ms": 0.535334,
+      "effective_ownership_ms": 0.144667
     },
     {
       "company_number": "10712266",
@@ -4837,8 +4837,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.624709,
-      "effective_ownership_ms": 0.260959
+      "memo_ms": 0.49945799999999996,
+      "effective_ownership_ms": 0.14737499999999998
     },
     {
       "company_number": "10766580",
@@ -4858,8 +4858,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.555501,
-      "effective_ownership_ms": 0.18433300000000002
+      "memo_ms": 0.523207,
+      "effective_ownership_ms": 0.153208
     },
     {
       "company_number": "10768362",
@@ -4879,8 +4879,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.509916,
-      "effective_ownership_ms": 0.152417
+      "memo_ms": 0.49133299999999996,
+      "effective_ownership_ms": 0.143583
     },
     {
       "company_number": "10804283",
@@ -4900,8 +4900,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.530875,
-      "effective_ownership_ms": 0.194333
+      "memo_ms": 0.49320899999999995,
+      "effective_ownership_ms": 0.147
     },
     {
       "company_number": "10831214",
@@ -4921,8 +4921,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5163340000000001,
-      "effective_ownership_ms": 0.18954200000000002
+      "memo_ms": 0.4900820000000001,
+      "effective_ownership_ms": 0.14633300000000002
     },
     {
       "company_number": "10835844",
@@ -4942,8 +4942,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5365409999999999,
-      "effective_ownership_ms": 0.18737499999999999
+      "memo_ms": 0.5053759999999999,
+      "effective_ownership_ms": 0.157
     },
     {
       "company_number": "10931562",
@@ -4963,8 +4963,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.483833,
-      "effective_ownership_ms": 0.15704200000000001
+      "memo_ms": 0.531083,
+      "effective_ownership_ms": 0.14966600000000002
     },
     {
       "company_number": "10955535",
@@ -4984,8 +4984,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.516667,
-      "effective_ownership_ms": 0.16837500000000002
+      "memo_ms": 0.531292,
+      "effective_ownership_ms": 0.15295799999999998
     },
     {
       "company_number": "11044712",
@@ -5005,8 +5005,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.465251,
-      "effective_ownership_ms": 0.147167
+      "memo_ms": 0.48058300000000004,
+      "effective_ownership_ms": 0.14200000000000002
     },
     {
       "company_number": "11093435",
@@ -5026,8 +5026,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.565001,
-      "effective_ownership_ms": 0.179917
+      "memo_ms": 0.543459,
+      "effective_ownership_ms": 0.157542
     },
     {
       "company_number": "11125496",
@@ -5047,8 +5047,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.532292,
-      "effective_ownership_ms": 0.167959
+      "memo_ms": 0.536501,
+      "effective_ownership_ms": 0.155042
     },
     {
       "company_number": "11201312",
@@ -5068,8 +5068,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5129579999999999,
-      "effective_ownership_ms": 0.162167
+      "memo_ms": 0.519,
+      "effective_ownership_ms": 0.154917
     },
     {
       "company_number": "11232074",
@@ -5089,8 +5089,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.2490830000000002,
-      "effective_ownership_ms": 0.722292
+      "memo_ms": 1.171916,
+      "effective_ownership_ms": 0.66075
     },
     {
       "company_number": "11241447",
@@ -5110,8 +5110,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.7299580000000001,
-      "effective_ownership_ms": 0.214042
+      "memo_ms": 0.636292,
+      "effective_ownership_ms": 0.21070799999999998
     },
     {
       "company_number": "11251348",
@@ -5131,8 +5131,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.563458,
-      "effective_ownership_ms": 0.170375
+      "memo_ms": 0.532708,
+      "effective_ownership_ms": 0.157083
     },
     {
       "company_number": "11263523",
@@ -5152,8 +5152,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.582668,
-      "effective_ownership_ms": 0.169834
+      "memo_ms": 0.5745,
+      "effective_ownership_ms": 0.160958
     },
     {
       "company_number": "11321513",
@@ -5173,8 +5173,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.505333,
-      "effective_ownership_ms": 0.15537499999999999
+      "memo_ms": 0.49941599999999997,
+      "effective_ownership_ms": 0.146084
     },
     {
       "company_number": "11364382",
@@ -5194,8 +5194,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.588874,
-      "effective_ownership_ms": 0.185541
+      "memo_ms": 0.583416,
+      "effective_ownership_ms": 0.173791
     },
     {
       "company_number": "11404577",
@@ -5215,8 +5215,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.591834,
-      "effective_ownership_ms": 0.194084
+      "memo_ms": 0.5376679999999999,
+      "effective_ownership_ms": 0.163292
     },
     {
       "company_number": "11439224",
@@ -5236,8 +5236,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.531458,
-      "effective_ownership_ms": 0.16574999999999998
+      "memo_ms": 0.5015000000000001,
+      "effective_ownership_ms": 0.145833
     },
     {
       "company_number": "11465460",
@@ -5257,8 +5257,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.571875,
-      "effective_ownership_ms": 0.17616600000000002
+      "memo_ms": 0.5800420000000001,
+      "effective_ownership_ms": 0.170125
     },
     {
       "company_number": "11468507",
@@ -5278,8 +5278,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.49083299999999996,
-      "effective_ownership_ms": 0.15270799999999998
+      "memo_ms": 0.504835,
+      "effective_ownership_ms": 0.14666700000000002
     },
     {
       "company_number": "11472010",
@@ -5299,8 +5299,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.49558300000000005,
-      "effective_ownership_ms": 0.154291
+      "memo_ms": 0.48645999999999995,
+      "effective_ownership_ms": 0.14416700000000002
     },
     {
       "company_number": "11508784",
@@ -5320,8 +5320,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.532959,
-      "effective_ownership_ms": 0.17108299999999999
+      "memo_ms": 0.522459,
+      "effective_ownership_ms": 0.153959
     },
     {
       "company_number": "11623645",
@@ -5341,8 +5341,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.49104200000000003,
-      "effective_ownership_ms": 0.156
+      "memo_ms": 0.497292,
+      "effective_ownership_ms": 0.148125
     },
     {
       "company_number": "11638349",
@@ -5362,8 +5362,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5730430000000001,
-      "effective_ownership_ms": 0.182167
+      "memo_ms": 0.547249,
+      "effective_ownership_ms": 0.16329100000000002
     },
     {
       "company_number": "11675342",
@@ -5383,8 +5383,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.483167,
-      "effective_ownership_ms": 0.15270799999999998
+      "memo_ms": 0.483251,
+      "effective_ownership_ms": 0.14016699999999999
     },
     {
       "company_number": "11687065",
@@ -5404,8 +5404,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.547584,
-      "effective_ownership_ms": 0.16591699999999998
+      "memo_ms": 0.550501,
+      "effective_ownership_ms": 0.164375
     },
     {
       "company_number": "11687391",
@@ -5425,8 +5425,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.538583,
-      "effective_ownership_ms": 0.167416
+      "memo_ms": 0.508375,
+      "effective_ownership_ms": 0.146666
     },
     {
       "company_number": "11694914",
@@ -5446,8 +5446,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.465125,
-      "effective_ownership_ms": 0.14133400000000002
+      "memo_ms": 0.48045899999999997,
+      "effective_ownership_ms": 0.14162499999999997
     },
     {
       "company_number": "11722039",
@@ -5467,8 +5467,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.550834,
-      "effective_ownership_ms": 0.169709
+      "memo_ms": 0.535957,
+      "effective_ownership_ms": 0.157625
     },
     {
       "company_number": "11764557",
@@ -5488,8 +5488,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.48458400000000007,
-      "effective_ownership_ms": 0.151458
+      "memo_ms": 0.462916,
+      "effective_ownership_ms": 0.13674999999999998
     },
     {
       "company_number": "11767185",
@@ -5509,8 +5509,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.245667,
-      "effective_ownership_ms": 0.745125
+      "memo_ms": 1.215709,
+      "effective_ownership_ms": 0.650625
     },
     {
       "company_number": "11801433",
@@ -5530,8 +5530,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.64125,
-      "effective_ownership_ms": 0.199667
+      "memo_ms": 0.6472070000000001,
+      "effective_ownership_ms": 0.195166
     },
     {
       "company_number": "11842977",
@@ -5551,8 +5551,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.535417,
-      "effective_ownership_ms": 0.16875
+      "memo_ms": 0.527459,
+      "effective_ownership_ms": 0.153375
     },
     {
       "company_number": "11864539",
@@ -5572,8 +5572,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.52075,
-      "effective_ownership_ms": 0.164792
+      "memo_ms": 0.5135829999999999,
+      "effective_ownership_ms": 0.149208
     },
     {
       "company_number": "11876358",
@@ -5593,8 +5593,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.501874,
-      "effective_ownership_ms": 0.157583
+      "memo_ms": 0.5700419999999999,
+      "effective_ownership_ms": 0.16691699999999998
     },
     {
       "company_number": "11926415",
@@ -5614,8 +5614,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.792458,
-      "effective_ownership_ms": 0.29125
+      "memo_ms": 0.6556670000000001,
+      "effective_ownership_ms": 0.195167
     },
     {
       "company_number": "11934002",
@@ -5635,8 +5635,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.636751,
-      "effective_ownership_ms": 0.23083399999999998
+      "memo_ms": 0.504082,
+      "effective_ownership_ms": 0.147291
     },
     {
       "company_number": "11959833",
@@ -5656,8 +5656,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5620419999999999,
-      "effective_ownership_ms": 0.180375
+      "memo_ms": 0.547084,
+      "effective_ownership_ms": 0.158792
     },
     {
       "company_number": "11961465",
@@ -5677,8 +5677,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5848329999999999,
-      "effective_ownership_ms": 0.190583
+      "memo_ms": 0.572375,
+      "effective_ownership_ms": 0.166584
     },
     {
       "company_number": "11966524",
@@ -5698,8 +5698,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.533292,
-      "effective_ownership_ms": 0.17041699999999999
+      "memo_ms": 0.5990840000000001,
+      "effective_ownership_ms": 0.207834
     },
     {
       "company_number": "11991135",
@@ -5719,8 +5719,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5825,
-      "effective_ownership_ms": 0.197292
+      "memo_ms": 0.5170830000000001,
+      "effective_ownership_ms": 0.149375
     },
     {
       "company_number": "12000661",
@@ -5740,8 +5740,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.588749,
-      "effective_ownership_ms": 0.189958
+      "memo_ms": 0.555125,
+      "effective_ownership_ms": 0.15920800000000002
     },
     {
       "company_number": "12051174",
@@ -5761,8 +5761,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.48795900000000003,
-      "effective_ownership_ms": 0.15120899999999998
+      "memo_ms": 0.603541,
+      "effective_ownership_ms": 0.14200000000000002
     },
     {
       "company_number": "12054360",
@@ -5782,8 +5782,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.47904199999999997,
-      "effective_ownership_ms": 0.14650000000000002
+      "memo_ms": 0.551708,
+      "effective_ownership_ms": 0.168083
     },
     {
       "company_number": "12118930",
@@ -5803,8 +5803,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.513167,
-      "effective_ownership_ms": 0.16325
+      "memo_ms": 0.517459,
+      "effective_ownership_ms": 0.157167
     },
     {
       "company_number": "12150922",
@@ -5824,8 +5824,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5711250000000001,
-      "effective_ownership_ms": 0.196
+      "memo_ms": 0.548666,
+      "effective_ownership_ms": 0.160958
     },
     {
       "company_number": "12152443",
@@ -5845,8 +5845,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.473543,
-      "effective_ownership_ms": 0.14770899999999998
+      "memo_ms": 0.47550000000000003,
+      "effective_ownership_ms": 0.141125
     },
     {
       "company_number": "12259905",
@@ -5866,8 +5866,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.47212499999999996,
-      "effective_ownership_ms": 0.150208
+      "memo_ms": 0.519874,
+      "effective_ownership_ms": 0.16799999999999998
     },
     {
       "company_number": "12311661",
@@ -5887,8 +5887,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.661081,
-      "effective_ownership_ms": 0.22441599999999998
+      "memo_ms": 0.618667,
+      "effective_ownership_ms": 0.178791
     },
     {
       "company_number": "12348316",
@@ -5908,8 +5908,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.523,
-      "effective_ownership_ms": 0.163917
+      "memo_ms": 0.51425,
+      "effective_ownership_ms": 0.15083300000000002
     },
     {
       "company_number": "12351057",
@@ -5929,8 +5929,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 4.177956999999999,
-      "effective_ownership_ms": 1.075583
+      "memo_ms": 1.204167,
+      "effective_ownership_ms": 0.6577500000000001
     },
     {
       "company_number": "12369327",
@@ -5950,8 +5950,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.090751,
-      "effective_ownership_ms": 1.656209
+      "memo_ms": 0.54475,
+      "effective_ownership_ms": 0.1575
     },
     {
       "company_number": "12400346",
@@ -5971,8 +5971,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8875419999999999,
-      "effective_ownership_ms": 0.332292
+      "memo_ms": 0.668875,
+      "effective_ownership_ms": 0.199542
     },
     {
       "company_number": "12409054",
@@ -5992,8 +5992,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6394179999999999,
-      "effective_ownership_ms": 0.22125
+      "memo_ms": 0.5689179999999999,
+      "effective_ownership_ms": 0.16841699999999998
     },
     {
       "company_number": "12411247",
@@ -6013,8 +6013,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6313340000000001,
-      "effective_ownership_ms": 0.22249999999999998
+      "memo_ms": 0.5719590000000001,
+      "effective_ownership_ms": 0.170084
     },
     {
       "company_number": "12418835",
@@ -6034,8 +6034,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5397919999999999,
-      "effective_ownership_ms": 0.18429199999999998
+      "memo_ms": 0.502458,
+      "effective_ownership_ms": 0.146542
     },
     {
       "company_number": "12438969",
@@ -6055,8 +6055,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.568833,
-      "effective_ownership_ms": 0.19304200000000002
+      "memo_ms": 0.742375,
+      "effective_ownership_ms": 0.212
     },
     {
       "company_number": "12482126",
@@ -6076,8 +6076,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.723457,
-      "effective_ownership_ms": 0.182541
+      "memo_ms": 0.581624,
+      "effective_ownership_ms": 0.171
     },
     {
       "company_number": "12495399",
@@ -6097,8 +6097,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.564041,
-      "effective_ownership_ms": 0.182917
+      "memo_ms": 0.5005809999999999,
+      "effective_ownership_ms": 0.144416
     },
     {
       "company_number": "12509482",
@@ -6118,8 +6118,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.602,
-      "effective_ownership_ms": 0.191708
+      "memo_ms": 0.5981660000000001,
+      "effective_ownership_ms": 0.21208300000000002
     },
     {
       "company_number": "12557565",
@@ -6139,8 +6139,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.603583,
-      "effective_ownership_ms": 0.205167
+      "memo_ms": 0.6274980000000001,
+      "effective_ownership_ms": 0.182666
     },
     {
       "company_number": "12562229",
@@ -6160,8 +6160,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.506375,
-      "effective_ownership_ms": 0.162541
+      "memo_ms": 0.513958,
+      "effective_ownership_ms": 0.15341700000000003
     },
     {
       "company_number": "12571526",
@@ -6181,8 +6181,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.670291,
-      "effective_ownership_ms": 0.183875
+      "memo_ms": 0.5834170000000001,
+      "effective_ownership_ms": 0.17308300000000001
     },
     {
       "company_number": "12579878",
@@ -6202,8 +6202,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.546959,
-      "effective_ownership_ms": 0.17566700000000002
+      "memo_ms": 0.48716699999999996,
+      "effective_ownership_ms": 0.1415
     },
     {
       "company_number": "12587050",
@@ -6223,8 +6223,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.503918,
-      "effective_ownership_ms": 0.162917
+      "memo_ms": 0.48029200000000005,
+      "effective_ownership_ms": 0.139333
     },
     {
       "company_number": "12589192",
@@ -6244,8 +6244,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.566624,
-      "effective_ownership_ms": 0.196208
+      "memo_ms": 0.47912599999999994,
+      "effective_ownership_ms": 0.140667
     },
     {
       "company_number": "12697651",
@@ -6265,8 +6265,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.539125,
-      "effective_ownership_ms": 0.174833
+      "memo_ms": 0.504459,
+      "effective_ownership_ms": 0.146584
     },
     {
       "company_number": "12737869",
@@ -6286,8 +6286,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.57175,
-      "effective_ownership_ms": 0.202916
+      "memo_ms": 0.54,
+      "effective_ownership_ms": 0.15345899999999998
     },
     {
       "company_number": "12774558",
@@ -6307,8 +6307,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.554502,
-      "effective_ownership_ms": 0.188209
+      "memo_ms": 0.5407919999999999,
+      "effective_ownership_ms": 0.16141699999999998
     },
     {
       "company_number": "12797068",
@@ -6328,8 +6328,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.529168,
-      "effective_ownership_ms": 0.17133400000000001
+      "memo_ms": 0.532959,
+      "effective_ownership_ms": 0.156459
     },
     {
       "company_number": "12822329",
@@ -6349,8 +6349,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.7161239999999998,
-      "effective_ownership_ms": 1.1052499999999998
+      "memo_ms": 1.1271660000000001,
+      "effective_ownership_ms": 0.6325000000000001
     },
     {
       "company_number": "12838283",
@@ -6370,8 +6370,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.887417,
-      "effective_ownership_ms": 0.341125
+      "memo_ms": 0.681791,
+      "effective_ownership_ms": 0.201875
     },
     {
       "company_number": "12838567",
@@ -6391,8 +6391,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.7898330000000001,
-      "effective_ownership_ms": 0.27787500000000004
+      "memo_ms": 0.592249,
+      "effective_ownership_ms": 0.169541
     },
     {
       "company_number": "12842119",
@@ -6412,8 +6412,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.956166,
-      "effective_ownership_ms": 0.425167
+      "memo_ms": 0.6455420000000001,
+      "effective_ownership_ms": 0.195
     },
     {
       "company_number": "12869004",
@@ -6433,8 +6433,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.716002,
-      "effective_ownership_ms": 0.272834
+      "memo_ms": 0.5070830000000001,
+      "effective_ownership_ms": 0.147958
     },
     {
       "company_number": "12883805",
@@ -6454,8 +6454,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8510840000000001,
-      "effective_ownership_ms": 0.365167
+      "memo_ms": 0.600916,
+      "effective_ownership_ms": 0.177708
     },
     {
       "company_number": "12892134",
@@ -6475,8 +6475,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.803292,
-      "effective_ownership_ms": 0.361833
+      "memo_ms": 0.745083,
+      "effective_ownership_ms": 0.255042
     },
     {
       "company_number": "12896057",
@@ -6496,8 +6496,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6082500000000001,
-      "effective_ownership_ms": 0.214708
+      "memo_ms": 0.5869999999999999,
+      "effective_ownership_ms": 0.18675
     },
     {
       "company_number": "12898470",
@@ -6517,8 +6517,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5724589999999999,
-      "effective_ownership_ms": 0.176625
+      "memo_ms": 0.506084,
+      "effective_ownership_ms": 0.14666700000000002
     },
     {
       "company_number": "12899121",
@@ -6538,8 +6538,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5430419999999999,
-      "effective_ownership_ms": 0.174458
+      "memo_ms": 0.49195799999999995,
+      "effective_ownership_ms": 0.13983299999999999
     },
     {
       "company_number": "12916685",
@@ -6559,8 +6559,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6121260000000001,
-      "effective_ownership_ms": 0.19387500000000002
+      "memo_ms": 0.547834,
+      "effective_ownership_ms": 0.15925
     },
     {
       "company_number": "12951369",
@@ -6580,8 +6580,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.630334,
-      "effective_ownership_ms": 0.207292
+      "memo_ms": 0.565208,
+      "effective_ownership_ms": 0.163375
     },
     {
       "company_number": "12954007",
@@ -6601,8 +6601,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5626230000000001,
-      "effective_ownership_ms": 0.173708
+      "memo_ms": 0.49191599999999996,
+      "effective_ownership_ms": 0.145416
     },
     {
       "company_number": "12969361",
@@ -6622,8 +6622,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.659501,
-      "effective_ownership_ms": 0.22425
+      "memo_ms": 0.546334,
+      "effective_ownership_ms": 0.163709
     },
     {
       "company_number": "13020448",
@@ -6643,8 +6643,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.584,
-      "effective_ownership_ms": 0.19320900000000002
+      "memo_ms": 0.503417,
+      "effective_ownership_ms": 0.144958
     },
     {
       "company_number": "13184897",
@@ -6664,8 +6664,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.546084,
-      "effective_ownership_ms": 0.186417
+      "memo_ms": 0.48020700000000005,
+      "effective_ownership_ms": 0.140416
     },
     {
       "company_number": "13237946",
@@ -6685,8 +6685,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.647624,
-      "effective_ownership_ms": 0.214833
+      "memo_ms": 0.558207,
+      "effective_ownership_ms": 0.161791
     },
     {
       "company_number": "13244329",
@@ -6706,8 +6706,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5668320000000001,
-      "effective_ownership_ms": 0.181083
+      "memo_ms": 0.495083,
+      "effective_ownership_ms": 0.146875
     },
     {
       "company_number": "13251796",
@@ -6727,8 +6727,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.520416,
-      "effective_ownership_ms": 0.16924999999999998
+      "memo_ms": 0.464874,
+      "effective_ownership_ms": 0.135125
     },
     {
       "company_number": "13291830",
@@ -6748,8 +6748,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.786833,
-      "effective_ownership_ms": 0.282958
+      "memo_ms": 0.7591659999999999,
+      "effective_ownership_ms": 0.2875
     },
     {
       "company_number": "13293057",
@@ -6769,8 +6769,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.4887499999999996,
-      "effective_ownership_ms": 1.799542
+      "memo_ms": 1.2249180000000002,
+      "effective_ownership_ms": 0.6643340000000001
     },
     {
       "company_number": "13293207",
@@ -6790,8 +6790,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.653624,
-      "effective_ownership_ms": 0.203791
+      "memo_ms": 0.761501,
+      "effective_ownership_ms": 0.263625
     },
     {
       "company_number": "13318408",
@@ -6811,8 +6811,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.555751,
-      "effective_ownership_ms": 0.179459
+      "memo_ms": 0.544041,
+      "effective_ownership_ms": 0.161541
     },
     {
       "company_number": "13331319",
@@ -6832,8 +6832,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.774291,
-      "effective_ownership_ms": 0.27475
+      "memo_ms": 0.549791,
+      "effective_ownership_ms": 0.160708
     },
     {
       "company_number": "13379341",
@@ -6853,8 +6853,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.674417,
-      "effective_ownership_ms": 0.236792
+      "memo_ms": 0.537083,
+      "effective_ownership_ms": 0.158458
     },
     {
       "company_number": "13458414",
@@ -6874,8 +6874,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.681999,
-      "effective_ownership_ms": 0.23558300000000001
+      "memo_ms": 0.581333,
+      "effective_ownership_ms": 0.168333
     },
     {
       "company_number": "13460565",
@@ -6895,8 +6895,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.538584,
-      "effective_ownership_ms": 0.18212499999999998
+      "memo_ms": 0.544541,
+      "effective_ownership_ms": 0.163917
     },
     {
       "company_number": "13528671",
@@ -6916,8 +6916,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.58675,
-      "effective_ownership_ms": 0.211125
+      "memo_ms": 0.512499,
+      "effective_ownership_ms": 0.14820799999999998
     },
     {
       "company_number": "13530089",
@@ -6937,8 +6937,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5229990000000001,
-      "effective_ownership_ms": 0.173291
+      "memo_ms": 0.500167,
+      "effective_ownership_ms": 0.145583
     },
     {
       "company_number": "13543916",
@@ -6958,8 +6958,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5881249999999999,
-      "effective_ownership_ms": 0.19841699999999998
+      "memo_ms": 0.588959,
+      "effective_ownership_ms": 0.182167
     },
     {
       "company_number": "13557896",
@@ -6979,8 +6979,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.543,
-      "effective_ownership_ms": 0.196667
+      "memo_ms": 0.502416,
+      "effective_ownership_ms": 0.15070799999999998
     },
     {
       "company_number": "13590017",
@@ -7000,8 +7000,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.615666,
-      "effective_ownership_ms": 0.224333
+      "memo_ms": 0.677584,
+      "effective_ownership_ms": 0.16241699999999998
     },
     {
       "company_number": "13648777",
@@ -7021,8 +7021,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.625625,
-      "effective_ownership_ms": 0.22704100000000002
+      "memo_ms": 0.649958,
+      "effective_ownership_ms": 0.206958
     },
     {
       "company_number": "13772360",
@@ -7042,8 +7042,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.583125,
-      "effective_ownership_ms": 0.201875
+      "memo_ms": 0.57179,
+      "effective_ownership_ms": 0.174375
     },
     {
       "company_number": "13843870",
@@ -7063,8 +7063,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.507125,
-      "effective_ownership_ms": 0.17049999999999998
+      "memo_ms": 0.5015419999999999,
+      "effective_ownership_ms": 0.14837499999999998
     },
     {
       "company_number": "13849843",
@@ -7084,8 +7084,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.530123,
-      "effective_ownership_ms": 0.181625
+      "memo_ms": 0.48895800000000006,
+      "effective_ownership_ms": 0.144792
     },
     {
       "company_number": "13874353",
@@ -7105,8 +7105,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5465,
-      "effective_ownership_ms": 0.1865
+      "memo_ms": 0.523541,
+      "effective_ownership_ms": 0.155
     },
     {
       "company_number": "13887147",
@@ -7126,8 +7126,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.535333,
-      "effective_ownership_ms": 0.1825
+      "memo_ms": 0.478375,
+      "effective_ownership_ms": 0.140833
     },
     {
       "company_number": "13953111",
@@ -7147,8 +7147,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.529749,
-      "effective_ownership_ms": 0.182333
+      "memo_ms": 0.51625,
+      "effective_ownership_ms": 0.15525
     },
     {
       "company_number": "13961231",
@@ -7168,8 +7168,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.487834,
-      "effective_ownership_ms": 0.16924999999999998
+      "memo_ms": 0.470583,
+      "effective_ownership_ms": 0.13999999999999999
     },
     {
       "company_number": "13974419",
@@ -7189,8 +7189,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.391041,
-      "effective_ownership_ms": 0.771208
+      "memo_ms": 1.319083,
+      "effective_ownership_ms": 0.668209
     },
     {
       "company_number": "13991505",
@@ -7210,8 +7210,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.653625,
-      "effective_ownership_ms": 0.207125
+      "memo_ms": 0.614459,
+      "effective_ownership_ms": 0.184042
     },
     {
       "company_number": "14056949",
@@ -7231,8 +7231,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.567166,
-      "effective_ownership_ms": 0.17808400000000002
+      "memo_ms": 0.5281659999999999,
+      "effective_ownership_ms": 0.153625
     },
     {
       "company_number": "14113027",
@@ -7252,8 +7252,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.543043,
-      "effective_ownership_ms": 0.17458400000000002
+      "memo_ms": 0.508417,
+      "effective_ownership_ms": 0.14750000000000002
     },
     {
       "company_number": "14123196",
@@ -7273,8 +7273,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8977919999999999,
-      "effective_ownership_ms": 0.303875
+      "memo_ms": 0.6048749999999999,
+      "effective_ownership_ms": 0.170958
     },
     {
       "company_number": "14145230",
@@ -7294,8 +7294,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5824159999999999,
-      "effective_ownership_ms": 0.17975
+      "memo_ms": 0.495458,
+      "effective_ownership_ms": 0.14216700000000002
     },
     {
       "company_number": "14264904",
@@ -7315,8 +7315,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.651417,
-      "effective_ownership_ms": 0.19816699999999998
+      "memo_ms": 0.698291,
+      "effective_ownership_ms": 0.225583
     },
     {
       "company_number": "14278356",
@@ -7336,8 +7336,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.601668,
-      "effective_ownership_ms": 0.182959
+      "memo_ms": 0.5854999999999999,
+      "effective_ownership_ms": 0.173542
     },
     {
       "company_number": "14295431",
@@ -7357,8 +7357,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.572833,
-      "effective_ownership_ms": 0.1785
+      "memo_ms": 0.536416,
+      "effective_ownership_ms": 0.157542
     },
     {
       "company_number": "14297325",
@@ -7378,8 +7378,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.590876,
-      "effective_ownership_ms": 0.182375
+      "memo_ms": 0.499874,
+      "effective_ownership_ms": 0.145666
     },
     {
       "company_number": "14319238",
@@ -7399,8 +7399,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.545125,
-      "effective_ownership_ms": 0.168708
+      "memo_ms": 0.4967499999999999,
+      "effective_ownership_ms": 0.147
     },
     {
       "company_number": "14322455",
@@ -7420,8 +7420,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5265839999999999,
-      "effective_ownership_ms": 0.15512499999999999
+      "memo_ms": 0.492418,
+      "effective_ownership_ms": 0.143209
     },
     {
       "company_number": "14337047",
@@ -7441,8 +7441,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5493330000000001,
-      "effective_ownership_ms": 0.17650000000000002
+      "memo_ms": 0.49520699999999995,
+      "effective_ownership_ms": 0.145875
     },
     {
       "company_number": "14417439",
@@ -7462,8 +7462,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.599541,
-      "effective_ownership_ms": 0.191125
+      "memo_ms": 0.5485,
+      "effective_ownership_ms": 0.159833
     },
     {
       "company_number": "14425316",
@@ -7483,8 +7483,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.578082,
-      "effective_ownership_ms": 0.174125
+      "memo_ms": 0.543168,
+      "effective_ownership_ms": 0.160083
     },
     {
       "company_number": "14443763",
@@ -7504,8 +7504,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5968330000000001,
-      "effective_ownership_ms": 0.18929200000000002
+      "memo_ms": 0.547334,
+      "effective_ownership_ms": 0.159875
     },
     {
       "company_number": "14458144",
@@ -7525,8 +7525,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.557125,
-      "effective_ownership_ms": 0.17720799999999998
+      "memo_ms": 0.526457,
+      "effective_ownership_ms": 0.15612499999999999
     },
     {
       "company_number": "14479474",
@@ -7546,8 +7546,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.518876,
-      "effective_ownership_ms": 0.152
+      "memo_ms": 0.49104099999999995,
+      "effective_ownership_ms": 0.14179199999999997
     },
     {
       "company_number": "14517554",
@@ -7567,8 +7567,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5020420000000001,
-      "effective_ownership_ms": 0.16137500000000002
+      "memo_ms": 0.47149900000000006,
+      "effective_ownership_ms": 0.138958
     },
     {
       "company_number": "14517777",
@@ -7588,8 +7588,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.481709,
-      "effective_ownership_ms": 0.14200000000000002
+      "memo_ms": 0.4655409999999999,
+      "effective_ownership_ms": 0.13449999999999998
     },
     {
       "company_number": "14575575",
@@ -7609,8 +7609,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.3681669999999997,
-      "effective_ownership_ms": 0.776542
+      "memo_ms": 1.26771,
+      "effective_ownership_ms": 0.6604169999999999
     },
     {
       "company_number": "14605959",
@@ -7630,8 +7630,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6702490000000001,
-      "effective_ownership_ms": 0.20866600000000002
+      "memo_ms": 0.648332,
+      "effective_ownership_ms": 0.197708
     },
     {
       "company_number": "14612261",
@@ -7651,8 +7651,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6771250000000001,
-      "effective_ownership_ms": 0.20125
+      "memo_ms": 0.6006670000000001,
+      "effective_ownership_ms": 0.16708399999999998
     },
     {
       "company_number": "14614606",
@@ -7672,8 +7672,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.656958,
-      "effective_ownership_ms": 0.219833
+      "memo_ms": 0.508834,
+      "effective_ownership_ms": 0.14775000000000002
     },
     {
       "company_number": "14672853",
@@ -7693,8 +7693,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.720751,
-      "effective_ownership_ms": 0.24016700000000002
+      "memo_ms": 0.638584,
+      "effective_ownership_ms": 0.187042
     },
     {
       "company_number": "14682894",
@@ -7714,8 +7714,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.548292,
-      "effective_ownership_ms": 0.177292
+      "memo_ms": 0.500625,
+      "effective_ownership_ms": 0.148292
     },
     {
       "company_number": "14699509",
@@ -7735,8 +7735,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.562917,
-      "effective_ownership_ms": 0.174833
+      "memo_ms": 0.655292,
+      "effective_ownership_ms": 0.21070799999999998
     },
     {
       "company_number": "14729212",
@@ -7756,8 +7756,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.53504,
-      "effective_ownership_ms": 0.166208
+      "memo_ms": 0.525543,
+      "effective_ownership_ms": 0.157167
     },
     {
       "company_number": "14733168",
@@ -7777,8 +7777,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6046250000000001,
-      "effective_ownership_ms": 0.186292
+      "memo_ms": 0.571666,
+      "effective_ownership_ms": 0.169459
     },
     {
       "company_number": "14784065",
@@ -7798,8 +7798,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.526084,
-      "effective_ownership_ms": 0.16054200000000002
+      "memo_ms": 0.490417,
+      "effective_ownership_ms": 0.14420899999999998
     },
     {
       "company_number": "14789916",
@@ -7819,8 +7819,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.528917,
-      "effective_ownership_ms": 0.16725
+      "memo_ms": 0.4899990000000001,
+      "effective_ownership_ms": 0.145416
     },
     {
       "company_number": "14824033",
@@ -7840,8 +7840,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.515082,
-      "effective_ownership_ms": 0.162916
+      "memo_ms": 0.49029100000000003,
+      "effective_ownership_ms": 0.139875
     },
     {
       "company_number": "14919381",
@@ -7861,8 +7861,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5824590000000001,
-      "effective_ownership_ms": 0.182208
+      "memo_ms": 0.550708,
+      "effective_ownership_ms": 0.162375
     },
     {
       "company_number": "14948211",
@@ -7882,8 +7882,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.513332,
-      "effective_ownership_ms": 0.160917
+      "memo_ms": 0.483041,
+      "effective_ownership_ms": 0.138958
     },
     {
       "company_number": "14956783",
@@ -7903,8 +7903,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.511708,
-      "effective_ownership_ms": 0.156834
+      "memo_ms": 0.47075100000000003,
+      "effective_ownership_ms": 0.13875
     },
     {
       "company_number": "14997249",
@@ -7924,8 +7924,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.553542,
-      "effective_ownership_ms": 0.168291
+      "memo_ms": 0.603125,
+      "effective_ownership_ms": 0.183416
     },
     {
       "company_number": "15001711",
@@ -7945,8 +7945,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.569541,
-      "effective_ownership_ms": 0.175208
+      "memo_ms": 0.564708,
+      "effective_ownership_ms": 0.163167
     },
     {
       "company_number": "15001711",
@@ -7966,8 +7966,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.542624,
-      "effective_ownership_ms": 0.15512499999999999
+      "memo_ms": 0.536959,
+      "effective_ownership_ms": 0.15275
     },
     {
       "company_number": "15006398",
@@ -7987,8 +7987,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5000829999999999,
-      "effective_ownership_ms": 0.155917
+      "memo_ms": 0.47646,
+      "effective_ownership_ms": 0.14316700000000002
     },
     {
       "company_number": "15026998",
@@ -8008,8 +8008,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.563792,
-      "effective_ownership_ms": 0.173292
+      "memo_ms": 0.537917,
+      "effective_ownership_ms": 0.15412499999999998
     },
     {
       "company_number": "15050742",
@@ -8029,8 +8029,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.4503759999999999,
-      "effective_ownership_ms": 0.860875
+      "memo_ms": 1.128875,
+      "effective_ownership_ms": 0.631875
     },
     {
       "company_number": "15073363",
@@ -8050,8 +8050,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.91196,
-      "effective_ownership_ms": 0.355167
+      "memo_ms": 0.7264170000000001,
+      "effective_ownership_ms": 0.22387500000000002
     },
     {
       "company_number": "15144120",
@@ -8071,8 +8071,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6545420000000001,
-      "effective_ownership_ms": 0.217292
+      "memo_ms": 0.528875,
+      "effective_ownership_ms": 0.1555
     },
     {
       "company_number": "15164576",
@@ -8092,8 +8092,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.754458,
-      "effective_ownership_ms": 0.29258399999999996
+      "memo_ms": 0.514042,
+      "effective_ownership_ms": 0.1525
     },
     {
       "company_number": "15173953",
@@ -8113,8 +8113,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.736418,
-      "effective_ownership_ms": 0.27399999999999997
+      "memo_ms": 0.596333,
+      "effective_ownership_ms": 0.178375
     },
     {
       "company_number": "15206306",
@@ -8134,8 +8134,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.593916,
-      "effective_ownership_ms": 0.220125
+      "memo_ms": 0.689124,
+      "effective_ownership_ms": 0.202375
     },
     {
       "company_number": "15220519",
@@ -8155,8 +8155,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.905166,
-      "effective_ownership_ms": 0.297875
+      "memo_ms": 0.6363329999999999,
+      "effective_ownership_ms": 0.202208
     },
     {
       "company_number": "15273664",
@@ -8176,8 +8176,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.694082,
-      "effective_ownership_ms": 0.248375
+      "memo_ms": 0.575292,
+      "effective_ownership_ms": 0.169292
     },
     {
       "company_number": "15277673",
@@ -8197,8 +8197,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.659458,
-      "effective_ownership_ms": 0.9705
+      "memo_ms": 0.573749,
+      "effective_ownership_ms": 0.163416
     },
     {
       "company_number": "15279676",
@@ -8218,8 +8218,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.625457,
-      "effective_ownership_ms": 0.194666
+      "memo_ms": 0.576874,
+      "effective_ownership_ms": 0.17625
     },
     {
       "company_number": "15331396",
@@ -8239,8 +8239,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.533458,
-      "effective_ownership_ms": 0.1725
+      "memo_ms": 0.491249,
+      "effective_ownership_ms": 0.14858300000000002
     },
     {
       "company_number": "15348737",
@@ -8260,8 +8260,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.599708,
-      "effective_ownership_ms": 0.18812500000000001
+      "memo_ms": 0.547834,
+      "effective_ownership_ms": 0.16075
     },
     {
       "company_number": "15378066",
@@ -8281,8 +8281,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5262090000000001,
-      "effective_ownership_ms": 0.170917
+      "memo_ms": 0.5199579999999999,
+      "effective_ownership_ms": 0.161708
     },
     {
       "company_number": "15413111",
@@ -8302,8 +8302,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5165400000000001,
-      "effective_ownership_ms": 0.165541
+      "memo_ms": 0.48529100000000003,
+      "effective_ownership_ms": 0.14100000000000001
     },
     {
       "company_number": "15420555",
@@ -8323,8 +8323,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.586542,
-      "effective_ownership_ms": 0.18475
+      "memo_ms": 0.534751,
+      "effective_ownership_ms": 0.153667
     },
     {
       "company_number": "15489259",
@@ -8344,8 +8344,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.650208,
-      "effective_ownership_ms": 0.202291
+      "memo_ms": 0.59725,
+      "effective_ownership_ms": 0.177833
     },
     {
       "company_number": "15496172",
@@ -8365,8 +8365,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.563124,
-      "effective_ownership_ms": 0.173541
+      "memo_ms": 0.529166,
+      "effective_ownership_ms": 0.15512499999999999
     },
     {
       "company_number": "15547105",
@@ -8386,8 +8386,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.506792,
-      "effective_ownership_ms": 0.16145800000000002
+      "memo_ms": 0.467124,
+      "effective_ownership_ms": 0.13683299999999998
     },
     {
       "company_number": "15557230",
@@ -8407,8 +8407,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.60425,
-      "effective_ownership_ms": 0.198917
+      "memo_ms": 0.5847910000000001,
+      "effective_ownership_ms": 0.170375
     },
     {
       "company_number": "15568672",
@@ -8428,8 +8428,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.496167,
-      "effective_ownership_ms": 0.154875
+      "memo_ms": 0.49704200000000004,
+      "effective_ownership_ms": 0.141042
     },
     {
       "company_number": "15618823",
@@ -8449,8 +8449,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 4.108916999999999,
-      "effective_ownership_ms": 3.493791
+      "memo_ms": 1.1305830000000001,
+      "effective_ownership_ms": 0.6300830000000001
     },
     {
       "company_number": "15619848",
@@ -8470,8 +8470,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.702791,
-      "effective_ownership_ms": 0.228542
+      "memo_ms": 0.6127490000000001,
+      "effective_ownership_ms": 0.17550000000000002
     },
     {
       "company_number": "15640726",
@@ -8491,8 +8491,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8336250000000001,
-      "effective_ownership_ms": 0.35550000000000004
+      "memo_ms": 0.520042,
+      "effective_ownership_ms": 0.151375
     },
     {
       "company_number": "15670651",
@@ -8512,8 +8512,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.682292,
-      "effective_ownership_ms": 0.263334
+      "memo_ms": 0.52725,
+      "effective_ownership_ms": 0.16525
     },
     {
       "company_number": "15689794",
@@ -8533,8 +8533,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.636707,
-      "effective_ownership_ms": 0.246541
+      "memo_ms": 0.506708,
+      "effective_ownership_ms": 0.14566700000000002
     },
     {
       "company_number": "15691811",
@@ -8554,8 +8554,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.586292,
-      "effective_ownership_ms": 0.20258299999999999
+      "memo_ms": 0.6920839999999999,
+      "effective_ownership_ms": 0.24658299999999997
     },
     {
       "company_number": "15692542",
@@ -8575,8 +8575,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.641458,
-      "effective_ownership_ms": 0.23049999999999998
+      "memo_ms": 0.587417,
+      "effective_ownership_ms": 0.171792
     },
     {
       "company_number": "15728255",
@@ -8596,8 +8596,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.9779169999999999,
-      "effective_ownership_ms": 0.198917
+      "memo_ms": 0.530916,
+      "effective_ownership_ms": 0.159625
     },
     {
       "company_number": "15790127",
@@ -8617,8 +8617,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.918333,
-      "effective_ownership_ms": 0.781458
+      "memo_ms": 0.541041,
+      "effective_ownership_ms": 0.156
     },
     {
       "company_number": "15803884",
@@ -8638,8 +8638,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.633083,
-      "effective_ownership_ms": 0.242334
+      "memo_ms": 0.50629,
+      "effective_ownership_ms": 0.14625
     },
     {
       "company_number": "15825607",
@@ -8659,8 +8659,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.704291,
-      "effective_ownership_ms": 0.27587500000000004
+      "memo_ms": 0.5613739999999999,
+      "effective_ownership_ms": 0.16333299999999998
     },
     {
       "company_number": "15825607",
@@ -8680,8 +8680,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5713330000000001,
-      "effective_ownership_ms": 0.166458
+      "memo_ms": 0.54825,
+      "effective_ownership_ms": 0.15454199999999998
     },
     {
       "company_number": "15840420",
@@ -8701,8 +8701,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.098916,
-      "effective_ownership_ms": 0.381792
+      "memo_ms": 0.939665,
+      "effective_ownership_ms": 0.26895800000000003
     },
     {
       "company_number": "15841396",
@@ -8722,8 +8722,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.649416,
-      "effective_ownership_ms": 0.241917
+      "memo_ms": 0.5692090000000001,
+      "effective_ownership_ms": 0.171834
     },
     {
       "company_number": "15844125",
@@ -8743,8 +8743,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.252958,
-      "effective_ownership_ms": 0.7458750000000001
+      "memo_ms": 0.499333,
+      "effective_ownership_ms": 0.145125
     },
     {
       "company_number": "15878046",
@@ -8764,8 +8764,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6717089999999999,
-      "effective_ownership_ms": 0.26125
+      "memo_ms": 0.519916,
+      "effective_ownership_ms": 0.15100000000000002
     },
     {
       "company_number": "15890074",
@@ -8785,8 +8785,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.649834,
-      "effective_ownership_ms": 0.257292
+      "memo_ms": 0.531876,
+      "effective_ownership_ms": 0.155917
     },
     {
       "company_number": "15966782",
@@ -8806,8 +8806,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.016958,
-      "effective_ownership_ms": 0.5884170000000001
+      "memo_ms": 0.552126,
+      "effective_ownership_ms": 0.16899999999999998
     },
     {
       "company_number": "15975882",
@@ -8827,8 +8827,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.947335,
-      "effective_ownership_ms": 1.544667
+      "memo_ms": 0.500167,
+      "effective_ownership_ms": 0.144375
     },
     {
       "company_number": "15991375",
@@ -8848,8 +8848,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.619833,
-      "effective_ownership_ms": 0.215167
+      "memo_ms": 0.525832,
+      "effective_ownership_ms": 0.152333
     },
     {
       "company_number": "16002398",
@@ -8869,8 +8869,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.872042,
-      "effective_ownership_ms": 2.167291
+      "memo_ms": 1.143833,
+      "effective_ownership_ms": 0.652417
     },
     {
       "company_number": "16006891",
@@ -8890,8 +8890,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6550830000000001,
-      "effective_ownership_ms": 0.250375
+      "memo_ms": 0.541749,
+      "effective_ownership_ms": 0.158375
     },
     {
       "company_number": "16039985",
@@ -8911,8 +8911,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.182707,
-      "effective_ownership_ms": 0.2595
+      "memo_ms": 0.584457,
+      "effective_ownership_ms": 0.169667
     },
     {
       "company_number": "16041914",
@@ -8932,8 +8932,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.664374,
-      "effective_ownership_ms": 0.244
+      "memo_ms": 0.506167,
+      "effective_ownership_ms": 0.147125
     },
     {
       "company_number": "16043219",
@@ -8953,8 +8953,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.555957,
-      "effective_ownership_ms": 0.182708
+      "memo_ms": 0.5440429999999999,
+      "effective_ownership_ms": 0.140667
     },
     {
       "company_number": "16079056",
@@ -8974,8 +8974,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.608293,
-      "effective_ownership_ms": 0.217667
+      "memo_ms": 0.6001670000000001,
+      "effective_ownership_ms": 0.205459
     },
     {
       "company_number": "16089746",
@@ -8995,8 +8995,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.594917,
-      "effective_ownership_ms": 0.212458
+      "memo_ms": 0.6594589999999999,
+      "effective_ownership_ms": 0.21412499999999998
     },
     {
       "company_number": "16118698",
@@ -9016,8 +9016,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8274159999999999,
-      "effective_ownership_ms": 0.206791
+      "memo_ms": 0.5961669999999999,
+      "effective_ownership_ms": 0.174625
     },
     {
       "company_number": "16214124",
@@ -9037,8 +9037,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.995583,
-      "effective_ownership_ms": 1.639875
+      "memo_ms": 0.514292,
+      "effective_ownership_ms": 0.15425
     },
     {
       "company_number": "16237930",
@@ -9058,8 +9058,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.7808750000000001,
-      "effective_ownership_ms": 0.21870900000000001
+      "memo_ms": 0.546791,
+      "effective_ownership_ms": 0.15687500000000001
     },
     {
       "company_number": "16245507",
@@ -9079,8 +9079,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6579999999999999,
-      "effective_ownership_ms": 0.234042
+      "memo_ms": 0.5645830000000001,
+      "effective_ownership_ms": 0.161333
     },
     {
       "company_number": "16296400",
@@ -9100,8 +9100,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.555291,
-      "effective_ownership_ms": 0.200458
+      "memo_ms": 0.482166,
+      "effective_ownership_ms": 0.139667
     },
     {
       "company_number": "16319502",
@@ -9121,8 +9121,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.577999,
-      "effective_ownership_ms": 0.210125
+      "memo_ms": 0.715708,
+      "effective_ownership_ms": 0.255083
     },
     {
       "company_number": "16341254",
@@ -9142,8 +9142,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.596376,
-      "effective_ownership_ms": 0.202917
+      "memo_ms": 0.5592900000000001,
+      "effective_ownership_ms": 0.159666
     },
     {
       "company_number": "16373779",
@@ -9163,8 +9163,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.8413760000000001,
-      "effective_ownership_ms": 1.42775
+      "memo_ms": 0.526666,
+      "effective_ownership_ms": 0.159583
     },
     {
       "company_number": "16484019",
@@ -9184,8 +9184,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.658834,
-      "effective_ownership_ms": 0.244959
+      "memo_ms": 0.602207,
+      "effective_ownership_ms": 0.183458
     },
     {
       "company_number": "16506258",
@@ -9205,8 +9205,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6747500000000001,
-      "effective_ownership_ms": 0.251834
+      "memo_ms": 0.609333,
+      "effective_ownership_ms": 0.182208
     },
     {
       "company_number": "16511109",
@@ -9226,8 +9226,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5140830000000001,
-      "effective_ownership_ms": 0.178833
+      "memo_ms": 0.48545900000000003,
+      "effective_ownership_ms": 0.140792
     },
     {
       "company_number": "16530267",
@@ -9247,8 +9247,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.534333,
-      "effective_ownership_ms": 0.199541
+      "memo_ms": 0.480125,
+      "effective_ownership_ms": 0.140875
     },
     {
       "company_number": "16576785",
@@ -9268,8 +9268,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.51975,
-      "effective_ownership_ms": 0.186167
+      "memo_ms": 0.474083,
+      "effective_ownership_ms": 0.137875
     },
     {
       "company_number": "16661927",
@@ -9289,8 +9289,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.651125,
-      "effective_ownership_ms": 1.0231249999999998
+      "memo_ms": 1.1249580000000001,
+      "effective_ownership_ms": 0.632583
     },
     {
       "company_number": "16667615",
@@ -9310,8 +9310,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.2675830000000001,
-      "effective_ownership_ms": 0.23883300000000002
+      "memo_ms": 0.541291,
+      "effective_ownership_ms": 0.1675
     },
     {
       "company_number": "16674820",
@@ -9331,8 +9331,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 2.0404169999999997,
-      "effective_ownership_ms": 0.9430419999999999
+      "memo_ms": 0.6485429999999999,
+      "effective_ownership_ms": 0.181709
     },
     {
       "company_number": "16702073",
@@ -9352,8 +9352,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.8222499999999999,
-      "effective_ownership_ms": 0.31929199999999996
+      "memo_ms": 0.55075,
+      "effective_ownership_ms": 0.17075
     },
     {
       "company_number": "16766395",
@@ -9373,8 +9373,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.9922080000000001,
-      "effective_ownership_ms": 0.534292
+      "memo_ms": 0.547041,
+      "effective_ownership_ms": 0.161958
     },
     {
       "company_number": "16772945",
@@ -9394,8 +9394,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.044167,
-      "effective_ownership_ms": 0.541042
+      "memo_ms": 0.694624,
+      "effective_ownership_ms": 0.24695799999999998
     },
     {
       "company_number": "16828305",
@@ -9415,8 +9415,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.934793,
-      "effective_ownership_ms": 0.48250000000000004
+      "memo_ms": 0.525332,
+      "effective_ownership_ms": 0.16
     },
     {
       "company_number": "16830840",
@@ -9436,8 +9436,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.669958,
-      "effective_ownership_ms": 0.233875
+      "memo_ms": 0.5375,
+      "effective_ownership_ms": 0.156541
     },
     {
       "company_number": "16871330",
@@ -9457,8 +9457,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.613584,
-      "effective_ownership_ms": 0.218375
+      "memo_ms": 0.5018750000000001,
+      "effective_ownership_ms": 0.149
     },
     {
       "company_number": "16891889",
@@ -9478,8 +9478,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6001249999999999,
-      "effective_ownership_ms": 0.211625
+      "memo_ms": 0.5073749999999999,
+      "effective_ownership_ms": 0.149167
     },
     {
       "company_number": "16939352",
@@ -9499,8 +9499,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.586042,
-      "effective_ownership_ms": 0.201708
+      "memo_ms": 0.498957,
+      "effective_ownership_ms": 0.156625
     },
     {
       "company_number": "16946225",
@@ -9520,8 +9520,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.574167,
-      "effective_ownership_ms": 0.187792
+      "memo_ms": 0.47225000000000006,
+      "effective_ownership_ms": 0.13875
     },
     {
       "company_number": "17006669",
@@ -9541,8 +9541,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5968749999999999,
-      "effective_ownership_ms": 0.209958
+      "memo_ms": 0.478541,
+      "effective_ownership_ms": 0.14008400000000001
     },
     {
       "company_number": "17011229",
@@ -9562,8 +9562,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5710820000000001,
-      "effective_ownership_ms": 0.190416
+      "memo_ms": 0.638874,
+      "effective_ownership_ms": 0.219791
     },
     {
       "company_number": "17041359",
@@ -9583,8 +9583,8 @@
       "confirmed_owner_count": 2,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6350420000000001,
-      "effective_ownership_ms": 0.21591700000000003
+      "memo_ms": 0.593083,
+      "effective_ownership_ms": 0.180208
     },
     {
       "company_number": "17125304",
@@ -9604,8 +9604,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.570834,
-      "effective_ownership_ms": 0.199875
+      "memo_ms": 0.505334,
+      "effective_ownership_ms": 0.1485
     },
     {
       "company_number": "17197682",
@@ -9625,8 +9625,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.581666,
-      "effective_ownership_ms": 0.201875
+      "memo_ms": 0.486208,
+      "effective_ownership_ms": 0.14508300000000002
     },
     {
       "company_number": "17234009",
@@ -9646,8 +9646,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.582583,
-      "effective_ownership_ms": 0.209417
+      "memo_ms": 0.4941249999999999,
+      "effective_ownership_ms": 0.152167
     },
     {
       "company_number": "17251688",
@@ -9667,8 +9667,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5747070000000001,
-      "effective_ownership_ms": 0.19837500000000002
+      "memo_ms": 0.5040840000000001,
+      "effective_ownership_ms": 0.147959
     },
     {
       "company_number": "17285072",
@@ -9688,8 +9688,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5222089999999999,
-      "effective_ownership_ms": 0.17770899999999998
+      "memo_ms": 0.49074999999999996,
+      "effective_ownership_ms": 0.148708
     },
     {
       "company_number": "17313391",
@@ -9709,8 +9709,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 3.003168,
-      "effective_ownership_ms": 1.1254170000000001
+      "memo_ms": 1.227292,
+      "effective_ownership_ms": 0.6614169999999999
     },
     {
       "company_number": "17352767",
@@ -9730,8 +9730,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.780958,
-      "effective_ownership_ms": 0.27375
+      "memo_ms": 0.690416,
+      "effective_ownership_ms": 0.22412500000000002
     },
     {
       "company_number": "17391608",
@@ -9751,8 +9751,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5814170000000001,
-      "effective_ownership_ms": 0.190167
+      "memo_ms": 0.658792,
+      "effective_ownership_ms": 0.243875
     },
     {
       "company_number": "17475883",
@@ -9772,8 +9772,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.629917,
-      "effective_ownership_ms": 0.209625
+      "memo_ms": 0.577291,
+      "effective_ownership_ms": 0.170292
     },
     {
       "company_number": "17482048",
@@ -9793,8 +9793,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.621917,
-      "effective_ownership_ms": 0.20633300000000002
+      "memo_ms": 0.559207,
+      "effective_ownership_ms": 0.16129100000000002
     },
     {
       "company_number": "17579048",
@@ -9814,8 +9814,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.575333,
-      "effective_ownership_ms": 0.175458
+      "memo_ms": 0.48658300000000004,
+      "effective_ownership_ms": 0.14408300000000002
     },
     {
       "company_number": "NI017805",
@@ -9835,8 +9835,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.647,
-      "effective_ownership_ms": 0.229875
+      "memo_ms": 0.574834,
+      "effective_ownership_ms": 0.165292
     },
     {
       "company_number": "NI039966",
@@ -9856,8 +9856,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 1,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6656249999999999,
-      "effective_ownership_ms": 0.218417
+      "memo_ms": 0.569583,
+      "effective_ownership_ms": 0.164459
     },
     {
       "company_number": "NI063310",
@@ -9877,8 +9877,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.642834,
-      "effective_ownership_ms": 0.229292
+      "memo_ms": 0.539541,
+      "effective_ownership_ms": 0.15925
     },
     {
       "company_number": "NI622580",
@@ -9898,8 +9898,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.594208,
-      "effective_ownership_ms": 0.19837500000000002
+      "memo_ms": 0.538542,
+      "effective_ownership_ms": 0.158709
     },
     {
       "company_number": "NI646011",
@@ -9919,8 +9919,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.687459,
-      "effective_ownership_ms": 1.246958
+      "memo_ms": 0.574792,
+      "effective_ownership_ms": 0.171167
     },
     {
       "company_number": "NI655858",
@@ -9940,8 +9940,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6087910000000001,
-      "effective_ownership_ms": 0.216958
+      "memo_ms": 0.531708,
+      "effective_ownership_ms": 0.155958
     },
     {
       "company_number": "NI670302",
@@ -9961,8 +9961,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.537918,
-      "effective_ownership_ms": 0.19249999999999998
+      "memo_ms": 0.482166,
+      "effective_ownership_ms": 0.140125
     },
     {
       "company_number": "NI684839",
@@ -9982,8 +9982,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.508167,
-      "effective_ownership_ms": 0.169792
+      "memo_ms": 0.474708,
+      "effective_ownership_ms": 0.142208
     },
     {
       "company_number": "R0000713",
@@ -10003,8 +10003,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.6172929999999999,
-      "effective_ownership_ms": 0.241125
+      "memo_ms": 0.506166,
+      "effective_ownership_ms": 0.150042
     },
     {
       "company_number": "SC141875",
@@ -10024,8 +10024,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6654180000000001,
-      "effective_ownership_ms": 0.251917
+      "memo_ms": 0.6858750000000001,
+      "effective_ownership_ms": 0.176709
     },
     {
       "company_number": "SC176244",
@@ -10045,8 +10045,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5705,
-      "effective_ownership_ms": 0.232375
+      "memo_ms": 0.523374,
+      "effective_ownership_ms": 0.15645799999999999
     },
     {
       "company_number": "SC180195",
@@ -10066,8 +10066,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.690416,
-      "effective_ownership_ms": 0.3095
+      "memo_ms": 0.547917,
+      "effective_ownership_ms": 0.159416
     },
     {
       "company_number": "SC227391",
@@ -10087,8 +10087,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.898418,
-      "effective_ownership_ms": 1.5605829999999998
+      "memo_ms": 0.4715,
+      "effective_ownership_ms": 0.13674999999999998
     },
     {
       "company_number": "SC254115",
@@ -10108,8 +10108,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.504167,
-      "effective_ownership_ms": 0.17341700000000002
+      "memo_ms": 0.464626,
+      "effective_ownership_ms": 0.132542
     },
     {
       "company_number": "SC270089",
@@ -10129,8 +10129,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 1.5758759999999998,
-      "effective_ownership_ms": 0.907
+      "memo_ms": 1.134459,
+      "effective_ownership_ms": 0.631375
     },
     {
       "company_number": "SC275166",
@@ -10150,8 +10150,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6249999999999999,
-      "effective_ownership_ms": 0.211625
+      "memo_ms": 0.549959,
+      "effective_ownership_ms": 0.16262500000000002
     },
     {
       "company_number": "SC285348",
@@ -10171,8 +10171,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.601293,
-      "effective_ownership_ms": 0.18795800000000001
+      "memo_ms": 0.5160819999999999,
+      "effective_ownership_ms": 0.148666
     },
     {
       "company_number": "SC287167",
@@ -10192,8 +10192,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.661083,
-      "effective_ownership_ms": 0.213625
+      "memo_ms": 0.602583,
+      "effective_ownership_ms": 0.174208
     },
     {
       "company_number": "SC396511",
@@ -10213,8 +10213,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6426669999999999,
-      "effective_ownership_ms": 0.217417
+      "memo_ms": 0.572792,
+      "effective_ownership_ms": 0.162334
     },
     {
       "company_number": "SC550669",
@@ -10234,8 +10234,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.609751,
-      "effective_ownership_ms": 0.205167
+      "memo_ms": 0.538542,
+      "effective_ownership_ms": 0.157333
     },
     {
       "company_number": "SC582261",
@@ -10255,8 +10255,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.7047920000000001,
-      "effective_ownership_ms": 0.255042
+      "memo_ms": 0.496417,
+      "effective_ownership_ms": 0.140667
     },
     {
       "company_number": "SC595252",
@@ -10276,8 +10276,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.653958,
-      "effective_ownership_ms": 0.220084
+      "memo_ms": 0.501375,
+      "effective_ownership_ms": 0.145458
     },
     {
       "company_number": "SC596634",
@@ -10297,8 +10297,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.627835,
-      "effective_ownership_ms": 0.205042
+      "memo_ms": 0.5244580000000001,
+      "effective_ownership_ms": 0.15100000000000002
     },
     {
       "company_number": "SC629739",
@@ -10318,8 +10318,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.650666,
-      "effective_ownership_ms": 0.209708
+      "memo_ms": 0.719959,
+      "effective_ownership_ms": 0.256083
     },
     {
       "company_number": "SC657117",
@@ -10339,8 +10339,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5848339999999999,
-      "effective_ownership_ms": 0.181583
+      "memo_ms": 0.48891699999999993,
+      "effective_ownership_ms": 0.141459
     },
     {
       "company_number": "SC676663",
@@ -10360,8 +10360,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.580373,
-      "effective_ownership_ms": 0.190958
+      "memo_ms": 0.48808199999999996,
+      "effective_ownership_ms": 0.138333
     },
     {
       "company_number": "SC738653",
@@ -10381,8 +10381,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5922919999999999,
-      "effective_ownership_ms": 0.197542
+      "memo_ms": 0.496251,
+      "effective_ownership_ms": 0.14433400000000002
     },
     {
       "company_number": "SC748453",
@@ -10402,8 +10402,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.6166670000000001,
-      "effective_ownership_ms": 0.1975
+      "memo_ms": 0.5545410000000001,
+      "effective_ownership_ms": 0.169875
     },
     {
       "company_number": "SC749844",
@@ -10423,8 +10423,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.598834,
-      "effective_ownership_ms": 0.187584
+      "memo_ms": 0.535,
+      "effective_ownership_ms": 0.153834
     },
     {
       "company_number": "SC760675",
@@ -10444,8 +10444,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5393749999999999,
-      "effective_ownership_ms": 0.170375
+      "memo_ms": 0.483918,
+      "effective_ownership_ms": 0.13937500000000003
     },
     {
       "company_number": "SC773809",
@@ -10465,8 +10465,8 @@
       "confirmed_owner_count": 0,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.519709,
-      "effective_ownership_ms": 0.16729200000000002
+      "memo_ms": 0.47508300000000003,
+      "effective_ownership_ms": 0.140541
     },
     {
       "company_number": "SC848452",
@@ -10486,8 +10486,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.595168,
-      "effective_ownership_ms": 0.196584
+      "memo_ms": 0.550833,
+      "effective_ownership_ms": 0.1555
     },
     {
       "company_number": "SC885920",
@@ -10507,8 +10507,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5183340000000001,
-      "effective_ownership_ms": 0.163084
+      "memo_ms": 0.473125,
+      "effective_ownership_ms": 0.135
     },
     {
       "company_number": "SC891842",
@@ -10528,8 +10528,8 @@
       "confirmed_owner_count": 1,
       "undeclared_extra_owners": 0,
       "excluded_edge_in_returned_chains": 0,
-      "memo_ms": 0.5072909999999999,
-      "effective_ownership_ms": 0.165
+      "memo_ms": 0.469792,
+      "effective_ownership_ms": 0.13691699999999998
     }
   ]
 }

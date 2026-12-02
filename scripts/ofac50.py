@@ -16,6 +16,8 @@ RULE_URL = "https://ofac.treasury.gov/faqs/topic/1521"
 RULE_TEXT = ("OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or "
              "indirectly, by one or more blocked persons are themselves blocked.")
 ENTITY_BLOCKERS_ONLY = ("MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)", "MATCH (blocker:Company)-[l:LISTED_AS]->(:Sanctioned)")
+DOB_MATCHED_PERSONS = ("MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)\nWHERE (",
+                       "MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)\nWHERE (blocker:Company OR l.match_strength = 'dob_match') AND (")
 WEAK_RULE = ("strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, "
              "not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops")
 STRONG = "(coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))"
@@ -75,6 +77,11 @@ def store_wide():
     lines += [f"weakly listed nodes (excluded) {row['label']}: {row['n']}" for row in weak]
     lines += summarise("all-blockers", run(statement))
     lines += summarise("company-blockers-only", run(statement.replace(*ENTITY_BLOCKERS_ONLY)))
+    assert DOB_MATCHED_PERSONS[0] in statement
+    lines += summarise("company-and-dob-matched-person-blockers", run(statement.replace(*DOB_MATCHED_PERSONS)))
+    for row in run("MATCH (n:Person)-[l:LISTED_AS]->(:Sanctioned) RETURN coalesce(l.match_strength, 'unlabelled') AS s, "
+                   "count(DISTINCT n) AS n ORDER BY s"):
+        lines.append(f"listed Person nodes by match_strength {row['s']}: {row['n']}")
     reasons = run("MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE NOT coalesce(l.exact_id, false) "
                   "RETURN labels(n)[0] AS label, l.candidates > 1 AS ambiguous, "
                   "l.alias_only AS alias_only, size(split(l.normalised_name, ' ')) < 2 AS single_token, count(*) AS edges "
@@ -93,9 +100,11 @@ def main():
     parser.add_argument("number", nargs="?")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--database", type=Path, default=DATABASE)
+    parser.add_argument("--counts-file", type=Path, default=ROOT / "results" / "ofac50_counts.txt")
+    parser.add_argument("--weak-file", type=Path, default=ROOT / "results" / "sanctions_weak_matches.txt")
     args = parser.parse_args()
-    global DATABASE_IN_USE
-    DATABASE_IN_USE = args.database
+    global DATABASE_IN_USE, COUNTS_FILE, WEAK_FILE
+    DATABASE_IN_USE, COUNTS_FILE, WEAK_FILE = args.database, args.counts_file, args.weak_file
     if args.all:
         store_wide()
     elif args.number:

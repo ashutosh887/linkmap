@@ -13,6 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_sanctions import normalise
+import transfers
+import person_matching
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_DIR = ROOT / "data" / "work" / "csv"
@@ -49,6 +51,7 @@ def use_work_dir(work):
 
 
 use_work_dir(ROOT / "data" / "work")
+STATEMENT_DIR = None
 
 FLAG_CATEGORIES = {
     "no-individual-or-entity-with-signficant-control": "no-registrable-person",
@@ -231,7 +234,8 @@ def add_exact_companies(companies, exact_maps):
 
 
 def read_statement_rows():
-    for path in sorted(WORK.glob("psc_stm_*.csv")):
+    directory = STATEMENT_DIR if STATEMENT_DIR and any(STATEMENT_DIR.glob("psc_stm_*.csv")) else WORK
+    for path in sorted(directory.glob("psc_stm_*.csv")):
         with open(path, newline="") as handle:
             yield from csv.reader(handle)
 
@@ -509,16 +513,21 @@ def main():
     parser.add_argument("--database", type=Path, default=DATABASE)
     parser.add_argument("--csv-dir", type=Path, default=CSV_DIR)
     parser.add_argument("--counts-file", type=Path, default=COUNTS_FILE)
+    parser.add_argument("--ceased-scope", choices=transfers.SCOPES, default=transfers.DEFAULT_SCOPE)
     args = parser.parse_args()
     parts = args.parts or sorted(str(p) for p in WORK.glob("psc_*.tsv") if p.stem.split("_")[1].isdigit())
     if not parts:
         sys.exit("no psc_N.tsv parts found")
+    global STATEMENT_DIR
+    STATEMENT_DIR = Path(parts[0]).resolve().parent
     started = time.time()
     registry = load_company_names()
     registered, companies, corporate_edges = select(parts, args.max_companies)
     stats = defaultdict(int)
     files, register_counts = write_graph(parts, registered, companies, corporate_edges, registry, stats, args.csv_dir)
+    transfers.extend_graph(sys.modules[__name__], files, args.csv_dir, WORK, args.ceased_scope)
     run_import(files, args.database, args.csv_dir)
+    person_matching.apply(args.database, args.csv_dir, WORK, person_normalised)
     report(args.database, parts, args.max_companies, stats, time.time() - started, args.counts_file, register_counts)
 
 

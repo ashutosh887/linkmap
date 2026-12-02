@@ -14,11 +14,21 @@ export const OFAC_RULE_URL = 'https://ofac.treasury.gov/faqs/topic/1521';
 export const UK_RULE = 'OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person\u2019s wishes. OFSI 4.1.4: \u201cOFSI would not simply aggregate different designated persons\u2019 holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\u201d';
 export const UK_RULE_URL = 'https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance';
 
-const basisOf = (blocker) => (blocker.exact_id ? 'registration number' : blocker.kind === 'Person' ? 'name lead' : 'name match');
-const BASIS_WORDS = {
+const DOB_BASIS = 'name + DOB month/year match, to review';
+const matchBasis = (exactId, kind, dobMatch) => (exactId ? 'registration number' : kind === 'Person' ? (dobMatch ? DOB_BASIS : 'name lead') : 'name match');
+export const basisOf = (blocker) => matchBasis(blocker.exact_id, blocker.kind, blocker.dob_match);
+export const listingBasis = (listing) => matchBasis(listing.exact_id, listing.kind, listing.match_strength === 'dob_match');
+export const BASIS_WORDS = {
   'registration number': 'matched by registration number',
-  'name lead': 'name match, a lead to verify',
+  [DOB_BASIS]: 'name and birth month/year match, to review',
+  'name lead': 'name match only, a lead to verify',
   'name match': 'matched by name',
+};
+export const BASIS_BADGES = {
+  'registration number': 'registration match',
+  [DOB_BASIS]: 'name + birth month/year, to review',
+  'name lead': 'name lead',
+  'name match': 'name match',
 };
 const kindWord = (kind) => (kind ? kind.toLowerCase() : 'party');
 const chainsWord = (count) => `${count} chain${Number(count) === 1 ? '' : 's'}`;
@@ -116,4 +126,27 @@ export function flagLine(flag) {
 
 export function flagValues(flag) {
   return { category: flag.category, type: flag.type, description: flag.description, since: flag.since ?? null, until: flag.until ?? null };
+}
+
+const STRENGTH_WORDS = {
+  'registration-number match': 'matched by registration number',
+  'unique name match': 'matched by unique name',
+  'weak name match': 'name match only, a lead to verify',
+};
+
+export function designationView(rows) {
+  return rows.map((row) => {
+    const owners = [...row.owners].filter(Boolean).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    return {
+      party: row.designated_party,
+      designation: row.designation,
+      designatedOn: row.designated_on,
+      strength: row.strength,
+      strengthWords: STRENGTH_WORDS[row.strength] ?? row.strength,
+      owners: owners.map((owner) => ({
+        name: owner.name, kind: owner.kind, lo: owner.shares_lo, hi: owner.shares_hi,
+        notifiedOn: owner.notified_on ?? null, ceasedOn: owner.ceased_on ?? null,
+      })),
+    };
+  });
 }

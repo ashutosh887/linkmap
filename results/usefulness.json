@@ -28,6 +28,6 @@
     "no_person_found_but_chain_ends_at_company": 154565,
     "no_person_found_no_chain": 66423
   },
-  "measure_seconds": 999.2,
-  "runtime_seconds": 1015.4
+  "measure_seconds": 854.2,
+  "runtime_seconds": 872.0
 }

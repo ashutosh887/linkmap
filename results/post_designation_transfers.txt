@@ -1,0 +1,119 @@
+Relate by Neo4j Hackathon: LinkMap. Post-designation transfers (F4)
+store: linkmap.rl, OWNED edges 652, UK designations 5764, with a date 5764
+date source: UK Sanctions List 'Date Designated' (UK-Sanctions-List.xml). OFAC SDN dates: not read, because sdn.csv and alt.csv carry no designation date and no dated OFAC source is read in code; UK only.
+every case is a divestment to review. Many divestments are legitimate and some are required; LinkMap shows the dated path and the analyst judges it.
+case = a UK-designated owner whose stake in a company ceased within the window after its designation date. Successor = any other owner notified on the same company within the same window.
+
+context: 10 cases at any lag after designation (stake ceased on or after the designation date), 6 listed owners. Most are weak name matches to common names, so they are leads, not identities.
+store scope: ceased stakes are kept only for companies whose ownership chain touches a listed party or whose ceased owner is listed (see results/ceased_edges_counts.txt). Companies outside the store's corporate-ownership subset are not covered.
+
+window 30 days: 1 cases, 1 with a successor notified in the window, 1 companies, 1 listed owners
+  by match: unique name match 1
+window 90 days: 2 cases, 1 with a successor notified in the window, 2 companies, 2 listed owners
+  by match: unique name match 1, unique name match (lead) 1
+window 180 days: 2 cases, 1 with a successor notified in the window, 2 companies, 2 listed owners
+  by match: unique name match 1, unique name match (lead) 1
+
+=== cases within 30 days (1) ===
+  divestment to review: Jsc Russian Railways [Company, unique name match] designated 2022-03-24 (Russian Railways), stake in 01544410 CEVA GROUND LOGISTICS UK LIMITED ceased 2022-04-07 (14 days after)
+    listed owner's chain: Jsc Russian Railways -[75-100%, notified 2016-04-06, ceased 2022-04-07]-> CEVA GROUND LOGISTICS UK LIMITED
+    successor chain: Cma Cgm S.A. [current] -[75-100%, notified 2022-04-06, 13 days after]-> CEVA GROUND LOGISTICS UK LIMITED; Cma Cgm S.A. owned by: no further owners in the store
+
+=== cases within 90 days (2) ===
+  divestment to review: Jsc Russian Railways [Company, unique name match] designated 2022-03-24 (Russian Railways), stake in 01544410 CEVA GROUND LOGISTICS UK LIMITED ceased 2022-04-07 (14 days after)
+    listed owner's chain: Jsc Russian Railways -[75-100%, notified 2016-04-06, ceased 2022-04-07]-> CEVA GROUND LOGISTICS UK LIMITED
+    successor chain: Cma Cgm S.A. [current] -[75-100%, notified 2022-04-06, 13 days after]-> CEVA GROUND LOGISTICS UK LIMITED; Cma Cgm S.A. owned by: no further owners in the store
+  divestment to review: Mr Alisher Burkhanovich Usmanov [Person, unique name match (lead)] designated 2022-03-03 (Alisher Burkhanovich USMANOV), stake in 05742647 CURZON SQUARE LIMITED ceased 2022-04-06 (34 days after)
+    listed owner's chain: Mr Alisher Burkhanovich Usmanov -[25-50%, notified 2016-04-06, ceased 2022-04-06]-> CURZON SQUARE LIMITED
+    successor chain: none notified in the window
+
+=== cases within 180 days (2) ===
+  divestment to review: Jsc Russian Railways [Company, unique name match] designated 2022-03-24 (Russian Railways), stake in 01544410 CEVA GROUND LOGISTICS UK LIMITED ceased 2022-04-07 (14 days after)
+    listed owner's chain: Jsc Russian Railways -[75-100%, notified 2016-04-06, ceased 2022-04-07]-> CEVA GROUND LOGISTICS UK LIMITED
+    successor chain: Cma Cgm S.A. [current] -[75-100%, notified 2022-04-06, 13 days after]-> CEVA GROUND LOGISTICS UK LIMITED; Cma Cgm S.A. owned by: no further owners in the store
+  divestment to review: Mr Alisher Burkhanovich Usmanov [Person, unique name match (lead)] designated 2022-03-03 (Alisher Burkhanovich USMANOV), stake in 05742647 CURZON SQUARE LIMITED ceased 2022-04-06 (34 days after)
+    listed owner's chain: Mr Alisher Burkhanovich Usmanov -[25-50%, notified 2016-04-06, ceased 2022-04-06]-> CURZON SQUARE LIMITED
+    successor chain: none notified in the window
+
+=== hand-check ===
+hand-check on the live Companies House PSC pages: 9 of 9 cases confirmed (listed owner's PSC is Ceased on the snapshot's ceased date, and at least one named successor is notified on the snapshot's date)
+check date: 2026-12-02
+frozen set: evals/transfers_live_set.csv sha256 40964bbc840e5ca15f680226b65f8a1901eb82875733ba9a65ad9bd9dd521708 (seed 887, produced by scripts/transfers.py select)
+scope: dates and PSC status only; whether a name-matched owner is the same person as the list entry is not tested here
+source: https://find-and-update.company-information.service.gov.uk/company/<number>/persons-with-significant-control, 1 request per second, cached in data/work/live_psc/
+
+00540403  TDG (UK) LIMITED  [weak name match; seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/00540403/persons-with-significant-control
+  listed owner TDG LIMITED: [Ceased, notified 6 April 2016, ceased 1 September 2017]
+    snapshot: ceased 2017-09-01, designated 2006-05-12 -> CONFIRMED
+  successor XPO HOLDINGS UK AND IRELAND LIMITED: [Active, notified 1 September 2017]
+    snapshot: notified 2017-09-01 -> CONFIRMED
+  overall: CONFIRMED
+
+00599961  (name not in snapshot)  [weak name match; seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/00599961/persons-with-significant-control
+  listed owner TDG LIMITED: [Ceased, notified 6 April 2016, ceased 1 September 2017]
+    snapshot: ceased 2017-09-01, designated 2006-05-12 -> CONFIRMED
+  successor XPO HOLDINGS UK AND IRELAND LIMITED: [no tag, listed as current, notified 1 September 2017]
+    snapshot: notified 2017-09-01 -> CONFIRMED
+  overall: CONFIRMED
+
+00717628  HARRIS DISTRIBUTION LIMITED  [weak name match; seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/00717628/persons-with-significant-control
+  listed owner TDG LIMITED: [Ceased, notified 6 April 2016, ceased 1 September 2017]
+    snapshot: ceased 2017-09-01, designated 2006-05-12 -> CONFIRMED
+  successor XPO HOLDINGS UK AND IRELAND LIMITED: [Active, notified 1 September 2017]
+    snapshot: notified 2017-09-01 -> CONFIRMED
+  overall: CONFIRMED
+
+00845776  (name not in snapshot)  [weak name match; seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/00845776/persons-with-significant-control
+  listed owner TDG LIMITED: [Ceased, notified 6 April 2016, ceased 1 September 2017]
+    snapshot: ceased 2017-09-01, designated 2006-05-12 -> CONFIRMED
+  successor XPO HOLDINGS UK AND IRELAND LIMITED: [no tag, listed as current, notified 1 September 2017]
+    snapshot: notified 2017-09-01 -> CONFIRMED
+  overall: CONFIRMED
+
+01544410  CEVA GROUND LOGISTICS UK LIMITED  [unique name match; inside 180-day window]
+  live page: https://find-and-update.company-information.service.gov.uk/company/01544410/persons-with-significant-control
+  listed owner Jsc Russian Railways: [Ceased, notified 6 April 2016, ceased 7 April 2022]
+    snapshot: ceased 2022-04-07, designated 2022-03-24 -> CONFIRMED
+  successor Cma Cgm S.A.: [Active, notified 6 April 2022]
+    snapshot: notified 2022-04-06 -> CONFIRMED
+  overall: CONFIRMED
+
+05742647  CURZON SQUARE LIMITED  [unique name match (lead); inside 180-day window]
+  live page: https://find-and-update.company-information.service.gov.uk/company/05742647/persons-with-significant-control
+  listed owner Mr Alisher Burkhanovich Usmanov: [Ceased, notified 6 April 2016, ceased 6 April 2022]
+    snapshot: ceased 2022-04-06, designated 2022-03-03 -> CONFIRMED
+  no successor in the snapshot for this case
+  overall: CONFIRMED
+
+12225572  CEASED TRADING 12225572 LTD  [weak name match (lead); seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/12225572/persons-with-significant-control
+  listed owner Mr Ahmad Hamid: [Ceased, notified 25 September 2019, ceased 1 July 2025]
+    snapshot: ceased 2025-07-01, designated 2020-12-31 -> CONFIRMED
+  successor Anglo American Acquisitions Inc: [Active, notified 1 July 2025]
+    snapshot: notified 2025-07-01 -> CONFIRMED
+  overall: CONFIRMED
+
+15870849  MONEYAPPI LTD  [weak name match; seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/15870849/persons-with-significant-control
+  listed owner TMG LIMITED: [Ceased, notified 1 August 2024, ceased 13 December 2024]
+    snapshot: ceased 2024-12-13, designated 2006-05-12 -> CONFIRMED
+  successor MARSLAND INVESTMENTS LIMITED: [Active, notified 13 December 2024]
+    snapshot: notified 2024-12-13 -> CONFIRMED
+  overall: CONFIRMED
+
+16494159  STONEMONT LTD  [weak name match; seeded draw, later than 180 days]
+  live page: https://find-and-update.company-information.service.gov.uk/company/16494159/persons-with-significant-control
+  listed owner VPK LTD: [Ceased, notified 28 July 2025, ceased 4 March 2026]
+    snapshot: ceased 2026-03-04, designated 2022-04-21 -> CONFIRMED
+  successor VANTAGE FACADE SERVICES LTD: [Active, notified 19 May 2026]
+    snapshot: notified 2026-05-19 -> CONFIRMED
+  successor PK INVESTMENTS (LONDON) LIMITED: [Ceased, notified 19 May 2026, ceased 27 October 2026]
+    snapshot: notified 2026-05-19 -> CONFIRMED
+  successor Mr Shane Coyle: [Ceased, notified 4 March 2026, ceased 19 May 2026]
+    snapshot: notified 2026-03-04 -> CONFIRMED
+  overall: CONFIRMED
+

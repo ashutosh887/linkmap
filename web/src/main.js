@@ -4,11 +4,11 @@ import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import { initEngine, openCompany as pullCompany } from './engine.js';
-import { buildMemo, search, normaliseNumber, STATEMENTS, SOURCES, DEPTH } from './memo.js';
+import { buildMemo, search, searchEveryWord, normaliseNumber, STATEMENTS, SOURCES, DEPTH } from './memo.js';
 import { buildMarkdown, loadStoreInfo } from './memo_markdown.js';
 import { drawGraph } from './graph.js';
 import examples from './examples.json';
-import { ofacView, ukView, describeOfac, describeUk, flagLine, flagValues, OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL } from './verdicts.js';
+import { ofacView, ukView, describeOfac, describeUk, designationView, listingBasis, BASIS_WORDS, BASIS_BADGES, flagLine, flagValues, OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL } from './verdicts.js';
 import { el, band, pct } from './dom.js';
 
 const params = new URLSearchParams(location.search);
@@ -76,9 +76,28 @@ function regimePanel(regime, title, subtitle, word, description, rule, ruleUrl, 
       el('p', {}, rule, ' ', el('a', { href: ruleUrl }, 'Official text'), '.')));
 }
 
+const BASIS_RANK = ['registration number', 'name + DOB month/year match, to review', 'name match', 'name lead'];
+
+const listingText = (listing) => {
+  const detail = listing.exact_id ? '' : `; ${listing.method}, ${listing.confidence} confidence${listing.alias_only ? ', alias only' : ''}`;
+  return `${listing.sdn_name ?? listing.uk_name} (${BASIS_WORDS[listingBasis(listing)]}${detail})`;
+};
+
+const strongestBasis = (listings) => listings.map(listingBasis).sort((a, b) => BASIS_RANK.indexOf(a) - BASIS_RANK.indexOf(b))[0];
+
 const listingNote = (listings, prefix) => listings.length
-  ? el('p', { class: 'direct' }, `${prefix}: ${listings.map((l) => `${l.sdn_name ?? l.uk_name} (${l.exact_id ? 'registration number match' : `${l.method}, ${l.confidence} confidence`})`).join('; ')}.`)
+  ? el('p', { class: 'direct' }, `${prefix}: ${listings.map(listingText).join('; ')}.`)
   : null;
+
+function leadNotice(memo) {
+  const blockers = [...(memo.ofac?.blockers ?? []), ...(memo.uk?.blockers ?? [])];
+  const listings = [...memo.owners.flatMap((owner) => [...owner.listings, ...owner.ukListings]), ...memo.directListings, ...memo.directUkListings];
+  const bases = new Set([...blockers.map((blocker) => (blocker.exact_id ? 'registration number' : blocker.kind === 'Person' ? (blocker.dob_match ? 'name + DOB month/year match, to review' : 'name lead') : 'name match')), ...listings.map(listingBasis)]);
+  const notes = [];
+  if (bases.has('name lead')) notes.push('A person matched by name only is a lead to verify, not a finding.');
+  if (bases.has('name + DOB month/year match, to review')) notes.push('A person whose name and birth month and year agree with the list is a match to review: two people can share both.');
+  return notes.length ? el('p', { class: 'note' }, notes.join(' ')) : null;
+}
 
 function rulingSection(memo) {
   const ofac = ofacView(memo.ofac);
@@ -89,8 +108,7 @@ function rulingSection(memo) {
   const ukStatus = ukText.status;
   const summary = ofacStatus === 'ok' && ukStatus === 'ok' ? 'Neither law finds a listed owner'
     : ofacStatus === ukStatus ? 'Both laws reach the same answer' : 'The two laws disagree';
-  const leadNote = memo.owners.some((owner) => owner.listings.length && !owner.listings.some((l) => l.exact_id))
-    ? el('p', { class: 'note' }, 'A person named on a list is matched by name only. Treat it as a lead to verify, not a finding.') : null;
+  const leadNote = leadNotice(memo);
   return el('section', { class: 'ruling', 'aria-labelledby': 'ruling-title' },
     el('h3', { id: 'ruling-title', class: 'ruling-title' }, summary),
     el('p', { class: 'note' }, 'Sanctions screening: one graph, two regimes. The same ownership graph under the US and the UK test. They can disagree, and each verdict lists its own paths.'),
@@ -145,8 +163,8 @@ function ownerDetail(memo, owner) {
         el('div', {}, chainText(chain)),
         el('div', { class: 'stakes' }, `${chainStakes(chain)} = ${band(chain.chain_lo, chain.chain_hi)}`)))),
     el('p', { class: 'sum' }, `Sum${capped ? ' (capped)' : ''}: ${band(owner.lo, owner.hi)}`),
-    owner.listings.length ? el('p', { class: 'note' }, 'Matched on the OFAC SDN list: ',
-      owner.listings.map((l) => `${l.sdn_name} (${l.exact_id ? 'registration number' : `${l.method}, ${l.confidence} confidence${l.alias_only ? ', alias only' : ''}`})`).join('; ')) : null);
+    owner.listings.length ? el('p', { class: 'note' }, 'On the OFAC SDN list: ', owner.listings.map(listingText).join('; '), '.') : null,
+    owner.ukListings.length ? el('p', { class: 'note' }, 'On the UK sanctions list: ', owner.ukListings.map(listingText).join('; '), '.') : null);
 }
 
 function downloadBar(number) {
@@ -174,23 +192,46 @@ const verdictClass = (verdict) => verdict.replace(/\s+/g, '-');
 
 function ownersSection(memo, selection, select) {
   const headings = ['Owner', 'Type', 'Effective share', '25% verdict', 'Chains', 'Witness'];
-  return el('section', { class: 'block' }, el('h3', {}, 'Owners at the 25% threshold'),
+  return el('section', { class: 'block' }, el('h3', {}, 'Owners now, at the 25% threshold'),
     memo.owners.length ? el('table', { class: 'owners' },
       el('thead', {}, el('tr', {}, headings.map((h, index) => el('th', { class: index >= 2 && index !== 3 ? 'num' : '' }, h)))),
       el('tbody', {}, memo.owners.map((owner) =>
         el('tr', {
-          class: `${owner.ownerId === selection ? 'selected' : ''} ${owner.listings.length ? 'listed' : ''}`,
+          class: `${owner.ownerId === selection ? 'selected' : ''} ${owner.listings.length || owner.ukListings.length ? 'listed' : ''}`,
           tabindex: 0,
           'aria-selected': owner.ownerId === selection ? 'true' : 'false',
           onclick: () => select(owner.ownerId),
           onkeydown: (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(owner.ownerId); } },
         },
-        el('td', { class: 'owner-name', 'data-label': headings[0] }, owner.name, owner.listings.length ? el('span', { class: 'badge' }, owner.listings.some((l) => l.exact_id) ? 'SDN registration match' : 'SDN name lead') : null),
+        el('td', { class: 'owner-name', 'data-label': headings[0] }, owner.name,
+          owner.listings.length ? el('span', { class: 'badge' }, `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}`) : null,
+          owner.ukListings.length ? el('span', { class: 'badge uk' }, `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}`) : null),
         el('td', { 'data-label': headings[1] }, owner.type),
         el('td', { class: 'num', 'data-label': headings[2] }, band(owner.lo, owner.hi)),
         el('td', { 'data-label': headings[3] }, el('span', { class: `pill ${verdictClass(owner.verdict)}` }, owner.verdict)),
         el('td', { class: 'num', 'data-label': headings[4] }, owner.chainCount),
-        el('td', { class: 'num', 'data-label': headings[5] }, `${owner.witnessK} of ${formatCount(owner.witnessN)}`))))) : el('p', {}, 'No ultimate owners found in the store.'));
+        el('td', { class: 'num', 'data-label': headings[5] }, `${owner.witnessK} of ${formatCount(owner.witnessN)}`))))) : emptyBlock('No owners recorded.', 'The register lists no person or company with significant control for this company. That is not proof that nobody owns it: it may be exempt, may state it has no registrable person, or may not have filed. Check Register flags below.'));
+}
+
+const emptyBlock = (title, text) => el('div', { class: 'empty' }, el('p', { class: 'empty-title' }, title), el('p', { class: 'note' }, text));
+
+const shownDate = (date) => String(date).replaceAll('-', '\u2011');
+
+function designationSection(memo) {
+  const parties = designationView(memo.onDesignationDate);
+  if (!parties.length) return null;
+  return el('section', { class: 'block on-date', 'aria-labelledby': 'on-date-title' },
+    el('h3', { id: 'on-date-title' }, 'Owners on the designation date'),
+    el('p', { class: 'note' }, 'For each UK-designated party in the ownership chain: who held a stake on the date the UK listed it. A stake that ended after that date is marked divestment to review. That is a lead about timing, not a finding of evasion.'),
+    el('ul', { class: 'designated' }, parties.map((party) =>
+      el('li', { 'data-values': JSON.stringify({ party: party.party, designated_on: party.designatedOn, strength: party.strength, owners: party.owners.map((owner) => ({ name: owner.name, lo: owner.lo, hi: owner.hi, notified_on: owner.notifiedOn, ceased_on: owner.ceasedOn })) }) },
+        el('h4', {}, party.party, el('span', { class: 'note' }, ` designated ${shownDate(party.designatedOn)}, ${party.strengthWords}`)),
+        party.owners.length ? el('ul', { class: 'holders' }, party.owners.map((owner) =>
+          el('li', { class: owner.ceasedOn ? 'ended' : '' },
+            el('span', { class: 'holder-name' }, owner.name),
+            el('span', { class: 'num' }, owner.lo == null ? 'share not stated' : band(owner.lo, owner.hi)),
+            el('span', { class: 'holder-dates' }, `notified ${shownDate(owner.notifiedOn ?? 'date not stated')}`, owner.ceasedOn ? `, ceased ${shownDate(owner.ceasedOn)}` : ', still held'),
+            owner.ceasedOn ? el('span', { class: 'tag-review' }, 'divestment to review') : null))) : el('p', { class: 'note' }, 'No owner on record on that date.')))));
 }
 
 function renderMemo(memo, selection, { reveal = false } = {}) {
@@ -209,12 +250,12 @@ function renderMemo(memo, selection, { reveal = false } = {}) {
     void memoRoot.offsetWidth;
     memoRoot.classList.add('reveal');
   }
-  memoRoot.replaceChildren(
+  memoRoot.replaceChildren(...[
     el('header', { class: 'memo-head' },
       el('h2', { class: 'company' }, title, el('span', { class: 'number' }, memo.number)),
       named ? null : el('p', { class: 'note unnamed' }, 'Name not in the 1 Dec snapshot; ', el('a', { href: registerUrl }, 'see Companies House'), '.'),
       el('p', { class: 'status-line' }, `Screening memo. ${companyStatus}${confirmed} owner${confirmed === 1 ? '' : 's'} confirmed at 25% or more, ${possible} possible. Computed in ${memo.totalMs.toFixed(0)} ms, depth cap ${DEPTH} hops.`),
-      memo.pulled ? el('p', { class: 'note pulled' }, `Pulled ${formatCount(memo.pulled.nodes)} node${memo.pulled.nodes === 1 ? '' : 's'} for this memo (${(memo.pulled.shardWireBytes / 1024).toFixed(0)} KB shard${memo.pulled.shardCached ? ', already in this tab' : ''}, ${memo.pulled.totalMs.toFixed(0)} ms).`) : null),
+      null),
     rulingSection(memo),
     el('section', { class: 'block graph-block' }, el('h3', {}, 'Ownership graph'),
       el('p', { class: 'note' }, 'Percentages are the stake along each link. Select an owner to trace the chains behind its share.'),
@@ -222,6 +263,7 @@ function renderMemo(memo, selection, { reveal = false } = {}) {
       el('div', { class: 'graph-frame' }, graphBox),
       el('div', { class: 'detail' }, ownerDetail(memo, selected))),
     ownersSection(memo, selection, select),
+    designationSection(memo),
     flagsSection(memo),
     el('section', { class: 'block' }, el('h3', {}, 'Control without ownership'),
       memo.controls.length ? el('ul', { class: 'controls' }, memo.controls.map((control) => {
@@ -233,34 +275,55 @@ function renderMemo(memo, selection, { reveal = false } = {}) {
       })) : el('p', {}, 'None recorded. These paths are not multiplied and do not count toward a share.')),
     downloadBar(memo.number),
     el('section', { class: 'block cypher' },
+      memo.pulled ? el('p', { class: 'note pulled' }, `Pulled ${formatCount(memo.pulled.nodes)} node${memo.pulled.nodes === 1 ? '' : 's'} for this memo (${(memo.pulled.shardWireBytes / 1024).toFixed(0)} KB shard${memo.pulled.shardCached ? ', already in this tab' : ''}, ${memo.pulled.totalMs.toFixed(0)} ms).`) : null,
       el('details', { class: 'cypher-all' },
         el('summary', {}, 'Cypher behind every figure'),
         el('p', { class: 'note' }, 'The text below is read from the repository files named on each line. Parameter: $number.'),
         Object.entries(STATEMENTS).map(([name, text]) =>
           el('details', {},
             el('summary', {}, `${name}  (${SOURCES[name]}, ${memo.timings[name].toFixed(1)} ms)`),
-            el('pre', {}, text))))));
+            el('pre', {}, text)))))].filter(Boolean));
   drawGraph(graphBox, memo, selection, select, graphMarks(memo));
   if (!reveal) window.scrollTo(0, scroll);
 }
 
 function queuedNotice(text) {
   memoRoot.classList.remove('reveal');
-  memoRoot.replaceChildren(el('p', { class: 'pending', role: 'status' }, text));
+  memoRoot.replaceChildren(el('div', { class: 'pending', role: 'status' },
+    el('div', { class: 'busy-track', 'aria-hidden': 'true' }, el('div', { class: 'busy-fill' })),
+    el('p', {}, text)));
 }
+
+function stateNotice(title, text, ...actions) {
+  memoRoot.classList.remove('reveal');
+  memoRoot.replaceChildren(el('div', { class: 'state', role: 'status' },
+    el('h2', {}, title),
+    el('p', { class: 'note' }, text),
+    actions.length ? el('div', { class: 'state-actions' }, actions) : null));
+  bringIntoView(memoRoot);
+}
+
+const bringIntoView = (node) => node.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+
+const actionButton = (label, onclick) => el('button', { type: 'button', class: 'action', onclick }, label);
+const focusSearch = () => { input.focus(); input.select(); };
+let retryAction = null;
 
 async function openCompany(number) {
   const request = ++latestRequest;
   suggestions.replaceChildren();
-  if (!diagnostics.ready) queuedNotice(`Queued: ${number} will run as soon as the engine has loaded.`);
+  retryAction = () => openCompany(number).catch(showError);
+  if (!diagnostics.ready) queuedNotice(`Queued: ${number} will open as soon as the engine has loaded.`);
   await whenReady;
   if (request !== latestRequest) return;
-  queuedNotice(`Pulling the ownership closure for ${number}.`);
+  queuedNotice(`Fetching the ownership closure for ${number} from the register shards, then running the memo.`);
   const started = performance.now();
   const pulled = await pullCompany(number);
   if (request !== latestRequest) return;
   if (!pulled.found) {
-    queuedNotice(`No company ${number} in this store.`);
+    stateNotice(`No company numbered ${number}`,
+      'Company numbers have 8 characters, such as 01126618 or SC123456. Check the number, or search by the start of the company name.',
+      actionButton('Edit the search', focusSearch));
     return;
   }
   const memo = await buildMemo(number, diagnostics.witnessTotalEdges);
@@ -281,29 +344,71 @@ async function lookup(text) {
   const trimmed = text.trim();
   if (!trimmed) return;
   const request = ++latestRequest;
+  retryAction = () => lookup(trimmed).catch(showError);
   if (!diagnostics.ready) {
     suggestions.replaceChildren();
     queuedNotice(`Queued: "${trimmed}" will run as soon as the engine has loaded.`);
   }
   await whenReady;
   if (request !== latestRequest) return;
+  suggestions.replaceChildren(el('p', { class: 'note', role: 'status' }, 'Searching company names.'));
   const { rows, mode, ms, tooShort } = await search(trimmed);
   if (request !== latestRequest) return;
   diagnostics.lastSearch = { mode, ms, hits: rows.length };
   const exact = rows.find((row) => row.number === normaliseNumber(trimmed));
   if (exact) return openCompany(exact.number);
   memoRoot.replaceChildren();
+  showSuggestions(rows, trimmed, { tooShort });
+}
+
+function suggestionButton(row) {
+  return el('li', {}, el('button', { type: 'button', onclick: () => openCompany(row.number).catch(showError) },
+    el('span', { class: 'suggest-name' }, row.name ?? `Company ${row.number}`),
+    el('span', { class: 'number' }, row.number),
+    row.has_owners === false ? el('span', { class: 'suggest-flag' }, 'no owners recorded') : null));
+}
+
+function showSuggestions(rows, trimmed, options = {}) {
+  renderSuggestions(rows, trimmed, options);
+  bringIntoView(suggestions);
+}
+
+function renderSuggestions(rows, trimmed, { tooShort = false, everyWord = false }) {
   if (rows.length === 0) {
-    suggestions.replaceChildren(el('p', { class: 'note' }, tooShort ? 'Type at least 3 letters of the company name, or the full company number.' : 'No match. Name search matches the start of a company name, or a company number.'));
+    suggestions.replaceChildren(tooShort
+      ? el('p', { class: 'note' }, 'Type at least 3 letters of the company name, or the full company number.')
+      : el('div', { class: 'state', role: 'status' },
+        el('h2', {}, `No match for "${trimmed}"`),
+        el('p', { class: 'note' }, everyWord
+          ? 'No company name has a word starting with every word you typed. Check the spelling, or try fewer words.'
+          : 'Search matches the start of a company name or its number. Try "bank saderat" rather than "saderat", or search every word in the names.'),
+        everyWord ? null : el('div', { class: 'state-actions' }, anyWordButton(trimmed))));
     return;
   }
   suggestions.replaceChildren(
-    el('p', { class: 'suggest-head' }, `${rows.length} match${rows.length === 1 ? '' : 'es'} for "${trimmed}". Pick one to screen.`),
-    el('ul', { class: 'suggest' }, rows.map((row) =>
-      el('li', {}, el('button', { type: 'button', onclick: () => openCompany(row.number).catch(showError) },
-        el('span', { class: 'suggest-name' }, row.name ?? `Company ${row.number}`),
-        el('span', { class: 'number' }, row.number),
-        row.has_owners === false ? el('span', { class: 'suggest-flag' }, 'no owners recorded') : null)))));
+    el('p', { class: 'suggest-head' }, `${rows.length} match${rows.length === 1 ? '' : 'es'} for "${trimmed}"${everyWord ? ', any word in the name' : ''}. Pick one to screen.`),
+    el('ul', { class: 'suggest' }, rows.map(suggestionButton)),
+    everyWord ? null : el('div', { class: 'state-actions more' }, el('span', { class: 'note' }, 'Not the one?'), anyWordButton(trimmed)));
+}
+
+function anyWordButton(trimmed) {
+  const button = actionButton('Search every word in the names (about 10 MB, once)', async () => {
+    const request = ++latestRequest;
+    button.disabled = true;
+    const status = el('p', { class: 'note', role: 'status' }, 'Reading company names, 0%.');
+    button.after(status);
+    try {
+      const found = await searchEveryWord(trimmed, (fraction) => { status.textContent = `Reading company names, ${Math.round(fraction * 100)}%.`; });
+      if (request !== latestRequest) return;
+      diagnostics.lastSearch = { mode: 'every-word', ms: found.ms, hits: found.rows.length };
+      showSuggestions(found.rows, trimmed, { everyWord: true });
+      suggestions.querySelector('.suggest button')?.focus({ preventScroll: true });
+    } catch (error) {
+      button.disabled = false;
+      status.textContent = `Could not read the name files: ${error.message}. Try again.`;
+    }
+  });
+  return button;
 }
 
 form.addEventListener('submit', (event) => {
@@ -311,8 +416,21 @@ form.addEventListener('submit', (event) => {
   lookup(input.value).catch(showError);
 });
 
+const NETWORK_FAILURE = /fetch|network|timeout|abort|status|\b[45]\d\d\b|load failed/i;
+
 function showError(error) {
-  memoRoot.replaceChildren(el('p', { class: 'pending error', role: 'alert' }, `Error: ${error.message}`));
+  const network = NETWORK_FAILURE.test(String(error?.message));
+  diagnostics.lastError = String(error?.message);
+  suggestions.replaceChildren();
+  memoRoot.classList.remove('reveal');
+  memoRoot.replaceChildren(el('div', { class: 'state error', role: 'alert' },
+    el('h2', {}, network ? 'Could not reach the register data' : 'Something went wrong'),
+    el('p', { class: 'note' }, network
+      ? 'The page could not download the file it needs. Check your connection, then try again. Nothing was sent anywhere: all lookups read static files.'
+      : 'The memo could not be built.'),
+    el('p', { class: 'note detail-text' }, error.message),
+    retryAction ? el('div', { class: 'state-actions' }, actionButton('Try again', () => retryAction())) : null));
+  bringIntoView(memoRoot);
 }
 
 function renderExamples() {
@@ -371,6 +489,7 @@ async function start() {
 }
 
 start().catch((error) => {
+  retryAction = () => location.reload();
   diagnostics.error = error.message;
   showError(error);
 });

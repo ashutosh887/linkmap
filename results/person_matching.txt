@@ -1,0 +1,49 @@
+before store: data/work/linkmap_committed.rl
+after store: linkmap.rl
+after store bytes (compacted by relate clone): 92684288
+dob rule: a person edge is dob_match when the PSC birth month and year fall inside a list date of birth that fixes the month (full date, month and year, or a range of 12 months or less); dob_conflict when every list date of birth excludes it (conflict edges are dropped); name_only otherwise (no list date of birth, or only year-only, circa or wide-range dates that contain the person's year)
+candidates: Relate SEARCH over vector index person_name_vec (hashed character-trigram vectors, 128 dims, cosine), filtered to the list birth month, top 10, Relate score >= 0.9 (score = (1 + cosine) / 2, so cosine >= 0.8); Cypher then keeps a candidate only if at least 2 name tokens are shared, the PSC surname (last token) is in the list name, and the birth month and year agree
+[OFAC SDN] person leads before (edges / persons): 110 / 107
+[OFAC SDN] person leads before, strong-name rule (usable as blockers): 55
+[OFAC SDN] person edges after (edges / persons): 19 / 19
+[OFAC SDN] confirmed by DOB month/year (kept, now dob_match): 13
+[OFAC SDN] of which strong-name: 10
+[OFAC SDN] kept as name_only (no usable list DOB): 2
+[OFAC SDN] dropped (list DOBs exclude the PSC birth month/year): 95
+[OFAC SDN] of which strong-name: 45
+[OFAC SDN] new dob_match edges found by vector SEARCH: 4
+[OFAC SDN] dob_match edges after, total (edges / persons): 15 / 15
+[UK list] person leads before (edges / persons): 46 / 46
+[UK list] person leads before, strong-name rule (usable as blockers): 16
+[UK list] person edges after (edges / persons): 12 / 12
+[UK list] confirmed by DOB month/year (kept, now dob_match): 4
+[UK list] of which strong-name: 3
+[UK list] kept as name_only (no usable list DOB): 2
+[UK list] dropped (list DOBs exclude the PSC birth month/year): 40
+[UK list] of which strong-name: 11
+[UK list] new dob_match edges found by vector SEARCH: 6
+[UK list] dob_match edges after, total (edges / persons): 9 / 9
+hand-check: seed 887, 20 of 24 dob_match edges, set evals/person_match_set.csv sha256 b687d66b1180ada4d61c334a45610ae04bf66ba94ef59e0e4918427e5e55d51a
+hand-check name agrees: 19
+hand-check DOB month and year agree with the list text: 20
+hand-check match to review: 19
+  OFAC SDN 27472 LI, Yi [DOB 23 Feb 1975] <- Mr Yi Li 2/1975 (name-only, same name, month and year agree)
+  OFAC SDN 35061 BERNOVA, Evgeniya Vladimirovna [DOB 26 Mar 1974] <- Mrs Evgeniya Bernova 3/1974 (name-vector+dob, same name, month and year agree)
+  OFAC SDN 35283 USMANOV, Alisher Burhanovich [DOB 09 Sep 1953] <- Mr Alisher Burkhanovich Usmanov 9/1953 (name-only, same name, month and year agree)
+  OFAC SDN 37500 MORDASHOVA, Marina Aleksandrovna [DOB 17 May 1979] <- Mrs Marina Aleksandrovna Mordashova 5/1979 (name-only, same name, month and year agree)
+  OFAC SDN 42735 SCHMUCKI, Anselm Oskar [DOB 21 Nov 1969] <- Anselm Oskar Schmucki 11/1969 (name-only, same name, month and year agree)
+  OFAC SDN 52181 VIKTOROV, Maksim Valeryevich [DOB 22 Jun 1972] <- Mr Maxim Viktorov 6/1972 (name-only, partial name: VIKTOROV, month and year agree)
+  OFAC SDN 53942 JURAIDINI SILVA, Oscar Guillermo [DOB 01 Sep 1984] <- Mr Oscar Guillermo Juraidini Silva 9/1984 (name-only, same name, month and year agree)
+  OFAC SDN 54401 SAID, Salim Ahmed [DOB 04 Dec 1977] <- Mr Salim Ahmed Said 12/1977 (name-only, same name, month and year agree)
+  OFAC SDN 54898 DEMASURE, Yves Leon Agnes [DOB 11 Sep 1975] <- Mr Yves Demasure 9/1975 (name-only, same name, month and year agree)
+  OFAC SDN 55956 ZHU, Zhongbiao [DOB 23 Dec 1981] <- Mr Zhongbiao Zhu 12/1981 (name-only, same name, month and year agree)
+  OFAC SDN 56373 FALLON, John Anthony [DOB 13 Jun 1962] <- Mr John Anthony Fallon 6/1962 (name-only, same name, month and year agree)
+  OFAC SDN 57850 KONG, Ka On [DOB 03 Jun 1983] <- Mr Ka On Kong 6/1983 (name-only, same name, month and year agree)
+  OFAC SDN 58522 MAHRAN, Ibrahim Ali Mohamed Mohamed [DOB 01 Mar 1986] <- Mr Ibrahim Ali Mohamed Mohamed Mahran 3/1986 (name-only, same name, month and year agree)
+  UK list GHR0167 Zhongbiao Zhu [23/12/1981] <- Mr Zhongbiao Zhu 12/1981 (name-only, same name, month and year agree)
+  UK list RUS0266 Alisher Burkhanovich USMANOV [09/09/1953] <- Mr Alisher Burkhanovich Usmanov 9/1953 (name-only, same name, month and year agree)
+  UK list RUS0269 Oleg Vladimirovich DERIPASKA [02/01/1968] <- Mr Oleg Deripaska 1/1968 (name-only, same name, month and year agree)
+  UK list RUS0270 Roman Arkadyevich ABRAMOVICH [24/10/1966] <- Mr Roman Abramovich 10/1966 (name-only, same name, month and year agree)
+  UK list RUS1964 Anselm Oskar SCHMUCKI [21/11/1969] <- Anselm Oskar Schmucki 11/1969 (name-only, same name, month and year agree)
+  UK list RUS2001 Marina Aleksandrovna Mordashova [17/05/1979] <- Mrs Marina Aleksandrovna Mordashova 5/1979 (name-only, same name, month and year agree)
+  UK list RUS2404 Igor Vladimirovich KIM [12/01/1966] <- Mr Igor Vladimirovich Kim 1/1966 (name-only, same name, month and year agree)

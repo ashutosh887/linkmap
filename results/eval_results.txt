@@ -38,6 +38,6 @@ Confirmed only through 2+ hops: 158 (31.6%)
 Computed owners at eff_lo >= 25 across all memos: 371
 Undeclared extra owners: 15 (4.04% of computed confirmed owners; 14 memos, 2.8%)
 Held-out edge present in any returned chain (must be 0): 0
-Time per memo, four statements (ms): median 0.6, p95 1.7
-Time of effective_ownership alone (ms): median 0.2, p95 0.9
-.rl size: 86577152 bytes (86.6 MB)
+Time per memo, four statements (ms): median 0.5, p95 0.9
+Time of effective_ownership alone (ms): median 0.2, p95 0.3
+.rl size: 92684288 bytes (92.7 MB)

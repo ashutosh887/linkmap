@@ -9,18 +9,21 @@ ROOT = Path(__file__).resolve().parent.parent
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 
 OWN_FIELDS = "r.shares_lo, r.shares_hi, r.voting_lo, r.voting_hi, r.appoints, r.influence, r.notified_on"
-LISTED_FIELDS = "r.method, r.normalised_name, r.confidence, r.candidates, r.alias_only, r.exact_id"
+LISTED_FIELDS = "r.method, r.normalised_name, r.confidence, r.candidates, r.alias_only, r.exact_id, r.match_strength"
+OWNED_FIELDS = OWN_FIELDS + ", r.ceased_on"
 
 EXPORTS = {
     "companies": "MATCH (c:Company) RETURN c.number, c.name, c.external, c.status",
     "persons": "MATCH (p:Person) RETURN p.key, p.name, p.birth_year, p.birth_month",
     "sanctioned": "MATCH (s:Sanctioned) RETURN s.sdn_id, s.name, s.type, s.programs",
-    "ukdesignated": "MATCH (u:UKDesignated) RETURN u.id, u.uk_id, u.name, u.type, u.regime, u.designation_source, u.sanctions_imposed",
+    "ukdesignated": "MATCH (u:UKDesignated) RETURN u.id, u.uk_id, u.name, u.type, u.regime, u.designation_source, u.sanctions_imposed, u.designated_on",
     "flags": "MATCH (f:Flag) RETURN f.id, f.type, f.category, f.description",
     "owns_company": f"MATCH (a:Company)-[r:OWNS]->(b:Company) RETURN a.number, b.number, {OWN_FIELDS}",
     "owns_person": f"MATCH (a:Person)-[r:OWNS]->(b:Company) RETURN a.key, b.number, {OWN_FIELDS}",
     "controls_company": f"MATCH (a:Company)-[r:CONTROLS]->(b:Company) RETURN a.number, b.number, {OWN_FIELDS}",
     "controls_person": f"MATCH (a:Person)-[r:CONTROLS]->(b:Company) RETURN a.key, b.number, {OWN_FIELDS}",
+    "owned_company": f"MATCH (a:Company)-[r:OWNED]->(b:Company) RETURN a.number, b.number, {OWNED_FIELDS}",
+    "owned_person": f"MATCH (a:Person)-[r:OWNED]->(b:Company) RETURN a.key, b.number, {OWNED_FIELDS}",
     "listed_company": f"MATCH (a:Company)-[r:LISTED_AS]->(s:Sanctioned) RETURN a.number, s.sdn_id, {LISTED_FIELDS}",
     "listed_person": f"MATCH (a:Person)-[r:LISTED_AS]->(s:Sanctioned) RETURN a.key, s.sdn_id, {LISTED_FIELDS}",
     "uk_listed_company": f"MATCH (a:Company)-[r:UK_LISTED_AS]->(u:UKDesignated) RETURN a.number, u.id, {LISTED_FIELDS}",

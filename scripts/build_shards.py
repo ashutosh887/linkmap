@@ -21,6 +21,7 @@ NAME_CHUNK = 8000
 NODE_TABLES = ("companies", "persons", "sanctioned", "ukdesignated", "flags")
 OWN_TABLES = ("owns_company", "owns_person")
 CONTROL_TABLES = ("controls_company", "controls_person")
+OWNED_TABLES = ("owned_company", "owned_person")
 LISTING_TABLES = {
     "listed_company": ("companies", "sanctioned"), "listed_person": ("persons", "sanctioned"),
     "uk_listed_company": ("companies", "ukdesignated"), "uk_listed_person": ("persons", "ukdesignated"),
@@ -60,15 +61,19 @@ def load():
     for table in LISTING_TABLES:
         for position, row in enumerate(tables[table]):
             listings[(LISTING_TABLES[table][0], row[0])].append((table, position))
+    previous = defaultdict(list)
+    for table in OWNED_TABLES:
+        for position, row in enumerate(tables[table]):
+            previous[row[1]].append((table, position))
     flags = defaultdict(list)
     for position, row in enumerate(tables["has_flag"]):
         flags[row[0]].append(position)
-    return tables, index, incoming, controls, listings, flags
+    return tables, index, incoming, controls, listings, flags, previous
 
 
-def build_shard(members, tables, index, incoming, controls, listings, flags):
+def build_shard(members, tables, index, incoming, controls, listings, flags, previous):
     nodes = {name: set() for name in NODE_TABLES}
-    rows = {name: set() for name in list(OWN_TABLES) + list(CONTROL_TABLES) + list(LISTING_TABLES) + ["has_flag"]}
+    rows = {name: set() for name in list(OWN_TABLES) + list(CONTROL_TABLES) + list(OWNED_TABLES) + list(LISTING_TABLES) + ["has_flag"]}
     nodes["companies"].update(members)
     for member in members:
         seen = {member}
@@ -89,6 +94,10 @@ def build_shard(members, tables, index, incoming, controls, listings, flags):
             frontier = following
             if not frontier:
                 break
+        for target in seen:
+            for table, position in previous.get(target, ()):
+                rows[table].add(position)
+                nodes["companies" if table == "owned_company" else "persons"].add(tables[table][position][0])
         for table, position in controls.get(member, ()):
             rows[table].add(position)
             nodes["companies" if table == "controls_company" else "persons"].add(tables[table][position][0])
@@ -141,7 +150,7 @@ def build_names(tables, incoming, out_dir):
 
 
 def build(out_dir, names, shard_companies):
-    tables, index, incoming, controls, listings, flags = load()
+    tables, index, incoming, controls, listings, flags, previous = load()
     ordered = sorted(index["companies"])
     target = out_dir / "shards"
     if target.exists():
@@ -149,7 +158,7 @@ def build(out_dir, names, shard_companies):
     sizes = []
     starts = []
     for position, members in enumerate(chunked(ordered, shard_companies)):
-        payload = build_shard(members, tables, index, incoming, controls, listings, flags)
+        payload = build_shard(members, tables, index, incoming, controls, listings, flags, previous)
         sizes.append((write_gzip(target / f"{position:04d}.json.gz", payload), len(members)))
         starts.append(members[0])
     witness_total = sum(len(tables[name]) for name in OWN_TABLES + CONTROL_TABLES)

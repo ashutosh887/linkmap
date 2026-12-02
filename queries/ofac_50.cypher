@@ -10,6 +10,7 @@ WITH target, blocker, path,
 WITH target, blocker, count(path) AS chains, sum(path_lo) * 100 AS lo_pct, sum(path_hi) * 100 AS hi_pct,
      collect([n IN nodes(path) | coalesce(n.name, n.number)]) AS paths
 WITH target, collect({name: blocker.name, kind: labels(blocker)[0], exact_id: EXISTS { MATCH (blocker)-[x:LISTED_AS]->(:Sanctioned) WHERE coalesce(x.exact_id, false) },
+              dob_match: EXISTS { MATCH (blocker)-[x:LISTED_AS]->(:Sanctioned) WHERE x.match_strength = 'dob_match' },
                       chains: chains, lo_pct: lo_pct, hi_pct: hi_pct, paths: paths}) AS blockers,
      sum(lo_pct) AS total_lo, sum(hi_pct) AS total_hi
 WITH target, blockers, CASE WHEN total_lo > 100 THEN 100.0 ELSE total_lo END AS lo_pct,

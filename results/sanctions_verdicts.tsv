@@ -2,152 +2,53 @@ number	name	ofac_verdict	ofac_lo_pct	ofac_hi_pct	ofac_paths	uk_verdict	uk_contro
 01295372	SELVIC SHIPPING SERVICES LIMITED	not blocked				owned or controlled	voting rights over 50%	M9 LOGISTICS LIMITED > SELVIC SHIPPING SERVICES LIMITED
 01517853	KALA LIMITED	blocked	75.00	100.00	National Iranian Oil Company > KALA LIMITED	not owned or controlled		
 01573317	KALA PENSION TRUST LIMITED	blocked	75.00	100.00	KALA LIMITED > KALA PENSION TRUST LIMITED	not owned or controlled		
-01580862	GLOBAL FOODS LIMITED	blocked	50.00	75.00	Muhammad Iqbal > GLOBAL FOODS LIMITED	not owned or controlled		
 01689568	WARBRICK PROPERTY COMPANY LIMITED	blocked	75.00	100.00	DGD INVESTMENTS LIMITED > WARBRICK PROPERTY COMPANY LIMITED	not owned or controlled		
-02102884	ASTON CHEMISTS LIMITED	blocked	56.25	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED	owned or controlled		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED
-02141631	HEATHFIELD HOUSE NURSING HOMES LIMITED	not blocked				owned or controlled		Mr Rajesh Kumar Gupta > FORD HOUSE CARE HOME LIMITED > HEATHFIELD HOUSE NURSING HOMES LIMITED
 02824078	THE WILLETT HOTEL LIMITED	blocked	75.00	100.00	Mr Salim Ahmed Said > THE WILLETT HOTEL LIMITED	not owned or controlled		
 02831201	SELVIC HANDLING & WAREHOUSING LIMITED	not blocked				owned or controlled		M9 LOGISTICS LIMITED > SELVIC HANDLING & WAREHOUSING LIMITED
-02834837		possibly blocked	42.19	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > 02834837	possibly owned		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > 02834837
 02873779	ROBINBEST LIMITED	blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > ROBINBEST LIMITED	not owned or controlled		
-02950822	A. P. A. LIMITED	possibly blocked	32.81	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > A. P. A. LIMITED | Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > A. P. A. LIMITED	possibly owned		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > A. P. A. LIMITED | Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > A. P. A. LIMITED
 03356589		blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > 03356589	not owned or controlled		
 03466083		blocked	75.00	100.00	M.C.S. International, S.A. > 03466083	not owned or controlled		
 03690496	BUOYANT UPHOLSTERY LIMITED	blocked	75.00	100.00	BUOYANT HOLDINGS LIMITED > BUOYANT UPHOLSTERY LIMITED	not owned or controlled		
 03818292		blocked	75.00	100.00	Nord Gold Plc > 03818292	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 03818292 | Nord Gold Plc > 03818292
 04076734	KINGSTON LEASING LIMITED	blocked	75.00	100.00	KINGSTON HOLDING LIMITED > KINGSTON LEASING LIMITED	not owned or controlled		
-04186057	BEICON GROUP LIMITED	possibly blocked	25.00	50.00	Mr Faisal Nadeem > BEICON GROUP LIMITED	not owned or controlled		
 04218020	PERSIA INTERNATIONAL BANK PLC	possibly blocked	25.00	50.00	Bank Tejarat > PERSIA INTERNATIONAL BANK PLC	not owned or controlled		
 04735023	CRYSTAL CLOVER LTD	possibly blocked	18.75	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > CRYSTAL CLOVER LTD	not owned or controlled		
-04755234	R Z M CHEMISTS LIMITED	blocked	50.00	75.00	Mr Shahid Mahmood > R Z M CHEMISTS LIMITED	not owned or controlled		
-04913269	MOORLAND PHARMACY LIMITED	possibly blocked	42.19	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > MOORLAND PHARMACY LIMITED	possibly owned		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > MOORLAND PHARMACY LIMITED
 05716547		blocked	75.00	100.00	Nord Gold Plc > 05716547	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 05716547 | Nord Gold Plc > 05716547
 06414048		possibly blocked	18.75	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > 06414048	not owned or controlled		
-06538693	ASTON REAL ESTATES LIMITED	blocked	75.00	100.00	Mr Zafar Iqbal > ASTON REAL ESTATES LIMITED	owned or controlled	voting rights over 50%	Mr Zafar Iqbal > ASTON REAL ESTATES LIMITED
 06562582		blocked	75.00	100.00	Sb Securities Ltd > 06562582	not owned or controlled		
 06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	25.00	50.00	Mr John Anthony Fallon > MADE IN ITALY MOTORCYCLES LIMITED	not owned or controlled		
-07147732	FORD HOUSE CARE HOME LIMITED	not blocked				owned or controlled		Mr Rajesh Kumar Gupta > FORD HOUSE CARE HOME LIMITED
-07187183	CENTRIXE LTD	possibly blocked	18.75	50.00	Mr Faisal Nadeem > BEICON GROUP LIMITED > CENTRIXE LTD	not owned or controlled		
-07387595	32 DENTAL CARE LIMITED	possibly blocked	37.50	75.00	Mr Muhammad Farooq > FAROOQ HOLDINGS LIMITED > 32 DENTAL CARE LIMITED	not owned or controlled		
-07455944	RED LION ENTERPRISE PROPERTIES LIMITED	possibly blocked	25.00	50.00	Mr Abdul Aziz > RED LION ENTERPRISE PROPERTIES LIMITED	not owned or controlled		
 07510124		blocked	75.00	100.00	KINGSTON HOLDING LIMITED > 07510124	not owned or controlled		
-07523060	Crown Family Office Limited	blocked	75.00	100.00	Mr Lei Zhang > Crown Family Office Limited	not owned or controlled		
-07534737	ASTONS HEALTHCARE LTD	blocked	75.00	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD	owned or controlled	voting rights over 50%	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD
-07738010	LAW & COMPLIANCE LTD	blocked	75.00	100.00	Mr Lei Zhang > LAW & COMPLIANCE LTD	not owned or controlled		
 07967035	ST&R LIMITED	blocked	75.00	100.00	JST GROUP LTD > ST&R LIMITED	not owned or controlled		
 08142575		blocked	75.00	100.00	JST GROUP LTD > 08142575	not owned or controlled		
 08311287	EVRAZ NORTH AMERICA PLC	not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC
 08336970		not blocked				owned or controlled		EVRAZ PLC > EVRAZ NORTH AMERICA PLC > 08336970
-08402711	TOWERWELL DEVELOPERS LTD	not blocked				owned or controlled	significant influence or control	
-08483784	ROXBERG LIMITED	possibly blocked	18.75	50.00	Mr Faisal Nadeem > BEICON GROUP LIMITED > ROXBERG LIMITED	not owned or controlled		
-08846757	TMR LTD	blocked	75.00	100.00	Mr Gianluca Tiepolo > TMR LTD	not owned or controlled		
-09149947	City Move Estate Ltd	possibly blocked	25.00	50.00	Mr Mohammad Jahangir Alam > City Move Estate Ltd	not owned or controlled		
-09477959	P. GRIFFIN DEVELOPMENTS & PROPERTIES LIMITED	blocked	75.00	100.00	Mr Peter Griffin > P. GRIFFIN DEVELOPMENTS & PROPERTIES LIMITED	not owned or controlled		
 09728782	SUNTANG INTERNATIONAL LIMITED	possibly blocked	25.00	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED	not owned or controlled		
-09737140	UK INDIA HEALTHCARE COLLABORATION- WORK FORCE LIMITED	possibly blocked	18.75	50.00	Mr Ajay Gupta > UK GLOBAL HEALTHCARE LIMITED > UK INDIA HEALTHCARE COLLABORATION- WORK FORCE LIMITED	not owned or controlled		
-09739454	REJUVASKIN & LASER CLINIC LTD	blocked	50.00	75.00	Mr Shahzad Ahmed > REJUVASKIN & LASER CLINIC LTD	not owned or controlled		
-09743847	Uk India Healthcare Limited	possibly blocked	18.75	50.00	Mr Ajay Gupta > UK GLOBAL HEALTHCARE LIMITED > Uk India Healthcare Limited	not owned or controlled		
-09743950		possibly blocked	14.06	50.00	Mr Ajay Gupta > UK GLOBAL HEALTHCARE LIMITED > Uk India Healthcare Limited > 09743950	not owned or controlled		
-09780437	ENVISION ENERGY UK COE LTD	blocked	50.00	75.00	Lei Zhang > ENVISION ENERGY UK COE LTD	not owned or controlled		
-09800013	UK GLOBAL HEALTHCARE LIMITED	possibly blocked	25.00	50.00	Mr Ajay Gupta > UK GLOBAL HEALTHCARE LIMITED	not owned or controlled		
-09803227	YOUR TRADE UK LTD	blocked	56.25	100.00	Mr Lei Zhang > LAW & COMPLIANCE LTD > YOUR TRADE UK LTD	not owned or controlled		
-09856052		possibly blocked	18.75	50.00	Mr Lei Zhang > Crown Family Office Limited > 09856052	not owned or controlled		
 09979110	LIFE QUOTE DIRECT LIMITED	blocked	75.00	100.00	JST GROUP LTD > LIFE QUOTE DIRECT LIMITED	not owned or controlled		
 10300733	DAVID NAVIN HOLDINGS LIMITED	blocked	75.00	100.00	DGD INVESTMENTS LIMITED > DAVID NAVIN HOLDINGS LIMITED	not owned or controlled		
 10430636		blocked	75.00	100.00	Nord Gold Plc > 10430636	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 10430636 | Nord Gold Plc > 10430636
-10475562	Keystones Innovation Capital Ltd.	blocked	75.00	100.00	Mr Lei Zhang > Keystones Innovation Capital Ltd.	not owned or controlled		
-10607057	GUPTA HOLDINGS LTD	blocked	50.00	75.00	Dr Rajesh Gupta > GUPTA HOLDINGS LTD	not owned or controlled		
 10695706	POLYUS FINANCE PLC	possibly blocked	25.00	50.00	"Joint Stock Company ""Polyus Krasnoyarsk"" > POLYUS FINANCE PLC"	not owned or controlled		
-10718065	Manhurley Limited	blocked	75.00	100.00	Mr Sudhir Kumar > Manhurley Limited	not owned or controlled		
-10767706	GUPTA INVESTMENTS LTD	possibly blocked	37.50	75.00	Dr Rajesh Gupta > GUPTA HOLDINGS LTD > GUPTA INVESTMENTS LTD	not owned or controlled		
-10831574	PINE MANOR ESTATES LIMITED	possibly blocked	25.00	50.00	Mr Omar Hussain > PINE MANOR ESTATES LIMITED	not owned or controlled		
-10904139	AESC UK PLANT 1 LIMITED	blocked	56.25	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD > AESC UK PLANT 1 LIMITED	not owned or controlled		
-10989189	BC WHINCUP LTD.	blocked	75.00	100.00	Mr Muhammad Farooq > BC WHINCUP LTD.	not owned or controlled		
-11037327	HAND MADE BRAIN LTD	possibly blocked	25.00	50.00	Ms Wei Zhang > HAND MADE BRAIN LTD	not owned or controlled		
-11316157	ELM PROPERTY HOLDINGS LTD	possibly blocked	25.00	50.00	Ms Yu Zhang > ELM PROPERTY HOLDINGS LTD	not owned or controlled		
 11357330	IREVIEW LTD	blocked	75.00	100.00	JST GROUP LTD > IREVIEW LTD	not owned or controlled		
-11371362		blocked	56.25	100.00	Mr Lei Zhang > Keystones Innovation Capital Ltd. > 11371362	not owned or controlled		
-11381768	FAROOQ HOLDINGS LIMITED	blocked	50.00	75.00	Mr Muhammad Farooq > FAROOQ HOLDINGS LIMITED	not owned or controlled		
-11540467	NANYUE INVESTMENTS LTD	possibly blocked	25.00	50.00	Ms Na Li > NANYUE INVESTMENTS LTD	not owned or controlled		
 11581765	GROWTH TRADING PROPERTIES LIMITED	blocked	75.00	100.00	GROWTH TRADING LTD > GROWTH TRADING PROPERTIES LIMITED	not owned or controlled		
 11608958	RIBBLE VALLEY ACCOUNTANTS LTD	blocked	75.00	100.00	KB INVESTMENTS LTD > RIBBLE VALLEY ACCOUNTANTS LTD	not owned or controlled		
-11612897	GD PLANT HIRE LTD	possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > GD PLANT HIRE LTD	not owned or controlled		
-11630313	AESC DYNAMICS INVESTMENT LTD	blocked	75.00	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD	not owned or controlled		
 11648866	SANOVO LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SANOVO LTD	not owned or controlled		
-11683803	Atelier Homes Limited	possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > Atelier Homes Limited	not owned or controlled		
 12116526	SAMARIA DEVELOPMENTS LIMITED	possibly blocked	25.00	50.00	SAMARIA HOLDINGS LIMITED > SAMARIA DEVELOPMENTS LIMITED	not owned or controlled		
-12121413	ICARS BURTON UPON TRENT LIMITED	possibly blocked	25.00	50.00	Mr Mohammed Qasim > ICARS BURTON UPON TRENT LIMITED	not owned or controlled		
 12122640	TERRA COTTA WARRIORS ISLE OF DOGS LTD	blocked	75.00	100.00	Mr Ka On Kong > TERRA COTTA WARRIORS ISLE OF DOGS LTD	not owned or controlled		
 12170407	LMJ TRADING LTD	possibly blocked	25.00	50.00	Mr John Anthony Fallon > LMJ TRADING LTD	not owned or controlled		
-12253513	S&I Retail Limited	blocked	75.00	100.00	Mr Shahzad Ahmed > S&I Retail Limited	not owned or controlled		
-12274053		possibly blocked	18.75	50.00	Mr Shahzad Ahmed > S&I Retail Limited > 12274053	not owned or controlled		
-12325802	RED LION BICKER LIMITED	possibly blocked	25.00	50.00	Mr Abdul Aziz > RED LION BICKER LIMITED	not owned or controlled		
-12385542	LEENA TRADING CO., LIMITED	blocked	75.00	100.00	Ms Na Li > LEENA TRADING CO., LIMITED	not owned or controlled		
-12452011	ICARS HOLDINGS LTD	possibly blocked	18.75	50.00	Mr Mohammed Qasim > ICARS BURTON UPON TRENT LIMITED > ICARS HOLDINGS LTD	not owned or controlled		
-12512457	ELITE PROPERTY DEVELOPMENTS (MCR) LIMITED	possibly blocked	25.00	50.00	Mr Tariq Aziz > ELITE PROPERTY DEVELOPMENTS (MCR) LIMITED	owned or controlled	right to appoint or remove directors	Mr Tariq Aziz > ELITE PROPERTY DEVELOPMENTS (MCR) LIMITED
-12529298	WESTERN RUBY ENTERTAINMENT LTD	blocked	56.25	100.00	Hui Li > DING GLORY LTD > WESTERN RUBY ENTERTAINMENT LTD	not owned or controlled		
-12600412	GLOVE SUPPLY LIMITED	possibly blocked	42.19	100.00	Mr Omar Hussain > INTUITIVE ASSET HOLDINGS LIMITED > BARYON HOLDINGS LIMITED > GLOVE SUPPLY LIMITED	not owned or controlled		
 12640220	PERKINS ESTATE AGENTS LIMITED	not blocked				owned or controlled	significant influence or control	
-12700311	TOWER VIEW DEVELOPMENTS MANAGEMENT COMPANY LIMITED	blocked	56.25	100.00	Mr Zafar Iqbal > ASTON REAL ESTATES LIMITED > TOWER VIEW DEVELOPMENTS MANAGEMENT COMPANY LIMITED	owned or controlled		Mr Zafar Iqbal > ASTON REAL ESTATES LIMITED > TOWER VIEW DEVELOPMENTS MANAGEMENT COMPANY LIMITED
-12749489	LONGFLOW HOLDINGS LTD	possibly blocked	25.00	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD	not owned or controlled		
 12783886		blocked	75.00	100.00	Golden Wings Aviation Llc > 12783886	not owned or controlled		
 12838116	FORTIFIX LIMITED	blocked	75.00	100.00	JST GROUP LTD > FORTIFIX LIMITED	not owned or controlled		
-12839532	RED LION BICKER TWO LTD	possibly blocked	25.00	50.00	Mr Abdul Aziz > RED LION BICKER TWO LTD	not owned or controlled		
-12876336	TOUGH GLOVE LIMITED	possibly blocked	42.19	100.00	Mr Omar Hussain > INTUITIVE ASSET HOLDINGS LIMITED > BARYON HOLDINGS LIMITED > TOUGH GLOVE LIMITED	not owned or controlled		
-13009877		possibly blocked	42.19	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > 13009877	possibly owned		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > 13009877
-13016145	GD WOODMAN LTD	possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > GD WOODMAN LTD	not owned or controlled		
 13034694	FF UK PROPERTY LTD	blocked	75.00	100.00	Atlas Holding Gmbh > FF UK PROPERTY LTD	not owned or controlled		
-13055083		possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > 13055083	not owned or controlled		
-13107002	RAVENCLAW LIMITED	blocked	56.25	100.00	Mr Muhammad Iqbal > SECTOR ONE LIMITED > RAVENCLAW LIMITED	not owned or controlled		
 13114202	SHUQUN LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SHUQUN LTD	not owned or controlled		
-13155372	T&M LIVERPOOL LIMITED	possibly blocked	25.00	50.00	Mr Mohsin Raza > T&M LIVERPOOL LIMITED	not owned or controlled		
-13162565	GD HEATHERLEA LIMITED	possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > GD HEATHERLEA LIMITED	not owned or controlled		
-13216242	GLOBAL PANTRY LIMITED	possibly blocked	37.50	75.00	Muhammad Iqbal > GLOBAL FOODS LIMITED > GLOBAL PANTRY LIMITED	not owned or controlled		
-13231875	RED LION WIDE BARGATE LIMITED	possibly blocked	25.00	50.00	Mr Abdul Aziz > RED LION WIDE BARGATE LIMITED	not owned or controlled		
-13255440	RED LION BUTTERWICK PROPERTIES LIMITED	possibly blocked	25.00	50.00	Mr Abdul Aziz > RED LION BUTTERWICK PROPERTIES LIMITED	not owned or controlled		
-13270577	SECTOR ONE LIMITED	blocked	75.00	100.00	Mr Muhammad Iqbal > SECTOR ONE LIMITED	not owned or controlled		
 13287342	Nord Gold Plc	blocked	50.00	75.00	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc	owned or controlled		Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc
-13332939	AUGUSTA PROPERTY GROUP LIMITED	blocked	75.00	100.00	Mr Ranveer Singh > AUGUSTA PROPERTY GROUP LIMITED	not owned or controlled		
-13337320	CHIPPER LANE LIMITED	blocked	56.25	100.00	Mr Ranveer Singh > CHIPPER LANE HOLDINGS LTD > CHIPPER LANE LIMITED	not owned or controlled		
 13337949	HENG YU ZHU GROUP CO LTD	blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD	owned or controlled	voting rights over 50%	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD
-13380800	DIGITAL ART FOUNDATION	not blocked				owned or controlled	significant influence or control	
-13415503	STRATEGIC CHILDCARE LTD	blocked	75.00	100.00	Mr Zafar Iqbal > STRATEGIC CHILDCARE LTD	owned or controlled		Mr Zafar Iqbal > STRATEGIC CHILDCARE LTD
-13447799	AYTON LIMITED	possibly blocked	42.19	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > AYTON LIMITED	possibly owned		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > AYTON LIMITED
-13460486	BARYON HOLDINGS LIMITED	blocked	56.25	100.00	Mr Omar Hussain > INTUITIVE ASSET HOLDINGS LIMITED > BARYON HOLDINGS LIMITED	not owned or controlled		
-13460542	INTUITIVE ASSET HOLDINGS LIMITED	blocked	75.00	100.00	Mr Omar Hussain > INTUITIVE ASSET HOLDINGS LIMITED	not owned or controlled		
-13528018		possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > 13528018	not owned or controlled		
 13636430		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430
 13645992	ZHONG YUN LTD	blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD
 13648003		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003
 13749638		possibly blocked	25.00	50.00	ARCH CONSULTING LIMITED > 13749638	not owned or controlled		
 13788264		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264
-13858569	Aa Overture Limited	blocked	75.00	100.00	Mr Abdul Aziz > Aa Overture Limited	not owned or controlled		
-13920301		possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > 13920301	not owned or controlled		
-13942742	ZAFAR IQBAL HOLDINGS LTD	blocked	75.00	100.00	Mr Zafar Iqbal > ZAFAR IQBAL HOLDINGS LTD	owned or controlled	right to appoint or remove directors	Mr Zafar Iqbal > ZAFAR IQBAL HOLDINGS LTD
-14145183	ELVERSON VENTURES LTD	possibly blocked	18.75	50.00	Ms Yu Zhang > ELM PROPERTY HOLDINGS LTD > ELVERSON VENTURES LTD	not owned or controlled		
-14178434	LQHCONSTRUCTION LTD	blocked	75.00	100.00	Mr Qing Lin > LQHCONSTRUCTION LTD	not owned or controlled		
-14186908	ENVISION ENERGY INTERNATIONAL UK LIMITED	possibly blocked	37.50	75.00	Lei Zhang > ENVISION ENERGY UK COE LTD > ENVISION ENERGY INTERNATIONAL UK LIMITED	not owned or controlled		
-14229124	AESC ATLANTIC HOLDING LIMITED	blocked	56.25	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD > AESC ATLANTIC HOLDING LIMITED	not owned or controlled		
 14278434	MINGMEN LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > MINGMEN LONDON LTD	not owned or controlled		
-14284879	AESC UK PLANT 2 LIMITED	possibly blocked	31.64	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD > AESC ATLANTIC HOLDING LIMITED > AESC UK PLANT 2 HOLDING LIMITED > AESC UK PLANT 2 LIMITED	not owned or controlled		
-14400610		possibly blocked	14.06	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > GD HEATHERLEA LIMITED > 14400610	not owned or controlled		
-14437704	STUDIO GLOVE LIMITED	possibly blocked	42.19	100.00	Mr Omar Hussain > INTUITIVE ASSET HOLDINGS LIMITED > BARYON HOLDINGS LIMITED > STUDIO GLOVE LIMITED	not owned or controlled		
-14439465	CORNBROOK HOUSE LIMITED	possibly blocked	18.75	50.00	Mr Tariq Aziz > ELITE PROPERTY DEVELOPMENTS (MCR) LIMITED > CORNBROOK HOUSE LIMITED	not owned or controlled		
-14508568	ELM PROPERTY TRADING LTD	possibly blocked	18.75	50.00	Ms Yu Zhang > ELM PROPERTY HOLDINGS LTD > ELM PROPERTY TRADING LTD	not owned or controlled		
-14518997		possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > 14518997	not owned or controlled		
-14519239		possibly blocked	18.75	50.00	Ms Na Li > LONGFLOW HOLDINGS LTD > 14519239	not owned or controlled		
 14575184	EAST LINK LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > EAST LINK LONDON LTD	not owned or controlled		
-14625725	RED LION BICKER INVESTMENTS LIMITED	possibly blocked	18.75	50.00	Mr Abdul Aziz > RED LION BICKER LIMITED > RED LION BICKER INVESTMENTS LIMITED	not owned or controlled		
-14730199	AAGRAH SALTAIRE LIMITED	blocked	56.25	100.00	Mr Zafar Iqbal > ZAFAR IQBAL HOLDINGS LTD > AAGRAH SALTAIRE LIMITED	owned or controlled		Mr Zafar Iqbal > ZAFAR IQBAL HOLDINGS LTD > AAGRAH SALTAIRE LIMITED
 14752579	CHASCA LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHASCA LONDON LIMITED	not owned or controlled		
-14831396	AESC UK HOLDING LIMITED	possibly blocked	42.19	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD > AESC ATLANTIC HOLDING LIMITED > AESC UK HOLDING LIMITED	not owned or controlled		
-14980778	ELM PROPERTY ESTATES LTD	possibly blocked	18.75	50.00	Ms Yu Zhang > ELM PROPERTY HOLDINGS LTD > ELM PROPERTY ESTATES LTD	not owned or controlled		
-14994546	MAYFAIR EQUITY INVESTMENTS LTD	not blocked				owned or controlled		Mr Mohammed Bilal > THE MAYFAIR INVESTMENTS GROUP LIMITED > MAYFAIR EQUITY INVESTMENTS LTD
-15124125	DING GLORY LTD	blocked	75.00	100.00	Hui Li > DING GLORY LTD	not owned or controlled		
-15129035	AESC APOLLO HOLDING LIMITED	possibly blocked	42.19	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD > AESC ATLANTIC HOLDING LIMITED > AESC APOLLO HOLDING LIMITED	not owned or controlled		
-15145735	AMELIORATE CONSULTING LIMITED	blocked	75.00	100.00	Mr Ayman Ibrahim > AMELIORATE CONSULTING LIMITED	not owned or controlled		
-15192844	THE MAYFAIR INVESTMENTS GROUP LIMITED	not blocked				owned or controlled	voting rights over 50%	Mr Mohammed Bilal > THE MAYFAIR INVESTMENTS GROUP LIMITED
-15208217	LMJ DEVELOPMENTS LTD	possibly blocked	18.75	50.00	Mr Qing Lin > LQHCONSTRUCTION LTD > LMJ DEVELOPMENTS LTD	not owned or controlled		
 15217074	LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	blocked	75.00	100.00	Mr Ka On Kong > LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	not owned or controlled		
 15343690		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15343690	not owned or controlled		
 15346359		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15346359	not owned or controlled		
@@ -155,34 +56,10 @@ number	name	ofac_verdict	ofac_lo_pct	ofac_hi_pct	ofac_paths	uk_verdict	uk_contro
 15348896		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15348896	not owned or controlled		
 15350299	TACOSMASH BIRMINGHAM LTD	possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > TACOSMASH BIRMINGHAM LTD	not owned or controlled		
 15350342		possibly blocked	25.00	50.00	PRINCE GROUP HOLDINGS LTD > 15350342	not owned or controlled		
-15396324		blocked	56.25	100.00	Mr Zafar Iqbal > STRATEGIC CHILDCARE LTD > 15396324	owned or controlled		Mr Zafar Iqbal > STRATEGIC CHILDCARE LTD > 15396324
-15429949	9 TECHNOLOGY GROUP LTD	blocked	75.00	100.00	Mr Muhammad Ibrahim > 9 TECHNOLOGY GROUP LTD	owned or controlled	right to appoint or remove directors	Mr Muhammad Ibrahim > 9 TECHNOLOGY GROUP LTD
-15442851	NEXUS CONSULTANCY SOLUTIONS LTD	possibly blocked	18.75	50.00	Mr Ayman Ibrahim > AMELIORATE CONSULTING LIMITED > NEXUS CONSULTANCY SOLUTIONS LTD	not owned or controlled		
-15484135	AESC UK PLANT 2 HOLDING LIMITED	possibly blocked	42.19	100.00	Lei Zhang > AESC DYNAMICS INVESTMENT LTD > AESC ATLANTIC HOLDING LIMITED > AESC UK PLANT 2 HOLDING LIMITED	not owned or controlled		
-15634799	AZIZ & BEGUM PROPERTIES LIMITED	possibly blocked	25.00	50.00	Mr Abdul Aziz > AZIZ & BEGUM PROPERTIES LIMITED	not owned or controlled		
-15641567		possibly blocked	18.75	50.00	Mr Mohsin Raza > T&M LIVERPOOL LIMITED > 15641567	not owned or controlled		
 15797443	THAAM LIMITED	blocked	50.00	75.00	LEISURE FOCUS LIMITED > THAAM LIMITED	not owned or controlled		
 15817972	CHARCO CHARCO HOLBORN LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHARCO CHARCO HOLBORN LIMITED	not owned or controlled		
 15928462	CUCUMBER SWEET WAVES LTD	blocked	75.00	100.00	Mr Oscar Guillermo Juraidini Silva > CUCUMBER SWEET WAVES LTD	not owned or controlled		
-16123529	LION WHARF HOLDINGS LIMITED	possibly blocked	25.00	50.00	Mr Abid Ali Khan > LION WHARF HOLDINGS LIMITED	not owned or controlled		
-16153385		possibly blocked	18.75	50.00	Mr Muhammad Ibrahim > 9 TECHNOLOGY GROUP LTD > 16153385	not owned or controlled		
 16170485	RENOVA GAS (NW) LTD	blocked	75.00	100.00	RENOVA GROUP LTD > RENOVA GAS (NW) LTD	not owned or controlled		
 16257639	RENOVA ELECTRICAL LTD	blocked	75.00	100.00	RENOVA GROUP LTD > RENOVA ELECTRICAL LTD	not owned or controlled		
-16383181		possibly blocked	24.61	100.00	Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > A. P. A. LIMITED > 16383181 | Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > A. P. A. LIMITED > 16383181	possibly owned		Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > A. P. A. LIMITED > 16383181 | Mr Zafar Iqbal > ASTONS HEALTHCARE LTD > ASTON CHEMISTS LIMITED > A. P. A. LIMITED > 16383181
-16520336	MANCHESTER BANNERS LIMITED	blocked	56.25	100.00	Mr Abdul Aziz > Aa Overture Limited > MANCHESTER BANNERS LIMITED	not owned or controlled		
-16588101	P. GRIFFIN HOUSES LTD	blocked	56.25	100.00	Mr Peter Griffin > P. GRIFFIN DEVELOPMENTS & PROPERTIES LIMITED > P. GRIFFIN HOUSES LTD	not owned or controlled		
-16659412	BEC ELECTRONIC LTD	blocked	56.25	100.00	Ms Na Li > LEENA TRADING CO., LIMITED > BEC ELECTRONIC LTD	not owned or controlled		
-17010545	RED LION WIDE BARGATE MANAGEMENT LIMITED	possibly blocked	18.75	50.00	Mr Abdul Aziz > RED LION WIDE BARGATE LIMITED > RED LION WIDE BARGATE MANAGEMENT LIMITED	not owned or controlled		
-17182410	226 INVESTMENT LTD	blocked	75.00	100.00	Mr Muhammad Abbas > 226 INVESTMENT LTD	not owned or controlled		
 17259870	3K SMILES LTD	blocked	75.00	100.00	3K GROUP LTD > 3K SMILES LTD	not owned or controlled		
-17283743	GRIFF ENTERPRISES LTD	blocked	75.00	100.00	Mr Peter Griffin > GRIFF ENTERPRISES LTD	not owned or controlled		
-17319428	DUROSE AND GRIFFIN HOLDINGS LTD	possibly blocked	18.75	50.00	Mr Peter Griffin > GRIFF ENTERPRISES LTD > DUROSE AND GRIFFIN HOLDINGS LTD	not owned or controlled		
 17337405	ST&R ELITE LIMITED	blocked	75.00	100.00	JST GROUP LTD > ST&R ELITE LIMITED	not owned or controlled		
-17474480	CRICPRO CENTRE OF EXCELLENCE LTD	possibly blocked	18.75	50.00	Mr Muhammad Abbas > 226 INVESTMENT LTD > CRICPRO CENTRE OF EXCELLENCE LTD	not owned or controlled		
-17479180	CHIPPER LANE HOLDINGS LTD	blocked	75.00	100.00	Mr Ranveer Singh > CHIPPER LANE HOLDINGS LTD	not owned or controlled		
-17491358	RS INVESTMENTS (SOUTHERN) LTD	blocked	56.25	100.00	Mr Ranveer Singh > CHIPPER LANE HOLDINGS LTD > RS INVESTMENTS (SOUTHERN) LTD	not owned or controlled		
-SC691624		possibly blocked	25.00	50.00	Mr Yasir Abbas > SC691624	owned or controlled	right to appoint or remove directors	Mr Yasir Abbas > SC691624
-SC777253		possibly blocked	25.00	50.00	Mr Yasir Abbas > SC777253	owned or controlled	right to appoint or remove directors	Mr Yasir Abbas > SC777253
-SC786557		possibly blocked	25.00	50.00	Mr Yasir Abbas > SC786557	owned or controlled	right to appoint or remove directors	Mr Yasir Abbas > SC786557
-SC826584		possibly blocked	25.00	50.00	Mr Yasir Abbas > SC826584	owned or controlled	right to appoint or remove directors	Mr Yasir Abbas > SC826584
-SL032330	GUPTA FAMILY PARTNERSHIP LP	not blocked				owned or controlled	significant influence or control	

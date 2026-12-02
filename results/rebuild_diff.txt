@@ -1,0 +1,106 @@
+before: data/work/results_before (results/ as of the committed store, 1 Dec)
+after: results (results/ from the rebuilt linkmap.rl)
+every row is read from the named results file by scripts/rebuild_diff.py
+for the person matching, transfers and extension rows, before is the F3 and F4 test-store run (data/work/f3_test.rl, f4_test.rl) or the earlier extension run, because the committed store had neither step
+
+group | number | before | after | changed
+store | store size (bytes) (graph_counts.txt) | 86585344 | 92684288 | CHANGED
+store | nodes Company (graph_counts.txt) | 1011214 | 1011235 | CHANGED
+store | nodes Person (graph_counts.txt) | 327872 | 328129 | CHANGED
+store | nodes ListedName (graph_counts.txt) | n/a (line absent) | 25931 | CHANGED
+store | nodes Sanctioned (graph_counts.txt) | 17717 | 17717 | same
+store | nodes UKDesignated (graph_counts.txt) | 5764 | 5764 | same
+store | nodes Flag (graph_counts.txt) | 26 | 28 | CHANGED
+store | relationships OWNS (graph_counts.txt) | 1028575 | 1028575 | same
+store | relationships OWNED (graph_counts.txt) | n/a (line absent) | 652 | CHANGED
+store | relationships CONTROLS (graph_counts.txt) | 175439 | 175439 | same
+store | relationships HAS_FLAG (graph_counts.txt) | 23594 | 23617 | CHANGED
+store | relationships LISTED_AS (graph_counts.txt) | 226 | 136 | CHANGED
+store | relationships UK_LISTED_AS (graph_counts.txt) | 107 | 74 | CHANGED
+store | chain paths Person-Company-Company (graph_counts.txt) | 465724 | 465724 | same
+exact-id join | OFAC numbers verified in Companies House (sanctions_join_counts.txt) | 46 | 46 | same
+exact-id join | OFAC numbers parsed (sanctions_join_counts.txt) | 91 | 91 | same
+exact-id join | person edges to OFAC list (before DOB step) (sanctions_join_counts.txt) | 110 | 110 | same
+exact-id join | company edges to OFAC list (sanctions_join_counts.txt) | 113 | 113 | same
+flags | HAS_FLAG edges (psc_flags_counts.txt) | 23594 | 23617 | CHANGED
+flags | companies with at least one current flag (psc_flags_counts.txt) | 23420 | 23420 | same
+OFAC 50% rule | company blockers only, confirmed (lo >= 50) (ofac50_counts.txt) | 28 | 28 | same
+OFAC 50% rule | company blockers only, directly listed (ofac50_counts.txt) | 15 | 14 | CHANGED
+OFAC 50% rule | company blockers only, blocked but on no list (ofac50_counts.txt) | 76 | 30 | CHANGED
+OFAC 50% rule | all blockers, confirmed or possible (hi >= 50) (ofac50_counts.txt) | 175 | 59 | CHANGED
+OFAC 50% rule | strongly listed Company nodes (ofac50_counts.txt) | 72 | 72 | same
+OFAC 50% rule | strongly listed Person nodes (ofac50_counts.txt) | 55 | 11 | CHANGED
+hold-out eval | confirmed (eff_lo >= 25) (eval_results.txt) | 158 | 158 | same
+hold-out eval | possible only (eval_results.txt) | 342 | 342 | same
+hold-out eval | band overlaps declared band (eval_results.txt) | 462 | 462 | same
+hold-out eval | missed (eval_results.txt) | 0 | 0 | same
+hold-out eval | undeclared extra owners (eval_results.txt) | 15 | 15 | same
+hold-out eval | frozen set sha256 (eval_results.txt) | f35209dbfc737b37b910b63114784e4cfa60bac7b3dac2b69c5a5898379d5837 | f35209dbfc737b37b910b63114784e4cfa60bac7b3dac2b69c5a5898379d5837 | same
+hold-out eval | median ms for four statements (eval_results.txt) | 0.6, | 0.5, | CHANGED
+usefulness | corporate-only companies (usefulness.txt) | 460100 | 460100 | same
+usefulness | named person, confirmed (usefulness.txt) | 124042 | 124042 | same
+usefulness | confirmed or possible (usefulness.txt) | 239112 | 239112 | same
+memo timing | full memo median ms (8 statements) (memo_timing.txt) | 6.2 | 4.9 | CHANGED
+memo timing | full memo max ms (memo_timing.txt) | 11.9 | 6.9 | CHANGED
+memo timing | ofac_50 median ms (memo_timing.txt) | 3.2 | 2.2 | CHANGED
+memo timing | witness N count ms (once per store) (memo_timing.txt) | 591.2 | 445.9 | CHANGED
+memo timing | witness N edges (memo_timing.txt) | 1204014 | 1204014 | same
+search | 'kentstone properties' search_ms median (search_timing.txt) | 1630 | 1036 | CHANGED
+search | 'selvic shipping' search_ms median (search_timing.txt) | 1514 | 1031 | CHANGED
+search | end to end search plus memo wall ms (search_timing.txt) | 17395 | 12486 | CHANGED
+web shards | shard and name files (shard_stats.txt) | 307 | 307 | same
+web shards | total bytes (shard_stats.txt) | 80997277 | 81013143 | CHANGED
+web shards | companies (shard_stats.txt) | 1011214 | 1011235 | CHANGED
+web shards | largest shard bytes (shard_stats.txt) | 391565 | 391733 | CHANGED
+web parity (local) | random sample identical (web_api_parity_local.txt) | 200/200 | 200/200 | same
+web parity (local) | screened companies identical (web_api_parity_local.txt) | 187/187 | 64/64 | CHANGED
+verdicts [all-blockers] | companies with a verdict, either law (sanctions_verdict_counts.txt) | 187 | 64 | CHANGED
+verdicts [all-blockers] | OFAC blocked (lo >= 50) (sanctions_verdict_counts.txt) | 91 | 44 | CHANGED
+verdicts [all-blockers] | OFAC blocked, UK not (sanctions_verdict_counts.txt) | 73 | 35 | CHANGED
+verdicts [all-blockers] | OFAC blocked and UK owned or controlled (sanctions_verdict_counts.txt) | 18 | 9 | CHANGED
+verdicts [all-blockers] | UK owned or controlled, OFAC not blocked (sanctions_verdict_counts.txt) | 17 | 5 | CHANGED
+verdicts [all-blockers] | UK owned or controlled by one designated person (sanctions_verdict_counts.txt) | 35 | 14 | CHANGED
+verdicts [all-blockers] | OFAC directly listed (sanctions_verdict_counts.txt) | 18 | 17 | CHANGED
+verdicts [company-blockers-only] | companies with a verdict, either law (sanctions_verdict_counts.txt) | 42 | 42 | same
+verdicts [company-blockers-only] | OFAC blocked (lo >= 50) (sanctions_verdict_counts.txt) | 28 | 28 | same
+verdicts [company-blockers-only] | OFAC blocked, UK not (sanctions_verdict_counts.txt) | 25 | 25 | same
+verdicts [company-blockers-only] | OFAC blocked and UK owned or controlled (sanctions_verdict_counts.txt) | 3 | 3 | same
+verdicts [company-blockers-only] | UK owned or controlled, OFAC not blocked (sanctions_verdict_counts.txt) | 4 | 4 | same
+verdicts [company-blockers-only] | UK owned or controlled by one designated person (sanctions_verdict_counts.txt) | 7 | 7 | same
+verdicts [company-blockers-only] | OFAC directly listed (sanctions_verdict_counts.txt) | 4 | 4 | same
+verdicts [company-and-dob-matched-person-blockers] | companies with a verdict, either law (sanctions_verdict_counts.txt) | n/a (line absent) | 63 | CHANGED
+verdicts [company-and-dob-matched-person-blockers] | OFAC blocked (lo >= 50) (sanctions_verdict_counts.txt) | n/a (line absent) | 44 | CHANGED
+verdicts [company-and-dob-matched-person-blockers] | OFAC blocked, UK not (sanctions_verdict_counts.txt) | n/a (line absent) | 35 | CHANGED
+verdicts [company-and-dob-matched-person-blockers] | OFAC blocked and UK owned or controlled (sanctions_verdict_counts.txt) | n/a (line absent) | 9 | CHANGED
+verdicts [company-and-dob-matched-person-blockers] | UK owned or controlled, OFAC not blocked (sanctions_verdict_counts.txt) | n/a (line absent) | 4 | CHANGED
+verdicts [company-and-dob-matched-person-blockers] | UK owned or controlled by one designated person (sanctions_verdict_counts.txt) | n/a (line absent) | 13 | CHANGED
+verdicts [company-and-dob-matched-person-blockers] | OFAC directly listed (sanctions_verdict_counts.txt) | n/a (line absent) | 17 | CHANGED
+person matching | OFAC person edges, dob_match after (person_matching.txt) | 14 / 14 | 15 / 15 | CHANGED
+person matching | UK person edges, dob_match after (person_matching.txt) | 5 / 5 | 9 / 9 | CHANGED
+person matching | hand-check set (person_matching.txt) | seed 887, 19 of 19 dob_match edges, set evals/person_match_set.csv sha256 67df05d651a752dcfa9886494fb32c8e297b2d54b1728bc8817368cee15fbe7a | seed 887, 20 of 24 dob_match edges, set evals/person_match_set.csv sha256 b687d66b1180ada4d61c334a45610ae04bf66ba94ef59e0e4918427e5e55d51a | CHANGED
+transfers | cases at any lag (post_designation_transfers.txt) | 59 | 10 | CHANGED
+transfers | cases within 30 days (post_designation_transfers.txt) | 1 | 1 | same
+transfers | cases within 90 days (post_designation_transfers.txt) | 2 | 2 | same
+transfers | cases within 180 days (post_designation_transfers.txt) | 2 | 2 | same
+transfers | live hand-check (post_designation_transfers.txt) | 10 of 10 | 9 of 9 | CHANGED
+extension | verdict (extension_counts.txt) | MATCH | MISMATCH | CHANGED
+
+rows: 80, changed: 46
+
+README.md headline numbers against the final store (README is not edited; these are the lines that are now stale)
+README number | README | final store (file)
+store size | 86.6 MB (86,577,152 bytes) | 92.7 MB (92,684,288 bytes) (graph_counts.txt)
+OFAC 50% rule, company blockers, confirmed | 28 | 28 (ofac50_counts.txt), same
+sanctions-list lookup finds | 3 of 28 | 3 of 28 (ofac50_counts.txt), same
+hold-out confirmed / possible / missed | 158 (31.6%) / 342 / 0 | 158 / 342 / 0 (eval_results.txt), same; frozen sha f35209db...5837 unchanged
+hold-out band overlap | 462 of 500 | unchanged (eval_results.txt)
+corporate-only companies, person at >= 25% confirmed | 124,042 (26.96%) | 124,042 (usefulness.txt), same
+confirmed or possible | 239,112 (51.97%) | 239,112 (usefulness.txt), same
+full memo, 8 statements, median | 6.2 ms (min 5.3, max 11.9) | 4.9 ms (min 4.7, max 6.9) (memo_timing.txt)
+witness N count | 591 ms | 445.9 ms (memo_timing.txt)
+name search wall | about 6 s (6.1 to 6.3 s, up to 12.8 s) | 4.6 s median for two-term matches, 9.4 s unmatched (search_timing.txt)
+exact-id sanctions join | 46 of 91 SDN, 5 of 16 UK | unchanged (sanctions_join_counts.txt)
+one graph, two laws, company blockers only (README: 42 with a verdict: 25 OFAC only, 3 both, 4 UK only) | 42: 25 / 3 / 4 | 42: 25 / 3 / 4, same (sanctions_verdict_counts.txt). With dob-matched persons added: 63 companies; with all blockers: 64 (was 187 before the DOB step)
+live hand-check of blocked chains | 20 of 20 | set unchanged (sha 509ade9a...), result not re-fetched
+frozen transfers hand-check | 10 of 10 (test store) | 9 of 9 on the live pages (post_designation_transfers.txt); set re-selected on the final store, 10 cases at any lag
+subset vs full memo parity (README) | 100 of 100 and 187 of 187 | web shards vs memo.py: 200/200 random and 64/64 screened, local and on https://trylinkmap.vercel.app (web_api_parity_local.txt, web_api_parity.txt)
