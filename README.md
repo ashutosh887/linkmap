@@ -140,7 +140,7 @@ Each number comes from a script in `scripts/` that writes to `results/`. The ful
 | UK companies with a GLEIF-declared parent that their PSC chain does not show | 3,108 | `results/gleif_layer_counts.txt` |
 | Chains still standing on the live Companies House pages | 20 of 20 | `results/handcheck_live.txt` |
 | Independent plain-Python walk agrees with the store | 364 of 364 companies | `results/independent_walk.txt` |
-| Page memos identical to the CLI memo, OFAC, UK, EU and GLEIF parents included | 200 of 200 random, 75 of 75 with an OFAC, UK or EU verdict, 759 of 759 in an ownership loop | `results/web_api_parity_local.txt` |
+| Page memos identical to the CLI memo, OFAC, UK, EU and GLEIF parents included, live site | 200 of 200 random, 75 of 75 with an OFAC, UK or EU verdict, 759 of 759 in an ownership loop | `results/web_api_parity.txt` (local build: `results/web_api_parity_local.txt`) |
 | INCOMPLETE label and One designation away, CLI and page identical | 337 of 337 | `results/incomplete_parity.txt` |
 | Companies labelled INCOMPLETE | 432,110 (42.73%) | `results/incomplete_counts.txt` |
 | Companies with a One designation away section | 730,063 (72.20%) | `results/one_away_counts.txt` |
@@ -149,7 +149,7 @@ Each number comes from a script in `scripts/` that writes to `results/`. The ful
 | Agent pack recipes | 10 of 10 | `results/agent_pack_check.txt` |
 | Console checks | every check passes, 0 failed | `results/console_check.txt` |
 | Linked repo paths and routes that exist | 59 of 59 | `results/web_link_check.txt` |
-| Cold load to first memo on the live site, headless Chromium | 1,867 ms (engine load 549 ms) | `results/web_api_timing.txt` |
+| Cold load to first memo on the live site, headless Chromium | 1,209 ms (engine load 316 ms) | `results/web_api_timing.txt` |
 | Memo statements in the browser's WASM engine, median | 5.1 ms | `results/web_api_timing.txt` |
 | Browser name search, recall@1 on 200 queries: hybrid against prefix only | 99.5% against 21.0% | `results/name_search_eval.txt` |
 | Extension store against the reference build | verdict MATCH | `results/extension_counts.txt` |

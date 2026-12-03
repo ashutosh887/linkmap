@@ -11,10 +11,11 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 await page.goto(`${origin}/`);
 await page.waitForSelector('header svg');
 const navbarMark = await page.evaluate(() => document.querySelector('header svg').outerHTML);
+const tokens = await page.evaluate(() => ['--background', '--primary', '--primary-foreground'].map((name) => `${name}:${getComputedStyle(document.documentElement).getPropertyValue(name).trim()}`).join(';'));
 const sizes = [16, 32, 180];
 const row = (label, cell) => `<tr><th>${label}</th>${sizes.map((size) => `<td>${cell(size)}</td>`).join('')}</tr>`;
 const markCss = (size) => `style="width:${size}px;height:${size}px;display:block"`;
-await page.setContent(`<style>body{margin:24px;font:14px system-ui;background:#f5f6fa;--background:#f5f6fa;--primary:#3a2fd6}td,th{padding:12px 20px;text-align:left}.text-primary{color:var(--primary)}</style>
+await page.setContent(`<style>body{margin:24px;font:14px system-ui;background:#f5f6fa;${tokens}}td,th{padding:12px 20px;text-align:left}.text-primary{color:var(--primary)}</style>
 <table>
 <tr><th></th>${sizes.map((size) => `<th>${size}px</th>`).join('')}</tr>
 ${row('navbar mark', (size) => navbarMark.replace('<svg', `<svg ${markCss(size)}`).replace(/class="[^"]*"/, 'class="text-primary"'))}

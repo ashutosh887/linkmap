@@ -118,9 +118,14 @@ check_notebook() {
 }
 
 check_graph_algorithms() {
-  "$PYTHON" scripts/graph_algorithms.py --out "$WORK/graph_algorithms.txt" --tsv "$WORK/graph_algorithms_groups.tsv" > /dev/null &&
-    diff <(grep -Ev "time:| in [0-9.]+ s$" "$ROOT/results/graph_algorithms.txt") <(grep -Ev "time:| in [0-9.]+ s$" "$WORK/graph_algorithms.txt") &&
-    diff "$ROOT/results/graph_algorithms_groups.tsv" "$WORK/graph_algorithms_groups.tsv"
+  cp results/graph_algorithms.txt "$WORK/graph_algorithms_before.txt"
+  cp results/graph_algorithms_groups.tsv "$WORK/graph_algorithms_groups_before.tsv"
+  "$PYTHON" scripts/graph_algorithms.py > /dev/null &&
+    diff <(grep -Ev "time:| in [0-9.]+ s$" "$WORK/graph_algorithms_before.txt") <(grep -Ev "time:| in [0-9.]+ s$" results/graph_algorithms.txt) &&
+    diff "$WORK/graph_algorithms_groups_before.tsv" results/graph_algorithms_groups.tsv
+  local code=$?
+  cp "$WORK/graph_algorithms_before.txt" results/graph_algorithms.txt
+  return $code
 }
 
 check_ownership_rings() {
@@ -204,11 +209,6 @@ step "four_regimes counts reproduce results/four_regime_counts.txt" check_four_r
 step "GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain" check_gleif_layer
 step "saved Neo4j Browser queries all run read-only" check_saved_queries
 
-if has_modules "relate, nbformat, nbclient, neo4j_viz"; then
-  step "notebook_check: the relate-db notebook runs and every expected output appears" check_notebook
-else
-  skip "notebook_check" "needs relate-db, nbclient and neo4j-viz for $PYTHON (pip install -r notebooks/requirements.txt)"
-fi
 
 if [ -d data/raw/psc_snapshot_2026-12-01 ]; then
   step "independent_walk: 0 disagreements" check_independent_walk
@@ -234,6 +234,11 @@ else
 fi
 
 if [ "$FULL" -eq 1 ]; then
+  if has_modules "relate, nbformat, nbclient, neo4j_viz"; then
+    step "notebook_check: the relate-db notebook runs and every expected output appears (rewrites the notebook and its pictures)" check_notebook
+  else
+    skip "notebook_check" "needs relate-db, nbclient and neo4j-viz for $PYTHON (pip install -r notebooks/requirements.txt)"
+  fi
   if has_modules "relate, networkx"; then
     step "graph_algorithms reproduce results/graph_algorithms.txt" check_graph_algorithms
   else

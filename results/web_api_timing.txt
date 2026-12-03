@@ -1,20 +1,20 @@
 live https://trylinkmap.vercel.app
 base: https://trylinkmap.vercel.app/
 page errors: 0
-engine load (wasm instantiate), ms: 549
-cold: navigation to first memo on screen, ms: 1867 (page script clock 1808)
-cold: first shard, wire bytes 380426, json bytes 1487689
-memos opened: 264 (247 needed a shard fetch, 17 reused a cached shard)
-shard fetch ms over uncached opens: median 385, p95 899, max 6443
-warm: pull a closure from a cached shard (extract + import), ms: median 2.0
-memo query time in WASM, ms: median 5.1, p95 7.8, max 13.8
-open to memo data (pull, import and all queries), ms wall: median 388, p95 915, max 6466
-shard wire bytes: min 81701, median 389735, max 426824
+engine load (wasm instantiate), ms: 316
+cold: navigation to first memo on screen, ms: 1209 (page script clock 1180)
+cold: first shard, wire bytes 383318, json bytes 1494972
+memos opened: 275 (252 needed a shard fetch, 23 reused a cached shard)
+shard fetch ms over uncached opens: median 46, p95 63, max 12917
+warm: pull a closure from a cached shard (extract + import), ms: median 1.2
+memo query time in WASM, ms: median 5.2, p95 7.4, max 11.3
+open to memo data (pull, import and all queries), ms wall: median 63, p95 84, max 24528
+shard wire bytes: min 82386, median 392939, max 436337
 nodes pulled per memo: min 1, median 4, max 11
-search 'bank saderat': 1 hits of 1, 1 name chunk(s), 217 ms
-search 'tesco': 25 hits of 98, 1 name chunk(s), 631 ms
-search 'willett hotel': 0 hits of 0, 1 name chunk(s), 353 ms
-search 'saderat': 0 hits of 0, 1 name chunk(s), 668 ms
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 141 ms
+search 'tesco': 25 hits of 98, 1 name chunk(s), 90 ms
+search 'willett hotel': 1 hits of 1, None name chunk(s), 1210 ms
+search 'saderat': 0 hits of 0, 1 name chunk(s), 59 ms
 search 'bank saderat': 1 hits of 1, 1 name chunk(s), 0 ms
-search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 389 ms
-search 'ab': 0 hits of None, None name chunk(s), 0 ms
+search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 8 ms
+search 'ab': 0 hits of None, None name chunk(s), 1 ms

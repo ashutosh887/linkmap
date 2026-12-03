@@ -1,4 +1,5 @@
-HTTP status codes from https://trylinkmap.vercel.app, 2026-12-02
+web/scripts/status_check.sh against https://trylinkmap.vercel.app, 2026-12-03T08:38Z, deploy of a7a0865
+HTTP status codes from https://trylinkmap.vercel.app, 2026-12-03
 200 /
 200 /screen
 200 /screen/02873779
@@ -10,3 +11,5 @@ HTTP status codes from https://trylinkmap.vercel.app, 2026-12-02
 200 /llms.txt
 404 /nonexistent
 404 /screen/nonexistent
+shard header: content-type: application/gzip; content-encoding: 0
+wasm header: content-type: application/wasm

@@ -16,3 +16,4 @@ web/public/linkmap-web.json.gz
 !results/web_api_parity_local.txt
 !results/four_regime_counts.txt
 !results/gleif_layer_counts.txt
+!results/web_api_timing.txt

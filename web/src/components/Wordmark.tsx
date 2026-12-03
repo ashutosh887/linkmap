@@ -1,13 +1,19 @@
 import { cn } from '@/lib/utils';
 import linkMarkSource from '../../brand/linkmark.svg?raw';
 
-const linkMarkShapes = linkMarkSource.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const glyphShapes = linkMarkSource
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/style="fill:var\(--background,#[0-9a-fA-F]{6}\)" stroke="currentColor"/g, 'style="fill:var(--primary);stroke:var(--primary-foreground)"')
+  .replace(/fill="none" stroke="currentColor"/g, 'style="fill:none;stroke:var(--primary-foreground)"')
+  .replace(/fill="currentColor"/g, 'style="fill:var(--primary-foreground)"');
+const linkMarkShapes = `<rect width="32" height="32" rx="8" style="fill:var(--primary)"/><g transform="translate(3.2 3.2) scale(0.8)">${glyphShapes}</g>`;
 
 export function LinkMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 32 32"
-      className={cn('size-7 text-primary', className)}
+      className={cn('size-8', className)}
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: linkMarkShapes }}
     />

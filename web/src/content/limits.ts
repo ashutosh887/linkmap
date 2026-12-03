@@ -1,4 +1,5 @@
 import type { Limit } from './types';
+import { formatInteger, liveTiming } from './measured';
 
 export const limits = [
   { title: 'Bands, not exact stakes', body: 'The register publishes bands, so results are intervals. Confirmed uses lower bounds and is conservative. In the hold-out, 68.4% of results are possible only.', source: 'results/eval_results.txt' },
@@ -18,6 +19,6 @@ export const limits = [
   { title: 'The what-if ranking ignores stakes held through other blockers', body: 'The ranking counts what one designation alone reaches. The transaction includes stakes held through other blockers, and it agrees with the ranking for 8 of 8 top parties. The ranking measures how much a party holds, not how likely it is to be designated.', source: 'results/what_if_check.txt' },
   { title: 'Neo4j push is tested on one case', body: 'The round trip covers the 02873779 closure on Neo4j Community in Docker. Whole-store push, Aura and vector properties are untested.', source: 'results/neo4j_roundtrip.txt' },
   { title: 'Snapshot', body: 'Everything is as of 2026-12-01. The store is not updated.' },
-  { title: 'Browsers', body: 'The site was tested in headless Chromium only: 1,867 ms from navigation to the first memo on a cold load, median 388 ms to open a company afterwards, shard fetch included. Other browsers are untested.', source: 'results/web_api_timing.txt' },
+  { title: 'Browsers', body: `The site was tested in headless Chromium only: ${formatInteger(liveTiming.coldMs)} ms from navigation to the first memo on a cold load, median ${formatInteger(liveTiming.openMedian)} ms to open a company afterwards with the CDN warm, shard fetch included. Other browsers are untested.`, source: 'results/web_api_timing.txt' },
   { title: 'Not legal advice', body: 'A screening memo is a lead list for a compliance analyst. It is not a sanctions determination.' },
 ] satisfies Limit[];

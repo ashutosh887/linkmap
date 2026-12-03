@@ -1,4 +1,4 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T08:15:36.197Z
+LinkMap SEO and AEO check, web/dist, 2026-12-03T09:04:51.588Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 12 routes.
 
 PASS / title under 60 chars | 53: LinkMap: UK company ownership and sanctions screening

@@ -1,5 +1,5 @@
 import type { Result } from './types';
-import { formatInteger, gleif, parity, regimes, shardStats, store } from './measured';
+import { formatInteger, gleif, liveTiming, parity, regimes, shardStats, store } from './measured';
 
 const of = ({ matched, total }: { matched: number; total: number }) => `${formatInteger(matched)} of ${formatInteger(total)}`;
 
@@ -30,7 +30,7 @@ export const results = [
   { id: 'chain-paths', group: 'coverage', label: 'Person, company, company chain paths in the store', value: '465,724', detail: 'Paths of the form Person OWNS Company OWNS Company.', source: { script: 'scripts/build_graph.py', file: 'results/graph_counts.txt' } },
 
   { id: 'memo-time', group: 'performance', label: 'Full screening memo, median', value: '4.9 ms', detail: '8 statements (4 ownership, witness, 3 screening) over 50 random companies, seed 887. Min 4.7, max 6.9. The witness count N (1,204,014 ownership edges) takes 445.9 ms once per store and is reported separately.', source: { script: 'scripts/time_memos.py', file: 'results/memo_timing.txt' } },
-  { id: 'web-open', group: 'performance', label: 'Opening a company in the browser, median', value: '388 ms', detail: 'From click to memo data on the live site, shard fetch included, over 264 companies. The memo statements in WASM take a median 5.1 ms. The first memo after a cold load took 1,867 ms. Headless Chromium only.', source: { script: 'scripts/web_api_parity.py', file: 'results/web_api_timing.txt' } },
+  { id: 'web-open', group: 'performance', label: 'Opening a company in the browser, median', value: `${formatInteger(liveTiming.openMedian)} ms`, detail: `From click to memo data on the live site, shard fetch included, over ${formatInteger(liveTiming.opened)} companies, on a second pass after the first live run had warmed the CDN. The memo statements in WASM take a median ${liveTiming.queryMedian} ms. The first memo after a cold load took ${formatInteger(liveTiming.coldMs)} ms. Headless Chromium only.`, source: { script: 'scripts/web_api_parity.py', file: 'results/web_api_timing.txt' } },
   { id: 'cli-search', group: 'performance', label: 'CLI name search, wall time', value: '4.6 s', detail: "'selvic shipping' takes a median 1,031 ms of query time and 4,623 ms wall, because the full-text index is rebuilt each time the store opens. A memo by company number does not pay this.", source: { script: 'scripts/time_search.py', file: 'results/search_timing.txt' } },
 
   { id: 'parity-random', group: 'parity', label: 'Browser memo equals CLI memo, random sample', value: of(parity.random), detail: 'Compared by screening values (owners with bands, verdicts, chains, witness counts, OFAC, UK and EU rows, GLEIF declared parents, flags, control paths, loops), not by sentences. Production build served locally.', source: { script: 'scripts/web_api_parity.py', file: 'results/web_api_parity_local.txt' } },
