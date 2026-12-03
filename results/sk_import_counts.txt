@@ -1,0 +1,36 @@
+command: python3 scripts/sk_import.py
+store: data/work/linkmap-sk.rl
+source RPO bulk export: url https://frkqbrydxwdp.compat.objectstorage.eu-frankfurt-1.oraclecloud.com/susr-rpo/, licence CC-BY-4.0 (the RPO licence text served in every api.statistics.sk/rpo/v1 answer: 'medzinárodnú verejnú licenciu Creative Commons Attribution License (cc-by) 4.0'), init_snapshot 2026-11-07, init_files 23, init_bytes 951699263, daily_files 26, daily_first 2026-11-08, daily_last 2026-12-03, daily_bytes 52192935
+nodes by label: {"Company": 411651, "EUDesignated": 6303, "Person": 353534, "Sanctioned": 17717, "UKDesignated": 5764}
+relationships by type: {"EU_LISTED_AS": 69, "LISTED_AS": 77, "OWNS": 520590, "UK_LISTED_AS": 39}
+rejected rows: 0
+OWNS edges with exact pct: 520590; pct 100: 291696; pct >= 50: 439937; pct exactly 50: 115568; pct exactly 25: 9099
+Slovak registration numbers parsed from lists (before register check): {"ofac": 8}
+verified in the Slovak register: {"ofac": 8}
+list edges written: {"EU_LISTED_AS": 69, "LISTED_AS": 77, "UK_LISTED_AS": 39}
+companies_with_members_but_no_deposits: 837
+companies_with_owners_basis_deposit: 391177
+companies_with_owners_basis_sole_shareholder: 2687
+companies_with_sole_shareholder_edge: 2687
+daily_records_applied: 77466
+deposits_matched_to_a_member: 514657
+deposits_without_a_member_row: 6079
+entities_after_daily_updates: 2298994
+eu_sk_company_name_edges_dropped_foreign_legal_form: 13
+eu_sk_company_name_edges_dropped_list_address_outside_sk: 128
+foreign_owner_rows_with_foreign_code: 644
+foreign_owner_rows_without_code: 21897
+init_records: 2294939
+ofac_companies_added_by_number: 1
+ofac_sk_company_name_edges_dropped_list_address_outside_sk: 190
+owner_rows_merged_same_owner_same_company: 14
+register_numbers: 2174108
+relationship_type_without_rows_BENEFICIAL_OWNER: 0
+slovak_owner_rows_by_number: 31438
+slovak_owner_rows_by_unique_register_name: 2231
+slovak_owner_rows_unresolved: 1226
+uk_sk_company_name_edges_dropped_foreign_legal_form: 16
+uk_sk_company_name_edges_dropped_list_address_outside_sk: 140
+unassigned_share_rows_skipped: 2576
+published: linkmap-sk.rl, 46333952 bytes, sha256 373507c273119719b3cc110b9c8191fe6bdc6c154e4d30479b2a59f12734dfe6
+seconds: 107

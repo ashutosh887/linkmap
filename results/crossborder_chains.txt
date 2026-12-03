@@ -1,0 +1,134 @@
+command: python3 scripts/crossborder_chains.py
+inputs: data/work/linkmap-lv.rl, linkmap-ee.rl, linkmap-sk.rl (foreign owners with country and code, company OWNS edges); data/work/csv_final/owns_company.csv (UK company OWNS edges);
+        data/work/crossborder_uk_foreign_corporate_psc.tsv (scripts/crossborder_uk_psc.py over the PSC snapshot of 2026-12-01); registers: BasicCompanyData 2026-12-01, Latvia register.csv,
+        Estonia lihtandmed, Slovakia RPO (data/work/sk_register.tsv); GLEIF Golden Copy 2026-12-02 (entities.tsv, relationships.tsv); verdict TSVs in results/
+rule: a link crosses a border when the owner is identified in one country's register by its own registration number and the company it holds is in another's.
+      Shareholder and PSC links count only when the quoted number is in the owner's register and the quoted name shares a word with the register's name for it.
+      A shareholder row with the owner's country and no usable code counts when its name, generic words aside, is held by exactly one company in that country's register.
+      GLEIF links join the LEI's registration authority (RA000585 GB, RA000423 LV, RA000181 EE, RA000526 SK) and number to the register.
+
+Registers
+  UK: 5707444 registration numbers
+  Latvia: 490946 registration numbers
+  Estonia: 382250 registration numbers
+  Slovakia: 2172607 registration numbers
+  LEIs whose authority and number resolve to one of the four registers: 138467; by country: {'GB': 97774, 'SK': 7223, 'EE': 29282, 'LV': 4188}
+
+Foreign corporate shareholders resolved to an LEI (GLEIF jurisdiction plus the registration code the shareholder row quotes, names sharing a word)
+  Estonia: 1325 distinct LEIs for 1581 of 5352 owner-company rows that quote a foreign code
+  Slovakia: 179 distinct LEIs for 184 of 638 owner-company rows that quote a foreign code
+  owner rows whose LEI has a GLEIF parent (direct or ultimate) in another of the four registers: 12 distinct parent-owner-company chains; through a third country (the owner is registered in neither the parent's nor the company's country): 6
+    UK 00609782 INCHCAPE PLC -[GLEIF ultimate parent]-> Inchcape International Group B.V. (NL, LEI 7245002FPTUG4OKELL04) -[100.00% in the Estonia register]-> Estonia 11070736 osaühing Inchcape Motors Estonia
+    UK 00725875 HOWDEN INSURANCE BROKERS LIMITED -[GLEIF direct parent]-> Howden Finland Oy (FI, LEI 743700O0WYGR1P1A3610) -[100.00% in the Estonia register]-> Estonia 11327553 Howden Kindlustusmaakler OÜ
+    UK 02937398 Howden Group Holdings Limited -[GLEIF ultimate parent]-> Howden Finland Oy (FI, LEI 743700O0WYGR1P1A3610) -[100.00% in the Estonia register]-> Estonia 11327553 Howden Kindlustusmaakler OÜ
+    UK 09300420 MIRION TECHNOLOGIES (GLOBAL), LTD. -[GLEIF direct parent]-> Mirion Technologies (Selmic) Oy (FI, LEI 743700QSHU48TF20T826) -[100.00% in the Estonia register]-> Estonia 11911756 Mirion Technologies Selmic Baltic OÜ
+    UK 13544823 EUROWAG GROUP PLC -[GLEIF ultimate parent]-> W.A.G. payment solutions, a.s. (CZ, LEI 31570010000000015033) -[100.00% in the Estonia register]-> Estonia 14029929 W.A.G. payment solutions EE OÜ
+    UK 13357598 BALTIC CLASSIFIEDS GROUP PLC -[GLEIF ultimate parent]-> UAB ANTLER GROUP (LT, LEI 2138005JL3RWPVG55V52) -[100.00% in the Estonia register]-> Estonia 14608656 Baltic Classifieds Group OÜ
+    Latvia 40003244598 KEMENT, Sabiedriba ar ierobezotu atbildibu -[GLEIF ultimate parent]-> "Sabiedrība ar ierobežotu atbildību ""N & J""" (LV, LEI 2549000C02RSTX9ZVW20) -[100.00% in the Estonia register]-> Estonia 11897163 N & J Eesti OÜ
+    Latvia 40103964830 AS Eleving Stella -[GLEIF direct parent]-> "AS ""mogo""" (LV, LEI 213800DOKX626GYVOI32) -[100.00% in the Estonia register]-> Estonia 12401448 Primero Finance OÜ
+    UK 09799594 MOLTEN VENTURES PLC -[GLEIF ultimate parent]-> ESPRIT NOMINEES LIMITED (GB, LEI 213800RYAE5ZSCNOLY80) -[1.32% in the Estonia register]-> Estonia 14434021 Binalyze OÜ
+    Slovakia 36854140 Československá obchodná banka, a.s. -[GLEIF direct parent]-> 365.fintech, a.s. (SK, LEI 097900BIDF0000143181) -[4.11% in the Estonia register]-> Estonia 14533390 Wise Guys Fintech 2 OÜ
+    Slovakia 36854140 Československá obchodná banka, a.s. -[GLEIF direct parent]-> 365.fintech, a.s. (SK, LEI 097900BIDF0000143181) -[0.79% in the Estonia register]-> Estonia 14557628 Montonio Finance OÜ
+    Latvia 40103840140 "AAS ""BTA Baltic Insurance Company""" -[GLEIF direct parent]-> "SIA ""LiveOn""" (LV, LEI 9845003A4M85IDFLKA98) -[100.00% in the Estonia register]-> Estonia 16345534 OÜ LiveOn Paevalille
+
+Cross-border links by source
+  Estonia shareholder row (owner's country and a name only one company in that register has): 30 (name agrees: 30)
+  Estonia shareholder row (owner's own registration code): 654 (name agrees: 635)
+  GLEIF direct parent (accounting consolidation, no percentage): 55 (name agrees: 55)
+  GLEIF ultimate parent (accounting consolidation, no percentage): 53 (name agrees: 53)
+  Slovakia shareholder row (owner's country and a name only one company in that register has): 416 (name agrees: 416)
+  Slovakia shareholder row (owner's own registration code): 5 (name agrees: 4)
+  UK PSC row (corporate owner's registration number and country): 205 (name agrees: 196)
+  links kept (number in register and name agrees, one per owner and company pair): 1339
+  kept links by direction (owner country -> company country): LV->EE 402, GB->SK 393, GB->EE 261, EE->GB 117, SK->GB 44, EE->SK 38, LV->GB 36, LV->SK 17, SK->EE 14, EE->LV 13, GB->LV 4
+  UK PSC rows whose owner names Estonia, Latvia or Slovakia: {'EE': 152, 'LV': 42, 'SK': 54}
+  not joined: Estonia rows naming Latvia as the owner's country with no matching code or unique name: 3
+  not joined: Estonia rows naming Slovakia as the owner's country with no matching code or unique name: 1
+  not joined: Estonia rows naming UK as the owner's country with no matching code or unique name: 33
+  not joined: Latvia foreign corporate owners (no country, no code in members.csv): 5524
+  not joined: Slovakia rows naming Estonia as the owner's country with no matching code or unique name: 5
+  not joined: Slovakia rows naming Latvia as the owner's country with no matching code or unique name: 1
+  not joined: Slovakia rows naming UK as the owner's country with no matching code or unique name: 408
+  not joined: UK PSC rows naming Estonia with a number not in its register: 31
+  not joined: UK PSC rows naming Latvia with a number not in its register: 4
+  not joined: UK PSC rows naming Slovakia with a number not in its register: 8
+
+Companies whose ownership chain crosses a border
+  distinct companies held through a cross-border link (the held company and every company below it, up to 8 hops): 1529
+  by country: Estonia 839, Slovakia 467, UK 207, Latvia 16
+  of which below the held company (one or more domestic hops after the border): 312
+  chains crossing two borders (A owns B across a border, B's chain reaches C, C owns D across another): 52
+    UK 14177359 BØLTI UK HOLDING LTD -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14056464 -> Slovakia 52129471 Bolt Services SK s.r.o. (0.08%, 85.00%)
+    UK 14177359 BØLTI UK HOLDING LTD -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14053046 -> Slovakia 56575149 Eleport Tatra s. r. o. (0.08%, 100.00%)
+    UK 14177359 BØLTI UK HOLDING LTD -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14532901 -> Slovakia 52129471 Bolt Services SK s.r.o. (0.08%, 15.00%)
+    UK 14177359 BØLTI UK HOLDING LTD -> Estonia 12417834 Bolt Technology OÜ -> ... -> 17542001 -> Slovakia 57954682 Diamond Mobility Services SK s. r. o. (0.08%, 100.00%)
+    Latvia 40203092419 Sabiedrība ar ierobežotu atbildību "Hashtag" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14056464 -> Slovakia 52129471 Bolt Services SK s.r.o. (0.03%, 85.00%)
+    Latvia 40203092419 Sabiedrība ar ierobežotu atbildību "Hashtag" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14053046 -> Slovakia 56575149 Eleport Tatra s. r. o. (0.03%, 100.00%)
+    Latvia 40203092419 Sabiedrība ar ierobežotu atbildību "Hashtag" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14532901 -> Slovakia 52129471 Bolt Services SK s.r.o. (0.03%, 15.00%)
+    Latvia 40203092419 Sabiedrība ar ierobežotu atbildību "Hashtag" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 17542001 -> Slovakia 57954682 Diamond Mobility Services SK s. r. o. (0.03%, 100.00%)
+    Latvia 40203056028 Sabiedrība ar ierobežotu atbildību "Blue Technologies" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14056464 -> Slovakia 52129471 Bolt Services SK s.r.o. (0.07%, 85.00%)
+    Latvia 40203056028 Sabiedrība ar ierobežotu atbildību "Blue Technologies" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14053046 -> Slovakia 56575149 Eleport Tatra s. r. o. (0.07%, 100.00%)
+    Latvia 40203056028 Sabiedrība ar ierobežotu atbildību "Blue Technologies" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 14532901 -> Slovakia 52129471 Bolt Services SK s.r.o. (0.07%, 15.00%)
+    Latvia 40203056028 Sabiedrība ar ierobežotu atbildību "Blue Technologies" -> Estonia 12417834 Bolt Technology OÜ -> ... -> 17542001 -> Slovakia 57954682 Diamond Mobility Services SK s. r. o. (0.07%, 100.00%)
+
+Verdicts that cross a border (the owner side has a settled OFAC, UK or EU verdict in its own country's store)
+  links whose owner has a settled verdict at home: 0
+  links whose held company has a settled verdict in its own store: 0
+
+Examples of cross-border links (largest chains below the held company first)
+  UK 11349812 FUNDERBEAM NOMINEES LTD -> Estonia 16125592 Funderbeam SPV Holding OÜ (100.00%; 58 companies at or below; Estonia shareholder row (owner's own registration code); row says 'FUNDERBEAM NOMINEES LTD')
+  UK 12594743 OXFORD PRIVATE EQUITY LTD. -> Estonia 17174922 J3 OÜ (100.00%; 18 companies at or below; Estonia shareholder row (owner's own registration code); row says 'Oxford Private Equity Ltd')
+  UK 14177359 BØLTI UK HOLDING LTD -> Estonia 12417834 Bolt Technology OÜ (0.08%; 14 companies at or below; Estonia shareholder row (owner's own registration code); row says 'BØLTI UK HOLDING LTD')
+  Latvia 40203092419 Sabiedrība ar ierobežotu atbildību "Hashtag" -> Estonia 12417834 Bolt Technology OÜ (0.03%; 14 companies at or below; Estonia shareholder row (owner's own registration code); row says 'SIA Hashtag')
+  Latvia 40203056028 Sabiedrība ar ierobežotu atbildību "Blue Technologies" -> Estonia 12417834 Bolt Technology OÜ (0.07%; 14 companies at or below; Estonia shareholder row (owner's own registration code); row says 'SIA Blue Technologies')
+  UK 07043823 ERPLY LIMITED -> Estonia 16554686 OÜ Automat Software (28.80%; 8 companies at or below; Estonia shareholder row (owner's country and a name only one company in that register has); row says 'ERPLY LIMITED')
+  UK 16995716 PEOPLEO LTD -> Slovakia 47643820 Matrimon s.r.o. (100.00%; 8 companies at or below; Slovakia shareholder row (owner's country and a name only one company in that register has); row says 'PEOPLEO LTD')
+  Latvia 40103921511 Sabiedrība ar ierobežotu atbildību "BENLAPA Ventures" -> Estonia 14264398 Wise Guys Batch 9 OÜ (3.00%; 6 companies at or below; Estonia shareholder row (owner's country and a name only one company in that register has); row says 'Benlapa Ventures SIA')
+  UK 08138366 FPD EUROPE LIMITED -> Slovakia 36711233 FPD CORPORATION SK a.s. (100.00%; 6 companies at or below; Slovakia shareholder row (owner's country and a name only one company in that register has); row says 'FPD EUROPE LIMITED')
+  Slovakia 34128263 LUXLINE spol. s r.o. -> UK 11413188 ELTA INVESTMENTS LIMITED (25-50; 6 companies at or below; UK PSC row (corporate owner's registration number and country); row says 'Luxline Spol. S R.O.')
+  UK 10992526 VENTUREBEAM MARKETS LIMITED -> Estonia 16912401 Shroomwell Group OÜ (0.21%; 5 companies at or below; Estonia shareholder row (owner's country and a name only one company in that register has); row says 'Omanikukonto: Venturebeam Markets Limited')
+  UK 08622827 FREESIARCH LTD -> Slovakia 35712741 PROSPEKTOR s.r.o. (100.00%; 5 companies at or below; Slovakia shareholder row (owner's country and a name only one company in that register has); row says 'FREESIARCH LTD')
+  UK 05265297 BRYUM CAPITAL LTD -> Estonia 12330530 Europe Ventures OÜ (50.00%; 4 companies at or below; Estonia shareholder row (owner's country and a name only one company in that register has); row says 'Omanikukonto: BRYUM CAPITAL LTD')
+  UK 05265297 BRYUM CAPITAL LTD -> Estonia 12795660 Estera Development OÜ (23.01%; 4 companies at or below; Estonia shareholder row (owner's country and a name only one company in that register has); row says 'Omanikukonto: BRYUM CAPITAL LTD')
+  UK 08622827 FREESIARCH LTD -> Slovakia 46733736 FX PROJEKT s. r. o. (85.00%; 4 companies at or below; Slovakia shareholder row (owner's country and a name only one company in that register has); row says 'FREESIARCH LTD')
+  Latvia 40003058863 Akciju sabiedrība "Balticovo" -> Slovakia 57493804 Balticovo SK, s. r. o. (16.00%; 4 companies at or below; Slovakia shareholder row (owner's country and a name only one company in that register has); row says 'Akciju sabiedrība "Balticovo"')
+  UK 00445790 TESCO PLC -> Slovakia 31321828 TESCO STORES SR, A.S. (control; 3 companies at or below; GLEIF direct parent (accounting consolidation, no percentage); row says 'TESCO PLC')
+  Latvia 42103107326 AS ETGAS -> UK 09343711 ENERTECGREEN LIMITED (75-100; 3 companies at or below; UK PSC row (corporate owner's registration number and country); row says 'As Etgas')
+  Estonia 14880068 PRF Collateral Agent OÜ -> UK SC567615 JRJ & PRF LIMITED (75-100; 3 companies at or below; UK PSC row (corporate owner's registration number and country); row says 'Prf Collateral Agent Ou')
+  Latvia 40003032949 "Akciju sabiedrība ""Latvenergo""" -> Estonia 11399985 Elektrum Eesti OÜ (control; 2 companies at or below; GLEIF direct parent (accounting consolidation, no percentage); row says '"Akciju sabiedrība ""Latvenergo"""')
+  Estonia 11315936 LUMINOR BANK AS -> Latvia 40003348054 Luminor Līzings SIA (control; 2 companies at or below; GLEIF direct parent (accounting consolidation, no percentage); row says 'LUMINOR BANK AS')
+  Estonia 12838783 Summus Capital OÜ -> Latvia 40103990335 LSREF3 Riga Plaza SIA (control; 2 companies at or below; GLEIF direct parent (accounting consolidation, no percentage); row says 'Summus Capital OÜ')
+  Estonia 14723133 LUMINOR HOLDING AS -> Latvia 40003348054 Luminor Līzings SIA (control; 2 companies at or below; GLEIF ultimate parent (accounting consolidation, no percentage); row says 'LUMINOR HOLDING AS')
+  Estonia 12829488 Hansa24 Group OÜ -> UK 09829632 HANSA GARDEN LIMITED (75-100; 2 companies at or below; UK PSC row (corporate owner's registration number and country); row says 'Hansa24 Group Ou')
+  Slovakia 43894054 RVI Slovakia, a.s. -> UK 09930395  (25-50; 2 companies at or below; UK PSC row (corporate owner's registration number and country); row says 'Rvi Slovakia A.S.')
+  UK 04992207 G4S LIMITED -> Estonia 10024993 AKTSIASELTS G4S BALTICS (control; 1 companies at or below; GLEIF direct parent (accounting consolidation, no percentage); row says 'G4S LIMITED')
+  UK 04992207 G4S LIMITED -> Estonia 10165794 Aktsiaselts ALARMTEC (control; 1 companies at or below; GLEIF ultimate parent (accounting consolidation, no percentage); row says 'G4S LIMITED')
+  UK 05204176 SIGMAROC PLC -> Estonia 10656606 NORDKALK AS (control; 1 companies at or below; GLEIF ultimate parent (accounting consolidation, no percentage); row says 'SIGMAROC PLC')
+  Estonia 14723133 LUMINOR HOLDING AS -> Latvia 40003699053 Luminor Asset Management IPAS (control; 1 companies at or below; GLEIF ultimate parent (accounting consolidation, no percentage); row says 'LUMINOR HOLDING AS')
+  Estonia 14507582 UPP Logistics Properties OÜ -> Latvia 40103578358 SIA Olaines Logistics (control; 1 companies at or below; GLEIF ultimate parent (accounting consolidation, no percentage); row says 'UPP Logistics Properties OÜ')
+  UK 06734405 CORDELIA INVEST LTD -> Slovakia 44251513 Sollicite s.r.o. (100.00%; 1 companies at or below; Slovakia shareholder row (owner's own registration code); row says 'CORDELIA INVEST Ltd.')
+  UK 04108870 ANCIENT WISDOM MARKETING LIMITED -> Slovakia 50920600 Ancient Wisdom s. r. o. (100.00%; 1 companies at or below; Slovakia shareholder row (owner's own registration code); row says 'Ancient Wisdom Marketing Limited')
+  UK 01547577 LANDER HOLDINGS LIMITED -> Slovakia 50985566 LANDER SLOVAKIA, s. r. o. (100.00%; 1 companies at or below; Slovakia shareholder row (owner's own registration code); row says 'Lander Holdings Limited')
+  UK 01959061 AUBURY & ASSOCIATES LIMITED -> Slovakia 51099926 Auburys International s.r.o. (15.00%; 1 companies at or below; Slovakia shareholder row (owner's own registration code); row says 'Aubury & Associates Ltd')
+
+Name-only leads (not counted above): Latvian foreign corporate owners whose name equals exactly one company name in another register
+  Estonia 1095, UK 342, Slovakia 64 (of 5524 owner-company rows)
+    'Aktsiaselts Fifaa' -> Estonia 10222434 Aktsiaselts Fifaa (owns Latvia 40002074377 SIA "ERVITEX", 70.00%)
+    'OU STARLETT' -> Estonia 10981737 OÜ STARLETT (owns Latvia 40003009567 Sabiedrība ar ierobežotu atbildību "StarLett", 42.32%)
+    'Sttrade OU' -> Estonia 17132728 Sttrade OÜ (owns Latvia 40003023166 Sabiedrība ar ierobežotu atbildību "PAKALPOJUMI", 83.52%)
+    'Osauhing Merko Investments' -> Estonia 11206791 Osaühing Merko Investments (owns Latvia 40003025769 Sabiedrība ar ierobežotu atbildību "Merko Management Latvia", 100.00%)
+    'Hape Holding AG' -> Slovakia 36208868 HAPE s.r.o. (owns Latvia 40003029154 "BERLING" SIA, 100.00%)
+
+Number matched but name disagrees (dropped): 29
+  row '"Webhelp" SIA' quotes Latvia 40003670522, which the register names 'Concentrix Latvia SIA' (Estonia shareholder row (owner's own registration code))
+  row 'Omanikukonto: DLW SIA' quotes Latvia 40003919169, which the register names 'Piepilsētas NĪ SIA' (Estonia shareholder row (owner's own registration code))
+  row 'Läti Jalgpalli Föderatsioon' quotes Latvia 50008022101, which the register names '"Latvijas Futbola federācija"' (Estonia shareholder row (owner's own registration code))
+  row 'SIA' quotes Latvia 40103688323, which the register names 'Sabiedrība ar ierobežotu atbildību "Secure Solutions Latvia"' (Estonia shareholder row (owner's own registration code))
+  row 'SKOLAS 2 RVLC' quotes Latvia 40103953146, which the register names 'SIA "R.EVOLUTION Real Estate"' (Estonia shareholder row (owner's own registration code))
+UK PSC rows naming one of the countries with a number not in its register, first 5:
+  12037375 owned by Wear My Money Ou Limited (12937315, Estonia)
+  SL018651 owned by Rtd Trading Ltd (4013967305, Latvia)
+  10823407 owned by Payqin Oü (14933632, Estonia)
+  11379211 owned by Liquidbit Ou (14416537, Estonia)
+  06813720 owned by Sia Skonto Plan Ltd. (4000307961, Latvia)
+seconds: 121

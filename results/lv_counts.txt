@@ -1,5 +1,6 @@
+command: RELATE_MAX_ROWS=0 /tmp/lmvenv/bin/python scripts/lv_counts.py
 store: data/work/linkmap-lv.rl
-queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 1fadbd4
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 695230d
 
 Store
   companies (all Company nodes): 171791

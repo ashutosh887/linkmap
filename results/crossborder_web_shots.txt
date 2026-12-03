@@ -1,0 +1,20 @@
+command: node scripts/crossborder_web_shots.mjs (built site web/dist, headless Chromium, screenshots in results/web_polish/countries/)
+/ at 390px: h1 "A list lookup finds 3 of 28 blocked UK companies. LinkMap finds 28."; horizontal overflow false; console errors, page errors and failed requests: 0
+/lv at 390px: h1 "Screen a Latvian company"; horizontal overflow false; console errors, page errors and failed requests: 0
+/lv/40103836713 at 390px: h1 "SIA "SAHIN""; horizontal overflow false; console errors, page errors and failed requests: 0
+/ee at 390px: h1 "Screen an Estonian company"; horizontal overflow false; console errors, page errors and failed requests: 0
+/ee/14720672 at 390px: h1 "Virmavia OÜ"; horizontal overflow false; console errors, page errors and failed requests: 0
+/ee/16125592 at 390px: h1 "Funderbeam SPV Holding OÜ"; horizontal overflow false; console errors, page errors and failed requests: 0
+/sk at 390px: h1 "Screen a Slovak company"; horizontal overflow false; console errors, page errors and failed requests: 0
+/sk/45946892 at 390px: h1 "Hotel Holding s.r.o."; horizontal overflow false; console errors, page errors and failed requests: 0
+/sk/50878352 at 390px: h1 "edere.M, s.r.o."; horizontal overflow false; console errors, page errors and failed requests: 0
+/ at 1280px: h1 "A list lookup finds 3 of 28 blocked UK companies. LinkMap finds 28."; horizontal overflow false; console errors, page errors and failed requests: 0
+/lv at 1280px: h1 "Screen a Latvian company"; horizontal overflow false; console errors, page errors and failed requests: 0
+/lv/40103836713 at 1280px: h1 "SIA "SAHIN""; horizontal overflow false; console errors, page errors and failed requests: 0
+/ee at 1280px: h1 "Screen an Estonian company"; horizontal overflow false; console errors, page errors and failed requests: 0
+/ee/14720672 at 1280px: h1 "Virmavia OÜ"; horizontal overflow false; console errors, page errors and failed requests: 0
+/ee/16125592 at 1280px: h1 "Funderbeam SPV Holding OÜ"; horizontal overflow false; console errors, page errors and failed requests: 0
+/sk at 1280px: h1 "Screen a Slovak company"; horizontal overflow false; console errors, page errors and failed requests: 0
+/sk/45946892 at 1280px: h1 "Hotel Holding s.r.o."; horizontal overflow false; console errors, page errors and failed requests: 0
+/sk/50878352 at 1280px: h1 "edere.M, s.r.o."; horizontal overflow false; console errors, page errors and failed requests: 0
+pages checked: 18; problems: 0

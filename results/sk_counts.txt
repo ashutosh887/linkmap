@@ -1,0 +1,75 @@
+command: python3 scripts/sk_counts.py
+store: data/work/linkmap-sk.rl
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 695230d
+
+Store
+  companies (all Company nodes): 411651
+  Slovak-registered companies: 398079
+  foreign corporate owners (no Slovak number): 13572
+  foreign corporate owners with a foreign registration code: 559
+  persons: 353534
+  OWNS edges: 520590; from persons 463288; from companies 57302
+  companies with at least one shareholder: 393803
+  companies with a corporate shareholder: 47795
+  companies with a foreign corporate shareholder: 18934
+  two-hop chains Person-OWNS->Company-OWNS->Company: 27987
+  BENEFICIAL_OWNER edges (declared, no percentage): 0
+  foreign corporate owners by country (top 12): CZ 4505, ? 2057, DE 834, AT 822, NL 582, US 537, HU 529, GB 500, CY 310, CH 308, PL 285, IT 256
+
+Strong list edges (the blockers the queries use)
+  OFAC Company name_only: nodes 4, edges 4
+  OFAC Company registration_number: nodes 8, edges 8
+  OFAC Person name_only: nodes 26, edges 26
+  UK Person name_only: nodes 5, edges 5
+  EU Company name_only: nodes 1, edges 1
+  EU Person name_only: nodes 6, edges 6
+
+Blocked under each regime (scripts/four_regimes.py functions on this store; full output results/sk_four_regime_counts.txt)
+  [all-blockers] companies with a verdict under at least one regime: 52
+  [all-blockers] OFAC blocked: 39; possible only: 0
+  [all-blockers] UK owned or controlled: 4; possible only: 0
+  [all-blockers] EU owned or controlled: 10; possible only: 0
+  [all-blockers] UN owned or controlled: 0; possible only: 0
+  [company-blockers-only] companies with a verdict under at least one regime: 8
+  [company-blockers-only] OFAC blocked: 4; possible only: 0
+  [company-blockers-only] UK owned or controlled: 0; possible only: 0
+  [company-blockers-only] EU owned or controlled: 4; possible only: 0
+  [company-blockers-only] UN owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] companies with a verdict under at least one regime: 8
+  [company-and-dob-matched-person-blockers] OFAC blocked: 4; possible only: 0
+  [company-and-dob-matched-person-blockers] UK owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] EU owned or controlled: 4; possible only: 0
+  [company-and-dob-matched-person-blockers] UN owned or controlled: 0; possible only: 0
+
+Top examples (ordered: registration number, company name, person with birth month, person name lead)
+  EU | 45484201 Studio 51 s. r. o. | blocker European Trading Company s.r.o. (company name) | 100.0% | European Trading Company s.r.o. -> Studio 51 s. r. o.
+  EU | 46384227 European Trading Company s. r. o. | blocker European Trading Company s.r.o. (company name) | 100.0% | European Trading Company s.r.o. -> European Trading Company s. r. o.
+  EU | 46455621 CITLIMITED s. r. o. | blocker European Trading Company s.r.o. (company name) | 100.0% | European Trading Company s.r.o. -> CITLIMITED s. r. o.
+  EU | 54566142 Real Essentials & Therapeutics s. r. o. | blocker European Trading Company s.r.o. (company name) | 100.0% | European Trading Company s.r.o. -> Real Essentials & Therapeutics s. r. o.
+  OFAC | 35884959 QI GROUP SLOVAKIA s.r.o. | blocker QI GROUP a.s. (company name) | 100.0% | QI GROUP a.s. -> QI GROUP SLOVAKIA s.r.o.
+  OFAC | 36759244 Tabak Invest s.r.o. | blocker TABAK INVEST a.s. (company name) | 100.0% | TABAK INVEST a.s. -> Tabak Invest s.r.o.
+  OFAC | 50878352 edere.M, s.r.o. | blocker VERKO, s.r.o. (company name) | 85.0% | Marián Kočner -> VERKO, s.r.o. -> edere.M, s.r.o.
+  OFAC | 36788694 Tabak Invest Slovakia, s.r.o. | blocker Tabak Invest s.r.o. (company name) | 50.0% | TABAK INVEST a.s. -> Tabak Invest s.r.o. -> Tabak Invest Slovakia, s.r.o.
+  OFAC | 54961157 KSG SK s.r.o. | blocker KSK Group s.r.o. (company name) | 50.0% | KSK Group s.r.o. -> KSG SK s.r.o.
+  EU | 36446441 Persica, spol. s r.o. | blocker Oleg Tkáč (person name only (lead)) | 100.0% | Oleg Tkáč -> Persica, spol. s r.o.
+  EU | 51901706 Enterra s.r.o. | blocker Andrej Kazakov (person name only (lead)) | 100.0% | Andrej Kazakov -> Enterra s.r.o.
+  EU | 53132629 Alanko s. r. o. | blocker Ahmad Hasan (person name only (lead)) | 100.0% | Ahmad Hasan -> Alanko s. r. o.
+  EU | 56470321 ONE IN s. r. o. | blocker Ahmadi Mohammad (person name only (lead)) | 100.0% | Ahmadi Mohammad -> ONE IN s. r. o.
+  EU | 47365293 ALANT s.r.o. | blocker Andrej Kazakov (person name only (lead)) | 50.0% | Andrej Kazakov -> ALANT s.r.o.
+  EU | 55855024 Sportdoma s. r. o. | blocker Alexander Ponomarenko (person name only (lead)) | 50.0% | Alexander Ponomarenko -> Sportdoma s. r. o.
+  example rows in total: 54; by basis: {"company name": 9, "person name only (lead)": 45}
+
+UK 'more than 50%' check on exact percentages (Slovak edges carry pct; the UK query reads integer bands)
+  UK verdicts: 4; of which the exact holding is 50% or less: 0
+
+Declared beneficial owners who match a list (BENEFICIAL_OWNER edges; Slovak BO means over 25% or control, so these are leads, not 50% verdicts)
+
+OFAC entries quoting a Slovakia registration number: 8; present in this store (current register or a shareholder row): 8
+  28058 HOTEL HOLDING, S.R.O. 45946892: in store
+  28059 INTERNATIONAL INVESTMENT DEVELOPMENT HOLDING A.S. 35875551: in store
+  28060 INTERNATIONAL INVESTMENT HOTELS HOLDINGS A.S. 35873990: in store
+  28062 SPRAVA A INKASO ZMENIEK, S.R.O. 50335839: in store
+  28063 TRANZ-TEL, A.S. 35720514: in store
+  41487 KTH GROUP SPOL SRO 31396879: in store
+  44579 VERSOR S.R.O. 46622764: in store
+  48390 PHOENIX LINES S.R.O. 50546813: in store

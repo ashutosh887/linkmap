@@ -37,4 +37,4 @@ lists loaded: OFAC true, UK true, EU true, UN false
 [company-and-dob-matched-person-blockers] EU owned or controlled but UK not (aggregation or EU-only listing): 0
 [company-and-dob-matched-person-blockers] EU owned or controlled with no verdict under OFAC, UK or UN: 0
 [company-and-dob-matched-person-blockers] UN verdict of any kind: 0
-seconds: 5
+seconds: 14

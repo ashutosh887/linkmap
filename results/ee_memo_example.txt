@@ -1,0 +1,70 @@
+command: python3 scripts/memo.py 14720672 --database linkmap-ee.rl
+Ownership memo for company 14720672 (depth cap 4)
+
+No INCOMPLETE label does not mean the ownership record is complete. It means the screen found no missing or unknown owner within its limits.
+
+Natalia Khirevich [Person] 100-100% verdict: confirmed  witness: 1 of 394034
+    Natalia Khirevich -> Virmavia OÜ
+      100-100% = 100-100%
+
+Owners on the designation date (UK 'Date Designated'; stakes that ceased later are shown with their end date):
+    no UK-designated party in this company's ownership chain, or no ceased-stake records kept for it
+
+Control paths (not multiplied, not part of the share):
+    none
+
+Declared parents (GLEIF accounting consolidation, CC0; a control path, not a share, not used by any sanctions test):
+    none, or this company has no LEI
+
+Ownership loops to review (companies that own each other round a loop through this company; many are legitimate group structures or register errors):
+    none
+
+Register flags (current PSC statements, super-secure records and exemptions):
+    none
+
+Sanctions screening (one graph, four regimes: OFAC, UK, EU, UN; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):
+OFAC: no stake held by a listed party through OWNS chains of up to 6 hops
+UK: owned or controlled (more than 50% held by one designated person, or control); directly designated: True
+    Natalia Khirevich [Person, name lead]: holds 100.00% to 100.00%, more than 50% for certain
+        Natalia Khirevich > Virmavia OÜ
+EU: no EU-listed party holds 50% or more in aggregate or controls this company
+UN: the UN list is not loaded in this store. The UN terms of use do not allow redistribution, so the committed store leaves it out; add it locally with REGIMES=eu,un scripts/expand_store.sh
+
+One designation away (collapsed, 1 party): the largest lower bound is 100% via Natalia Khirevich; shown in full only when the OFAC verdict is possibly blocked, where one designation can settle it.
+
+
+command: python3 scripts/memo.py 10076336 --database linkmap-ee.rl
+Ownership memo for company 10076336 (depth cap 4)
+
+No INCOMPLETE label does not mean the ownership record is complete. It means the screen found no missing or unknown owner within its limits.
+
+Jelena Ivanova [Person] 100-100% verdict: confirmed  witness: 1 of 394034
+    Jelena Ivanova -> Osaühing Elai Grupp
+      100-100% = 100-100%
+
+Owners on the designation date (UK 'Date Designated'; stakes that ceased later are shown with their end date):
+    no UK-designated party in this company's ownership chain, or no ceased-stake records kept for it
+
+Control paths (not multiplied, not part of the share):
+    none
+
+Declared parents (GLEIF accounting consolidation, CC0; a control path, not a share, not used by any sanctions test):
+    none, or this company has no LEI
+
+Ownership loops to review (companies that own each other round a loop through this company; many are legitimate group structures or register errors):
+    none
+
+Register flags (current PSC statements, super-secure records and exemptions):
+    none
+
+Sanctions screening (one graph, four regimes: OFAC, UK, EU, UN; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):
+OFAC: no stake held by a listed party through OWNS chains of up to 6 hops
+UK: no UK-designated person holds more than 50% or controls this company
+EU: owned or controlled, aggregate 100.00% to 100.00% (50% or more in aggregate, or control); directly listed: False
+    Jelena Ivanova [Person, name lead]: 100.00% to 100.00% over 1 chain(s)
+        Jelena Ivanova > Osaühing Elai Grupp
+UN: the UN list is not loaded in this store. The UN terms of use do not allow redistribution, so the committed store leaves it out; add it locally with REGIMES=eu,un scripts/expand_store.sh
+
+One designation away (collapsed, 1 party): the largest lower bound is 100% via Jelena Ivanova; shown in full only when the OFAC verdict is possibly blocked, where one designation can settle it.
+
+

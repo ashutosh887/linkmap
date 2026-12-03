@@ -1,0 +1,27 @@
+command: python3 scripts/ee_import.py
+store: data/work/linkmap-ee.rl
+source ettevotja_rekvisiidid__osanikud.json.zip: url https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__osanikud.json.zip, licence CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode, linked from https://avaandmed.ariregister.rik.ee/en/downloading-open-data), served_last_modified Thu, 03 Dec 2026 10:10:15 GMT, inner_file_date 2026-12-03, bytes 34095414, sha256 a61be72ae26019d85166ff0b5e2be8a7b6e3b53315f856e23e6ee8e665eeebe6
+source ettevotja_rekvisiidid__kasusaajad.json.zip: url https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__kasusaajad.json.zip, licence CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode, linked from https://avaandmed.ariregister.rik.ee/en/downloading-open-data), served_last_modified Thu, 03 Dec 2026 10:09:12 GMT, inner_file_date 2026-12-03, bytes 28040831, sha256 4c3b181a5dfbb7536644f58d443a30ae3739d23a7865bd7740d31e95c38d82fb
+source ettevotja_rekvisiidid__lihtandmed.csv.zip: url https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip, licence CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode, linked from https://avaandmed.ariregister.rik.ee/en/downloading-open-data), served_last_modified Thu, 03 Dec 2026 09:51:31 GMT, inner_file_date 2026-12-03, bytes 18730316, sha256 f8ea669e3ea59c20f92d806bb45de4a1b56c8e4ada8720c35e75cb5f123a95d4
+nodes by label: {"Company": 331367, "EUDesignated": 6303, "Person": 298399, "Sanctioned": 17717, "UKDesignated": 5764}
+relationships by type: {"BENEFICIAL_OWNER": 413581, "EU_LISTED_AS": 79, "LISTED_AS": 130, "OWNS": 394034, "UK_LISTED_AS": 42}
+rejected rows: 0
+OWNS edges with exact pct: 394034; pct 100: 241730; pct >= 50: 317995; pct exactly 50: 61590; pct exactly 25: 7235
+Estonian registration numbers parsed from lists (before register check): {"ofac": 11, "uk": 2}
+verified in the Estonian register: {"ofac": 0, "uk": 1}
+list edges written: {"EU_LISTED_AS": 79, "LISTED_AS": 130, "UK_LISTED_AS": 42}
+companies_with_no_pct_and_no_size_skipped: 2
+estonian_codes_not_in_register: 458
+eu_ee_company_name_edges_dropped_foreign_legal_form: 4
+eu_ee_company_name_edges_dropped_list_address_outside_ee: 57
+foreign_owner_rows_with_foreign_code: 5816
+foreign_owner_rows_without_code: 59
+ofac_ee_company_name_edges_dropped_list_address_outside_ee: 109
+persons_without_hash: 22157
+register_rows: 382250
+rows_in_joint_ownership: 7999
+rows_pct_from_nominal_size: 23
+uk_ee_company_name_edges_dropped_foreign_legal_form: 8
+uk_ee_company_name_edges_dropped_list_address_outside_ee: 64
+published: linkmap-ee.rl, 60694528 bytes, sha256 78d543a5acf18a082649b8524a8955f4d34bf088c4dd5a7464ef2827eaee2864
+seconds: 42

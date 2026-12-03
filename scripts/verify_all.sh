@@ -198,6 +198,30 @@ check_interactions() {
 
 emit "verify_all: LinkMap, $(date -u +%Y-%m-%dT%H:%M:%SZ), python=$PYTHON, relate=$("$RELATE" --version 2>&1 | head -1), full=$FULL"
 
+check_explain_gate() {
+  bash scripts/relate_fixture.sh "$WORK/fixture" > /dev/null &&
+    "$PYTHON" scripts/explain_gate.py --fixture "$WORK/fixture" --output "$WORK/explain_gate.txt"
+}
+
+check_country_stores() {
+  local store expected got
+  for pair in lv:171791 ee:331367 sk:411651; do
+    store="${pair%%:*}"; expected="${pair##*:}"
+    got="$("$RELATE" --database "$ROOT/linkmap-$store.rl" --read-only --mode jsonl "MATCH (n:Company) RETURN count(n) AS n" | tr -d '\n')"
+    [ "$got" = "{\"n\":$expected}" ] || { echo "linkmap-$store.rl: $got, expected $expected"; return 1; }
+  done
+}
+
+check_agent_tools() {
+  "$AGENT_PYTHON" scripts/agent_ab_mcp_check.py > /dev/null &&
+    grep -Eq "failures:? 0" results/agent_ab_mcp_check.txt
+}
+
+check_agent_oracle() {
+  "$AGENT_PYTHON" scripts/agent_ab_run.py --dry-run --python "$AGENT_PYTHON" > /dev/null &&
+    grep -q "60 of 60" results/agent_ab_dryrun.txt
+}
+
 step "relate installed" command -v "$RELATE"
 step "store opens read-only" check_store_opens
 step "store sha256 matches results/store_info.json" check_store_hash
@@ -214,6 +238,8 @@ step "ownership_rings counts reproduce" check_ownership_rings
 step "four_regimes counts reproduce results/four_regime_counts.txt" check_four_regimes
 step "GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain" check_gleif_layer
 step "saved Neo4j Browser queries all run read-only" check_saved_queries
+step "EXPLAIN gate on schema fixtures: every statement plans read-only, negative controls rejected" check_explain_gate
+step "Latvia, Estonia and Slovakia stores open with their company counts" check_country_stores
 
 
 if [ -d data/raw/psc_snapshot_2026-12-01 ]; then
@@ -244,6 +270,13 @@ if [ "$FULL" -eq 1 ]; then
     step "notebook_check: the relate-db notebook runs and every expected output appears (rewrites the notebook and its pictures)" check_notebook
   else
     skip "notebook_check" "needs relate-db, nbclient and neo4j-viz for $PYTHON (pip install -r notebooks/requirements.txt)"
+  fi
+  AGENT_PYTHON="${AGENT_PYTHON:-$PYTHON}"
+  if "$AGENT_PYTHON" -c "import mcp, relate" > /dev/null 2>&1; then
+    step "agent tools: MCP handshake and one call to each of the 10 tools" check_agent_tools
+    step "agent A/B oracle: the graph tools answer 60 of 60 against the raw-file key" check_agent_oracle
+  else
+    skip "agent tools" "needs Python 3.10+ with agent/server/requirements.txt; set AGENT_PYTHON"
   fi
   if has_modules "relate, networkx"; then
     step "graph_algorithms reproduce results/graph_algorithms.txt" check_graph_algorithms

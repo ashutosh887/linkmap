@@ -1,0 +1,18 @@
+command: python3 scripts/sk_build_shards.py --out data/work/web_sk
+store: data/work/linkmap-sk.rl
+companies: 411651
+companies_per_shard: 5000
+witness_total_edges: 520590
+eu_listings: 69
+has_lei_edges: 0
+declared_parent_edges: 0
+shard_files: 84
+shard_bytes_total: 23287426
+shard_bytes_largest: 340138
+shard_bytes_median: 286750
+name_files: 53
+name_entries: 411651
+name_bytes: 4977355
+name_biggest_file_bytes: 103757
+files_total: 137
+bytes_total: 28264781

@@ -1,0 +1,11 @@
+command: python3 scripts/ee_web_parity.py
+Estonia browser vs CLI parity: the closure shard is served from data/work/web_ee at the /ee/shards and /ee/names paths of the built site (web/dist copied to data/work/dist_ee_parity),
+imported into the WASM store by the /ee page (web/src/country/CountryPage.tsx, window.__linkmap.eeMemoFor), the memo statements run in Chromium, and the result compared with the same statements through the relate CLI on the full store
+comparison code: scripts/web_api_parity.py (owners with lo, hi, 25% verdict, chain count and witness k; OFAC, UK and EU rows; declared parents; flags; control paths; loops; blocker and path order ignored)
+store: data/work/linkmap-ee.rl; companies with jurisdiction EE: 326185; with a shareholder: 297332
+memos identical, random sample (seed 20261204, from all Estonia companies): 50/50, of which 46 have shareholders
+memos identical, companies with a verdict under some regime (results/ee_four_regime_verdicts.tsv): 54/54
+companies in the checked set whose CLI memo has an OFAC, UK or EU row: 54
+page errors: 0 []
+name search 'virmavia' in the page: 1 hits, first: Virmavia OÜ14720672
+memo page /ee/14720672 renders: True

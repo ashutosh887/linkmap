@@ -1,0 +1,79 @@
+command: python3 scripts/ee_counts.py
+store: data/work/linkmap-ee.rl
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 826739e
+
+Store
+  companies (all Company nodes): 331367
+  Estonian-registered companies: 326185
+  foreign corporate owners (no Estonian number): 5182
+  foreign corporate owners with a foreign registration code: 5123
+  persons: 298399
+  OWNS edges: 394034; from persons 348965; from companies 45069
+  companies with at least one shareholder: 297332
+  companies with a corporate shareholder: 30158
+  companies with a foreign corporate shareholder: 4446
+  two-hop chains Person-OWNS->Company-OWNS->Company: 45245
+  BENEFICIAL_OWNER edges (declared, no percentage): 413581
+  foreign corporate owners by country (top 12): FI 798, ? 445, US 368, LV 344, SE 292, LT 280, GB 253, DE 214, NL 184, CY 182, NO 169, CH 118
+
+Strong list edges (the blockers the queries use)
+  OFAC Person name_only: nodes 35, edges 35
+  UK Company registration_number: nodes 1, edges 1
+  UK Person name_only: nodes 10, edges 10
+  EU Person name_only: nodes 15, edges 15
+
+Blocked under each regime (scripts/four_regimes.py functions on this store; full output results/ee_four_regime_counts.txt)
+  [all-blockers] companies with a verdict under at least one regime: 54
+  [all-blockers] OFAC blocked: 32; possible only: 0
+  [all-blockers] UK owned or controlled: 7; possible only: 0
+  [all-blockers] EU owned or controlled: 16; possible only: 0
+  [all-blockers] UN owned or controlled: 0; possible only: 0
+  [company-blockers-only] companies with a verdict under at least one regime: 0
+  [company-blockers-only] OFAC blocked: 0; possible only: 0
+  [company-blockers-only] UK owned or controlled: 0; possible only: 0
+  [company-blockers-only] EU owned or controlled: 0; possible only: 0
+  [company-blockers-only] UN owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] companies with a verdict under at least one regime: 0
+  [company-and-dob-matched-person-blockers] OFAC blocked: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] UK owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] EU owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] UN owned or controlled: 0; possible only: 0
+
+Top examples (ordered: registration number, company name, person with birth month, person name lead)
+  EU | 10076336 Osaühing Elai Grupp | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> Osaühing Elai Grupp
+  EU | 10502932 osaühing Kartena | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> osaühing Kartena
+  EU | 10573553 ELAI audiitorbüroo OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> ELAI audiitorbüroo OÜ
+  EU | 11554658 ELIAND EHITUS OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> ELIAND EHITUS OÜ
+  EU | 14274770 MemoTrans OÜ | blocker Aleksandr Moisejev (person name only (lead)) | 100.0% | Aleksandr Moisejev -> MemoTrans OÜ
+  EU | 14742656 JEVALDA OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> JEVALDA OÜ
+  EU | 14754234 Home 7 zones OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> Home 7 zones OÜ
+  EU | 16480261 OÜ EXTO Engineering | blocker Alexander Petrov (person name only (lead)) | 100.0% | Alexander Petrov -> OÜ EXTO Engineering
+  EU | 16617085 RimusAuto OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> RimusAuto OÜ
+  EU | 16849766 Kaks Harakat OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> Kaks Harakat OÜ
+  EU | 17270175 FunSpace OÜ | blocker Aleksandr Kalinin (person name only (lead)) | 100.0% | Aleksandr Kalinin -> FunSpace OÜ
+  EU | 17599107 Appkin OÜ | blocker Aleksandr Kalinin (person name only (lead)) | 100.0% | Aleksandr Kalinin -> Appkin OÜ
+  EU | 17641134 Jeliva OÜ | blocker Jelena Ivanova (person name only (lead)) | 100.0% | Jelena Ivanova -> Jeliva OÜ
+  EU | 16291117 Zumud OÜ | blocker Mohammad Mohammadi (person name only (lead)) | 94.0% | Mohammad Mohammadi -> Zumud OÜ
+  EU | 11627788 Malindor Invest OÜ | blocker Alexander Petrov (person name only (lead)) | 67.0% | Alexander Petrov -> Malindor Invest OÜ
+  example rows in total: 55; by basis: {"person name only (lead)": 55}
+
+UK 'more than 50%' check on exact percentages (Estonian edges carry pct; the UK query reads integer bands)
+  UK verdicts: 7; of which the exact holding is 50% or less: 0
+
+Declared beneficial owners who match a list (BENEFICIAL_OWNER edges; Estonian BO means over 25% or control, so these are leads, not 50% verdicts)
+  OFAC name_only: persons 26, companies 31
+  UK name_only: persons 9, companies 11
+  EU name_only: persons 13, companies 19
+
+OFAC entries quoting a Estonia registration number: 11; present in this store (current register or a shareholder row): 0
+  33855 IZIBITS OU 14407679: not in the current register or the shareholder file (not in the current register)
+  37620 BY TRADE OU 12470521: not in the current register or the shareholder file (not in the current register)
+  41989 ELMEC TRADE OU 14291975: not in the current register or the shareholder file (not in the current register)
+  42011 ELFARO OU 14329778: not in the current register or the shareholder file (not in the current register)
+  42740 SCHLOSS HOLDING OU 14783081: not in the current register or the shareholder file (not in the current register)
+  42862 CRYPTOVENIENCE OU 14518456: not in the current register or the shareholder file (not in the current register)
+  42863 CRYPTANET OU 14658163: not in the current register or the shareholder file (not in the current register)
+  47610 GOLD SOLUTION OU 11504442: not in the current register or the shareholder file (not in the current register)
+  48125 BITFINGROUP OU 16323700: not in the current register or the shareholder file (not in the current register)
+  50120 SPE OU 14263832: not in the current register or the shareholder file (not in the current register)
+  50190 FREE SKY SOLUTIONS OU 16251299: not in the current register or the shareholder file (not in the current register)

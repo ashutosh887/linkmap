@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "data" / "work" / "contracts"
 RESULTS = ROOT / "results"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
-IMPORT = ROOT / "queries" / "contracts_import.cypher"
-MEMO = ROOT / "queries" / "contracts_for_company.cypher"
-DOWNSTREAM = ROOT / "queries" / "contracts_awards_downstream.cypher"
+IMPORT = ROOT / "scripts" / "contracts_import.cypher"
+MEMO = ROOT / "scripts" / "contracts" / "contracts_for_company.cypher"
+DOWNSTREAM = ROOT / "scripts" / "contracts" / "contracts_awards_downstream.cypher"
 BATCH = 5000
 COUNT = ("MATCH (a:Award) WITH count(a) AS awards OPTIONAL MATCH (b:Buyer) WITH awards, count(b) AS buyers "
          "OPTIONAL MATCH ()-[x:AWARDED]->() WITH awards, buyers, count(x) AS awarded "
@@ -121,7 +121,7 @@ def main():
     before, after = args.source.stat().st_size, args.target.stat().st_size
     lines = [f"command: /tmp/lmvenv/bin/python scripts/contracts_import.py --source {args.source.name} --target {args.target.resolve().relative_to(ROOT)}"
              + (f" --since {args.since}" if args.since else "") + (" --without-title" if args.without_title else "") + (" --without-names" if args.without_names else "") + f" --sample {sample}",
-             "statements: queries/contracts_import.cypher, run in order with batched $buyers, $awards and $links parameters, then relate clone to compact",
+             "statements: scripts/contracts_import.cypher, run in order with batched $buyers, $awards and $links parameters, then relate clone to compact",
              "scope: awards with at least one supplier that is a Company in the store; suppliers outside the store have no ownership data to screen"
              + (f"; awards dated {args.since} or later" if args.since else "") + ("; award titles left out" if args.without_title else "") + ("; supplier names as written on the notice left out" if args.without_names else ""),
              f"parameters: buyers {len(params['buyers'])}, awards {len(params['awards'])}, award-to-company links {params['links']}",

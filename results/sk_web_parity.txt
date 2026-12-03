@@ -1,0 +1,11 @@
+command: python3 scripts/sk_web_parity.py
+Slovakia browser vs CLI parity: the closure shard is served from data/work/web_sk at the /sk/shards and /sk/names paths of the built site (web/dist copied to data/work/dist_sk_parity),
+imported into the WASM store by the /sk page (web/src/country/CountryPage.tsx, window.__linkmap.skMemoFor), the memo statements run in Chromium, and the result compared with the same statements through the relate CLI on the full store
+comparison code: scripts/web_api_parity.py (owners with lo, hi, 25% verdict, chain count and witness k; OFAC, UK and EU rows; declared parents; flags; control paths; loops; blocker and path order ignored)
+store: data/work/linkmap-sk.rl; companies with jurisdiction SK: 398079; with a shareholder: 393803
+memos identical, random sample (seed 20261204, from all Slovakia companies): 50/50, of which 50 have shareholders
+memos identical, companies with a verdict under some regime (results/sk_four_regime_verdicts.tsv): 52/52
+companies in the checked set whose CLI memo has an OFAC, UK or EU row: 52
+page errors: 0 []
+name search 'tabak invest' in the page: 3 hits, first: Tabak Invest s.r.o.36759244
+memo page /sk/45946892 renders: True
