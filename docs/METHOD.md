@@ -24,7 +24,7 @@ It matches the store on 364 of 364 companies (300 seeded random plus the 64 comp
 
 ## Any of 1,011,235 companies opens in the browser
 
-https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The site (`web/`, React, TypeScript, Vite, Tailwind) has no server code. Each route is prerendered with its own title, description, canonical link and structured data, plus `/sitemap.xml`, `/robots.txt` and `/llms.txt`. `scripts/build_shards.py` cuts the store into 204 shards of 5,000 companies each (median 391,488 bytes) and 103 name files (10,327,588 bytes), 307 files and 86,912,937 bytes in all (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership (up to 7 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. Opening a company takes a median 63 ms from click to data once the engine is loaded, and the memo statements take a median 5.2 ms in WASM. The first memo after a cold load took 1,209 ms, with 316 ms to load the engine (`results/web_api_timing.txt`, headless Chromium).
+https://trylinkmap.vercel.app opens any of the 1,011,235 companies. The site (`web/`, React, TypeScript, Vite, Tailwind) has no server code. Each route is prerendered with its own title, description, canonical link and structured data, plus `/sitemap.xml`, `/robots.txt` and `/llms.txt`. `scripts/build_shards.py` cuts the store into 204 shards of 5,000 companies each (median 404,609 bytes) and 103 name files (10,327,588 bytes), 307 files and 90,009,703 bytes in all (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership (up to 7 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. Opening a company takes a median 63 ms from click to data once the engine is loaded, and the memo statements take a median 5.2 ms in WASM. The first memo after a cold load took 1,209 ms, with 316 ms to load the engine (`results/web_api_timing.txt`, headless Chromium).
 
 `scripts/web_api_parity.py` compares screening values, not sentences: owners with bands, verdicts, chains, witness counts, the OFAC, UK and EU rows, GLEIF declared parents, flags and control paths. 200 of 200 random companies, 75 of 75 with an OFAC, UK or EU verdict and 759 of 759 in an ownership loop match (`results/web_api_parity.txt`).
 
@@ -173,7 +173,7 @@ Large holding groups and corporate-services nominees top the list, so the rankin
 
 `/portfolio` screens up to 500 Companies House numbers in the browser. Paste them, drop a CSV with a `number` or `company_number` column, or press "Load 25 sample companies". Each company gets the OFAC and UK rulings, register flags and ownership loops, a link to its memo, and a Markdown or CSV report to download. The page keeps the previous run in the browser and shows what changed. The list never leaves the browser, and every Cypher statement runs in Relate compiled to WebAssembly.
 
-`web/scripts/portfolio_check.mjs` (`results/portfolio_check.txt`, seed 887) screened 100 companies in the page, and all 100 got the same verdict as the CLI memo, with no page error. The batch took 1.7 s, a median 17.5 ms per company, with 78 shard fetches.
+`web/scripts/portfolio_check.mjs` (`results/portfolio_check.txt`, seed 887) screened 100 companies in the page, and all 100 got the same verdict as the CLI memo, with no page error. The batch took 2.5 s, a median 25.3 ms per company, with 72 shard fetches.
 
 ```
 node web/scripts/portfolio_check.mjs

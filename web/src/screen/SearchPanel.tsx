@@ -76,7 +76,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
   };
 
   return (
-    <section aria-label="Search" data-compact={compact} className={compact ? 'rounded-xl bg-card p-3 ring-1 ring-foreground/10' : 'rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:p-6'}>
+    <section aria-label="Search" data-compact={compact} className={compact ? 'rounded-lg bg-card p-3 border border-border' : 'rounded-lg bg-card p-4 border border-border sm:p-6'}>
       <div className={action ? 'flex items-start gap-2' : undefined}>
       <form onSubmit={submit} role="search" autoComplete="off" className={action ? 'min-w-0 flex-1' : undefined}>
         <label htmlFor="query" className={compact ? 'sr-only' : 'mb-1 block font-heading text-lg font-semibold'}>Company number or name</label>
@@ -107,7 +107,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
               <p data-testid="suggest-head" className="suggest-head mb-1 text-sm text-muted-foreground">
                 {suggestions.rows.length} match{suggestions.rows.length === 1 ? '' : 'es'} for &quot;{suggestions.query}&quot;{suggestions.everyWord ? ', any word in the name' : ''}. Pick one to screen.
               </p>
-              <CommandList className="suggest max-h-72 rounded-lg bg-background ring-1 ring-foreground/10">
+              <CommandList className="suggest max-h-72 rounded-lg bg-background border border-border">
                 {suggestions.rows.map((row) => (
                   <CommandItem key={row.number} value={row.number} onSelect={() => onOpen(row.number)} data-testid="suggestion" className="min-h-11 gap-3 px-3">
                     <span className="suggest-name min-w-0 flex-1 truncate font-medium">{row.name ?? `Company ${row.number}`}</span>

@@ -47,11 +47,13 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
   const drag = useRef<{ pointer: number; x: number; y: number; origin: View } | null>(null);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
   const [dragging, setDragging] = useState(false);
+  const [narrow, setNarrow] = useState(false);
 
   const fit = useCallback((readable: boolean) => {
     const box = frame.current?.getBoundingClientRect();
     if (!box) return;
     const whole = Math.min(box.width / layout.width, box.height / layout.height);
+    setNarrow(box.width < NARROW_FRAME);
     const floor = box.width < NARROW_FRAME ? NARROW_READABLE_SCALE : READABLE_SCALE;
     const k = Math.min(1, readable ? Math.max(whole, floor) : whole);
     const target = layout.target;
@@ -128,12 +130,12 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
 
   if (!memo.edges.length) return null;
 
-  const height = Math.min(Math.max(layout.height * 0.9, 360), 620);
+  const height = narrow ? Math.min(Math.max(layout.height * NARROW_READABLE_SCALE + 24, 230), 440) : Math.min(Math.max(layout.height * 0.9, 300), 560);
   const edges = [...layout.edges].sort((a, b) => Number(hot.has(relKey(a.rel_id))) - Number(hot.has(relKey(b.rel_id))));
 
   return (
     <TooltipProvider>
-    <div className="relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10" data-testid="graph">
+    <div className="relative overflow-hidden rounded-lg border border-border bg-card" data-testid="graph">
       <div
         ref={frame}
         role="group"
@@ -236,12 +238,12 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
           </g>
         </svg>
       </div>
-      <div className="absolute top-2 right-2 flex flex-col gap-1">
+      <div className={narrow ? 'flex justify-end gap-2 border-t border-border bg-card px-3 py-2' : 'absolute top-2 right-2 flex flex-col gap-1'}>
         <GraphButton label="Zoom in" onClick={() => zoomCentre(1.25)}><PlusIcon /></GraphButton>
         <GraphButton label="Zoom out" onClick={() => zoomCentre(1 / 1.25)}><MinusIcon /></GraphButton>
         <GraphButton label="Fit the whole graph" onClick={() => fit(false)}><MaximizeIcon /></GraphButton>
       </div>
-      <p className="border-t border-border px-3 py-2 text-sm text-muted-foreground">
+      <p className="border-t border-border bg-subtle px-3 py-2 text-sm text-muted-foreground">
         Drag to pan, buttons or Ctrl and scroll to zoom. Select an owner to trace its chains.
       </p>
     </div>

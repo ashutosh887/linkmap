@@ -1,0 +1,10 @@
+source: https://ofac.treasury.gov/faqs/401
+fetched: 2026-12-03
+examples on the page: 5
+example 1: page stakes [50, 50], fixture stakes [50, 50]; page says Entity B blocked, fixture says blocked: match
+example 2: page stakes [25, 25, 50, 50], fixture stakes [25, 25, 50, 50]; page says Entity C blocked, fixture says blocked: match
+example 3: page stakes [10, 40, 50], fixture stakes [10, 40, 50]; page says Entity B blocked, fixture says blocked: match
+example 4: page stakes [25, 25, 25, 50], fixture stakes [25, 25, 25, 50]; page says Entity C not blocked, fixture says not blocked: match
+example 5: page stakes [25, 25, 50, 50], fixture stakes [25, 25, 50, 50]; page says Entity C not blocked, fixture says not blocked: match
+examples missing from the page: none
+mismatches: 0

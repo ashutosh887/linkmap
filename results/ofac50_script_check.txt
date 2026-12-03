@@ -1,0 +1,6 @@
+scripts/ofac50.py store-wide statement: queries/ofac_50_all.cypher
+statement checked against OFAC FAQ 401 by scripts/rule_fixture_check.py: queries/ofac_50_blockers_all.cypher (results/ofac_faq401_check.txt)
+the two statements share their ownership walk; blockers_all returns the blocker detail as well
+rows from ofac_50_all: 59
+rows from ofac_50_blockers_all: 59
+companies whose lo, hi, confirmed or directly_listed differ: 0

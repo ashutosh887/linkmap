@@ -32,7 +32,7 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
   const rawHi = owner.chains.reduce((sum, chain) => sum + chain.chain_hi, 0);
   const capped = rawLo > 100 || rawHi > 100;
   return (
-    <Card data-testid="owner-detail" className="gap-4 shadow-none">
+    <Card data-testid="owner-detail" className="gap-4 rounded-lg shadow-none">
       <CardHeader>
         <CardTitle className="text-lg">
           {formatCompanyName(owner.name)}: <span className="num">{band(owner.lo, owner.hi)}</span>
@@ -44,7 +44,7 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
       <CardContent>
         <ol className="chains space-y-3">
           {owner.chains.map((chain) => (
-            <li key={chain.rel_ids.join()} className="space-y-1.5 rounded-lg bg-muted/50 p-3 text-sm">
+            <li key={chain.rel_ids.join()} className="space-y-1.5 rounded-md bg-subtle p-3 text-sm">
               <div aria-label={chainText(chain)} className="flex flex-wrap items-center gap-1.5">
                 {chain.path.map((name, index) => (
                   <Fragment key={`${name}-${index}`}>
@@ -79,7 +79,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
       <MemoSection id="graph" title="Ownership graph" lede="Percentages are the stake along each link. Select an owner to trace the chains behind its share.">
         <div className="space-y-6">
           {memo.edges.length ? (
-            <Suspense fallback={<Skeleton className="h-[360px] rounded-xl" aria-hidden="true" />}>
+            <Suspense fallback={<Skeleton className="h-[240px] rounded-lg" aria-hidden="true" />}>
               <OwnershipGraph memo={memo} selectedId={selectedId} onSelect={toggle} marks={graphMarks(memo)} />
             </Suspense>
           ) : null}
@@ -88,7 +88,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
       </MemoSection>
       <MemoSection id="owners" title="Owners now, at the 25% threshold" lede="Each bar runs from 0 to 100% of the company. The shaded zone marks 50% or more.">
         {memo.owners.length ? (
-          <Card className="gap-0 overflow-hidden py-0 shadow-none">
+          <Card className="gap-0 overflow-hidden rounded-lg py-0 shadow-none">
             <Table data-testid="owners-table">
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
@@ -133,7 +133,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                       <TableCell className="hidden sm:table-cell">{owner.type}</TableCell>
                       <TableCell className="min-w-36">
                         <span className="num block text-sm">{band(owner.lo, owner.hi)}</span>
-                        <StakeBar low={owner.lo} high={owner.hi} size="sm" className="mt-1.5 max-w-48" />
+                        <StakeBar low={owner.lo} high={owner.hi} size="md" className="mt-2 max-w-56" />
                       </TableCell>
                       <TableCell>
                         <Pill size="sm" className={cn('pill', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</Pill>

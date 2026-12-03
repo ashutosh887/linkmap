@@ -20,14 +20,14 @@ function MemoSkeleton({ text }: { text: string }) {
       </div>
       <p className="text-sm text-muted-foreground">{text}</p>
       <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <Skeleton className="h-96 rounded-xl" />
+        <Skeleton className="h-96 rounded-lg" />
         <div className="space-y-4">
-          <Skeleton className="h-10 w-2/3 rounded-xl" />
+          <Skeleton className="h-10 w-2/3 rounded-lg" />
           <div className="grid gap-4 md:grid-cols-2">
-            <Skeleton className="h-56 rounded-xl" />
-            <Skeleton className="h-56 rounded-xl" />
+            <Skeleton className="h-56 rounded-lg" />
+            <Skeleton className="h-56 rounded-lg" />
           </div>
-          <Skeleton className="h-72 rounded-xl" />
+          <Skeleton className="h-72 rounded-lg" />
         </div>
       </div>
     </div>

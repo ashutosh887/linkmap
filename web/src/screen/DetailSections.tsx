@@ -80,7 +80,7 @@ export function FlagsSection({ memo }: { memo: Memo }) {
   if (!memo.flags.length) return null;
   return (
     <MemoSection id="flags" title="Register flags" lede="Current PSC statements, super-secure records and exemptions on the register for this company.">
-      <ul data-testid="flags" className="flags divide-y divide-border overflow-hidden rounded-xl ring-1 ring-foreground/10">
+      <ul data-testid="flags" className="flags divide-y divide-border overflow-hidden rounded-lg border border-border">
         {memo.flags.map((flag) => (
           <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="bg-card px-4 py-3 text-sm">
             {flagLine(flag)}
@@ -95,7 +95,7 @@ export function ControlsSection({ memo }: { memo: Memo }) {
   if (!memo.controls.length) return null;
   return (
     <MemoSection id="control" title="Control without ownership">
-      <ul data-testid="controls" className="controls divide-y divide-border overflow-hidden rounded-xl text-sm ring-1 ring-foreground/10">
+      <ul data-testid="controls" className="controls divide-y divide-border overflow-hidden rounded-lg text-sm border border-border">
         {memo.controls.map((control) => {
           const flags: string[] = [];
           if (control.appoints) flags.push('appoints directors');
@@ -122,7 +122,7 @@ export function DeclaredParentsSection({ memo }: { memo: Memo }) {
       title="Declared parents"
       lede="The parents this company's LEI record names in GLEIF (accounting consolidation, CC0). A control path, not a share: no sanctions test uses it."
     >
-      <ul data-testid="declared-parents" className="divide-y divide-border overflow-hidden rounded-xl text-sm ring-1 ring-foreground/10">
+      <ul data-testid="declared-parents" className="divide-y divide-border overflow-hidden rounded-lg text-sm border border-border">
         {memo.declaredParents.map((parent) => {
           const absent = parent.in_psc_chain === 'absent';
           return (

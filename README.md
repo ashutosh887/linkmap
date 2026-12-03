@@ -1,14 +1,16 @@
 # LinkMap
 
-Who owns this company, and does a sanctions regime reach it when no list names it? LinkMap answers with a screening memo: the owners behind a company through chains of other companies, and the OFAC, UK and EU rulings side by side. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
+LinkMap tells you who owns a UK company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
 
 It is for a compliance analyst, a sanctions lawyer or a journalist who has a company number or an LEI and needs a lead list, not a determination.
 
 **Measured headline.** 28 UK companies are blocked under the OFAC 50% rule through listed companies. 25 of the 28 are on no list. A list lookup finds 3 (`results/ofac50_counts.txt`).
 
-**Live:** https://trylinkmap.vercel.app. Open [02873779](https://trylinkmap.vercel.app/screen/02873779) to see OFAC and the UK disagree on the same chain, or [01544410](https://trylinkmap.vercel.app/screen/01544410) for the owner on a UK designation day.
+## Try it in 30 seconds
 
-**Try it in 3 commands**
+**In the browser, nothing to install:** open [trylinkmap.vercel.app/screen/02873779](https://trylinkmap.vercel.app/screen/02873779). Robinbest Limited is blocked under OFAC and not owned or controlled under the UK test, on the same chain. Search any of the 1,011,235 UK companies from the home page, or paste an LEI for a company elsewhere.
+
+**On your machine, three commands:**
 
 ```
 curl -sSfL https://relatedb.ai/install.sh | bash
@@ -16,9 +18,21 @@ git clone https://github.com/ashutosh887/linkmap.git && cd linkmap
 ./setup.sh 02873779
 ```
 
+`setup.sh` opens `linkmap.rl` read-only and prints the memo.
+
 [![The live screening memo for ROBINBEST LIMITED (02873779): OFAC blocked, UK not owned or controlled](assets/readme/linkmap-memo-02873779.png)](https://trylinkmap.vercel.app/screen/02873779)
 
-*Robinbest Limited (02873779) on the live site, blocked under OFAC and not owned or controlled under the UK test.*
+*Robinbest Limited (02873779) on the live site.*
+
+**Then try one of these:**
+
+| Try | How |
+|---|---|
+| The owner on a UK designation day | [01544410](https://trylinkmap.vercel.app/screen/01544410) |
+| Ask what one new designation would reach | [/what-if](https://trylinkmap.vercel.app/what-if) |
+| Screen a company outside the UK | `python3 scripts/global_memo.py 5299007PQV6X4DPL9Y20`, or `/entity/<LEI>` on the site |
+| Let an agent query the graph | `relate serve --mcp stdio --database ./linkmap.rl --read-only --safe` ([transcript](results/mcp_transcript.txt)) |
+| Open the store in Neo4j Browser | `relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap`, see [Neo4j Browser](#neo4j-browser-the-driver-and-gds-open-the-same-store) |
 
 ## What it covers
 
@@ -124,7 +138,7 @@ The repo root holds `linkmap.rl`, 94.1 MB, so a judge can open it without a rebu
 
 ## Outside the UK: any LEI
 
-`linkmap-global.rl` (20.5 MB) screens companies in any country. It holds 186,774 LEI entities that have a GLEIF parent, a child or a list edge, out of the 3,514,651 in the GLEIF Golden Copy, plus their consolidation chains and OFAC, UK and EU list matches. It uses the same name guards as the UK store and adds one more: exactly one LEI may carry a matched name. Within their chains, 101 entities have a listed parent, 100 of them outside the UK, for example Lukoil International GmbH in Austria and Nayara Energy Singapore (`results/global_listed_parent_counts.txt`). GLEIF records consolidation and no percentages, so the OFAC reading is "control indicated, percentage unknown". Run `python3 scripts/global_memo.py 5299007PQV6X4DPL9Y20`. On the site the same memo is at `/entity/<LEI>`. The browser memo matched the CLI on 135 of 135 LEIs (`results/global_parity.txt`). [docs/GLOBAL.md](docs/GLOBAL.md) has the method and the limits.
+`linkmap-global.rl` (20,492,288 bytes, `results/global_build.txt`) screens companies in any country. It holds 186,774 LEI entities that have a GLEIF parent, a child or a list edge, out of the 3,514,651 in the GLEIF Golden Copy, plus their consolidation chains and OFAC, UK and EU list matches. It uses the same name guards as the UK store and adds one more: exactly one LEI may carry a matched name. Within their chains, 101 entities have a listed parent, 100 of them outside the UK, for example Lukoil International GmbH in Austria and Nayara Energy Singapore (`results/global_listed_parent_counts.txt`). GLEIF records consolidation and no percentages, so the OFAC reading is "control indicated, percentage unknown". Run `python3 scripts/global_memo.py 5299007PQV6X4DPL9Y20`. On the site the same memo is at `/entity/<LEI>`. The browser memo matched the CLI on 135 of 135 LEIs (`results/global_parity.txt`). [docs/GLOBAL.md](docs/GLOBAL.md) has the method and the limits.
 
 ## What the memo shows
 
@@ -159,6 +173,7 @@ A script in `scripts/` writes each number to `results/`. [docs/RESULTS.md](docs/
 | Store size | 94,056,448 bytes | `results/store_info.json` |
 | UK companies owned or controlled under the EU test with no OFAC or UK verdict | 12 (7 counting listed companies only) | `results/four_regime_counts.txt` |
 | UK companies with a GLEIF declared parent that their PSC chain does not show | 3,108 | `results/gleif_layer_counts.txt` |
+| `scripts/ofac50.py` rule against the five worked examples on OFAC FAQ 401, stakes and verdicts | 5 of 5 match the fixture | `results/ofac_faq401_text_check.txt` |
 | Chains still standing on the live Companies House pages | 20 of 20 | `results/handcheck_live.txt` |
 | Independent plain-Python walk agrees with the store | 364 of 364 companies | `results/independent_walk.txt` |
 | Page memos identical to the CLI memo on the live site, OFAC, UK, EU and GLEIF parents included | 200 of 200 random, 75 of 75 with an OFAC, UK or EU verdict, 759 of 759 in an ownership loop | `results/web_api_parity.txt` (local build: `results/web_api_parity_local.txt`) |
@@ -205,7 +220,7 @@ Relate has no algorithm library, so `scripts/graph_algorithms.py` reads the 1,02
 
 - 227,857 ownership groups. The largest has 66,543 companies and people.
 - Strongly connected components contain all 759 loop companies from the Cypher loop query, plus 32 in loops of 4 to 14 companies that the 2- and 3-company query misses. The largest holds 14 Clarion Events and PSPA holding companies, and `queries/ownership_loops_long.cypher` confirms it in Cypher.
-- 1,852 foreign owners carry a placeholder registration number such as `N/A`, `NONE` or `00000000`. 133 of these nodes merge more than one foreign owner (2,682 edges). None has an incoming edge, so no chain runs through two merged owners, but the owner name on those edges can be wrong.
+- 1,852 foreign owners carry a placeholder registration number such as NONE, N/A or 00000000. 133 of these nodes merge more than one foreign owner (2,682 edges). None has an incoming edge, so no chain runs through two merged owners, but the owner name on those edges can be wrong.
 
 The notebook `notebooks/linkmap_tour.ipynb` runs the same steps and draws the paths with `neo4j-viz`. Run `pip install -r notebooks/requirements.txt`, then `jupyter lab notebooks/linkmap_tour.ipynb`.
 
