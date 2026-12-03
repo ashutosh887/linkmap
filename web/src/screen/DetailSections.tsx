@@ -5,7 +5,6 @@ import { band, keepDate } from '@/lib/format';
 import { CircleCheckIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { StakeBar } from '@/components/StakeBar';
 import { cn } from '@/lib/utils';
 import { formatCompanyName } from '@/lib/companyName';
@@ -38,36 +37,30 @@ export function DesignationSection({ memo }: { memo: Memo }) {
               <span className="block font-sans text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>
             </h4>
             {party.owners.length ? (
-              <Card className="holders mt-3 gap-0 overflow-hidden py-0 shadow-none">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="hover:bg-transparent">
-                      <TableHead className="pl-4 text-muted-foreground">Holder</TableHead>
-                      <TableHead className="text-muted-foreground">Stake</TableHead>
-                      <TableHead className="text-muted-foreground">Held</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {party.owners.map((owner) => (
-                      <TableRow key={`${owner.name}-${owner.notifiedOn}`} className={cn(owner.ceasedOn && 'ended')}>
-                        <TableCell className="pl-4 font-medium whitespace-normal">{owner.name}</TableCell>
-                        <TableCell className="min-w-36">
-                          {owner.lo == null || owner.hi == null ? <span className="num">share not stated</span> : (
-                            <>
-                              <span className="num block">{band(owner.lo, owner.hi)}</span>
-                              <StakeBar low={owner.lo} high={owner.hi} size="sm" className="mt-1.5 max-w-48" />
-                            </>
-                          )}
-                        </TableCell>
-                        <TableCell className="whitespace-normal text-muted-foreground">
-                          notified {keepDate(owner.notifiedOn ?? 'date not stated')}{owner.ceasedOn ? `, ceased ${keepDate(owner.ceasedOn)}` : ', still held'}
-                          {owner.ceasedOn ? <Pill size="sm" className="tag-review mt-1 flex border-caution/30 bg-caution-soft text-caution">divestment to review</Pill> : null}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
+              <ul className="holders mt-3 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+                <li aria-hidden="true" className="hidden grid-cols-[minmax(0,1fr)_12rem_minmax(0,1fr)] gap-x-6 bg-subtle px-4 py-2 text-sm text-muted-foreground sm:grid">
+                  <span>Holder</span>
+                  <span>Stake</span>
+                  <span>Held</span>
+                </li>
+                {party.owners.map((owner) => (
+                  <li key={`${owner.name}-${owner.notifiedOn}`} className={cn('grid gap-x-6 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_12rem_minmax(0,1fr)]', owner.ceasedOn && 'ended')}>
+                    <p className="font-medium break-words">{formatCompanyName(owner.name)}</p>
+                    <div>
+                      {owner.lo == null || owner.hi == null ? <span className="num text-sm">share not stated</span> : (
+                        <>
+                          <span className="num block text-sm">{band(owner.lo, owner.hi)}</span>
+                          <StakeBar low={owner.lo} high={owner.hi} size="sm" className="mt-1.5 max-w-48" />
+                        </>
+                      )}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      <p className="num">notified {keepDate(owner.notifiedOn ?? 'date not stated')}{owner.ceasedOn ? `, ceased ${keepDate(owner.ceasedOn)}` : ', still held'}</p>
+                      {owner.ceasedOn ? <Pill size="sm" className="tag-review mt-1.5 border-caution/30 bg-caution-soft text-caution">divestment to review</Pill> : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             ) : <p className="mt-2 text-sm text-muted-foreground">No owner on record on that date.</p>}
           </li>
         ))}

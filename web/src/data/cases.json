@@ -1,0 +1,336 @@
+{
+ "hero": {
+  "number": "02873779",
+  "name": "ROBINBEST LIMITED",
+  "links": [
+   {
+    "from": "Mr Salim Ahmed Said",
+    "fromKind": "Person",
+    "to": "THE WILLETT HOTEL LIMITED",
+    "toNumber": "02824078",
+    "lo": 75,
+    "hi": 100
+   },
+   {
+    "from": "THE WILLETT HOTEL LIMITED",
+    "fromKind": "Company",
+    "to": "ROBINBEST LIMITED",
+    "toNumber": "02873779",
+    "lo": 75,
+    "hi": 100
+   }
+  ],
+  "listed": {
+   "name": "THE WILLETT HOTEL LIMITED",
+   "directly": true
+  },
+  "effective": {
+   "owner": "Mr Salim Ahmed Said",
+   "lo": 56.25,
+   "hi": 100,
+   "verdict": "confirmed"
+  },
+  "ofac": "blocked",
+  "uk": "not owned or controlled",
+  "personMatch": "name and birth month and year agree",
+  "sources": [
+   "results/sanctions_verdicts.tsv",
+   "results/neo4j_roundtrip.txt",
+   "results/person_matching.txt"
+  ]
+ },
+ "cases": {
+  "listLookup": {
+   "listed": 3,
+   "confirmed": 28,
+   "unlisted": 25
+  },
+  "loop": {
+   "numbers": [
+    "00238937",
+    "00481406"
+   ],
+   "names": [
+    "JOHN LEWIS PARTNERSHIP PLC",
+    "JOHN LEWIS PARTNERSHIP TRUST LIMITED"
+   ],
+   "links": [
+    {
+     "lo": 75,
+     "hi": 100
+    },
+    {
+     "lo": 75,
+     "hi": 100
+    }
+   ],
+   "circular": {
+    "lo": 56.25,
+    "hi": 100
+   },
+   "loops": 389,
+   "companies": 759,
+   "trusteeLoops": 249
+  },
+  "euOnly": {
+   "number": "06296371",
+   "name": "Aricom Treasury Uk Limited",
+   "verdicts": {
+    "ofac": "not blocked",
+    "uk": "not owned or controlled",
+    "eu": "owned or controlled"
+   },
+   "euOnlyCompanies": 12,
+   "euOwned": 12
+  },
+  "latvia": {
+   "regcode": "40103836713",
+   "name": "SIA \"SAHIN\"",
+   "blocker": "Sabiedrība ar ierobežotu atbildību \"FALCON INTERNATIONAL\"",
+   "basis": "registration number",
+   "stake": 100,
+   "path": [
+    "Sabiedrība ar ierobežotu atbildību \"FALCON INTERNATIONAL\"",
+    "SIA \"SAHIN\""
+   ],
+   "companies": 167489,
+   "verdicts": 26
+  },
+  "gleif": {
+   "number": "00000950",
+   "name": "CNA INSURANCE COMPANY LIMITED",
+   "lei": "2138005IN7V37NDR3H65",
+   "parentKind": "ultimate",
+   "parent": "LOEWS CORPORATION",
+   "parentLei": "R8V1FN4M5ITGZOG7BS19",
+   "parentCountry": "US",
+   "pscOwner": "CNA EUROPE HOLDINGS LIMITED",
+   "pscOwnerNumber": "03526047",
+   "pscBand": {
+    "lo": 75,
+    "hi": 100
+   },
+   "absent": 3108,
+   "withParent": 7978,
+   "outside": 1435
+  },
+  "whatIf": {
+   "party": "CSC FINANCIAL SERVICES HOLDINGS LIMITED",
+   "number": "10763268",
+   "confirmed": 1708,
+   "possible": 1728,
+   "transaction": 1708,
+   "agreed": 8,
+   "checked": 8,
+   "parties": 640983
+  }
+ },
+ "live": {
+  "02873779": {
+   "name": "ROBINBEST LIMITED",
+   "rulings": {
+    "ofac": "Blocked",
+    "uk": "Not owned or controlled",
+    "eu": "Not owned or controlled"
+   },
+   "owners": [
+    {
+     "name": "Mr Salim Ahmed Said",
+     "type": "Person",
+     "lo": 56.25,
+     "hi": 100,
+     "chains": [
+      {
+       "path": [
+        "Mr Salim Ahmed Said",
+        "THE WILLETT HOTEL LIMITED",
+        "ROBINBEST LIMITED"
+       ],
+       "lo": [
+        75,
+        75
+       ],
+       "hi": [
+        100,
+        100
+       ],
+       "chainLo": 56.25,
+       "chainHi": 100
+      }
+     ]
+    }
+   ],
+   "eu": [],
+   "loops": [],
+   "declaredParents": []
+  },
+  "00238937": {
+   "name": "JOHN LEWIS PARTNERSHIP PLC",
+   "rulings": {
+    "ofac": "Not blocked in what the screen could see",
+    "uk": "Not owned or controlled in what the screen could see",
+    "eu": "Not owned or controlled in what the screen could see"
+   },
+   "owners": [],
+   "eu": [],
+   "loops": [
+    {
+     "size": 2,
+     "numbers": [
+      "00238937",
+      "00481406"
+     ],
+     "names": [
+      "JOHN LEWIS PARTNERSHIP PLC",
+      "JOHN LEWIS PARTNERSHIP TRUST LIMITED"
+     ],
+     "lo_stakes": [
+      75,
+      75
+     ],
+     "hi_stakes": [
+      100,
+      100
+     ],
+     "circular_lo": 56.25,
+     "circular_hi": 100
+    }
+   ],
+   "declaredParents": []
+  },
+  "06296371": {
+   "name": "Aricom Treasury Uk Limited",
+   "rulings": {
+    "ofac": "Not blocked in what the screen could see",
+    "uk": "Not owned or controlled in what the screen could see",
+    "eu": "Owned or controlled"
+   },
+   "owners": [
+    {
+     "name": "PETROPAVLOVSK PLC",
+     "type": "Company",
+     "lo": 56.25,
+     "hi": 100,
+     "chains": [
+      {
+       "path": [
+        "PETROPAVLOVSK PLC",
+        "Aricom Finance Uk Limited",
+        "Aricom Treasury Uk Limited"
+       ],
+       "lo": [
+        75,
+        75
+       ],
+       "hi": [
+        100,
+        100
+       ],
+       "chainLo": 56.25,
+       "chainHi": 100
+      }
+     ]
+    }
+   ],
+   "eu": [
+    {
+     "name": "Aricom Finance Uk Limited",
+     "lo": 75,
+     "hi": 100,
+     "paths": [
+      [
+       "PETROPAVLOVSK PLC",
+       "Aricom Finance Uk Limited",
+       "Aricom Treasury Uk Limited"
+      ]
+     ],
+     "controls": true
+    }
+   ],
+   "loops": [],
+   "declaredParents": []
+  },
+  "00000950": {
+   "name": "CNA INSURANCE COMPANY LIMITED",
+   "rulings": {
+    "ofac": "Not blocked in what the screen could see",
+    "uk": "Not owned or controlled in what the screen could see",
+    "eu": "Not owned or controlled in what the screen could see"
+   },
+   "owners": [
+    {
+     "name": "Cna Financial Corporation",
+     "type": "Company",
+     "lo": 56.25,
+     "hi": 100,
+     "chains": [
+      {
+       "path": [
+        "Cna Financial Corporation",
+        "CNA EUROPE HOLDINGS LIMITED",
+        "CNA INSURANCE COMPANY LIMITED"
+       ],
+       "lo": [
+        75,
+        75
+       ],
+       "hi": [
+        100,
+        100
+       ],
+       "chainLo": 56.25,
+       "chainHi": 100
+      }
+     ]
+    }
+   ],
+   "eu": [],
+   "loops": [],
+   "declaredParents": [
+    {
+     "lei": "2138005IN7V37NDR3H65",
+     "kind": "direct",
+     "parent_lei": "549300YX2GSZD7YG1R84",
+     "parent_name": "CNA FINANCIAL CORPORATION",
+     "country": "US",
+     "registration_authority": "RA000602",
+     "registration_id": "662910",
+     "in_psc_chain": "number"
+    },
+    {
+     "lei": "2138005IN7V37NDR3H65",
+     "kind": "ultimate",
+     "parent_lei": "R8V1FN4M5ITGZOG7BS19",
+     "parent_name": "LOEWS CORPORATION",
+     "country": "US",
+     "registration_authority": "RA000602",
+     "registration_id": "733122",
+     "in_psc_chain": "absent"
+    }
+   ]
+  },
+  "40103836713": {
+   "ofac": [
+    {
+     "name": "Sabiedrība ar ierobežotu atbildību \"FALCON INTERNATIONAL\"",
+     "lo": 100,
+     "hi": 100,
+     "paths": [
+      [
+       "Sabiedrība ar ierobežotu atbildību \"FALCON INTERNATIONAL\"",
+       "SIA \"SAHIN\""
+      ]
+     ]
+    }
+   ],
+   "owners": [
+    {
+     "lo": 100,
+     "hi": 100,
+     "verdict": "confirmed",
+     "chains": 1
+    }
+   ]
+  }
+ }
+}

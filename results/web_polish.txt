@@ -1,0 +1,51 @@
+command: LINKMAP_URL=http://127.0.0.1:4173 node web/scripts/polish_shots.mjs results/web_polish/before (before the pass) and LINKMAP_URL=http://127.0.0.1:4173 node web/scripts/polish_shots.mjs results/web_polish/after (after it), against npm --prefix web run build served by node web/scripts/serve.mjs 4173
+reference shots: node web/scripts/reference_shots.mjs (results/web_polish/reference: linear.app at 1280, vercel.com and ycombinator.com at 390 and 1280; linear.app at 390 timed out)
+graph proof: node web/scripts/graph_shots.mjs (results/web_polish/graph, results/web_polish/graph_check.txt)
+bundle: node web/scripts/bundle_report.mjs (results/web_polish/bundle.txt)
+lighthouse: node web/scripts/lighthouse_runs.mjs http://127.0.0.1:4174 / 3 (results/web_polish/lighthouse.txt)
+axe and target sizes: node web/scripts/ui_audit.mjs http://127.0.0.1:4173 --out results/web_polish/ui_audit.txt
+date: 2026-12-03
+
+What the reference sites share: one type move per screen, wide margins, flat canvas with no pattern behind the hero, very few chips or coloured labels, one button style, links that read as text.
+
+Inconsistencies found in the before shots, and what changed
+
+Landing
+1. A grid pattern sat behind the hero and the closing card. DESIGN.md asks for a flat canvas. Removed both.
+2. The hero opened with a pill badge ("Relate by Neo4j Hackathon entry"). Now a plain muted text link, so the first coloured shape on the page is the memo.
+3. The hero memo used hand-typed names and numbers (content/hero-case.ts) and a `.draw` class that did not exist, so the chain never drew. It now reads one real chain from web/src/data/cases.json (built from results files by web/scripts/build_cases.mjs) and draws node by node: each node fades up, each link line grows downward (transform only), then the effective share and the two rulings appear. The whole sequence ends in about 2.1 s. prefers-reduced-motion shows the finished memo at once. Layout shift measured 0 at 390 and 1280, with and without reduced motion.
+4. Hero markers did not match the memo pages. They now use the same markers as the chain lists: round for a person, red square for a listed company, filled square for the company screened, on one continuous rail.
+5. Four example links wrapped to a second line with one orphan. Three are shown.
+6. Code in the three Steps and in the Surfaces list broke inside words ("O" / "WNS") because of break-all. Now breaks between words.
+7. Case cards carried coloured verdict pills (red, amber) next to plain cards elsewhere. Now a muted text label, the same as the topic labels on /cases.
+8. Each Surfaces row carried a proof pill. Now plain muted text above its source file.
+9. The Cases section had no route to the new /cases page. It now links "Read six cases, each with its memo".
+10. Two Coverage links were 40 px tall, and a short source link in the trust row was 38 px wide. Both now meet 44 px. So does the portfolio Stop button, which was 40 px.
+
+Memo pages (/screen/:number)
+11. On a phone the ownership graph showed about one node at a time. Narrow screens now open on a stacked list: each owner with its band, a stake bar with the 25% and 50% lines, and every chain as a vertical owner, stake, company list. A Graph switch shows the whole graph fitted to the width. Desktop opens on the graph, fitted so a four-column chain shows whole.
+12. The stake bar used a yellow marker zone for 50 to 100%, the only yellow on the site. Now a light ink tint, with a thin 25% tick and a stronger 50% tick.
+13. A skip-level edge (3M Limited, 01123346) ran behind the middle node and struck through labels. It now arcs above the nodes and labels draw on top of every line.
+14. The "Owners on the designation date" table overflowed at 390 and cut the dates off. It is now a list that stacks at 390 and shows three columns from 640 px.
+15. Mixed-case register names kept "Uk" and "Jsc" (Aricom Treasury Uk Limited, Jsc Russian Railways). UK, PLC, LLP, LLC, CIC, USA, HSBC and JSC now stay in capitals; CSC and JSC join the list kept in capitals for upper-case names.
+
+/screen
+16. Example tiles used accent-blue titles and a blue hover, unlike every other list on the site. Titles are now ink, hover is a neutral tint, the selected tile has an ink border.
+
+/lv
+17. The input and the button were different heights, and both shorter than the 44 px search on /screen and /entity. Both are 44 px now, and the input has a visible focus ring.
+18. "Try one" chips were small bordered buttons under 44 px. Now "Or start from an example", the same words as /screen, with 44 px rows.
+
+/entity
+19. The search box sat above the page heading, and the heading was smaller than on /screen and /lv. The heading and lede now come first at the same size as the other search pages, then the search, then "Or start from an example".
+20. The search button had an icon, unlike the other two search pages. Removed.
+21. Name search result rows were under 44 px. Now 44 px.
+
+Site wide
+22. Cases joined the header, the mobile menu (same NAV list) and the footer. The footer also links /lv and /entity, and its snapshot line reads the date from results/store_info.json instead of typed text.
+23. The /cases back link was 18 px tall. Now 24 px.
+
+Left as they are
+- /results stays one long table per group. It reads like a ledger, which suits the claim that every number has a script. Output file names still wrap inside the name on narrow columns.
+- The owner detail under the desktop graph still uses chip-style paths, not the vertical chain list.
+- Names typed in mixed case on the register, such as "3m Company" and "Cma Cgm S.A.", keep their register spelling.

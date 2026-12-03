@@ -164,9 +164,18 @@ for (const width of [390, 1280]) {
     const verdictColour = await page.locator('[data-testid="owners-table"] .pill').first().evaluate((node) => getComputedStyle(node).color);
     check(`${tag} confirmed badge is not red`, !/^rgb\(163, 38, 28\)/.test(verdictColour), verdictColour);
     const graphBox = await page.locator('[data-testid="graph"]').boundingBox();
-    check(`${tag} graph is visible`, graphBox.height >= 300);
-    const nodeFont = await page.locator('[data-testid="graph"] text').first().evaluate((node) => node.getBoundingClientRect().height);
-    check(`${tag} graph text is legible`, nodeFont >= 8, `${nodeFont.toFixed(1)} px`);
+    check(`${tag} graph is visible`, graphBox.height >= 180 && graphBox.x >= 0 && graphBox.x + graphBox.width <= width, `${Math.round(graphBox.width)}x${Math.round(graphBox.height)}`);
+    const defaultView = await page.locator('[data-testid^="view-"][aria-pressed="true"]').getAttribute('data-testid');
+    check(`${tag} owners open as ${width < 768 ? 'chains' : 'a graph'}`, defaultView === (width < 768 ? 'view-list' : 'view-graph'), defaultView);
+    const nodeFont = await page.locator('[data-testid="graph"] :is(text, p)').first().evaluate((node) => node.getBoundingClientRect().height);
+    check(`${tag} graph text is legible`, nodeFont >= (width < 768 ? 14 : 8), `${nodeFont.toFixed(1)} px`);
+    if (width < 768) {
+      await page.locator('[data-testid="view-graph"]').click();
+      await page.waitForSelector('[data-testid="graph"] svg');
+      const inside = await page.locator('[data-testid="graph"] [data-node]').evaluateAll((nodes, w) => nodes.every((node) => { const r = node.getBoundingClientRect(); return r.left >= 0 && r.right <= w; }), width);
+      check(`${tag} graph view fits every node on screen`, inside);
+      await page.locator('[data-testid="view-list"]').click();
+    }
     const owner = page.locator('[data-testid="graph-owner"]').first();
     await owner.focus();
     await page.keyboard.press('Enter');

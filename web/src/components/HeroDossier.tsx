@@ -1,23 +1,33 @@
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from 'lucide-react';
-import { Pill, Stamp } from '@/components/Pill';
+import { Stamp } from '@/components/Pill';
 import { StakeBar, StakeScale } from '@/components/StakeBar';
-import { heroCase } from '@/content/hero-case';
+import { heroChain } from '@/content/cases';
 import { store } from '@/content/measured';
+import { band } from '@/lib/format';
+import { cn } from '@/lib/utils';
 
-function parseBand(stake: string) {
-  const [low = 0, high = 100] = stake.replace('%', '').split('–').map(Number);
-  return { low, high };
-}
+const STEP = 320;
+const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+const at = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-const STEP = 420;
+type Marker = 'person' | 'listed' | 'target' | 'company';
 
-function Node({ index, title, meta, tag }: { index: number; title: string; meta: string; tag?: React.ReactNode }) {
+function Node({ delay, title, meta, marker, tag }: { delay: number; title: string; meta: string; marker: Marker; tag?: React.ReactNode }) {
   return (
-    <div className="enter relative flex items-start gap-3" style={{ animationDelay: `${index * STEP}ms` }}>
-      <span aria-hidden="true" className="relative z-10 mt-1.5 size-3 shrink-0 rounded-[3px] border-2 border-foreground bg-card" />
+    <div className="enter relative flex items-start gap-3" style={at(delay)}>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'relative z-10 mt-[7px] size-[11px] shrink-0 border-[1.5px]',
+          marker === 'person' ? 'rounded-full border-foreground bg-card' : 'rounded-[2px]',
+          marker === 'listed' && 'border-danger bg-danger-soft',
+          marker === 'target' && 'border-foreground bg-foreground',
+          marker === 'company' && 'border-foreground bg-card',
+        )}
+      />
       <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="font-semibold">{title}</span>
           {tag}
         </p>
@@ -27,71 +37,70 @@ function Node({ index, title, meta, tag }: { index: number; title: string; meta:
   );
 }
 
-function Edge({ index, stake }: { index: number; stake: string }) {
-  const band = parseBand(stake);
+function Edge({ delay, lo, hi }: { delay: number; lo: number; hi: number }) {
   return (
-    <div className="relative ml-1.5 border-l-0 py-3 pl-6">
-      <svg aria-hidden="true" className="absolute top-0 left-0 h-full w-3 overflow-visible" preserveAspectRatio="none" viewBox="0 0 2 100">
-        <path d="M1 0 V100" pathLength={1} className="draw" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" style={{ animationDelay: `${index * STEP + 200}ms` }} />
-      </svg>
-      <div className="enter" style={{ animationDelay: `${index * STEP + 260}ms` }}>
-        <p className="num mb-1 text-sm text-muted-foreground">holds <span className="font-medium text-foreground">{stake}</span></p>
-        <StakeBar low={band.low} high={band.high} size="sm" delay={index * STEP + 320} />
+    <div className="relative py-3 pl-[26px]">
+      <span aria-hidden="true" className="absolute -top-[26px] -bottom-[7px] left-[5px] w-px bg-border" />
+      <span aria-hidden="true" className="draw-y absolute -top-[26px] -bottom-[7px] left-[5px] w-px bg-foreground" style={at(delay)} />
+      <div className="enter" style={at(delay + 160)}>
+        <p className="num mb-1.5 text-sm text-muted-foreground">holds <span className="font-medium text-foreground">{band(lo, hi)}</span> of</p>
+        <StakeBar low={lo} high={hi} size="sm" delay={delay + 220} />
       </div>
     </div>
   );
 }
 
 export function HeroDossier() {
-  const effective = parseBand(heroCase.effective);
-  const [person, listed] = heroCase.chain;
-  const settle = STEP * 3;
+  const [first, second] = heroChain.links;
+  if (!first || !second) return null;
+  const settle = STEP * 4;
+  const owner = heroChain.owner;
   return (
     <figure className="relative">
-      <div className="shadow-soft overflow-hidden rounded-2xl border border-border bg-card">
-        <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3">
+      <div className="shadow-soft overflow-hidden rounded-lg border border-border bg-card">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
           <p className="text-sm font-medium">Screening memo</p>
-          <Pill size="sm">Register of {store.snapshot}</Pill>
+          <p className="num text-sm text-muted-foreground">Register of {store.snapshot}</p>
         </div>
         <div className="space-y-5 p-5">
           <div>
-            <p className="font-heading text-xl font-semibold">{heroCase.name}</p>
-            <p className="num font-mono text-sm text-muted-foreground">Company {heroCase.number}</p>
+            <p className="font-heading text-xl font-semibold tracking-[-0.012em]">{heroChain.name}</p>
+            <p className="num font-mono text-sm text-muted-foreground">Company {heroChain.number}</p>
           </div>
-          {person && listed ? (
-            <div aria-label="Ownership chain, owner first" role="group">
-              <Node index={0} title={person.name} meta={person.note} tag={<Pill size="sm">{person.kind}</Pill>} />
-              <Edge index={0} stake={person.stake} />
-              <Node index={1} title={listed.name} meta="Company" tag={<Pill tone="blocked" size="sm">On the OFAC list</Pill>} />
-              <Edge index={1} stake={listed.stake} />
-              <Node index={2} title={heroCase.name} meta="The company screened" />
-            </div>
-          ) : null}
-          <div className="enter rounded-xl border border-border p-4" style={{ animationDelay: `${settle - 200}ms` }}>
+          <div aria-label={`Ownership chain: ${first.from} holds ${band(first.lo, first.hi)} of ${first.to}, which holds ${band(second.lo, second.hi)} of ${second.to}`} role="group">
+            <Node delay={0} marker={first.fromKind === 'Person' ? 'person' : 'company'} title={first.from} meta={first.fromKind} />
+            <Edge delay={STEP} lo={first.lo} hi={first.hi} />
+            <Node delay={STEP * 2} marker="listed" title={first.to} meta={`Company ${first.toNumber}`} tag={<span className="text-xs font-semibold text-danger">OFAC listed</span>} />
+            <Edge delay={STEP * 3} lo={second.lo} hi={second.hi} />
+            <Node delay={settle} marker="target" title={second.to} meta="The company screened" />
+          </div>
+          <div className="enter rounded-md border border-border p-4" style={at(settle + 200)}>
             <StakeScale className="mb-1" />
-            <StakeBar low={effective.low} high={effective.high} size="md" delay={settle - 100} />
+            <StakeBar low={heroChain.effective.lo} high={heroChain.effective.hi} size="md" delay={settle + 260} />
             <p className="num mt-2 flex flex-wrap justify-between gap-x-3 text-sm">
-              <span className="text-muted-foreground">Mr Said's share through the chain</span>
-              <span className="font-semibold">{heroCase.effective}</span>
+              <span className="text-muted-foreground">{owner}'s share through the chain</span>
+              <span className="font-semibold">{band(heroChain.effective.lo, heroChain.effective.hi)}</span>
             </p>
           </div>
-          <dl className="grid gap-3 sm:grid-cols-2">
-            <div className="enter space-y-1.5" style={{ animationDelay: `${settle + 200}ms` }}>
+          <dl className="enter grid gap-3 sm:grid-cols-2" style={at(settle + 360)}>
+            <div className="space-y-1.5">
               <dt className="text-sm text-muted-foreground">United States, OFAC</dt>
-              <dd><Stamp tone="blocked" size="lg">{heroCase.ofac.word}</Stamp></dd>
+              <dd><Stamp tone="blocked" size="lg">{capital(heroChain.ofac)}</Stamp></dd>
             </div>
-            <div className="enter space-y-1.5" style={{ animationDelay: `${settle + 380}ms` }}>
+            <div className="space-y-1.5">
               <dt className="text-sm text-muted-foreground">United Kingdom, OFSI</dt>
-              <dd><Stamp tone="clear" size="lg">{heroCase.uk.word}</Stamp></dd>
+              <dd><Stamp tone="clear" size="lg">{capital(heroChain.uk)}</Stamp></dd>
             </div>
           </dl>
-          <Link to={`/screen/${heroCase.number}`} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
+          <Link to={`/screen/${heroChain.number}`} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
             Open the full memo
             <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>
-      <figcaption className="mt-4 text-sm text-muted-foreground">A real memo from the {store.snapshot} register. The Willett Hotel holds 75 to 100% of Robinbest and is on the OFAC list, so the 50% rule blocks Robinbest. No single UK-designated person holds more than 50% or controls it.</figcaption>
+      <figcaption className="mt-4 text-sm text-muted-foreground">
+        A real memo from the {store.snapshot} register. {first.to} holds {band(second.lo, second.hi)} of {second.to} and is on the OFAC list, so the 50% rule blocks {second.to}. No UK-designated party holds more than 50% of it or controls it.
+      </figcaption>
     </figure>
   );
 }

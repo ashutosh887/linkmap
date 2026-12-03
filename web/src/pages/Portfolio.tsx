@@ -234,7 +234,7 @@ export default function Portfolio() {
             </CardContent>
             <CardFooter className="flex-wrap items-center gap-x-4 gap-y-2">
               <Button id="portfolio-run" size="lg" className="h-11 px-5" disabled={running || !parsed.numbers.length} onClick={() => start(parsed.numbers)}>Screen {parsed.numbers.length || ''} {parsed.numbers.length === 1 ? 'company' : 'companies'}</Button>
-              {running ? <Button size="lg" variant="outline" className="h-10 px-5" onClick={stop}>Stop</Button> : null}
+              {running ? <Button size="lg" variant="outline" className="h-11 px-5" onClick={stop}>Stop</Button> : null}
               <p id="portfolio-parsed" className="min-w-0 flex-1 basis-60 text-sm text-muted-foreground" aria-live="polite">
                 {parsed.numbers.length} compan{parsed.numbers.length === 1 ? 'y' : 'ies'} ready
                 {parsed.duplicates ? `, ${parsed.duplicates} duplicate${parsed.duplicates === 1 ? '' : 's'} removed` : ''}

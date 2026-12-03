@@ -1,0 +1,12 @@
+command: node web/scripts/graph_shots.mjs
+date: 2026-12-03
+01544410 390px: view view-list, owners 1, graph box 358x236 inside viewport true, smallest text box 16.0 px, page scroll width 390
+01544410 390px graph view: 2 of 2 nodes inside the viewport
+06296371 390px: view view-list, owners 1, graph box 358x300 inside viewport true, smallest text box 16.0 px, page scroll width 390
+06296371 390px graph view: 3 of 3 nodes inside the viewport
+01123346 390px: view view-list, owners 1, graph box 358x537 inside viewport true, smallest text box 16.0 px, page scroll width 390
+01123346 390px graph view: 4 of 4 nodes inside the viewport
+01544410 1280px: view view-graph, owners 1, graph box 776x259 inside viewport true, smallest text box 17.0 px, page scroll width 1280
+06296371 1280px: view view-graph, owners 1, graph box 776x259 inside viewport true, smallest text box 14.0 px, page scroll width 1280
+01123346 1280px: view view-graph, owners 1, graph box 776x259 inside viewport true, smallest text box 11.0 px, page scroll width 1280
+page errors: 0

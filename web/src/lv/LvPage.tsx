@@ -227,10 +227,10 @@ function Finder({ onOpen, initial }: { onOpen: (regcode: string) => void; initia
           value={text}
           onChange={(event) => setText(event.target.value)}
           placeholder="Registration number (11 digits) or start of a name"
-          className="h-10 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-base"
+          className="h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-base outline-none focus-visible:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring/40"
           autoComplete="off"
         />
-        <Button type="submit" disabled={busy}>{busy ? 'Searching' : 'Screen'}</Button>
+        <Button type="submit" size="lg" className="h-11 px-5" disabled={busy}>{busy ? 'Searching' : 'Screen'}</Button>
       </form>
       {problem ? <Callout tone="danger" role="alert" title="Search failed">{problem}</Callout> : null}
       {hits && !hits.length ? <p className="text-sm text-muted-foreground">No Latvian company matches that text. Try the registration number, or fewer words.</p> : null}
@@ -281,11 +281,11 @@ export default function LvPage() {
       <Finder key={regcode ?? 'start'} onOpen={open} initial={regcode ?? ''} />
       {regcode ? null : (
         <section aria-labelledby="lv-examples">
-          <h2 id="lv-examples" className="text-base font-semibold">Try one</h2>
+          <h2 id="lv-examples" className="text-sm font-medium">Or start from an example</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
             {LV_EXAMPLES.map((example) => (
               <li key={example.number}>
-                <Link to={`/lv/${example.number}`} className="inline-flex rounded-md border border-border px-3 py-1.5 text-sm hover:bg-subtle">{example.name}</Link>
+                <Link to={`/lv/${example.number}`} className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-sm transition-colors hover:border-foreground/30 hover:bg-subtle">{example.name}</Link>
               </li>
             ))}
           </ul>

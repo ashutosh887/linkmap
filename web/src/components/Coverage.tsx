@@ -55,7 +55,7 @@ export function Coverage({ className }: { className?: string }) {
               <p className="num">{row.numbers}</p>
               <p className="text-muted-foreground">{row.scope}</p>
             </div>
-            {row.action ? <Link to={row.action.to} className="link whitespace-nowrap sm:text-right">{row.action.label}</Link> : <span />}
+            {row.action ? <Link to={row.action.to} className="link inline-flex min-h-11 items-center whitespace-nowrap sm:justify-end">{row.action.label}</Link> : <span />}
           </li>
         ))}
       </ul>

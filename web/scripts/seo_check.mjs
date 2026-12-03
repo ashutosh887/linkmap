@@ -10,6 +10,8 @@ const dist = join(web, 'dist');
 const ORIGIN = 'https://trylinkmap.vercel.app';
 const examples = [...readFileSync(join(web, 'src', 'content', 'examples.ts'), 'utf8').matchAll(/number: '(\w{8})'/g)].map((match) => match[1]);
 
+const caseSlugs = [...readFileSync(join(web, 'src', 'content', 'cases.ts'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((match) => match[1]);
+
 const routes = [
   { path: '/', types: ['WebSite', 'WebApplication', 'Dataset', 'FAQPage', 'SoftwareSourceCode'] },
   { path: '/screen', types: ['WebApplication', 'BreadcrumbList'] },
@@ -18,6 +20,8 @@ const routes = [
   { path: '/what-if', types: ['Dataset', 'BreadcrumbList'] },
   { path: '/how-it-works', types: ['Dataset', 'FAQPage', 'SoftwareSourceCode', 'BreadcrumbList'] },
   { path: '/results', types: ['Dataset', 'SoftwareSourceCode', 'BreadcrumbList'] },
+  { path: '/cases', types: ['Dataset', 'BreadcrumbList'] },
+  ...caseSlugs.map((slug) => ({ path: `/cases/${slug}`, types: ['Article', 'BreadcrumbList'] })),
 ];
 
 const lines = [];
@@ -113,7 +117,8 @@ check('llms-full.txt carries the memo Cypher', cypherBlocks >= 10, `${cypherBloc
 const cited = [...new Set([...full.matchAll(/results\/[\w./-]+\.(?:txt|json|tsv)/g)].map((match) => match[0]))];
 const missingCited = cited.filter((path) => !existsSync(join(repo, path)));
 check('llms-full.txt cites results files that exist', cited.length >= 15 && missingCited.length === 0, `${cited.length} cited, missing: ${missingCited.join(',') || 'none'}`);
-for (const section of ['## The data', '## Measured results', '## The Cypher behind the memo', '## Limits', '## Questions']) check(`llms-full.txt has "${section}"`, full.includes(section));
+check('llms.txt lists the cases', caseSlugs.length >= 5 && caseSlugs.every((slug) => llms.includes(`/cases/${slug}`)), `${caseSlugs.length} cases`);
+for (const section of ['## The data', '## Measured results', '## Cases', '## The Cypher behind the memo', '## Limits', '## Questions']) check(`llms-full.txt has "${section}"`, full.includes(section));
 check('llms-full.txt says not legal advice', full.includes('Not legal advice'));
 
 const server = await serve([['/', dist]]);

@@ -54,6 +54,13 @@ export const ROUTES = {
     image: '/og/results.png',
     crumb: 'Results',
   },
+  cases: {
+    path: '/cases',
+    title: 'Cases: companies a list lookup misses | LinkMap',
+    description: 'Real UK and Latvian companies where a list lookup or a register page gives the wrong answer, each with its live memo and the results file behind every number.',
+    image: '/og/results.png',
+    crumb: 'Cases',
+  },
 } satisfies Record<string, RouteMeta>;
 
 export type RouteKey = keyof typeof ROUTES;
@@ -63,7 +70,7 @@ export const NOT_FOUND_DESCRIPTION = 'No page exists at this address. A complian
 
 export const exampleFor = (number: string) => examplesContent.find((example) => example.number === number);
 
-const clip = (text: string, limit: number) => (text.length <= limit ? text : `${text.slice(0, text.lastIndexOf(' ', limit - 1))}…`);
+export const clip = (text: string, limit: number) => (text.length <= limit ? text : `${text.slice(0, text.lastIndexOf(' ', limit - 1))}…`);
 
 export const companyMeta = (number: string, name?: string | null): RouteMeta => {
   const example = exampleFor(number);
@@ -79,3 +86,4 @@ export const companyMeta = (number: string, name?: string | null): RouteMeta => 
     crumb: label,
   };
 };
+

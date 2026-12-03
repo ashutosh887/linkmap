@@ -32,6 +32,17 @@ export const content: SiteContent = {
   examples: examplesData,
 };
 
-export const {
-  site, hero, features, results, schemaCounts, tryItThreeWays, dataSources, faq, howItWorks, problems, limits, storeFacts, relateUsage, examples,
-} = content;
+export const site: SiteContent['site'] = siteData;
+export const hero: SiteContent['hero'] = heroData;
+export const features: SiteContent['features'] = featuresData;
+export const results: SiteContent['results'] = resultsData;
+export const schemaCounts: SiteContent['schemaCounts'] = schemaCountsData;
+export const tryItThreeWays: SiteContent['tryItThreeWays'] = tryItThreeWaysData;
+export const dataSources: SiteContent['dataSources'] = dataSourcesData;
+export const faq: SiteContent['faq'] = faqData;
+export const howItWorks: SiteContent['howItWorks'] = howItWorksData;
+export const problems: SiteContent['problems'] = problemsData;
+export const limits: SiteContent['limits'] = limitsData;
+export const storeFacts: SiteContent['storeFacts'] = storeFactsData;
+export const relateUsage: SiteContent['relateUsage'] = relateUsageData;
+export const examples: SiteContent['examples'] = examplesData;

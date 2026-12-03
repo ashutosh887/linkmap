@@ -17,7 +17,7 @@ Every rule below is a hard rule. If a page needs something the system lacks, add
 | Hairline on hover | `border-strong` | `#cdced8` |
 | The one accent | `primary` | `#3a2fd6`: brand mark, eyebrow, links' underline, focus ring, stake-bar fill. Never a fill for buttons or large areas. |
 | Verdicts only | `danger` `caution` `success` (+ `-soft`) | blocked, possible or divestment, not blocked |
-| 25 to 50% zone | `marker` | `#ffe14a`, `StakeBar` only |
+| Stake bar track | `foreground` at 7% | the 50 to 100% zone, with a thin 25% tick and a stronger 50% tick. No other colour on the bar. |
 
 ## Type
 
@@ -43,13 +43,13 @@ Every rule below is a hard rule. If a page needs something the system lacks, add
 - `Button` (`ui/button`): `default` ink, `outline`, `ghost`, `link`. One ink button per view.
 - `Card` (`ui/card`): white, hairline, 8 px, no shadow.
 - `Callout` (`note`, `caution`, `danger`) for notices. `CodeBlock` (optional `title` bar) for commands: light, bordered, copy button.
-- Header: wordmark, five text links (active is ink with a 1 px underline), GitHub ghost and one ink "Screen a company". Footer: wordmark, disclaimer, four columns, snapshot line.
+- Header: wordmark, six text links (active is ink with a 1 px underline), GitHub ghost and one ink "Screen a company". Footer: wordmark, disclaimer, four columns, snapshot line.
 
 ## Motion
 
 - Hover and focus: colour only, 150 ms.
 - `enter`: 480 ms fade and 6 px rise, page headers and the hero only. `reveal`: 8 px rise on scroll, transform only, so content is never hidden before it animates.
-- Purposeful only: the stake bar fills (`fill-x`), a verdict stamp inks in. No loops, no drift, no parallax.
+- Purposeful only: the stake bar fills (`fill-x`), a verdict stamp inks in, and once on the landing the hero chain draws node by node (`enter` on each node, `draw-y` on each link line, about 2.1 s in all). No loops, no drift, no parallax.
 - `prefers-reduced-motion: reduce` removes all of it.
 
 ## Never

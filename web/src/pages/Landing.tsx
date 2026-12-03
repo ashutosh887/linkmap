@@ -5,7 +5,7 @@ import { TourLink } from '@/tour/TourLauncher';
 import { Seo } from '@/components/Seo';
 import { Coverage } from '@/components/Coverage';
 import { HeroDossier } from '@/components/HeroDossier';
-import { FilterPill, Pill, type PillTone } from '@/components/Pill';
+import { FilterPill } from '@/components/Pill';
 import { Eyebrow } from '@/components/Section';
 import { repoFile } from '@/components/SourceLine';
 import { TryItTabs } from '@/components/TryItTabs';
@@ -22,13 +22,6 @@ const WRAP = 'mx-auto max-w-6xl px-4 sm:px-6';
 const SECTION = `${WRAP} py-14 sm:py-20`;
 const H2 = 'font-heading text-3xl font-semibold tracking-[-0.025em] sm:text-4xl';
 const LANDING_FAQ = ['What is LinkMap?', 'Is this legal advice?', 'How is this different from searching a sanctions list?', 'Why do the US and UK tests give different answers?', 'Does the browser send company names to a server?', 'How are people matched to sanctions lists?'];
-
-const CHIP_TONE: Record<string, PillTone> = {
-  '02873779': 'blocked',
-  '01126618': 'blocked',
-  '01544410': 'possible',
-  '08539171': 'possible',
-};
 
 function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size?: 'lg' | 'md' }) {
   const navigate = useNavigate();
@@ -56,12 +49,11 @@ function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-border">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(20_20_43/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(20_20_43/0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_70%_at_30%_30%,#000_30%,transparent_85%)]" />
+    <section aria-labelledby="hero-title" className="border-b border-border">
       <div className={`${WRAP} grid items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:pt-20 lg:pb-24`}>
         <div>
-          <a href="https://relate.devpost.com" className="enter inline-flex min-h-11 items-center">
-            <Pill>Relate by Neo4j Hackathon entry</Pill>
+          <a href="https://relate.devpost.com" className="enter inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground">
+            An entry to the Relate by Neo4j Hackathon
           </a>
           <h1 id="hero-title" className="enter display mt-5 max-w-[16ch] text-[2.5rem] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]" style={{ animationDelay: '60ms' }}>
             {hero.title}
@@ -73,9 +65,9 @@ function Hero() {
             <SearchBox id="hero-query" label="Screen a company" />
             <p className="mt-4 text-sm text-muted-foreground">{hero.examplesLead}</p>
             <ul className="mt-1 flex flex-wrap gap-x-2">
-              {examples.slice(0, 4).map((example) => (
+              {examples.slice(0, 3).map((example) => (
                 <li key={example.number}>
-                  <Link to={`/screen/${example.number}`} className="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-medium underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-primary">
+                  <Link to={`/screen/${example.number}`} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1 text-sm font-medium underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-primary">
                     {example.chip}
                   </Link>
                 </li>
@@ -104,7 +96,7 @@ function TrustRow() {
         <ul className="flex flex-wrap gap-x-6">
           {trustRow.map((item) => (
             <li key={item.name}>
-              <a href={item.url} title={item.detail} className="inline-flex min-h-11 items-center text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">{item.name}</a>
+              <a href={item.url} title={item.detail} className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">{item.name}</a>
             </li>
           ))}
         </ul>
@@ -163,7 +155,7 @@ function Steps() {
               <p className="num font-mono text-sm text-muted-foreground">Step {index + 1}</p>
               <h3 className="mt-2 font-heading text-xl font-semibold">{step.title}</h3>
               <p className="mt-3 text-muted-foreground">{step.body}</p>
-              <code className="mt-5 block rounded-lg border border-border bg-muted px-3 py-2.5 font-mono text-xs break-all whitespace-pre-wrap">{step.code}</code>
+              <code className="mt-5 block rounded-lg border border-border bg-muted px-3 py-2.5 font-mono text-xs break-words whitespace-pre-wrap">{step.code}</code>
             </li>
           ))}
         </ol>
@@ -185,6 +177,10 @@ function Cases() {
         <div>
           <Eyebrow>Real UK companies</Eyebrow>
           <h2 id="cases-title" className={H2}>Open a memo for a real company</h2>
+          <Link to="/cases" className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
+            Read six cases, each with its memo
+            <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
         <div role="group" aria-label="Filter the companies" className="flex flex-wrap gap-2">
           {caseFilters.map((item) => (
@@ -197,7 +193,7 @@ function Cases() {
           <li key={example.number}>
             <Link to={`/screen/${example.number}`} className="group flex h-full flex-col rounded-lg border border-border bg-card p-6 transition-[border-color,box-shadow] hover:border-foreground/30">
               <span className="flex flex-wrap items-center justify-between gap-3">
-                <Pill tone={CHIP_TONE[example.number] ?? 'neutral'}>{example.chip}</Pill>
+                <span className="text-sm font-medium text-muted-foreground">{example.chip}</span>
                 <span className="num font-mono text-sm text-muted-foreground">{example.number}</span>
               </span>
               <span className="mt-4 font-heading text-xl font-semibold">{example.name}</span>
@@ -232,9 +228,9 @@ function Surfaces() {
                 <h3 className="font-heading text-lg font-semibold">{surface.title}</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">{surface.body}</p>
               </div>
-              <code className="block self-start rounded-md border border-border bg-muted px-3 py-2.5 font-mono text-xs break-all whitespace-pre-wrap">{surface.command}</code>
+              <code className="block self-start rounded-md border border-border bg-muted px-3 py-2.5 font-mono text-xs break-words whitespace-pre-wrap">{surface.command}</code>
               <div className="flex flex-col items-start gap-1 lg:items-end lg:text-right">
-                <Pill size="sm">{surface.proof}</Pill>
+                <p className="text-sm text-muted-foreground">{surface.proof}</p>
                 <a href={repoFile(surface.source)} title={`Source: ${surface.source}`} className="path inline-flex min-h-11 items-center text-muted-foreground">{surface.source}</a>
               </div>
             </li>
@@ -300,8 +296,7 @@ function Questions() {
 function Closing() {
   return (
     <section aria-labelledby="closing-title" className={`${WRAP} py-16 sm:py-24`}>
-      <div className="reveal relative isolate grid gap-8 overflow-hidden rounded-lg border border-border bg-card p-6 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(20_20_43/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(20_20_43/0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_70%_90%_at_100%_0%,#000_20%,transparent_80%)]" />
+      <div className="reveal grid gap-8 rounded-lg border border-border bg-card p-6 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <div>
           <h2 id="closing-title" className={`${H2} max-w-[16ch]`}>Screen a UK company</h2>
           <p className="mt-4 max-w-md text-muted-foreground">Any of {formatInteger(schemaCountsMeasured.nodes.Company ?? 0)} UK companies. Nothing to install, and no company name leaves your browser.</p>

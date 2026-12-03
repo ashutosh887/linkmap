@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { content } from '@/content';
+import { examples } from '@/content';
 import { NOT_FOUND_TITLE } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
@@ -38,7 +38,7 @@ export default function NotFound() {
         </CardHeader>
         <CardContent className="px-2">
           <ul>
-            {content.examples.map((example) => (
+            {examples.map((example) => (
               <li key={example.number}>
                 <Link to={`/screen/${example.number}`} className="flex min-h-11 flex-col gap-0.5 rounded-md px-2 py-2 hover:bg-muted">
                   <span className="font-medium text-foreground underline underline-offset-2">{example.name}</span>

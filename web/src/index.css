@@ -30,7 +30,6 @@
   --color-subtle: var(--subtle);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-marker: var(--marker);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-caution: var(--caution);
@@ -78,7 +77,6 @@
   --input: #c4c5d4;
   --ring: #3a2fd6;
   --radius: 0.5rem;
-  --marker: #ffe14a;
   --danger: #c42b1c;
   --danger-soft: #fbe4e0;
   --caution: #8a4b00;
@@ -154,6 +152,7 @@
   .reveal[data-shown] { transform: none; }
   .enter { animation: rise 480ms var(--ease-out) both; }
   .fill-x { transform-origin: left center; animation: fill-x 900ms var(--ease-out) both; }
+  .draw-y { transform-origin: center top; animation: draw-y 420ms var(--ease-out) both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -161,6 +160,7 @@
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes ink-down { from { opacity: 0; } to { opacity: 1; } }
 @keyframes busy-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }

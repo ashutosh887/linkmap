@@ -2,13 +2,16 @@ PASS 390: / link / 200
 PASS 390: / link /screen 200
 PASS 390: / link /portfolio 200
 PASS 390: / link /what-if 200
+PASS 390: / link /cases 200
 PASS 390: / link /how-it-works 200
 PASS 390: / link /results 200
 PASS 390: / link /screen/07387595 200
 PASS 390: / link /screen/02873779 200
 PASS 390: / link /screen/16268871 200
-PASS 390: / link /screen/01126618 200
 PASS 390: / link /screen/02873779?tour=1 200
+PASS 390: / link /lv 200
+PASS 390: / link /entity 200
+PASS 390: / link /screen/01126618 200
 PASS 390: / link /screen/01544410 200
 PASS 390: / link /screen/08539171 200
 PASS 390: / link /llms.txt 200
@@ -23,9 +26,11 @@ PASS 390: /screen link / 200
 PASS 390: /screen link /screen 200
 PASS 390: /screen link /portfolio 200
 PASS 390: /screen link /what-if 200
+PASS 390: /screen link /cases 200
 PASS 390: /screen link /how-it-works 200
 PASS 390: /screen link /results 200
-PASS 390: /screen link /screen/02873779?tour=1 200
+PASS 390: /screen link /lv 200
+PASS 390: /screen link /entity 200
 PASS 390: /screen link /llms.txt 200
 PASS 390: /screen link /llms-full.txt 200
 PASS 390: /screen link /sitemap.xml 200
@@ -38,10 +43,12 @@ PASS 390: /screen/01544410 link / 200
 PASS 390: /screen/01544410 link /screen 200
 PASS 390: /screen/01544410 link /portfolio 200
 PASS 390: /screen/01544410 link /what-if 200
+PASS 390: /screen/01544410 link /cases 200
 PASS 390: /screen/01544410 link /how-it-works 200
 PASS 390: /screen/01544410 link /results 200
 PASS 390: /screen/01544410 link /entity?q=01544410 200
-PASS 390: /screen/01544410 link /screen/02873779?tour=1 200
+PASS 390: /screen/01544410 link /lv 200
+PASS 390: /screen/01544410 link /entity 200
 PASS 390: /screen/01544410 link /llms.txt 200
 PASS 390: /screen/01544410 link /llms-full.txt 200
 PASS 390: /screen/01544410 link /sitemap.xml 200
@@ -65,9 +72,11 @@ PASS 390: /portfolio link / 200
 PASS 390: /portfolio link /screen 200
 PASS 390: /portfolio link /portfolio 200
 PASS 390: /portfolio link /what-if 200
+PASS 390: /portfolio link /cases 200
 PASS 390: /portfolio link /how-it-works 200
 PASS 390: /portfolio link /results 200
-PASS 390: /portfolio link /screen/02873779?tour=1 200
+PASS 390: /portfolio link /lv 200
+PASS 390: /portfolio link /entity 200
 PASS 390: /portfolio link /llms.txt 200
 PASS 390: /portfolio link /llms-full.txt 200
 PASS 390: /portfolio link /sitemap.xml 200
@@ -80,6 +89,7 @@ PASS 390: /what-if link / 200
 PASS 390: /what-if link /screen 200
 PASS 390: /what-if link /portfolio 200
 PASS 390: /what-if link /what-if 200
+PASS 390: /what-if link /cases 200
 PASS 390: /what-if link /how-it-works 200
 PASS 390: /what-if link /results 200
 PASS 390: /what-if link /screen/10763268 200
@@ -263,7 +273,8 @@ PASS 390: /what-if link /screen/13834919 200
 PASS 390: /what-if link /screen/01833679 200
 PASS 390: /what-if link /screen/02746616 200
 PASS 390: /what-if link /screen/11354408 200
-PASS 390: /what-if link /screen/02873779?tour=1 200
+PASS 390: /what-if link /lv 200
+PASS 390: /what-if link /entity 200
 PASS 390: /what-if link /llms.txt 200
 PASS 390: /what-if link /llms-full.txt 200
 PASS 390: /what-if link /sitemap.xml 200
@@ -276,11 +287,13 @@ PASS 390: /how-it-works link / 200
 PASS 390: /how-it-works link /screen 200
 PASS 390: /how-it-works link /portfolio 200
 PASS 390: /how-it-works link /what-if 200
+PASS 390: /how-it-works link /cases 200
 PASS 390: /how-it-works link /how-it-works 200
 PASS 390: /how-it-works link /results 200
 PASS 390: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
 PASS 390: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
-PASS 390: /how-it-works link /screen/02873779?tour=1 200
+PASS 390: /how-it-works link /lv 200
+PASS 390: /how-it-works link /entity 200
 PASS 390: /how-it-works link /llms.txt 200
 PASS 390: /how-it-works link /llms-full.txt 200
 PASS 390: /how-it-works link /sitemap.xml 200
@@ -300,9 +313,11 @@ PASS 390: /results link / 200
 PASS 390: /results link /screen 200
 PASS 390: /results link /portfolio 200
 PASS 390: /results link /what-if 200
+PASS 390: /results link /cases 200
 PASS 390: /results link /how-it-works 200
 PASS 390: /results link /results 200
-PASS 390: /results link /screen/02873779?tour=1 200
+PASS 390: /results link /lv 200
+PASS 390: /results link /entity 200
 PASS 390: /results link /llms.txt 200
 PASS 390: /results link /llms-full.txt 200
 PASS 390: /results link /sitemap.xml 200
@@ -339,7 +354,7 @@ PASS 390: what-if search with no match shows none
 PASS 390: what-if shows the verified numbers
 PASS 390: accordion expands
 PASS 390: accordion collapses
-PASS 390: search is compact above an open memo 120 px
+PASS 390: search is compact above an open memo 122 px
 PASS 390: skip link lands below the sticky header memo top 160 px, header 65 px
 PASS 390: #ruling clears the sticky header 224 px
 PASS 390: #graph clears the sticky header 224 px
@@ -348,12 +363,14 @@ PASS 390: #designation clears the sticky header 224 px
 PASS 390: #cypher clears the sticky header 224 px
 PASS 390: designation finding shown
 PASS 390: confirmed badge is not red rgb(20, 20, 43)
-PASS 390: graph is visible
-PASS 390: graph text is legible 13.0 px
+PASS 390: graph is visible 358x236
+PASS 390: owners open as chains view-list
+PASS 390: graph text is legible 24.0 px
+PASS 390: graph view fits every node on screen
 PASS 390: graph owner toggles by keyboard
 PASS 390: suggestions list only screenable company numbers 01126618
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://127.0.0.1:53190/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:58786/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -361,9 +378,9 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 2.9 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 3.7 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 1.0 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.1 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
@@ -371,7 +388,7 @@ PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n)
 PASS 390: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 390: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 390: print view hides controls and shows the permalink [true,true,true]
-PASS 390: memo prints to PDF 311702 bytes
+PASS 390: memo prints to PDF 315634 bytes
 PASS 390: what-if lists the owners 1
 PASS 390: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 390: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -395,13 +412,16 @@ PASS 1280: / link / 200
 PASS 1280: / link /screen 200
 PASS 1280: / link /portfolio 200
 PASS 1280: / link /what-if 200
+PASS 1280: / link /cases 200
 PASS 1280: / link /how-it-works 200
 PASS 1280: / link /results 200
 PASS 1280: / link /screen/07387595 200
 PASS 1280: / link /screen/02873779 200
 PASS 1280: / link /screen/16268871 200
-PASS 1280: / link /screen/01126618 200
 PASS 1280: / link /screen/02873779?tour=1 200
+PASS 1280: / link /lv 200
+PASS 1280: / link /entity 200
+PASS 1280: / link /screen/01126618 200
 PASS 1280: / link /screen/01544410 200
 PASS 1280: / link /screen/08539171 200
 PASS 1280: / link /llms.txt 200
@@ -416,9 +436,11 @@ PASS 1280: /screen link / 200
 PASS 1280: /screen link /screen 200
 PASS 1280: /screen link /portfolio 200
 PASS 1280: /screen link /what-if 200
+PASS 1280: /screen link /cases 200
 PASS 1280: /screen link /how-it-works 200
 PASS 1280: /screen link /results 200
-PASS 1280: /screen link /screen/02873779?tour=1 200
+PASS 1280: /screen link /lv 200
+PASS 1280: /screen link /entity 200
 PASS 1280: /screen link /llms.txt 200
 PASS 1280: /screen link /llms-full.txt 200
 PASS 1280: /screen link /sitemap.xml 200
@@ -431,10 +453,12 @@ PASS 1280: /screen/01544410 link / 200
 PASS 1280: /screen/01544410 link /screen 200
 PASS 1280: /screen/01544410 link /portfolio 200
 PASS 1280: /screen/01544410 link /what-if 200
+PASS 1280: /screen/01544410 link /cases 200
 PASS 1280: /screen/01544410 link /how-it-works 200
 PASS 1280: /screen/01544410 link /results 200
 PASS 1280: /screen/01544410 link /entity?q=01544410 200
-PASS 1280: /screen/01544410 link /screen/02873779?tour=1 200
+PASS 1280: /screen/01544410 link /lv 200
+PASS 1280: /screen/01544410 link /entity 200
 PASS 1280: /screen/01544410 link /llms.txt 200
 PASS 1280: /screen/01544410 link /llms-full.txt 200
 PASS 1280: /screen/01544410 link /sitemap.xml 200
@@ -458,9 +482,11 @@ PASS 1280: /portfolio link / 200
 PASS 1280: /portfolio link /screen 200
 PASS 1280: /portfolio link /portfolio 200
 PASS 1280: /portfolio link /what-if 200
+PASS 1280: /portfolio link /cases 200
 PASS 1280: /portfolio link /how-it-works 200
 PASS 1280: /portfolio link /results 200
-PASS 1280: /portfolio link /screen/02873779?tour=1 200
+PASS 1280: /portfolio link /lv 200
+PASS 1280: /portfolio link /entity 200
 PASS 1280: /portfolio link /llms.txt 200
 PASS 1280: /portfolio link /llms-full.txt 200
 PASS 1280: /portfolio link /sitemap.xml 200
@@ -473,6 +499,7 @@ PASS 1280: /what-if link / 200
 PASS 1280: /what-if link /screen 200
 PASS 1280: /what-if link /portfolio 200
 PASS 1280: /what-if link /what-if 200
+PASS 1280: /what-if link /cases 200
 PASS 1280: /what-if link /how-it-works 200
 PASS 1280: /what-if link /results 200
 PASS 1280: /what-if link /screen/10763268 200
@@ -656,7 +683,8 @@ PASS 1280: /what-if link /screen/13834919 200
 PASS 1280: /what-if link /screen/01833679 200
 PASS 1280: /what-if link /screen/02746616 200
 PASS 1280: /what-if link /screen/11354408 200
-PASS 1280: /what-if link /screen/02873779?tour=1 200
+PASS 1280: /what-if link /lv 200
+PASS 1280: /what-if link /entity 200
 PASS 1280: /what-if link /llms.txt 200
 PASS 1280: /what-if link /llms-full.txt 200
 PASS 1280: /what-if link /sitemap.xml 200
@@ -669,11 +697,13 @@ PASS 1280: /how-it-works link / 200
 PASS 1280: /how-it-works link /screen 200
 PASS 1280: /how-it-works link /portfolio 200
 PASS 1280: /how-it-works link /what-if 200
+PASS 1280: /how-it-works link /cases 200
 PASS 1280: /how-it-works link /how-it-works 200
 PASS 1280: /how-it-works link /results 200
 PASS 1280: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
 PASS 1280: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
-PASS 1280: /how-it-works link /screen/02873779?tour=1 200
+PASS 1280: /how-it-works link /lv 200
+PASS 1280: /how-it-works link /entity 200
 PASS 1280: /how-it-works link /llms.txt 200
 PASS 1280: /how-it-works link /llms-full.txt 200
 PASS 1280: /how-it-works link /sitemap.xml 200
@@ -693,9 +723,11 @@ PASS 1280: /results link / 200
 PASS 1280: /results link /screen 200
 PASS 1280: /results link /portfolio 200
 PASS 1280: /results link /what-if 200
+PASS 1280: /results link /cases 200
 PASS 1280: /results link /how-it-works 200
 PASS 1280: /results link /results 200
-PASS 1280: /results link /screen/02873779?tour=1 200
+PASS 1280: /results link /lv 200
+PASS 1280: /results link /entity 200
 PASS 1280: /results link /llms.txt 200
 PASS 1280: /results link /llms-full.txt 200
 PASS 1280: /results link /sitemap.xml 200
@@ -730,7 +762,7 @@ PASS 1280: what-if search with no match shows none
 PASS 1280: what-if shows the verified numbers
 PASS 1280: accordion expands
 PASS 1280: accordion collapses
-PASS 1280: search is compact above an open memo 120 px
+PASS 1280: search is compact above an open memo 122 px
 PASS 1280: skip link lands below the sticky header memo top 160 px, header 65 px
 PASS 1280: #ruling clears the sticky header 176 px
 PASS 1280: #graph clears the sticky header 176 px
@@ -739,12 +771,13 @@ PASS 1280: #designation clears the sticky header 176 px
 PASS 1280: #cypher clears the sticky header 176 px
 PASS 1280: designation finding shown
 PASS 1280: confirmed badge is not red rgb(20, 20, 43)
-PASS 1280: graph is visible
+PASS 1280: graph is visible 776x259
+PASS 1280: owners open as a graph view-graph
 PASS 1280: graph text is legible 17.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: suggestions list only screenable company numbers 01126618
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://127.0.0.1:53190/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:58786/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -752,9 +785,9 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 6.7 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 2.3 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 1.4 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 0.9 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
@@ -762,7 +795,7 @@ PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n
 PASS 1280: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 1280: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 1280: print view hides controls and shows the permalink [true,true,true]
-PASS 1280: memo prints to PDF 312855 bytes
+PASS 1280: memo prints to PDF 283187 bytes
 PASS 1280: what-if lists the owners 1
 PASS 1280: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 1280: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.

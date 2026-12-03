@@ -1,0 +1,216 @@
+import data from '../data/cases.json';
+import { formatCompanyName } from '../lib/companyName';
+import { band } from '../lib/format';
+import { formatInteger } from './measured';
+import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, clip, type RouteMeta } from '../lib/routes';
+
+export interface CaseChain {
+  path: string[];
+  lo: number[];
+  hi: number[];
+  listed: string[];
+  listedOn?: string;
+  firstIsPerson?: boolean;
+  closesLoop?: boolean;
+}
+
+export interface CaseFact {
+  value: string;
+  label: string;
+  file: string;
+}
+
+export interface CaseRuling {
+  regime: 'OFAC' | 'UK' | 'EU';
+  word: string;
+  tone: 'blocked' | 'clear' | 'neutral';
+}
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  summary: string;
+  topic: string;
+  subject: { name: string; id: string; idLabel: string };
+  body: string[];
+  chain: CaseChain;
+  chainCaption: string;
+  rulings: CaseRuling[];
+  facts: CaseFact[];
+  memo: { to: string; label: string };
+  command: string;
+}
+
+const { hero, cases, live } = data;
+const name = (text: string) => formatCompanyName(text);
+const toneOf = (word: string): CaseRuling['tone'] => (/^(blocked|owned or controlled)$/i.test(word) ? 'blocked' : /^not /i.test(word) ? 'clear' : 'neutral');
+const shortWord = (word: string) => word.replace(/ in what the screen could see$/, '');
+const rulingsOf = (memo: { rulings: { ofac: string; uk: string; eu: string } }): CaseRuling[] =>
+  (['ofac', 'uk', 'eu'] as const).map((key) => ({ regime: key.toUpperCase() as CaseRuling['regime'], word: shortWord(memo.rulings[key]), tone: toneOf(shortWord(memo.rulings[key])) }));
+
+const robinbest = live['02873779'];
+const [toWillett, toRobinbest] = hero.links as [(typeof hero.links)[number], (typeof hero.links)[number]];
+if (!toWillett || !toRobinbest) throw new Error('cases.json hero needs two links');
+const { listLookup, loop, euOnly, latvia, gleif, whatIf } = cases;
+const loopMemo = live[loop.numbers[0] as keyof typeof live] as (typeof live)['00238937'];
+const euMemo = live['06296371'];
+const euOwner = euMemo.owners[0];
+const euChain = euOwner?.chains[0];
+const gleifMemo = live['00000950'];
+const gleifTop = gleifMemo.owners[0];
+const gleifChain = gleifTop?.chains[0];
+const lvBlocker = live['40103836713'].ofac[0];
+const lvShortName = (text: string) => text.replace(/^Sabiedrība ar ierobežotu atbildību /, 'SIA ');
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'blocked-but-on-no-list',
+    title: 'Blocked under the 50% rule, but on no list',
+    summary: `${name(hero.name)} is on no sanctions list. Its owner is, so the OFAC 50% rule blocks it.`,
+    topic: 'OFAC 50% rule',
+    subject: { name: name(hero.name), id: hero.number, idLabel: 'Company' },
+    body: [
+      `${name(hero.name)} (${hero.number}) is not on the OFAC list. ${name(toRobinbest.from)} holds ${band(toRobinbest.lo, toRobinbest.hi)} of it and is on the list, so the OFAC 50% rule blocks ${name(hero.name)} as well. ${hero.effective.owner} holds ${band(toWillett.lo, toWillett.hi)} of ${name(toWillett.to)}, which gives him ${band(hero.effective.lo, hero.effective.hi)} of ${name(hero.name)} through the chain.`,
+      `A list lookup finds ${listLookup.listed} of the ${listLookup.confirmed} UK companies that listed companies block under the rule. The other ${listLookup.unlisted} are on no list, and the only way to find them is to follow the register up through the companies that own them. The UK test reads the same chain differently: it does not add stakes together, and no single designated person holds more than 50% of ${name(hero.name)} or controls it.`,
+    ],
+    chain: { path: [hero.effective.owner, toWillett.to, toRobinbest.to], lo: [toWillett.lo, toRobinbest.lo], hi: [toWillett.hi, toRobinbest.hi], listed: [toWillett.to], listedOn: 'OFAC', firstIsPerson: true },
+    chainCaption: `${hero.effective.owner}'s share through the chain: ${band(hero.effective.lo, hero.effective.hi)}.`,
+    rulings: rulingsOf(robinbest),
+    facts: [
+      { value: `${listLookup.listed} of ${listLookup.confirmed}`, label: 'blocked UK companies that a list lookup finds', file: 'results/ofac50_counts.txt' },
+      { value: String(listLookup.unlisted), label: 'blocked UK companies on no list at all', file: 'results/ofac50_counts.txt' },
+      { value: band(hero.effective.lo, hero.effective.hi), label: `${hero.effective.owner}'s effective share, the same in Neo4j after a push and pull`, file: 'results/neo4j_roundtrip.txt' },
+    ],
+    memo: { to: `/screen/${hero.number}`, label: 'Open the live memo' },
+    command: `python3 scripts/memo.py ${hero.number}`,
+  },
+  {
+    slug: 'ownership-loop',
+    title: 'Two companies that each own the other',
+    summary: `${name(loop.names[0] ?? '')} and ${name(loop.names[1] ?? '')} each hold most of the other.`,
+    topic: 'Ownership loops',
+    subject: { name: name(loop.names[0] ?? ''), id: loop.numbers[0] ?? '', idLabel: 'Company' },
+    body: [
+      `${name(loop.names[0] ?? '')} (${loop.numbers[0]}) and ${name(loop.names[1] ?? '')} (${loop.numbers[1]}) each hold ${band(loop.links[0]?.lo ?? 0, loop.links[0]?.hi ?? 0)} of the other on the register. Multiplied round the loop, the circular stake is ${band(loop.circular.lo, loop.circular.hi)}. No chain from either company reaches a person, so the memo names no owner at 25% or more and shows the loop instead.`,
+      `Loops are common in employee-owned groups and are not wrongdoing. They are where a chain of ownership stops leading anywhere, which is why the memo flags them for review. The store holds ${formatInteger(loop.loops)} loops across ${formatInteger(loop.companies)} companies, and ${formatInteger(loop.trusteeLoops)} of them include a trustee, nominee, custodian or employee trust company.`,
+    ],
+    chain: { path: [...loop.names, loop.names[0] ?? ''], lo: loop.links.map((link) => link.lo), hi: loop.links.map((link) => link.hi), listed: [], closesLoop: true },
+    chainCaption: `Circular stake: ${band(loop.circular.lo, loop.circular.hi)}, the product of the stakes round the loop.`,
+    rulings: rulingsOf(loopMemo),
+    facts: [
+      { value: formatInteger(loop.loops), label: 'ownership loops in the register', file: 'results/ownership_rings.txt' },
+      { value: formatInteger(loop.companies), label: 'companies that sit in a loop', file: 'results/ownership_rings.txt' },
+      { value: formatInteger(loop.trusteeLoops), label: 'loops with a trustee, nominee or employee trust company', file: 'results/ownership_rings.txt' },
+    ],
+    memo: { to: `/screen/${loop.numbers[0]}#loops`, label: 'Open the live memo' },
+    command: `python3 scripts/memo.py ${loop.numbers[0]}`,
+  },
+  {
+    slug: 'owned-under-eu-rules-only',
+    title: 'Owned or controlled under EU rules, and under no other',
+    summary: `${name(euOnly.name)} gets no OFAC or UK verdict. The EU test finds it owned or controlled.`,
+    topic: 'EU owned or controlled',
+    subject: { name: name(euOnly.name), id: euOnly.number, idLabel: 'Company' },
+    body: [
+      `${name(euOnly.name)} (${euOnly.number}) gets no verdict under OFAC or the UK test. ${name(euOwner?.name ?? '')}, which is on the EU list, holds ${band(euOwner?.lo ?? 0, euOwner?.hi ?? 0)} of it through ${name(euMemo.eu[0]?.name ?? '')}. The EU test adds stakes together and also counts control, so it finds the company owned or controlled.`,
+      `${formatInteger(euOnly.euOnlyCompanies)} UK companies in the store are owned or controlled under the EU test and get no verdict from OFAC or the UK. A screen against one list would clear every one of them.`,
+    ],
+    chain: { path: euChain?.path ?? [], lo: euChain?.lo ?? [], hi: euChain?.hi ?? [], listed: [euOwner?.name ?? ''], listedOn: 'EU' },
+    chainCaption: `${name(euOwner?.name ?? '')}'s share through the chain: ${band(euOwner?.lo ?? 0, euOwner?.hi ?? 0)}.`,
+    rulings: rulingsOf(euMemo),
+    facts: [
+      { value: formatInteger(euOnly.euOnlyCompanies), label: 'UK companies with an EU verdict and no other', file: 'results/four_regime_counts.txt' },
+      { value: band(euOwner?.lo ?? 0, euOwner?.hi ?? 0), label: `${name(euOwner?.name ?? '')}'s effective share`, file: 'results/cases.txt' },
+    ],
+    memo: { to: `/screen/${euOnly.number}`, label: 'Open the live memo' },
+    command: `python3 scripts/memo.py ${euOnly.number}`,
+  },
+  {
+    slug: 'latvian-company-with-a-listed-owner',
+    title: 'A Latvian company owned outright by a listed company',
+    summary: `${latvia.name} is on no list. Its sole owner is on the OFAC list.`,
+    topic: 'Latvia',
+    subject: { name: latvia.name, id: latvia.regcode, idLabel: 'Registration number' },
+    body: [
+      `${latvia.name} (${latvia.regcode}) is on no sanctions list. Its ${latvia.stake}% owner, ${lvShortName(latvia.blocker)}, is on the OFAC list, matched by ${latvia.basis}. One link is enough: the OFAC 50% rule reaches ${latvia.name} through it.`,
+      `The Latvian Register of Enterprises runs through the same Cypher statements as the UK register. It holds ${formatInteger(latvia.companies)} Latvian companies, and ${latvia.verdicts} of them get a verdict under at least one regime.`,
+    ],
+    chain: { path: latvia.path.map(lvShortName), lo: [lvBlocker?.lo ?? latvia.stake], hi: [lvBlocker?.hi ?? latvia.stake], listed: [lvShortName(latvia.blocker)], listedOn: 'OFAC' },
+    chainCaption: `Listed by OFAC, matched by ${latvia.basis}.`,
+    rulings: [{ regime: 'OFAC', word: 'Blocked', tone: 'blocked' }],
+    facts: [
+      { value: `${latvia.stake}%`, label: `held by ${lvShortName(latvia.blocker)}`, file: 'results/lv_counts.txt' },
+      { value: formatInteger(latvia.companies), label: 'Latvian companies in the store', file: 'results/lv_counts.txt' },
+      { value: String(latvia.verdicts), label: 'Latvian companies with a verdict', file: 'results/lv_four_regime_counts.txt' },
+    ],
+    memo: { to: `/lv/${latvia.regcode}`, label: 'Open the live memo' },
+    command: `relate --database linkmap-lv.rl --read-only --param 'number="${latvia.regcode}"' "$(cat queries/ofac_50.cypher)"`,
+  },
+  {
+    slug: 'parent-missing-from-the-register',
+    title: 'A parent that GLEIF declares and the register leaves out',
+    summary: `The PSC register stops below ${name(gleif.parent)}. GLEIF names it as the ultimate parent.`,
+    topic: 'GLEIF parents',
+    subject: { name: name(gleif.name), id: gleif.number, idLabel: 'Company' },
+    body: [
+      `The PSC register traces ${name(gleif.name)} (${gleif.number}) up to ${name(gleifTop?.name ?? '')} in the United States and stops there. GLEIF, the global register of legal entity identifiers, names ${name(gleif.parent)} as its ${gleif.parentKind} parent. ${name(gleif.parent)} appears nowhere in the company's ownership chain.`,
+      `${formatInteger(gleif.absent)} of the ${formatInteger(gleif.withParent)} UK companies with a GLEIF parent have a parent their PSC chain does not reach. GLEIF records accounting consolidation and gives no percentage, so the memo lists these parents beside the chain and never multiplies them into a stake.`,
+    ],
+    chain: { path: [gleif.parent, ...(gleifChain?.path ?? [])], lo: [Number.NaN, ...(gleifChain?.lo ?? [])], hi: [Number.NaN, ...(gleifChain?.hi ?? [])], listed: [] },
+    chainCaption: `The first link is GLEIF's declared parent, with no percentage. The rest is the PSC register.`,
+    rulings: rulingsOf(gleifMemo),
+    facts: [
+      { value: formatInteger(gleif.absent), label: 'UK companies with a GLEIF parent their PSC chain misses', file: 'results/gleif_layer_counts.txt' },
+      { value: formatInteger(gleif.outside), label: 'of those parents registered outside Companies House', file: 'results/gleif_layer_counts.txt' },
+    ],
+    memo: { to: `/screen/${gleif.number}#parents`, label: 'Open the live memo' },
+    command: `python3 scripts/memo.py ${gleif.number}`,
+  },
+  {
+    slug: 'what-one-designation-would-block',
+    title: 'What one designation would block',
+    summary: `If ${name(whatIf.party)} were designated, the 50% rule would block ${formatInteger(whatIf.confirmed)} UK companies.`,
+    topic: 'What-if',
+    subject: { name: name(whatIf.party), id: whatIf.number, idLabel: 'Company' },
+    body: [
+      `If ${name(whatIf.party)} (${whatIf.number}) alone were designated, the OFAC 50% rule would newly block ${formatInteger(whatIf.confirmed)} UK companies that it owns 50% or more of, directly or through other companies. LinkMap computes this inside a Relate transaction on a copy of the store, reruns the OFAC statement, then rolls back.`,
+      `The count measures how much of the register sits under one owner. It accuses no one. For the ${whatIf.checked} owners at the top of the ranking, the transaction gave the same count as the ranking ${whatIf.agreed} times out of ${whatIf.checked}, and the store was unchanged afterwards each time.`,
+    ],
+    chain: { path: [], lo: [], hi: [], listed: [] },
+    chainCaption: '',
+    rulings: [],
+    facts: [
+      { value: formatInteger(whatIf.confirmed), label: 'UK companies newly blocked at a confirmed 50% or more', file: 'results/designation_impact.txt' },
+      { value: `${whatIf.agreed} of ${whatIf.checked}`, label: 'top owners where the transaction equals the ranking', file: 'results/what_if_check.txt' },
+      { value: formatInteger(whatIf.parties), label: 'owners ranked this way', file: 'results/designation_impact.txt' },
+    ],
+    memo: { to: '/what-if', label: 'Open the what-if ranking' },
+    command: `python3 scripts/what_if.py ${whatIf.number}`,
+  },
+];
+
+export const caseBySlug = (slug: string | undefined) => caseStudies.find((study) => study.slug === slug);
+
+export const heroChain = {
+  number: hero.number,
+  name: name(hero.name),
+  owner: hero.effective.owner,
+  links: hero.links.map((link) => ({ ...link, from: name(link.from), to: name(link.to) })),
+  listed: name(hero.listed.name),
+  effective: { lo: hero.effective.lo, hi: hero.effective.hi },
+  ofac: shortWord(robinbest.rulings.ofac),
+  uk: shortWord(robinbest.rulings.uk),
+};
+
+export const caseMeta = (slug: string): RouteMeta => {
+  const study = caseBySlug(slug);
+  if (!study) return { path: `/cases/${slug}`, title: NOT_FOUND_TITLE, description: NOT_FOUND_DESCRIPTION };
+  const full = `${study.title} | LinkMap`;
+  return {
+    path: `/cases/${study.slug}`,
+    title: full.length < 60 ? full : clip(study.title, 59),
+    description: clip(`${study.summary} ${study.body[0] ?? ''}`, 158),
+    image: '/og/results.png',
+    crumb: study.title,
+  };
+};

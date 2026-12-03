@@ -39,6 +39,9 @@ import globalParentsText from '../../../results/global_listed_parent_counts.txt?
 import globalParityText from '../../../results/global_parity.txt?raw';
 import latviaText from '../../../results/lv_counts.txt?raw';
 import latviaRegimeText from '../../../results/lv_four_regime_counts.txt?raw';
+import { formatInteger } from './numberFormat';
+
+export { formatInteger, of } from './numberFormat';
 
 const capturedPair = (text: string, file: string, pattern: RegExp): [number, number] => {
   const match = text.match(pattern);
@@ -406,6 +409,4 @@ export const latvia = {
   verdicts: captured(latviaRegimeText, 'results/lv_four_regime_counts.txt', /^\[all-blockers\] companies with a verdict under at least one regime: (\d+)$/m),
 };
 
-export const formatInteger = (value: number): string => value.toLocaleString('en-GB');
 
-export const of = ({ matched, total }: { matched: number; total: number }): string => `${formatInteger(matched)} of ${formatInteger(total)}`;

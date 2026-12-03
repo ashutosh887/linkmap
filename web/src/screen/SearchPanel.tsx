@@ -184,9 +184,9 @@ function Examples({ activeNumber, onOpen }: { activeNumber: string | undefined; 
               data-testid="example-chip"
               aria-current={activeNumber === example.number ? 'true' : undefined}
               onClick={() => onOpen(example.number)}
-              className="chip group flex w-52 shrink-0 snap-start flex-col sm:w-auto items-start gap-0.5 rounded-lg border border-border bg-background px-3 py-2 text-left transition-colors hover:border-primary hover:bg-accent aria-[current=true]:border-primary aria-[current=true]:bg-accent"
+              className="chip group flex w-52 shrink-0 snap-start flex-col sm:w-auto items-start gap-0.5 rounded-lg border border-border bg-background px-3 py-2 text-left transition-colors hover:border-foreground/30 hover:bg-subtle aria-[current=true]:border-foreground aria-[current=true]:bg-subtle"
             >
-              <span className="chip-label text-sm font-semibold text-primary">{example.label}</span>
+              <span className="chip-label text-sm font-semibold text-foreground">{example.label}</span>
               <span className="chip-name text-sm text-muted-foreground">{example.name}</span>
             </button>
           ))}

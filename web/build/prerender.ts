@@ -6,6 +6,7 @@ import { content } from '../src/content';
 import { openInMcp, openInNeo4j } from '../src/content/open-in';
 import { measuredStrip, steps, surfaces, trustRow } from '../src/content/landing';
 import whatIf from '../src/data/what_if.json';
+import { caseMeta, caseStudies, type CaseStudy } from '../src/content/cases';
 import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
 
 const escape = (text: string | number) =>
@@ -13,8 +14,8 @@ const escape = (text: string | number) =>
 
 const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 const repoFile = (path: string) => `${content.site.repoUrl}/blob/main/${path}`;
-const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/how-it-works#open-in">Open in Neo4j</a> <a href="/screen/01544410?tour=1">Tour</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
-const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p><nav aria-label="Footer"><a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="/how-it-works#sources">Data and licences</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="/sitemap.xml">Sitemap</a></nav>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
+const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/cases">Cases</a> <a href="/how-it-works">How it works</a> <a href="/how-it-works#open-in">Open in Neo4j</a> <a href="/screen/01544410?tour=1">Tour</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
+const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p><nav aria-label="Footer"><a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/cases">Cases</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="/how-it-works#sources">Data and licences</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="/sitemap.xml">Sitemap</a></nav>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -135,6 +136,7 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <h2>Questions</h2>${content.faq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
   results: () => `<h1>Results</h1><p>Each number is printed by a script in the repository, and its output is committed under results/.</p>${list(content.results.map((result) => `<strong>${escape(result.value)}</strong> ${escape(result.label)}. ${escape(result.detail)} Script <a href="${repoFile(result.source.script)}">${escape(result.source.script)}</a>, output <a href="${repoFile(result.source.file)}">${escape(result.source.file)}</a>`))}
 <h2>Limits</h2>${list(content.limits.map((limit) => `<strong>${escape(limit.title)}</strong>. ${escape(limit.body)}`))}`,
+  cases: () => `<h1>Six cases from the register</h1><p>Each is a real company in the register snapshot, with the memo that found it. Every number on these pages is read from a results file in the repository.</p>${caseStudies.map((study) => `<h2><a href="/cases/${study.slug}">${escape(study.title)}</a></h2><p>${escape(study.summary)}</p>`).join('')}`,
 };
 
 const ldFor: Record<keyof typeof ROUTES, object[]> = {
@@ -144,7 +146,30 @@ const ldFor: Record<keyof typeof ROUTES, object[]> = {
   whatIf: [datasetLd, crumbLd([ROUTES.whatIf])],
   howItWorks: [datasetLd, codeLd, faqLdOf(content.faq), crumbLd([ROUTES.howItWorks])],
   results: [datasetLd, codeLd, crumbLd([ROUTES.results])],
+  cases: [datasetLd, crumbLd([ROUTES.cases])],
 };
+
+const caseLd = (study: CaseStudy, route: RouteMeta) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: study.title,
+  description: route.description,
+  url: `${ORIGIN}${route.path}`,
+  inLanguage: 'en-GB',
+  dateModified: BUILD_DATE,
+  author: { '@type': 'Person', name: 'ashutosh887', url: 'https://github.com/ashutosh887' },
+  isPartOf: { '@type': 'WebSite', name: 'LinkMap', url: ORIGIN },
+  about: { '@type': 'Organization', name: study.subject.name, identifier: { '@type': 'PropertyValue', propertyID: study.subject.idLabel, value: study.subject.id } },
+  isBasedOn: { '@type': 'Dataset', name: datasetLd.name, identifier: datasetLd.identifier },
+});
+
+function casePage(template: string, study: CaseStudy): string {
+  const route = caseMeta(study.slug);
+  const body = `<h1>${escape(study.title)}</h1><p>${escape(study.summary)}</p><p>${escape(study.subject.idLabel)} ${escape(study.subject.id)}</p>${study.body.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}
+<h2>The figures</h2>${list(study.facts.map((fact) => `<strong>${escape(fact.value)}</strong> ${escape(fact.label)} (<a href="${repoFile(fact.file)}">${escape(fact.file)}</a>)`))}
+<p><a href="${study.memo.to}">${escape(study.memo.label)}</a>. The memo needs JavaScript and WebAssembly.</p><p>Reproduce: <code>${escape(study.command)}</code></p>`;
+  return render(template, route, body, [caseLd(study, route), crumbLd([ROUTES.cases, route])]);
+}
 
 const ldScript = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
@@ -200,6 +225,9 @@ function llmsText(): string {
     '',
     '## Example companies',
     ...content.examples.map((example) => `- [${example.name} (${example.number})](${ORIGIN}/screen/${example.number}): ${example.chip}. ${example.story}`),
+    '',
+    '## Cases',
+    ...caseStudies.map((study) => `- [${study.title}](${ORIGIN}/cases/${study.slug}): ${study.summary}`),
     '',
     '## Measured results',
     ...content.results.map((result) => `- ${result.value}: ${result.label}. ${result.detail} (script ${result.source.script}, output ${result.source.file})`),
@@ -282,6 +310,9 @@ function llmsFullText(): string {
     '',
     ...content.examples.map((example) => `- [${example.name} (${example.number})](${ORIGIN}/screen/${example.number}): ${example.chip}. ${example.story}`),
     '',
+    '## Cases',
+    '',
+    ...caseStudies.flatMap((study) => [`### ${study.title}`, '', `${ORIGIN}/cases/${study.slug}`, '', ...study.body.flatMap((paragraph) => [paragraph, '']), ...study.facts.map((fact) => `- ${fact.value}: ${fact.label} (${fact.file})`), '', `Reproduce: \`${study.command}\``, '']),
     '## How it uses Relate',
     '',
     ...content.relateUsage.flatMap((surface) => [`### ${surface.title}`, '', surface.why, '', `\`\`\`${surface.language}`, surface.code, '\`\`\`', '']),
@@ -334,10 +365,16 @@ export function prerender(): Plugin {
         mkdirSync(dir, { recursive: true });
         writeFileSync(join(dir, 'index.html'), companyPage(template, example));
       }
+      for (const study of caseStudies) {
+        const dir = join(outDir, 'cases', study.slug);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'index.html'), casePage(template, study));
+      }
       writeFileSync(join(outDir, '404.html'), notFoundPage(template));
       writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
         ...Object.values(ROUTES).map((route) => route.path),
         ...content.examples.map((example) => `/screen/${example.number}`),
+        ...caseStudies.map((study) => `/cases/${study.slug}`),
       ].map((path) => `  <url><loc>${ORIGIN}${path}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
       writeFileSync(join(outDir, 'robots.txt'), robotsText());
       writeFileSync(join(outDir, 'llms.txt'), llmsText());

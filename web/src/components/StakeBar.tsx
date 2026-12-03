@@ -37,15 +37,15 @@ export function StakeBar({ low, high, size = 'md', className, showScale = false,
       <div
         role="img"
         aria-label={label}
-        className={cn('relative w-full overflow-hidden rounded-[2px] bg-muted', size === 'md' ? 'h-3' : 'h-2.5')}
+        className={cn('relative w-full overflow-hidden rounded-[2px] bg-muted', size === 'md' ? 'h-2.5' : 'h-2')}
       >
-        <div className="absolute inset-y-0 right-0 w-1/2 bg-marker/70" />
+        <div className="absolute inset-y-0 right-0 w-1/2 bg-foreground/[0.07]" />
         <div
           className={cn('absolute inset-y-0 bg-primary', delay !== undefined && 'fill-x')}
           style={{ left: `${start}%`, width: `${Math.min(width, 100 - start)}%`, animationDelay: delay !== undefined ? `${delay}ms` : undefined }}
         />
-        <div className="absolute inset-y-0 left-1/4 w-0.5 bg-foreground/70" />
-        <div className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-foreground" />
+        <div className="absolute inset-y-0 left-1/4 w-px bg-foreground/35" />
+        <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-foreground/80" />
       </div>
     </div>
   );

@@ -1,0 +1,6 @@
+command: node web/scripts/lighthouse_runs.mjs http://127.0.0.1:4174 / 3
+date: 2026-12-03T17:20:26.365Z
+Lighthouse via npx, default mobile emulation, simulated throttling, headless Chrome, against a local build served by LINKMAP_GZIP=1 node web/scripts/serve.mjs (gzip, no CDN).
+/ run 1: performance 98, accessibility 100, best practices 100, SEO 100; FCP 1.8 s, LCP 1.8 s, CLS 0, TBT 70 ms; machine load average 10.5
+/ run 2: performance 98, accessibility 100, best practices 100, SEO 100; FCP 0.9 s, LCP 2.4 s, CLS 0, TBT 0 ms; machine load average 8.8
+/ run 3: performance 96, accessibility 100, best practices 100, SEO 100; FCP 1.9 s, LCP 2.5 s, CLS 0, TBT 0 ms; machine load average 8.7

@@ -1,0 +1,63 @@
+command: npm --prefix web run build && node web/scripts/build_cases.mjs
+date: 2026-12-03
+writes web/src/data/cases.json, which the /cases pages and the landing hero read. Every value below is a line from a committed results file or a memo the built site computed.
+
+hero: Robinbest Limited, 02873779
+  sanctions_verdicts.tsv: 02873779 | ROBINBEST LIMITED | blocked | 75.00 | 100.00 | THE WILLETT HOTEL LIMITED > ROBINBEST LIMITED | not owned or controlled |  |
+  sanctions_verdicts.tsv: 02824078 | THE WILLETT HOTEL LIMITED | blocked | 75.00 | 100.00 | Mr Salim Ahmed Said > THE WILLETT HOTEL LIMITED | not owned or controlled |  |
+  neo4j_roundtrip.txt: source verdicts: OFAC blocked, owners [('Mr Salim Ahmed Said', 56.25, 100.0, 'confirmed')]
+  person_matching.txt: OFAC SDN 54401 SAID, Salim Ahmed [DOB 04 Dec 1977] <- Mr Salim Ahmed Said 12/1977 (name-only, same name, month and year agree)
+
+case: list lookup against the graph
+  ofac50_counts.txt: company-blockers-only confirmed and directly listed: 3
+  ofac50_counts.txt: company-blockers-only confirmed (lo>=50): 28
+  ofac50_counts.txt: company-blockers-only confirmed, blocked but on no list: 25
+
+case: ownership loop
+  ownership_rings.txt: 1. 00238937 00481406  JOHN LEWIS PARTNERSHIP PLC | JOHN LEWIS PARTNERSHIP TRUST LIMITED
+  ownership_rings.txt: JOHN LEWIS PARTNERSHIP TRUST LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  ownership_rings.txt: loops in all: 389, on 759 distinct companies
+  ownership_rings.txt: loops in all: 389, on 759 distinct companies
+  ownership_rings.txt: loops with a trustee, nominee, custodian or EOT company among the members (by name): 249
+
+case: EU only
+  four_regime_verdicts.tsv: 06296371 | Aricom Treasury Uk Limited | not blocked | not owned or controlled | owned or controlled | not owned or controlled | false | false | false | false
+  four_regime_counts.txt: [all-blockers] EU owned or controlled with no verdict under OFAC, UK or UN: 12
+  four_regime_counts.txt: [all-blockers] EU owned or controlled: 12;
+
+case: Latvia
+  lv_counts.txt: OFAC | 40103836713 SIA "SAHIN" | blocker Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" (registration number) | 100.0% | Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" -> SIA "SAHIN"
+  lv_counts.txt: Latvian-registered companies: 167489
+  lv_four_regime_counts.txt: [all-blockers] companies with a verdict under at least one regime: 26
+
+case: GLEIF parent the PSC register does not show
+  gleif_join.txt: 1. CNA INSURANCE COMPANY LIMITED, company 00000950, LEI 2138005IN7V37NDR3H65
+      GLEIF ULTIMATE_PARENT: LOEWS CORPORATION (R8V1FN4M5ITGZOG7BS19, US, registration authority RA000602 id 733122)
+      PSC register owner: Company CNA EUROPE HOLDINGS LIMITED 03526047, OWNS 75-100%
+  gleif_layer_counts.txt: matched UK LEIs with at least one GLEIF parent absent from their PSC chain (8 hops, OWNS or CONTROLS): 3108
+  gleif_layer_counts.txt: matched UK LEIs with a GLEIF parent: 7978
+  gleif_layer_counts.txt: distinct absent parents: 1786; registered outside Companies House: 1435
+
+case: what if one owner were designated
+  designation_impact.txt: 1. Company CSC FINANCIAL SERVICES HOLDINGS LIMITED 10763268 (node 145288): 1708 confirmed, 1728 possible
+  what_if_check.txt: 1. CSC FINANCIAL SERVICES HOLDINGS LIMITED: ranking 1708, transaction 1708, rollback clean True
+  what_if_check.txt: agree with a clean rollback: 8 of 8
+  what_if_check.txt: agree with a clean rollback: 8 of 8
+  designation_impact.txt: parties that own a company with a share band: 640983
+
+live memos, read from the built site (Relate WASM on the shards)
+  /screen/02873779: OFAC Blocked; UK Not owned or controlled; EU Not owned or controlled; owners Mr Salim Ahmed Said 56.25-100%; loops 0; declared parents 0
+  /screen/00238937: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Not owned or controlled in what the screen could see; owners none; loops 1; declared parents 0
+  /screen/06296371: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Owned or controlled; owners PETROPAVLOVSK PLC 56.25-100%; loops 0; declared parents 0
+  /screen/00000950: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Not owned or controlled in what the screen could see; owners Cna Financial Corporation 56.25-100%; loops 0; declared parents 2
+  /lv/40103836713: OFAC blockers Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" 100-100%; owners 1
+
+checks
+  PASS hero effective stake equals the live memo
+  PASS EU-only company has an EU blocker in the live memo
+  PASS loop company shows a loop in the live memo
+  PASS GLEIF case shows a declared parent in the live memo
+  PASS Latvian company is reached by its listed owner in the live memo
+
+checks failed: 0

@@ -10,9 +10,11 @@ import { layoutGraph, NODE_HEIGHT, NODE_WIDTH, type PlacedEdge } from './graphLa
 const relKey = (id: string | number) => String(id).match(/(\d+)$/)?.[1] ?? String(id);
 const MIN_SCALE = 0.3;
 const MAX_SCALE = 2.2;
-const READABLE_SCALE = 0.55;
+const READABLE_SCALE = 0.6;
 const NARROW_FRAME = 520;
-const NARROW_READABLE_SCALE = 0.74;
+const MIN_FRAME = 200;
+const MAX_FRAME = 560;
+const FRAME_PADDING = 40;
 
 export type Marks = Map<string, ('OFAC' | 'UK')[]>;
 
@@ -29,10 +31,18 @@ interface Props {
   marks: Marks;
 }
 
+const BEND = 36;
+
 const curve = (edge: PlacedEdge) => {
+  if (edge.over != null) {
+    const top = edge.over;
+    return `M${edge.x1},${edge.y1} C${edge.x1 + BEND},${edge.y1} ${edge.x1 + BEND},${top} ${edge.x1 + BEND * 2},${top} L${edge.x2 - BEND * 2},${top} C${edge.x2 - BEND},${top} ${edge.x2 - BEND},${edge.y2} ${edge.x2},${edge.y2}`;
+  }
   const middle = (edge.x1 + edge.x2) / 2;
   return `M${edge.x1},${edge.y1} C${middle},${edge.y1} ${middle},${edge.y2} ${edge.x2},${edge.y2}`;
 };
+
+const labelAt = (edge: PlacedEdge) => ({ x: (edge.x1 + edge.x2) / 2, y: edge.over ?? (edge.y1 + edge.y2) / 2 });
 
 export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Props) {
   const layout = useMemo(() => layoutGraph(memo.edges, memo.number), [memo.edges, memo.number]);
@@ -47,21 +57,21 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
   const drag = useRef<{ pointer: number; x: number; y: number; origin: View } | null>(null);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
   const [dragging, setDragging] = useState(false);
-  const [narrow, setNarrow] = useState(false);
+  const [height, setHeight] = useState(MIN_FRAME);
 
   const fit = useCallback((readable: boolean) => {
     const box = frame.current?.getBoundingClientRect();
     if (!box) return;
-    const whole = Math.min(box.width / layout.width, box.height / layout.height);
-    setNarrow(box.width < NARROW_FRAME);
-    const floor = box.width < NARROW_FRAME ? NARROW_READABLE_SCALE : READABLE_SCALE;
-    const k = Math.min(1, readable ? Math.max(whole, floor) : whole);
+    const narrowFrame = box.width < NARROW_FRAME;
+    const acrossWidth = Math.min(1, (box.width - 16) / layout.width);
+    const whole = Math.min(acrossWidth, (MAX_FRAME - FRAME_PADDING) / layout.height);
+    const k = readable && !narrowFrame ? Math.max(acrossWidth, Math.min(1, READABLE_SCALE)) : whole;
+    const frameHeight = Math.min(MAX_FRAME, Math.max(MIN_FRAME, layout.height * k + FRAME_PADDING));
     const target = layout.target;
-    const anchorRight = readable && whole < floor && target;
-    const leftmost = Math.min(...layout.nodes.map((node) => node.x));
-    const x = anchorRight ? (box.width < NARROW_FRAME ? 10 - leftmost * k : box.width - (target.x + NODE_WIDTH + 24) * k) : (box.width - layout.width * k) / 2;
-    const y = (box.height - layout.height * k) / 2;
-    setView({ x, y: Math.max(y, 0), k });
+    const overflows = layout.width * k > box.width;
+    const x = overflows && target ? box.width - (target.x + NODE_WIDTH + 16) * k : (box.width - layout.width * k) / 2;
+    setHeight(frameHeight);
+    setView({ x, y: Math.max((frameHeight - layout.height * k) / 2, 0), k });
   }, [layout]);
 
   useEffect(() => {
@@ -130,7 +140,6 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
 
   if (!memo.edges.length) return null;
 
-  const height = narrow ? Math.min(Math.max(layout.height * NARROW_READABLE_SCALE + 24, 230), 440) : Math.min(Math.max(layout.height * 0.9, 300), 560);
   const edges = [...layout.edges].sort((a, b) => Number(hot.has(relKey(a.rel_id))) - Number(hot.has(relKey(b.rel_id))));
 
   return (
@@ -161,26 +170,28 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
           <g transform={`translate(${view.x},${view.y}) scale(${view.k})`}>
             {edges.map((edge) => {
               const isHot = hot.has(relKey(edge.rel_id));
-              const faded = dimmed && !isHot;
-              const labelX = (edge.x1 + edge.x2) / 2;
-              const labelY = (edge.y1 + edge.y2) / 2;
+              return (
+                <path
+                  key={String(edge.rel_id)}
+                  d={curve(edge)}
+                  data-rel-id={String(edge.rel_id)}
+                  markerEnd={isHot ? 'url(#arrow-hot)' : 'url(#arrow)'}
+                  fill="none"
+                  className={cn('edge', isHot ? 'hot stroke-primary' : 'stroke-muted-foreground/55', dimmed && !isHot && 'opacity-30')}
+                  strokeWidth={isHot ? 2.5 : 1.5}
+                />
+              );
+            })}
+            {edges.map((edge) => {
+              const isHot = hot.has(relKey(edge.rel_id));
+              const at = labelAt(edge);
               const text = band(edge.shares_lo, edge.shares_hi);
               return (
-                <g key={String(edge.rel_id)}>
-                  <path
-                    d={curve(edge)}
-                    data-rel-id={String(edge.rel_id)}
-                    markerEnd={isHot ? 'url(#arrow-hot)' : 'url(#arrow)'}
-                    fill="none"
-                    className={cn('edge', isHot ? 'hot stroke-primary' : 'stroke-muted-foreground/55', faded && 'opacity-30')}
-                    strokeWidth={isHot ? 3 : 1.5}
-                  />
-                  <g className={cn(faded && 'opacity-40')} transform={`translate(${labelX},${labelY})`}>
-                    <rect x={-(text.length * 4 + 8)} y={-11} width={text.length * 8 + 16} height={22} rx={3} className={cn('stroke-1', isHot ? 'fill-primary stroke-primary' : 'fill-card stroke-border')} />
-                    <text textAnchor="middle" dy="0.34em" className={cn('num text-[13px] font-semibold', isHot ? 'fill-white' : 'fill-foreground')}>
-                      {text}
-                    </text>
-                  </g>
+                <g key={`label-${String(edge.rel_id)}`} className={cn(dimmed && !isHot && 'opacity-40')} transform={`translate(${at.x},${at.y})`}>
+                  <rect x={-(text.length * 4 + 8)} y={-11} width={text.length * 8 + 16} height={22} rx={4} className={cn('stroke-1', isHot ? 'fill-primary stroke-primary' : 'fill-card stroke-border')} />
+                  <text textAnchor="middle" dy="0.34em" className={cn('num text-[13px] font-semibold', isHot ? 'fill-white' : 'fill-foreground')}>
+                    {text}
+                  </text>
                 </g>
               );
             })}
@@ -238,14 +249,14 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
           </g>
         </svg>
       </div>
-      <div className={narrow ? 'flex justify-end gap-2 border-t border-border bg-card px-3 py-2' : 'absolute top-2 right-2 flex flex-col gap-1'}>
-        <GraphButton label="Zoom in" onClick={() => zoomCentre(1.25)}><PlusIcon /></GraphButton>
-        <GraphButton label="Zoom out" onClick={() => zoomCentre(1 / 1.25)}><MinusIcon /></GraphButton>
-        <GraphButton label="Fit the whole graph" onClick={() => fit(false)}><MaximizeIcon /></GraphButton>
+      <div className="flex items-center justify-between gap-3 border-t border-border bg-subtle py-1.5 pr-1.5 pl-3">
+        <p className="text-sm text-muted-foreground">Drag to pan. Select an owner to trace its chains.</p>
+        <div className="flex shrink-0 gap-1">
+          <GraphButton label="Zoom in" onClick={() => zoomCentre(1.25)}><PlusIcon /></GraphButton>
+          <GraphButton label="Zoom out" onClick={() => zoomCentre(1 / 1.25)}><MinusIcon /></GraphButton>
+          <GraphButton label="Fit the whole graph" onClick={() => fit(false)}><MaximizeIcon /></GraphButton>
+        </div>
       </div>
-      <p className="border-t border-border bg-subtle px-3 py-2 text-sm text-muted-foreground">
-        Drag to pan, buttons or Ctrl and scroll to zoom. Select an owner to trace its chains.
-      </p>
     </div>
     </TooltipProvider>
   );

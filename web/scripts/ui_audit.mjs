@@ -10,7 +10,7 @@ const outFile = outIndex >= 0 ? args[outIndex + 1] : null;
 const positional = args.filter((arg, index) => !arg.startsWith('--') && index !== outIndex + 1);
 const base = (process.env.LINKMAP_URL ?? positional[0] ?? 'http://127.0.0.1:5303').replace(/\/$/, '');
 const axeSource = readFileSync(join(web, 'node_modules/axe-core/axe.min.js'), 'utf8');
-const routes = ['/', '/portfolio', '/what-if', '/results', '/how-it-works'];
+const routes = ['/', '/portfolio', '/what-if', '/results', '/how-it-works', '/cases', '/cases/ownership-loop'];
 const viewports = [[390, 844], [1280, 800]];
 
 const inPage = () => {

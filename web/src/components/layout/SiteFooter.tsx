@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Wordmark } from '@/components/Wordmark';
 import { site } from '@/content';
+import { store } from '@/content/measured';
 
 const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground';
 
@@ -10,14 +11,16 @@ const COLUMNS = [
     links: [
       { label: 'A company', to: '/screen' },
       { label: 'A portfolio', to: '/portfolio' },
+      { label: 'A Latvian company', to: '/lv' },
+      { label: 'Any LEI', to: '/entity' },
       { label: 'What if', to: '/what-if' },
-      { label: 'Take the tour', to: '/screen/02873779?tour=1' },
     ],
   },
   {
     title: 'Method',
     links: [
       { label: 'How it works', to: '/how-it-works' },
+      { label: 'Cases', to: '/cases' },
       { label: 'Results', to: '/results' },
       { label: 'Open in Neo4j', to: '/how-it-works#open-in' },
       { label: 'Data and licences', to: '/how-it-works#sources' },
@@ -69,7 +72,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-muted-foreground sm:px-6">
-          Companies House register snapshot of 1 December 2026. {site.hackathon} entry.
+          Register snapshot of {store.snapshot}. {site.hackathon} entry.
         </p>
       </div>
     </footer>

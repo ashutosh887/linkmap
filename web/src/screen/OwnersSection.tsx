@@ -1,4 +1,4 @@
-import { Fragment, lazy, Suspense } from 'react';
+import { Fragment, lazy, Suspense, useState } from 'react';
 import { ArrowRightIcon, ShieldAlertIcon } from 'lucide-react';
 import { Pill, Stamp } from '@/components/Pill';
 import { formatCompanyName } from '@/lib/companyName';
@@ -13,7 +13,34 @@ import { band, formatCount } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { MemoSection } from './MemoSection';
 import { graphMarks, listingText, strongestBasis } from './helpers';
+import { ChainList } from './ChainList';
 const OwnershipGraph = lazy(() => import('./OwnershipGraph'));
+
+type GraphView = 'list' | 'graph';
+const WIDE_QUERY = '(min-width: 768px)';
+const initialView = (): GraphView => (typeof window !== 'undefined' && window.matchMedia?.(WIDE_QUERY).matches ? 'graph' : 'list');
+
+function ViewSwitch({ view, onChange }: { view: GraphView; onChange: (view: GraphView) => void }) {
+  return (
+    <div role="group" aria-label="Show the owners as" className="inline-flex rounded-md bg-muted p-[3px]">
+      {(['list', 'graph'] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={view === option}
+          data-testid={`view-${option}`}
+          onClick={() => onChange(option)}
+          className={cn(
+            'inline-flex min-h-10 items-center rounded-[5px] px-4 text-sm font-medium transition-colors',
+            view === option ? 'bg-card text-foreground shadow-[0_0_0_1px_var(--color-border)]' : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          {option === 'list' ? 'Chains' : 'Graph'}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 const chainText = (chain: ChainRow) => chain.path.join(' \u2192 ');
 const chainStakes = (chain: ChainRow) => chain.lo_stakes.map((lo, index) => band(lo, chain.hi_stakes[index] ?? lo)).join(' \u00d7 ');
@@ -74,16 +101,25 @@ interface Props {
 export function OwnersSection({ memo, selectedId, onSelect }: Props) {
   const selected = memo.owners.find((owner) => owner.ownerId === selectedId);
   const toggle = (ownerId: string) => onSelect(ownerId === selectedId ? null : ownerId);
+  const [view, setView] = useState<GraphView>(initialView);
+  const marks = graphMarks(memo);
   return (
     <>
-      <MemoSection id="graph" title="Ownership graph" lede="Percentages are the stake along each link. Select an owner to trace the chains behind its share.">
+      <MemoSection id="graph" title="Ownership graph" lede="Each owner with the chain of stakes that reaches this company. The 25% and 50% lines on each bar are the tests' thresholds.">
         <div className="space-y-6">
           {memo.edges.length ? (
-            <Suspense fallback={<Skeleton className="h-[240px] rounded-lg" aria-hidden="true" />}>
-              <OwnershipGraph memo={memo} selectedId={selectedId} onSelect={toggle} marks={graphMarks(memo)} />
-            </Suspense>
+            <>
+              <ViewSwitch view={view} onChange={setView} />
+              {view === 'list' ? (
+                <ChainList memo={memo} selectedId={selectedId} onSelect={toggle} marks={marks} />
+              ) : (
+                <Suspense fallback={<Skeleton className="h-[240px] rounded-lg" aria-hidden="true" />}>
+                  <OwnershipGraph memo={memo} selectedId={selectedId} onSelect={toggle} marks={marks} />
+                </Suspense>
+              )}
+            </>
           ) : null}
-          <OwnerDetail owner={selected} />
+          {view === 'graph' || !memo.edges.length ? <OwnerDetail owner={selected} /> : null}
         </div>
       </MemoSection>
       <MemoSection id="owners" title="Owners now, at the 25% threshold" lede="Each bar runs from 0 to 100% of the company. The shaded zone marks 50% or more.">

@@ -1,0 +1,4 @@
+command: node web/scripts/bundle_report.mjs
+date: 2026-12-03
+results text inlined at runtime (LINKMAP_MEASURED_INLINE=off): main chunk 719.7 kB (gzip 210.0 kB), 32 JS files, all JS 1233.9 kB
+numbers evaluated at build time (default): main chunk 512.8 kB (gzip 165.8 kB), 32 JS files, all JS 1027.0 kB

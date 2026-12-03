@@ -1,5 +1,5 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T15:48:07.835Z
-Script: web/scripts/seo_check.mjs after npm --prefix web run build. 12 routes.
+LinkMap SEO and AEO check, web/dist, 2026-12-03T17:38:20.695Z
+Script: web/scripts/seo_check.mjs after npm --prefix web run build. 19 routes.
 
 PASS / title under 60 chars | 57: LinkMap: who owns a UK company, and do sanctions reach it
 PASS / description under 160 chars | 142
@@ -26,7 +26,7 @@ PASS / JSON-LD SoftwareSourceCode | WebSite,WebApplication,Dataset,SoftwareSourc
 PASS / FAQPage questions and answers are in the page text | 5 questions, 0 missing
 PASS / one h1 | 1
 PASS / descriptive h2 headings | 7
-PASS / internal links | 15
+PASS / internal links | 16
 PASS / lang en-GB
 PASS /screen title under 60 chars | 59: Screen a UK company for OFAC, UK and EU sanctions | LinkMap
 PASS /screen description under 160 chars | 156
@@ -50,7 +50,7 @@ PASS /screen JSON-LD BreadcrumbList | WebApplication,BreadcrumbList
 PASS /screen breadcrumb ends at this page
 PASS /screen one h1 | 1
 PASS /screen descriptive h2 headings | 2
-PASS /screen internal links | 15
+PASS /screen internal links | 16
 PASS /screen lang en-GB
 PASS /screen/07387595 title under 60 chars | 50: 32 Dental Care (07387595) screening memo | LinkMap
 PASS /screen/07387595 description under 160 chars | 157
@@ -74,7 +74,7 @@ PASS /screen/07387595 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
 PASS /screen/07387595 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
 PASS /screen/07387595 breadcrumb ends at this page
 PASS /screen/07387595 one h1 | 1
-PASS /screen/07387595 internal links | 11
+PASS /screen/07387595 internal links | 12
 PASS /screen/07387595 lang en-GB
 PASS /screen/02873779 title under 60 chars | 53: Robinbest Limited (02873779) screening memo | LinkMap
 PASS /screen/02873779 description under 160 chars | 156
@@ -98,7 +98,7 @@ PASS /screen/02873779 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
 PASS /screen/02873779 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
 PASS /screen/02873779 breadcrumb ends at this page
 PASS /screen/02873779 one h1 | 1
-PASS /screen/02873779 internal links | 11
+PASS /screen/02873779 internal links | 12
 PASS /screen/02873779 lang en-GB
 PASS /screen/16268871 title under 60 chars | 56: Atlas UK Investments (16268871) screening memo | LinkMap
 PASS /screen/16268871 description under 160 chars | 158
@@ -122,7 +122,7 @@ PASS /screen/16268871 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
 PASS /screen/16268871 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
 PASS /screen/16268871 breadcrumb ends at this page
 PASS /screen/16268871 one h1 | 1
-PASS /screen/16268871 internal links | 11
+PASS /screen/16268871 internal links | 12
 PASS /screen/16268871 lang en-GB
 PASS /screen/01126618 title under 60 chars | 52: Bank Saderat PLC (01126618) screening memo | LinkMap
 PASS /screen/01126618 description under 160 chars | 142
@@ -146,7 +146,7 @@ PASS /screen/01126618 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
 PASS /screen/01126618 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
 PASS /screen/01126618 breadcrumb ends at this page
 PASS /screen/01126618 one h1 | 1
-PASS /screen/01126618 internal links | 11
+PASS /screen/01126618 internal links | 12
 PASS /screen/01126618 lang en-GB
 PASS /screen/01544410 title under 60 chars | 50: CEVA Ground Logistics UK (01544410) screening memo
 PASS /screen/01544410 description under 160 chars | 156
@@ -170,7 +170,7 @@ PASS /screen/01544410 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
 PASS /screen/01544410 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
 PASS /screen/01544410 breadcrumb ends at this page
 PASS /screen/01544410 one h1 | 1
-PASS /screen/01544410 internal links | 10
+PASS /screen/01544410 internal links | 11
 PASS /screen/01544410 lang en-GB
 PASS /screen/08539171 title under 60 chars | 51: Posh Dinosaur Productions (08539171) screening memo
 PASS /screen/08539171 description under 160 chars | 150
@@ -194,7 +194,7 @@ PASS /screen/08539171 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
 PASS /screen/08539171 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
 PASS /screen/08539171 breadcrumb ends at this page
 PASS /screen/08539171 one h1 | 1
-PASS /screen/08539171 internal links | 11
+PASS /screen/08539171 internal links | 12
 PASS /screen/08539171 lang en-GB
 PASS /portfolio title under 60 chars | 53: Screen a list of UK companies for sanctions | LinkMap
 PASS /portfolio description under 160 chars | 157
@@ -218,7 +218,7 @@ PASS /portfolio JSON-LD BreadcrumbList | WebApplication,BreadcrumbList
 PASS /portfolio breadcrumb ends at this page
 PASS /portfolio one h1 | 1
 PASS /portfolio descriptive h2 headings | 2
-PASS /portfolio internal links | 15
+PASS /portfolio internal links | 16
 PASS /portfolio lang en-GB
 PASS /what-if title under 60 chars | 44: What if one owner were designated? | LinkMap
 PASS /what-if description under 160 chars | 157
@@ -242,7 +242,7 @@ PASS /what-if JSON-LD BreadcrumbList | Dataset,BreadcrumbList
 PASS /what-if breadcrumb ends at this page
 PASS /what-if one h1 | 1
 PASS /what-if descriptive h2 headings | 2
-PASS /what-if internal links | 191
+PASS /what-if internal links | 192
 PASS /what-if lang en-GB
 PASS /how-it-works title under 60 chars | 52: How LinkMap screens ownership with Relate and Cypher
 PASS /how-it-works description under 160 chars | 156
@@ -269,7 +269,7 @@ PASS /how-it-works FAQPage questions and answers are in the page text | 16 quest
 PASS /how-it-works breadcrumb ends at this page
 PASS /how-it-works one h1 | 1
 PASS /how-it-works descriptive h2 headings | 12
-PASS /how-it-works internal links | 10
+PASS /how-it-works internal links | 11
 PASS /how-it-works lang en-GB
 PASS /results title under 60 chars | 44: LinkMap results: each number with its script
 PASS /results description under 160 chars | 156
@@ -294,8 +294,176 @@ PASS /results JSON-LD BreadcrumbList | Dataset,SoftwareSourceCode,BreadcrumbList
 PASS /results breadcrumb ends at this page
 PASS /results one h1 | 1
 PASS /results descriptive h2 headings | 1
-PASS /results internal links | 10
+PASS /results internal links | 11
 PASS /results lang en-GB
+PASS /cases title under 60 chars | 47: Cases: companies a list lookup misses | LinkMap
+PASS /cases description under 160 chars | 158
+PASS /cases canonical | https://trylinkmap.vercel.app/cases
+PASS /cases og:title
+PASS /cases og:description
+PASS /cases og:url
+PASS /cases og:image
+PASS /cases og:type
+PASS /cases og:site_name
+PASS /cases twitter:card
+PASS /cases twitter:title
+PASS /cases twitter:description
+PASS /cases twitter:image
+PASS /cases og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases og:url equals canonical
+PASS /cases JSON-LD parses | 2 blocks
+PASS /cases JSON-LD Dataset | Dataset,BreadcrumbList
+PASS /cases JSON-LD BreadcrumbList | Dataset,BreadcrumbList
+PASS /cases breadcrumb ends at this page
+PASS /cases one h1 | 1
+PASS /cases descriptive h2 headings | 6
+PASS /cases internal links | 17
+PASS /cases lang en-GB
+PASS /cases/blocked-but-on-no-list title under 60 chars | 52: Blocked under the 50% rule, but on no list | LinkMap
+PASS /cases/blocked-but-on-no-list description under 160 chars | 155
+PASS /cases/blocked-but-on-no-list canonical | https://trylinkmap.vercel.app/cases/blocked-but-on-no-list
+PASS /cases/blocked-but-on-no-list og:title
+PASS /cases/blocked-but-on-no-list og:description
+PASS /cases/blocked-but-on-no-list og:url
+PASS /cases/blocked-but-on-no-list og:image
+PASS /cases/blocked-but-on-no-list og:type
+PASS /cases/blocked-but-on-no-list og:site_name
+PASS /cases/blocked-but-on-no-list twitter:card
+PASS /cases/blocked-but-on-no-list twitter:title
+PASS /cases/blocked-but-on-no-list twitter:description
+PASS /cases/blocked-but-on-no-list twitter:image
+PASS /cases/blocked-but-on-no-list og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/blocked-but-on-no-list og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/blocked-but-on-no-list og:url equals canonical
+PASS /cases/blocked-but-on-no-list JSON-LD parses | 2 blocks
+PASS /cases/blocked-but-on-no-list JSON-LD Article | Article,BreadcrumbList
+PASS /cases/blocked-but-on-no-list JSON-LD BreadcrumbList | Article,BreadcrumbList
+PASS /cases/blocked-but-on-no-list breadcrumb ends at this page
+PASS /cases/blocked-but-on-no-list one h1 | 1
+PASS /cases/blocked-but-on-no-list descriptive h2 headings | 1
+PASS /cases/blocked-but-on-no-list internal links | 12
+PASS /cases/blocked-but-on-no-list lang en-GB
+PASS /cases/ownership-loop title under 60 chars | 47: Two companies that each own the other | LinkMap
+PASS /cases/ownership-loop description under 160 chars | 150
+PASS /cases/ownership-loop canonical | https://trylinkmap.vercel.app/cases/ownership-loop
+PASS /cases/ownership-loop og:title
+PASS /cases/ownership-loop og:description
+PASS /cases/ownership-loop og:url
+PASS /cases/ownership-loop og:image
+PASS /cases/ownership-loop og:type
+PASS /cases/ownership-loop og:site_name
+PASS /cases/ownership-loop twitter:card
+PASS /cases/ownership-loop twitter:title
+PASS /cases/ownership-loop twitter:description
+PASS /cases/ownership-loop twitter:image
+PASS /cases/ownership-loop og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/ownership-loop og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/ownership-loop og:url equals canonical
+PASS /cases/ownership-loop JSON-LD parses | 2 blocks
+PASS /cases/ownership-loop JSON-LD Article | Article,BreadcrumbList
+PASS /cases/ownership-loop JSON-LD BreadcrumbList | Article,BreadcrumbList
+PASS /cases/ownership-loop breadcrumb ends at this page
+PASS /cases/ownership-loop one h1 | 1
+PASS /cases/ownership-loop descriptive h2 headings | 1
+PASS /cases/ownership-loop internal links | 12
+PASS /cases/ownership-loop lang en-GB
+PASS /cases/owned-under-eu-rules-only title under 60 chars | 54: Owned or controlled under EU rules, and under no other
+PASS /cases/owned-under-eu-rules-only description under 160 chars | 157
+PASS /cases/owned-under-eu-rules-only canonical | https://trylinkmap.vercel.app/cases/owned-under-eu-rules-only
+PASS /cases/owned-under-eu-rules-only og:title
+PASS /cases/owned-under-eu-rules-only og:description
+PASS /cases/owned-under-eu-rules-only og:url
+PASS /cases/owned-under-eu-rules-only og:image
+PASS /cases/owned-under-eu-rules-only og:type
+PASS /cases/owned-under-eu-rules-only og:site_name
+PASS /cases/owned-under-eu-rules-only twitter:card
+PASS /cases/owned-under-eu-rules-only twitter:title
+PASS /cases/owned-under-eu-rules-only twitter:description
+PASS /cases/owned-under-eu-rules-only twitter:image
+PASS /cases/owned-under-eu-rules-only og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/owned-under-eu-rules-only og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/owned-under-eu-rules-only og:url equals canonical
+PASS /cases/owned-under-eu-rules-only JSON-LD parses | 2 blocks
+PASS /cases/owned-under-eu-rules-only JSON-LD Article | Article,BreadcrumbList
+PASS /cases/owned-under-eu-rules-only JSON-LD BreadcrumbList | Article,BreadcrumbList
+PASS /cases/owned-under-eu-rules-only breadcrumb ends at this page
+PASS /cases/owned-under-eu-rules-only one h1 | 1
+PASS /cases/owned-under-eu-rules-only descriptive h2 headings | 1
+PASS /cases/owned-under-eu-rules-only internal links | 12
+PASS /cases/owned-under-eu-rules-only lang en-GB
+PASS /cases/latvian-company-with-a-listed-owner title under 60 chars | 52: A Latvian company owned outright by a listed company
+PASS /cases/latvian-company-with-a-listed-owner description under 160 chars | 158
+PASS /cases/latvian-company-with-a-listed-owner canonical | https://trylinkmap.vercel.app/cases/latvian-company-with-a-listed-owner
+PASS /cases/latvian-company-with-a-listed-owner og:title
+PASS /cases/latvian-company-with-a-listed-owner og:description
+PASS /cases/latvian-company-with-a-listed-owner og:url
+PASS /cases/latvian-company-with-a-listed-owner og:image
+PASS /cases/latvian-company-with-a-listed-owner og:type
+PASS /cases/latvian-company-with-a-listed-owner og:site_name
+PASS /cases/latvian-company-with-a-listed-owner twitter:card
+PASS /cases/latvian-company-with-a-listed-owner twitter:title
+PASS /cases/latvian-company-with-a-listed-owner twitter:description
+PASS /cases/latvian-company-with-a-listed-owner twitter:image
+PASS /cases/latvian-company-with-a-listed-owner og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/latvian-company-with-a-listed-owner og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/latvian-company-with-a-listed-owner og:url equals canonical
+PASS /cases/latvian-company-with-a-listed-owner JSON-LD parses | 2 blocks
+PASS /cases/latvian-company-with-a-listed-owner JSON-LD Article | Article,BreadcrumbList
+PASS /cases/latvian-company-with-a-listed-owner JSON-LD BreadcrumbList | Article,BreadcrumbList
+PASS /cases/latvian-company-with-a-listed-owner breadcrumb ends at this page
+PASS /cases/latvian-company-with-a-listed-owner one h1 | 1
+PASS /cases/latvian-company-with-a-listed-owner descriptive h2 headings | 1
+PASS /cases/latvian-company-with-a-listed-owner internal links | 12
+PASS /cases/latvian-company-with-a-listed-owner lang en-GB
+PASS /cases/parent-missing-from-the-register title under 60 chars | 56: A parent that GLEIF declares and the register leaves out
+PASS /cases/parent-missing-from-the-register description under 160 chars | 158
+PASS /cases/parent-missing-from-the-register canonical | https://trylinkmap.vercel.app/cases/parent-missing-from-the-register
+PASS /cases/parent-missing-from-the-register og:title
+PASS /cases/parent-missing-from-the-register og:description
+PASS /cases/parent-missing-from-the-register og:url
+PASS /cases/parent-missing-from-the-register og:image
+PASS /cases/parent-missing-from-the-register og:type
+PASS /cases/parent-missing-from-the-register og:site_name
+PASS /cases/parent-missing-from-the-register twitter:card
+PASS /cases/parent-missing-from-the-register twitter:title
+PASS /cases/parent-missing-from-the-register twitter:description
+PASS /cases/parent-missing-from-the-register twitter:image
+PASS /cases/parent-missing-from-the-register og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/parent-missing-from-the-register og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/parent-missing-from-the-register og:url equals canonical
+PASS /cases/parent-missing-from-the-register JSON-LD parses | 2 blocks
+PASS /cases/parent-missing-from-the-register JSON-LD Article | Article,BreadcrumbList
+PASS /cases/parent-missing-from-the-register JSON-LD BreadcrumbList | Article,BreadcrumbList
+PASS /cases/parent-missing-from-the-register breadcrumb ends at this page
+PASS /cases/parent-missing-from-the-register one h1 | 1
+PASS /cases/parent-missing-from-the-register descriptive h2 headings | 1
+PASS /cases/parent-missing-from-the-register internal links | 12
+PASS /cases/parent-missing-from-the-register lang en-GB
+PASS /cases/what-one-designation-would-block title under 60 chars | 42: What one designation would block | LinkMap
+PASS /cases/what-one-designation-would-block description under 160 chars | 148
+PASS /cases/what-one-designation-would-block canonical | https://trylinkmap.vercel.app/cases/what-one-designation-would-block
+PASS /cases/what-one-designation-would-block og:title
+PASS /cases/what-one-designation-would-block og:description
+PASS /cases/what-one-designation-would-block og:url
+PASS /cases/what-one-designation-would-block og:image
+PASS /cases/what-one-designation-would-block og:type
+PASS /cases/what-one-designation-would-block og:site_name
+PASS /cases/what-one-designation-would-block twitter:card
+PASS /cases/what-one-designation-would-block twitter:title
+PASS /cases/what-one-designation-would-block twitter:description
+PASS /cases/what-one-designation-would-block twitter:image
+PASS /cases/what-one-designation-would-block og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/what-one-designation-would-block og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/what-one-designation-would-block og:url equals canonical
+PASS /cases/what-one-designation-would-block JSON-LD parses | 2 blocks
+PASS /cases/what-one-designation-would-block JSON-LD Article | Article,BreadcrumbList
+PASS /cases/what-one-designation-would-block JSON-LD BreadcrumbList | Article,BreadcrumbList
+PASS /cases/what-one-designation-would-block breadcrumb ends at this page
+PASS /cases/what-one-designation-would-block one h1 | 1
+PASS /cases/what-one-designation-would-block descriptive h2 headings | 1
+PASS /cases/what-one-designation-would-block internal links | 11
+PASS /cases/what-one-designation-would-block lang en-GB
 PASS unique title "LinkMap: who owns a UK company, and do s" | /
 PASS unique title "Screen a UK company for OFAC, UK and EU " | /screen
 PASS unique title "32 Dental Care (07387595) screening memo" | /screen/07387595
@@ -308,6 +476,13 @@ PASS unique title "Screen a list of UK companies for sancti" | /portfolio
 PASS unique title "What if one owner were designated? | Lin" | /what-if
 PASS unique title "How LinkMap screens ownership with Relat" | /how-it-works
 PASS unique title "LinkMap results: each number with its sc" | /results
+PASS unique title "Cases: companies a list lookup misses | " | /cases
+PASS unique title "Blocked under the 50% rule, but on no li" | /cases/blocked-but-on-no-list
+PASS unique title "Two companies that each own the other | " | /cases/ownership-loop
+PASS unique title "Owned or controlled under EU rules, and " | /cases/owned-under-eu-rules-only
+PASS unique title "A Latvian company owned outright by a li" | /cases/latvian-company-with-a-listed-owner
+PASS unique title "A parent that GLEIF declares and the reg" | /cases/parent-missing-from-the-register
+PASS unique title "What one designation would block | LinkM" | /cases/what-one-designation-would-block
 PASS unique description "For compliance analysts: who owns any of" | /
 PASS unique description "For compliance analysts: enter a Compani" | /screen
 PASS unique description "Owned through a chain. The register page" | /screen/07387595
@@ -320,6 +495,13 @@ PASS unique description "For compliance analysts with a client li" | /portfolio
 PASS unique description "For analysts and Neo4j judges: owners ra" | /what-if
 PASS unique description "For Neo4j judges and analysts: how the P" | /how-it-works
 PASS unique description "For judges and analysts checking a claim" | /results
+PASS unique description "Real UK and Latvian companies where a li" | /cases
+PASS unique description "Robinbest Limited is on no sanctions lis" | /cases/blocked-but-on-no-list
+PASS unique description "John Lewis Partnership PLC and John Lewi" | /cases/ownership-loop
+PASS unique description "Aricom Treasury UK Limited gets no OFAC " | /cases/owned-under-eu-rules-only
+PASS unique description "SIA "SAHIN" is on no list. Its sole owne" | /cases/latvian-company-with-a-listed-owner
+PASS unique description "The PSC register stops below Loews Corpo" | /cases/parent-missing-from-the-register
+PASS unique description "If CSC Financial Services Holdings Limit" | /cases/what-one-designation-would-block
 PASS sitemap lists / with lastmod | 2026-12-03
 PASS sitemap lists /screen with lastmod | 2026-12-03
 PASS sitemap lists /screen/07387595 with lastmod | 2026-12-03
@@ -332,6 +514,13 @@ PASS sitemap lists /portfolio with lastmod | 2026-12-03
 PASS sitemap lists /what-if with lastmod | 2026-12-03
 PASS sitemap lists /how-it-works with lastmod | 2026-12-03
 PASS sitemap lists /results with lastmod | 2026-12-03
+PASS sitemap lists /cases with lastmod | 2026-12-03
+PASS sitemap lists /cases/blocked-but-on-no-list with lastmod | 2026-12-03
+PASS sitemap lists /cases/ownership-loop with lastmod | 2026-12-03
+PASS sitemap lists /cases/owned-under-eu-rules-only with lastmod | 2026-12-03
+PASS sitemap lists /cases/latvian-company-with-a-listed-owner with lastmod | 2026-12-03
+PASS sitemap lists /cases/parent-missing-from-the-register with lastmod | 2026-12-03
+PASS sitemap lists /cases/what-one-designation-would-block with lastmod | 2026-12-03
 PASS robots.txt allows *
 PASS robots.txt allows GPTBot
 PASS robots.txt allows ClaudeBot
@@ -341,9 +530,11 @@ PASS robots.txt names the sitemap
 PASS llms.txt starts with a title and summary
 PASS llms.txt links llms-full.txt
 PASS llms-full.txt carries the memo Cypher | 16 cypher blocks
-PASS llms-full.txt cites results files that exist | 29 cited, missing: none
+PASS llms-full.txt cites results files that exist | 33 cited, missing: none
+PASS llms.txt lists the cases | 6 cases
 PASS llms-full.txt has "## The data"
 PASS llms-full.txt has "## Measured results"
+PASS llms-full.txt has "## Cases"
 PASS llms-full.txt has "## The Cypher behind the memo"
 PASS llms-full.txt has "## Limits"
 PASS llms-full.txt has "## Questions"
@@ -396,5 +587,33 @@ PASS /results rendered title equals prerendered | LinkMap results: each number w
 PASS /results rendered page has one h1 | 1
 PASS /results rendered canonical | https://trylinkmap.vercel.app/results
 PASS /results rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases rendered title equals prerendered | Cases: companies a list lookup misses | LinkMap
+PASS /cases rendered page has one h1 | 1
+PASS /cases rendered canonical | https://trylinkmap.vercel.app/cases
+PASS /cases rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/blocked-but-on-no-list rendered title equals prerendered | Blocked under the 50% rule, but on no list | LinkMap
+PASS /cases/blocked-but-on-no-list rendered page has one h1 | 1
+PASS /cases/blocked-but-on-no-list rendered canonical | https://trylinkmap.vercel.app/cases/blocked-but-on-no-list
+PASS /cases/blocked-but-on-no-list rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/ownership-loop rendered title equals prerendered | Two companies that each own the other | LinkMap
+PASS /cases/ownership-loop rendered page has one h1 | 1
+PASS /cases/ownership-loop rendered canonical | https://trylinkmap.vercel.app/cases/ownership-loop
+PASS /cases/ownership-loop rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/owned-under-eu-rules-only rendered title equals prerendered | Owned or controlled under EU rules, and under no other
+PASS /cases/owned-under-eu-rules-only rendered page has one h1 | 1
+PASS /cases/owned-under-eu-rules-only rendered canonical | https://trylinkmap.vercel.app/cases/owned-under-eu-rules-only
+PASS /cases/owned-under-eu-rules-only rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/latvian-company-with-a-listed-owner rendered title equals prerendered | A Latvian company owned outright by a listed company
+PASS /cases/latvian-company-with-a-listed-owner rendered page has one h1 | 1
+PASS /cases/latvian-company-with-a-listed-owner rendered canonical | https://trylinkmap.vercel.app/cases/latvian-company-with-a-listed-owner
+PASS /cases/latvian-company-with-a-listed-owner rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/parent-missing-from-the-register rendered title equals prerendered | A parent that GLEIF declares and the register leaves out
+PASS /cases/parent-missing-from-the-register rendered page has one h1 | 1
+PASS /cases/parent-missing-from-the-register rendered canonical | https://trylinkmap.vercel.app/cases/parent-missing-from-the-register
+PASS /cases/parent-missing-from-the-register rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /cases/what-one-designation-would-block rendered title equals prerendered | What one designation would block | LinkMap
+PASS /cases/what-one-designation-would-block rendered page has one h1 | 1
+PASS /cases/what-one-designation-would-block rendered canonical | https://trylinkmap.vercel.app/cases/what-one-designation-would-block
+PASS /cases/what-one-designation-would-block rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
 
-395 passed, 0 failed
+614 passed, 0 failed

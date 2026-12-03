@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { LoaderCircleIcon, SearchIcon } from 'lucide-react';
+import { LoaderCircleIcon } from 'lucide-react';
 import { CONTAINER, Eyebrow } from '@/components/Section';
 import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/CodeBlock';
@@ -103,7 +103,7 @@ function Search({ initial }: { initial: string }) {
           autoComplete="off"
           className="h-11 w-full rounded-md border border-input bg-card px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
-        <Button type="submit" size="lg" className="h-11 px-5"><SearchIcon className="size-4" />Screen</Button>
+        <Button type="submit" size="lg" className="h-11 px-5">Screen</Button>
       </div>
       {busy ? <p className="mt-2 text-sm text-muted-foreground">Searching GLEIF names…</p> : null}
       {error ? <p className="mt-2 text-sm text-danger">Name search failed: {error}. An LEI still works.</p> : null}
@@ -111,7 +111,7 @@ function Search({ initial }: { initial: string }) {
         <ul className="mt-2 divide-y divide-border rounded-lg border border-border bg-card" data-testid="global-hits">
           {hits.slice(0, 8).map((hit) => (
             <li key={hit.lei}>
-              <Link to={`/entity/${hit.lei}`} className="flex justify-between gap-4 px-3 py-2 text-sm hover:bg-muted">
+              <Link to={`/entity/${hit.lei}`} className="flex min-h-11 items-center justify-between gap-4 px-3 py-2 text-sm hover:bg-subtle">
                 <span>{hit.name}</span><span className="num font-mono text-muted-foreground">{hit.lei}</span>
               </Link>
             </li>
@@ -303,18 +303,24 @@ export default function EntityPage() {
     return () => { live = false; };
   }, [lei, raw]);
 
+  const idle = state.kind === 'idle';
   return (
-    <div className={cn(CONTAINER, 'py-10 sm:py-14')}>
+    <div className={cn(CONTAINER, idle ? 'pt-12 pb-16 sm:pt-20' : 'py-10 sm:py-14')}>
+      {idle ? (
+        <header className="mb-8">
+          <h1 id="global-intro" className="max-w-[22ch] text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Screen a company outside the UK</h1>
+          <p className="mt-5 max-w-[64ch] text-lead text-muted-foreground">Enter an LEI or a name. LinkMap walks the GLEIF parent chain to the ultimate parent and checks every entity in it against OFAC, the UK and the EU.</p>
+        </header>
+      ) : null}
       <Search initial={params.get('q') ?? ''} />
-      <div className="mt-12">
-        {state.kind === 'idle' ? (
-          <section aria-labelledby="global-intro">
-            <h1 id="global-intro" className="max-w-[24ch] text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">Screen a company outside the UK</h1>
-            <p className="mt-3 max-w-prose text-muted-foreground">Enter an LEI or a name. LinkMap walks the GLEIF parent chain to the ultimate parent and checks every entity in it against OFAC, the UK and the EU.</p>
-            <ul className="mt-6 divide-y divide-border rounded-lg border border-border bg-card" data-testid="global-examples">
+      <div className={idle ? 'mt-10' : 'mt-12'}>
+        {idle ? (
+          <section aria-labelledby="global-examples-title">
+            <h2 id="global-examples-title" className="text-sm font-medium">Or start from an example</h2>
+            <ul className="mt-2 divide-y divide-border rounded-lg border border-border bg-card" data-testid="global-examples">
               {GLOBAL_EXAMPLES.map((example) => (
                 <li key={example.lei}>
-                  <Link to={`/entity/${example.lei}`} className="grid gap-1 px-4 py-3 text-sm hover:bg-muted sm:grid-cols-[1fr_auto]">
+                  <Link to={`/entity/${example.lei}`} className="grid gap-1 px-4 py-3 text-sm transition-colors hover:bg-subtle sm:grid-cols-[1fr_auto]">
                     <span><span className="font-medium">{example.name}</span> <span className="text-muted-foreground">({example.country})</span><br /><span className="text-muted-foreground">{example.why}</span></span>
                     <span className="num font-mono text-xs text-muted-foreground">{example.lei}</span>
                   </Link>

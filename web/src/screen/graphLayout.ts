@@ -1,13 +1,14 @@
 import type { GraphEdgeRow } from '@/engine/types';
 
-export const NODE_WIDTH = 244;
+export const NODE_WIDTH = 224;
 export const NODE_HEIGHT = 74;
-const COLUMN_GAP = 88;
+const COLUMN_GAP = 76;
 const ROW_GAP = 24;
 const PADDING = 20;
-const NAME_LINE = 25;
+const NAME_LINE = 23;
 const MAX_LEVEL = 12;
 const STEP = NODE_HEIGHT + ROW_GAP;
+const SKIP_CLEARANCE = 22;
 
 export interface GraphNode {
   id: string;
@@ -19,7 +20,7 @@ export interface GraphNode {
   lines: string[];
 }
 
-export type PlacedEdge = GraphEdgeRow & { x1: number; y1: number; x2: number; y2: number };
+export type PlacedEdge = GraphEdgeRow & { x1: number; y1: number; x2: number; y2: number; over: number | null };
 
 export interface GraphLayout {
   nodes: GraphNode[];
@@ -117,7 +118,8 @@ export function layoutGraph(edges: GraphEdgeRow[], targetId: string): GraphLayou
   }
   sweepOut();
   const all = [...nodes.values()];
-  const minY = Math.min(...all.map((node) => node.y));
+  const skipping = edges.some((edge) => (level.get(edge.from_id) ?? 0) - (level.get(edge.to_id) ?? 0) > 1);
+  const minY = Math.min(...all.map((node) => node.y)) - (skipping ? SKIP_CLEARANCE + 12 : 0);
   const maxY = Math.max(...all.map((node) => node.y));
   for (const node of all) {
     node.y = node.y - minY + PADDING;
@@ -126,7 +128,8 @@ export function layoutGraph(edges: GraphEdgeRow[], targetId: string): GraphLayou
   const placed = edges.map((edge) => {
     const from = nodes.get(edge.from_id) as GraphNode;
     const to = nodes.get(edge.to_id) as GraphNode;
-    return { ...edge, x1: from.x + NODE_WIDTH, y1: from.y + NODE_HEIGHT / 2, x2: to.x, y2: to.y + NODE_HEIGHT / 2 };
+    const skips = from.level - to.level > 1;
+    return { ...edge, x1: from.x + NODE_WIDTH, y1: from.y + NODE_HEIGHT / 2, x2: to.x, y2: to.y + NODE_HEIGHT / 2, over: skips ? Math.min(from.y, to.y) - SKIP_CLEARANCE : null };
   });
   return {
     nodes: all,
