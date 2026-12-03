@@ -27,12 +27,14 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       { text: `LinkMap ${memo.number}`, tone: 'label' },
       { text: `OFAC ${rulings.ofac.short}`, tone: ruled(rulings.ofac.description.status) },
       { text: `UK ${rulings.uk.short}`, tone: ruled(rulings.uk.description.status) },
+      { text: `EU ${rulings.eu.short}`, tone: rulings.eu.loaded ? ruled(rulings.eu.description.status) : 'label' },
+      { text: `UN ${rulings.un.short}`, tone: 'label' },
       ...(incomplete ? [{ text: 'INCOMPLETE', tone: 'possible' } satisfies BadgeSegment] : []),
       { text: snapshot, tone: 'label' },
     ];
     const built = badgeSvg(memo.number, segments);
-    const description = `LinkMap screening lead for company ${memo.number}: OFAC ${rulings.ofac.short}, UK ${rulings.uk.short}${incomplete ? ', INCOMPLETE' : ''}, ${snapshot}`;
-    return { svg: built, alt: description, snippets: badgeSnippets(memo.number, built, `${SITE}/screen/${memo.number}`, description) };
+    const description = `LinkMap screening lead for company ${memo.number}: OFAC ${rulings.ofac.short}, UK ${rulings.uk.short}, EU ${rulings.eu.short}, UN ${rulings.un.short}${incomplete ? ', INCOMPLETE' : ''}, ${snapshot}`;
+    return { svg: built, alt: description, snippets: badgeSnippets(memo.number, built, `${SITE}/screen/${encodeURIComponent(memo.number)}`, description) };
   }, [memo.number, rulings, incomplete, snapshot]);
   const copy = async (label: string, text: string) => {
     try {
@@ -56,7 +58,7 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       id="badge"
       testId="badge"
       title="Embed this verdict"
-      lede="A small badge of this memo's two results, drawn in your browser. It shows the snapshot date and never updates."
+      lede="A small badge of this memo's four regime results, drawn in your browser. It shows the snapshot date and never updates."
     >
       <p className="inline-block rounded-lg bg-muted px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
       <div className="mt-4 flex flex-wrap gap-2">

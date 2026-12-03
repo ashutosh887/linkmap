@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from memo import RELATE, ROOT, SCREENING_QUERY_NAMES, build_memo
+from memo import QUERY_NAMES, RELATE, ROOT, SCREENING_QUERY_NAMES, build_memo
 
 
 def owned_company_numbers(database):
@@ -43,19 +43,18 @@ def main():
         f"database: {Path(args.database).name}",
         f"companies: {len(totals)} random with at least one OWNS owner, seed {args.seed}",
         "elapsed_ms is the sum of query timings reported by relate (excludes process start)",
-        "without witness: effective_ownership, threshold_25, ownership_chains, control_paths (4 statements)",
-        "with witness: the 4 above plus witness k of N, where N is passed as a parameter",
+        f"ownership statements: {', '.join(QUERY_NAMES)} ({len(QUERY_NAMES)} statements)",
+        f"without witness: the {len(QUERY_NAMES) - 1} ownership statements other than witness",
+        "with witness: all ownership statements, witness k of N with N passed as a parameter",
         f"without_witness_min_ms: {min(without_witness):.1f}",
         f"without_witness_median_ms: {statistics.median(without_witness):.1f}",
         f"without_witness_max_ms: {max(without_witness):.1f}",
         f"with_witness_min_ms: {min(totals):.1f}",
         f"with_witness_median_ms: {statistics.median(totals):.1f}",
         f"with_witness_max_ms: {max(totals):.1f}",
-        "screening: ofac_50 (US 50% rule), uk_owned_or_controlled (UK regime), psc_flags (register flags), 3 statements",
-        f"ofac_50_median_ms: {statistics.median(screening_ms['ofac_50']):.1f}",
-        f"uk_owned_or_controlled_median_ms: {statistics.median(screening_ms['uk_owned_or_controlled']):.1f}",
-        f"psc_flags_median_ms: {statistics.median(screening_ms['psc_flags']):.1f}",
-        f"full_memo_min_ms: {min(full_memo_ms):.1f} (8 statements: 4 ownership, witness, 3 screening)",
+        f"screening statements: {', '.join(SCREENING_QUERY_NAMES)} ({len(SCREENING_QUERY_NAMES)} statements)",
+        *[f"{name}_median_ms: {statistics.median(screening_ms[name]):.1f} (max {max(screening_ms[name]):.1f})" for name in SCREENING_QUERY_NAMES],
+        f"full_memo_min_ms: {min(full_memo_ms):.1f} ({len(QUERY_NAMES) + len(SCREENING_QUERY_NAMES)} statements: {len(QUERY_NAMES)} ownership, {len(SCREENING_QUERY_NAMES)} screening; the ownership loop statement is not timed here)",
         f"full_memo_median_ms: {statistics.median(full_memo_ms):.1f}",
         f"full_memo_max_ms: {max(full_memo_ms):.1f}",
         f"witness_query_median_ms: {statistics.median(witness_ms):.1f}",

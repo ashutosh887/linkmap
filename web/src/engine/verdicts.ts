@@ -21,30 +21,32 @@ export const UN_RULE = 'UN Security Council asset freezes reach the listed party
 export const UN_RULE_URL = 'https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list';
 export const UN_NOT_LOADED = 'The UN terms of use do not allow redistribution, so the published store leaves the UN list out. Add it to a local copy with REGIMES=eu,un scripts/expand_store.sh.';
 
-export type Basis = 'registration number' | 'name + DOB month/year match, to review' | 'name lead' | 'name match';
+export type Basis = 'registration number' | 'owned by listed parties' | 'name + DOB month/year match, to review' | 'name lead' | 'name match';
 export type Status = 'blocked' | 'possible' | 'ok';
 
 const DOB_BASIS = 'name + DOB month/year match, to review';
-const matchBasis = (exactId: boolean, kind: string | null, dobMatch: boolean): Basis =>
-  exactId ? 'registration number' : kind === 'Person' ? (dobMatch ? DOB_BASIS : 'name lead') : 'name match';
+const matchBasis = (exactId: boolean, kind: string | null, dobMatch: boolean, blockedByRule = false): Basis =>
+  blockedByRule ? 'owned by listed parties' : exactId ? 'registration number' : kind === 'Person' ? (dobMatch ? DOB_BASIS : 'name lead') : 'name match';
 
-export const basisOf = (blocker: { exact_id: boolean; kind: string | null; dob_match: boolean }): Basis =>
-  matchBasis(blocker.exact_id, blocker.kind, blocker.dob_match);
+export const basisOf = (blocker: { exact_id: boolean; kind: string | null; dob_match: boolean; blocked_by_rule?: boolean }): Basis =>
+  matchBasis(blocker.exact_id, blocker.kind, blocker.dob_match, blocker.blocked_by_rule);
 export const listingBasis = (listing: Listing): Basis => matchBasis(listing.exact_id, listing.kind, listing.match_strength === 'dob_match');
 
 export const BASIS_WORDS: Record<Basis, string> = {
   'registration number': 'matched by registration number',
+  'owned by listed parties': 'not listed, owned by listed parties',
   [DOB_BASIS]: 'name and birth month/year match, to review',
   'name lead': 'name match only, a lead to verify',
   'name match': 'matched by name',
 };
 export const BASIS_BADGES: Record<Basis, string> = {
   'registration number': 'registration match',
+  'owned by listed parties': 'owned by listed parties',
   [DOB_BASIS]: 'name + birth month/year, to review',
   'name lead': 'name lead',
   'name match': 'name match',
 };
-export const BASIS_RANK: Basis[] = ['registration number', DOB_BASIS, 'name match', 'name lead'];
+export const BASIS_RANK: Basis[] = ['registration number', 'owned by listed parties', DOB_BASIS, 'name match', 'name lead'];
 
 const kindWord = (kind: string | null) => (kind ? kind.toLowerCase() : 'party');
 const chainsWord = (count: number) => `${count} chain${Number(count) === 1 ? '' : 's'}`;

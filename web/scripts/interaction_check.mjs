@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const live = process.env.LINKMAP_URL;
-const server = live ? null : await serve([['/', join(web, 'dist')]]);
+const server = live ? null : await serve([['/', process.env.LINKMAP_DIST ?? join(web, 'dist')]]);
 const base = live ?? `http://127.0.0.1:${server.address().port}/`;
 const origin = new URL(base).origin;
 const browser = await chromium.launch();
@@ -179,6 +179,8 @@ for (const width of [390, 1280]) {
     await ready(page);
     await page.fill('#query', 'bank sad');
     await page.waitForSelector('[data-testid="suggestion"]');
+    const suggestedNumbers = await page.locator('[data-testid="suggestion-number"]').allInnerTexts();
+    check(`${tag} suggestions list only screenable company numbers`, suggestedNumbers.length > 0 && suggestedNumbers.every((text) => /^[A-Z0-9]{8}$/.test(text.trim())), suggestedNumbers.join(','));
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowUp');

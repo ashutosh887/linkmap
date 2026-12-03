@@ -30,7 +30,7 @@ export function LoopsSection({ loops, currentNumber }: { loops: LoopRow[]; curre
                       {member.number === currentNumber ? (
                         <span className="border-b-2 border-primary py-1 font-semibold">{member.label}</span>
                       ) : (
-                        <Link to={`/screen/${member.number}`} className="link inline-flex min-h-11 items-center font-medium">{member.label}</Link>
+                        <Link to={`/screen/${encodeURIComponent(member.number)}`} className="link inline-flex min-h-11 items-center font-medium">{member.label}</Link>
                       )}
                       <span className="num text-muted-foreground">{view.links[index]}</span>
                       <ArrowRightIcon aria-hidden="true" className="size-4 text-muted-foreground" />

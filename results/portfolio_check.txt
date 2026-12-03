@@ -1,12 +1,14 @@
-date: 2026-12-03T06:58:07.834Z
-seed: 887 (mulberry32); 7 from examples.json, 64 from sanctions_verdicts.tsv, 30 random (deduped union 70)
+date: 2026-12-03T11:39:55.029Z
+seed: 887 (mulberry32); 7 from examples.json, 78 from four_regime_verdicts.tsv, 16 random (deduped union 84)
+fields compared with scripts/memo.py on linkmap.rl: ofac, ofacLo, ofacHi, ofacDirect, uk, ukDirect, eu, euLo, euHi, euDirect, listedEu, flags, loops; UN not loaded in the published store
 companies screened: 100 of 100
 verdicts equal: 100 of 100
 mismatches: none
 page error: none
-total wall time: 1.7 s
-median per-company ms: 17.5
-shard fetches: 78
+csv export: 100 rows; columns number, name, found, result, ofac_verdict, ofac_lo_pct, ofac_hi_pct, ofac_listed_directly, uk_verdict, uk_designated_directly, eu_verdict, eu_lo_pct, eu_hi_pct, eu_listed_directly, flags, flag_types, loops, incomplete, memo_url; OFAC, UK and EU columns equal to memo.py: 100 of 100
+total wall time: 2.3 s
+median per-company ms: 22.3
+shard fetches: 72
 numbers:
 07387595
 02873779
@@ -29,14 +31,23 @@ numbers:
 04218020
 04735023
 05716547
+06296371
+06296526
 06414048
+06528140
 06562582
+06716164
+06716182
+06716227
+06716259
 06991327
 07510124
 07967035
 08142575
 08311287
 08336970
+08343277
+08343873
 09728782
 09979110
 10300733
@@ -61,8 +72,10 @@ numbers:
 13648003
 13749638
 13788264
+13942742
 14278434
 14575184
+14730199
 14752579
 15217074
 15343690
@@ -71,6 +84,9 @@ numbers:
 15348896
 15350299
 15350342
+15634799
+15645910
+15652979
 15797443
 15817972
 15928462
@@ -78,33 +94,19 @@ numbers:
 16257639
 17259870
 17337405
-14606509
-05459960
-12087777
-10281382
-02705948
-02970583
-12242125
-01910791
-05909129
-12786482
-09518390
-SC335050
-16699958
-SC560119
-72163917
-09794269
-HRB13270
-12222811
-10507084
-02204802
-13849132
-OC440811
-06864617
-02987379
-02803030
-04930409
-13577568
-10750745
-SC797222
-10994246
+14605897
+05354872
+12014228
+10567833
+02538085
+03203917
+12242324
+01709213
+06094735
+12930849
+09518673
+SC334870
+16699429
+SC559521
+LOVSTABR
+09528550

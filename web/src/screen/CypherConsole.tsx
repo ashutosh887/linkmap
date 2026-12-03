@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { CheckIcon, CircleAlertIcon, CopyIcon, LinkIcon, PlayIcon, RotateCcwIcon, TerminalIcon } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { CheckIcon, CopyIcon, LinkIcon, PlayIcon, RotateCcwIcon, TerminalIcon } from 'lucide-react';
+import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { CONSOLE_TIMEOUT_MS, runConsole, type ConsoleResult } from '@/engine/client';
@@ -183,11 +183,7 @@ export default function CypherConsole({ number }: { number: string }) {
       </p>
       <div role="alert" aria-live="assertive">
         {error ? (
-          <Alert variant="destructive" data-testid="console-error">
-            <CircleAlertIcon />
-            <AlertTitle>The query did not run</AlertTitle>
-            <AlertDescription><p className="font-mono text-xs">{error}</p></AlertDescription>
-          </Alert>
+          <Callout tone="danger" role="alert" data-testid="console-error" title="The query did not run"><p className="font-mono text-xs">{error}</p></Callout>
         ) : null}
       </div>
       <div aria-live="polite">

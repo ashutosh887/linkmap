@@ -62,6 +62,9 @@ export function useCompanyMemo(number: string | undefined) {
   return { state, retry };
 }
 
+const UK_NUMBER = /^[A-Z0-9]{8}$/;
+const screenable = <Row extends { number: string }>(rows: Row[]): Row[] => rows.filter((row) => UK_NUMBER.test(row.number));
+
 export function useSuggestions(onOpen: (number: string) => void) {
   const [suggestions, setSuggestions] = useState<Suggestions>({ kind: 'none' });
   const [scan, setScan] = useState<{ fraction: number } | null>(null);
@@ -83,7 +86,8 @@ export function useSuggestions(onOpen: (number: string) => void) {
     try {
       const found = await searchNames(trimmed);
       if (request !== latest.current) return;
-      if (found.rows.length) setSuggestions({ kind: 'results', rows: found.rows, query: trimmed, everyWord: false });
+      const rows = screenable(found.rows);
+      if (rows.length) setSuggestions({ kind: 'results', rows, query: trimmed, everyWord: false });
       else setSuggestions({ kind: 'none' });
     } catch {
       if (request === latest.current) setSuggestions({ kind: 'none' });
@@ -107,8 +111,9 @@ export function useSuggestions(onOpen: (number: string) => void) {
       return;
     }
     setScan(null);
-    setSuggestions(found.rows.length
-      ? { kind: 'results', rows: found.rows, query: trimmed, everyWord: false }
+    const rows = screenable(found.rows);
+    setSuggestions(rows.length
+      ? { kind: 'results', rows, query: trimmed, everyWord: false }
       : { kind: 'empty', query: trimmed, tooShort: found.tooShort, everyWord: false });
   }, [onOpen]);
 
@@ -123,8 +128,9 @@ export function useSuggestions(onOpen: (number: string) => void) {
       if (request !== latest.current) return;
       window.__linkmap.lastSearch = { mode: 'every-word', ms: found.ms ?? 0, hits: found.rows.length };
       setScan(null);
-      setSuggestions(found.rows.length
-        ? { kind: 'results', rows: found.rows, query: trimmed, everyWord: true }
+      const rows = screenable(found.rows);
+      setSuggestions(rows.length
+        ? { kind: 'results', rows, query: trimmed, everyWord: true }
         : { kind: 'empty', query: trimmed, tooShort: found.tooShort, everyWord: true });
     } catch (error) {
       if (request !== latest.current) return;

@@ -8,7 +8,7 @@ const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.argv[2] ?? '/tmp/linkmap-shots';
 const only = process.argv[3];
 mkdirSync(out, { recursive: true });
-const server = process.env.LINKMAP_URL ? null : await serve([['/', join(web, 'dist')]]);
+const server = process.env.LINKMAP_URL ? null : await serve([['/', process.env.LINKMAP_DIST ?? join(web, 'dist')]]);
 const base = process.env.LINKMAP_URL ?? `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 const routes = [

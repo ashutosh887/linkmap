@@ -1,16 +1,41 @@
 # LinkMap
 
-LinkMap is for a compliance analyst who has to decide whether a UK company falls under sanctions when no list names it. Enter a Companies House number and you get a screening memo: the owners behind it through chains of other companies, and the OFAC, UK and EU verdicts. Each line of the memo comes from a Cypher statement over one Relate store in this repo.
+Who owns this company, and does a sanctions regime reach it when no list names it? LinkMap answers with a screening memo: the owners behind a company through chains of other companies, and the OFAC, UK and EU rulings side by side. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
 
-A list lookup finds 3 of 28 UK companies blocked under the OFAC 50% rule through listed companies; LinkMap finds all 28, each with its chain (`results/ofac50_counts.txt`). The US and UK rules give different answers on the same graph. Of 64 companies with a verdict under either regime, 35 are OFAC blocked and not owned or controlled under the UK test. Counting listed companies only, it is 25 of 42 (`results/sanctions_verdict_counts.txt`).
+It is for a compliance analyst, a sanctions lawyer or a journalist who has a company number or an LEI and needs a lead list, not a determination.
 
-Not legal advice. A lead list for a compliance analyst, every line re-runnable.
+**Measured headline.** 28 UK companies are blocked under the OFAC 50% rule through listed companies. 25 of the 28 are on no list. A list lookup finds 3 (`results/ofac50_counts.txt`).
 
-Try it with nothing to install: https://trylinkmap.vercel.app/screen/02873779 shows the two rulings disagree, and https://trylinkmap.vercel.app/screen/01544410 shows the owner on the day of a UK designation and the day its stake ended.
+**Live:** https://trylinkmap.vercel.app. Open [02873779](https://trylinkmap.vercel.app/screen/02873779) to see OFAC and the UK disagree on the same chain, or [01544410](https://trylinkmap.vercel.app/screen/01544410) for the owner on a UK designation day.
+
+**Try it in 3 commands**
+
+```
+curl -sSfL https://relatedb.ai/install.sh | bash
+git clone https://github.com/ashutosh887/linkmap.git && cd linkmap
+./setup.sh 02873779
+```
 
 [![The live screening memo for ROBINBEST LIMITED (02873779): OFAC blocked, UK not owned or controlled](assets/readme/linkmap-memo-02873779.png)](https://trylinkmap.vercel.app/screen/02873779)
 
 *Robinbest Limited (02873779) on the live site, blocked under OFAC and not owned or controlled under the UK test.*
+
+## What it covers
+
+| Scope | What LinkMap does | Where it is |
+|---|---|---|
+| UK register | Ownership chains from the Companies House PSC snapshot, as share bands, up to 4 hops for owners and 6 for sanctions tests | `linkmap.rl`, 1,011,235 Company nodes, of which 288,422 are foreign or unresolved owners (`results/graph_counts.txt`) |
+| Sanctions lists | OFAC SDN, UK Sanctions List and EU consolidated list in the committed store. The UN list is an opt-in local step | rulings per regime on every memo |
+| Worldwide, by LEI | GLEIF consolidation parents checked against the same three lists. GLEIF has no percentages, so the OFAC reading is "control indicated, percentage unknown" | `linkmap-global.rl`, `/entity/<LEI>`, [docs/GLOBAL.md](docs/GLOBAL.md) |
+| Second register | Latvia's Enterprise Register gives exact shareholdings. Built and measured, not in the committed store | [docs/LV.md](docs/LV.md) |
+
+The US and UK rules give different answers on the same graph. Of 64 UK companies with a verdict under either regime, 35 are OFAC blocked and not owned or controlled under the UK test. Counting listed companies only, it is 25 of 42 (`results/sanctions_verdict_counts.txt`). Under the EU test, 12 UK companies are owned or controlled with no OFAC, UK or UN verdict, 7 counting listed companies only (`results/four_regime_counts.txt`). Outside the UK, 101 LEI entities have a listed parent in their GLEIF chain, 100 of them outside the UK (`results/global_listed_parent_counts.txt`).
+
+Not legal advice. Every line is a lead for an analyst to check.
+
+## Contest period and reuse
+
+Built for the Relate by Neo4j Hackathon. The first commit is dated 2026-12-01, after the 11 Nov start (`git log --reverse`). Everything in `scripts/`, `queries/`, `web/src/` and `extension/` was written for this entry during the contest period. Reused material is third-party only: Relate, `relate-db`, networkx, `neo4j-viz`, the packages in `web/package.json`, and the open data in the table under "Where the data lives".
 
 ## Use case
 
@@ -20,7 +45,7 @@ Under the 25% rule of FATF and the UK PSC regime, a person with 50% of a company
 
 The OFAC 50% rule blocks a company that listed parties own 50% or more of in aggregate, directly or indirectly, even when no list names the company ([OFAC FAQ 401](https://ofac.treasury.gov/faqs/topic/1521)).
 
-The UK test differs. OFSI "would not simply aggregate different designated persons' holdings". Its limb is more than 50% held by one designated person, or control ([OFSI guidance](https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance), section 4.1.4). The memo gives both verdicts from the same graph.
+The UK test differs. OFSI "would not simply aggregate different designated persons' holdings". Its limb is more than 50% held by one designated person, or control ([OFSI guidance](https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance), section 4.1.4). The EU test aggregates 50% or more and counts control (EU Best Practices, Council doc. 11623/24, paras 63 to 64). The memo gives all three verdicts from the same graph.
 
 The idea comes from judge Michael Hunger's [relate-ideas](https://github.com/jexp/relate-ideas) list, under "Investigate & Expose": "Company Ownership Rings" and "Sanctions & Supply-Chain Screening".
 
@@ -64,7 +89,7 @@ You need `git`, `python3` and Relate. Node is only for the web checks, and `pip 
 
 ```
 curl -sSfL https://relatedb.ai/install.sh | bash
-git clone git@github.com:ashutosh887/linkmap.git
+git clone https://github.com/ashutosh887/linkmap.git
 cd linkmap
 ./setup.sh 01544410
 ```
@@ -130,7 +155,7 @@ A script in `scripts/` writes each number to `results/`. [docs/RESULTS.md](docs/
 | Frozen PSC declarations recovered as confirmed through chains, with the declared edge held out | 158 of 500 (31.6%) | `results/eval_results.txt` |
 | Computed band overlaps the declared band | 462 of 500 (92.4%) | `results/eval_results.txt` |
 | Companies with only corporate owners on the register where LinkMap names a person at 25% or more, confirmed | 124,042 of 460,100 (26.96%) | `results/usefulness.txt` |
-| Full CLI memo, 8 statements (EU and GLEIF not timed), median | 11.5 ms | `results/memo_timing.txt` |
+| Full CLI memo, 15 statements (6 ownership, 9 screening; loops not timed), median | 12.9 ms | `results/memo_timing.txt` |
 | Store size | 94,056,448 bytes | `results/store_info.json` |
 | UK companies owned or controlled under the EU test with no OFAC or UK verdict | 12 (7 counting listed companies only) | `results/four_regime_counts.txt` |
 | UK companies with a GLEIF declared parent that their PSC chain does not show | 3,108 | `results/gleif_layer_counts.txt` |
@@ -141,7 +166,7 @@ A script in `scripts/` writes each number to `results/`. [docs/RESULTS.md](docs/
 | Companies labelled INCOMPLETE | 432,110 (42.73%) | `results/incomplete_counts.txt` |
 | Companies with a One designation away section | 732,869 (72.47%) | `results/one_away_counts.txt` |
 | Portfolio screening, page against CLI | 100 of 100 | `results/portfolio_check.txt` |
-| Cypher gate, statements and recipes | 35 of 35 | `results/cypher_gate.txt` |
+| Cypher gate, statements and recipes | 45 of 45 | `results/cypher_gate.txt` |
 | Agent pack recipes | 10 of 10 | `results/agent_pack_check.txt` |
 | Console checks | every check passes, 0 failed | `results/console_check.txt` |
 | Linked repo paths and routes that exist | 64 of 64 | `results/web_link_check.txt` |
@@ -190,11 +215,11 @@ The notebook `notebooks/linkmap_tour.ipynb` runs the same steps and draws the pa
 
 `relate serve --mcp stdio --database ./linkmap.rl --read-only --safe` exposes two tools, `read_cypher` and `get_schema`. `--read-only` stops writes, and `--safe` refuses unbounded reads, so statements carry a `LIMIT`. A write attempt returns "Only MATCH queries are allowed for read-query".
 
-`results/mcp_transcript.txt` records a real session: a 25% threshold through a company chain (00186222), OFAC against the UK test on 01573317, a name search then memo for "selvic shipping", the loops longer than three companies, and the `SafeModeViolation` refusal of an unbounded read. Rerun it with `python3 scripts/mcp_transcript.py`. `agent/README.md` has client setup for Kiro, Claude Code and Cursor, and `agent/SKILL.md` gives an agent ten tested recipes.
+`results/mcp_transcript.txt` records a real session: a 25% threshold through a company chain (00186222), OFAC, UK and EU on 01573317, a name search then memo for "selvic shipping", the loops longer than three companies, and the `SafeModeViolation` refusal of an unbounded read. Rerun it with `python3 scripts/mcp_transcript.py`. `agent/README.md` has client setup for Kiro, Claude Code and Cursor, and `agent/SKILL.md` gives an agent ten tested recipes.
 
 ## Limits
 
-- **Coverage is UK companies only.** Ownership comes from the Companies House PSC register. The store's EU list and GLEIF parents do not extend ownership chains into non-UK registers, so a chain stops at the first foreign owner.
+- **Ownership chains cover the UK register only.** A chain stops at the first foreign owner and the memo says INCOMPLETE. Outside the UK, `/entity` follows GLEIF consolidation, which has no percentages, so it can say "control indicated" and never "blocked". Latvia has exact percentages in `docs/LV.md` and is not in the committed store.
 - **Bands, not exact stakes.** The register publishes bands, so results are intervals. Confirmed uses lower bounds and is conservative.
 - **Person matches are leads or matches to review, never identities.** LinkMap matches a person by name plus birth month and year. Two people can collapse into one node, and one person can split into two.
 - **Company matches by name are leads.** A company matched by registration number is a match. 45 of 91 SDN numbers and 5 of 16 UK numbers do not exist in Companies House data, and LinkMap counts them without joining them (`results/sanctions_join_counts.txt`).

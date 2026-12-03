@@ -11,6 +11,8 @@ const relKey = (id: string | number) => String(id).match(/(\d+)$/)?.[1] ?? Strin
 const MIN_SCALE = 0.3;
 const MAX_SCALE = 2.2;
 const READABLE_SCALE = 0.55;
+const NARROW_FRAME = 520;
+const NARROW_READABLE_SCALE = 0.74;
 
 export type Marks = Map<string, ('OFAC' | 'UK')[]>;
 
@@ -50,10 +52,12 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
     const box = frame.current?.getBoundingClientRect();
     if (!box) return;
     const whole = Math.min(box.width / layout.width, box.height / layout.height);
-    const k = Math.min(1, readable ? Math.max(whole, READABLE_SCALE) : whole);
+    const floor = box.width < NARROW_FRAME ? NARROW_READABLE_SCALE : READABLE_SCALE;
+    const k = Math.min(1, readable ? Math.max(whole, floor) : whole);
     const target = layout.target;
-    const anchorRight = readable && whole < READABLE_SCALE && target;
-    const x = anchorRight ? box.width - (target.x + NODE_WIDTH + 24) * k : (box.width - layout.width * k) / 2;
+    const anchorRight = readable && whole < floor && target;
+    const leftmost = Math.min(...layout.nodes.map((node) => node.x));
+    const x = anchorRight ? (box.width < NARROW_FRAME ? 10 - leftmost * k : box.width - (target.x + NODE_WIDTH + 24) * k) : (box.width - layout.width * k) / 2;
     const y = (box.height - layout.height * k) / 2;
     setView({ x, y: Math.max(y, 0), k });
   }, [layout]);

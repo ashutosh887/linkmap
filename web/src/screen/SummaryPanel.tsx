@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Separator } from '@/components/ui/separator';
 import { formatCompanyName } from '@/lib/companyName';
 import { Stamp } from '@/components/Pill';
+import { Callout } from '@/components/Callout';
 import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
 const REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/';
@@ -20,10 +21,20 @@ function Figure({ label, value }: { label: string; value: string | number }) {
   );
 }
 
+const SOURCE: Record<string, string> = {
+  OFAC: 'US Treasury SDN list',
+  UK: 'UK sanctions list',
+  EU: 'EU consolidated list',
+  UN: 'UN Security Council list',
+};
+
 function StatusLine({ label, ruling }: { label: string; ruling: Ruling }) {
   return (
-    <div className="flex items-center justify-between gap-2" data-tone={ruling.description.status}>
-      <dt className="text-sm text-muted-foreground">{label}</dt>
+    <div className="flex items-center justify-between gap-3 py-2.5" data-tone={ruling.description.status}>
+      <dt className="min-w-0">
+        <span className="block text-sm font-medium">{label}</span>
+        <span className="block text-sm text-muted-foreground">{ruling.loaded ? SOURCE[label] : 'Not in the published store'}</span>
+      </dt>
       <dd><Stamp tone={ruling.caveat || !ruling.loaded ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
     </div>
   );
@@ -57,16 +68,16 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <dl className="space-y-1.5 rounded-lg bg-muted/60 p-3">
+        <dl className="divide-y divide-border rounded-lg border border-border px-3">
           <StatusLine label="OFAC" ruling={rulings.ofac} />
           <StatusLine label="UK" ruling={rulings.uk} />
           <StatusLine label="EU" ruling={rulings.eu} />
           <StatusLine label="UN" ruling={rulings.un} />
         </dl>
         {rulings.finding.length ? (
-          <div data-testid="designation-finding" className="mt-3 space-y-1 rounded-lg bg-caution-soft px-3 py-2 text-sm text-foreground">
+          <Callout tone="caution" data-testid="designation-finding" className="mt-3">
             {rulings.finding.map((line) => <p key={line}>{line}</p>)}
-          </div>
+          </Callout>
         ) : null}
         {gaps ? (
           <p data-testid="incomplete-summary" className="mt-3 text-sm font-medium">

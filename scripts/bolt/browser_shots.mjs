@@ -13,6 +13,7 @@ const queries = readFileSync(join(repo, 'scripts', 'bolt', 'browser_queries.cyph
   .split(';')
   .map((text) => text.trim())
   .filter(Boolean);
+const savedOnly = process.argv.includes('--saved-only');
 const names = ['neo4j-browser-chain-07387595', 'neo4j-browser-50-percent-02873779', 'neo4j-browser-designation-01544410'];
 
 const server = spawn('relate', ['serve', '--database', store, '--read-only', '--bolt', String(port), '--auth', `neo4j:${password}`], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -38,7 +39,7 @@ try {
   const dismissTips = async () => {
     for (const label of ['Dismiss', 'Got it']) await page.getByRole('button', { name: label }).first().click({ timeout: 1000 }).catch(() => {});
   };
-  for (const [index, query] of queries.entries()) {
+  for (const [index, query] of (savedOnly ? [] : queries.entries())) {
     await page.locator('.cm-content').first().click();
     await page.keyboard.press('ControlOrMeta+A');
     await page.keyboard.press('Delete');
@@ -51,8 +52,8 @@ try {
     await page.screenshot({ path: join(outDir, `${names[index]}.png`) });
   }
   await page.locator('input[type=file]').first().setInputFiles(join(repo, 'scripts', 'bolt', 'linkmap_saved_queries.csv'));
-  await page.getByText('10. ofac_50').waitFor();
-  for (const saved of ['4. Set the company: Robinbest (02873779)', '10. ofac_50']) {
+  await page.getByText('20. ownership_loops_long').waitFor();
+  for (const saved of ['6. Set the company: Robinbest (02873779)', '12. ofac_50']) {
     await page.locator(`div[role=group][title="${saved}"]`).click();
     await page.waitForTimeout(1000);
     await dismissTips();

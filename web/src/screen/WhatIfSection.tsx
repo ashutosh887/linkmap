@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
-import { CheckCircle2Icon, CircleAlertIcon, FlaskConicalIcon } from 'lucide-react';
+import { CheckCircle2Icon, FlaskConicalIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
 import { Stamp, type StampTone } from '@/components/Pill';
 import { runWhatIf } from '@/engine/client';
@@ -98,11 +98,7 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
       </div>
       <div role="alert" aria-live="assertive">
         {error ? (
-          <Alert variant="destructive" className="mt-3" data-testid="what-if-error">
-            <CircleAlertIcon />
-            <AlertTitle>The what-if did not run</AlertTitle>
-            <AlertDescription><p className="font-mono text-xs">{error}</p></AlertDescription>
-          </Alert>
+          <Callout tone="danger" role="alert" className="mt-3" data-testid="what-if-error" title="The what-if did not run"><p className="font-mono text-xs">{error}</p></Callout>
         ) : null}
       </div>
       <div aria-live="polite">

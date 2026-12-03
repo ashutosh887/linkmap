@@ -13,7 +13,7 @@ Script `scripts/eval_run.py` (set built by `scripts/eval_build_set.py`), output 
 **For 460,100 companies whose register page shows only corporate owners, LinkMap names a natural person at 25% or more, confirmed, for 124,042 (26.96%).** With possible matches it names one for 239,112 (51.97%). The register page names no person for any of these companies, which is how the population was chosen.
 Script `scripts/usefulness.py`, output `results/usefulness.json` and `results/usefulness.txt`. A check of the batched statement against `queries/effective_ownership.cypher` on 300 companies found 0 mismatches.
 
-**A full CLI screening memo runs 8 statements in 11.5 ms median** (min 9.1, max 31.1) over 50 random companies, seed 887. The 8 are the four ownership statements, the witness count, OFAC, UK and register flags. The timing does not include the EU and GLEIF statements. Counting N for the witness (1,204,014 ownership edges) takes 546.2 ms once per store, outside these figures.
+**A full CLI screening memo runs 15 statements in 12.9 ms median** (min 12.0, max 16.8) over 50 random companies, seed 887. The 15 are 6 ownership statements (including the witness and INCOMPLETE branches) and 9 screening statements: register flags, OFAC, UK, EU, UN, designation-date owners, one designation away, declared parents and the loaded-lists check. The ownership loop statement is not timed. Counting N for the witness (1,204,014 ownership edges) takes 443.2 ms once per store, outside these figures.
 Script `scripts/time_memos.py`, output `results/memo_timing.txt`.
 
 **The store is 94.1 MB** (94,056,448 bytes, `ls -l linkmap.rl`, `results/store_info.json`). `scripts/build_graph.py` writes node and relationship counts to `results/graph_counts.txt`.
@@ -50,7 +50,7 @@ Script `scripts/time_memos.py`, output `results/memo_timing.txt`.
 
 ## Limits
 
-- **Coverage is UK companies only.** Ownership comes from the Companies House PSC register. The EU list and the GLEIF parents in the store do not extend ownership chains into non-UK registers.
+- **Ownership chains cover the UK register only.** A chain stops at the first foreign owner. The EU list and the GLEIF parents in the store do not extend it into other registers. `/entity` follows GLEIF consolidation, which has no percentages, so it says "control indicated" and never "blocked". Latvia has exact percentages (`docs/LV.md`) and is not in the committed store.
 - **EU matching is as strict as the UK join, no stricter.** Only 2 EU entries quote a UK company number. Every other EU company match is an exact normalised name, guarded by the address check. Person matches are leads, and 1 EU person edge also agrees on birth month and year.
 - **The UN rule is LinkMap's reading.** The Security Council sets no ownership percentage, so the UN column applies the EU test to UN-listed parties.
 - **The page shows UN as not loaded.** The page shows OFAC, UK, EU and the GLEIF declared parents. The committed store leaves the UN list out, so the UN cell reads "Not loaded".
@@ -77,7 +77,7 @@ Script `scripts/time_memos.py`, output `results/memo_timing.txt`.
 
 ## Checks for the agent pack, the console and the site
 
-- 35 of 35 statements and recipes pass the Cypher gate, and it rejects 3 of 3 negative controls (`scripts/cypher_gate.py`, `results/cypher_gate.txt`).
+- 45 of 45 statements and recipes pass the Cypher gate, and it rejects 3 of 3 negative controls (`scripts/cypher_gate.py`, `results/cypher_gate.txt`).
 - 10 of 10 recipes in `agent/SKILL.md` return the row counts they state (`scripts/agent_pack_check.py`, `results/agent_pack_check.txt`).
 - Every console check passes, 0 fail (`web/scripts/console_check.mjs`, `results/console_check.txt`).
 - The CLI and the page give identical INCOMPLETE results for 337 of 337 companies (`scripts/incomplete_parity.py`, `results/incomplete_parity.txt`).

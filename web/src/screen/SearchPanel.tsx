@@ -1,7 +1,7 @@
 import { Pill } from '@/components/Pill';
 import { useEffect, useRef, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { CheckCircle2Icon, LoaderCircleIcon, SearchIcon } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
 import { Command, CommandItem, CommandList } from '@/components/ui/command';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
@@ -37,10 +37,7 @@ function EngineStatus() {
   }
   if (engine.kind === 'error') {
     return (
-      <Alert variant="destructive" data-testid="load-text">
-        <AlertTitle>The engine did not load</AlertTitle>
-        <AlertDescription>{engine.message}</AlertDescription>
-      </Alert>
+      <Callout tone="danger" role="alert" data-testid="load-text" title="The engine did not load">{engine.message}</Callout>
     );
   }
   return (
@@ -133,16 +130,14 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
       </form>
       {action}
       </div>
-      <GlobalLookupHint query={query} />
+      {compact ? null : <GlobalLookupHint query={query} />}
       {suggestions.kind === 'searching' ? <p role="status" className="mt-3 text-sm text-muted-foreground">Searching company names.</p> : null}
       {suggestions.kind === 'empty' ? (
         <div data-testid="suggestions" id="suggestions" aria-live="polite" className="mt-3">
           {suggestions.tooShort ? (
             <p className="text-sm text-muted-foreground">Type at least 3 letters of the company name, or the full company number.</p>
           ) : (
-            <Alert>
-              <AlertTitle>No match for &quot;{suggestions.query}&quot;</AlertTitle>
-              <AlertDescription>
+            <Callout title={`No match for "${suggestions.query}"`}>
                 {suggestions.everyWord
                   ? 'No company name has a word starting with every word you typed. Check the spelling, or try fewer words.'
                   : 'Search matches the start of a company name or its number. Try "bank saderat" rather than "saderat", or search every word in the names.'}
@@ -151,8 +146,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
                     Search every word in the names (about 10 MB, once)
                   </Button>
                 )}
-              </AlertDescription>
-            </Alert>
+            </Callout>
           )}
         </div>
       ) : null}
@@ -160,7 +154,8 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
       {scanError ? <p role="status" className="mt-2 text-sm text-danger">Could not read the name files: {scanError}. Try again.</p> : null}
       {compact ? (
         <details className="mt-2 text-sm">
-          <summary className="flex min-h-11 cursor-pointer items-center text-primary underline-offset-4 hover:underline">Examples and engine status</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-primary underline-offset-4 hover:underline">Examples, worldwide lookup and engine status</summary>
+          <GlobalLookupHint query={query} />
           <Examples activeNumber={activeNumber} onOpen={onOpen} />
           <div className="mt-3"><EngineStatus /><Notice companies={companies} /></div>
         </details>

@@ -2,7 +2,7 @@ import { pullCompany } from '@/engine/client';
 import { incompleteCount } from '@/engine/incomplete';
 import { buildMemo } from '@/engine/memo';
 import { ensureEngine } from '@/engine/store';
-import { ofacView, ukView } from '@/engine/verdicts';
+import { euView, ofacView, ukView } from '@/engine/verdicts';
 import { shardPosition } from '@/engine/closure.js';
 import { assetUrl } from '@/engine/assets';
 import { ownersAtThreshold, type StoredOwner } from './memory';
@@ -11,6 +11,7 @@ export const PORTFOLIO_LIMIT = 500;
 
 export type OfacVerdict = 'blocked' | 'possibly blocked' | 'none';
 export type UkVerdict = 'owned or controlled' | 'possibly owned' | 'none';
+export type EuVerdict = 'owned or controlled' | 'possibly owned' | 'none' | 'not loaded';
 
 export interface PortfolioRow {
   number: string;
@@ -22,6 +23,11 @@ export interface PortfolioRow {
   ofacDirect: boolean;
   uk: UkVerdict;
   ukDirect: boolean;
+  eu: EuVerdict;
+  euLo: number | null;
+  euHi: number | null;
+  euDirect: boolean;
+  listedEu: boolean;
   listedOfac: boolean;
   listedUk: boolean;
   flags: number;
@@ -113,7 +119,7 @@ export async function groupByShard(numbers: string[]): Promise<string[]> {
 
 const missing = (number: string, ms: number): PortfolioRow => ({
   number, found: false, name: null, ofac: 'none', ofacLo: null, ofacHi: null, ofacDirect: false,
-  uk: 'none', ukDirect: false, listedOfac: false, listedUk: false, flags: 0, flagTypes: [], loops: 0, incomplete: false, owners: 0, ownersAtThreshold: [], shard: '', ms,
+  uk: 'none', ukDirect: false, eu: 'none', euLo: null, euHi: null, euDirect: false, listedEu: false, listedOfac: false, listedUk: false, flags: 0, flagTypes: [], loops: 0, incomplete: false, owners: 0, ownersAtThreshold: [], shard: '', ms,
 });
 
 export async function screenOne(number: string, witnessTotalEdges: number) {
@@ -123,6 +129,8 @@ export async function screenOne(number: string, witnessTotalEdges: number) {
   const memo = await buildMemo(number, witnessTotalEdges);
   const ofac = ofacView(memo.ofac);
   const uk = ukView(memo.uk);
+  const euLoaded = memo.regimesLoaded.eu;
+  const eu = euLoaded ? euView(memo.eu) : null;
   const row: PortfolioRow = {
     number,
     found: true,
@@ -133,6 +141,11 @@ export async function screenOne(number: string, witnessTotalEdges: number) {
     ofacDirect: ofac ? Boolean(ofac.directlyListed) : false,
     uk: uk?.verdict ?? 'none',
     ukDirect: uk ? Boolean(uk.directlyDesignated) : false,
+    eu: euLoaded ? eu?.verdict ?? 'none' : 'not loaded',
+    euLo: eu ? eu.lo : null,
+    euHi: eu ? eu.hi : null,
+    euDirect: eu ? Boolean(eu.directlyListed) : false,
+    listedEu: euLoaded && Boolean(memo.eu?.directly_listed),
     listedOfac: memo.directListings.length > 0,
     listedUk: memo.directUkListings.length > 0,
     flags: memo.flags.length,

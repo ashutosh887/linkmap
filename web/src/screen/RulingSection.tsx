@@ -54,7 +54,7 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
           data-testid={`ruling-${regime}`}
           className={cn(
             'ruling-word flex items-start gap-2 font-heading leading-tight font-semibold tracking-tight text-balance',
-            word.length > 18 ? 'text-2xl' : 'text-4xl',
+            word.length > 18 ? 'text-xl' : 'text-3xl',
             !ruling.loaded ? 'text-muted-foreground' : unfinished ? 'text-foreground' : WORD[description.status],
           )}
         >
@@ -112,7 +112,7 @@ export function RulingSection({ memo, rulings }: { memo: Memo; rulings: Rulings 
       <p className="mt-2 max-w-prose text-sm text-muted-foreground">
         The same ownership graph under the US, UK and EU tests. They can disagree, and each ruling lists its own paths.
       </p>
-      <div className="mt-6 grid items-stretch gap-4 md:grid-cols-2">
+      <div className="mt-5 grid items-stretch gap-4 md:grid-cols-2">
         <RegimeCell regime="ofac" title="OFAC" subtitle="United States, 50 Percent Rule" ruling={rulings.ofac} rule={OFAC_RULE} ruleUrl={OFAC_RULE_URL} directNote={directNote(memo.directListings, 'Listed directly')} />
         <RegimeCell regime="uk" title="UK" subtitle="OFSI, owned or controlled" ruling={rulings.uk} rule={UK_RULE} ruleUrl={UK_RULE_URL} directNote={directNote(memo.directUkListings, 'Designated directly')} />
         <RegimeCell regime="eu" title="EU" subtitle="Council, owned or controlled" ruling={rulings.eu} rule={EU_RULE} ruleUrl={EU_RULE_URL} directNote={null} />

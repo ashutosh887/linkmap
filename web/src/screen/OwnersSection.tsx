@@ -4,8 +4,7 @@ import { Pill, Stamp } from '@/components/Pill';
 import { formatCompanyName } from '@/lib/companyName';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { InfoIcon } from 'lucide-react';
+import { Callout } from '@/components/Callout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StakeBar } from '@/components/StakeBar';
 import type { ChainRow, Memo, Owner } from '@/engine/types';
@@ -95,10 +94,10 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="pl-4 text-muted-foreground">Owner</TableHead>
                   <TableHead className="hidden text-muted-foreground sm:table-cell">Type</TableHead>
-                  <TableHead className="text-muted-foreground">Effective share</TableHead>
+                  <TableHead className="text-muted-foreground">Effective stake</TableHead>
                   <TableHead className="text-muted-foreground">25% verdict</TableHead>
                   <TableHead className="hidden text-right text-muted-foreground md:table-cell">Chains</TableHead>
-                  <TableHead className="hidden text-right text-muted-foreground md:table-cell">Witness</TableHead>
+                  <TableHead className="hidden text-right text-muted-foreground md:table-cell">Witness count</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -148,13 +147,9 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
             </Table>
           </Card>
         ) : (
-          <Alert>
-            <InfoIcon />
-            <AlertTitle>No owners recorded.</AlertTitle>
-            <AlertDescription>
-              The register lists no person or company with significant control for this company. That is not proof that nobody owns it: it may be exempt, may state it has no registrable person, or may not have filed. Check Register flags below.
-            </AlertDescription>
-          </Alert>
+          <Callout title="No owners recorded">
+            The register lists no person or company with significant control for this company. That is not proof that nobody owns it: it may be exempt, may state it has no registrable person, or may not have filed. Check Register flags below.
+          </Callout>
         )}
       </MemoSection>
     </>

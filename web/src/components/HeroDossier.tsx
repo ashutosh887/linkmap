@@ -3,6 +3,7 @@ import { ArrowRightIcon } from 'lucide-react';
 import { Pill, Stamp } from '@/components/Pill';
 import { StakeBar, StakeScale } from '@/components/StakeBar';
 import { heroCase } from '@/content/hero-case';
+import { store } from '@/content/measured';
 
 function parseBand(stake: string) {
   const [low = 0, high = 100] = stake.replace('%', '').split('–').map(Number);
@@ -50,7 +51,7 @@ export function HeroDossier() {
       <div className="shadow-soft overflow-hidden rounded-2xl border border-border bg-card">
         <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3">
           <p className="text-sm font-medium">Screening memo</p>
-          <Pill size="sm">Register of 1 Dec 2026</Pill>
+          <Pill size="sm">Register of {store.snapshot}</Pill>
         </div>
         <div className="space-y-5 p-5">
           <div>
@@ -90,7 +91,7 @@ export function HeroDossier() {
           </Link>
         </div>
       </div>
-      <figcaption className="mt-4 text-sm text-muted-foreground">A real memo from the 1 December 2026 register. The Willett Hotel holds 75–100% of Robinbest and is on the OFAC list, so the 50% rule blocks Robinbest. No single UK-designated person holds more than 50% or controls it.</figcaption>
+      <figcaption className="mt-4 text-sm text-muted-foreground">A real memo from the {store.snapshot} register. The Willett Hotel holds 75 to 100% of Robinbest and is on the OFAC list, so the 50% rule blocks Robinbest. No single UK-designated person holds more than 50% or controls it.</figcaption>
     </figure>
   );
 }

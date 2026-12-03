@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const base = process.argv[2] ?? 'http://localhost:5197/';
-const numbers = ['01544410', '02873779', '07387595', '00238937', '07343707'];
+const numbers = ['01544410', '02873779', '07387595', '00238937', '07343707', '06528140'];
+const euExpected = { '06528140': 'EU Owned or controlled' };
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
 const page = await context.newPage();
@@ -28,7 +29,8 @@ for (const number of numbers) {
   const oneAway = await page.locator('[data-testid="one-away-party"]').count();
   const link = `https://trylinkmap.vercel.app/screen/${number}`;
   const ok = image.width > 0 && image.height === 24 && image.alt.includes(number) && html.startsWith(`<a href="${link}"><img src="data:image/svg+xml`)
-    && markdown.startsWith('[![') && markdown.endsWith(`](${link})`) && image.alt.includes('INCOMPLETE') === (incomplete > 0);
+    && markdown.startsWith('[![') && markdown.endsWith(`](${link})`) && image.alt.includes('INCOMPLETE') === (incomplete > 0)
+    && /, EU [A-Z]/.test(image.alt) && image.alt.includes('UN Not loaded') && (!euExpected[number] || image.alt.includes(euExpected[number]));
   passed += ok;
   lines.push(`${number}: ${ok ? 'pass' : 'FAIL'}; badge ${image.width}x${image.height}, data URL ${image.bytes} chars; alt "${image.alt}"; INCOMPLETE notice ${incomplete ? 'shown' : 'not shown'}; one designation away parties ${oneAway}`);
 }

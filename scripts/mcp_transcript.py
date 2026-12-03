@@ -43,9 +43,9 @@ def main():
             log.write(f"question 1: Does anyone cross 25% in company {CHAIN_NUMBER} only through a chain of companies, and how?\n")
             read_query(session, log, "threshold_25", {"number": CHAIN_NUMBER})
             read_query(session, log, "ownership_chains", {"number": CHAIN_NUMBER})
-            log.write(f"question 2: Is company {TWO_LAWS_NUMBER} blocked under OFAC's 50 percent rule, and owned or controlled under the UK regime?\n")
-            read_query(session, log, "ofac_50", {"number": TWO_LAWS_NUMBER})
-            read_query(session, log, "uk_owned_or_controlled", {"number": TWO_LAWS_NUMBER})
+            log.write(f"question 2: Is company {TWO_LAWS_NUMBER} blocked under OFAC's 50 percent rule, and owned or controlled under the UK and EU regimes?\n")
+            for query_name in ["ofac_50", "uk_owned_or_controlled", "eu_owned_or_controlled"]:
+                read_query(session, log, query_name, {"number": TWO_LAWS_NUMBER})
             log.write(f"question 3: Which company is '{SEARCH_TEXT}', and what does its screening memo say?\n")
             rows = []
             for query in fulltext_queries(SEARCH_TEXT):
@@ -53,7 +53,7 @@ def main():
                 if rows:
                     break
             number = rows[0]["number"]
-            for query_name in ["effective_ownership", "ofac_50", "uk_owned_or_controlled", "psc_flags"]:
+            for query_name in ["effective_ownership", "ofac_50", "uk_owned_or_controlled", "eu_owned_or_controlled", "psc_flags"]:
                 read_query(session, log, query_name, {"number": number})
             log.write("question 4: Are there ownership loops longer than three companies, and which is the largest?\n")
             read_query(session, log, "ownership_loops_long", {})

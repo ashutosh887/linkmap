@@ -46,3 +46,9 @@ web/public/linkmap-web.json.gz
 !results/web_api_parity.txt
 !results/what_if_check.txt
 !results/what_if_handcheck.txt
+!results/global_build.txt
+!results/global_listed_parent_counts.txt
+!results/global_parity.txt
+!results/lv_counts.txt
+!results/lv_four_regime_counts.txt
+!results/neo4j_gds.txt

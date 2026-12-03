@@ -122,6 +122,7 @@ export interface OfacBlocker {
   kind: 'Person' | 'Company' | null;
   exact_id: boolean;
   dob_match: boolean;
+  blocked_by_rule?: boolean;
   chains: number;
   lo_pct: number;
   hi_pct: number;
@@ -140,6 +141,7 @@ export interface UkBlocker {
   kind: 'Person' | 'Company' | null;
   exact_id: boolean;
   dob_match: boolean;
+  blocked_by_rule?: boolean;
   lo_pct: number;
   hi_pct: number;
   holds_over_50: boolean;

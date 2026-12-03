@@ -2,8 +2,7 @@ import { Seo } from '@/components/Seo';
 import { ROUTES, companyMeta } from '@/lib/routes';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { CircleAlertIcon, SearchXIcon } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ensureEngine } from '@/engine/store';
@@ -143,21 +142,14 @@ export default function Screen() {
         {state.kind === 'loading' ? <MemoSkeleton text={`Loading the ownership chains for ${state.number} from the register shards, then running the memo.`} /> : null}
         {state.kind === 'ready' ? <MemoView key={state.memo.number} memo={state.memo} /> : null}
         {state.kind === 'notfound' ? (
-          <Alert data-testid="notfound">
-            <SearchXIcon />
-            <AlertTitle>No company numbered {state.number}</AlertTitle>
-            <AlertDescription>
+          <Callout data-testid="notfound" title={`No company numbered ${state.number}`}>
               Company numbers have 8 characters, such as 01126618 or SC123456. Check the number, or search by the start of the company name.
               <Button type="button" variant="outline" size="sm" className="action mt-3" onClick={() => document.getElementById('query')?.focus()}>Edit the search</Button>
-            </AlertDescription>
-          </Alert>
+          </Callout>
         ) : null}
         </>}
         {shownError ? (
-          <Alert variant="destructive" role="alert" data-testid="memo-error">
-            <CircleAlertIcon />
-            <AlertTitle>{shownError.network ? 'Could not reach the register data' : 'Could not build the memo'}</AlertTitle>
-            <AlertDescription>
+          <Callout tone="danger" role="alert" data-testid="memo-error" title={shownError.network ? 'Could not reach the register data' : 'Could not build the memo'}>
               <p>
                 {shownError.network
                   ? 'The page could not download the file it needs. Check your connection, then try again. Nothing was sent anywhere, because every lookup reads static files.'
@@ -165,8 +157,7 @@ export default function Screen() {
               </p>
               <p className="detail-text mt-1 font-mono text-xs">{shownError.message}</p>
               <Button type="button" variant="outline" size="sm" className="action mt-3" onClick={shownError.retry}>Try again</Button>
-            </AlertDescription>
-          </Alert>
+          </Callout>
         ) : null}
       </div>
     </div>

@@ -1,4 +1,4 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T09:22:24.680Z
+LinkMap SEO and AEO check, web/dist, 2026-12-03T09:33:10.104Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 12 routes.
 
 PASS / title under 60 chars | 57: LinkMap: who owns a UK company, and do sanctions reach it
@@ -23,7 +23,7 @@ PASS / JSON-LD WebApplication | WebSite,WebApplication,Dataset,SoftwareSourceCod
 PASS / JSON-LD Dataset | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
 PASS / JSON-LD FAQPage | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
 PASS / JSON-LD SoftwareSourceCode | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
-PASS / FAQPage questions and answers are in the page text | 6 questions, 0 missing
+PASS / FAQPage questions and answers are in the page text | 5 questions, 0 missing
 PASS / one h1 | 1
 PASS / descriptive h2 headings | 7
 PASS / internal links | 15
@@ -265,7 +265,7 @@ PASS /how-it-works JSON-LD Dataset | Dataset,SoftwareSourceCode,FAQPage,Breadcru
 PASS /how-it-works JSON-LD FAQPage | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
 PASS /how-it-works JSON-LD SoftwareSourceCode | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
 PASS /how-it-works JSON-LD BreadcrumbList | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
-PASS /how-it-works FAQPage questions and answers are in the page text | 15 questions, 0 missing
+PASS /how-it-works FAQPage questions and answers are in the page text | 16 questions, 0 missing
 PASS /how-it-works breadcrumb ends at this page
 PASS /how-it-works one h1 | 1
 PASS /how-it-works descriptive h2 headings | 12

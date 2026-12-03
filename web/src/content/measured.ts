@@ -33,6 +33,12 @@ import graphText from '../../../results/graph_counts.txt?raw';
 import ceasedText from '../../../results/ceased_edges_counts.txt?raw';
 import mcpText from '../../../results/mcp_transcript.txt?raw';
 import roundtripText from '../../../results/neo4j_roundtrip.txt?raw';
+import gdsText from '../../../results/neo4j_gds.txt?raw';
+import globalBuildText from '../../../results/global_build.txt?raw';
+import globalParentsText from '../../../results/global_listed_parent_counts.txt?raw';
+import globalParityText from '../../../results/global_parity.txt?raw';
+import latviaText from '../../../results/lv_counts.txt?raw';
+import latviaRegimeText from '../../../results/lv_four_regime_counts.txt?raw';
 
 const capturedPair = (text: string, file: string, pattern: RegExp): [number, number] => {
   const match = text.match(pattern);
@@ -368,6 +374,36 @@ export const roundtrip = {
   neo4j: capturedText(roundtripText, ROUNDTRIP, /^Neo4j ([\d.]+) community/m),
   countsMatch: capturedText(roundtripText, ROUNDTRIP, /^counts match: (\w+)$/m) === 'True',
   memoIdentical: capturedText(roundtripText, ROUNDTRIP, /^memo identical: (\w+)$/m) === 'True',
+};
+
+const GDS = 'results/neo4j_gds.txt';
+const [gdsComponents, nxComponents] = capturedPair(gdsText, GDS, /GDS components with 2 or more nodes: (\d+); networkx: (\d+)/);
+const [pageRankShared, pageRankTop] = capturedPair(gdsText, GDS, /top 10 shared: (\d+) of (\d+)/);
+export const gds = {
+  neo4j: capturedText(gdsText, GDS, /^Neo4j ([\d.]+) community/m),
+  components: gdsComponents,
+  networkxComponents: nxComponents,
+  pageRankShared,
+  pageRankTop,
+  groupMembers: captured(gdsText, GDS, /^GroupScope nodes in Neo4j: (\d+)$/m),
+};
+
+const GLOBAL_BUILD = 'results/global_build.txt';
+const GLOBAL_PARITY = 'results/global_parity.txt';
+const [globalParityEqual, globalParityTotal] = capturedPair(globalParityText, GLOBAL_PARITY, /^all: (\d+)\/(\d+) equal/m);
+export const globalStore = {
+  leis: captured(globalBuildText, GLOBAL_BUILD, /^LEI records read: (\d+)$/m),
+  entities: captured(globalBuildText, GLOBAL_BUILD, /^screening graph [^:]*: (\d+) entities$/m),
+  parents: captured(globalBuildText, GLOBAL_BUILD, /loaded (\d+); endpoint not in level 1/),
+  listedParents: captured(globalParentsText, 'results/global_listed_parent_counts.txt', /^entities with a listed parent: (\d+)/m),
+  parity: { matched: globalParityEqual, total: globalParityTotal },
+};
+
+const LATVIA = 'results/lv_counts.txt';
+export const latvia = {
+  companies: captured(latviaText, LATVIA, /^\s*Latvian-registered companies: (\d+)$/m),
+  owns: captured(latviaText, LATVIA, /^\s*OWNS edges: (\d+);/m),
+  verdicts: captured(latviaRegimeText, 'results/lv_four_regime_counts.txt', /^\[all-blockers\] companies with a verdict under at least one regime: (\d+)$/m),
 };
 
 export const formatInteger = (value: number): string => value.toLocaleString('en-GB');

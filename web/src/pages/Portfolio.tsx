@@ -21,13 +21,14 @@ import { loadStoreInfo } from '@/engine/markdown';
 import { ensureEngine, useEngine } from '@/engine/store';
 import { portfolioSamples } from '@/content/portfolio';
 import { PORTFOLIO_LIMIT, parseCompanyList, screenPortfolio, type PortfolioProgress, type PortfolioRow } from '@/portfolio/screenPortfolio';
-import { RISK_ORDER, RISK_WORDS, buildPortfolioCsv, buildPortfolioMarkdown, download, ofacText, riskOf, summarise, ukText, type RiskLevel } from '@/portfolio/report';
+import { RISK_ORDER, RISK_WORDS, buildPortfolioCsv, buildPortfolioMarkdown, download, euText, ofacText, riskOf, summarise, ukText, type RiskLevel } from '@/portfolio/report';
 
-type SortKey = 'number' | 'name' | 'risk' | 'ofac' | 'uk' | 'flags' | 'loops' | 'incomplete';
+type SortKey = 'number' | 'name' | 'risk' | 'ofac' | 'uk' | 'eu' | 'flags' | 'loops' | 'incomplete';
 type Filter = RiskLevel | 'all';
 
 const OFAC_RANK = { blocked: 0, 'possibly blocked': 1, none: 2 } as const;
 const UK_RANK = { 'owned or controlled': 0, 'possibly owned': 1, none: 2 } as const;
+const EU_RANK = { 'owned or controlled': 0, 'possibly owned': 1, none: 2, 'not loaded': 3 } as const;
 
 const compare: Record<SortKey, (a: PortfolioRow, b: PortfolioRow) => number> = {
   number: (a, b) => (a.number < b.number ? -1 : a.number > b.number ? 1 : 0),
@@ -35,6 +36,7 @@ const compare: Record<SortKey, (a: PortfolioRow, b: PortfolioRow) => number> = {
   risk: (a, b) => RISK_ORDER.indexOf(riskOf(a)) - RISK_ORDER.indexOf(riskOf(b)),
   ofac: (a, b) => OFAC_RANK[a.ofac] - OFAC_RANK[b.ofac] || (b.ofacHi ?? 0) - (a.ofacHi ?? 0),
   uk: (a, b) => UK_RANK[a.uk] - UK_RANK[b.uk],
+  eu: (a, b) => EU_RANK[a.eu] - EU_RANK[b.eu],
   flags: (a, b) => b.flags - a.flags,
   loops: (a, b) => b.loops - a.loops,
   incomplete: (a, b) => Number(b.incomplete) - Number(a.incomplete),
@@ -46,9 +48,10 @@ const COLUMNS: { key: SortKey; label: string; className?: string }[] = [
   { key: 'risk', label: 'Result' },
   { key: 'ofac', label: 'OFAC 50%' },
   { key: 'uk', label: 'UK owned or controlled' },
+  { key: 'eu', label: 'EU owned or controlled' },
   { key: 'flags', label: 'Flags', className: 'text-right' },
   { key: 'loops', label: 'Loops', className: 'text-right' },
-  { key: 'incomplete', label: 'Incomplete' },
+  { key: 'incomplete', label: 'INCOMPLETE' },
 ];
 
 const RISK_TONES: Record<RiskLevel, StampTone> = {
@@ -168,8 +171,10 @@ export default function Portfolio() {
     { label: 'OFAC blocked', count: summary.ofacBlocked },
     { label: 'OFAC possibly blocked', count: summary.ofacPossible },
     { label: 'UK owned or controlled', count: summary.ukOwned },
-    { label: 'UK possibly owned', count: summary.ukPossible },
-    { label: 'Incomplete', count: summary.incomplete },
+    { label: 'UK possibly owned or controlled', count: summary.ukPossible },
+    { label: 'EU owned or controlled', count: summary.euOwned },
+    { label: 'EU possibly owned or controlled', count: summary.euPossible },
+    { label: 'INCOMPLETE', count: summary.incomplete },
   ];
 
   const saveMarkdown = async () => {
@@ -192,7 +197,7 @@ export default function Portfolio() {
     <>
       <Seo route={ROUTES.portfolio} />
       <PageHeader title="Screen a portfolio">
-        <p>Paste, drop or choose up to {PORTFOLIO_LIMIT} UK company numbers. Each gets the OFAC 50% and UK owned-or-controlled ruling, register flags and ownership loops.</p>
+        <p>Paste, drop or choose up to {PORTFOLIO_LIMIT} UK company numbers. Each gets the OFAC 50% rule, UK owned or controlled and EU owned or controlled verdicts, register flags and ownership loops.</p>
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
         <section aria-labelledby="portfolio-input-title" className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -304,7 +309,7 @@ export default function Portfolio() {
                 </div>
               </div>
               <div className="rounded-lg border [&_[data-slot=table-container]]:max-h-[32rem] [&_[data-slot=table-container]]:overflow-y-auto">
-                <Table id="portfolio-table" className="min-w-[56rem]">
+                <Table id="portfolio-table" className="min-w-[64rem]">
                   <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0">
                     <TableRow className="hover:bg-transparent">
                       {COLUMNS.map((column) => (
@@ -329,9 +334,10 @@ export default function Portfolio() {
                           <TableCell><Stamp tone={RISK_TONES[risk]}>{RISK_WORDS[risk]}</Stamp></TableCell>
                           <TableCell className="whitespace-normal">{ofacText(row)}</TableCell>
                           <TableCell className="whitespace-normal">{ukText(row)}</TableCell>
+                          <TableCell className="whitespace-normal">{euText(row)}</TableCell>
                           <TableCell className="num text-right" title={[...new Set(row.flagTypes)].join(', ')}>{row.found ? row.flags : ''}</TableCell>
                           <TableCell className="num text-right">{row.found ? row.loops : ''}</TableCell>
-                          <TableCell>{row.incomplete ? <Pill size="sm" className="border-caution/30 bg-caution-soft font-semibold text-caution">Incomplete</Pill> : null}</TableCell>
+                          <TableCell>{row.incomplete ? <Pill size="sm" className="border-caution/30 bg-caution-soft font-semibold text-caution">INCOMPLETE</Pill> : null}</TableCell>
                         </TableRow>
                       );
                     })}
@@ -347,12 +353,12 @@ export default function Portfolio() {
                 </Table>
               </div>
               <dl className="grid gap-x-8 gap-y-3 text-sm md:grid-cols-3">
-                <div><dt className="font-medium">Sanctions hit</dt><dd className="text-muted-foreground">Blocked under the OFAC 50% rule, owned or controlled under the UK test, or listed directly.</dd></div>
+                <div><dt className="font-medium">Blocked or listed</dt><dd className="text-muted-foreground">Blocked under the OFAC 50% rule, owned or controlled under the UK test, or listed directly.</dd></div>
                 <div><dt className="font-medium">To review</dt><dd className="text-muted-foreground">Possibly blocked or possibly owned, a register flag, or an ownership loop.</dd></div>
-                <div><dt className="font-medium">Incomplete</dt><dd className="text-muted-foreground">The register shows an ownership branch that stops before a person or a company with a record, so figures may be understated.</dd></div>
+                <div><dt className="font-medium">INCOMPLETE</dt><dd className="text-muted-foreground">The register shows an ownership branch that stops before a person or a company with a record, so figures may be understated.</dd></div>
               </dl>
             </CardContent>
-            <CardFooter className="text-sm text-muted-foreground">Every result is a lead for an analyst to review, not a determination. Open a number for the full memo with chains, matched list entries and Cypher.</CardFooter>
+            <CardFooter className="text-sm text-muted-foreground">Each result is a lead for an analyst to review. None is a legal determination. Open a number for the full memo with chains, matched list entries and Cypher.</CardFooter>
           </Card>
           {outcome && progress.done ? <div className="mt-8"><RunChanges outcome={outcome} /></div> : null}
           </section>

@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import { CONTAINER, Eyebrow } from '@/components/Section';
 import { Button } from '@/components/ui/button';
+import { CodeBlock } from '@/components/CodeBlock';
 import { applyHead } from '@/lib/head';
 import { cn } from '@/lib/utils';
 import { GLOBAL_EXAMPLES } from './examples';
@@ -143,6 +144,13 @@ function Ruling({ screen }: { screen: ScreenRow[] }) {
             </div>
           );
         })}
+        <div className="grid gap-2 px-4 py-3 sm:grid-cols-[14rem_1fr] sm:items-center" data-regime="UN" data-verdict="NOT LOADED">
+          <dt className="text-sm font-medium">UN Security Council list</dt>
+          <dd className="flex flex-wrap items-center gap-3">
+            <span className="rounded border border-border bg-muted px-2 py-0.5 text-xs font-semibold tracking-wide text-muted-foreground">NOT LOADED</span>
+            <span className="text-sm text-muted-foreground">The UN terms of use do not allow redistribution.</span>
+          </dd>
+        </div>
       </dl>
     </section>
   );
@@ -219,7 +227,7 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
       </section>
       <section aria-labelledby="rerun" className="mt-10">
         <h2 id="rerun" className="text-heading font-semibold">Re-run it</h2>
-        <pre className="mt-2 overflow-x-auto rounded-md border border-border bg-muted p-3 text-xs" tabIndex={0}><code>{rerun}</code></pre>
+        <div className="mt-2"><CodeBlock code={rerun} label="the re-run command" /></div>
         <p className="mt-2 text-xs text-muted-foreground">
           {memo.closure.entities} entities and {memo.closure.listings} list edges loaded from {memo.closure.shards.length} shard{memo.closure.shards.length === 1 ? '' : 's'}; queries {memo.queryMs.toFixed(0)} ms, total {memo.totalMs.toFixed(0)} ms. GLEIF Golden Copy 2026-12-02, CC0.
         </p>

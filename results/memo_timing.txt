@@ -1,21 +1,28 @@
 database: linkmap.rl
 companies: 50 random with at least one OWNS owner, seed 887
 elapsed_ms is the sum of query timings reported by relate (excludes process start)
-without witness: effective_ownership, threshold_25, ownership_chains, control_paths (4 statements)
-with witness: the 4 above plus witness k of N, where N is passed as a parameter
-without_witness_min_ms: 1.4
-without_witness_median_ms: 1.7
-without_witness_max_ms: 20.5
-with_witness_min_ms: 1.6
-with_witness_median_ms: 1.9
-with_witness_max_ms: 20.8
-screening: ofac_50 (US 50% rule), uk_owned_or_controlled (UK regime), psc_flags (register flags), 3 statements
-ofac_50_median_ms: 2.9
-uk_owned_or_controlled_median_ms: 1.4
-psc_flags_median_ms: 0.1
-full_memo_min_ms: 9.1 (8 statements: 4 ownership, witness, 3 screening)
-full_memo_median_ms: 11.5
-full_memo_max_ms: 31.1
+ownership statements: effective_ownership, threshold_25, ownership_chains, control_paths, witness, incomplete_branches (6 statements)
+without witness: the 5 ownership statements other than witness
+with witness: all ownership statements, witness k of N with N passed as a parameter
+without_witness_min_ms: 1.1
+without_witness_median_ms: 1.3
+without_witness_max_ms: 1.4
+with_witness_min_ms: 1.2
+with_witness_median_ms: 1.4
+with_witness_max_ms: 1.6
+screening statements: psc_flags, ofac_50, uk_owned_or_controlled, owners_on_designation_date, one_designation_away, eu_owned_or_controlled, un_owned_or_controlled, declared_parents, regimes_loaded (9 statements)
+psc_flags_median_ms: 0.1 (max 0.1)
+ofac_50_median_ms: 2.8 (max 3.4)
+uk_owned_or_controlled_median_ms: 1.9 (max 2.0)
+owners_on_designation_date_median_ms: 0.2 (max 0.3)
+one_designation_away_median_ms: 0.8 (max 2.7)
+eu_owned_or_controlled_median_ms: 2.2 (max 3.2)
+un_owned_or_controlled_median_ms: 1.4 (max 2.0)
+declared_parents_median_ms: 0.1 (max 0.1)
+regimes_loaded_median_ms: 1.8 (max 1.9)
+full_memo_min_ms: 12.0 (15 statements: 6 ownership, 9 screening; the ownership loop statement is not timed here)
+full_memo_median_ms: 12.9
+full_memo_max_ms: 16.8
 witness_query_median_ms: 0.2
 witness_n_edges: 1204014
-witness_n_count_ms: 546.2 (computed once per store, excluded from every figure above)
+witness_n_count_ms: 443.2 (computed once per store, excluded from every figure above)

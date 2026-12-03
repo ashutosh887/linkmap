@@ -14,7 +14,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/vercelignore_check.mjs && vite build",
     "preview": "vite preview",
     "brand": "node scripts/brand.mjs write",
     "brand:check": "node scripts/brand.mjs check",

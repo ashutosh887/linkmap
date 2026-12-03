@@ -6,9 +6,19 @@ pass  file  queries/declared_parents.cypher  bound: keyed  --safe: safe with LIM
 pass  file  queries/effective_ownership.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/eu_owned_or_controlled.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/eu_owned_or_controlled_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/global_entities_per_country.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/global_entity.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/global_listed_parent_counts.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/global_listings.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/global_other_names.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/global_parent_chain.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/global_screen.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/global_search.cypher  bound: limit  --safe: safe
+pass  file  queries/global_subsidiaries.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/incomplete_branches.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/ofac_50.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/ofac_50_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/ofac_50_blockers_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
 pass  file  queries/one_designation_away.cypher  bound: limit  --safe: safe
 pass  file  queries/owners_as_of.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/owners_on_designation_date.cypher  bound: keyed  --safe: safe with LIMIT appended
@@ -40,4 +50,4 @@ rejected  control  write  writes: operators SetProperty, keywords SET
 rejected  control  syntax error  does not parse: syntax error: parse error: expected RightParen, got "RETURN" (RETURN)   EXPLAIN MATCH (c:Compa
 rejected  control  unbounded read  whole-graph statement without --timeout or LIMIT
 negative controls: 3 of 3 rejected
-35 of 35 passed
+45 of 45 passed
