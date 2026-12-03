@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 
 export const CONTAINER = 'mx-auto w-full max-w-6xl px-4 sm:px-6';
@@ -16,8 +17,9 @@ interface SectionProps {
 
 export function Section({ id, title, lede, action, className, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-border">
-      <div className={cn(CONTAINER, 'py-12 sm:py-16', className)}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn(CONTAINER, className)}>
+      <Separator className="bg-foreground" />
+      <div className="py-10 sm:py-12">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div className="max-w-[68ch]">
             <h2 id={`${id}-title`} className={H2}>{title}</h2>
@@ -25,7 +27,7 @@ export function Section({ id, title, lede, action, className, children }: Sectio
           </div>
           {action ? <div className="shrink-0">{action}</div> : null}
         </div>
-        <div className="mt-8">{children}</div>
+        <div className="mt-6">{children}</div>
       </div>
     </section>
   );

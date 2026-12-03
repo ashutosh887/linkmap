@@ -1,8 +1,8 @@
-companies in store: 1011235
-companies in store with at least one current flag: 23420
-HAS_FLAG edges: 23617
+companies in store: 1013613
+companies in store with at least one current flag: 23437
+HAS_FLAG edges: 23636
 per type: type | category | register current records | register companies | store companies
-all-beneficial-owners-identified | overseas-entity-statement | 30247 | 30091 | 58
+all-beneficial-owners-identified | overseas-entity-statement | 30247 | 30091 | 60
 at-least-one-beneficial-owner-unidentified | overseas-entity-statement | 454 | 454 | 1
 at-least-one-beneficial-owner-unidentified-and-information-not-provided-for-at-least-one-beneficial-owner | overseas-entity-statement | 6 | 6 | 0
 awaiting-confirmation-from-psc | psc-unresolved | 932 | 861 | 50
@@ -10,9 +10,9 @@ change-beneficial-owner-relevant-period | overseas-entity-statement | 3 | 3 | 0
 disclosure-transparency-rules-chapter-five-applies | exemption | 80 | 80 | 36
 information-not-provided-for-at-least-one-beneficial-owner | overseas-entity-statement | 5 | 5 | 0
 no-beneficial-owner-identified | overseas-entity-statement | 3249 | 3244 | 14
-no-individual-or-entity-with-signficant-control | no-registrable-person | 478111 | 478094 | 22641
-no-individual-or-entity-with-signficant-control-partnership | no-registrable-person | 1873 | 1873 | 154
-nobody-has-become-or-ceased-to-be-a-beneficial-owner | overseas-entity-statement | 29477 | 29392 | 68
+no-individual-or-entity-with-signficant-control | no-registrable-person | 478111 | 478094 | 22654
+no-individual-or-entity-with-signficant-control-partnership | no-registrable-person | 1873 | 1873 | 156
+nobody-has-become-or-ceased-to-be-a-beneficial-owner | overseas-entity-statement | 29477 | 29392 | 70
 psc-contacted-but-no-response | psc-unresolved | 1469 | 1303 | 50
 psc-contacted-but-no-response-partnership | psc-unresolved | 4 | 4 | 0
 psc-details-not-confirmed | psc-unresolved | 7389 | 7191 | 101
@@ -32,8 +32,8 @@ super-secure-beneficial-owner | super-secure | 162 | 105 | 0
 super-secure-person-with-significant-control | super-secure | 285 | 211 | 59
 per category: category | store companies
 exemption | 38
-no-registrable-person | 22795
-overseas-entity-statement | 73
+no-registrable-person | 22810
+overseas-entity-statement | 75
 psc-unresolved | 353
 steps-not-completed | 112
 super-secure | 59

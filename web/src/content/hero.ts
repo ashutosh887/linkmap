@@ -2,8 +2,8 @@ import type { Hero } from './types';
 import { ofac50 } from './measured';
 
 export const hero = {
-  title: `A list lookup finds ${ofac50.listed} of ${ofac50.confirmed} blocked UK companies. LinkMap finds ${ofac50.confirmed}.`,
-  lede: `${ofac50.unlisted} of them are on no sanctions list. The listed party sits further up the ownership chain: a listed company, or a person whose name and birth month and year match a list entry. LinkMap follows the company register up that chain and shows the path that blocks each one.`,
+  title: 'Check if sanctions block a UK company through its owners.',
+  lede: `For compliance analysts: LinkMap follows each ownership chain on the UK register to the people at the top. ${ofac50.confirmed} companies are blocked under the US 50% rule, and ${ofac50.unlisted} of them are on no list.`,
   primary: { label: 'Screen a company', to: '/screen' },
   secondary: { label: 'See how it works', to: '/how-it-works' },
   searchLabel: 'Company number or name',

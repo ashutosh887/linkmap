@@ -4,20 +4,20 @@ Level 2 source: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/0
 Publisher: GLEIF Golden Copy, publish date 2026-12-02 16:00 UTC, licence CC0 1.0 (https://www.gleif.org/en/about/open-data)
 source store: regimes.rl; target store: gleif.rl
 Only UK LEIs with a GLEIF parent, and those parents, are loaded. Model: (:Company)-[:HAS_LEI]->(:LegalEntity); (parent:LegalEntity)-[:CONSOLIDATES {kind, in_psc_chain}]->(child:LegalEntity). Accounting consolidation, no percentage: a control path, never multiplied into a share and never used by the OFAC, UK, EU or UN tests.
-LegalEntity nodes: 11282; HAS_LEI edges: 9179; CONSOLIDATES edges: 14671
-UK LEIs (registration authority RA000585) matched to a Company node by number: 50075
+LegalEntity nodes: 11282; HAS_LEI edges: 9180; CONSOLIDATES edges: 14671
+UK LEIs (registration authority RA000585) matched to a Company node by number: 50080
 matched UK LEIs with a GLEIF parent: 7978
-matched UK LEIs with at least one GLEIF parent absent from their PSC chain (8 hops, OWNS or CONTROLS): 3108
-distinct absent parents: 1786; registered outside Companies House: 1435
-absent parents by legal address country, top 10: GB 404, US 342, DE 124, FR 88, JP 72, NL 63, CH 50, SE 46, IN 44, LU 42
+matched UK LEIs with at least one GLEIF parent absent from their PSC chain (8 hops, OWNS or CONTROLS): 3101
+distinct absent parents: 1787; registered outside Companies House: 1436
+absent parents by legal address country, top 10: GB 404, US 343, DE 124, FR 88, JP 72, NL 63, CH 50, SE 46, IN 44, LU 42
 CONSOLIDATES edges by kind and PSC presence:
-    direct absent: 2253
-    direct name: 583
-    direct number: 4228
-    ultimate absent: 2721
-    ultimate name: 802
-    ultimate number: 4084
+    direct absent: 2254
+    direct name: 570
+    direct number: 4240
+    ultimate absent: 2711
+    ultimate name: 794
+    ultimate number: 4102
 GLEIF parents whose normalised legal name equals a primary entity name of 2 or more tokens on OFAC, UK, EU or UN (leads, not matches): 2
     ADMIRAL GROUP PLC (213800FGVM7Z9EJB2685) -> EU EU.13396.31; present in PSC chain
     BANK SADERAT IRAN (549300KBNGV4NYY3GE68) -> OFAC 10368, UK INU0302; present in PSC chain
-seconds: 26
+seconds: 42

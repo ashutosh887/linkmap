@@ -6,7 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const base = process.env.LINKMAP_URL ?? 'https://trylinkmap.vercel.app';
 const shots = [
   ['linkmap-site-home', '/'],
-  ['linkmap-memo-02873779', '/screen/02873779'],
+  ['linkmap-memo-13645992', '/screen/13645992'],
   ['linkmap-memo-01544410', '/screen/01544410'],
 ];
 const browser = await chromium.launch();

@@ -17,17 +17,17 @@
   },
   "measured": {
     "n": 460100,
-    "confirmed": 124042,
-    "confirmed_pct": 26.96,
-    "possible_only": 115070,
-    "possible_only_pct": 25.01,
-    "confirmed_or_possible": 239112,
-    "confirmed_or_possible_pct": 51.97,
-    "no_person_found": 220988,
-    "no_person_found_pct": 48.03,
-    "no_person_found_but_chain_ends_at_company": 154565,
-    "no_person_found_no_chain": 66423
+    "confirmed": 124085,
+    "confirmed_pct": 26.97,
+    "possible_only": 115117,
+    "possible_only_pct": 25.02,
+    "confirmed_or_possible": 239202,
+    "confirmed_or_possible_pct": 51.99,
+    "no_person_found": 220898,
+    "no_person_found_pct": 48.01,
+    "no_person_found_but_chain_ends_at_company": 154435,
+    "no_person_found_no_chain": 66463
   },
-  "measure_seconds": 854.2,
-  "runtime_seconds": 872.0
+  "measure_seconds": 2813.5,
+  "runtime_seconds": 3008.8
 }

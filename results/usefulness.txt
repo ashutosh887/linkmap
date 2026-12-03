@@ -16,12 +16,12 @@ Population
 - Population sha256 (same format): ec9a052990ed724d4f1883b487e0dca1ed6ca332946d4a4edd9059d9e6168534
 
 Results (N = 460100)
-Named natural person, confirmed (eff_lo >= 25): 124042 (26.96%)
-Possible only (eff_hi >= 25, no confirmed person): 115070 (25.01%)
-Confirmed or possible: 239112 (51.97%)
-No person found: 220988 (48.03%)
-  of which at least one chain exists but no Person reaches 25 at the upper bound (the chain ends at a company, or the person stake is below 25): 154565
-  of which no complete OWNS chain within 4 hops (control-only corporate PSC, a cycle, or a chain longer than 4): 66423
+Named natural person, confirmed (eff_lo >= 25): 124085 (26.97%)
+Possible only (eff_hi >= 25, no confirmed person): 115117 (25.02%)
+Confirmed or possible: 239202 (51.99%)
+No person found: 220898 (48.01%)
+  of which at least one chain exists but no Person reaches 25 at the upper bound (the chain ends at a company, or the person stake is below 25): 154435
+  of which no complete OWNS chain within 4 hops (control-only corporate PSC, a cycle, or a chain longer than 4): 66463
 
 What Companies House shows on these pages: 0 natural persons by construction of the population.
 
@@ -31,4 +31,4 @@ Limits
 - Bands, not exact stakes. Confirmed uses the lower bounds, so it is conservative.
 - This counts names LinkMap returns. It does not check them against an independent source; the live Companies House hand-check is a separate script.
 
-Runtime: 872.0 s total, 854.2 s for the measurement over 460100 companies.
+Runtime: 3008.8 s total, 2813.5 s for the measurement over 460100 companies.

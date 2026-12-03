@@ -47,7 +47,8 @@ for (const width of [390, 1280]) {
     check(`${tag} ${route} external links are https`, external.every((h) => h.startsWith('https:')), `${external.length} links`);
     const unnamed = await page.$$eval('a,button', (nodes) => nodes.filter((n) => !(n.textContent || '').trim() && !n.getAttribute('aria-label') && !n.getAttribute('aria-labelledby')).length);
     check(`${tag} ${route} every link and button has a name`, unnamed === 0, `${unnamed} unnamed`);
-    check(`${tag} ${route} one h1`, (await page.locator('h1').count()) === 1);
+    await page.locator('h1').first().waitFor({ timeout: 15000 }).catch(() => {});
+    check(`${tag} ${route} one h1`, (await page.locator('h1').count()) === 1, (await page.locator('h1').allInnerTexts()).join(' / '));
     await page.close();
   }
 
