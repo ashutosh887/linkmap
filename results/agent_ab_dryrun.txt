@@ -1,0 +1,58 @@
+command: python scripts/agent_ab_run.py --dry-run
+question set: evals/agent_ab/questions.jsonl, 60 questions, sha256 c06d098416856d65fe7dcadb09cf887bbe3206c9e09f4141f0d70eeba7328a84
+model: scripted oracle, no model called (--dry-run) ; endpoint: none
+arms: graph = agent/server/server.py --toolset graph (8 fixed-Cypher tools over linkmap.rl); flat = --toolset flat (sanctions list name search, raw PSC rows for one company)
+same system prompt in both arms; max tool turns 10; tool results cut at 20000 characters; transcripts in results/agent_ab/dryrun/<arm>/<id>.jsonl
+answer key: evals/agent_ab/questions.jsonl, computed by scripts/agent_ab_build_set.py from the raw register, raw GLEIF files and scripts/ownership_rules.py, never from the graph tools
+dry run: the graph oracle calls the one right tool and reads its answer off the result, so its score is the agreement between the graph tools and the independent key; the flat oracle is a scripted list-lookup policy (direct owners, then each owner's name on the list), not a model
+
+arm graph: 60 of 60 correct (100.0%)
+  positives 42 of 42, negatives 18 of 18
+  model calls 120, tool calls 60, hit the turn limit 0, answers with citations 60
+  tokens in 207069, out 6031 (estimated at 4 characters per token, no model was called)
+  sanctions positives one register hop from a listed party 21 of 21, two or more hops 6 of 6
+  declared_parents: 7 of 7
+  eu_verdict: 8 of 8
+  loop_members: 7 of 7
+  ofac_band: 5 of 5
+  ofac_blockers: 4 of 4
+  ofac_verdict: 15 of 15
+  uk_verdict: 7 of 7
+  what_if: 7 of 7
+
+arm flat: 39 of 60 correct (65.0%)
+  positives 21 of 42, negatives 18 of 18
+  model calls 170, tool calls 110, hit the turn limit 0, answers with citations 25
+  tokens in 197217, out 7232 (estimated at 4 characters per token, no model was called)
+  sanctions positives one register hop from a listed party 18 of 21, two or more hops 0 of 6
+  declared_parents: 2 of 7
+  eu_verdict: 3 of 8
+  loop_members: 5 of 7
+  ofac_band: 4 of 5
+  ofac_blockers: 4 of 4
+  ofac_verdict: 13 of 15
+  uk_verdict: 6 of 7
+  what_if: 2 of 7
+
+wrong in arm flat:
+  q02 eu_verdict: answered "not owned or controlled", key "owned or controlled"
+  q05 declared_parents: answered [], key ["254900DZLNQYSSCLBT57", "549300JE8XHZZ7OHN517"]
+  q06 declared_parents: answered [], key ["RILFO74KP1CM8P6PCT96", "U4LOSYZ7YG4W3S5F2G91"]
+  q07 loop_members: answered [], key ["10362760", "12959272"]
+  q10 ofac_verdict: answered "not blocked", key "blocked"
+  q13 what_if: answered [], key ["00947724", "01933173", "03155092", "07155534", "07984908"]
+  q19 loop_members: answered [], key ["07078429", "14296437"]
+  q21 what_if: answered [], key ["11243908", "11621734", "12012624", "16016149", "16016302", "16016508", "16018424", "16069538", "16469526"]
+  q22 declared_parents: answered [], key ["F0HUI1NY1AZMJMD8LP67", "MLU0ZO3ML4LN2LL2TL39"]
+  q24 uk_verdict: answered "not owned or controlled", key "owned or controlled"
+  q26 ofac_verdict: answered "not blocked", key "possibly blocked"
+  q31 what_if: answered [], key ["04192520", "05087629"]
+  q32 eu_verdict: answered "not owned or controlled", key "possibly owned or controlled"
+  q33 ofac_band: answered {"lo_pct": 0, "hi_pct": 0}, key {"hi_pct": 100, "kind": "band", "lo_pct": 75, "tolerance": 0.5}
+  q41 what_if: answered [], key ["16856539", "16920826", "16922318"]
+  q46 declared_parents: answered [], key ["549300XFX12G42QIKN82", "NHXOBHMY8K53VRC7MZ54"]
+  q48 eu_verdict: answered "not owned or controlled", key "owned or controlled"
+  q49 eu_verdict: answered "not owned or controlled", key "owned or controlled"
+  q52 declared_parents: answered [], key ["549300MW265RRCSDUE83", "8I5DZWZKVSZI1NUHU748"]
+  q57 what_if: answered [], key ["00620082", "00924581", "00989650", "01073622", "01476428", "01530521", "01832844", "02274977", "SC041753", "SC113674"]
+  q59 eu_verdict: answered "not owned or controlled", key "owned or controlled"

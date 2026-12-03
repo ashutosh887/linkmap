@@ -1,0 +1,21 @@
+command: /tmp/lmagentvenv/bin/python scripts/agent_ab_mcp_check.py
+client: the official mcp Python SDK (mcp.client.stdio + ClientSession) talking to agent/server/server.py over stdio, the way Claude Desktop or Claude Code would
+each result is checked for the envelope keys tool, cypher_file, params, source_record_ids, result
+[graph] handshake: server linkmap 1.30.0, protocol 2025-11-25, 5.9 s from process start
+[graph] list_tools: 8 tools: search_company, ownership_chain, sanctions_rulings, why_blocked, what_if_designate, loops, declared_parents, chain_gaps
+[graph] call search_company({"query": "06296371"}): ok in 54 ms, 323 chars; cypher_file ['agent/server/cypher/company_by_number.cypher']; 1 source record ids, first companies_house:06296371; 1 companies, first 06296371 Aricom Treasury Uk Limited
+[graph] call search_company({"query": "Aricom Treasury"}): ok in 2920 ms, 1507 chars; cypher_file ['queries/search_company.cypher']; 10 source record ids, first companies_house:01647393; 10 companies, first 06296371 Aricom Treasury Uk Limited
+[graph] call ownership_chain({"number": "17337405"}): ok in 14 ms, 2707 chars; cypher_file ['queries/ownership_chains.cypher', 'queries/effective_ownership.cypher', 'queries/control_paths.cypher', 'agent/server/cypher/edge_records.cypher']; 7 source record ids, first companies_house:17337405; 4 chains, 2 effective owners
+[graph] call sanctions_rulings({"number": "06296371"}): ok in 1609 ms, 1782 chars; cypher_file ['queries/ofac_50.cypher', 'queries/uk_owned_or_controlled.cypher', 'queries/eu_owned_or_controlled.cypher', 'queries/witness.cypher', 'agent/server/cypher/direct_owners.cypher', 'agent/server/cypher/listed_paths.cypher']; 4 source record ids, first companies_house:06296371; ofac not blocked; uk not owned or controlled; eu owned or controlled
+[graph] call why_blocked({"number": "17337405", "regime": "ofac"}): ok in 24 ms, 1352 chars; cypher_file ['queries/ofac_50.cypher', 'agent/server/cypher/listed_paths.cypher', 'agent/server/cypher/direct_owners.cypher']; 3 source record ids, first companies_house:17337405; ofac blocked 75.0-100.0%, 1 path(s) from a listed party
+[graph] call what_if_designate({"number": "05516670"}): ok in 95 ms, 978 chars; cypher_file ['queries/ofac_50_all.cypher', 'scripts/what_if.py']; 3 source record ids, first companies_house:04192520; newly blocked ['04192520', '05087629'], designation nodes inside 1, after rollback 0, screening restored True
+[graph] call loops({"number": "13974467"}): ok in 2583 ms, 1144 chars; cypher_file ['web/queries/ownership_loops.cypher', 'queries/ownership_loops_long.cypher', 'agent/server/cypher/direct_owners.cypher']; 4 source record ids, first companies_house:13974467; in a loop True, members [['13974467', '07078429', '14296437']]
+[graph] call declared_parents({"number": "05735916"}): ok in 10 ms, 1039 chars; cypher_file ['queries/declared_parents.cypher']; 6 source record ids, first companies_house:05735916; parents [('direct', '254900DZLNQYSSCLBT57'), ('ultimate', '549300JE8XHZZ7OHN517')]
+[graph] call chain_gaps({"number": "06296371"}): ok in 7 ms, 614 chars; cypher_file ['queries/incomplete_branches.cypher', 'queries/psc_flags.cypher']; 2 source record ids, first companies_house:04343841; 1 chain ends, 0 register flags
+[graph] every listed tool called: True
+[flat] handshake: server linkmap-flat 1.30.0, protocol 2025-11-25, 0.4 s from process start
+[flat] list_tools: 2 tools: sanctions_list_search, psc_direct_owners
+[flat] call sanctions_list_search({"name": "JST GROUP LTD", "regime": "ofac"}): ok in 11 ms, 786 chars; cypher_file []; 1 source record ids, first ofac:50817; 1 matches, first ofac:50817
+[flat] call psc_direct_owners({"company_number": "17337405"}): ok in 3030 ms, 753 chars; cypher_file []; 1 source record ids, first psc:17337405<-11156466@2026-07-13; 1 direct owners
+[flat] every listed tool called: True
+failures: 0

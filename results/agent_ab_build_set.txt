@@ -1,0 +1,86 @@
+command: /tmp/lmagentvenv/bin/python scripts/agent_ab_build_set.py
+answer key: computed in plain Python from raw files; no graph tool, no Cypher verdict and no store path is read for any answer
+the store supplies only the strongly listed parties (the listing join, shared by both arms); they are frozen in evals/agent_ab/seeds.json
+seeds: ofac 83, uk 26, eu 8
+rule fixtures (tests/ofac_faq401_fixture, OFAC FAQ 398/399/401, OFSI 4.1, EU 11623/24) through scripts/ownership_rules.py: 18 of 18 cases agree
+raw PSC snapshot: 33 zips, 784051 current edges kept (corporate with a registration number; persons matching a seed, on a company in the corporate graph, the scope of the store and of scripts/independent_walk.py) (cache)
+GLEIF golden copy 2026-12-02 (cache)
+strongly connected components with more than one company: 369; simple 2- and 3-company cycles: 351
+GLEIF: UK LEIs read 114795 on 114624 numbers; on a store company with a declared parent: 7948; without: 23399
+what-if candidates tried until 40 positive and 50 negative cases were found
+planned 60; short by 1 (pools too small), topped up with OFAC verdict questions
+independent verdicts ofac: blocked 44, possible 15
+independent verdicts uk: none 2, owned or controlled 14
+independent verdicts eu: owned or controlled 12, possible 2
+questions: 60, negatives: 18
+  declared_parents: 5 positive, 2 negative
+  eu_verdict: 5 positive, 3 negative
+  loop_members: 5 positive, 2 negative
+  ofac_band: 5 positive, 0 negative
+  ofac_blockers: 4 positive, 0 negative
+  ofac_verdict: 9 positive, 6 negative
+  uk_verdict: 4 positive, 3 negative
+  what_if: 5 positive, 2 negative
+sha256 c06d098416856d65fe7dcadb09cf887bbe3206c9e09f4141f0d70eeba7328a84
+hops: for verdict, band and blocker questions the shortest path in register hops from a listed party; for loops the loop size; for what-if the deepest newly blocked company below the designated one
+  q01 eu_verdict (negative) 15350299 TACOSMASH BIRMINGHAM LTD: {"kind": "verdict", "regime": "eu", "value": "not owned or controlled"}
+  q02 eu_verdict 06296371 Aricom Treasury Uk Limited: {"kind": "verdict", "regime": "eu", "value": "owned or controlled"} hops 2
+  q03 declared_parents (negative) 08929371 CAMBIAN GROUP LIMITED: {"kind": "set", "value": []}
+  q04 ofac_verdict 17259870 3K SMILES LTD: {"kind": "verdict", "regime": "ofac", "value": "blocked"} hops 1
+  q05 declared_parents 05735916 RESTAURANT HOLDINGS LIMITED: {"kind": "set", "value": ["254900DZLNQYSSCLBT57", "549300JE8XHZZ7OHN517"]}
+  q06 declared_parents 11880017 SC VENTURES G.P. LIMITED: {"kind": "set", "value": ["RILFO74KP1CM8P6PCT96", "U4LOSYZ7YG4W3S5F2G91"]}
+  q07 loop_members 00755641 IVOR SHAW LIMITED: {"kind": "set", "value": ["10362760", "12959272"]} hops 3
+  q08 declared_parents (negative) 13087930 WOLSELEY GROUP LIMITED: {"kind": "set", "value": []}
+  q09 ofac_band 13034694 FF UK PROPERTY LTD: {"kind": "band", "lo_pct": 75, "hi_pct": 100, "tolerance": 0.5} hops 1
+  q10 ofac_verdict 13645992 ZHONG YUN LTD: {"kind": "verdict", "regime": "ofac", "value": "blocked"} hops 2
+  q11 ofac_verdict 17337405 ST&R ELITE LIMITED: {"kind": "verdict", "regime": "ofac", "value": "blocked"} hops 1
+  q12 what_if (negative) 08915716 12TH BATTALION PRODUCTIONS LIMITED: {"kind": "set", "value": []}
+  q13 what_if 04958150 UPS (UK HOLDING) LIMITED: {"kind": "set", "value": ["00947724", "01933173", "03155092", "07155534", "07984908"]} hops 2
+  q14 ofac_verdict (negative) 09907766 SORT GROUP LIMITED: {"kind": "verdict", "regime": "ofac", "value": "not blocked"}
+  q15 ofac_verdict 12116526 SAMARIA DEVELOPMENTS LIMITED: {"kind": "verdict", "regime": "ofac", "value": "possibly blocked"} hops 1
+  q16 uk_verdict 02831201 SELVIC HANDLING & WAREHOUSING LIMITED: {"kind": "verdict", "regime": "uk", "value": "owned or controlled"} hops 1
+  q17 ofac_band 11581765 GROWTH TRADING PROPERTIES LIMITED: {"kind": "band", "lo_pct": 75, "hi_pct": 100, "tolerance": 0.5} hops 1
+  q18 loop_members (negative) 06673195 TRIGON GROUP LIMITED: {"kind": "set", "value": []}
+  q19 loop_members 13974467 HUDGELL GROUP LTD: {"kind": "set", "value": ["07078429", "14296437"]} hops 3
+  q20 ofac_verdict (negative) 09361414 GENTIAN (ANDOVER PARKING) LTD: {"kind": "verdict", "regime": "ofac", "value": "not blocked"}
+  q21 what_if 16014874 SMART CHOICE HOLDING LIMITED: {"kind": "set", "value": ["11243908", "11621734", "12012624", "16016149", "16016302", "16016508", "16018424", "16069538", "16469526"]} hops 2
+  q22 declared_parents 00454096 CHARTERHOUSE ADMINISTRATORS (D.T.) LIMITED: {"kind": "set", "value": ["F0HUI1NY1AZMJMD8LP67", "MLU0ZO3ML4LN2LL2TL39"]}
+  q23 ofac_verdict 09979110 LIFE QUOTE DIRECT LIMITED: {"kind": "verdict", "regime": "ofac", "value": "blocked"} hops 1
+  q24 uk_verdict 12640220 PERKINS ESTATE AGENTS LIMITED: {"kind": "verdict", "regime": "uk", "value": "owned or controlled"} hops 1
+  q25 ofac_band 01689568 WARBRICK PROPERTY COMPANY LIMITED: {"kind": "band", "lo_pct": 75, "hi_pct": 100, "tolerance": 0.5} hops 1
+  q26 ofac_verdict 04735023 CRYSTAL CLOVER LTD: {"kind": "verdict", "regime": "ofac", "value": "possibly blocked"} hops 2
+  q27 uk_verdict 01295372 SELVIC SHIPPING SERVICES LIMITED: {"kind": "verdict", "regime": "uk", "value": "owned or controlled"} hops 1
+  q28 ofac_verdict 15797443 THAAM LIMITED: {"kind": "verdict", "regime": "ofac", "value": "blocked"} hops 1
+  q29 uk_verdict 08311287 EVRAZ NORTH AMERICA PLC: {"kind": "verdict", "regime": "uk", "value": "owned or controlled"} hops 1
+  q30 ofac_verdict (negative) 15645488 IGNITE DEAN LIMITED: {"kind": "verdict", "regime": "ofac", "value": "not blocked"}
+  q31 what_if 05516670 RESIDENTIAL HOLDINGS LIMITED: {"kind": "set", "value": ["04192520", "05087629"]} hops 2
+  q32 eu_verdict 08343277 Lc New Vision Limited: {"kind": "verdict", "regime": "eu", "value": "possibly owned or controlled"} hops 1
+  q33 ofac_band 13337949 HENG YU ZHU GROUP CO LTD: {"kind": "band", "lo_pct": 75, "hi_pct": 100, "tolerance": 0.5} hops 1
+  q34 ofac_blockers 16257639 RENOVA ELECTRICAL LTD: {"kind": "set", "value": ["15993801"]} hops 1
+  q35 ofac_verdict 10695706 POLYUS FINANCE PLC: {"kind": "verdict", "regime": "ofac", "value": "possibly blocked"} hops 1
+  q36 ofac_blockers 04076734 KINGSTON LEASING LIMITED: {"kind": "set", "value": ["07525345"]} hops 1
+  q37 ofac_verdict 03690496 BUOYANT UPHOLSTERY LIMITED: {"kind": "verdict", "regime": "ofac", "value": "blocked"} hops 1
+  q38 loop_members 10433381 SIGMAI LIMITED: {"kind": "set", "value": ["05411969"]} hops 2
+  q39 uk_verdict (negative) 17185679 RMTE LIMITED: {"kind": "verdict", "regime": "uk", "value": "not owned or controlled"}
+  q40 uk_verdict (negative) 09728782 SUNTANG INTERNATIONAL LIMITED: {"kind": "verdict", "regime": "uk", "value": "not owned or controlled"}
+  q41 what_if 16838898 ASCEND INVESTMENT CAPITAL LTD: {"kind": "set", "value": ["16856539", "16920826", "16922318"]} hops 2
+  q42 ofac_verdict (negative) 07369596 LUDLOW THOMPSON HOLDINGS LIMITED: {"kind": "verdict", "regime": "ofac", "value": "not blocked"}
+  q43 ofac_verdict (negative) 11231617 COLVILLE ESTATE PROPERTIES 2 LIMITED: {"kind": "verdict", "regime": "ofac", "value": "not blocked"}
+  q44 eu_verdict (negative) 11357330 IREVIEW LTD: {"kind": "verdict", "regime": "eu", "value": "not owned or controlled"}
+  q45 ofac_blockers 07967035 ST&R LIMITED: {"kind": "set", "value": ["11156466"]} hops 1
+  q46 declared_parents 02733492 VIRGIN MONEY GIVING LIMITED: {"kind": "set", "value": ["549300XFX12G42QIKN82", "NHXOBHMY8K53VRC7MZ54"]}
+  q47 uk_verdict (negative) 11608958 RIBBLE VALLEY ACCOUNTANTS LTD: {"kind": "verdict", "regime": "uk", "value": "not owned or controlled"}
+  q48 eu_verdict 14730199 AAGRAH SALTAIRE LIMITED: {"kind": "verdict", "regime": "eu", "value": "owned or controlled"} hops 2
+  q49 eu_verdict 15652979 G7 GROUP PROPERTIES LTD: {"kind": "verdict", "regime": "eu", "value": "owned or controlled"} hops 2
+  q50 eu_verdict (negative) 16170485 RENOVA GAS (NW) LTD: {"kind": "verdict", "regime": "eu", "value": "not owned or controlled"}
+  q51 loop_members 03280942 CLAREMONT GROUP INTERIORS LIMITED: {"kind": "set", "value": ["15974182"]} hops 2
+  q52 declared_parents 03871969 J.P. MORGAN CAPITAL HOLDINGS LIMITED: {"kind": "set", "value": ["549300MW265RRCSDUE83", "8I5DZWZKVSZI1NUHU748"]}
+  q53 ofac_verdict (negative) 15525368 LIVE BUSINESS GROUP MIDCO LIMITED: {"kind": "verdict", "regime": "ofac", "value": "not blocked"}
+  q54 what_if (negative) 17115771 EDGE TECH HOLDING LTD: {"kind": "set", "value": []}
+  q55 loop_members (negative) 06288440 TKG HOLDINGS LIMITED: {"kind": "set", "value": []}
+  q56 ofac_band 12838116 FORTIFIX LIMITED: {"kind": "band", "lo_pct": 75, "hi_pct": 100, "tolerance": 0.5} hops 1
+  q57 what_if 03193472 Synbra Uk Ltd: {"kind": "set", "value": ["00620082", "00924581", "00989650", "01073622", "01476428", "01530521", "01832844", "02274977", "SC041753", "SC113674"]} hops 2
+  q58 ofac_blockers 10300733 DAVID NAVIN HOLDINGS LIMITED: {"kind": "set", "value": ["05851974"]} hops 1
+  q59 eu_verdict 15645910 G3 GROUP PROPERTIES LTD: {"kind": "verdict", "regime": "eu", "value": "owned or controlled"} hops 2
+  q60 loop_members 05755780 SOLAR WHEEL LIMITED: {"kind": "set", "value": ["17128505"]} hops 2
+seconds: 11
