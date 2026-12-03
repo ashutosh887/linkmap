@@ -1,0 +1,41 @@
+date: 2026-12-03T05:18:15.026Z
+PASS memory: parse of null, empty and malformed text gives no runs
+PASS memory: unknown versions are ignored
+PASS memory: invalid runs and companies are dropped
+PASS memory: stored runs are capped at 5, newest kept
+PASS memory: total stored size is capped by dropping the oldest runs
+PASS memory: status text never reads clear for an INCOMPLETE company
+PASS memory: diff finds cleared, new blocked, newly INCOMPLETE and new list entries
+PASS memory: diff reports owners added, removed and bands moved, ignoring rounding noise
+PASS memory: identical runs give an empty diff
+PASS memory: storage that throws is tolerated
+PASS memory: first run says it was saved
+PASS memory: first run shows no diff sections
+PASS memory: first run stores a versioned record with the snapshot date
+PASS memory: saved run count shown
+PASS memory: privacy sentence is on the page
+PASS memory: first markdown says there is nothing to compare
+PASS memory: sample run has companies for every diff category
+PASS memory: diff header names the previous snapshot
+PASS memory: new blocked section lists the newly blocked company
+PASS memory: cleared section lists both no-longer-blocked companies
+PASS memory: INCOMPLETE company reads not blocked, INCOMPLETE and never clear
+PASS memory: complete company reads not blocked
+PASS memory: owner changes show added, removed and moved
+PASS memory: newly INCOMPLETE section lists the company
+PASS memory: second run stored beside the first
+PASS memory: markdown carries the diff header and previous snapshot
+PASS memory: markdown lists the new blocked company
+PASS memory: markdown lists cleared companies with INCOMPLETE wording
+PASS memory: markdown lists owner changes
+PASS memory: markdown lists newly INCOMPLETE company
+PASS memory: stored runs stay at 5 after a sixth is saved
+PASS memory: clear saved runs empties storage and the count
+PASS memory: no page errors in the main flow
+PASS memory: corrupt storage (malformed JSON) does not crash and the run is saved
+PASS memory: corrupt storage (literal null) does not crash and the run is saved
+PASS memory: corrupt storage (runs not a list) does not crash and the run is saved
+PASS memory: corrupt storage (unknown version) does not crash and the run is saved
+PASS memory: corrupt storage (runs with wrong shape) does not crash and the run is saved
+PASS memory: storage that refuses writes shows a not-saved notice and does not crash
+failures: 0

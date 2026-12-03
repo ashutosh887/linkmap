@@ -192,6 +192,11 @@ def cypher(database, statement, load_dir=None, read_only=False, parameters=None)
     return [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
 
 
+def use_sources(sdn_path, uk_xml_path):
+    global SDN_PATH, UK_XML_PATH
+    SDN_PATH, UK_XML_PATH = Path(sdn_path), Path(uk_xml_path)
+
+
 def prepare_files(csv_dir, work, person_normalised):
     stage = csv_dir / STAGE_DIRECTORY
     persons = []
@@ -287,7 +292,10 @@ def index_statements():
                 (PERSON_INDEX, "Person", "name_vec", "WITH [n.birth_ym] "))]
 
 
-def search_statement(shard):
+def search_statement(shard, sink=False):
+    tail = ("CREATE (:Candidate {entry: ln.entry, name: ln.normalised, alias_only: ln.alias_only, "
+            "person: person, key: key, similarity: similarity})" if sink else
+            "RETURN ln.entry AS entry, ln.normalised AS name, ln.alias_only AS alias_only, person, key, similarity")
     return (
         f"MATCH (ln:ListedName {{shard: {shard}}}) "
         f"UNWIND {parsed_dobs('ln.dob_ranges')} AS d WITH ln, d WHERE d[2] = 1 "
@@ -295,13 +303,16 @@ def search_statement(shard):
         f"CALL (ln, ym) {{ MATCH (p:Person) SEARCH p IN (VECTOR INDEX {PERSON_INDEX} FOR ln.vec "
         f"WHERE p.birth_ym = ym LIMIT {TOP_K}) SCORE AS similarity "
         f"WHERE similarity >= {MIN_SIMILARITY} RETURN p.id AS person, p.key AS key, similarity }} "
-        f"RETURN ln.entry AS entry, ln.normalised AS name, ln.alias_only AS alias_only, person, key, similarity")
+        f"{tail}")
 
 
-def collect_candidates(database, stage):
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(WORKERS) as pool:
-        shards = list(pool.map(lambda k: cypher(database, search_statement(k), read_only=True), range(SHARDS)))
+CANDIDATE_READ = ("MATCH (c:Candidate) RETURN c.entry AS entry, c.name AS name, c.alias_only AS alias_only, "
+                  "c.person AS person, c.key AS key, c.similarity AS similarity")
+CANDIDATE_DELETE = "MATCH (c:Candidate) DELETE c"
+
+
+def collect_candidates(fetch, stage, map_shards=map):
+    shards = list(map_shards(fetch, range(SHARDS)))
     rows = [(r["entry"], r["name"], str(r["alias_only"]).lower(), r["person"], r["key"], r["similarity"])
             for shard in shards for r in shard]
     return write_chunks(stage, "candidates", ["entry", "name", "alias", "person", "key", "similarity"], rows), len(rows)
@@ -359,24 +370,41 @@ def compact(database):
     scratch.replace(database)
 
 
+def run_steps(files, load_dir, write, fetch, schema, map_shards=map, on_labelled=None):
+    for statement in load_statements(files, load_dir):
+        write(statement)
+    for statement in existing_edge_statements():
+        write(statement)
+    if on_labelled:
+        on_labelled()
+    for statement in drop_statements():
+        write(statement)
+    for statement in index_statements():
+        schema(statement)
+    candidate_files, candidate_rows = collect_candidates(fetch, files["stage"], map_shards)
+    for statement in create_statements(candidate_files, load_dir):
+        write(statement)
+    drop_index, *removals = cleanup_statements()
+    schema(drop_index)
+    for statement in removals:
+        write(statement)
+    return candidate_rows
+
+
 def apply(database, csv_dir, work, person_normalised, report_file=BUILD_COUNTS_FILE):
+    from concurrent.futures import ThreadPoolExecutor
     database, csv_dir, work = Path(database), Path(csv_dir), Path(work)
     before = edge_census(database, "before")
     files = prepare_files(csv_dir, work, person_normalised)
-    for statement in load_statements(files, csv_dir):
-        cypher(database, statement, load_dir=csv_dir)
-    for statement in existing_edge_statements():
-        cypher(database, statement)
-    labelled = edge_census(database, "labelled")
-    for statement in drop_statements():
-        cypher(database, statement)
-    for statement in index_statements():
-        cypher(database, statement)
-    candidate_files, candidate_rows = collect_candidates(database, files["stage"])
-    for statement in create_statements(candidate_files, csv_dir):
-        cypher(database, statement, load_dir=csv_dir)
-    for statement in cleanup_statements():
-        cypher(database, statement)
+    labelled = []
+    with ThreadPoolExecutor(WORKERS) as pool:
+        candidate_rows = run_steps(
+            files, csv_dir,
+            write=lambda statement: cypher(database, statement, load_dir=csv_dir),
+            fetch=lambda shard: cypher(database, search_statement(shard), read_only=True),
+            schema=lambda statement: cypher(database, statement),
+            map_shards=pool.map,
+            on_labelled=lambda: labelled.extend(edge_census(database, "labelled")))
     compact(database)
     lines = [f"{key}: {value}" for key, value in files["counts"].items()]
     lines.append(f"vector search rows returned (top {TOP_K}, birth month filter, score >= {MIN_SIMILARITY}, "

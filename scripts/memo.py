@@ -154,9 +154,22 @@ def one_away_view(rows, blocked):
     ]
 
 
-def one_away_lines(parties):
+def one_away_open(parties, ofac):
+    return bool(parties) and bool(ofac) and ofac["verdict"] == "possibly blocked"
+
+
+def one_away_summary(parties):
+    top = parties[0]
+    count = f"{len(parties)} {'party' if len(parties) == 1 else 'parties'}"
+    return (f"One designation away (collapsed, {count}): the largest lower bound is {format_pct(top['lo_pct'])}% via {top['party_name'] or top['party_id']}; "
+            "shown in full only when the OFAC verdict is possibly blocked, where one designation can settle it.")
+
+
+def one_away_lines(parties, is_open=True):
     if not parties:
         return []
+    if not is_open:
+        return [one_away_summary(parties)]
     lines = [
         "One designation away (leads to review, not findings): a single new designation of one of these parties could put this company at a confirmed 50% or more under the OFAC rule. What-if page: /what-if",
         "    A lower bound: it lists at most 5 parties, skips ownership links that publish no percentage band, does not add the new party's stake to stakes already held by listed parties, and multiplies stakes along the chain, which is not OFAC's link-by-link test. Not being listed here does not mean no single designation could reach this company.",
@@ -222,6 +235,7 @@ def build_memo(database, number, depth):
         "depth_cap": depth,
         "incomplete": incomplete,
         "one_designation_away": one_away,
+        "one_designation_away_open": one_away_open(one_away, ofac),
         "owners": owners,
         "control_paths": results["control_paths"],
         "psc_flags": extra["psc_flags"]["rows"],
@@ -306,7 +320,7 @@ def render_text(memo):
     lines.append("")
     lines.append("Sanctions screening (one graph, two regimes; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):")
     lines.append(sanctions_verdicts.render(memo["sanctions"]["ofac"], memo["sanctions"]["uk"]))
-    one_away = one_away_lines(memo["one_designation_away"])
+    one_away = one_away_lines(memo["one_designation_away"], memo["one_designation_away_open"])
     if one_away:
         lines.append("")
         lines.extend(one_away)

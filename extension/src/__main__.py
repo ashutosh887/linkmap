@@ -13,11 +13,17 @@ from pathlib import Path
 from typing import Any
 
 import build_graph
+import person_matching
+import transfers
 
 PROTOCOL_VERSION = "2025-06-18"
 NAME = "linkmap"
 VERSION = "1.0.0"
 STAGING_DIR = "linkmap-import"
+REPORT_DIR = "linkmap-reports"
+SDN_FILE = "sdn.csv"
+UK_XML_FILE = "UK-Sanctions-List.xml"
+CEASED_SCOPE = "relevant"
 CHUNK_BYTES = 7 * 1024 * 1024
 LOAD_DIR_VARIABLE = "RELATE_LOAD_CSV_DIR"
 PART_NAME = re.compile(r"psc_\d+\.tsv")
@@ -161,6 +167,22 @@ def count(client: Client, statement: str) -> int:
     return next(iter(client.call("read_cypher", {"statement": statement})["rows"][0].values()))
 
 
+def person_matching_steps(client: Client, files: dict[str, Any], load_root: Path) -> int:
+    def write(statement: str) -> None:
+        client.call("write_cypher", {"statement": statement})
+
+    def fetch(shard: int) -> list[dict[str, Any]]:
+        write(person_matching.search_statement(shard, sink=True))
+        found = client.call("read_cypher", {"statement": person_matching.CANDIDATE_READ})["rows"]
+        write(person_matching.CANDIDATE_DELETE)
+        return found
+
+    def schema(statement: str) -> None:
+        client.call("update_schema", {"statement": statement})
+
+    return person_matching.run_steps(files, load_root, write, fetch, schema)
+
+
 def walk(client: Client, envelope: dict[str, Any]) -> None:
     load_dir = os.environ.get(LOAD_DIR_VARIABLE, "")
     if not load_dir:
@@ -174,12 +196,22 @@ def walk(client: Client, envelope: dict[str, Any]) -> None:
     parts = sorted(str(path) for path in work_dir.glob("psc_*.tsv") if PART_NAME.fullmatch(path.name))
     if not parts:
         raise SystemExit(f"{NAME}: no psc_N.tsv parts in {work_dir}; run scripts/extract_psc.py first")
+    for required in (SDN_FILE, UK_XML_FILE):
+        if not (work_dir / required).is_file():
+            raise SystemExit(f"{NAME}: {required} is missing from {work_dir}; the person-matching and ceased-owner steps read it")
     staging = load_root / STAGING_DIR
+    report_dir = work_dir / REPORT_DIR
+    report_dir.mkdir(exist_ok=True)
+    transfers.use_sources(work_dir / UK_XML_FILE, report_dir)
+    person_matching.use_sources(work_dir / SDN_FILE, work_dir / UK_XML_FILE)
     started = time.time()
     registry = build_graph.load_company_names()
     registered, companies, corporate_edges = build_graph.select(parts, max_companies)
     stats = defaultdict(int)
     files, _ = build_graph.write_graph(parts, registered, companies, corporate_edges, registry, stats, staging)
+    ceased = transfers.extend_graph(build_graph, files, staging, work_dir, CEASED_SCOPE)
+    log(f"ceased owners: {ceased.get('OWNED_edges', 0)} OWNED edges staged")
+    matching_files = person_matching.prepare_files(staging, work_dir, build_graph.person_normalised)
     log(f"staged CSVs in {staging} in {time.time() - started:.0f}s")
 
     prefix_labels = {}
@@ -205,6 +237,9 @@ def walk(client: Client, envelope: dict[str, Any]) -> None:
             load(client, statement, rows, "relationships_created", f"{kind} {chunk.name}")
     for statement in (*build_graph.INDEX_STATEMENTS, bundled_text("create_indexes.cypher")):
         client.call("update_schema", {"statement": statement})
+    matching_started = time.time()
+    search_rows = person_matching_steps(client, matching_files, load_root)
+    log(f"person matching: {search_rows} vector search rows in {time.time() - matching_started:.0f}s")
     if not envelope["keep-csv"]:
         shutil.rmtree(staging)
 
@@ -218,6 +253,9 @@ def walk(client: Client, envelope: dict[str, Any]) -> None:
             "starters": [
                 "MATCH (c:Company)-[l:LISTED_AS]->(s:Sanctioned) WHERE l.exact_id "
                 "RETURN c.number, c.name, s.name LIMIT 10",
+                "MATCH (p:Person)-[l:LISTED_AS|UK_LISTED_AS {match_strength: 'dob_match'}]->(s) "
+                "RETURN p.name, type(l), s.name LIMIT 10",
+                "MATCH (a)-[o:OWNED]->(c:Company) RETURN a.name, c.number, o.ceased_on LIMIT 10",
                 "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label",
             ],
         },

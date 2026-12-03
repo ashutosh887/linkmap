@@ -1,0 +1,8 @@
+PASS prefix search unchanged: "bank sad" lists 01126618 (1 rows, 518 ms)
+PASS reordered tokens "saderat bank" finds 01126618 (01126618 1183 ms including first index load)
+PASS typo "bank saderta" finds 01126618 (471 ms)
+PASS typo "selvic shiping" finds 01295372 with index warm (463 ms)
+PASS single real word "saderat" still says No match
+PASS nonsense says No match
+PASS no page errors
+0 failed

@@ -34,7 +34,7 @@ def main():
         try:
             session.start()
             tools = session.request("tools/list")["result"]["tools"]
-            log.write("server: relate serve --mcp stdio --database ./linkmap.rl --read-only\n")
+            log.write("server: relate serve --mcp stdio --database ./linkmap.rl --read-only --safe\n")
             log.write(f"tool count: {len(tools)}\n")
             for tool in tools:
                 log.write(f"tool: {tool['name']}: {tool['description']}\n")

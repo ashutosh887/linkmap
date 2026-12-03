@@ -1,4 +1,5 @@
 import { assetUrl } from './assets';
+import { buildIndex, searchIndex, type NameIndex } from './nameIndex';
 import type { CompanyHit } from './types';
 
 const MIN_QUERY_LENGTH = 3;
@@ -8,6 +9,7 @@ const FETCH_ATTEMPTS = 4;
 const FETCH_TIMEOUT_MS = 6000;
 const WORD_SPLIT = /[^A-Z0-9]+/;
 const SCAN_WORKERS = 6;
+const ESCALATE_BELOW = 1;
 
 type NameRow = [number: string, name: string, owned: number];
 interface Manifest {
@@ -23,6 +25,11 @@ export interface NameSearch {
   ms?: number;
   total?: number;
   chunks?: number;
+  fuzzy?: boolean;
+}
+
+export interface NameSearchOptions {
+  escalate?: 'warm' | 'always';
 }
 
 export const normaliseName = (text: string): string => text.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -78,10 +85,57 @@ export const chunkRange = (starts: string[], key: string): [number, number] => {
   return [first, last];
 };
 
-const rank = (a: CompanyHit, b: CompanyHit): number =>
+export const rank = (a: CompanyHit, b: CompanyHit): number =>
   Number(b.has_owners) - Number(a.has_owners) || (a.name?.length ?? 0) - (b.name?.length ?? 0) || ((a.name ?? '') < (b.name ?? '') ? -1 : 1);
 
-export async function searchNames(text: string): Promise<NameSearch> {
+let indexPromise: Promise<NameIndex> | undefined;
+let indexReady = false;
+
+export function loadNameIndex(onProgress: (fraction: number) => void = () => {}): Promise<NameIndex> {
+  indexPromise ??= (async () => {
+    const { starts } = await loadManifest();
+    const chunks: NameRow[][] = new Array(starts.length);
+    let next = 0;
+    let done = 0;
+    const worker = async () => {
+      while (next < starts.length) {
+        const position = next;
+        next += 1;
+        chunks[position] = await readRows(position);
+        done += 1;
+        onProgress(done / starts.length);
+      }
+    };
+    await Promise.all(Array.from({ length: SCAN_WORKERS }, worker));
+    const built = buildIndex(chunks);
+    indexReady = true;
+    return built;
+  })().catch((error) => {
+    indexPromise = undefined;
+    throw error;
+  });
+  return indexPromise;
+}
+
+export async function searchFuzzy(text: string, onProgress: (fraction: number) => void = () => {}): Promise<NameSearch> {
+  const key = normaliseName(text);
+  if (key.length < MIN_QUERY_LENGTH) return { rows: [], tooShort: true };
+  const started = performance.now();
+  const index = await loadNameIndex(onProgress);
+  const found = searchIndex(index, text, { requireFuzzy: true });
+  return { rows: found.rows, total: found.total, ms: performance.now() - started, tooShort: false, fuzzy: true };
+}
+
+export async function searchNames(text: string, options: NameSearchOptions = {}): Promise<NameSearch> {
+  const prefix = await searchPrefix(text);
+  if (prefix.tooShort || prefix.rows.length >= ESCALATE_BELOW) return prefix;
+  if (options.escalate !== 'always' && !indexReady) return prefix;
+  const started = performance.now();
+  const fuzzy = await searchFuzzy(text);
+  return fuzzy.rows.length ? { ...fuzzy, ms: (prefix.ms ?? 0) + (performance.now() - started) } : prefix;
+}
+
+async function searchPrefix(text: string): Promise<NameSearch> {
   const key = normaliseName(text);
   if (key.length < MIN_QUERY_LENGTH) return { rows: [], tooShort: true };
   const started = performance.now();

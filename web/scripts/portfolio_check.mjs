@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { runMemoryChecks } from './portfolio_memory_check.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -8,7 +9,10 @@ import { serve } from './serve.mjs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
-const remote = process.argv[2] || undefined;
+const args = process.argv.slice(2);
+const memoryOnly = args.includes('--memory-only');
+const remoteArg = args.find((arg) => !arg.startsWith('--')) || process.env.LINKMAP_URL;
+const remote = remoteArg ? `${remoteArg.replace(/\/$/, '')}/` : undefined;
 const SEED = 887;
 const TARGET = 100;
 const RUN_TIMEOUT_MS = 15 * 60 * 1000;
@@ -96,7 +100,7 @@ const median = (values) => {
 };
 
 const expectedStarted = Date.now();
-const expected = expectedFor(numbers);
+const expected = memoryOnly ? {} : expectedFor(numbers);
 console.log(`expected values for ${numbers.length} companies from memo.py in ${((Date.now() - expectedStarted) / 1000).toFixed(1)} s`);
 
 const mismatches = [];
@@ -105,14 +109,18 @@ const server = remote ? null : await serve([['/', join(web, 'dist')]]);
 const base = remote ?? `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 let portfolio = null;
+let memory = { lines: [], failures: 0 };
 try {
-  const page = await browser.newPage();
-  page.on('pageerror', (error) => { pageError = error.message; });
-  await page.goto(`${base}portfolio`);
-  await page.locator('#portfolio-input').fill(numbers.join('\n'));
-  await page.locator('#portfolio-run').click();
-  await page.waitForFunction(() => window.__linkmap?.portfolio?.done === true, null, { timeout: RUN_TIMEOUT_MS });
-  portfolio = await page.evaluate(() => JSON.parse(JSON.stringify(window.__linkmap.portfolio)));
+  if (!memoryOnly) {
+    const page = await browser.newPage();
+    page.on('pageerror', (error) => { pageError = error.message; });
+    await page.goto(`${base}portfolio`);
+    await page.locator('#portfolio-input').fill(numbers.join('\n'));
+    await page.locator('#portfolio-run').click();
+    await page.waitForFunction(() => window.__linkmap?.portfolio?.done === true, null, { timeout: RUN_TIMEOUT_MS });
+    portfolio = await page.evaluate(() => JSON.parse(JSON.stringify(window.__linkmap.portfolio)));
+  }
+  memory = await runMemoryChecks({ browser, base });
 } finally {
   await browser.close();
   server?.close();
@@ -122,7 +130,7 @@ const rows = new Map((portfolio?.rows ?? []).map((row) => [row.number, row]));
 const fields = ['ofac', 'ofacLo', 'ofacHi', 'ofacDirect', 'uk', 'ukDirect', 'flags', 'loops'];
 const normalise = (field, value) => ((field === 'ofacLo' || field === 'ofacHi') && value != null ? two(value) : value);
 let equal = 0;
-for (const number of numbers) {
+for (const number of memoryOnly ? [] : numbers) {
   const row = rows.get(number);
   if (!row) {
     mismatches.push(`${number}: no row in page output`);
@@ -160,6 +168,8 @@ const report = [
   '',
 ].join('\n');
 mkdirSync(join(repo, 'results'), { recursive: true });
-writeFileSync(join(repo, 'results', 'portfolio_check.txt'), report);
-console.log(`${equal} of ${numbers.length} equal; wall ${wallSeconds} s`);
-process.exit(mismatches.length || pageError ? 1 : 0);
+if (!memoryOnly) writeFileSync(join(repo, 'results', 'portfolio_check.txt'), report);
+writeFileSync(join(repo, 'results', 'portfolio_memory_check.txt'), `date: ${new Date().toISOString()}\n${memory.lines.join('\n')}\nfailures: ${memory.failures}\n`);
+if (!memoryOnly) console.log(`${equal} of ${numbers.length} equal; wall ${wallSeconds} s`);
+console.log(`memory checks: ${memory.lines.length - memory.failures} PASS, ${memory.failures} FAIL`);
+process.exit(mismatches.length || pageError || memory.failures ? 1 : 0);

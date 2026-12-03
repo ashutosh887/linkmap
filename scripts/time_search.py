@@ -6,10 +6,11 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from search import ROOT, search
+from search import ROOT, hybrid_search, search
 
 TERMS = ["kentstone properties", "selvic shipping", "Müller cafe", "kala limited", "zzqxv unmatched"]
-RUNS = 5
+TYPO_TERMS = ["shipping selvic", "kentston properties", "selvic shiping"]
+RUNS = 3
 
 
 def main():
@@ -32,6 +33,20 @@ def main():
             search_ms.append(elapsed)
         lines.append(
             f"{term!r}: rows {len(rows)}, matched query {query!r}, search_ms median {statistics.median(search_ms):.0f} "
+            f"(min {min(search_ms):.0f}, max {max(search_ms):.0f}), wall_ms median {statistics.median(wall_ms):.0f}"
+        )
+    lines.append("hybrid: queries/search_company_hybrid.cypher, exact AND, prefix wildcard AND and fuzzy ~1 AND lists in one statement, fused by reciprocal rank (k 60) in scripts/search.py")
+    for term in TERMS + TYPO_TERMS:
+        search_ms = []
+        wall_ms = []
+        for _ in range(RUNS):
+            started = time.perf_counter()
+            rows, elapsed, query = hybrid_search(args.database, term)
+            wall_ms.append((time.perf_counter() - started) * 1000)
+            search_ms.append(elapsed)
+        top = f"{rows[0]['number']} {rows[0]['name']}" if rows else "no rows"
+        lines.append(
+            f"hybrid {term!r}: rows {len(rows)}, top {top}, search_ms median {statistics.median(search_ms):.0f} "
             f"(min {min(search_ms):.0f}, max {max(search_ms):.0f}), wall_ms median {statistics.median(wall_ms):.0f}"
         )
     started = time.perf_counter()

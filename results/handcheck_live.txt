@@ -1,5 +1,5 @@
 20 of 20 still standing
-check date: 2026-12-02
+check date: 2026-12-03
 frozen set: evals/handcheck_live_set.csv sha256 509ade9adea66cdef96cc5fd903bc8c4d61e230c92d7560b7092e987458f3a32 (seed 887, produced by scripts/handcheck_live_select.py)
 still standing = every link's PSC is Active on the live register and its share band equals the snapshot band
 looser reading, live PSC Active and at 50% or more on every link: 20 of 20

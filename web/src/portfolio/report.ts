@@ -1,6 +1,7 @@
 import { ORIGIN } from '@/lib/routes';
 import { site } from '@/content';
 import type { StoreInfo } from '@/engine/types';
+import { describeMove, describeOwner, diffTotal, type RunDiff, type StatusChange } from './memory';
 import type { PortfolioProgress, PortfolioRow } from './screenPortfolio';
 
 export type RiskLevel = 'hit' | 'review' | 'incomplete' | 'clear' | 'missing';
@@ -60,7 +61,38 @@ const csvCell = (text: string | number | boolean | null) => {
 const sortForReport = (rows: PortfolioRow[]) =>
   [...rows].sort((a, b) => RISK_ORDER.indexOf(riskOf(a)) - RISK_ORDER.indexOf(riskOf(b)) || (a.number < b.number ? -1 : 1));
 
-export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreInfo | null, generatedAt: Date): string {
+const changeTable = (heading: string, changes: StatusChange[]) => [
+  `### ${heading} (${changes.length})`,
+  '',
+  ...(changes.length
+    ? ['| Number | Company | Before | Now |', '| --- | --- | --- | --- |', ...changes.map((entry) => `| ${entry.number} | ${cell(entry.name ?? '(name not in snapshot)')} | ${cell(entry.before)} | ${cell(entry.after)} |`)]
+    : ['None.']),
+  '',
+];
+
+export function diffMarkdown(diff: RunDiff | null): string[] {
+  if (!diff) return ['## Changes since the previous run', '', 'No earlier run was saved in this browser, so there is nothing to compare. This run is saved here for next time.', ''];
+  const snapshots = diff.previousSnapshot === diff.currentSnapshot
+    ? `Same register snapshot (${diff.currentSnapshot ?? 'date unknown'}), so any change comes from the list or the engine.`
+    : `Register snapshot ${diff.previousSnapshot ?? 'date unknown'} before, ${diff.currentSnapshot ?? 'date unknown'} now.`;
+  return [
+    '## Changes since the previous run',
+    '',
+    `Previous run ${diff.previousAt}. ${snapshots} Compared ${diff.compared} companies in both runs; ${diff.newToList} not in the previous run. ${diffTotal(diff)} change${diffTotal(diff) === 1 ? '' : 's'} listed. A company that stops being blocked but is INCOMPLETE reads "not blocked, INCOMPLETE", never clear.`,
+    '',
+    ...changeTable('New blocked', diff.newlyBlocked),
+    ...changeTable('No longer blocked', diff.cleared),
+    `### Owner changes at 25% or more (${diff.ownerChanges.length})`,
+    '',
+    ...(diff.ownerChanges.length
+      ? ['| Number | Company | Owners added | Owners removed | Bands moved |', '| --- | --- | --- | --- | --- |', ...diff.ownerChanges.map((entry) => `| ${entry.number} | ${cell(entry.name ?? '(name not in snapshot)')} | ${cell(entry.added.map(describeOwner).join('; ') || '-')} | ${cell(entry.removed.map(describeOwner).join('; ') || '-')} | ${cell(entry.moved.map(describeMove).join('; ') || '-')} |`)]
+      : ['None.']),
+    '',
+    ...changeTable('Newly INCOMPLETE', diff.newlyIncomplete),
+  ];
+}
+
+export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreInfo | null, generatedAt: Date, diff: RunDiff | null = null): string {
   const rows = sortForReport(progress.rows);
   const count = (level: RiskLevel) => rows.filter((row) => riskOf(row) === level).length;
   const lines = [
@@ -84,6 +116,7 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
     '',
     'Each memo link opens the full ruling with the ownership chains, the matched list entries and the Cypher statements behind every figure.',
     '',
+    ...diffMarkdown(diff),
     site.disclaimer,
     '',
   ];

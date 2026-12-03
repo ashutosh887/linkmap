@@ -1,10 +1,19 @@
 database: linkmap.rl, read-only, index company_name FULLTEXT on Company.name (standard-folding)
-search: scripts/search.py logic, queries/search_company.cypher, AND query then OR fallback, 5 process runs per term
+search: scripts/search.py logic, queries/search_company.cypher, AND query then OR fallback, 3 process runs per term
 search_ms is the sum of relate execute timings for the statements run; wall_ms includes process start and store open
-'kentstone properties': rows 1, matched query 'kentstone AND properties', search_ms median 1036 (min 980, max 1095), wall_ms median 4624
-'selvic shipping': rows 1, matched query 'selvic AND shipping', search_ms median 1031 (min 1029, max 1336), wall_ms median 4623
-'Müller cafe': rows 10, matched query 'Müller OR cafe', search_ms median 2244 (min 2116, max 2356), wall_ms median 9484
-'kala limited': rows 7, matched query 'kala AND limited', search_ms median 1079 (min 1004, max 1445), wall_ms median 4682
-'zzqxv unmatched': rows 0, matched query None, search_ms median 2109 (min 2055, max 2394), wall_ms median 9392
-end to end, search.py 'selvic shipping' --pick 1 (search plus memo.py): exit 0, 12486 ms wall
+'kentstone properties': rows 1, matched query 'kentstone AND properties', search_ms median 3291 (min 3104, max 4114), wall_ms median 15242
+'selvic shipping': rows 1, matched query 'selvic AND shipping', search_ms median 3235 (min 2896, max 3358), wall_ms median 14724
+'Müller cafe': rows 10, matched query 'Müller OR cafe', search_ms median 9441 (min 7952, max 11016), wall_ms median 35682
+'kala limited': rows 7, matched query 'kala AND limited', search_ms median 5506 (min 4581, max 5779), wall_ms median 18735
+'zzqxv unmatched': rows 0, matched query None, search_ms median 10559 (min 10554, max 15992), wall_ms median 47490
+hybrid: queries/search_company_hybrid.cypher, exact AND, prefix wildcard AND and fuzzy ~1 AND lists in one statement, fused by reciprocal rank (k 60) in scripts/search.py
+hybrid 'kentstone properties': rows 1, top 00000086 KENTSTONE PROPERTIES LIMITED, search_ms median 21080 (min 19996, max 22712), wall_ms median 46416
+hybrid 'selvic shipping': rows 1, top 01295372 SELVIC SHIPPING SERVICES LIMITED, search_ms median 27797 (min 22431, max 30786), wall_ms median 54401
+hybrid 'Müller cafe': rows 0, top no rows, search_ms median 23801 (min 19150, max 25437), wall_ms median 45696
+hybrid 'kala limited': rows 10, top 01517853 KALA LIMITED, search_ms median 19872 (min 16995, max 22018), wall_ms median 39158
+hybrid 'zzqxv unmatched': rows 0, top no rows, search_ms median 15113 (min 6891, max 19945), wall_ms median 50448
+hybrid 'shipping selvic': rows 1, top 01295372 SELVIC SHIPPING SERVICES LIMITED, search_ms median 19719 (min 19213, max 23409), wall_ms median 44245
+hybrid 'kentston properties': rows 1, top 00000086 KENTSTONE PROPERTIES LIMITED, search_ms median 20366 (min 14888, max 31695), wall_ms median 45185
+hybrid 'selvic shiping': rows 1, top 01295372 SELVIC SHIPPING SERVICES LIMITED, search_ms median 24074 (min 16768, max 34206), wall_ms median 56648
+end to end, search.py 'selvic shipping' --pick 1 (search plus memo.py): exit 0, 163188 ms wall
 search.py first output line: Ownership memo for company 01295372 (depth cap 4)

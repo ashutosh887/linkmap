@@ -1,0 +1,61 @@
+name search evaluation, seed 20261203
+data: web/public/names, 809,280 companies in 102 shards, shard rows sorted by normalised name: true
+queries: 200 (40 per kind), built from companies with an owner record and a unique normalised name; a hit means the returned row has the source company number
+before = web/src/engine/names.ts as committed at 02fc36f (whole-name prefix match, ranked has_owners then length then name; prefix evaluated over all shards, ignoring its 8-chunk cap)
+after = nameIndex.ts: 809,280 rows, 227,351 distinct words, index built in 1970 ms in node
+
+before: prefix only (typed search and Enter)
+  overall recall@1 21.0% (42/200), recall@5 21.0% (42/200)
+  typo in one word             recall@1   0.0%  recall@5   0.0%
+  LIMITED dropped              recall@1 100.0%  recall@5 100.0%
+  tokens reordered             recall@1   0.0%  recall@5   0.0%
+  typo and LIMITED dropped     recall@1   5.0%  recall@5   5.0%
+  typo and tokens reordered    recall@1   0.0%  recall@5   0.0%
+  per query time in node (index already built): median 7.3 ms, p95 19.2 ms, max 100.2 ms
+before: prefix, then "search every word" scan
+  overall recall@1 41.0% (82/200), recall@5 41.0% (82/200)
+  typo in one word             recall@1   0.0%  recall@5   0.0%
+  LIMITED dropped              recall@1 100.0%  recall@5 100.0%
+  tokens reordered             recall@1 100.0%  recall@5 100.0%
+  typo and LIMITED dropped     recall@1   5.0%  recall@5   5.0%
+  typo and tokens reordered    recall@1   0.0%  recall@5   0.0%
+  per query time in node (index already built): median 338.1 ms, p95 751.5 ms, max 890.9 ms
+after: prefix, fuzzy RRF fallback (shipped path)
+  overall recall@1 99.5% (199/200), recall@5 100.0% (200/200)
+  typo in one word             recall@1  97.5%  recall@5 100.0%
+  LIMITED dropped              recall@1 100.0%  recall@5 100.0%
+  tokens reordered             recall@1 100.0%  recall@5 100.0%
+  typo and LIMITED dropped     recall@1 100.0%  recall@5 100.0%
+  typo and tokens reordered    recall@1 100.0%  recall@5 100.0%
+  per query time in node (index already built): median 13.2 ms, p95 73.5 ms, max 213.3 ms
+after: RRF always on (number, prefix, token, fuzzy)
+  overall recall@1 99.5% (199/200), recall@5 100.0% (200/200)
+  typo in one word             recall@1  97.5%  recall@5 100.0%
+  LIMITED dropped              recall@1 100.0%  recall@5 100.0%
+  tokens reordered             recall@1 100.0%  recall@5 100.0%
+  typo and LIMITED dropped     recall@1 100.0%  recall@5 100.0%
+  typo and tokens reordered    recall@1 100.0%  recall@5 100.0%
+  per query time in node (index already built): median 6.0 ms, p95 66.0 ms, max 175.9 ms
+
+fallback guard checks (searchIndex with requireFuzzy)
+  "saderat": 0 rows, expect 0 (single real word that is not a name prefix stays unmatched in the fallback)
+  "zzqxv unmatched": 0 rows, expect 0 (nonsense stays unmatched)
+
+shipped path misses at rank 1: 1
+  [typo in one word] "JEWRL UK LIMITED" wanted 10010600 JEWLR UK LIMITED
+
+examples (fallback path)
+  "selvic shipin" -> no rows
+  "shipping selvic" -> 01295372 SELVIC SHIPPING SERVICES LIMITED
+  "kentston properties" -> 00000086 KENTSTONE PROPERTIES LIMITED | 05540505 KELSTON PROPERTIES 2 LIMITED | 13765720 KINGSTON PROPERTIES INVESTMENT LTD
+  "bank saderta" -> 01126618 BANK SADERAT PLC
+
+held-out seed 7 (not used for tuning)
+before: prefix only (typed search and Enter)
+  overall recall@1 21.5% (43/200), recall@5 21.5% (43/200)
+before: prefix, then "search every word" scan
+  overall recall@1 41.5% (83/200), recall@5 42.0% (84/200)
+after: prefix, fuzzy RRF fallback (shipped path)
+  overall recall@1 99.0% (198/200), recall@5 100.0% (200/200)
+after: RRF always on (number, prefix, token, fuzzy)
+  overall recall@1 99.0% (198/200), recall@5 100.0% (200/200)

@@ -30,6 +30,9 @@ def store_counts(database):
     counts["nodes Company external=true"] = scalar(database, "MATCH (c:Company) WHERE c.external RETURN count(*) AS n")
     for row in rows(database, "MATCH ()-[r]->() RETURN type(r) AS type, count(*) AS n ORDER BY type"):
         counts[f"relationships {row['type']}"] = row["n"]
+    for relationship in ("LISTED_AS", "UK_LISTED_AS"):
+        for row in rows(database, f"MATCH (:Person)-[l:{relationship}]->() RETURN coalesce(l.match_strength, 'none') AS s, count(*) AS n ORDER BY s"):
+            counts[f"{relationship} person edges {row['s']}"] = row["n"]
     counts["chain paths"] = scalar(
         database, "MATCH (p:Person)-[:OWNS]->(c:Company)-[:OWNS]->(d:Company) RETURN count(*) AS n")
     counts["nodes Company with null name"] = scalar(
@@ -92,7 +95,7 @@ def main():
     parser.add_argument("--extension-db", type=Path, required=True)
     parser.add_argument("--reference-counts", type=Path, default=ROOT / "results" / "graph_counts.txt")
     parser.add_argument("--reference-db", type=Path)
-    parser.add_argument("--final-db", type=Path)
+    parser.add_argument("--note", action="append", default=[])
     parser.add_argument("--out", type=Path, default=ROOT / "results" / "extension_counts.txt")
     args = parser.parse_args()
     extension = store_counts(args.extension_db)
@@ -107,13 +110,10 @@ def main():
         mismatches += compare("== property counts ==", (property_counts(args.reference_db), property_counts(args.extension_db)), lines)
         mismatches += compare("== indexes ==", ({name: 1 for name in index_names(args.reference_db)},
                                                 {name: 1 for name in index_names(args.extension_db)}), lines)
-    if args.final_db:
-        lines.append(f"final store: {args.final_db.name} (build_graph.py with the F3 person-matching and F4 ceased-owner steps)")
-        lines.append("The extension does not run these two steps. F3 needs the store itself (vector SEARCH over the loaded persons), and the extension protocol never gives it the store path. F4 reads data/work/psc_ceased_N.tsv and writes results/ files. The two compared stores above are therefore the build without those steps, and the lines below are what the final store adds.")
-        mismatches += compare("== added by F3 and F4, extension vs final store (differences expected) ==", (store_counts(args.final_db), extension), lines) * 0
     lines.append(f"store bytes (not compared): extension {store_bytes(args.extension_db)}"
                  + (f", reference {store_bytes(args.reference_db)}" if args.reference_db else ""))
     lines.append(f"verdict: {'MATCH' if not mismatches else f'MISMATCH ({mismatches} differing lines)'}")
+    lines += args.note
     args.out.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

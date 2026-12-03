@@ -21,7 +21,7 @@ class McpSession:
         self.log = log
         self.next_id = 1
         self.process = subprocess.Popen(
-            [str(RELATE), "serve", "--mcp", "stdio", "--database", str(database), "--read-only"],
+            [str(RELATE), "serve", "--mcp", "stdio", "--database", str(database), "--read-only", "--safe"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
         )
 
@@ -56,15 +56,22 @@ class McpSession:
 
     def close(self):
         self.process.stdin.close()
-        self.process.wait(timeout=10)
+        try:
+            self.process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self.process.terminate()
+            self.process.wait(timeout=10)
 
 
 def tool_text(response):
     return "".join(part.get("text", "") for part in response["result"]["content"])
 
 
+SAFE_ROW_LIMIT = 200
+
+
 def statement_of(query_name):
-    return (ROOT / "queries" / f"{query_name}.cypher").read_text().strip()
+    return (ROOT / "queries" / f"{query_name}.cypher").read_text().strip() + f"\nLIMIT {SAFE_ROW_LIMIT}"
 
 
 def ask(session, log, query_name, parameters):

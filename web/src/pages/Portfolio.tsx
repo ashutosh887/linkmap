@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, DownloadIcon, FileUpIcon, LockIcon, SearchIcon, UploadIcon } from 'lucide-react';
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, DownloadIcon, FileUpIcon, HistoryIcon, LockIcon, SearchIcon, Trash2Icon, UploadIcon } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { RunChanges, type MemoryOutcome } from '@/portfolio/RunChanges';
+import { MAX_RUNS, appendRun, browserStorage, clearMemory, diffRuns, readMemory, toStoredRun, writeMemory } from '@/portfolio/memory';
 import { ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 import { loadStoreInfo } from '@/engine/markdown';
@@ -77,6 +79,8 @@ export default function Portfolio() {
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<{ key: SortKey; ascending: boolean }>({ key: 'risk', ascending: true });
+  const [outcome, setOutcome] = useState<MemoryOutcome | null>(null);
+  const [storedRuns, setStoredRuns] = useState(() => readMemory(browserStorage()).runs.length);
   const runId = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const parsed = useMemo(() => parseCompanyList(text), [text]);
@@ -88,6 +92,25 @@ export default function Portfolio() {
     };
   }, []);
 
+  const remember = useCallback(async (finished: PortfolioProgress, id: number) => {
+    const info = await loadStoreInfo().catch(() => null);
+    if (id !== runId.current) return;
+    const storage = browserStorage();
+    const memory = readMemory(storage);
+    const current = toStoredRun(finished.rows, info?.snapshot_date ?? null, new Date());
+    const previous = memory.runs.at(-1);
+    const appended = appendRun(memory, current);
+    const saved = appended.stored && writeMemory(storage, appended.text);
+    setOutcome({ diff: previous ? diffRuns(previous, current) : null, saved });
+    setStoredRuns(saved ? appended.memory.runs.length : memory.runs.length);
+  }, []);
+
+  const clearRuns = () => {
+    clearMemory(browserStorage());
+    setStoredRuns(0);
+    setOutcome(null);
+  };
+
   const start = useCallback(async (numbers: string[]) => {
     if (!numbers.length) return;
     const id = ++runId.current;
@@ -95,18 +118,20 @@ export default function Portfolio() {
     setFailure(null);
     setFilter('all');
     setSearch('');
+    setOutcome(null);
     try {
       await screenPortfolio(numbers, (next) => {
         if (id !== runId.current) return;
         window.__linkmap.portfolio = next;
         setProgress(next);
+        if (next.done) void remember(next, id);
       }, () => id !== runId.current);
     } catch (error) {
       if (id === runId.current) setFailure(error instanceof Error ? error.message : String(error));
     } finally {
       if (id === runId.current) setRunning(false);
     }
-  }, []);
+  }, [remember]);
 
   const stop = () => {
     runId.current += 1;
@@ -152,7 +177,7 @@ export default function Portfolio() {
     if (!progress) return;
     const now = new Date();
     const info = await loadStoreInfo().catch(() => null);
-    download(`linkmap-portfolio-${stamp(now)}.md`, buildPortfolioMarkdown(progress, info, now), 'text/markdown');
+    download(`linkmap-portfolio-${stamp(now)}.md`, buildPortfolioMarkdown(progress, info, now, outcome?.diff ?? null), 'text/markdown');
   };
 
   const saveCsv = () => {
@@ -214,11 +239,24 @@ export default function Portfolio() {
               </p>
             </CardFooter>
           </Card>
-          <Alert id="portfolio-privacy" className="self-start">
-            <LockIcon aria-hidden />
-            <AlertTitle>Nothing is uploaded</AlertTitle>
-            <AlertDescription>Your list stays in this tab. The page downloads public register shards and runs every Cypher statement here, in Relate compiled to WebAssembly.</AlertDescription>
-          </Alert>
+          <div className="space-y-4 self-start">
+            <Alert id="portfolio-privacy">
+              <LockIcon aria-hidden />
+              <AlertTitle>Nothing is uploaded</AlertTitle>
+              <AlertDescription>Your list stays in this tab. The page downloads public register shards and runs every Cypher statement here, in Relate compiled to WebAssembly.</AlertDescription>
+            </Alert>
+            <Alert id="portfolio-memory">
+              <HistoryIcon aria-hidden />
+              <AlertTitle>Saved runs</AlertTitle>
+              <AlertDescription>
+                <p data-testid="memory-note">This browser keeps verdicts from your last {MAX_RUNS} runs to show what changed, and nothing leaves it.</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <Button id="portfolio-clear-runs" variant="outline" className="min-h-11" disabled={!storedRuns} onClick={clearRuns}><Trash2Icon />Clear saved runs</Button>
+                  <span data-testid="memory-count" className="num text-muted-foreground">{storedRuns} saved</span>
+                </div>
+              </AlertDescription>
+            </Alert>
+          </div>
         </section>
 
         {failure ? (
@@ -329,6 +367,7 @@ export default function Portfolio() {
             </CardContent>
             <CardFooter className="text-sm text-muted-foreground">Every result is a lead for an analyst to review, not a determination. Open a number for the full memo with chains, matched list entries and Cypher.</CardFooter>
           </Card>
+          {outcome && progress.done ? <div className="mt-8"><RunChanges outcome={outcome} /></div> : null}
           </section>
         ) : (
           <div id="portfolio-empty" className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">

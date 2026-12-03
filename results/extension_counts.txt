@@ -1,55 +1,73 @@
-reference counts: base_ref.rl
-extension store: ext_final.rl (relate run linkmap)
+reference counts: ref_final.rl
+extension store: ext_full.rl (relate run linkmap)
 key | reference | extension | verdict
 == graph counts ==
+LISTED_AS person edges dob_match | 15 | 15 | match
+LISTED_AS person edges name_only | 4 | 4 | match
+UK_LISTED_AS person edges dob_match | 9 | 9 | match
+UK_LISTED_AS person edges name_only | 3 | 3 | match
 chain paths | 465724 | 465724 | match
-nodes Company | 1011214 | 1011214 | match
-nodes Company external=true | 288408 | 288408 | match
+nodes Company | 1011235 | 1011235 | match
+nodes Company external=true | 288422 | 288422 | match
 nodes Company with null name | 201955 | 201955 | match
-nodes Flag | 26 | 28 | MISMATCH
-nodes Person | 327872 | 327872 | match
+nodes Flag | 28 | 28 | match
+nodes ListedName | 25931 | 25931 | match
+nodes Person | 328129 | 328129 | match
 nodes Sanctioned | 17717 | 17717 | match
 nodes UKDesignated | 5764 | 5764 | match
 relationships CONTROLS | 175439 | 175439 | match
-relationships HAS_FLAG | 23594 | 23617 | MISMATCH
-relationships LISTED_AS | 226 | 226 | match
+relationships HAS_FLAG | 23617 | 23617 | match
+relationships LISTED_AS | 136 | 136 | match
+relationships OWNED | 652 | 652 | match
 relationships OWNS | 1028575 | 1028575 | match
-relationships UK_LISTED_AS | 107 | 107 | match
-reference store: base_ref.rl
+relationships UK_LISTED_AS | 74 | 74 | match
+reference store: ref_final.rl
 == listed-as counts ==
 LISTED_AS Company exact_id | nodes 46, edges 46 | nodes 46, edges 46 | match
 LISTED_AS Company strong_name | nodes 26, edges 26 | nodes 26, edges 26 | match
-LISTED_AS Company weak_name | nodes 42, edges 44 | nodes 42, edges 44 | match
+LISTED_AS Company weak_name | nodes 43, edges 45 | nodes 43, edges 45 | match
 LISTED_AS Person exact_id | nodes 0, edges 0 | nodes 0, edges 0 | match
-LISTED_AS Person strong_name | nodes 55, edges 55 | nodes 55, edges 55 | match
-LISTED_AS Person weak_name | nodes 52, edges 55 | nodes 52, edges 55 | match
+LISTED_AS Person strong_name | nodes 11, edges 11 | nodes 11, edges 11 | match
+LISTED_AS Person weak_name | nodes 8, edges 8 | nodes 8, edges 8 | match
 UK_LISTED_AS Company exact_id | nodes 11, edges 11 | nodes 11, edges 11 | match
-UK_LISTED_AS Company strong_name | nodes 5, edges 5 | nodes 5, edges 5 | match
+UK_LISTED_AS Company strong_name | nodes 6, edges 6 | nodes 6, edges 6 | match
 UK_LISTED_AS Company weak_name | nodes 40, edges 45 | nodes 40, edges 45 | match
 UK_LISTED_AS Person exact_id | nodes 0, edges 0 | nodes 0, edges 0 | match
-UK_LISTED_AS Person strong_name | nodes 16, edges 16 | nodes 16, edges 16 | match
-UK_LISTED_AS Person weak_name | nodes 30, edges 30 | nodes 30, edges 30 | match
+UK_LISTED_AS Person strong_name | nodes 9, edges 9 | nodes 9, edges 9 | match
+UK_LISTED_AS Person weak_name | nodes 3, edges 3 | nodes 3, edges 3 | match
 == property counts ==
-node Company.external set | 1011214 | 1011214 | match
-node Company.id set | 1011214 | 1011214 | match
-node Company.name set | 809259 | 809259 | match
-node Company.number set | 1011214 | 1011214 | match
-node Company.status set | 722806 | 722806 | match
-node Flag.category set | 26 | 28 | MISMATCH
-node Flag.description set | 26 | 28 | MISMATCH
-node Flag.id set | 26 | 28 | MISMATCH
-node Flag.type set | 26 | 28 | MISMATCH
-node Person.birth_month set | 327866 | 327866 | match
-node Person.birth_year set | 327866 | 327866 | match
-node Person.id set | 327872 | 327872 | match
-node Person.key set | 327872 | 327872 | match
-node Person.name set | 327872 | 327872 | match
+node Company.external set | 1011235 | 1011235 | match
+node Company.id set | 1011235 | 1011235 | match
+node Company.name set | 809280 | 809280 | match
+node Company.number set | 1011235 | 1011235 | match
+node Company.status set | 722813 | 722813 | match
+node Flag.category set | 28 | 28 | match
+node Flag.description set | 28 | 28 | match
+node Flag.id set | 28 | 28 | match
+node Flag.type set | 28 | 28 | match
+node ListedName.alias_only set | 25931 | 25931 | match
+node ListedName.dob_ranges set | 25931 | 25931 | match
+node ListedName.entry set | 25931 | 25931 | match
+node ListedName.id set | 25931 | 25931 | match
+node ListedName.name set | 25931 | 25931 | match
+node ListedName.normalised set | 25931 | 25931 | match
+node ListedName.shard set | 25931 | 25931 | match
+node ListedName.vec set | 25931 | 25931 | match
+node Person.birth_month set | 328123 | 328123 | match
+node Person.birth_year set | 328123 | 328123 | match
+node Person.id set | 328129 | 328129 | match
+node Person.key set | 328129 | 328129 | match
+node Person.name set | 328129 | 328129 | match
+node Person.name_vec set | 27 | 27 | match
+node Sanctioned.dob_ranges set | 7573 | 7573 | match
 node Sanctioned.id set | 17717 | 17717 | match
 node Sanctioned.name set | 17717 | 17717 | match
 node Sanctioned.programs set | 17717 | 17717 | match
 node Sanctioned.sdn_id set | 17717 | 17717 | match
 node Sanctioned.type set | 17717 | 17717 | match
+node UKDesignated.designated_on set | 5764 | 5764 | match
 node UKDesignated.designation_source set | 5764 | 5764 | match
+node UKDesignated.dob_ranges set | 4079 | 4079 | match
 node UKDesignated.id set | 5764 | 5764 | match
 node UKDesignated.name set | 5764 | 5764 | match
 node UKDesignated.regime set | 5764 | 5764 | match
@@ -61,14 +79,24 @@ relationship CONTROLS.influence set | 175439 | 175439 | match
 relationship CONTROLS.notified_on set | 175439 | 175439 | match
 relationship CONTROLS.voting_hi set | 23495 | 23495 | match
 relationship CONTROLS.voting_lo set | 23495 | 23495 | match
-relationship HAS_FLAG.since set | 23467 | 23511 | MISMATCH
-relationship HAS_FLAG.until set | None | 23 | MISMATCH
-relationship LISTED_AS.alias_only set | 226 | 226 | match
-relationship LISTED_AS.candidates set | 226 | 226 | match
-relationship LISTED_AS.confidence set | 226 | 226 | match
-relationship LISTED_AS.exact_id set | 226 | 226 | match
-relationship LISTED_AS.method set | 226 | 226 | match
-relationship LISTED_AS.normalised_name set | 226 | 226 | match
+relationship HAS_FLAG.since set | 23511 | 23511 | match
+relationship HAS_FLAG.until set | 23 | 23 | match
+relationship LISTED_AS.alias_only set | 136 | 136 | match
+relationship LISTED_AS.candidates set | 136 | 136 | match
+relationship LISTED_AS.confidence set | 136 | 136 | match
+relationship LISTED_AS.exact_id set | 136 | 136 | match
+relationship LISTED_AS.match_strength set | 136 | 136 | match
+relationship LISTED_AS.method set | 136 | 136 | match
+relationship LISTED_AS.normalised_name set | 136 | 136 | match
+relationship LISTED_AS.similarity set | 1 | 1 | match
+relationship OWNED.appoints set | 652 | 652 | match
+relationship OWNED.ceased_on set | 652 | 652 | match
+relationship OWNED.influence set | 652 | 652 | match
+relationship OWNED.notified_on set | 652 | 652 | match
+relationship OWNED.shares_hi set | 652 | 652 | match
+relationship OWNED.shares_lo set | 652 | 652 | match
+relationship OWNED.voting_hi set | 505 | 505 | match
+relationship OWNED.voting_lo set | 505 | 505 | match
 relationship OWNS.appoints set | 1028575 | 1028575 | match
 relationship OWNS.influence set | 1028575 | 1028575 | match
 relationship OWNS.notified_on set | 1028575 | 1028575 | match
@@ -76,12 +104,14 @@ relationship OWNS.shares_hi set | 1028575 | 1028575 | match
 relationship OWNS.shares_lo set | 1028575 | 1028575 | match
 relationship OWNS.voting_hi set | 852016 | 852016 | match
 relationship OWNS.voting_lo set | 852016 | 852016 | match
-relationship UK_LISTED_AS.alias_only set | 107 | 107 | match
-relationship UK_LISTED_AS.candidates set | 107 | 107 | match
-relationship UK_LISTED_AS.confidence set | 107 | 107 | match
-relationship UK_LISTED_AS.exact_id set | 107 | 107 | match
-relationship UK_LISTED_AS.method set | 107 | 107 | match
-relationship UK_LISTED_AS.normalised_name set | 107 | 107 | match
+relationship UK_LISTED_AS.alias_only set | 74 | 74 | match
+relationship UK_LISTED_AS.candidates set | 74 | 74 | match
+relationship UK_LISTED_AS.confidence set | 74 | 74 | match
+relationship UK_LISTED_AS.exact_id set | 74 | 74 | match
+relationship UK_LISTED_AS.match_strength set | 74 | 74 | match
+relationship UK_LISTED_AS.method set | 74 | 74 | match
+relationship UK_LISTED_AS.normalised_name set | 74 | 74 | match
+relationship UK_LISTED_AS.similarity set | 1 | 1 | match
 == indexes ==
 ["FULLTEXT", ["Company"], ["name"]] | 1 | 1 | match
 ["LOOKUP", null, null] | 1 | 1 | match
@@ -93,31 +123,13 @@ relationship UK_LISTED_AS.normalised_name set | 107 | 107 | match
 ["RANGE", ["Person"], ["key"]] | 1 | 1 | match
 ["RANGE", ["Sanctioned"], ["id"]] | 1 | 1 | match
 ["RANGE", ["UKDesignated"], ["id"]] | 1 | 1 | match
-final store: linkmap.rl (build_graph.py with the F3 person-matching and F4 ceased-owner steps)
-The extension does not run these two steps. F3 needs the store itself (vector SEARCH over the loaded persons), and the extension protocol never gives it the store path. F4 reads data/work/psc_ceased_N.tsv and writes results/ files. The two compared stores above are therefore the build without those steps, and the lines below are what the final store adds.
-== added by F3 and F4, extension vs final store (differences expected) ==
-chain paths | 465724 | 465724 | match
-nodes Company | 1011235 | 1011214 | MISMATCH
-nodes Company external=true | 288422 | 288408 | MISMATCH
-nodes Company with null name | 201955 | 201955 | match
-nodes Flag | 28 | 28 | match
-nodes ListedName | 25931 | None | MISMATCH
-nodes Person | 328129 | 327872 | MISMATCH
-nodes Sanctioned | 17717 | 17717 | match
-nodes UKDesignated | 5764 | 5764 | match
-relationships CONTROLS | 175439 | 175439 | match
-relationships HAS_FLAG | 23617 | 23617 | match
-relationships LISTED_AS | 136 | 226 | MISMATCH
-relationships OWNED | 652 | None | MISMATCH
-relationships OWNS | 1028575 | 1028575 | match
-relationships UK_LISTED_AS | 74 | 107 | MISMATCH
-store bytes (not compared): extension 306929664, reference 86585344
-verdict: MISMATCH (8 differing lines; explained below, all from F3, F4 and the stale base_ref flags)
+["VECTOR", ["ListedName"], ["vec"]] | 1 | 1 | match
+store bytes (not compared): extension 344657920, reference 92684288
+verdict: MATCH
 
-== notes on the differences (written after the run) ==
-extension input: data/work/ext_in (symlinks to the 33 psc_1201 parts, psc_stm_N.csv and the sanctions files), relate run linkmap --work-dir data/work/ext_in. 118 s to stage, store 306.9 MB uncompacted.
-reference store base_ref.rl is the build_graph.py output on the same 1 Dec snapshot without the F3 and F4 steps. Its Flag and HAS_FLAG counts (26 nodes, 23,594 edges) were built from statement files cut at 300 characters; the extension reads the full psc_stm_N.csv, so Flag (28), HAS_FLAG (23,617), HAS_FLAG.since and HAS_FLAG.until differ from base_ref and equal the final store.
-the extension runs build_graph.write_graph only. Against the final store, linkmap.rl, it lacks:
-  F4 (transfers.extend_graph): 652 OWNED edges (and their ceased_on, notified_on properties), 21 Company nodes and 257 Person nodes for ceased owners, and UKDesignated.designated_on. It would run from CSVs, but it reads data/work/psc_ceased_N.tsv and the extension's work dir does not stage them.
-  F3 (person_matching.apply): 25,931 ListedName nodes, match_strength and dob_ranges, the vector indexes, and the dropping of name-only person edges. LISTED_AS goes from 226 to 136 and UK_LISTED_AS from 107 to 74 in the final store. F3 needs the store path for relate SEARCH and relate clone, and the extension protocol never gives it the path.
-every other count, the 12 listing split lines and the indexes equal base_ref.
+== notes ==
+reference store: a copy of the committed linkmap.rl (build_graph.py with the F3 person-matching and F4 ceased-owner steps). extension store: relate run linkmap into a new store from a work dir made by scripts/stage_extension_input.py (symlinks to the 33 psc parts, psc_stm and psc_ceased files, the sanctions files, sdn.csv and UK-Sanctions-List.xml).
+F4 runs inside the extension: transfers.extend_graph stages owned_*.csv (652 OWNED edges), the ceased-owner persons and companies, the ceased listing edges and UKDesignated.designated_on before the CSVs are loaded.
+F3 runs inside the extension over the MCP tools, so the store path is not needed: update_schema creates and drops the vector indexes, write_cypher loads ListedName and the vectors and creates the dob_match edges. read_cypher refuses CALL subqueries, so each of the 32 SEARCH shards runs through write_cypher into temporary Candidate nodes, which read_cypher reads back and write_cypher deletes.
+the one step not expressible in the extension is the final relate clone compaction (it needs the store path): the extension store is 344.7 MB uncompacted against 92.7 MB. Size is not compared.
+build time: relate run linkmap took 56m26s wall on a loaded machine (other agents ran relate and Vite at the same time); about 18 min was staging CSVs and name vectors in Python, the rest loading and the 32 vector search shards. The earlier run without F3 and F4 took 118 s to stage.

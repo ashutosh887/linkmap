@@ -315,7 +315,7 @@ PASS 390: graph is visible
 PASS 390: graph text is legible 9.0 px
 PASS 390: graph owner toggles by keyboard
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://127.0.0.1:5199/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:5311/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -323,9 +323,9 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 1.9 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 2.5 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 1.5 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.9 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
@@ -661,7 +661,7 @@ PASS 1280: graph is visible
 PASS 1280: graph text is legible 16.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://127.0.0.1:5199/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:5311/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -669,9 +669,9 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 2.3 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 1.0 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 1.3 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 1.0 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1

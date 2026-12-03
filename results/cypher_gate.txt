@@ -14,6 +14,7 @@ pass  file  queries/ownership_rings.cypher  bound: whole graph  --safe: refused 
 pass  file  queries/post_designation_transfers.cypher  bound: whole graph  --safe: safe with LIMIT appended
 pass  file  queries/psc_flags.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/search_company.cypher  bound: limit  --safe: safe with LIMIT appended
+pass  file  queries/search_company_hybrid.cypher  bound: limit  --safe: refused by --safe
 pass  file  queries/threshold_25.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/uk_owned_or_controlled.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/uk_owned_or_controlled_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
@@ -32,4 +33,4 @@ rejected  control  write  writes: operators SetProperty, keywords SET
 rejected  control  syntax error  does not parse: syntax error: parse error: expected RightParen, got "RETURN" (RETURN)   EXPLAIN MATCH (c:Compa
 rejected  control  unbounded read  whole-graph statement without --timeout or LIMIT
 negative controls: 3 of 3 rejected
-27 of 27 passed
+28 of 28 passed

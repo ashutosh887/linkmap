@@ -89,7 +89,7 @@ export async function search(text: string): Promise<SearchOutcome> {
   const started = performance.now();
   const found: CompanyHit | null = await findCompany(numberCandidates(trimmed));
   if (found) return { rows: [found], mode: 'number', ms: performance.now() - started, tooShort: false };
-  const names = await searchNames(trimmed);
+  const names = await searchNames(trimmed, { escalate: 'always' });
   return { ...names, mode: 'name', ms: names.ms ?? performance.now() - started };
 }
 

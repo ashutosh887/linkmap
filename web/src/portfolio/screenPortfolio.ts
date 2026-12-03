@@ -5,6 +5,7 @@ import { ensureEngine } from '@/engine/store';
 import { ofacView, ukView } from '@/engine/verdicts';
 import { shardPosition } from '@/engine/closure.js';
 import { assetUrl } from '@/engine/assets';
+import { ownersAtThreshold, type StoredOwner } from './memory';
 
 export const PORTFOLIO_LIMIT = 500;
 
@@ -28,6 +29,7 @@ export interface PortfolioRow {
   loops: number;
   incomplete: boolean;
   owners: number;
+  ownersAtThreshold: StoredOwner[];
   shard: string;
   ms: number;
 }
@@ -111,7 +113,7 @@ export async function groupByShard(numbers: string[]): Promise<string[]> {
 
 const missing = (number: string, ms: number): PortfolioRow => ({
   number, found: false, name: null, ofac: 'none', ofacLo: null, ofacHi: null, ofacDirect: false,
-  uk: 'none', ukDirect: false, listedOfac: false, listedUk: false, flags: 0, flagTypes: [], loops: 0, incomplete: false, owners: 0, shard: '', ms,
+  uk: 'none', ukDirect: false, listedOfac: false, listedUk: false, flags: 0, flagTypes: [], loops: 0, incomplete: false, owners: 0, ownersAtThreshold: [], shard: '', ms,
 });
 
 export async function screenOne(number: string, witnessTotalEdges: number) {
@@ -138,6 +140,7 @@ export async function screenOne(number: string, witnessTotalEdges: number) {
     loops: memo.loops.length,
     incomplete: incompleteCount(memo.incomplete) > 0,
     owners: memo.owners.length,
+    ownersAtThreshold: ownersAtThreshold(memo.owners.map((owner) => ({ ownerId: owner.ownerId, name: owner.name, lo: owner.lo, hi: owner.hi }))),
     shard: pulled.shard,
     ms: performance.now() - started,
   };

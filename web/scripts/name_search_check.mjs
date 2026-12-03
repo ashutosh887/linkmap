@@ -1,0 +1,46 @@
+import { chromium } from 'playwright';
+import { writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const web = join(dirname(fileURLToPath(import.meta.url)), '..');
+const base = process.env.LINKMAP_URL ?? 'http://127.0.0.1:5211/';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+const errors = [];
+page.on('pageerror', (error) => errors.push(error.message));
+await page.goto(`${base}screen`);
+await page.waitForFunction(() => window.__linkmap?.ready || window.__linkmap?.error, null, { timeout: 120000 });
+const lines = [];
+let failed = 0;
+const check = (label, ok, detail = '') => {
+  if (!ok) failed += 1;
+  lines.push(`${ok ? 'PASS' : 'FAIL'} ${label}${detail ? ` (${detail})` : ''}`);
+};
+const submit = async (text) => {
+  await page.fill('#query', '');
+  await page.fill('#query', text);
+  const started = Date.now();
+  await page.click('#search-button');
+  await page.waitForFunction(() => /No match|No company|results|suggest/i.test(document.getElementById('suggestions')?.innerText ?? '') || document.querySelector('[data-testid="suggestion"]'), null, { timeout: 120000 });
+  await page.waitForTimeout(400);
+  const numbers = await page.locator('[data-testid="suggestion"] .number').allInnerTexts();
+  return { numbers: numbers.map((value) => value.trim()), ms: Date.now() - started, text: await page.locator('#suggestions').innerText() };
+};
+const prefix = await submit('bank sad');
+check('prefix search unchanged: "bank sad" lists 01126618', prefix.numbers.includes('01126618'), `${prefix.numbers.length} rows, ${prefix.ms} ms`);
+const reordered = await submit('saderat bank');
+check('reordered tokens "saderat bank" finds 01126618', reordered.numbers[0] === '01126618', `${reordered.numbers.slice(0, 3).join(',')} ${reordered.ms} ms including first index load`);
+const typo = await submit('bank saderta');
+check('typo "bank saderta" finds 01126618', typo.numbers[0] === '01126618', `${typo.ms} ms`);
+const warm = await submit('selvic shiping');
+check('typo "selvic shiping" finds 01295372 with index warm', warm.numbers[0] === '01295372', `${warm.ms} ms`);
+const single = await submit('saderat');
+check('single real word "saderat" still says No match', /No match for "saderat"/.test(single.text) && single.numbers.length === 0);
+const nonsense = await submit('zzqxv unmatched');
+check('nonsense says No match', /No match/.test(nonsense.text) && nonsense.numbers.length === 0);
+check('no page errors', errors.length === 0, errors.join('; '));
+await browser.close();
+writeFileSync(join(web, '..', 'results', 'name_search_browser_check.txt'), `${lines.join('\n')}\n${failed} failed\n`);
+console.log(lines.join('\n'), `\n${failed} failed`);
+process.exit(failed ? 1 : 0);

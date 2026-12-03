@@ -29,6 +29,13 @@ LISTED_HEADER = [":START_ID(Entity)", ":END_ID(Entity)", "method", "normalised_n
                  "confidence", "candidates:int", "alias_only:boolean", "exact_id:boolean"]
 
 
+def use_sources(uk_xml_path, report_dir):
+    global UK_XML, COUNTS_FILE, CONFLICTS_FILE
+    UK_XML = Path(uk_xml_path)
+    COUNTS_FILE = Path(report_dir) / "ceased_edges_counts.txt"
+    CONFLICTS_FILE = Path(report_dir) / "ceased_before_notified.tsv"
+
+
 def designation_dates():
     dates = {}
     for designation in ET.parse(UK_XML).getroot().findall("Designation"):

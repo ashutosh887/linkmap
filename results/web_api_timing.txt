@@ -1,20 +1,20 @@
 live https://trylinkmap.vercel.app
 base: https://trylinkmap.vercel.app/
 page errors: 0
-engine load (wasm instantiate), ms: 1902
-cold: navigation to first memo on screen, ms: 4053 (page script clock 3976)
-cold: first shard, wire bytes 357461, json bytes 1391486
-memos opened: 387 (301 needed a shard fetch, 86 reused a cached shard)
-shard fetch ms over uncached opens: median 369, p95 857, max 23302
-warm: pull a closure from a cached shard (extract + import), ms: median 2.9
-memo query time in WASM, ms: median 7.0, p95 10.7, max 14.4
-open to memo data (pull, import and all queries), ms wall: median 163, p95 920, max 23380
-shard wire bytes: min 81573, median 365481, max 391565
-nodes pulled per memo: min 1, median 4, max 10
-search 'bank saderat': 1 hits of 1, 1 name chunk(s), 883 ms
-search 'tesco': 25 hits of 98, 1 name chunk(s), 636 ms
-search 'willett hotel': 0 hits of 0, 1 name chunk(s), 521 ms
-search 'saderat': 0 hits of 0, 1 name chunk(s), 763 ms
-search 'bank saderat': 1 hits of 1, 1 name chunk(s), 3 ms
-search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 306 ms
-search 'ab': 0 hits of None, None name chunk(s), 6 ms
+engine load (wasm instantiate), ms: 549
+cold: navigation to first memo on screen, ms: 1867 (page script clock 1808)
+cold: first shard, wire bytes 380426, json bytes 1487689
+memos opened: 264 (247 needed a shard fetch, 17 reused a cached shard)
+shard fetch ms over uncached opens: median 385, p95 899, max 6443
+warm: pull a closure from a cached shard (extract + import), ms: median 2.0
+memo query time in WASM, ms: median 5.1, p95 7.8, max 13.8
+open to memo data (pull, import and all queries), ms wall: median 388, p95 915, max 6466
+shard wire bytes: min 81701, median 389735, max 426824
+nodes pulled per memo: min 1, median 4, max 11
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 217 ms
+search 'tesco': 25 hits of 98, 1 name chunk(s), 631 ms
+search 'willett hotel': 0 hits of 0, 1 name chunk(s), 353 ms
+search 'saderat': 0 hits of 0, 1 name chunk(s), 668 ms
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 0 ms
+search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 389 ms
+search 'ab': 0 hits of None, None name chunk(s), 0 ms
