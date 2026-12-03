@@ -71,7 +71,7 @@ export function OpenInBlock() {
             </ul>
           </div>
           <div>
-            <h3 className="font-heading text-xl font-semibold">Three recorded questions</h3>
+            <h3 className="font-heading text-xl font-semibold">Recorded questions and answers</h3>
             <ol className="mt-3 divide-y divide-border">
               {openInMcp.questions.map((item) => (
                 <li key={item.question} className="grid gap-1 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-8">

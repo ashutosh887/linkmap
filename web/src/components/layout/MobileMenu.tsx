@@ -32,7 +32,7 @@ export default function MobileMenu() {
                       to={item.to}
                       end={item.to === '/'}
                       className={({ isActive }) =>
-                        cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'h-12 justify-start px-3 text-lg', isActive ? 'font-semibold text-primary' : 'text-foreground')
+                        cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'h-12 justify-start px-3 text-lg', isActive ? 'bg-subtle font-medium text-foreground' : 'text-muted-foreground')
                       }
                     />
                   }

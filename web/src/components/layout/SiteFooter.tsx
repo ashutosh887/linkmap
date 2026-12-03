@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Wordmark } from '@/components/Wordmark';
 import { site } from '@/content';
 
-const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground';
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground';
 
 const COLUMNS = [
   {
@@ -44,20 +44,19 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.2fr_2fr]">
-        <div className="space-y-3">
+    <footer className="mt-auto border-t border-border">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 pb-8 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div>
           <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-foreground">
             <Wordmark />
           </Link>
-          <p className="max-w-sm text-sm text-muted-foreground">{site.disclaimer}</p>
-          <p className="text-sm text-muted-foreground">Register snapshot of 1 December 2026. {site.hackathon} entry.</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{site.disclaimer}</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map((column) => (
             <div key={column.title}>
-              <h2 className="text-sm font-semibold">{column.title}</h2>
-              <ul className="mt-2">
+              <h2 className="text-sm font-medium text-foreground">{column.title}</h2>
+              <ul className="mt-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     {'to' in link ? <Link to={link.to} className={linkClass}>{link.label}</Link> : <a href={link.href} className={linkClass}>{link.label}</a>}
@@ -67,6 +66,11 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
+      </div>
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-muted-foreground sm:px-6">
+          Companies House register snapshot of 1 December 2026. {site.hackathon} entry.
+        </p>
       </div>
     </footer>
   );

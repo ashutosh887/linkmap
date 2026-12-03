@@ -140,7 +140,7 @@ export default function Screen() {
       <div id="memo" ref={memoRegion} tabIndex={-1} className={`scroll-mt-20 outline-none ${number ? 'mt-4 min-h-[150vh]' : 'mt-10'}`}>
         {failure ? null : <>
         {state.kind === 'queued' ? <MemoSkeleton text={`Queued: ${state.label} will open as soon as the engine has loaded.`} /> : null}
-        {state.kind === 'loading' ? <MemoSkeleton text={`Fetching the ownership closure for ${state.number} from the register shards, then running the memo.`} /> : null}
+        {state.kind === 'loading' ? <MemoSkeleton text={`Loading the ownership chains for ${state.number} from the register shards, then running the memo.`} /> : null}
         {state.kind === 'ready' ? <MemoView key={state.memo.number} memo={state.memo} /> : null}
         {state.kind === 'notfound' ? (
           <Alert data-testid="notfound">
@@ -156,12 +156,12 @@ export default function Screen() {
         {shownError ? (
           <Alert variant="destructive" role="alert" data-testid="memo-error">
             <CircleAlertIcon />
-            <AlertTitle>{shownError.network ? 'Could not reach the register data' : 'Something went wrong'}</AlertTitle>
+            <AlertTitle>{shownError.network ? 'Could not reach the register data' : 'Could not build the memo'}</AlertTitle>
             <AlertDescription>
               <p>
                 {shownError.network
-                  ? 'The page could not download the file it needs. Check your connection, then try again. Nothing was sent anywhere: all lookups read static files.'
-                  : 'The memo could not be built.'}
+                  ? 'The page could not download the file it needs. Check your connection, then try again. Nothing was sent anywhere, because every lookup reads static files.'
+                  : 'The Relate engine in this tab returned an error. Try again, or reload the page.'}
               </p>
               <p className="detail-text mt-1 font-mono text-xs">{shownError.message}</p>
               <Button type="button" variant="outline" size="sm" className="action mt-3" onClick={shownError.retry}>Try again</Button>

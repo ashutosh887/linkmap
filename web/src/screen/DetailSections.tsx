@@ -1,7 +1,7 @@
+import { Pill } from '@/components/Pill';
 import type { Memo } from '@/engine/types';
 import { designationView, flagLine, flagValues } from '@/engine/verdicts';
 import { band, keepDate } from '@/lib/format';
-import { Badge } from '@/components/ui/badge';
 import { CircleCheckIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -61,7 +61,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
                         </TableCell>
                         <TableCell className="whitespace-normal text-muted-foreground">
                           notified {keepDate(owner.notifiedOn ?? 'date not stated')}{owner.ceasedOn ? `, ceased ${keepDate(owner.ceasedOn)}` : ', still held'}
-                          {owner.ceasedOn ? <Badge variant="outline" className="tag-review mt-1 flex border-caution/30 bg-caution-soft text-caution">divestment to review</Badge> : null}
+                          {owner.ceasedOn ? <Pill size="sm" className="tag-review mt-1 flex border-caution/30 bg-caution-soft text-caution">divestment to review</Pill> : null}
                         </TableCell>
                       </TableRow>
                     ))}
@@ -143,8 +143,8 @@ export function DeclaredParentsSection({ memo }: { memo: Memo }) {
                 </p>
               </div>
               {absent
-                ? <Badge variant="outline" className="shrink-0 border-caution/30 bg-caution-soft text-caution">not on the PSC register above this company</Badge>
-                : <Badge variant="outline" className="shrink-0">also in the PSC chain, by {parent.in_psc_chain}</Badge>}
+                ? <Pill size="sm" className="shrink-0 border-caution/30 bg-caution-soft text-caution">not on the PSC register above this company</Pill>
+                : <Pill size="sm" className="shrink-0">also in the PSC chain, by {parent.in_psc_chain}</Pill>}
             </li>
           );
         })}

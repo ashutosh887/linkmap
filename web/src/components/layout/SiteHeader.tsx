@@ -12,9 +12,8 @@ const MobileMenu = lazy(() => import('./MobileMenu'));
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    buttonVariants({ variant: 'ghost' }),
-    'min-w-11 px-3.5 text-muted-foreground',
-    isActive && 'font-semibold text-primary hover:bg-muted hover:text-primary',
+    'relative inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-sm transition-colors duration-150',
+    isActive ? 'text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-px after:bg-foreground' : 'text-muted-foreground hover:text-foreground',
   );
 
 function MenuButton({ onClick }: { onClick: () => void }) {
@@ -28,22 +27,27 @@ function MenuButton({ onClick }: { onClick: () => void }) {
 export function SiteHeader() {
   const [requested, setRequested] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <Link to="/" className="-mx-1 inline-flex min-h-11 min-w-11 items-center rounded-md px-1 text-foreground" aria-label="LinkMap home">
           <Wordmark />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden h-16 flex-1 items-stretch md:flex">
           {NAV.map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass}>
               {item.label}
             </NavLink>
           ))}
-          <a href={site.repoUrl} className={cn(buttonVariants({ variant: 'outline' }), 'ml-3 min-w-11 gap-2 px-4')}>
-            <GithubMark className="size-4" />
-            GitHub
-          </a>
         </nav>
+        <div className="hidden items-center gap-2 md:flex">
+          <a href={site.repoUrl} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'min-h-11 gap-2 px-3 text-muted-foreground hover:text-foreground')}>
+              <GithubMark className="size-4" />
+              GitHub
+            </a>
+            <Link to="/screen" className={cn(buttonVariants({ size: 'sm' }), 'min-h-11 px-4')}>
+              Screen a company
+            </Link>
+        </div>
         {requested ? (
           <Suspense fallback={<MenuButton onClick={() => undefined} />}>
             <MobileMenu />

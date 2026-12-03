@@ -12,17 +12,17 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: 'aside[aria-label="Memo summary"]',
     title: 'The verdict',
-    body: 'Each memo opens with the ruling under both laws, the company number and how long the graph queries took in this tab.',
+    body: 'Each memo opens with the verdict under each regime, the company number and how long the graph queries took in this tab.',
   },
   {
     target: '#graph',
     title: 'The ownership chain',
-    body: 'Every path from an owner down to this company, drawn from the register. Select an owner to light up its chains and see the stake multiplied along each hop.',
+    body: 'Every ownership chain from an owner down to this company, drawn from the register. Select an owner to highlight its chains and see the bands multiplied along each hop.',
   },
   {
     target: '#ruling',
     title: 'Two laws, two answers',
-    body: 'OFAC adds up the stakes of blocked persons and blocks at 50% or more. The UK asks whether a designated person owns more than half or controls the company. The same graph can give different answers.',
+    body: 'OFAC adds up the stakes of listed parties and blocks at 50% or more. The UK asks whether one designated person owns more than half or controls the company. On the same graph the two can disagree.',
   },
   {
     target: '#flags',
@@ -32,7 +32,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: '#loops',
     title: 'Ownership loops',
-    body: 'Companies that own each other in a cycle through this one. A loop is a lead to review, not a finding.',
+    body: 'Companies that own each other, in a pair or a three, through this one. A loop is a lead to review, not a finding.',
   },
   {
     target: '#run-cypher',

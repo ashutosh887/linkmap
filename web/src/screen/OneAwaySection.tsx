@@ -1,9 +1,9 @@
+import { Pill } from '@/components/Pill';
 import { Link } from 'react-router-dom';
 import type { Memo } from '@/engine/types';
 import { oneAwayOpen } from '@/engine/oneAway';
 import { MemoSection } from './MemoSection';
 import { pct } from '@/lib/format';
-import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export function OneAwaySection({ memo }: { memo: Memo }) {
@@ -32,7 +32,7 @@ export function OneAwaySection({ memo }: { memo: Memo }) {
                 <li key={party.party_id} data-testid="one-away-party" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-card px-4 py-3">
                   <span>
                     <span className="font-medium">{party.party_name ?? party.party_id}</span>
-                    <Badge variant="secondary" className="ml-2">{party.party_kind}</Badge>
+                    <Pill size="sm" className="ml-2">{party.party_kind}</Pill>
                   </span>
                   <span className="num text-muted-foreground">
                     {pct(party.lo_pct)}% lower bound

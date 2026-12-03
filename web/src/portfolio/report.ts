@@ -15,7 +15,7 @@ export const riskOf = (row: PortfolioRow): RiskLevel => {
 };
 
 export const RISK_ORDER: RiskLevel[] = ['hit', 'review', 'incomplete', 'clear', 'missing'];
-export const RISK_WORDS: Record<RiskLevel, string> = { hit: 'Sanctions hit', review: 'To review', incomplete: 'No hit found, incomplete', clear: 'Clear', missing: 'Not found' };
+export const RISK_WORDS: Record<RiskLevel, string> = { hit: 'Blocked or listed', review: 'To review', incomplete: 'Not blocked, INCOMPLETE', clear: 'Clear', missing: 'Not found' };
 
 export interface PortfolioSummary {
   total: number;
@@ -102,8 +102,8 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
     '',
     info ? `Store: ${info.label}, snapshot ${info.snapshot_date}, sha256 ${info.sha256}.` : '',
     '',
-    `Companies screened: ${rows.length}. Sanctions hits: ${count('hit')}. To review: ${count('review')}. No hit found, incomplete: ${count('incomplete')}. Clear: ${count('clear')}. Not found: ${count('missing')}.`,
-    `INCOMPLETE companies (all rows with the label, including those listed above under hits or review): ${rows.filter((row) => row.incomplete).length}. For these the ownership record stops or is unknown, so no hit found does not cover the owners behind. Clear means no hit, no flag, no loop and no INCOMPLETE label, which is not a guarantee that every owner was found.`,
+    `Companies screened: ${rows.length}. Blocked or listed: ${count('hit')}. To review: ${count('review')}. Not blocked, INCOMPLETE: ${count('incomplete')}. Clear: ${count('clear')}. Not found: ${count('missing')}.`,
+    `INCOMPLETE companies (all rows with the label, including those counted above as blocked or listed, or to review): ${rows.filter((row) => row.incomplete).length}. For these the ownership record stops or is unknown, so no hit found does not cover the owners behind. Clear means no hit, no flag, no loop and no INCOMPLETE label, which is not a guarantee that every owner was found.`,
     `Run time: ${(progress.ms / 1000).toFixed(1)} s; shard downloads: ${progress.shardFetches} for ${progress.shards} shards.`,
     '',
     'OFAC: the 50 Percent Rule, listed parties\' stakes added together through chains of up to 6 hops; blocked at 50% or more for certain, possibly blocked when the upper band reaches 50%.',

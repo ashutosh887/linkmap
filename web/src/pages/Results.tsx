@@ -121,7 +121,7 @@ export default function Results() {
         <p>Each number is printed by a script in the repository, and its output is committed under <code className="font-mono text-[0.9em]">results/</code>.</p>
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-14 px-4 pb-10 sm:px-6">
-        <p className="max-w-prose pt-6 text-sm leading-relaxed text-muted-foreground">Copy a re-run command: it runs the script, then fails if the committed output changed. Timings differ by machine.</p>
+        <p className="max-w-prose pt-6 text-sm leading-relaxed text-muted-foreground">The copy button gives a re-run command. It runs the script, then fails if the committed output changed. Timings differ by machine.</p>
         <nav aria-label="Result groups" className="sticky top-16 z-20 -mt-6 border-b border-border bg-background/90 backdrop-blur-md">
           <ul className="flex gap-1 overflow-x-auto">
             {GROUPS.map((group) => (
@@ -176,7 +176,7 @@ export default function Results() {
         </section>
 
         <p className="max-w-prose text-sm text-muted-foreground">
-          {site.disclaimer} Person-to-list matches are leads, never identities. The method is in <Link to="/how-it-works" className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4">how it works</Link>.
+          {site.disclaimer} A person matched to a list is a lead or a match to review, never an identity. The method is in <Link to="/how-it-works" className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4">how it works</Link>.
         </p>
       </div>
     </>

@@ -1,5 +1,5 @@
+import { Pill } from '@/components/Pill';
 import { CircleCheckIcon, CircleDashedIcon, CodeIcon, ExternalLinkIcon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Listing, Memo } from '@/engine/types';
@@ -43,7 +43,7 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
           <h4>{title}</h4>
         </CardTitle>
         <CardDescription>{subtitle}</CardDescription>
-        {unfinished ? <CardAction><Badge variant="outline">Incomplete</Badge></CardAction> : null}
+        {unfinished ? <CardAction><Pill size="sm">INCOMPLETE</Pill></CardAction> : null}
       </CardHeader>
       <CardContent
         data-testid={`regime-${regime}`}

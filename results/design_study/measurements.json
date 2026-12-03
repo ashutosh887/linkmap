@@ -1,0 +1,721 @@
+{
+ "vercel.com": {
+  "title": "Agentic Infrastructure - Vercel",
+  "bodyBg": "rgb(250, 250, 250)",
+  "h1": {
+   "text": "Agentic Infrastructure",
+   "size": "64px",
+   "weight": "400",
+   "lh": "64px",
+   "ls": "-3.84px",
+   "font": "GeistSans",
+   "color": "rgb(23, 23, 23)",
+   "width": 444
+  },
+  "h2": [
+   {
+    "t": "Build agents on infrastructure that thinks like them",
+    "size": "56px",
+    "w": "450"
+   },
+   {
+    "t": "Ship apps that scale from zero to millions instantly",
+    "size": "56px",
+    "w": "450"
+   },
+   {
+    "t": "Host platforms that serve every customer",
+    "size": "56px",
+    "w": "450"
+   },
+   {
+    "t": "Recently shipped",
+    "size": "56px",
+    "w": "450"
+   },
+   {
+    "t": "Built by you, or your agents",
+    "size": "56px",
+    "w": "450"
+   },
+   {
+    "t": "Agent Stack",
+    "size": "14px",
+    "w": "500"
+   }
+  ],
+  "ps": [
+   {
+    "size": "16px",
+    "lh": "24px",
+    "w": 0,
+    "color": "rgb(77, 77, 77)"
+   },
+   {
+    "size": "24px",
+    "lh": "32px",
+    "w": 293,
+    "color": "rgb(77, 77, 77)"
+   },
+   {
+    "size": "24px",
+    "lh": "32px",
+    "w": 293,
+    "color": "rgb(77, 77, 77)"
+   }
+  ],
+  "shadows": 20,
+  "borders": 8,
+  "grads": 9,
+  "topR": [
+   [
+    "6px",
+    55
+   ],
+   [
+    "3.35544e+07px",
+    22
+   ],
+   [
+    "8px",
+    6
+   ],
+   [
+    "20px",
+    6
+   ],
+   [
+    "4px",
+    3
+   ]
+  ],
+  "height": 5127,
+  "sections": 10,
+  "imgs": 23
+ },
+ "mercury.com": {
+  "title": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "h1": {
+   "text": "Radically different banking",
+   "size": "45.0784px",
+   "weight": "480",
+   "lh": "49.5862px",
+   "ls": "normal",
+   "font": "arcadiaDisplay",
+   "color": "rgb(237, 237, 243)",
+   "width": 592
+  },
+  "h2": [
+   {
+    "t": "Loved by 450K+ of the most ambitious entrepreneurs on the planet",
+    "size": "42px",
+    "w": "480"
+   },
+   {
+    "t": "You’re creating something to stand the test of time. So are we.",
+    "size": "42px",
+    "w": "480"
+   },
+   {
+    "t": "$1B in annualized revenue and 4+ years profitable",
+    "size": "28px",
+    "w": "480"
+   },
+   {
+    "t": "Building banking for the agentic era",
+    "size": "28px",
+    "w": "480"
+   },
+   {
+    "t": "Mercury hits $5.2B valuation",
+    "size": "28px",
+    "w": "480"
+   },
+   {
+    "t": "Banking – redesigned from the ground up.",
+    "size": "42px",
+    "w": "480"
+   }
+  ],
+  "ps": [
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "rgb(195, 195, 204)"
+   },
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "rgb(195, 195, 204)"
+   },
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "rgb(195, 195, 204)"
+   }
+  ],
+  "shadows": 6,
+  "borders": 33,
+  "grads": 1,
+  "topR": [
+   [
+    "4px",
+    205
+   ],
+   [
+    "12px",
+    37
+   ],
+   [
+    "8px",
+    29
+   ],
+   [
+    "40px",
+    27
+   ],
+   [
+    "32px",
+    8
+   ]
+  ],
+  "height": 12431,
+  "sections": 14,
+  "imgs": 63
+ },
+ "opensanctions.org": {
+  "title": "OpenSanctions: The open database of sanctions, PEPs and watchlists",
+  "bodyBg": "rgb(255, 255, 255)",
+  "h1": {
+   "text": "Supreme Data on Supreme Leaders",
+   "size": "32px",
+   "weight": "700",
+   "lh": "48px",
+   "ls": "0.16px",
+   "font": "monaSans",
+   "color": "rgb(255, 255, 255)",
+   "width": 736
+  },
+  "h2": [
+   {
+    "t": "Use OpenSanctions to manage business risk",
+    "size": "25.6px",
+    "w": "700"
+   },
+   {
+    "t": "What we’ve been building RSS",
+    "size": "25.6px",
+    "w": "700"
+   },
+   {
+    "t": "Collections & datasets JSON",
+    "size": "25.6px",
+    "w": "700"
+   }
+  ],
+  "ps": [
+   {
+    "size": "20px",
+    "lh": "30px",
+    "w": 736,
+    "color": "rgb(245, 245, 245)"
+   },
+   {
+    "size": "15px",
+    "lh": "22.5px",
+    "w": 736,
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "size": "15px",
+    "lh": "22.5px",
+    "w": 261,
+    "color": "rgb(23, 23, 23)"
+   }
+  ],
+  "shadows": 36,
+  "borders": 30,
+  "grads": 1,
+  "topR": [
+   [
+    "6px",
+    32
+   ],
+   [
+    "4px",
+    13
+   ],
+   [
+    "8px",
+    4
+   ],
+   [
+    "0px 0px 8px 8px",
+    3
+   ],
+   [
+    "8px 0px 0px 8px",
+    2
+   ]
+  ],
+  "height": 3043,
+  "sections": 0,
+  "imgs": 11
+ },
+ "linear.app": {
+  "title": "Linear – The system for product development",
+  "bodyBg": "rgb(8, 9, 10)",
+  "h1": {
+   "text": "The product development system for teams and agentsThe product developmentsystem for teams",
+   "size": "64px",
+   "weight": "510",
+   "lh": "64px",
+   "ls": "-1.408px",
+   "font": "\"Inter Variable\"",
+   "color": "rgb(247, 248, 248)",
+   "width": 1198
+  },
+  "h2": [
+   {
+    "t": "A new species of product tool. Purpose-built for modern teams with AI ",
+    "size": "40px",
+    "w": "510"
+   },
+   {
+    "t": "Intakeand integrations",
+    "size": "48px",
+    "w": "510"
+   },
+   {
+    "t": "Planningand monitoring",
+    "size": "48px",
+    "w": "510"
+   },
+   {
+    "t": "AI andautomations",
+    "size": "48px",
+    "w": "510"
+   },
+   {
+    "t": "Build, review,and ship",
+    "size": "48px",
+    "w": "510"
+   },
+   {
+    "t": "Changelog",
+    "size": "40px",
+    "w": "510"
+   }
+  ],
+  "ps": [
+   {
+    "size": "15px",
+    "lh": "24px",
+    "w": 378,
+    "color": "rgb(138, 143, 152)"
+   },
+   {
+    "size": "14px",
+    "lh": "21px",
+    "w": 540,
+    "color": "rgb(138, 143, 152)"
+   },
+   {
+    "size": "15px",
+    "lh": "24px",
+    "w": 0,
+    "color": "rgb(138, 143, 152)"
+   }
+  ],
+  "shadows": 39,
+  "borders": 90,
+  "grads": 56,
+  "topR": [
+   [
+    "9999px",
+    83
+   ],
+   [
+    "8px",
+    30
+   ],
+   [
+    "50%",
+    28
+   ],
+   [
+    "4px",
+    21
+   ],
+   [
+    "12px",
+    18
+   ]
+  ],
+  "height": 9649,
+  "sections": 8,
+  "imgs": 38
+ },
+ "sayari.com": {
+  "title": "Sovereign AI for Risk Intelligence | Sayari",
+  "bodyBg": "rgb(250, 248, 244)",
+  "h1": {
+   "text": "We Spent A Decade Mapping The World’s Shadow Economy.",
+   "size": "60px",
+   "weight": "900",
+   "lh": "72px",
+   "ls": "normal",
+   "font": "Merriweather",
+   "color": "rgb(29, 36, 64)",
+   "width": 650
+  },
+  "h2": [
+   {
+    "t": "Generic AI gives you a confident answer.  That’s exactly the problem.",
+    "size": "38.4px",
+    "w": "900"
+   },
+   {
+    "t": "Intelligence you can verify. Judgment that scales.",
+    "size": "38.4px",
+    "w": "900"
+   },
+   {
+    "t": "Same query.  Two very different answers…",
+    "size": "38.4px",
+    "w": "900"
+   },
+   {
+    "t": "Compliance, procurement and legal teams asking: Can I trust AI?",
+    "size": "38.4px",
+    "w": "900"
+   },
+   {
+    "t": "Judgment in action.",
+    "size": "38.4px",
+    "w": "900"
+   },
+   {
+    "t": "Making Headlines",
+    "size": "38.4px",
+    "w": "900"
+   }
+  ],
+  "ps": [
+   {
+    "size": "18px",
+    "lh": "30.6px",
+    "w": 620,
+    "color": "rgb(106, 103, 96)"
+   },
+   {
+    "size": "14px",
+    "lh": "23.8px",
+    "w": 172,
+    "color": "rgb(61, 69, 83)"
+   },
+   {
+    "size": "14px",
+    "lh": "23.8px",
+    "w": 172,
+    "color": "rgb(61, 69, 83)"
+   }
+  ],
+  "shadows": 0,
+  "borders": 54,
+  "grads": 0,
+  "topR": [
+   [
+    "8px",
+    20
+   ],
+   [
+    "4px",
+    18
+   ],
+   [
+    "10px",
+    12
+   ],
+   [
+    "12px",
+    4
+   ]
+  ],
+  "height": 6506,
+  "sections": 9,
+  "imgs": 8
+ },
+ "ramp.com": {
+  "title": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp",
+  "bodyBg": "lab(100 0 0)",
+  "h1": {
+   "text": "Time is money. Save both.",
+   "size": "64px",
+   "weight": "400",
+   "lh": "64px",
+   "ls": "-0.01px",
+   "font": "Lausanne",
+   "color": "lab(2.83994 0.367254 0.969091)",
+   "width": 1050
+  },
+  "h2": [
+   {
+    "t": "Join 85,000 of the world’s most ambitious companies growing 3.2x faste",
+    "size": "28px",
+    "w": "400"
+   },
+   {
+    "t": "One platform for all of finance. Agents for every workflow, working 24",
+    "size": "40px",
+    "w": "400"
+   },
+   {
+    "t": "See recommendationsfor your business.",
+    "size": "48px",
+    "w": "400"
+   },
+   {
+    "t": "Systems that never spoke",
+    "size": "48px",
+    "w": "400"
+   },
+   {
+    "t": "Built on the intelligence of 85k+ finance teams. One platform for the ",
+    "size": "48px",
+    "w": "400"
+   },
+   {
+    "t": "Introducing Stack by Ramp. The AI operating system built for today’s t",
+    "size": "28px",
+    "w": "400"
+   }
+  ],
+  "ps": [
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "rgb(74, 85, 104)"
+   },
+   {
+    "size": "13px",
+    "lh": "19px",
+    "w": 768,
+    "color": "lab(2.83994 0.367254 0.969091)"
+   },
+   {
+    "size": "16px",
+    "lh": "22px",
+    "w": 540,
+    "color": "lab(2.83994 0.367254 0.969091 / 0.6)"
+   }
+  ],
+  "shadows": 5,
+  "borders": 20,
+  "grads": 7,
+  "topR": [
+   [
+    "12px",
+    33
+   ],
+   [
+    "6px",
+    27
+   ],
+   [
+    "4px",
+    8
+   ],
+   [
+    "50%",
+    6
+   ],
+   [
+    "3.35544e+07px",
+    5
+   ]
+  ],
+  "height": 12831,
+  "sections": 9,
+  "imgs": 39
+ },
+ "stripe.com": {
+  "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "h1": {
+   "text": "Financial infrastructure to grow your revenue. Accept payments, offer financial services a",
+   "size": "48px",
+   "weight": "300",
+   "lh": "55.2px",
+   "ls": "-0.96px",
+   "font": "sohne-var",
+   "color": "rgb(129, 184, 26)",
+   "width": 959
+  },
+  "h2": [
+   {
+    "t": "Flexible solutions for every business model.",
+    "size": "32px",
+    "w": "300"
+   },
+   {
+    "t": "The backbone of global commerce",
+    "size": "56px",
+    "w": "300"
+   },
+   {
+    "t": "Powering businesses of all sizes.",
+    "size": "32px",
+    "w": "300"
+   },
+   {
+    "t": "Reliable, extensible infrastructure for every stack.",
+    "size": "32px",
+    "w": "300"
+   },
+   {
+    "t": "What's happening",
+    "size": "32px",
+    "w": "300"
+   }
+  ],
+  "ps": [
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 820,
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "size": "32px",
+    "lh": "35.2px",
+    "w": 774,
+    "color": "rgb(100, 116, 141)"
+   },
+   {
+    "size": "32px",
+    "lh": "35.2px",
+    "w": 0,
+    "color": "rgb(100, 116, 141)"
+   }
+  ],
+  "shadows": 7,
+  "borders": 75,
+  "grads": 26,
+  "topR": [
+   [
+    "4px",
+    82
+   ],
+   [
+    "6px",
+    50
+   ],
+   [
+    "1px",
+    31
+   ],
+   [
+    "5px",
+    6
+   ],
+   [
+    "100%",
+    4
+   ]
+  ],
+  "height": 14727,
+  "sections": 15,
+  "imgs": 72
+ },
+ "ycombinator.com": {
+  "title": "Y Combinator",
+  "bodyBg": "rgb(245, 245, 238)",
+  "h1": null,
+  "h2": [
+   {
+    "t": "In Founders’ Words",
+    "size": "11.2px",
+    "w": "400"
+   },
+   {
+    "t": "Be in the room with …",
+    "size": "48px",
+    "w": "400"
+   },
+   {
+    "t": "All partners were YC founders first",
+    "size": "48px",
+    "w": "400"
+   },
+   {
+    "t": "Knowledge & News",
+    "size": "48px",
+    "w": "400"
+   },
+   {
+    "t": "How To Build A Jet Engine From Scratch",
+    "size": "22px",
+    "w": "400"
+   },
+   {
+    "t": "Footer",
+    "size": "16px",
+    "w": "200"
+   }
+  ],
+  "ps": [
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "size": "14px",
+    "lh": "19.6px",
+    "w": 0,
+    "color": "oklab(0.999994 0.0000455678 0.0000200868 / 0.95)"
+   }
+  ],
+  "shadows": 32,
+  "borders": 7,
+  "grads": 42,
+  "topR": [
+   [
+    "12px",
+    85
+   ],
+   [
+    "4px",
+    52
+   ],
+   [
+    "6px",
+    27
+   ],
+   [
+    "8px",
+    16
+   ],
+   [
+    "3.35544e+07px",
+    10
+   ]
+  ],
+  "height": 11177,
+  "sections": 11,
+  "imgs": 95
+ }
+}

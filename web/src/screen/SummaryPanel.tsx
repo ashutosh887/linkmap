@@ -6,7 +6,7 @@ import { formatCount } from '@/lib/format';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { formatCompanyName } from '@/lib/companyName';
-import { Stamp } from '@/components/Stamp';
+import { Stamp } from '@/components/Pill';
 import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
 const REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/';

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from 'lucide-react';
-import { Pill } from '@/components/Pill';
-import { Stamp } from '@/components/Stamp';
+import { Pill, Stamp } from '@/components/Pill';
 import { StakeBar, StakeScale } from '@/components/StakeBar';
 import { heroCase } from '@/content/hero-case';
 
@@ -48,10 +47,10 @@ export function HeroDossier() {
   const settle = STEP * 3;
   return (
     <figure className="relative">
-      <div className="shadow-float overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="shadow-soft overflow-hidden rounded-2xl border border-border bg-card">
         <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3">
           <p className="text-sm font-medium">Screening memo</p>
-          <Pill tone="brand" dot className="h-6 px-2.5 text-xs">Register of 1 Dec 2026</Pill>
+          <Pill size="sm">Register of 1 Dec 2026</Pill>
         </div>
         <div className="space-y-5 p-5">
           <div>
@@ -60,9 +59,9 @@ export function HeroDossier() {
           </div>
           {person && listed ? (
             <div aria-label="Ownership chain, owner first" role="group">
-              <Node index={0} title={person.name} meta={person.note} tag={<Pill className="h-6 px-2.5 text-xs">{person.kind}</Pill>} />
+              <Node index={0} title={person.name} meta={person.note} tag={<Pill size="sm">{person.kind}</Pill>} />
               <Edge index={0} stake={person.stake} />
-              <Node index={1} title={listed.name} meta="Company" tag={<Pill tone="blocked" className="h-6 px-2.5 text-xs">On the OFAC list</Pill>} />
+              <Node index={1} title={listed.name} meta="Company" tag={<Pill tone="blocked" size="sm">On the OFAC list</Pill>} />
               <Edge index={1} stake={listed.stake} />
               <Node index={2} title={heroCase.name} meta="The company screened" />
             </div>

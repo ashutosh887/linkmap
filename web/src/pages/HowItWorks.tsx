@@ -71,7 +71,7 @@ export default function HowItWorks() {
     <>
       <Seo route={ROUTES.howItWorks} />
       <PageHeader title="How LinkMap works">
-        <p>A graph database holds the UK ownership register and both sanctions lists. A memo is a set of read-only Cypher statements over it.</p>
+        <p>One Relate store holds the UK ownership register, GLEIF parents and the OFAC, UK, EU and UN lists. A memo is a set of read-only Cypher statements over that store.</p>
       </PageHeader>
       <div className="mx-auto grid max-w-6xl gap-x-12 overflow-x-clip px-4 py-8 sm:px-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label="On this page" className="sticky top-16 z-20 w-full min-w-0 max-w-full overflow-x-auto border-b border-border bg-background/90 backdrop-blur-md lg:top-24 lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
@@ -164,7 +164,7 @@ export default function HowItWorks() {
 
           <section id="relate" aria-labelledby="relate-title" className="scroll-mt-24">
             <h2 id="relate-title" className={h2}>How it uses Relate</h2>
-            <p className="prose-measure mt-2 text-muted-foreground">One store, opened by every Relate surface: the CLI, the browser build, MCP, Bolt, its indexes and its extension system.</p>
+            <p className="prose-measure mt-2 text-muted-foreground">The CLI, the browser build, MCP and Bolt open the same store. LinkMap also uses Relate's full-text and vector indexes and its extension system.</p>
             <Tabs defaultValue={relateUsage[0]?.id} className="mt-4">
               <TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto p-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
                 {relateUsage.map((surface) => (

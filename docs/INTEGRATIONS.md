@@ -2,17 +2,17 @@
 
 Neo4j, MCP, the agent pack and the Relate extension. Back to the [README](../README.md).
 
-## Neo4j: Browser, driver, push and pull
+## Neo4j Browser, the driver, push and pull
 
-The same `linkmap.rl` opens in Neo4j's own tools. `relate serve` speaks Bolt, so Neo4j Browser and the official drivers connect to it without an export. The same steps, with the MCP setup and the three recorded agent questions, are the "Open in Neo4j or your agent" block on https://trylinkmap.vercel.app/how-it-works#open-in.
+`relate serve` speaks Bolt, so Neo4j Browser and the official drivers connect to `linkmap.rl` without an export. The "Open in Neo4j or your agent" block on https://trylinkmap.vercel.app/how-it-works#open-in has the same steps, with the MCP setup and the recorded agent questions.
 
-**Neo4j Browser.** Serve the store read-only and connect the hosted Browser:
+**Neo4j Browser.** Serve the store read-only and connect the hosted Browser.
 
 ```
 relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap
 ```
 
-Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. In the Queries panel, press Upload and choose `scripts/bolt/linkmap_saved_queries.csv`. It adds a LinkMap folder with 20 saved queries: five graph pictures, three `:param number` setters, and 12 statements in `queries/`. The CSV is Browser's own export format, written by `scripts/bolt/browser_saved_queries.py`. Steps: `scripts/bolt/browser_guide.md`. The screenshots come from `scripts/bolt/browser_shots.mjs`.
+Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. In the Queries panel, press Upload and choose `scripts/bolt/linkmap_saved_queries.csv`. You get a LinkMap folder with 20 saved queries: five graph pictures, three `:param number` setters, and 12 statements from `queries/`. `scripts/bolt/browser_saved_queries.py` writes the CSV in Browser's own export format. `scripts/bolt/browser_guide.md` has the steps, and `scripts/bolt/browser_shots.mjs` takes the screenshots.
 
 ![The OFAC 50% path to Robinbest (02873779) in Neo4j Browser](../assets/readme/neo4j-browser-50-percent-02873779.png)
 
@@ -24,48 +24,48 @@ Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter 
 
 **Driver.** `scripts/bolt/bolt_check.mjs` reads the store with the official `neo4j-driver` 6 over Bolt 5.4 (server agent Relate/1.5.0), counts the nodes and runs the designation query for 01544410 (`results/bolt_check.txt`).
 
-**Push and pull.** `scripts/bolt/neo4j_roundtrip.py` pushes one case, the ownership closure of Robinbest (02873779), into Neo4j Community 2026.10.2 in Docker with `relate push`, pushes it again (0 created, 11 updated), pulls it back into a new store with `relate pull`, and runs the memo on both. Node and relationship counts match (2 Company, 1 Person, 3 Sanctioned, 3 LISTED_AS, 2 OWNS) and the memo verdicts are identical (`results/neo4j_roundtrip.txt`).
+**Push and pull.** `scripts/bolt/neo4j_roundtrip.py` pushes one case, the ownership closure of Robinbest (02873779), into Neo4j Community 2026.10.2 in Docker with `relate push`. A second push creates 0 and updates 11. `relate pull` brings it back into a new store, and the script runs the memo on both. Node and relationship counts match (2 Company, 1 Person, 3 Sanctioned, 3 LISTED_AS, 2 OWNS), and the memo verdicts are identical (`results/neo4j_roundtrip.txt`).
 
 Caveats:
 
-- `relate push` in Relate 1.5.0 sends `application/vnd.neo4j.query.v1.2`. Neo4j 5.26 and 2025.12 answer HTTP 415. Neo4j 2026.10 accepts it.
-- Neo4j Community cannot store vector properties, so the script drops `name_vec` (read only by `scripts/person_matching.py`, never by a memo statement) from a temporary copy before pushing. `linkmap.rl` is untouched. Aura was not tried, so the push to Aura is untested.
+- `relate push` in Relate 1.5.0 sends `application/vnd.neo4j.query.v1.2`. Neo4j 5.26 and 2025.12 answer HTTP 415, and Neo4j 2026.10 accepts it.
+- Neo4j Community cannot store vector properties, so the script drops `name_vec` from a temporary copy before pushing. Only `scripts/person_matching.py` reads `name_vec`, never a memo statement, and `linkmap.rl` stays untouched. We did not try Aura, so the push to Aura is untested.
 - Chrome's Local Network Access check can block https://browser.neo4j.io from reaching `ws://localhost` until you allow it. The screenshot script turns the check off with Chromium flags.
 
 ## MCP worked questions
 
-`relate serve` exposes the store over the Model Context Protocol, read-only, with no writer lease:
+`relate serve` exposes the store over the Model Context Protocol, read-only, with no writer lease.
 
 ```
 relate serve --mcp stdio --database ./linkmap.rl --read-only --safe
 ```
 
-Tools (Relate v1.5.0): `read_cypher` (arguments `statement`, `parameters`, `timeout_seconds`) and `get_schema`. Write and schema statements are rejected.
+Relate v1.5.0 offers two tools, `read_cypher` (arguments `statement`, `parameters`, `timeout_seconds`) and `get_schema`. It rejects write and schema statements.
 
-Client configuration for Kiro, Claude Code and Cursor is in `agent/README.md`, and `agent/mcp.json` is the shared entry. Every entry passes `--read-only --safe`.
+`agent/README.md` has client configuration for Kiro, Claude Code and Cursor, and `agent/mcp.json` is the shared entry. Every entry passes `--read-only --safe`.
 
-`python3 scripts/mcp_demo.py` reproduces the three questions below. It speaks JSON-RPC over stdio to `relate serve`, with no client library, and sends one `tools/call` to `read_cypher` per statement from `queries/`, with `$number` or `$q` as a parameter. `--safe` refuses an unbounded `MATCH ... RETURN`, so the demo appends `LIMIT 200` to each statement (`results/cypher_gate.txt` lists which statements `--safe` accepts as written and which need the `LIMIT`). The full request and response transcript is `results/mcp_questions.txt`.
+`python3 scripts/mcp_demo.py` reproduces the three questions below. It speaks JSON-RPC over stdio to `relate serve`, with no client library, and sends one `tools/call` to `read_cypher` per statement from `queries/`, with `$number` or `$q` as a parameter. `--safe` refuses an unbounded `MATCH ... RETURN`, so the demo appends `LIMIT 200` to each statement. `results/cypher_gate.txt` lists which statements `--safe` accepts as written and which need the `LIMIT`. `results/mcp_questions.txt` holds the full request and response transcript.
 
 **1. Does anyone cross 25% in company 00186222 only through a chain of companies, and how?**
-Statements: `queries/threshold_25.cypher` and `queries/ownership_chains.cypher`, `number = "00186222"`. Answer: Mrs Francine Mary Meggett Jeffs holds 56.25-100% across 2 chains, verdict confirmed. The chains are Jeffs > LASERARCH PROPERTIES LIMITED > STONEWOOD SECURITIES LIMITED (75-100% x 50-75% = 37.5-75%) and Jeffs > ACEHART LIMITED > STONEWOOD SECURITIES LIMITED (75-100% x 25-50% = 18.75-50%). The target's own register page shows only the two companies.
+Statements `queries/threshold_25.cypher` and `queries/ownership_chains.cypher`, `number = "00186222"`. Mrs Francine Mary Meggett Jeffs holds 56.25-100% across 2 chains, verdict confirmed. The chains are Jeffs > LASERARCH PROPERTIES LIMITED > STONEWOOD SECURITIES LIMITED (75-100% x 50-75% = 37.5-75%) and Jeffs > ACEHART LIMITED > STONEWOOD SECURITIES LIMITED (75-100% x 25-50% = 18.75-50%). The target's own register page shows only the two companies.
 
-**2. Company 01573317: is it blocked under OFAC's 50 Percent Rule, and is it owned or controlled under the UK regime?**
-Statements: `queries/ofac_50.cypher` and `queries/uk_owned_or_controlled.cypher`, `number = "01573317"`. Answer: KALA PENSION TRUST LIMITED is blocked under OFAC at an aggregate of 75-100% through one chain from KALA LIMITED, which is matched to the SDN list by exact registration number. The UK query returns no row: no single designated person holds more than 50% or controls it. One graph, two answers.
+**2. Company 01573317: is it blocked under the OFAC 50% rule, and is it owned or controlled under the UK regime?**
+Statements `queries/ofac_50.cypher` and `queries/uk_owned_or_controlled.cypher`, `number = "01573317"`. OFAC blocks KALA PENSION TRUST LIMITED at an aggregate of 75-100% through one chain from KALA LIMITED, which matches the SDN list by exact registration number. The UK query returns no row, because no single designated person holds more than 50% or controls it. One graph gives two answers.
 
 **3. Which company is "selvic shipping", and what does its screening memo say?**
-Statements: `queries/search_company.cypher` with `q = "selvic AND shipping"`, then `effective_ownership`, `ofac_50`, `uk_owned_or_controlled` and `psc_flags` for the top hit. Answer: the hit is 01295372, SELVIC SHIPPING SERVICES LIMITED. Mr Alexey Maximchuk owns 56.25-100% through one chain. OFAC returns no row. The UK query says owned and controlled through M9 LOGISTICS LIMITED, which holds voting rights over 50%. That company is matched to the UK list by name, not by registration number, so treat it as a lead.
+Statements `queries/search_company.cypher` with `q = "selvic AND shipping"`, then `effective_ownership`, `ofac_50`, `uk_owned_or_controlled` and `psc_flags` for the top result. The result is 01295372, SELVIC SHIPPING SERVICES LIMITED. Mr Alexey Maximchuk owns 56.25-100% through one chain. OFAC returns no row. The UK query says owned and controlled through M9 LOGISTICS LIMITED, which holds voting rights over 50%. That company matches the UK list by name, not by registration number, so treat it as a lead.
 
-**Recorded transcript.** `relate serve --mcp stdio --database ./linkmap.rl --read-only --safe` exposes 2 tools, `read_cypher` and `get_schema`. A write attempt returns "Only MATCH queries are allowed for read-query". `results/mcp_transcript.txt` records three analyst questions with the exact tool calls and answers: a 25% threshold through a company chain (00186222), OFAC versus UK on 01573317, and a name search then memo for "selvic shipping". Run: `python3 scripts/mcp_transcript.py`.
+**Recorded transcript.** `results/mcp_transcript.txt` records four analyst questions with the exact tool calls and answers: a 25% threshold through a company chain (00186222), OFAC against the UK test on 01573317, a name search then memo for "selvic shipping", and the loops longer than three companies. It also records a write attempt, which returns "Only MATCH queries are allowed for read-query", and an unbounded read that `--safe` rejects. Run `python3 scripts/mcp_transcript.py`.
 
 ## Ask your own coding agent
 
-Relate ships an agent skill. `relate skill install` copies it into every coding agent it detects (`--agent NAME` targets one; `relate skill list` shows the install state). After that, ask your own coding agent about the store in plain language, for example: "Using linkmap.rl, who owns company 00186222 and does anyone cross 25%?" The agent writes Cypher against the store with `--read-only` and `--mode envelope`, binds values as parameters, and can use `queries/` as the reference statements. The same store is available to MCP clients through the configuration above.
+Relate ships an agent skill. `relate skill install` copies it into every coding agent it detects (`--agent NAME` targets one, and `relate skill list` shows the install state). Then ask your coding agent about the store in plain language, for example "Using linkmap.rl, who owns company 00186222 and does anyone cross 25%?" The agent writes Cypher against the store with `--read-only` and `--mode envelope`, binds values as parameters, and can use `queries/` as the reference statements. MCP clients reach the same store through the configuration above.
 
-`relate skill install [--agent NAME]` copies Relate's embedded skill bundle (SKILL.md plus 18 reference files, 135,910 bytes, version 1.5.0) into each detected agent's skills directory, for example `~/.claude/skills/relate`. `list` and `check` report state and drift, `remove` deletes only marker-owned directories. There is no dry-run flag. Tested with `HOME=/tmp/skillhome`; install, list, check ("up to date") and remove all worked.
+`relate skill install [--agent NAME]` copies Relate's embedded skill bundle (SKILL.md plus 18 reference files, 135,910 bytes, version 1.5.0) into each detected agent's skills directory, for example `~/.claude/skills/relate`. `list` and `check` report state and drift, and `remove` deletes only marker-owned directories. There is no dry-run flag. We tested it with `HOME=/tmp/skillhome`, and install, list, check ("up to date") and remove all worked.
 
 ## The Relate extension
 
-LinkMap ships a `linkmap` importer for `relate run`. Install it from the release, point `RELATE_LOAD_CSV_DIR` at the folder that holds the extracted sources (`psc_N.tsv`, `company_names.csv`, `sanctions.csv`, `uk_designations.csv` and their id files), and run it into a new store:
+LinkMap ships a `linkmap` importer for `relate run`. Install it from the release, point `RELATE_LOAD_CSV_DIR` at the folder that holds the extracted sources (`psc_N.tsv`, `company_names.csv`, `sanctions.csv`, `uk_designations.csv` and their id files), and run it into a new store.
 
 ```
 relate extension install linkmap --github ashutosh887/linkmap@v1.0.0
@@ -73,6 +73,6 @@ RELATE_LOAD_CSV_DIR=$PWD/data/work relate run linkmap --database my.rl
 relate clone my.rl linkmap.rl
 ```
 
-`--max-companies N` builds a subset and `--keep-csv` keeps the staged CSVs. The files are in `extension/`; `scripts/build_extension.py` builds the archive. The run wrote a 344.7 MB uncompacted store (`results/extension_counts.txt`). `scripts/extension_counts.py` compares it with the reference build in `results/extension_counts.txt`.
+`--max-companies N` builds a subset and `--keep-csv` keeps the staged CSVs. The files are in `extension/`, and `scripts/build_extension.py` builds the archive.
 
-**Result.** The extension runs the full build, including the person-matching step (F3) and the ceased-owner step (F4). `scripts/extension_counts.py` compares the store with the reference build and `results/extension_counts.txt` ends with verdict MATCH. The one step an extension cannot do is the final `relate clone` compaction, which needs the store path, so the extension store is 344.7 MB uncompacted against 92.7 MB. The `--github` install has not been tested from a public release.
+The extension runs the full build, including person matching (F3) and ended stakes (F4). `scripts/extension_counts.py` compares its store with the reference build, and `results/extension_counts.txt` ends with verdict MATCH. An extension cannot run the final `relate clone` compaction because that step needs the store path, so the extension store is 344.7 MB uncompacted against 92.7 MB. Nobody has tested the `--github` install from a public release yet.

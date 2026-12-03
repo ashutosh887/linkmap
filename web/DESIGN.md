@@ -1,71 +1,61 @@
-# LinkMap design tokens
+# LinkMap design system
 
-A screening memo for a compliance analyst, presented like a product: a warm white canvas, dark ink, one ultramarine primary and a yellow marker, with a fine grid and an ownership graph drawn in thin lines behind the hero. Colour carries meaning. Ultramarine marks the primary action and brand labels, yellow marks the 25% to 50% zone, and red, amber and green are reserved for verdicts and listed parties.
+A screening memo for compliance analysts. It should read like a register extract set in a product: flat canvas, dark ink, hairline borders, one blue accent, and red, amber and green kept for verdicts. The reference study is in `results/design_study/` (YC, Linear, Stripe, Vercel, Ramp, Mercury, OpenSanctions, Sayari).
 
-The theme is shadcn base-nova. Components use the semantic tokens in `src/index.css` and never raw hex values.
+Every rule below is a hard rule. If a page needs something the system lacks, add it here and to the shared layer first.
 
-## Colour
+## Tokens (`src/index.css`)
 
-| Token | Hex | Use |
+| Role | Token | Value |
 |---|---|---|
-| `background` | `#fafaf8` | Warm white canvas |
-| `card` | `#ffffff` | Cards, alternating bands, the trust row |
-| `foreground` (ink) | `#14142b` | Body text, headings, active filter pills |
-| `muted` | `#f0f0f3` | Code, table heads, the memo card header |
-| `muted-foreground` | `#55566e` | Secondary text, 6.8:1 on the canvas |
-| `border` | `#e3e3ea` | Every rule and card edge |
-| `primary` | `#3a2fd6` | Primary buttons, focus ring, stake-bar fill, section kickers |
-| `accent` / `accent-foreground` | `#eeedfb` / `#2a21a8` | The brand pill only |
-| `marker` | `#ffe14a` | The 25% to 50% zone on `StakeBar` |
-| `danger` | `#c42b1c` | Blocked, owned or controlled, listed parties |
-| `caution` | `#8a4b00` | Possible, divestment to review, register flags, INCOMPLETE |
-| `success` | `#17683f` | Not blocked, not owned or controlled |
-
-Danger, caution and success are reserved for verdicts and listed parties. Nothing decorative uses them. All text pairs meet WCAG AA (axe colour-contrast 0, `results/ui_audit_redesign.txt`).
+| Canvas | `background` | `#fafaf8` |
+| Surface (cards, bands) | `card` | `#ffffff` |
+| Inset (code, table heads, hover) | `subtle` / `muted` | `#f4f4f6` |
+| Ink | `foreground` | `#14142b` |
+| Secondary text | `muted-foreground` | `#55566e` |
+| Hairline | `border` | `#e4e4e9` |
+| Hairline on hover | `border-strong` | `#cdced8` |
+| The one accent | `primary` | `#3a2fd6`: brand mark, eyebrow, links' underline, focus ring, stake-bar fill. Never a fill for buttons or large areas. |
+| Verdicts only | `danger` `caution` `success` (+ `-soft`) | blocked, possible or divestment, not blocked |
+| 25 to 50% zone | `marker` | `#ffe14a`, `StakeBar` only |
 
 ## Type
 
-- One family: Bricolage Grotesque (variable) for headings, body, interface and figures. JetBrains Mono for Cypher, commands, file paths and company numbers.
-- Scale: 12, 14, 16, 18, 20, 24, 30, 36, 48, 60 and 66 px (`text-xs` to `text-[4.1rem]` for the landing h1). Nothing that carries meaning is under 14 px.
-- Headings weight 600. Tracking -0.02em for h3, -0.025em for h2, -0.035em for the display h1.
-- Figures use tabular numerals.
-- Sentence case. A section may carry one short kicker line above its h2 in `primary` at 14 px (for example "How it works"). No all-caps.
+- Geist for everything, Geist Mono for Cypher, commands, paths and company numbers. Tabular figures (`num`) on every number.
+- Scale, desktop / mobile: display 56 / 40 (`text-display`, landing h1 only); page h1 48 / 36; section h2 40 / 30 (`text-title`); h3 20 (`text-heading`); lead 19 (`text-lead`); body 16; small 14; caption 12 (mono labels only). Nothing that carries meaning under 14.
+- Weight 600 for headings, 500 for labels, 400 for body. Tracking -0.035em display, -0.028em h2, -0.012em h3.
+- Measure: body and lead at most 64ch; h1 at most 22ch, landing h1 at most 15ch and under 12 words.
+- Sentence case, no all-caps except INCOMPLETE. Headlines state a fact with a number or a name. No "Unlock", "Seamless", "Powerful".
 
-## Space and shape
+## Space, shape, depth
 
-- Spacing on a 4 px base. Sections use `py-16 sm:py-24`; content width `max-w-6xl` with `px-4 sm:px-6`.
-- Radius `0.75rem` (`--radius`). Cards and grids `rounded-2xl`, the closing panel `rounded-3xl`, inputs `rounded-xl`, pills fully round. The stake bar and graph nodes stay square-ended instruments.
-- Elevation: two soft shadows only, `shadow-soft` (search box, hovered case card) and `shadow-float` (the hero memo card). Everything else is borders.
-- Gradients: only as masks that fade the grid and graph line art into the canvas (`mask-fade`, `mask-fade-b`). No colour gradients and no blobs.
+- 4 px base. Sections `py-16 sm:py-24` (`Section`). Container `max-w-6xl px-4 sm:px-6` (`CONTAINER`). Header to content 48 px; inside cards 20 to 24 px.
+- Radii: 4 px pills, 6 px buttons and inputs, 8 px cards, code and callouts. 12 px is the maximum (`rounded-2xl` and `rounded-3xl` resolve to 12).
+- Borders, not shadows. `shadow-soft` is the only shadow, for floating things: popovers, the hero memo, the search box.
+- Flat canvas. No grid, no blobs, no colour gradients, no glow. Alternate a section onto `card` with `Section band` to separate it.
 
-## Background
+## Primitives (`src/components/`)
 
-- `bg-grid`: 32 px grid of 6% ink lines, faded with a radial mask. Used behind the hero, every `PageHeader` and the closing panel.
-- `HeroBackdrop`: an SVG ownership graph (21 square nodes, 33 edges) in 15% ink, drifting 48 px over 48 s, with a few primary nodes pulsing. `aria-hidden`.
+- `Section`, `SectionHeader` (eyebrow, h2, lede, action on the right), `Eyebrow`, `CONTAINER` in `Section.tsx`.
+- `PageHeader` (eyebrow, h1, lede, actions): every page except landing and memo.
+- `Stat` and `StatGrid`: number, label, source file. Every figure carries its `results/` file.
+- `Pill` (`neutral`, `blocked`, `possible`, `clear`; `sm` or `md`) for labels. `Stamp` for a verdict: icon plus word, never colour alone. `FilterPill` with `count` for toggles. No other badge exists; at most two pills in a row of content.
+- `Button` (`ui/button`): `default` ink, `outline`, `ghost`, `link`. One ink button per view.
+- `Card` (`ui/card`): white, hairline, 8 px, no shadow.
+- `Callout` (`note`, `caution`, `danger`) for notices. `CodeBlock` (optional `title` bar) for commands: light, bordered, copy button.
+- Header: wordmark, five text links (active is ink with a 1 px underline), GitHub ghost and one ink "Screen a company". Footer: wordmark, disclaimer, four columns, snapshot line.
 
 ## Motion
 
-- `enter`: 720 ms rise on load, staggered with `animation-delay`.
-- `reveal`: 640 ms rise when a section scrolls into view (`useReveal` in `src/lib/reveal.ts`, IntersectionObserver).
-- Hero memo: the ownership chain draws itself (`draw`, an SVG stroke), each stake bar fills (`fill-x`), then the two verdict stamps appear, about 1.6 s in total.
-- `prefers-reduced-motion: reduce` shows the end state at once: durations and delays go to zero, `reveal` is visible, the drift and pulse stop.
+- Hover and focus: colour only, 150 ms.
+- `enter`: 480 ms fade and 6 px rise, page headers and the hero only. `reveal`: 8 px rise on scroll, transform only, so content is never hidden before it animates.
+- Purposeful only: the stake bar fills (`fill-x`), a verdict stamp inks in. No loops, no drift, no parallax.
+- `prefers-reduced-motion: reduce` removes all of it.
 
-## Pills and badges (`src/components/Pill.tsx`)
+## Never
 
-- `Pill`: status and label pill, 28 px high, round, tones `neutral`, `brand`, `blocked`, `possible`, `clear`, optional dot. Example chips on the landing page and memo cards use it.
-- `FilterPill`: a 44 px toggle button with `aria-pressed`; active is ink on canvas. Used by the landing case filter and the portfolio result filter.
-- `CountPill`: a 24 px numeric pill, tabular figures, used inside filter pills.
-- `Badge` (shadcn) is round as well, so memo tags match. Verdicts use `Stamp` (blocked, possible, clear, neutral), each with an icon and its word, never colour alone.
-
-## Layout
-
-- Landing: hero (brand pill, h1, search, example chips, tour) beside the animated memo; trust row of the real sources and tools; measured-numbers strip, each figure with its results file; three Cypher steps; companies to try with filter pills; six ways to open the store (browser, CLI, Neo4j Browser over Bolt, push and pull, MCP, rolled-back what-if); try it three ways; plain answers; closing search panel.
-- Footer: wordmark, disclaimer, and four link columns (Screen, Method, For machines, Source).
-- Memo (`/screen/:number`): summary column with both verdicts and key numbers, then the detail.
-- `/portfolio`, `/what-if`, `/how-it-works` and `/results` share `PageHeader` (grid backdrop, entrance motion).
+Gradient blobs or glows, emoji or decorative icon tiles, three identical feature cards with an icon each, centred body text, pill rows used as decoration, more than one accent, coloured section kickers in caps, vague headlines, animated backgrounds, rounded-3xl cards, shadows on cards.
 
 ## Accessibility
 
-- Visible `ring` focus on every control; every standalone target is at least 44 px.
-- Graph owners are buttons whose labels read the share and any listing.
-- Verdicts never rely on colour alone.
+Visible focus ring on every control; every standalone target at least 44 px; verdicts carry a word and an icon; axe 0 on every route at 390 and 1280 (`node scripts/ui_audit.mjs`).

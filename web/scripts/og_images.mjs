@@ -25,8 +25,8 @@ const cards = [
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const page = (card) => `<!doctype html><html><head><style>
-@font-face { font-family: B; src: url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; }
-@font-face { font-family: M; src: url(/mono/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; }
+@font-face { font-family: B; src: url(/fonts/geist-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; }
+@font-face { font-family: M; src: url(/mono/geist-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; background: #fafaf8; color: #14142b; font-family: B, sans-serif; position: relative; overflow: hidden; }
 .grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgb(20 20 43 / .07) 1px, transparent 1px), linear-gradient(to bottom, rgb(20 20 43 / .07) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 85%); }
@@ -49,8 +49,8 @@ ${card.pill ? `<span class="pill"><i></i>${escape(card.pill)}</span>` : ''}
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
 for (const card of cards) writeFileSync(join(dir, `${card.file}.html`), page(card));
 const server = await serve([
-  ['/fonts/', join(web, 'node_modules/@fontsource-variable/bricolage-grotesque/files')],
-  ['/mono/', join(web, 'node_modules/@fontsource-variable/jetbrains-mono/files')],
+  ['/fonts/', join(web, 'node_modules/@fontsource-variable/geist/files')],
+  ['/mono/', join(web, 'node_modules/@fontsource-variable/geist-mono/files')],
   ['/', dir],
 ]);
 const base = `http://127.0.0.1:${server.address().port}`;

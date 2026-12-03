@@ -36,7 +36,7 @@ export function TourLauncher({ ready, inline = false }: { ready: boolean; inline
       <div className={inline ? undefined : 'mb-3 flex justify-end'}>
         <Button type="button" variant={dismissed ? 'ghost' : 'outline'} size="sm" data-testid="tour-start" aria-label={inline ? 'Take the tour' : undefined} className="h-11 gap-1.5" onClick={() => setOpen(true)}>
           <CompassIcon />
-          {inline ? <><span className="sm:hidden">Tour</span><span className="hidden sm:inline">Take the tour</span></> : dismissed ? 'Take the tour' : 'Take the tour, about 60 seconds'}
+          {inline ? <><span className="sm:hidden">Tour</span><span className="hidden sm:inline">Take the tour</span></> : dismissed ? 'Take the tour' : 'Take the tour of a real memo'}
         </Button>
       </div>
       {open ? (

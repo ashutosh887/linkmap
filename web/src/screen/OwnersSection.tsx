@@ -1,12 +1,11 @@
 import { Fragment, lazy, Suspense } from 'react';
 import { ArrowRightIcon, ShieldAlertIcon } from 'lucide-react';
-import { Stamp } from '@/components/Stamp';
+import { Pill, Stamp } from '@/components/Pill';
 import { formatCompanyName } from '@/lib/companyName';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { InfoIcon } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StakeBar } from '@/components/StakeBar';
 import type { ChainRow, Memo, Owner } from '@/engine/types';
@@ -138,7 +137,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                         <StakeBar low={owner.lo} high={owner.hi} size="sm" className="mt-1.5 max-w-48" />
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className={cn('pill', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</Badge>
+                        <Pill size="sm" className={cn('pill', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</Pill>
                       </TableCell>
                       <TableCell className="num hidden text-right md:table-cell">{owner.chainCount}</TableCell>
                       <TableCell className="num hidden text-right md:table-cell">{owner.witnessK} of {formatCount(owner.witnessN)}</TableCell>

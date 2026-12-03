@@ -1,8 +1,8 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T09:04:51.588Z
+LinkMap SEO and AEO check, web/dist, 2026-12-03T09:22:24.680Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 12 routes.
 
-PASS / title under 60 chars | 53: LinkMap: UK company ownership and sanctions screening
-PASS / description under 160 chars | 141
+PASS / title under 60 chars | 57: LinkMap: who owns a UK company, and do sanctions reach it
+PASS / description under 160 chars | 142
 PASS / canonical | https://trylinkmap.vercel.app/
 PASS / og:title
 PASS / og:description
@@ -28,8 +28,8 @@ PASS / one h1 | 1
 PASS / descriptive h2 headings | 7
 PASS / internal links | 15
 PASS / lang en-GB
-PASS /screen title under 60 chars | 53: Screen a UK company for sanctions ownership | LinkMap
-PASS /screen description under 160 chars | 135
+PASS /screen title under 60 chars | 59: Screen a UK company for OFAC, UK and EU sanctions | LinkMap
+PASS /screen description under 160 chars | 156
 PASS /screen canonical | https://trylinkmap.vercel.app/screen
 PASS /screen og:title
 PASS /screen og:description
@@ -196,8 +196,8 @@ PASS /screen/08539171 breadcrumb ends at this page
 PASS /screen/08539171 one h1 | 1
 PASS /screen/08539171 internal links | 11
 PASS /screen/08539171 lang en-GB
-PASS /portfolio title under 60 chars | 47: Screen up to 500 UK companies at once | LinkMap
-PASS /portfolio description under 160 chars | 137
+PASS /portfolio title under 60 chars | 53: Screen a list of UK companies for sanctions | LinkMap
+PASS /portfolio description under 160 chars | 157
 PASS /portfolio canonical | https://trylinkmap.vercel.app/portfolio
 PASS /portfolio og:title
 PASS /portfolio og:description
@@ -221,7 +221,7 @@ PASS /portfolio descriptive h2 headings | 2
 PASS /portfolio internal links | 15
 PASS /portfolio lang en-GB
 PASS /what-if title under 60 chars | 44: What if one owner were designated? | LinkMap
-PASS /what-if description under 160 chars | 149
+PASS /what-if description under 160 chars | 157
 PASS /what-if canonical | https://trylinkmap.vercel.app/what-if
 PASS /what-if og:title
 PASS /what-if og:description
@@ -244,8 +244,8 @@ PASS /what-if one h1 | 1
 PASS /what-if descriptive h2 headings | 2
 PASS /what-if internal links | 185
 PASS /what-if lang en-GB
-PASS /how-it-works title under 60 chars | 53: How LinkMap works: Relate, Cypher and Neo4j | LinkMap
-PASS /how-it-works description under 160 chars | 147
+PASS /how-it-works title under 60 chars | 52: How LinkMap screens ownership with Relate and Cypher
+PASS /how-it-works description under 160 chars | 156
 PASS /how-it-works canonical | https://trylinkmap.vercel.app/how-it-works
 PASS /how-it-works og:title
 PASS /how-it-works og:description
@@ -271,8 +271,8 @@ PASS /how-it-works one h1 | 1
 PASS /how-it-works descriptive h2 headings | 12
 PASS /how-it-works internal links | 10
 PASS /how-it-works lang en-GB
-PASS /results title under 60 chars | 48: Measured results, each with its script | LinkMap
-PASS /results description under 160 chars | 147
+PASS /results title under 60 chars | 44: LinkMap results: each number with its script
+PASS /results description under 160 chars | 156
 PASS /results canonical | https://trylinkmap.vercel.app/results
 PASS /results og:title
 PASS /results og:description
@@ -296,30 +296,30 @@ PASS /results one h1 | 1
 PASS /results descriptive h2 headings | 1
 PASS /results internal links | 10
 PASS /results lang en-GB
-PASS unique title "LinkMap: UK company ownership and sancti" | /
-PASS unique title "Screen a UK company for sanctions owners" | /screen
+PASS unique title "LinkMap: who owns a UK company, and do s" | /
+PASS unique title "Screen a UK company for OFAC, UK and EU " | /screen
 PASS unique title "32 Dental Care (07387595) screening memo" | /screen/07387595
 PASS unique title "Robinbest Limited (02873779) screening m" | /screen/02873779
 PASS unique title "Atlas UK Investments (16268871) screenin" | /screen/16268871
 PASS unique title "Bank Saderat PLC (01126618) screening me" | /screen/01126618
 PASS unique title "CEVA Ground Logistics UK (01544410) scre" | /screen/01544410
 PASS unique title "Posh Dinosaur Productions (08539171) scr" | /screen/08539171
-PASS unique title "Screen up to 500 UK companies at once | " | /portfolio
+PASS unique title "Screen a list of UK companies for sancti" | /portfolio
 PASS unique title "What if one owner were designated? | Lin" | /what-if
-PASS unique title "How LinkMap works: Relate, Cypher and Ne" | /how-it-works
-PASS unique title "Measured results, each with its script |" | /results
-PASS unique description "Free screening memo for any of 1,011,235" | /
-PASS unique description "Enter a Companies House number or name. " | /screen
+PASS unique title "How LinkMap screens ownership with Relat" | /how-it-works
+PASS unique title "LinkMap results: each number with its sc" | /results
+PASS unique description "For compliance analysts: who owns any of" | /
+PASS unique description "For compliance analysts: enter a Compani" | /screen
 PASS unique description "Owned through a chain. The register page" | /screen/07387595
 PASS unique description "Blocked by OFAC, not by UK. THE WILLETT " | /screen/02873779
 PASS unique description "Control path. No chain of stakes reaches" | /screen/16268871
 PASS unique description "Listed directly. The company itself is o" | /screen/01126618
 PASS unique description "Stake sold after designation. JSC Russia" | /screen/01544410
 PASS unique description "Register red flag. Mr Michael James Dean" | /screen/08539171
-PASS unique description "Paste up to 500 Companies House numbers " | /portfolio
-PASS unique description "Owners ranked by how many UK companies t" | /what-if
-PASS unique description "How the PSC register, GLEIF and the OFAC" | /how-it-works
-PASS unique description "Every LinkMap number with the script and" | /results
+PASS unique description "For compliance analysts with a client li" | /portfolio
+PASS unique description "For analysts and Neo4j judges: owners ra" | /what-if
+PASS unique description "For Neo4j judges and analysts: how the P" | /how-it-works
+PASS unique description "For judges and analysts checking a claim" | /results
 PASS sitemap lists / with lastmod | 2026-12-03
 PASS sitemap lists /screen with lastmod | 2026-12-03
 PASS sitemap lists /screen/07387595 with lastmod | 2026-12-03
@@ -348,11 +348,11 @@ PASS llms-full.txt has "## The Cypher behind the memo"
 PASS llms-full.txt has "## Limits"
 PASS llms-full.txt has "## Questions"
 PASS llms-full.txt says not legal advice
-PASS / rendered title equals prerendered | LinkMap: UK company ownership and sanctions screening
+PASS / rendered title equals prerendered | LinkMap: who owns a UK company, and do sanctions reach it
 PASS / rendered page has one h1 | 1
 PASS / rendered canonical | https://trylinkmap.vercel.app/
 PASS / rendered og:image is per route | https://trylinkmap.vercel.app/og/home.png
-PASS /screen rendered title equals prerendered | Screen a UK company for sanctions ownership | LinkMap
+PASS /screen rendered title equals prerendered | Screen a UK company for OFAC, UK and EU sanctions | LinkMap
 PASS /screen rendered page has one h1 | 1
 PASS /screen rendered canonical | https://trylinkmap.vercel.app/screen
 PASS /screen rendered og:image is per route | https://trylinkmap.vercel.app/og/screen.png
@@ -380,7 +380,7 @@ PASS /screen/08539171 rendered title equals prerendered | Posh Dinosaur Producti
 PASS /screen/08539171 rendered page has one h1 | 1
 PASS /screen/08539171 rendered canonical | https://trylinkmap.vercel.app/screen/08539171
 PASS /screen/08539171 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-08539171.png
-PASS /portfolio rendered title equals prerendered | Screen up to 500 UK companies at once | LinkMap
+PASS /portfolio rendered title equals prerendered | Screen a list of UK companies for sanctions | LinkMap
 PASS /portfolio rendered page has one h1 | 1
 PASS /portfolio rendered canonical | https://trylinkmap.vercel.app/portfolio
 PASS /portfolio rendered og:image is per route | https://trylinkmap.vercel.app/og/portfolio.png
@@ -388,11 +388,11 @@ PASS /what-if rendered title equals prerendered | What if one owner were designa
 PASS /what-if rendered page has one h1 | 1
 PASS /what-if rendered canonical | https://trylinkmap.vercel.app/what-if
 PASS /what-if rendered og:image is per route | https://trylinkmap.vercel.app/og/what-if.png
-PASS /how-it-works rendered title equals prerendered | How LinkMap works: Relate, Cypher and Neo4j | LinkMap
+PASS /how-it-works rendered title equals prerendered | How LinkMap screens ownership with Relate and Cypher
 PASS /how-it-works rendered page has one h1 | 1
 PASS /how-it-works rendered canonical | https://trylinkmap.vercel.app/how-it-works
 PASS /how-it-works rendered og:image is per route | https://trylinkmap.vercel.app/og/how-it-works.png
-PASS /results rendered title equals prerendered | Measured results, each with its script | LinkMap
+PASS /results rendered title equals prerendered | LinkMap results: each number with its script
 PASS /results rendered page has one h1 | 1
 PASS /results rendered canonical | https://trylinkmap.vercel.app/results
 PASS /results rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png

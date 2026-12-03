@@ -2,15 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } fro
 import { Link } from 'react-router-dom';
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, DownloadIcon, FileUpIcon, LockIcon, SearchIcon, Trash2Icon, UploadIcon } from 'lucide-react';
 import { Seo } from '@/components/Seo';
-import { CountPill, FilterPill } from '@/components/Pill';
+import { FilterPill, Pill, Stamp, type StampTone } from '@/components/Pill';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Stamp, type StampTone } from '@/components/Stamp';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
@@ -213,7 +211,7 @@ export default function Portfolio() {
                 <UploadIcon aria-hidden className="size-5 text-muted-foreground" />
                 <p className="min-w-0 flex-1 basis-48 text-sm font-medium">Drop a CSV or text file here</p>
                 <Button variant="outline" disabled={running} onClick={() => fileInput.current?.click()}><FileUpIcon />Choose a file</Button>
-                <Button id="portfolio-sample" variant="secondary" disabled={running} onClick={loadSamples}>Use {portfolioSamples.length} sample companies</Button>
+                <Button id="portfolio-sample" variant="outline" disabled={running} onClick={loadSamples}>Use {portfolioSamples.length} sample companies</Button>
                 <input ref={fileInput} id="portfolio-file" type="file" tabIndex={-1} aria-hidden="true" aria-label="Choose a company list file" accept=".csv,.tsv,.txt,text/csv,text/plain" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readFile(file); event.target.value = ''; }} />
               </div>
               <div className="space-y-1.5">
@@ -295,8 +293,8 @@ export default function Portfolio() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <div role="group" aria-label="Filter by result" className="flex flex-wrap gap-1.5">
                   {(['all', ...RISK_ORDER] as Filter[]).map((level) => (
-                    <FilterPill key={level} data-filter={level} active={filter === level} onClick={() => setFilter(level)}>
-                      {level === 'all' ? 'All' : RISK_WORDS[level]} <CountPill className={filter === level ? 'border-background/30 bg-background/15 text-background' : undefined}>{counts[level]}</CountPill>
+                    <FilterPill key={level} data-filter={level} active={filter === level} count={counts[level]} onClick={() => setFilter(level)}>
+                      {level === 'all' ? 'All' : RISK_WORDS[level]}
                     </FilterPill>
                   ))}
                 </div>
@@ -333,7 +331,7 @@ export default function Portfolio() {
                           <TableCell className="whitespace-normal">{ukText(row)}</TableCell>
                           <TableCell className="num text-right" title={[...new Set(row.flagTypes)].join(', ')}>{row.found ? row.flags : ''}</TableCell>
                           <TableCell className="num text-right">{row.found ? row.loops : ''}</TableCell>
-                          <TableCell>{row.incomplete ? <Badge variant="outline" className="border-caution/30 bg-caution-soft font-semibold text-caution">Incomplete</Badge> : null}</TableCell>
+                          <TableCell>{row.incomplete ? <Pill size="sm" className="border-caution/30 bg-caution-soft font-semibold text-caution">Incomplete</Pill> : null}</TableCell>
                         </TableRow>
                       );
                     })}

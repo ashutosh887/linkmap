@@ -1,7 +1,7 @@
+import { Pill } from '@/components/Pill';
 import { useEffect, useRef, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { CheckCircle2Icon, LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Command, CommandItem, CommandList } from '@/components/ui/command';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
@@ -113,7 +113,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
                 {suggestions.rows.map((row) => (
                   <CommandItem key={row.number} value={row.number} onSelect={() => onOpen(row.number)} data-testid="suggestion" className="min-h-11 gap-3 px-3">
                     <span className="suggest-name min-w-0 flex-1 truncate font-medium">{row.name ?? `Company ${row.number}`}</span>
-                    {row.has_owners ? null : <Badge variant="outline" className="shrink-0 text-muted-foreground">no owners recorded</Badge>}
+                    {row.has_owners ? null : <Pill size="sm" className="shrink-0 text-muted-foreground">no owners recorded</Pill>}
                     <span data-testid="suggestion-number" className="number num shrink-0 text-sm text-muted-foreground">{row.number}</span>
                   </CommandItem>
                 ))}

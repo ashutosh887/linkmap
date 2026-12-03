@@ -5,7 +5,7 @@ import type { Memo } from '@/engine/types';
 import { OFAC_WORDS, UK_WORDS } from './helpers';
 
 const NOT_LOADED_WORD = 'Not loaded';
-import type { StampTone } from '@/components/Stamp';
+import type { StampTone } from '@/components/Pill';
 
 export interface Ruling {
   word: string;
@@ -74,7 +74,7 @@ export function rulingsOf(memo: Memo): Rulings {
       : incomplete ? 'No regime finds a listed owner among the owners the screen could see'
       : 'No regime finds a listed owner'
     : statuses.every((status) => status === statuses[0]) ? 'The regimes reach the same answer' : 'The regimes disagree';
-  const caveat = 'Not a full clearance: the screen did not reach every owner.';
+  const caveat = 'Not a full clearance. The screen did not reach every owner.';
   const rule = (status: Description, seenWord: string, word: string): Ruling => {
     const unfinished = incomplete && status.status === 'ok';
     return {

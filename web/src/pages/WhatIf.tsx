@@ -24,7 +24,7 @@ const format = (value: number) => value.toLocaleString('en-GB');
 const STEPS = [
   'Copy the store and open the copy with autocommit off.',
   'Create a LISTED_AS edge from the chosen party to a new Sanctioned node marked what-if.',
-  'Rerun queries/ofac_50_all.cypher in the same transaction. Stakes held through other blockers now count.',
+  'Rerun queries/ofac_50_all.cypher in the same transaction. Stakes held through other listed parties now count.',
   'Roll back, then prove the copy is unchanged: no what-if node is left and the screening rows equal those from before.',
 ];
 
@@ -220,7 +220,7 @@ export default function WhatIf() {
               ))}
             </ol>
             <p className="mt-3 text-sm text-muted-foreground">
-              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other blockers. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="inline-flex min-h-11 items-center font-mono text-foreground underline underline-offset-2">scripts/what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="inline-flex min-h-11 items-center font-mono text-foreground underline underline-offset-2">scripts/designation_impact.py</a>.
+              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other listed parties. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="inline-flex min-h-11 items-center font-mono text-foreground underline underline-offset-2">scripts/what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="inline-flex min-h-11 items-center font-mono text-foreground underline underline-offset-2">scripts/designation_impact.py</a>.
             </p>
           </div>
           <div id="reproduce" aria-labelledby="reproduce-title">

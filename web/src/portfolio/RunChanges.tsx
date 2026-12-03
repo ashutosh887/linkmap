@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Stamp, type StampTone } from '@/components/Stamp';
+import { Pill, Stamp, type StampTone } from '@/components/Pill';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { describeMove, describeOwner, diffTotal, type OwnerChange, type RunDiff, type StatusChange } from './memory';
 
@@ -24,7 +23,7 @@ const Section = ({ testId, title, count, children }: { testId: string; title: st
   <section data-testid={testId} data-count={count} aria-label={title} className="space-y-2">
     <h3 className="flex items-center gap-2 text-base font-semibold">
       {title}
-      <Badge variant="secondary" className="num">{count}</Badge>
+      <Pill size="sm" className="num">{count}</Pill>
     </h3>
     {count ? children : <p className="text-sm text-muted-foreground">None.</p>}
   </section>

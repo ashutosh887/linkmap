@@ -3,7 +3,7 @@ import { CheckCircle2Icon, CircleAlertIcon, FlaskConicalIcon } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Stamp, type StampTone } from '@/components/Stamp';
+import { Stamp, type StampTone } from '@/components/Pill';
 import { runWhatIf } from '@/engine/client';
 import { ranStatement } from '@/engine/memo';
 import { ofacView } from '@/engine/verdicts';

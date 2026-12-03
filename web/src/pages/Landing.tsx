@@ -3,9 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRightIcon, ArrowUpRightIcon, SearchIcon } from 'lucide-react';
 import { TourLink } from '@/tour/TourLauncher';
 import { Seo } from '@/components/Seo';
-import { HeroBackdrop } from '@/components/HeroBackdrop';
 import { HeroDossier } from '@/components/HeroDossier';
 import { FilterPill, Pill, type PillTone } from '@/components/Pill';
+import { Eyebrow } from '@/components/Section';
 import { repoFile } from '@/components/SourceLine';
 import { TryItTabs } from '@/components/TryItTabs';
 import { buttonVariants } from '@/components/ui/button';
@@ -52,18 +52,13 @@ function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size
   );
 }
 
-function Kicker({ children }: { children: ReactNode }) {
-  return <p className="mb-3 text-sm font-medium text-primary">{children}</p>;
-}
-
 function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-border">
-      <HeroBackdrop />
       <div className={`${WRAP} grid gap-14 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:pt-24 lg:pb-24`}>
         <div>
           <a href="https://relate.devpost.com" className="enter inline-flex min-h-11 items-center">
-            <Pill tone="brand" dot>Relate by Neo4j Hackathon entry</Pill>
+            <Pill>Relate by Neo4j Hackathon entry</Pill>
           </a>
           <h1 id="hero-title" className="enter display mt-5 max-w-[15ch] text-[2.6rem] tracking-[-0.035em] sm:text-6xl lg:text-[4.1rem]" style={{ animationDelay: '60ms' }}>
             {hero.title}
@@ -123,7 +118,7 @@ function Numbers() {
     <section aria-labelledby="numbers-title" className={SECTION}>
       <div className="reveal flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Kicker>Measured on the 1 December 2026 register</Kicker>
+          <Eyebrow>Measured on the 1 December 2026 register</Eyebrow>
           <h2 id="numbers-title" className={`${H2} max-w-[22ch]`}>What a register page and a list lookup miss</h2>
         </div>
         <Link to="/results" className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
@@ -151,7 +146,7 @@ function Steps() {
     <section aria-labelledby="how-title" className="border-y border-border bg-card">
       <div className={SECTION}>
         <div className="reveal">
-          <Kicker>How it works</Kicker>
+          <Eyebrow>How it works</Eyebrow>
           <h2 id="how-title" className={`${H2} max-w-[24ch]`}>From the register to a ruling in three Cypher steps</h2>
         </div>
         <ol className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
@@ -180,7 +175,7 @@ function Cases() {
     <section aria-labelledby="cases-title" className={SECTION}>
       <div className="reveal flex flex-wrap items-end justify-between gap-6">
         <div>
-          <Kicker>Real companies</Kicker>
+          <Eyebrow>Real companies</Eyebrow>
           <h2 id="cases-title" className={H2}>Companies to try</h2>
         </div>
         <div role="group" aria-label="Filter the companies" className="flex flex-wrap gap-2">
@@ -194,7 +189,7 @@ function Cases() {
           <li key={example.number}>
             <Link to={`/screen/${example.number}`} className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[border-color,box-shadow] hover:border-foreground/30 hover:shadow-[var(--shadow-soft)]">
               <span className="flex flex-wrap items-center justify-between gap-3">
-                <Pill tone={CHIP_TONE[example.number] ?? 'neutral'} dot>{example.chip}</Pill>
+                <Pill tone={CHIP_TONE[example.number] ?? 'neutral'}>{example.chip}</Pill>
                 <span className="num font-mono text-sm text-muted-foreground">{example.number}</span>
               </span>
               <span className="mt-4 font-heading text-xl font-semibold">{example.name}</span>
@@ -217,7 +212,7 @@ function Surfaces() {
       <div className={SECTION}>
         <div className="reveal grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
-            <Kicker>Relate and Neo4j</Kicker>
+            <Eyebrow>Relate and Neo4j</Eyebrow>
             <h2 id="relate-title" className={H2}>One store file, six ways to open it</h2>
           </div>
           <p className="text-muted-foreground lg:pb-1">The graph is one Relate file committed to the repository. The page, the CLI, Neo4j Browser, the Neo4j driver and an MCP agent all read that same file. Each claim below has its output under results/.</p>
@@ -229,7 +224,7 @@ function Surfaces() {
               <p className="mt-2 text-sm text-muted-foreground">{surface.body}</p>
               <code className="mt-4 block rounded-lg bg-foreground px-3 py-2.5 font-mono text-xs break-all whitespace-pre-wrap text-background">{surface.command}</code>
               <p className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
-                <Pill className="h-6 px-2.5 text-xs">{surface.proof}</Pill>
+                <Pill size="sm">{surface.proof}</Pill>
                 <a href={repoFile(surface.source)} title={`Source: ${surface.source}`} className="path inline-flex min-h-11 items-center text-muted-foreground">{surface.source}</a>
               </p>
             </li>
@@ -251,7 +246,7 @@ function TryIt() {
     <section aria-labelledby="try-title" className={SECTION}>
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="reveal">
-          <Kicker>Try it three ways</Kicker>
+          <Eyebrow>Try it three ways</Eyebrow>
           <h2 id="try-title" className={H2}>In the browser, the terminal or your agent</h2>
           <p className="mt-4 text-muted-foreground">The browser needs nothing installed. The terminal and the agent read the committed store, so a memo there is the same one the page shows.</p>
         </div>
@@ -269,7 +264,7 @@ function Questions() {
     <section aria-labelledby="faq-title" className="border-t border-border bg-card">
       <div className={`${SECTION} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
         <div className="reveal">
-          <Kicker>Questions</Kicker>
+          <Eyebrow>Questions</Eyebrow>
           <h2 id="faq-title" className={H2}>Plain answers</h2>
           <p className="mt-4 text-muted-foreground">
             More answers are on the how-it-works page, and every number is on the results page.
@@ -296,7 +291,6 @@ function Closing() {
   return (
     <section aria-labelledby="closing-title" className={`${WRAP} py-16 sm:py-24`}>
       <div className="reveal relative isolate overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 text-center sm:px-12">
-        <div aria-hidden="true" className="bg-grid mask-fade absolute inset-0 -z-10" />
         <h2 id="closing-title" className={`${H2} mx-auto max-w-[20ch]`}>Screen a company in the next minute</h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Any of 1,011,235 UK companies. Nothing to install, and no company name leaves your browser.</p>
         <div className="mx-auto mt-8 max-w-xl text-left">
