@@ -1,8 +1,5 @@
-import { useState } from 'react';
-import { DownloadIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { DEPTH } from '@/engine/memo';
-import { buildMarkdown, loadStoreInfo } from '@/engine/markdown';
+import { MemoExport } from './MemoExport';
 import type { Memo } from '@/engine/types';
 import { incompleteCount } from '@/engine/incomplete';
 import { formatCount } from '@/lib/format';
@@ -13,37 +10,6 @@ import { Stamp } from '@/components/Stamp';
 import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
 const REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/';
-
-function DownloadButton({ number }: { number: string }) {
-  const [status, setStatus] = useState('');
-  const download = async () => {
-    try {
-      const markdown = buildMarkdown(number, await loadStoreInfo());
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown' }));
-      link.download = `linkmap-memo-${number}.md`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      window.__linkmap.lastMarkdown = markdown;
-      setStatus(`Saved linkmap-memo-${number}.md`);
-    } catch (error) {
-      setStatus(`Download failed: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  };
-  return (
-    <div>
-      <Button id="download-memo" data-testid="download-memo" type="button" className="h-11 w-full gap-2" onClick={() => void download()}>
-        <DownloadIcon />
-        Download screening memo
-      </Button>
-      <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground lg:block">
-        Markdown with every statement and parameter, the store sha256, the snapshot date and the one command that reruns it.
-      </p>
-      <p role="status" className="mt-1 text-sm text-primary">{status}</p>
-    </div>
-  );
-}
 
 function Figure({ label, value }: { label: string; value: string | number }) {
   return (
@@ -116,7 +82,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
         </dl>
       </CardContent>
       <CardContent>
-        <DownloadButton number={memo.number} />
+        <MemoExport memo={memo} rulings={rulings} />
       </CardContent>
     </Card>
     </aside>

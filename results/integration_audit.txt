@@ -1,0 +1,33 @@
+LinkMap integration audit, 3 Dec 2026 (Relate v1.5.0, macOS, local checks; no spend, no push, no deploy)
+
+check | result
+vercel.json | valid; rewrite /screen/:number, .gz Content-Type application/gzip, wasm application/wasm, immutable /assets. Live: shard 200 application/gzip with no content-encoding; relate_bg.wasm 200 application/wasm.
+web build | npm run build passes (vite, 1.3 s); tsc -b clean. No ESLint config exists in web/ (eslint was not run; none is a project tool).
+scripts/verify_all.sh | passed 14, failed 1 on first run: what_if_check, ModuleNotFoundError relate. Cause: system python 3.9 lacks the driver (pip install relate-db). With a 3.11 venv holding relate-db, what_if_check.py reports 8 of 8 agree, clean rollback. Not a code defect.
+store | sha256 matches results/store_info.json (4ecc7b768957394f...); counts, ofac50, cypher_gate, ownership_rings, independent_walk (0 disagreements), badge_check, interaction_check all PASS.
+relate run linkmap | results/extension_counts.txt has 0 MISMATCH lines (all keys match, 8 earlier mismatches are gone). Not re-run: 56 min build. planning/STATUS.md still says MISMATCH, stale.
+MCP | relate serve --mcp stdio --database linkmap.rl --read-only --safe: initialize and tools/list answer (relate-mcp 1.5.0, read_cypher present).
+Neo4j Bolt scripts | not re-run (need Docker and a Neo4j instance); latest recorded output results/bolt_check.txt and results/neo4j_roundtrip.txt.
+shard build | scripts/build_shards.py not re-run (81 MB output); live shard headers and 200/200 parity recorded in results/web_store_parity.txt.
+clean clone | git clone of the local repo to /tmp, ./setup.sh: companies in store 1011235, memo for 00186222 prints. Clone includes linkmap.rl with the matching hash. results/fresh_clone.txt is stale (shows 1011214 companies, old store).
+CLI vs browser parity | web_store_parity / web_api_parity not re-run here; verify_all --full runs them.
+links | web/scripts/link_check.mjs: 59 of 59 linked repo paths and routes exist. GitHub links 404 externally until the repo is public.
+secrets | grep of tracked files for ghp_, github_pat_, sk-, AKIA, xox, private keys, password=, token assignments: none. .env.local is untracked and ignored (.env*). 
+exclude | .git/info/exclude still lists planning/, submission/, AGENTS.md; none of them is tracked.
+
+Cleanliness findings
+- Unused components CopyButton.tsx, FeatureIcon.tsx (knip, no importers): removed.
+- Unused dependency cn (knip, depcheck, no imports): removed.
+- web/tsconfig.tsbuildinfo was tracked (build artifact): untracked and gitignored.
+- depcheck flags @relate/relate-wasm (used by scripts/sync-engine.mjs and postinstall), shadcn, tw-animate-css, tailwindcss, fontsource (CSS imports): false positives, keep.
+- esbuild is imported by web/scripts/portfolio_memory_check.mjs but not declared (arrives transitively through vite): risky to leave, add as devDependency when others' package.json edits are merged.
+- axe-core, playwright dev dependencies: used only by dynamically loaded scripts; keep.
+- knip lists 66 unused exports, nearly all shadcn ui/ primitives: leave.
+- No console.log or debugger in web/src; no comment lines found in web/src outside components/ui or in scripts/*.py.
+- 44 web scripts and 50 python scripts: README/REPRODUCE/docs cover the verify_all set; others (readme_shots, og_image, route_shots, ui_audit, eval_*, handcheck_*) are not in REPRODUCE.md.
+
+Remaining risks
+- Python driver prerequisite is easy to miss: REPRODUCE says to set PYTHON, verify_all fails without it. Consider making verify_all skip with a message.
+- Stale statements: STATUS.md extension MISMATCH, results/fresh_clone.txt count.
+- linkmap.rl is 88 MB in git, in history twice (known; rewrite due by 9 Dec).
+- Uncommitted UI work from other agents is present in the tree; not touched.

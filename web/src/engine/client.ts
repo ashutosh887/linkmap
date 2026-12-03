@@ -45,6 +45,18 @@ export const pullCompany = (number: string) => call<PullStats>({ op: 'open', num
 export const run = <Row>(statement: string, params?: Record<string, unknown>) =>
   call<Envelope<Row>>({ op: 'run', statement, params });
 
+export interface WhatIfRun {
+  before: unknown;
+  after: unknown;
+  created: number;
+  insideNodes: number;
+  leftNodes: number;
+  restored: boolean;
+}
+
+export const runWhatIf = (ofacStatement: string, number: string, ownerId: string) =>
+  call<WhatIfRun>({ op: 'whatif', ofacStatement, number, ownerId });
+
 export interface ConsoleResult {
   rows: Record<string, unknown>[];
   total: number;

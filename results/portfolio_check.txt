@@ -1,11 +1,11 @@
-date: 2026-12-03T05:11:11.751Z
+date: 2026-12-03T06:58:07.834Z
 seed: 887 (mulberry32); 7 from examples.json, 64 from sanctions_verdicts.tsv, 30 random (deduped union 70)
 companies screened: 100 of 100
 verdicts equal: 100 of 100
 mismatches: none
 page error: none
-total wall time: 2.4 s
-median per-company ms: 21.3
+total wall time: 1.7 s
+median per-company ms: 17.5
 shard fetches: 78
 numbers:
 07387595

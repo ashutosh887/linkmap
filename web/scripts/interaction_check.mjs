@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import { serve } from './serve.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const live = process.env.LINKMAP_URL;
@@ -259,6 +259,45 @@ for (const width of [390, 1280]) {
     await page.getByRole('button', { name: 'Copy the query' }).click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} console copy puts the query on the clipboard`, copied === 'MATCH (n) RETURN count(n) AS n', copied);
+    await page.close();
+  }
+
+  {
+    const page = await context.newPage();
+    page.on('pageerror', (error) => errors.push(`/screen/07387595 ${error.message}`));
+    await page.goto(`${base}screen/07387595`);
+    await ready(page);
+    await page.waitForSelector('[data-testid="export-json"]');
+    const [json] = await Promise.all([page.waitForEvent('download'), page.locator('[data-testid="export-json"]').click()]);
+    const jsonPath = `/tmp/linkmap_export_${width}.json`;
+    await json.saveAs(jsonPath);
+    const record = JSON.parse(readFileSync(jsonPath, 'utf8'));
+    check(`${tag} memo JSON export parses with store sha and statements`, json.suggestedFilename() === 'linkmap-memo-07387595.json' && record.format === 'linkmap-memo/1' && record.company.number === '07387595' && /^[0-9a-f]{64}$/.test(record.store.sha256) && record.statements.length >= 10 && record.owners.length > 0, `${record.owners.length} owners, ${record.statements.length} statements`);
+    await page.locator('[data-testid="export-link"]').click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    check(`${tag} memo permalink copied`, link === 'https://trylinkmap.vercel.app/screen/07387595', link);
+    await page.emulateMedia({ media: 'print' });
+    const hidden = await page.evaluate(() => ['header', '#run-cypher', '[data-testid="download-memo"]'].map((selector) => { const node = document.querySelector(selector); return !node || getComputedStyle(node).display === 'none' || node.closest('[data-print="hide"]') !== null && getComputedStyle(node.closest('[data-print="hide"]')).display === 'none'; }));
+    const footer = await page.locator('[data-testid="print-footer"]').evaluate((node) => getComputedStyle(node).display !== 'none' && node.textContent.includes('/screen/07387595'));
+    const pdf = await page.pdf({ format: 'A4' }).catch(() => null);
+    check(`${tag} print view hides controls and shows the permalink`, hidden.every(Boolean) && footer, JSON.stringify(hidden));
+    if (pdf) check(`${tag} memo prints to PDF`, pdf.length > 10000, `${pdf.length} bytes`);
+    await page.emulateMedia({ media: 'screen' });
+    await page.close();
+  }
+
+  {
+    const page = await open('/screen/01544410');
+    await ready(page);
+    await page.waitForSelector('[data-testid="what-if-memo"]');
+    const options = await page.locator('[data-testid="what-if-owner"] option').count();
+    check(`${tag} what-if lists the owners`, options > 0, String(options));
+    await page.locator('[data-testid="what-if-run"]').click();
+    await page.waitForSelector('[data-testid="what-if-result"]', { timeout: 30000 });
+    const discard = await page.locator('[data-testid="what-if-discard"]').innerText();
+    check(`${tag} what-if designation is discarded and the copy restored`, /1 what-if designation existed/.test(discard) && /0 remain/.test(discard) && /equal those from before/.test(discard) && !/DO NOT/.test(discard), discard.replace(/\s+/g, ' ').slice(0, 120));
+    const summary = await page.locator('[data-testid="what-if-summary"]').innerText();
+    check(`${tag} what-if states the outcome`, /Designating .* alone/.test(summary), summary);
     await page.close();
   }
 

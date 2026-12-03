@@ -13,3 +13,4 @@ web/public/shards/
 web/public/names/
 *.auth-token
 scripts/bolt/node_modules/
+web/tsconfig.tsbuildinfo

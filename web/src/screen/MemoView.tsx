@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Memo } from '@/engine/types';
 import { BadgeSection } from './BadgeSection';
 import { OneAwaySection } from './OneAwaySection';
+import { WhatIfSection } from './WhatIfSection';
 import { ControlsSection, DesignationSection, FlagsSection, NothingFoundSection } from './DetailSections';
 import { CypherSection } from './CypherSection';
 import { ConsoleSection } from './ConsoleSection';
@@ -32,6 +33,7 @@ export function MemoView({ memo }: { memo: Memo }) {
         {memo.loops.length ? <LoopsSection loops={memo.loops} currentNumber={memo.number} /> : null}
         <NothingFoundSection memo={memo} />
         <OneAwaySection memo={memo} />
+        <WhatIfSection memo={memo} />
         <CypherSection memo={memo} />
         <ConsoleSection number={memo.number} />
         <BadgeSection memo={memo} rulings={rulings} />

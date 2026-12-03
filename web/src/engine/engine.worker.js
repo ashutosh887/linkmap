@@ -197,6 +197,23 @@ function consoleRun({ statement, params }) {
   return { rows: rows.slice(0, CONSOLE_ROW_CAP), total: rows.length, capped: rows.length > CONSOLE_ROW_CAP, elapsedMs: envelope.elapsed_ms ?? performance.now() - started };
 }
 
+const WHAT_IF_DESIGNATE = "MATCH (p) WHERE coalesce(p.key, p.number) = $id CREATE (p)-[:LISTED_AS {exact_id: true, whatif: true}]->(:Sanctioned {sdn_id: 'what-if', name: 'WHAT-IF DESIGNATION', whatif: true})";
+const WHAT_IF_COUNT = 'MATCH (s:Sanctioned {whatif: true}) RETURN count(s) AS n';
+const WHAT_IF_DISCARD = 'MATCH (s:Sanctioned {whatif: true}) DETACH DELETE s';
+
+function whatIf({ ofacStatement, number, ownerId }) {
+  const screen = () => execute(ofacStatement, { number }).rows[0] ?? null;
+  const before = screen();
+  const countsBefore = JSON.stringify(counts());
+  const created = execute(WHAT_IF_DESIGNATE, { id: ownerId }).stats.nodes_created;
+  const insideNodes = execute(WHAT_IF_COUNT).rows[0].n;
+  const after = screen();
+  execute(WHAT_IF_DISCARD);
+  const leftNodes = execute(WHAT_IF_COUNT).rows[0].n;
+  const restored = JSON.stringify(screen()) === JSON.stringify(before) && JSON.stringify(counts()) === countsBefore;
+  return { before, after, created, insideNodes, leftNodes, restored };
+}
+
 self.onmessage = async (event) => {
   const message = event.data;
   try {
@@ -208,6 +225,8 @@ self.onmessage = async (event) => {
       send({ id: message.id, result: await openCompany(message) });
     } else if (message.op === 'console') {
       send({ id: message.id, result: consoleRun(message) });
+    } else if (message.op === 'whatif') {
+      send({ id: message.id, result: whatIf(message) });
     } else if (message.op === 'run') {
       const envelope = execute(message.statement, message.params);
       send({ id: message.id, result: envelope, wasmMemoryBytes: wasmMemory.buffer.byteLength });

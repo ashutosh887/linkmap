@@ -1,0 +1,11 @@
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  header, footer, nav, [data-print="hide"], [aria-label="Search"], [data-testid="console"], #run-cypher, #what-if-memo, #badge, [data-testid="tour"] { display: none !important; }
+  [data-testid="memo"] { display: block !important; }
+  [data-testid="memo"] > * { position: static !important; max-height: none !important; overflow: visible !important; }
+  section { break-inside: avoid-page; }
+  a { color: inherit !important; text-decoration: none !important; }
+  [data-print="only"] { display: block !important; }
+}
+[data-print="only"] { display: none; }

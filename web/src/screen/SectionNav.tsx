@@ -11,6 +11,7 @@ const SECTIONS = [
   { id: 'loops', label: 'Loops' },
   { id: 'checked', label: 'Checked, nothing found' },
   { id: 'one-away', label: 'One designation away' },
+  { id: 'what-if-memo', label: 'What if' },
   { id: 'cypher', label: 'Cypher' },
   { id: 'run-cypher', label: 'Cypher console' },
   { id: 'badge', label: 'Embed' },

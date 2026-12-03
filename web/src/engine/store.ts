@@ -20,6 +20,8 @@ export interface Diagnostics {
   lastMemoMs?: number;
   lastMemoQueryMs?: number;
   lastMarkdown?: string;
+  lastWhatIf?: unknown;
+  lastJson?: string;
   lastError?: string;
   lastPulled?: PullStats;
   firstMemoMs?: number;
