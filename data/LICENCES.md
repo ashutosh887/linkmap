@@ -2,7 +2,7 @@
 ## OFAC Specially Designated Nationals (SDN) list
 
 US Treasury OFAC SDN data is a US government work in the public domain.
-Source: https://sanctionslistservice.ofac.treas.gov/ (sdn.csv, alt.csv exports).
+Source: https://sanctionslistservice.ofac.treas.gov/ (sdn.csv, alt.csv exports; add.csv, the address file, for the list countries in the global store).
 
 ## Companies House BasicCompanyData
 
@@ -44,6 +44,7 @@ Terms: the UN website terms of use (https://www.un.org/en/about-us/terms-of-use)
 
 Source: https://goldencopy.gleif.org/ (publish date 2026-12-02 16:00 UTC; file URLs in `results/gleif_layer_counts.txt`).
 Licence: CC0 1.0. GLEIF's open data page (https://www.gleif.org/en/about/open-data) says "The data on GLEIF's website is provided under a Creative Commons (CC0) license."
+The global store `linkmap-global.rl` (docs/GLOBAL.md) uses the full Level 1 file, the Level 2 relationship file and the Level 2 reporting exceptions file of the same publish date (URLs in `results/global_build.txt`). Name search on `/entity` calls the public GLEIF API (https://api.gleif.org), same licence.
 
 ## Open Ownership BODS bulk data (evaluated, not used)
 

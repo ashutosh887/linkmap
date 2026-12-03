@@ -11,6 +11,7 @@ const HowItWorks = lazyRoute(() => import('@/pages/HowItWorks'));
 const Results = lazyRoute(() => import('@/pages/Results'));
 const Portfolio = lazyRoute(() => import('@/pages/Portfolio'));
 const WhatIf = lazyRoute(() => import('@/pages/WhatIf'));
+const Entity = lazyRoute(() => import('@/global/EntityPage'));
 
 const withSuspense = (node: React.ReactNode) => <Suspense fallback={<div className="min-h-[150vh]" />}>{node}</Suspense>;
 
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: 'what-if', element: withSuspense(<WhatIf />) },
       { path: 'how-it-works', element: withSuspense(<HowItWorks />) },
       { path: 'results', element: withSuspense(<Results />) },
+      { path: 'entity/:lei?', element: withSuspense(<Entity />) },
       { path: '*', element: <NotFound /> },
     ],
   },

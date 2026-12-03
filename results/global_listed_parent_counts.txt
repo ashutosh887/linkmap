@@ -1,0 +1,152 @@
+LEI entities with a listed parent anywhere in their GLEIF consolidation chain (MATCH strength listing, up to 12 hops)
+store: linkmap-global.rl sha256 51cf18f834d05e7981b89cdb7c26647f74ab9ade098066b4e092d9dae6b30784
+statement: queries/global_listed_parent_counts.cypher
+script: scripts/global_counts.py
+entities with a listed parent: 101 (outside GB: 100)
+by regime of the listed parent: EU 9, OFAC 92, UK 17
+distinct listed parents: 39
+query ms: 44
+
+listed parents by number of consolidated entities below them:
+    17	549300LCJ1UJXHYBWI24	Публичное акционерное общество "Нефтяная компания "ЛУКОЙЛ"	RU
+    14	253400V1H6ART1UQ0N98	Банк ВТБ (публичное акционерное общество)	RU
+    9	213800JSZ2UUK4QQK694	Публичное акционерное общество "Акционерная финансовая корпорация "Система"	RU
+    8	5493009YJ817TFZ7IY48	Swiru Holding AG	CH
+    6	253400WSS48YWMBUA688	"Газпромбанк" (Акционерное общество)	RU
+    4	213800OKDPTV6K4ONO53	Публичное акционерное общество "Северсталь"	RU
+    3	2534000R9X3PNNE57C55	"МОСКОВСКИЙ КРЕДИТНЫЙ БАНК" (публичное акционерное общество)	RU
+    3	253400BBBP7990NS0M56	Публичное акционерное общество "Совкомбанк"	RU
+    2	549300FUXVT7TF6ZKV71	Публичное акционерное общество "Полюс"	RU
+    2	253400QWEQNERA6RJS29	АКЦИОНЕРНОЕ ОБЩЕСТВО "АЛЬФА-БАНК"	RU
+    2	2534006SR63SEUSS8172	Акционерное общество "БМ-Банк"	RU
+    2	253400M5M1222KPNWE87	Публичное акционерное общество "Московская Биржа ММВБ-РТС"	RU
+    2	2534000KL0PLD6KG7T76	Акционерное общество "ТБанк"	RU
+    2	253400H5ZKVZTW6E7Q13	Публичное акционерное общество "ПИК-специализированный застройщик"	RU
+    2	335800EQ8YXHIA6YMS18	NAYARA ENERGY LIMITED	IN
+    2	3358008I6IEH1VUCXE19	SBL ENERGY LIMITED	IN
+    1	25340021X4U05MWVZ818	Акционерное общество "Экспобанк"	RU
+    1	253400GMWZ0DBU6G0E87	Страховое публичное акционерное общество "Ингосстрах"	RU
+    1	253400D38E021531V531	Публичное Акционерное Общество Банк "АЛЕКСАНДРОВСКИЙ"	RU
+    1	253400YGMAHH3EQH3G74	Акционерный коммерческий банк "Абсолют Банк" (публичное акционерное общество)	RU
+    1	253400397QM0B6AM0H48	АКЦИОНЕРНОЕ ОБЩЕСТВО АКЦИОНЕРНЫЙ КОММЕРЧЕСКИЙ БАНК "МЕЖДУНАРОДНЫЙ ФИНАНСОВЫЙ КЛУБ"	RU
+    1	253400D6K5L2K3M4R485	Публичное акционерное общество "МЕТКОМБАНК"	RU
+    1	253400WD8ULWSUGGXP64	Акционерное общество Банк Синара	RU
+    1	253400MF70R9W1E92E58	ББР Банк (акционерное общество)	RU
+    1	253400T8G8SXRUHTL526	Публичное акционерное общество "СПБ Биржа"	RU
+    1	549300F4ZEG3A9JDGZ08	Акционерное общество "Банк Русский Стандарт"	RU
+    1	253400WH5R8TKL5W8F77	Общество с ограниченной ответственностью "Страховая Компания "Согласие"	RU
+    1	253400XSJ4C01YMCXG44	Публичное акционерное общество "Магнитогорский металлургический комбинат"	RU
+    1	253400MSLG0NS4C3NB96	публичное акционерное общество "Аэрофлот - российские авиалинии"	RU
+    1	253400HYBTF10T9XBR98	Публичное акционерное общество "БАНК УРАЛСИБ"	RU
+    1	253400L5RQK7PU6R7J04	Акционерное общество "Страховое общество газовой промышленности"	RU
+    1	52990049IEUGB01L0409	Banco de Desarrollo Economico y Social de Venezuela	VE
+    1	655600I0RTPZ3DFASH49	河北鑫海化工集团有限公司	CN
+    1	25340083YB9G660A0A28	Акционерное общество "Авиакомпания "Сибирь"	RU
+    1	3003007ICOW2G5EQSD16	昆仑控股有限公司	VG
+    1	253400CH24ZBBZMFSM69	Публичное акционерное общество "СИБУР Холдинг"	RU
+    1	635400FDT7BRRHTMEC11	GTLK EUROPE DESIGNATED ACTIVITY COMPANY	IE
+    1	253400KXA9P2AN72P004	Публичное акционерное общество "Газпром нефть"	RU
+    1	789000LV7F75LALJ3F52	GOLDEN GLOBAL YATIRIM BANKASI ANONİM ŞİRKETİ	TR
+
+entities (lei, name, country, regimes, listed parents):
+    213800DHNUILNIQRED05	Общество с ограниченной ответственностью "Полюс Сервис"	RU	EU,OFAC,UK	549300FUXVT7TF6ZKV71
+    213800FXBZXOXNXKWP95	LUKOIL SECURITIES LIMITED	CY	OFAC	549300LCJ1UJXHYBWI24
+    213800WHCGP3NLXKU688	ALFA-BANK JSC SB	KZ	OFAC	253400QWEQNERA6RJS29
+    25340008GF2H0T8HKN44	"СДМ-Банк" (публичное акционерное общество)	RU	EU,OFAC	25340021X4U05MWVZ818
+    2534001V6UL0XTK2JV78	Акционерное общество ВТБ Регистратор	RU	OFAC	253400V1H6ART1UQ0N98
+    2534002HVGKDWQSAYB53	Общество с ограниченной ответственностью "Управляющая компания "ОТКРЫТИЕ"	RU	OFAC	2534006SR63SEUSS8172;253400V1H6ART1UQ0N98
+    2534004JKXBEM0T4LW33	Акционерное общество "Система Финанс"	RU	OFAC	213800JSZ2UUK4QQK694
+    2534005803A5MMD61T78	Публичное акционерное общество "МТС-Банк"	RU	OFAC	213800JSZ2UUK4QQK694
+    2534005A0H3F1ETBW010	Акционерное общество Управляющая компания "Ингосстрах - Инвестиции"	RU	OFAC,UK	253400GMWZ0DBU6G0E87
+    2534006DBBQA1N1RKW10	Акционерное общество "Управляющая компания "МКБ Инвестиции"	RU	OFAC,UK	2534000R9X3PNNE57C55
+    2534006PW83DFZHA8W75	Общество с ограниченной ответственностью "УК "А-Капитал"	RU	OFAC	253400D38E021531V531
+    2534006SR63SEUSS8172	Акционерное общество "БМ-Банк"	RU	OFAC	253400V1H6ART1UQ0N98
+    25340077S9WKUJJ9YT95	"VTB Bank (Armenia)" Closed Joint-Stock Company	AM	OFAC	253400V1H6ART1UQ0N98
+    2534007UK6G30KDX1A47	Небанковская кредитная организация-центральный контрагент "Национальный Клиринговый Центр" (Акционерное общество)	RU	OFAC	253400M5M1222KPNWE87
+    25340083BKK3QVY4X088	Публичное акционерное общество "Балтийский Инвестиционный Банк"	RU	OFAC	253400YGMAHH3EQH3G74
+    2534008CRS9Q4TCJ0Q32	Общество с ограниченной ответственностью "ЛУКОЙЛ-Резервнефтепродукт-Трейдинг"	RU	OFAC	549300LCJ1UJXHYBWI24
+    2534008FX8EXH1FMJA74	Публичное акционерное общество "Мобильные ТелеСистемы"	RU	OFAC	213800JSZ2UUK4QQK694
+    2534009M60TLJ672C190	Общество с ограниченной ответственностью "Альфа-Форекс"	RU	OFAC	253400QWEQNERA6RJS29
+    253400A0TJAPQ45B2A12	Таврический Банк (акционерное общество)	RU	OFAC	253400397QM0B6AM0H48
+    253400BH3NDYBUVHJ650	Акционерное общество "Акционерно-коммерческий банк реконструкции и развития "Экономбанк"	RU	EU,OFAC	253400D6K5L2K3M4R485
+    253400CW8F4L53HWU734	Общество с ограниченной ответственностью "Бланк банк"	RU	OFAC,UK	2534000R9X3PNNE57C55
+    253400D41E6VN0NCHW49	Калужский газовый и энергетический акционерный банк "Газэнергобанк" (акционерное общество)	RU	EU,OFAC	253400WD8ULWSUGGXP64
+    253400D9ZMLFR8FLTB43	Общество с ограниченной ответственностью "МКБ Инвестиции"	RU	OFAC,UK	2534000R9X3PNNE57C55
+    253400DDXRL535CQ5T91	Общество с ограниченной ответственностью "ББР БРОКЕР"	RU	OFAC,UK	253400MF70R9W1E92E58
+    253400EUN0KCWPUCE909	Акционерное общество "Полюс Красноярск"	RU	EU,OFAC,UK	549300FUXVT7TF6ZKV71
+    253400GU1G2W8L6L3885	Общество с ограниченной ответственностью "Совкомбанк Управление Активами"	RU	UK	253400BBBP7990NS0M56
+    253400HT8W559RHRJD67	Общество с ограниченной ответственностью "РУСФИНАНС"	RU	OFAC	2534000KL0PLD6KG7T76
+    253400KG97JQ0E3WRA08	Акционерное общество "Восход"	RU	OFAC,UK	253400T8G8SXRUHTL526
+    253400LCNHKL0ZF8ZC14	Акционерное общество УК "Доверительная"	RU	OFAC	213800JSZ2UUK4QQK694
+    253400LSNPK7L5DBP047	Общество с ограниченной ответственностью "Капитал Лайф Страхование Жизни"	RU	UK	253400BBBP7990NS0M56
+    253400M18U5TB02TW421	Небанковская кредитная организация акционерное общество "Национальный расчетный депозитарий"	RU	OFAC	253400M5M1222KPNWE87
+    253400M8F9ZXY9CN3U71	Общество с ограниченной ответственностью "Система Телеком Активы"	RU	OFAC	213800JSZ2UUK4QQK694
+    253400MD780G2CR8BM30	Акционерное общество "ААА Управление Капиталом"	RU	OFAC	253400WSS48YWMBUA688
+    253400N4L3NZNN7L9P55	UNIVERSAL TELECOM MANAGEMENT	KY	OFAC	253400WSS48YWMBUA688
+    253400NUHHU2RJ8KWS36	Общество с ограниченной ответственностью "Бизнес-Финанс"	RU	OFAC	253400V1H6ART1UQ0N98
+    253400Q0L716KBG35857	Общество с ограниченной ответственностью "Т-Капитал"	RU	OFAC	2534000KL0PLD6KG7T76
+    253400QBWHEHQXUR4075	Акционерное общество "Русский Стандарт Страхование"	RU	EU,OFAC	549300F4ZEG3A9JDGZ08
+    253400QD4JHES5PGDR15	Dega Retail Holding Limited	VG	OFAC	213800JSZ2UUK4QQK694
+    253400QJ9FJ1W4HEEX74	Общество с ограниченной ответственностью Страховая компания "Росгосстрах Жизнь"	RU	OFAC	2534006SR63SEUSS8172;253400V1H6ART1UQ0N98
+    253400QNUPKPRDBSAQ31	Акционерное общество ВТБ Специализированный депозитарий	RU	OFAC	253400V1H6ART1UQ0N98
+    253400RQYN91FHYPRS96	"Кредит Урал Банк" (Акционерное общество)	RU	OFAC	253400WSS48YWMBUA688
+    253400RS38YNDS6TDV17	Общество с ограниченной ответственностью Микрофинансовая компания "Совком Экспресс"	RU	UK	253400BBBP7990NS0M56
+    253400SM3K2UVML7Q296	Общество с ограниченной ответственностью Страховая компания "Согласие-Вита"	RU	UK	253400WH5R8TKL5W8F77
+    253400T0B3YA0V01TL29	Общество с ограниченной ответственностью Инвестиционная компания "ММК-Финанс"	RU	OFAC	253400XSJ4C01YMCXG44
+    253400T2X9M9A6G9AG23	акционерное общество "Авиакомпания "Россия"	RU	UK	253400MSLG0NS4C3NB96
+    253400TBQW7TGPBCP709	Общество с ограниченной ответственностью микрокредитная компания "УРАЛСИБ Финанс"	RU	EU,OFAC	253400HYBTF10T9XBR98
+    253400VTGJ9JHQEU6C68	Общество с ограниченной ответственностью "ПИК-ИНВЕСТПРОЕКТ"	RU	OFAC	253400H5ZKVZTW6E7Q13
+    253400WTRHJ2U1RCRA02	Акционерное общество "Газпром-Медиа Холдинг"	RU	OFAC	253400WSS48YWMBUA688
+    253400X2ZRVGHHY19K18	Общество с ограниченной ответственностью "ГПБ Капитал"	RU	OFAC	253400WSS48YWMBUA688
+    253400XCAZ2TTJWW5N57	Акционерное общество "Специализированный застройщик "Первая Ипотечная Компания - Регион"	RU	OFAC	253400H5ZKVZTW6E7Q13
+    253400YCVQ7DZPFUWH47	Общество с ограниченной ответственностью "Бастион"	RU	OFAC	213800JSZ2UUK4QQK694
+    253400YDU6F3939GZB77	Общество с ограниченной ответственностью "Страховая Компания СОГАЗ-ЖИЗНЬ"	RU	OFAC	253400L5RQK7PU6R7J04
+    2549002AK79F82L58C28	NAYARA ENERGY SINGAPORE PTE. LIMITED	SG	EU,UK	335800EQ8YXHIA6YMS18
+    2549003685D6HQ8O0J73	S B L OVERSEAS TRADING L.L.C	AE	OFAC	3358008I6IEH1VUCXE19
+    2549003TD6LLFXE2E197	VTB Capital Russia & CIS Fixed Income Fund Ltd.	KY	OFAC	253400V1H6ART1UQ0N98
+    2549005D4COOXVIAJQ13	TSP FINANCE COMPANY LTD	CY	OFAC	549300LCJ1UJXHYBWI24
+    25490071D47DFCHOZ745	VTB Capital Russia & CIS Equity Fund Ltd.	KY	OFAC	253400V1H6ART1UQ0N98
+    254900BMQPJ6UW1W1A04	Integracion Afap S.A.	UY	OFAC	52990049IEUGB01L0409
+    254900CSJGVBZ6CA9D24	Xing Ao Energy Pte. Ltd.	SG	OFAC	655600I0RTPZ3DFASH49
+    254900F23AOTVJF93825	Banco VTB Africa S.A.	AO	OFAC	253400V1H6ART1UQ0N98
+    254900JHWE3G4G31ZK94	Дочерняя организация Акционерное общество Банк ВТБ (Казахстан)	KZ	OFAC	253400V1H6ART1UQ0N98
+    254900LNPJ6HZDLTSJ15	VTBC Asset Management International Limited	GG	OFAC	253400V1H6ART1UQ0N98
+    254900O7XOB7N7LENG84	س بي ال انترناشيونال تريدينغ ش.م.ح	AE	OFAC	3358008I6IEH1VUCXE19
+    254900P5XY54ZJDE3T56	S7 INVESTMENT COMPANY LIMITED	CY	UK	25340083YB9G660A0A28
+    254900XHIMTHLHK4JK65	VTB Leasing (Europe) Limited	CY	OFAC	253400V1H6ART1UQ0N98
+    254900YJTZ2JT3ZSZS32	SISTEMA ASIA FUND PTE. LTD.	SG	OFAC	213800JSZ2UUK4QQK694
+    259400K9K1EPHLZ2NJ95	SIA "Severstal Distribution"	LV	OFAC	213800OKDPTV6K4ONO53
+    3003000Y7LFC88NJZ037	中和石油有限公司	HK	OFAC	3003007ICOW2G5EQSD16
+    335800UNJHHGXQ2V9T50	COVIVA ENERGY TERMINALS LIMITED	IN	EU,UK	335800EQ8YXHIA6YMS18
+    52990002BY85ORK97W78	GPB (Schweiz) AG	CH	OFAC	253400WSS48YWMBUA688
+    5299007PQV6X4DPL9Y20	LUKOIL INTERNATIONAL GmbH	AT	OFAC	549300LCJ1UJXHYBWI24
+    5493000HYVYGGJD6WD50	Watertight International Inc.	VG	OFAC	5493009YJ817TFZ7IY48
+    5493002RY8NSFA60MF48	VH ANTIBES SAS	FR	OFAC	5493009YJ817TFZ7IY48
+    5493003KSUYWWEQY2S35	SERVICE IMMOBILIER ET GESTION SAS	FR	OFAC	5493009YJ817TFZ7IY48
+    5493005HEI4KQBOLWW87	Cambay Services Limited	VG	OFAC	213800OKDPTV6K4ONO53
+    5493007XYP6TMCO8L243	إل إم إي تريدينغ م.د.م.س	AE	OFAC	549300LCJ1UJXHYBWI24
+    5493008CGNE47EJ89474	EIGER SHIPPING SA	CH	OFAC	549300LCJ1UJXHYBWI24
+    5493009Q8TVWEGQE5H68	ABIGROVE LIMITED	CY	OFAC	213800OKDPTV6K4ONO53
+    549300A111N4Z3HU2S06	SGI Investment Group Ltd.	VG	OFAC	5493009YJ817TFZ7IY48
+    549300A5FRPFRLEC5B51	LUKOIL ASIA PACIFIC PTE LTD	SG	OFAC	549300LCJ1UJXHYBWI24
+    549300JPG0LATOO6U958	IFI Estates S.A.	LU	OFAC	5493009YJ817TFZ7IY48
+    549300NGFIWUC9NJRJ44	STEPPE TRADING SA	CH	OFAC	213800JSZ2UUK4QQK694
+    549300TI4Z3BV40ZZS46	Rayblue International Corp.	VG	OFAC	5493009YJ817TFZ7IY48
+    549300UOZWP600U87905	VH Estates S.A.	LU	OFAC	5493009YJ817TFZ7IY48
+    549300W88RLKPUPT5X89	MELSONDA HOLDINGS LIMITED	CY	OFAC	213800OKDPTV6K4ONO53
+    549300X9D1GFNNYNLM74	Burlington Properties S.A.	LU	OFAC	5493009YJ817TFZ7IY48
+    635400EHVYJXNYBPWI41	SIBUR SECURITIES DESIGNATED ACTIVITY COMPANY	IE	UK	253400CH24ZBBZMFSM69
+    635400I6H6CSZ39WIN49	GTLK Europe Capital Designated Activity Company	IE	OFAC	635400FDT7BRRHTMEC11
+    72450024EGZK2K8NAG02	LUKOIL Finance B.V.	NL	OFAC	549300LCJ1UJXHYBWI24
+    724500IVNQ6LF8OFIO42	LUKOIL Securities B.V.	NL	OFAC	549300LCJ1UJXHYBWI24
+    724500LG1GUKJ5TOIW61	LUKOIL International Finance B.V.	NL	OFAC	549300LCJ1UJXHYBWI24
+    724500UTYUSS56QEBB66	LUKOIL International Upstream Holding B.V.	NL	OFAC	549300LCJ1UJXHYBWI24
+    724500W9R73O6ROR3K41	LUKOIL Netherlands B.V.	NL	OFAC	549300LCJ1UJXHYBWI24
+    74780080B3J1A5AOWK36	DRUŠTVO ZA ISTRAŽIVANJE, PROIZVODNJU, PRERADU, DISTRIBUCIJU I PROMET NAFTE I NAFTNIH DERIVATA I ISTRAŽIVANJE I PROIZVODNJU PRIRODNOG GASA NAFTNA INDUSTRIJA SRBIJE A.D. NOVI SAD	RS	OFAC	253400KXA9P2AN72P004
+    74OG4PIVJ3TT4O5NSN12	VTB CAPITAL PLC	GB	OFAC	253400V1H6ART1UQ0N98
+    7872006AZAFVTVIQ3G32	PETROTEL-LUKOIL SA	RO	OFAC	549300LCJ1UJXHYBWI24
+    789000J1YGZ3PLCXMQ38	GOLDEN GLOBAL PORTFÖY YÖNETİMİ ANONİM ŞİRKETİ	TR	OFAC	789000LV7F75LALJ3F52
+    8945000DJDGSDZ0FHT68	LUKOIL INVESTMENTS CYPRUS LTD	CY	OFAC	549300LCJ1UJXHYBWI24
+    9845007AC47F8H858B51	AC MANAGEMENT COMPANY LIMITED	CY	OFAC	549300LCJ1UJXHYBWI24
+    K80PJMCDA9MAE5C8IO91	LITASCO SA	CH	OFAC	549300LCJ1UJXHYBWI24
+    OFN0ZNNV5C429N1M2228	LUKOIL PAN AMERICAS, LLC	US	OFAC	549300LCJ1UJXHYBWI24

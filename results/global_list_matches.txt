@@ -1,0 +1,27 @@
+List edges written to the global store (Entity)-[:LISTED_AS|UK_LISTED_AS|EU_LISTED_AS]->(list entry)
+Guards, as in the UK pipeline: exact normalised name only (build_sanctions.normalise), entity list entries only; strong needs
+  one list entry for the name, a primary name (not alias only), 2 or more tokens and no country conflict,
+  plus one global guard: exactly one LEI carries that normalised name. An LEI quoted in the list entry is an identifier match.
+  Country conflict: the list entry has address countries and the LEI legal address country is not among them.
+ofac: 854 edges, 816 LEIs, strong 309 edges on 309 LEIs
+    match_strength=lei strong=True country_conflict=False: 174
+    match_strength=name_country strong=False country_conflict=False: 94
+    match_strength=name_country strong=True country_conflict=False: 135
+    match_strength=name_only strong=False country_conflict=False: 31
+    match_strength=name_only strong=False country_conflict=True: 420
+    list entries quoting an LEI: 174 on 174 LEIs
+uk: 571 edges, 539 LEIs, strong 60 edges on 60 LEIs
+    match_strength=lei strong=True country_conflict=False: 5
+    match_strength=name_country strong=False country_conflict=False: 73
+    match_strength=name_country strong=True country_conflict=False: 50
+    match_strength=name_only strong=False country_conflict=False: 67
+    match_strength=name_only strong=False country_conflict=True: 371
+    match_strength=name_only strong=True country_conflict=False: 5
+    list entries quoting an LEI: 5 on 5 LEIs
+eu: 642 edges, 557 LEIs, strong 55 edges on 55 LEIs
+    match_strength=lei strong=True country_conflict=False: 3
+    match_strength=name_country strong=False country_conflict=False: 124
+    match_strength=name_country strong=True country_conflict=False: 52
+    match_strength=name_only strong=False country_conflict=False: 115
+    match_strength=name_only strong=False country_conflict=True: 348
+    list entries quoting an LEI: 3 on 3 LEIs

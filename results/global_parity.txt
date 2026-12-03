@@ -1,0 +1,14 @@
+Global memo parity: CLI (scripts/global_memo.py on the store) against the browser (WASM Relate on web/public/global shards)
+store: linkmap-global.rl sha256 51cf18f834d05e7981b89cdb7c26647f74ab9ade098066b4e092d9dae6b30784
+script: scripts/global_parity.py with web/scripts/global_parity.mjs
+browser base: http://127.0.0.1:60952/
+seed 20261203; fields compared: entity, parent chain, listings in the chain, ruling (every column of queries/global_*.cypher)
+random LEIs from the store: 100/100 equal
+random LEIs with a MATCH-strength listing: 20/20 equal
+page examples: 5/5 equal
+LEIs outside the screening graph (both sides report not found): 10/10 equal
+all: 135/135 equal; mismatches: 0
+browser memo wall time ms: median 10, max 107; CLI seconds total 367
+page errors: 0
+rendered ruling on the five example pages (data-verdict on /entity/:lei): 5299007PQV6X4DPL9Y20 OFAC=CONTROL INDICATED, PERCENTAGE UNKNOWN,UK=NO LISTING FOUND,EU=NO LISTING FOUND; 2549002AK79F82L58C28 OFAC=NO LISTING FOUND,UK=CONTROL INDICATED, PERCENTAGE UNKNOWN,EU=CONTROL INDICATED, PERCENTAGE UNKNOWN; 254900F23AOTVJF93825 OFAC=LISTED,UK=LEAD ONLY,EU=NO LISTING FOUND; 52990002BY85ORK97W78 OFAC=CONTROL INDICATED, PERCENTAGE UNKNOWN,UK=NO LISTING FOUND,EU=NO LISTING FOUND; 25490048BWQX1WZUAN47 OFAC=NO LISTING FOUND,UK=NO LISTING FOUND,EU=NO LISTING FOUND
+verdicts in the compared set: EU CONTROL INDICATED, PERCENTAGE UNKNOWN 1, EU LEAD ONLY 1, EU LISTED 2, EU NO LISTING FOUND 121, OFAC CONTROL INDICATED, PERCENTAGE UNKNOWN 3, OFAC LEAD ONLY 1, OFAC LISTED 17, OFAC NO LISTING FOUND 104, UK CONTROL INDICATED, PERCENTAGE UNKNOWN 1, UK LEAD ONLY 4, UK LISTED 2, UK NO LISTING FOUND 118

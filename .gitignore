@@ -14,3 +14,4 @@ web/public/names/
 *.auth-token
 scripts/bolt/node_modules/
 web/tsconfig.tsbuildinfo
+web/public/global/

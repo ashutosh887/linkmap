@@ -8,11 +8,13 @@
   },
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/screen/:number([A-Za-z0-9]{8})", "destination": "/screen/index.html" }
+    { "source": "/screen/:number([A-Za-z0-9]{8})", "destination": "/screen/index.html" },
+    { "source": "/entity/:lei([A-Za-z0-9]{20})", "destination": "/index.html" },
+    { "source": "/entity", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/(shards|names)/(.*)\\.gz",
+      "source": "/(shards|names|global/shards)/(.*)\\.gz",
       "headers": [
         { "key": "Content-Type", "value": "application/gzip" },
         { "key": "Cache-Control", "value": "public, max-age=86400" }

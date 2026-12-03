@@ -9,6 +9,7 @@ import examples from '@/data/examples.json';
 import { useEngine } from '@/engine/store';
 import { formatCount } from '@/lib/format';
 import type { Suggestions } from './useScreening';
+import { GlobalLookupHint } from '@/global/GlobalLookupHint';
 
 interface Props {
   query: string;
@@ -132,6 +133,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
       </form>
       {action}
       </div>
+      <GlobalLookupHint query={query} />
       {suggestions.kind === 'searching' ? <p role="status" className="mt-3 text-sm text-muted-foreground">Searching company names.</p> : null}
       {suggestions.kind === 'empty' ? (
         <div data-testid="suggestions" id="suggestions" aria-live="polite" className="mt-3">

@@ -1,0 +1,56 @@
+Top countries
+script: scripts/global_counts.py; inputs results/global_entities_per_country.txt and results/global_listed_parent_counts.txt
+
+Top 25 legal address countries by LEI entities (3514651 entities):
+    1. IN	416042
+    2. US	366694
+    3. IT	265057
+    4. DE	261309
+    5. GB	235331
+    6. NL	202604
+    7. ES	197010
+    8. FR	196278
+    9. SE	121969
+    10. DK	116347
+    11. CN	107309
+    12. LU	73790
+    13. BE	70359
+    14. NO	66560
+    15. FI	61238
+    16. CA	59718
+    17. AU	54089
+    18. AT	49921
+    19. KY	48468
+    20. PL	43910
+    21. IE	38916
+    22. VG	35304
+    23. CZ	33278
+    24. EE	30814
+    25. CH	28652
+
+Countries of entities with a listed parent in their chain (101 entities):
+    1. RU	47
+    2. CY	8
+    3. VG	5
+    4. NL	5
+    5. SG	4
+    6. CH	4
+    7. KY	3
+    8. AE	3
+    9. LU	3
+    10. KZ	2
+    11. FR	2
+    12. IE	2
+    13. AM	1
+    14. UY	1
+    15. AO	1
+    16. GG	1
+    17. LV	1
+    18. HK	1
+    19. IN	1
+    20. AT	1
+    21. RS	1
+    22. GB	1
+    23. RO	1
+    24. TR	1
+    25. US	1

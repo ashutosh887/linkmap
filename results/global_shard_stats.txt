@@ -1,0 +1,6 @@
+Global browser shards: LEI-sorted entities, each with its parent edges and list edges; the browser follows parents across shards
+store: linkmap-global.rl sha256 51cf18f834d05e7981b89cdb7c26647f74ab9ade098066b4e092d9dae6b30784
+script: scripts/build_global_shards.py
+entities: 186774; members per shard: 6000; shard files: 32 plus manifest
+bytes total: 9618346; largest: 336417; median: 322013
+list nodes referenced: 1157; list edges: 2067; consolidation edges: 261903

@@ -1,0 +1,14 @@
+Global entity screening store: every GLEIF LEI, its accounting-consolidation parents, and OFAC, UK and EU list matches
+Level 1: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308350/20261202-1600-gleif-goldencopy-lei2-golden-copy.csv.zip
+Level 2 relationships: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308395/20261202-1600-gleif-goldencopy-rr-golden-copy.csv.zip
+Level 2 reporting exceptions: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308440/20261202-1600-gleif-goldencopy-repex-golden-copy.csv.zip
+GLEIF Golden Copy publish date 2026-12-02 16:00 UTC, licence CC0 1.0 (https://www.gleif.org/en/about/open-data)
+Lists: OFAC SDN (sdn.csv, alt.csv, add.csv), UK Sanctions List CSV (01-Dec-2026), EU financial sanctions file (eu_fsf.xml), the same files the UK store uses
+LEI records read: 3514651
+parent relationships (IS_DIRECTLY_CONSOLIDATED_BY, IS_ULTIMATELY_CONSOLIDATED_BY, LEI to LEI): 261907; loaded 261903; endpoint not in level 1: 4
+LEIs in any parent relationship: 185428; LEIs with a list edge: 1518
+screening graph (committed store, LEIs with a parent, a child or a list edge): 186774 entities
+reporting exceptions read for 3273834 LEIs
+graph store linkmap-global.rl: 20492288 bytes, sha256 51cf18f834d05e7981b89cdb7c26647f74ab9ade098066b4e092d9dae6b30784, nodes {'EUDesignated': 6303, 'Entity': 186774, 'Sanctioned': 17717, 'UKDesignated': 5764}, relationships {'CONSOLIDATES': 261903, 'EU_LISTED_AS': 642, 'LISTED_AS': 854, 'UK_LISTED_AS': 571}
+full store data/work/linkmap-global-full.rl: 267739136 bytes, sha256 c99c3ea33d23c71ffd27f6fbb23499d0427f58ef9bf8a6177b7d47889c463bf5, nodes {'EUDesignated': 6303, 'Entity': 3514651, 'Sanctioned': 17717, 'UKDesignated': 5764}, relationships {'CONSOLIDATES': 261903, 'EU_LISTED_AS': 642, 'LISTED_AS': 854, 'UK_LISTED_AS': 571}
+seconds: 224
