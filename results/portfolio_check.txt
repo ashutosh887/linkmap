@@ -1,4 +1,4 @@
-date: 2026-12-03T11:39:55.029Z
+date: 2026-12-03T13:12:48.820Z
 seed: 887 (mulberry32); 7 from examples.json, 78 from four_regime_verdicts.tsv, 16 random (deduped union 84)
 fields compared with scripts/memo.py on linkmap.rl: ofac, ofacLo, ofacHi, ofacDirect, uk, ukDirect, eu, euLo, euHi, euDirect, listedEu, flags, loops; UN not loaded in the published store
 companies screened: 100 of 100
@@ -6,8 +6,8 @@ verdicts equal: 100 of 100
 mismatches: none
 page error: none
 csv export: 100 rows; columns number, name, found, result, ofac_verdict, ofac_lo_pct, ofac_hi_pct, ofac_listed_directly, uk_verdict, uk_designated_directly, eu_verdict, eu_lo_pct, eu_hi_pct, eu_listed_directly, flags, flag_types, loops, incomplete, memo_url; OFAC, UK and EU columns equal to memo.py: 100 of 100
-total wall time: 2.3 s
-median per-company ms: 22.3
+total wall time: 2.5 s
+median per-company ms: 25.3
 shard fetches: 72
 numbers:
 07387595

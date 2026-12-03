@@ -9,6 +9,8 @@ PASS 390: / link /screen/02873779 200
 PASS 390: / link /screen/16268871 200
 PASS 390: / link /screen/01126618 200
 PASS 390: / link /screen/02873779?tour=1 200
+PASS 390: / link /lv 200
+PASS 390: / link /entity 200
 PASS 390: / link /screen/01544410 200
 PASS 390: / link /screen/08539171 200
 PASS 390: / link /llms.txt 200
@@ -48,16 +50,6 @@ PASS 390: /screen/01544410 link /sitemap.xml 200
 PASS 390: /screen/01544410 link /store-info.json 200
 PASS 390: /screen/01544410 anchor #main has a target
 PASS 390: /screen/01544410 anchor #memo has a target
-PASS 390: /screen/01544410 anchor #ruling has a target
-PASS 390: /screen/01544410 anchor #graph has a target
-PASS 390: /screen/01544410 anchor #owners has a target
-PASS 390: /screen/01544410 anchor #designation has a target
-PASS 390: /screen/01544410 anchor #checked has a target
-PASS 390: /screen/01544410 anchor #one-away has a target
-PASS 390: /screen/01544410 anchor #what-if-memo has a target
-PASS 390: /screen/01544410 anchor #cypher has a target
-PASS 390: /screen/01544410 anchor #run-cypher has a target
-PASS 390: /screen/01544410 anchor #badge has a target
 PASS 390: /screen/01544410 external links are https 3 links
 PASS 390: /screen/01544410 every link and button has a name 0 unnamed
 PASS 390: /screen/01544410 one h1
@@ -339,7 +331,7 @@ PASS 390: what-if search with no match shows none
 PASS 390: what-if shows the verified numbers
 PASS 390: accordion expands
 PASS 390: accordion collapses
-PASS 390: search is compact above an open memo 120 px
+PASS 390: search is compact above an open memo 122 px
 PASS 390: skip link lands below the sticky header memo top 160 px, header 65 px
 PASS 390: #ruling clears the sticky header 224 px
 PASS 390: #graph clears the sticky header 224 px
@@ -353,7 +345,7 @@ PASS 390: graph text is legible 13.0 px
 PASS 390: graph owner toggles by keyboard
 PASS 390: suggestions list only screenable company numbers 01126618
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://localhost:4411/screen/01126618
+PASS 390: Enter opens the selected suggestion https://trylinkmap.vercel.app/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -361,17 +353,17 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 6.2 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 4.1 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 1.3 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.2 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
-PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
+PASS 390: console stops a slow query after 5 s 5.2 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
 PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 390: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 390: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 390: print view hides controls and shows the permalink [true,true,true]
-PASS 390: memo prints to PDF 312517 bytes
+PASS 390: memo prints to PDF 282415 bytes
 PASS 390: what-if lists the owners 1
 PASS 390: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 390: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -402,6 +394,8 @@ PASS 1280: / link /screen/02873779 200
 PASS 1280: / link /screen/16268871 200
 PASS 1280: / link /screen/01126618 200
 PASS 1280: / link /screen/02873779?tour=1 200
+PASS 1280: / link /lv 200
+PASS 1280: / link /entity 200
 PASS 1280: / link /screen/01544410 200
 PASS 1280: / link /screen/08539171 200
 PASS 1280: / link /llms.txt 200
@@ -730,7 +724,7 @@ PASS 1280: what-if search with no match shows none
 PASS 1280: what-if shows the verified numbers
 PASS 1280: accordion expands
 PASS 1280: accordion collapses
-PASS 1280: search is compact above an open memo 120 px
+PASS 1280: search is compact above an open memo 122 px
 PASS 1280: skip link lands below the sticky header memo top 160 px, header 65 px
 PASS 1280: #ruling clears the sticky header 176 px
 PASS 1280: #graph clears the sticky header 176 px
@@ -744,7 +738,7 @@ PASS 1280: graph text is legible 17.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: suggestions list only screenable company numbers 01126618
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://localhost:4411/screen/01126618
+PASS 1280: Enter opens the selected suggestion https://trylinkmap.vercel.app/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -752,17 +746,17 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 4.9 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 6.8 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 0.9 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 1.5 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
-PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
+PASS 1280: console stops a slow query after 5 s 5.3 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
 PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 1280: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 1280: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 1280: print view hides controls and shows the permalink [true,true,true]
-PASS 1280: memo prints to PDF 311822 bytes
+PASS 1280: memo prints to PDF 282448 bytes
 PASS 1280: what-if lists the owners 1
 PASS 1280: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 1280: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.

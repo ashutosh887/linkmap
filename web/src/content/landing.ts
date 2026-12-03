@@ -5,9 +5,8 @@ export const trustRow = [
   { name: 'OFAC SDN', detail: 'US Treasury list', url: 'https://sanctionslistservice.ofac.treas.gov/' },
   { name: 'UK Sanctions List', detail: 'FCDO, with designation dates', url: 'https://www.gov.uk/government/publications/the-uk-sanctions-list' },
   { name: 'EU sanctions list', detail: 'Consolidated financial sanctions', url: 'https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions' },
+  { name: 'Latvia register', detail: 'Shareholders and beneficial owners, data.gov.lv, CC0', url: 'https://data.gov.lv/dati/eng/dataset/patiesie-labuma-guveji' },
   { name: 'GLEIF', detail: 'Declared parents, CC0', url: 'https://www.gleif.org/en/lei-data/gleif-golden-copy' },
-  { name: 'Relate', detail: 'Embedded Cypher graph database', url: 'https://relatedb.ai' },
-  { name: 'Neo4j', detail: 'Browser and drivers over Bolt', url: 'https://neo4j.com' },
 ] as const;
 
 export const measuredStrip = [

@@ -47,6 +47,7 @@ export async function initEngine(): Promise<EngineStats> {
   return stats;
 }
 
+export const setDatasetPrefix = (prefix: string) => call<boolean>({ op: 'dataset', prefix });
 export const regimesLoaded = (): RegimesLoaded => loadedRegimes;
 export const findCompany = (candidates: string[]) => call<CompanyHit | null>({ op: 'find', candidates });
 export const pullCompany = (number: string) => call<PullStats>({ op: 'open', number });

@@ -26,6 +26,7 @@ export interface Diagnostics {
   lastPulled?: PullStats;
   firstMemoMs?: number;
   memoFor?: (number: string) => Promise<MemoSummary>;
+  lvMemoFor?: (number: string) => Promise<MemoSummary>;
   searchFor?: (text: string) => Promise<SearchOutcome>;
   portfolio?: PortfolioProgress;
 }
@@ -49,7 +50,7 @@ export type MemoSummary =
     controls: Omit<ControlRow, 'rel_id'>[];
   };
 
-async function memoSummary(number: string, witnessTotalEdges: number): Promise<MemoSummary> {
+export async function memoSummary(number: string, witnessTotalEdges: number): Promise<MemoSummary> {
   const pulled = await pullCompany(number);
   if (!pulled.found) return { number, found: false };
   const memo = await buildMemo(number, witnessTotalEdges);

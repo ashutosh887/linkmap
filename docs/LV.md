@@ -65,3 +65,34 @@ The two stores share labels and property names, and their keys cannot collide: L
 3. **Lists.** The `Sanctioned`, `UKDesignated` and `EUDesignated` nodes are the same list entries in both stores (same `sdn_id`, `uk_id` and `list_id`), so they merge on those keys. The listing edges carry over unchanged.
 
 The queries need no change, because every rule reads `OWNS.shares_lo` and `OWNS.shares_hi`. Latvian edges also keep `pct` for an exact view.
+
+## In the browser
+
+`/lv` takes an 11-digit registration number or part of a name. `/lv/40103836713` opens a memo. The page loads one closure shard from `/lv/shards` (36 files, 9,981,754 bytes) and the name index from `/lv/names` (23 files, 2,275,563 bytes), 12,257,317 bytes in all. Browser and CLI memos agree on 50 of 50 random companies and 26 of 26 companies with a verdict (results/lv_web_parity.txt).
+
+### Build the shards
+
+    python3 scripts/build_lv_shards.py
+
+Reads `data/work/linkmap-lv.rl` (built by `scripts/import_lv.py`), writes `web/public/lv/` (git-ignored, like the UK shards) and `results/lv_shard_stats.txt`.
+
+### Deploy
+
+The shards are git-ignored, so build them before any deploy. The upload set is 101,614,795 bytes without them and 113,873,482 with them, over the 104,857,600-byte limit Vercel sets on source files for a CLI deploy. Build locally and upload the output instead; Vercel documents no size limit on build output:
+
+    python3 scripts/build_global_shards.py
+    python3 scripts/build_lv_shards.py
+    vercel pull --yes --environment=production
+    vercel build --prod
+    vercel deploy --prebuilt --prod
+
+### CLI
+
+    relate --database data/work/linkmap-lv.rl --read-only --mode envelope \
+      --param number=40103836713 "$(cat queries/ofac_50.cypher)"
+
+### MCP
+
+    relate serve --mcp stdio --database data/work/linkmap-lv.rl --read-only
+
+The store holds Latvian companies, shareholders with percentages and declared beneficial owners without percentages. Beneficial owners never enter the stake sums.

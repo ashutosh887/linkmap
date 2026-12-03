@@ -51,9 +51,11 @@ const shardCache = new Map();
 const SHARD_CACHE_LIMIT = 3;
 
 const send = (message) => self.postMessage(message);
-const shardUrl = (name) => new URL(`/shards/${name}`, self.location.origin).href;
+let datasetPrefix = '';
+const shardUrl = (name) => new URL(`${datasetPrefix}/shards/${name}`, self.location.origin).href;
 
 async function loadEngine() {
+  if (relate) return;
   const [engine, trap] = await Promise.all([import(/* @vite-ignore */ engineUrl('relate.js')), import(/* @vite-ignore */ engineUrl('trap.js'))]);
   isWasmTrap = trap.isWasmTrap;
   const exports = await engine.default();
@@ -141,7 +143,7 @@ async function init() {
   const started = performance.now();
   await loadEngine();
   const engineMs = performance.now() - started;
-  db = new relate.RelateDb();
+  db ??= new relate.RelateDb();
   const { companies, witness_total_edges: witnessTotalEdges, regimes_loaded: regimesLoaded } = await loadManifest();
   return { engineMs, companies, witnessTotalEdges, regimesLoaded: regimesLoaded ?? { eu: false, un: false }, totalMs: performance.now() - started };
 }
@@ -224,7 +226,12 @@ function whatIf({ ofacStatement, number, ownerId }) {
 self.onmessage = async (event) => {
   const message = event.data;
   try {
-    if (message.op === 'init') {
+    if (message.op === 'dataset') {
+      datasetPrefix = message.prefix;
+      manifest = undefined;
+      shardCache.clear();
+      send({ id: message.id, result: true });
+    } else if (message.op === 'init') {
       send({ id: message.id, result: await init() });
     } else if (message.op === 'find') {
       send({ id: message.id, result: await find(message) });

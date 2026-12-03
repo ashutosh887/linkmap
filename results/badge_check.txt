@@ -1,4 +1,4 @@
-base: http://127.0.0.1:5297/
+base: http://127.0.0.1:5311/
 01544410: pass; badge 945x24, data URL 2319 chars; alt "LinkMap screening lead for company 01544410: OFAC Not blocked, UK Not owned or controlled, EU Not owned or controlled, UN Not loaded, INCOMPLETE, snapshot 2026-12-01"; INCOMPLETE notice shown; one designation away parties 1
 02873779: pass; badge 836x24, data URL 2084 chars; alt "LinkMap screening lead for company 02873779: OFAC Blocked, UK Not owned or controlled, EU Not owned or controlled, UN Not loaded, snapshot 2026-12-01"; INCOMPLETE notice not shown; one designation away parties 0
 07387595: pass; badge 863x24, data URL 2101 chars; alt "LinkMap screening lead for company 07387595: OFAC Not blocked, UK Not owned or controlled, EU Not owned or controlled, UN Not loaded, snapshot 2026-12-01"; INCOMPLETE notice not shown; one designation away parties 2

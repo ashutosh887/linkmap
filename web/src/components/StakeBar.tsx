@@ -37,7 +37,7 @@ export function StakeBar({ low, high, size = 'md', className, showScale = false,
       <div
         role="img"
         aria-label={label}
-        className={cn('relative w-full overflow-hidden rounded-[2px] bg-muted', size === 'md' ? 'h-2' : 'h-2')}
+        className={cn('relative w-full overflow-hidden rounded-[2px] bg-muted', size === 'md' ? 'h-3' : 'h-2.5')}
       >
         <div className="absolute inset-y-0 right-0 w-1/2 bg-marker/70" />
         <div

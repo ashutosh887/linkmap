@@ -10,11 +10,13 @@
   "rewrites": [
     { "source": "/screen/:number([A-Za-z0-9]{8})", "destination": "/screen/index.html" },
     { "source": "/entity/:lei([A-Za-z0-9]{20})", "destination": "/index.html" },
-    { "source": "/entity", "destination": "/index.html" }
+    { "source": "/entity", "destination": "/index.html" },
+    { "source": "/lv/:regcode([0-9]{11})", "destination": "/index.html" },
+    { "source": "/lv", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/(shards|names|global/shards)/(.*)\\.gz",
+      "source": "/(shards|names|global/shards|lv/shards|lv/names)/(.*)\\.gz",
       "headers": [
         { "key": "Content-Type", "value": "application/gzip" },
         { "key": "Cache-Control", "value": "public, max-age=86400" }

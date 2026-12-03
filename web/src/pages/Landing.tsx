@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRightIcon, ArrowUpRightIcon, SearchIcon } from 'lucide-react';
 import { TourLink } from '@/tour/TourLauncher';
 import { Seo } from '@/components/Seo';
+import { Coverage } from '@/components/Coverage';
 import { HeroDossier } from '@/components/HeroDossier';
 import { FilterPill, Pill, type PillTone } from '@/components/Pill';
 import { Eyebrow } from '@/components/Section';
@@ -99,7 +100,7 @@ function TrustRow() {
   return (
     <section aria-labelledby="sources-title" className="border-b border-border bg-card">
       <div className={`${WRAP} flex flex-col gap-3 py-6 lg:flex-row lg:items-center lg:gap-10`}>
-        <h2 id="sources-title" className="shrink-0 text-sm text-muted-foreground">One Relate store built from</h2>
+        <h2 id="sources-title" className="shrink-0 text-sm text-muted-foreground">Built from open data</h2>
         <ul className="flex flex-wrap gap-x-6">
           {trustRow.map((item) => (
             <li key={item.name}>
@@ -109,6 +110,14 @@ function TrustRow() {
         </ul>
       </div>
     </section>
+  );
+}
+
+function CoverageBand() {
+  return (
+    <div className={`${WRAP} pt-14 sm:pt-20`}>
+      <Coverage className="reveal bg-card" />
+    </div>
   );
 }
 
@@ -319,6 +328,7 @@ export default function Landing() {
       <Seo route={ROUTES.home} />
       <Hero />
       <TrustRow />
+      <CoverageBand />
       <Numbers />
       <Steps />
       <Cases />

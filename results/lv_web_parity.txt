@@ -1,0 +1,8 @@
+Latvia browser vs CLI parity: closure shard fetched from web/public/lv, imported into the WASM store, the memo statements run in Chromium, compared with the same statements through the relate CLI on data/work/linkmap-lv.rl
+script: scripts/lv_web_parity.py with web/scripts/lv_run.mjs; comparison code reused from scripts/web_api_parity.py (blocker and path order ignored)
+companies in linkmap-lv.rl with jurisdiction LV: 167489; with a shareholder: 131142
+memos identical, random sample (seed 20261204, from all Latvian companies): 50/50, of which 37 have owners
+memos identical, companies with a verdict under some regime (results/lv_four_regime_verdicts.tsv): 26/26
+page errors: 0
+name search 'sahin' in the page: 1 hits, first: SIA "SAHIN"40103836713
+memo page /lv/40103836713 renders the OFAC card: True

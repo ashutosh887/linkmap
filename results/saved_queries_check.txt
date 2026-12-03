@@ -1,24 +1,24 @@
 saved queries: scripts/bolt/linkmap_saved_queries.csv, 20 entries, each run read-only on linkmap.rl with $number = 02873779 and $window = 365
 
-PASS 1. Picture: chain behind 32 Dental Care (07387595): 3 rows in 6.5 s
-PASS 2. Picture: OFAC 50% path to Robinbest (02873779): 2 rows in 6.6 s
-PASS 3. Picture: owner on the UK designation date (01544410): 2 rows in 6.2 s
-PASS 4. Picture: ownership loop at John Lewis Partnership (00238937): 1 rows in 6.3 s
-PASS 5. Picture: the 14-company Clarion and PSPA loop: 14 rows in 6.4 s
+PASS 1. Picture: chain behind 32 Dental Care (07387595): 3 rows in 6.6 s
+PASS 2. Picture: OFAC 50% path to Robinbest (02873779): 2 rows in 7.3 s
+PASS 3. Picture: owner on the UK designation date (01544410): 2 rows in 6.5 s
+PASS 4. Picture: ownership loop at John Lewis Partnership (00238937): 1 rows in 6.0 s
+PASS 5. Picture: the 14-company Clarion and PSPA loop: 14 rows in 5.9 s
 SKIP 6. Set the company: Robinbest (02873779): Browser parameter command
 SKIP 7. Set the company: 32 Dental Care (07387595): Browser parameter command
 SKIP 8. Set the company: CEVA Ground Logistics UK (01544410): Browser parameter command
-PASS 9. ownership_chains: 1 rows in 7.0 s
-PASS 10. effective_ownership: 1 rows in 6.5 s
-PASS 11. threshold_25: 1 rows in 6.5 s
-PASS 12. ofac_50: 1 rows in 6.1 s
-PASS 13. uk_owned_or_controlled: 0 rows in 7.3 s
-PASS 14. owners_on_designation_date: 0 rows in 6.6 s
-PASS 15. post_designation_transfers: 2 rows in 5.6 s
-PASS 16. control_paths: 0 rows in 6.7 s
-PASS 17. psc_flags: 0 rows in 6.3 s
-PASS 18. witness: 1 rows in 7.3 s
-PASS 19. ownership_rings: 389 rows in 65.1 s
-PASS 20. ownership_loops_long: 10 rows in 63.8 s
+PASS 9. ownership_chains: 1 rows in 8.5 s
+PASS 10. effective_ownership: 1 rows in 8.6 s
+PASS 11. threshold_25: 1 rows in 7.7 s
+PASS 12. ofac_50: 1 rows in 5.6 s
+PASS 13. uk_owned_or_controlled: 0 rows in 5.4 s
+PASS 14. owners_on_designation_date: 0 rows in 4.9 s
+PASS 15. post_designation_transfers: 2 rows in 5.9 s
+PASS 16. control_paths: 0 rows in 6.0 s
+PASS 17. psc_flags: 0 rows in 5.3 s
+PASS 18. witness: 1 rows in 5.3 s
+PASS 19. ownership_rings: 389 rows in 6.9 s
+PASS 20. ownership_loops_long: 10 rows in 7.1 s
 
 passed: 17 of 17 runnable queries

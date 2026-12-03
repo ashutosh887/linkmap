@@ -34,6 +34,7 @@ export interface NameSearchOptions {
 
 export const normaliseName = (text: string): string => text.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
+let namesDirectory = 'names';
 let manifestPromise: Promise<Manifest> | undefined;
 const chunkCache = new Map<string, Promise<KeyedHit[]>>();
 
@@ -51,7 +52,7 @@ async function fetchWithRetry(url: string): Promise<Uint8Array> {
 }
 
 const loadManifest = (): Promise<Manifest> => {
-  manifestPromise ??= fetch(assetUrl('names/manifest.json')).then((response) => {
+  manifestPromise ??= fetch(assetUrl(`${namesDirectory}/manifest.json`)).then((response) => {
     if (!response.ok) throw new Error(`names manifest: ${response.status}`);
     return response.json() as Promise<Manifest>;
   });
@@ -61,7 +62,7 @@ const loadManifest = (): Promise<Manifest> => {
 const chunkFile = (position: number) => `${String(position).padStart(3, '0')}.json.gz`;
 
 async function readRows(position: number): Promise<NameRow[]> {
-  const bytes = await fetchWithRetry(assetUrl(`names/${chunkFile(position)}`));
+  const bytes = await fetchWithRetry(assetUrl(`${namesDirectory}/${chunkFile(position)}`));
   const text = await new Response(new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   return JSON.parse(text) as NameRow[];
 }
@@ -90,6 +91,15 @@ export const rank = (a: CompanyHit, b: CompanyHit): number =>
 
 let indexPromise: Promise<NameIndex> | undefined;
 let indexReady = false;
+
+export function selectNamesDirectory(directory: string): void {
+  if (directory === namesDirectory) return;
+  namesDirectory = directory;
+  manifestPromise = undefined;
+  chunkCache.clear();
+  indexPromise = undefined;
+  indexReady = false;
+}
 
 export function loadNameIndex(onProgress: (fraction: number) => void = () => {}): Promise<NameIndex> {
   indexPromise ??= (async () => {

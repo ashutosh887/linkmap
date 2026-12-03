@@ -1,4 +1,4 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T09:33:10.104Z
+LinkMap SEO and AEO check, web/dist, 2026-12-03T15:48:07.835Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 12 routes.
 
 PASS / title under 60 chars | 57: LinkMap: who owns a UK company, and do sanctions reach it
@@ -242,7 +242,7 @@ PASS /what-if JSON-LD BreadcrumbList | Dataset,BreadcrumbList
 PASS /what-if breadcrumb ends at this page
 PASS /what-if one h1 | 1
 PASS /what-if descriptive h2 headings | 2
-PASS /what-if internal links | 185
+PASS /what-if internal links | 191
 PASS /what-if lang en-GB
 PASS /how-it-works title under 60 chars | 52: How LinkMap screens ownership with Relate and Cypher
 PASS /how-it-works description under 160 chars | 156

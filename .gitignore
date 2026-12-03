@@ -15,3 +15,4 @@ web/public/names/
 scripts/bolt/node_modules/
 web/tsconfig.tsbuildinfo
 web/public/global/
+web/public/lv/
