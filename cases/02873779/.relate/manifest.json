@@ -1,0 +1,98 @@
+{
+  "codec": "markdown",
+  "checkpoint_lsn": 1,
+  "commit_ts": 1,
+  "value_encoding": 2,
+  "next_node_id": 7,
+  "next_rel_id": 6,
+  "indexes": [],
+  "constraints": [],
+  "theater": {
+    "databases": {
+      "neo4j": [
+        25,
+        false
+      ],
+      "system": [
+        25,
+        false
+      ],
+      "system_ontologies": [
+        25,
+        false
+      ]
+    },
+    "index_details": {},
+    "index_options": {},
+    "graph_types": {},
+    "current_graph_type": {
+      "node_types": [],
+      "edge_types": [],
+      "constraints": [],
+      "drop_constraint_names": []
+    },
+    "derived_constraints": {}
+  },
+  "read_only": false,
+  "learned": {
+    "keys": {
+      "Company": "name",
+      "Person": "name",
+      "Sanctioned": "name"
+    },
+    "rel_types": [
+      "LISTED_AS",
+      "OWNS"
+    ],
+    "raw_files": [],
+    "folded_keys": []
+  },
+  "embeddings": {},
+  "files": {
+    "Company/ROBINBEST LIMITED.md": {
+      "len": 377,
+      "crc": 243327498,
+      "mtime": 1796284234375695801
+    },
+    "Company/THE WILLETT HOTEL LIMITED.md": {
+      "len": 586,
+      "crc": 2680531185,
+      "mtime": 1796284234382753330
+    },
+    "Person/Mr Salim Ahmed Said.md": {
+      "len": 551,
+      "crc": 2714276574,
+      "mtime": 1796284234401904616
+    },
+    "Sanctioned/ROBINBEST LIMITED.md": {
+      "len": 148,
+      "crc": 136579771,
+      "mtime": 1796284234420619234
+    },
+    "Sanctioned/SAID, Salim Ahmed.md": {
+      "len": 178,
+      "crc": 3520891683,
+      "mtime": 1796284234428744809
+    },
+    "Sanctioned/THE WILLETT HOTEL LIMITED.md": {
+      "len": 156,
+      "crc": 1649104504,
+      "mtime": 1796284234435885046
+    }
+  },
+  "node_ids": {
+    "Company/ROBINBEST LIMITED": 1,
+    "Company/THE WILLETT HOTEL LIMITED": 2,
+    "Person/Mr Salim Ahmed Said": 3,
+    "Sanctioned/ROBINBEST LIMITED": 4,
+    "Sanctioned/SAID, Salim Ahmed": 6,
+    "Sanctioned/THE WILLETT HOTEL LIMITED": 5
+  },
+  "rel_ids": {
+    "Company/ROBINBEST LIMITED\u0001LISTED_AS\u0001Sanctioned/ROBINBEST LIMITED\u0001{\"alias_only\":false,\"candidates\":1,\"confidence\":\"high\",\"exact_id\":true,\"match_strength\":\"registration_number\",\"method\":\"registration-number\",\"normalised_name\":\"ROBINBEST\"}": 2,
+    "Company/THE WILLETT HOTEL LIMITED\u0001LISTED_AS\u0001Sanctioned/THE WILLETT HOTEL LIMITED\u0001{\"alias_only\":false,\"candidates\":1,\"confidence\":\"high\",\"exact_id\":true,\"match_strength\":\"registration_number\",\"method\":\"registration-number\",\"normalised_name\":\"THE WILLETT HOTEL\"}": 3,
+    "Company/THE WILLETT HOTEL LIMITED\u0001OWNS\u0001Company/ROBINBEST LIMITED\u0001{\"appoints\":1,\"influence\":0,\"notified_on\":\"2016-11-19\",\"shares_hi\":100,\"shares_lo\":75,\"voting_hi\":100,\"voting_lo\":75}": 1,
+    "Person/Mr Salim Ahmed Said\u0001LISTED_AS\u0001Sanctioned/SAID, Salim Ahmed\u0001{\"alias_only\":false,\"candidates\":1,\"confidence\":\"low\",\"exact_id\":false,\"match_strength\":\"dob_match\",\"method\":\"name-only\",\"normalised_name\":\"SALIM AHMED SAID\"}": 5,
+    "Person/Mr Salim Ahmed Said\u0001OWNS\u0001Company/THE WILLETT HOTEL LIMITED\u0001{\"appoints\":0,\"influence\":0,\"notified_on\":\"2018-09-07\",\"shares_hi\":100,\"shares_lo\":75}": 4
+  }
+}

@@ -1,0 +1,37 @@
+Neo4j Graph Data Science over LinkMap ownership, pushed from linkmap.rl with relate push
+Neo4j 2026.10.2 community in Docker (neo4j:community), GDS 2026.10.2 (free community plugin), loopback only
+Relate v1.5.0
+store: linkmap.rl sha256 b12be0c7c891f7c95d2e2351b9626e75abe61caa35b961c57c52e7b4e9e64bba
+source: a temporary copy of linkmap.rl; scope labels added and name_vec removed on the copy only; linkmap.rl is untouched
+reference: scripts/graph_algorithms.py (networkx over the same store, read through relate-db)
+merge keys indexed in Neo4j first: unique constraints on Company.id and Person.id
+
+scope LoopScope: every company inside an ownership loop of any length (SCC members)
+  members in the store: 791
+  relate push (5.7 s): pushed 1609 rows in 3 statements (739974 bytes) in 998 ms
+scope GroupScope: the largest ownership group (largest weakly connected component)
+  members in the store: 66543
+  relate push (11.8 s): pushed 136178 rows in 30 statements (61786019 bytes) in 7201 ms
+
+LoopScope nodes in Neo4j: 791
+gds.scc.stream on LoopScope against networkx strongly_connected_components on the whole store
+  GDS components with 2 or more nodes: 369; networkx: 369
+  identical component sets: True
+
+GroupScope nodes in Neo4j: 66543
+gds.wcc.stats on GroupScope: 1 component (networkx: 1 by construction)
+gds.pageRank.stream on GroupScope (edges reversed: owned company -> owner, weight = lower stake bound) against networkx.pagerank on the same subgraph
+  top 10 shared: 10 of 10; top 20 shared: 20 of 20
+  scores differ by design: networkx spreads dangling-node mass across all nodes, GDS does not
+   1. N/A                                      Pleasington Golf Club                        178.6929  networkx rank 1
+   2. andrew simon davis|1963|7                Mr Andrew Simon Davis                        129.9645  networkx rank 2
+   3. 10763268                                 CSC FINANCIAL SERVICES HOLDINGS LIMITED      129.4595  networkx rank 3
+   4. 10831084                                 CSC CORPORATE SERVICES (UK) LIMITED          101.7833  networkx rank 4
+   5. 03920255                                 CSC CORPORATE SERVICES (LONDON) LIMITED      98.1182  networkx rank 5
+   6. 10780001                                 CSC CAPITAL MARKETS UK LIMITED               87.3763  networkx rank 6
+   7. 03853947                                 CSC MANAGEMENT SERVICES (UK) LIMITED         85.0390  networkx rank 7
+   8. 09361466                                 Fd Secretarial Ltd                           79.4443  networkx rank 8
+   9. 06263011                                 CSC ITG HOLDINGS LIMITED                     75.0976  networkx rank 9
+  10. 10779544                                 CSC CAPITAL MARKETS HOLDING COMPANY LIMITED  74.4198  networkx rank 10
+gds.louvain.stats on GroupScope: 339 communities, modularity 0.9859
+  (networkx Louvain on the same group in results/graph_algorithms.txt; both are heuristics, so counts are close, not equal)

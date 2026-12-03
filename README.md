@@ -62,6 +62,9 @@ Stakes are published as bands (for example 25-50%), so each chain is an interval
 | `relate serve --bolt` | Neo4j Browser and `neo4j-driver` (`results/bolt_check.txt`) |
 | `relate push` and `relate pull` | round trip through Neo4j Community (`results/neo4j_roundtrip.txt`) |
 | `relate run` extension | the `linkmap` importer (`extension/`) |
+| Python package and `neo4j-viz` in a notebook | chains, the OFAC path, loops and the what-if (`notebooks/linkmap_tour.ipynb`, `results/notebook_check.txt`) |
+| Markdown codec (directory store) | a case file per company, one note per node, that opens in Obsidian and diffs in git (`cases/02873779/`, `scripts/case_vault.py`, `results/case_vault.txt`) |
+| Graph algorithms over the store, checked in Neo4j GDS | ownership groups, loops of any length, PageRank (`results/graph_algorithms.txt`, `results/neo4j_gds.txt`) |
 
 ## Setup and run
 
@@ -163,21 +166,34 @@ The same `linkmap.rl` opens in Neo4j's own tools. `relate serve` speaks Bolt, so
 relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap
 ```
 
-Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. Upload `scripts/bolt/linkmap_saved_queries.csv` in the Queries panel to get 16 saved queries.
+Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. Upload `scripts/bolt/linkmap_saved_queries.csv` in the Queries panel to get 20 saved queries, including the John Lewis loop and the 14-company Clarion loop. All 17 runnable queries pass against the store (`results/saved_queries_check.txt`).
 
 ![The OFAC 50% path to Robinbest (02873779) in Neo4j Browser](assets/readme/neo4j-browser-50-percent-02873779.png)
 
 - **Driver:** the official `neo4j-driver` 6 reads the store over Bolt 5.4 (`results/bolt_check.txt`).
 - **Push and pull:** `relate push` sends the Robinbest closure (02873779) to Neo4j Community in Docker. `relate pull` brings it back into a new store, and the memo verdicts are identical (`results/neo4j_roundtrip.txt`).
+- **Graph Data Science:** `scripts/bolt/neo4j_gds.py` pushes two scopes to Neo4j Community with the free GDS plugin: the 791 companies on an ownership loop and the largest ownership group (66,543 nodes). `gds.scc` returns the same 369 loops as networkx on the whole store, and the `gds.pageRank` top 10 matches networkx in order (`results/neo4j_gds.txt`).
 - **Not tested:** `relate push` to Aura, whole-store push, and vector properties, which Neo4j Community cannot hold.
 
 Steps, caveats and four screenshots are in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+
+## Ownership groups and longer loops
+
+Relate has no algorithm library, so `scripts/graph_algorithms.py` reads the 1,028,575 `OWNS` edges through `relate-db` and runs networkx (`results/graph_algorithms.txt`):
+
+- 227,857 ownership groups. The largest has 66,543 companies and people.
+- Strongly connected components find every one of the 759 loop companies from the Cypher loop query, plus 32 companies in loops of 4 to 14 companies that the 2- and 3-loop query cannot reach. The largest is 14 Clarion Events and PSPA holding companies. `queries/ownership_loops_long.cypher` confirms it in Cypher.
+- 1,852 foreign owners carry a placeholder registration number such as `N/A`, `NONE` or `00000000`. 133 of these nodes merge more than one foreign owner (2,682 edges). None has an incoming edge, so no chain runs through two merged owners, but the owner name shown for those edges can be wrong.
+
+The notebook `notebooks/linkmap_tour.ipynb` runs the same steps and draws the paths with `neo4j-viz`: `pip install -r notebooks/requirements.txt`, then `jupyter lab notebooks/linkmap_tour.ipynb`.
+
+![The 14-company Clarion and PSPA ownership loop, drawn with neo4j-viz](assets/notebook/clarion-14-company-loop.png)
 
 ## MCP and coding agents
 
 `relate serve --mcp stdio --database ./linkmap.rl --read-only --safe` exposes two tools, `read_cypher` and `get_schema`. `--read-only` stops writes. `--safe` refuses unbounded reads, so statements carry a `LIMIT`. A write attempt returns "Only MATCH queries are allowed for read-query".
 
-`results/mcp_transcript.txt` records a real session with three questions: a 25% threshold through a company chain (00186222), OFAC against the UK test on 01573317, and a name search then memo for "selvic shipping". Rerun with `python3 scripts/mcp_transcript.py`. Client setup for Kiro, Claude Code and Cursor is in `agent/README.md`, and `agent/SKILL.md` gives an agent ten tested recipes.
+`results/mcp_transcript.txt` records a real session with four questions: a 25% threshold through a company chain (00186222), OFAC against the UK test on 01573317, a name search then memo for "selvic shipping", and the loops longer than three companies. It also records the two refusals: a write, and an unbounded read that `--safe` rejects with `SafeModeViolation`. Rerun with `python3 scripts/mcp_transcript.py`. Client setup for Kiro, Claude Code and Cursor is in `agent/README.md`, and `agent/SKILL.md` gives an agent ten tested recipes.
 
 ## Limits
 

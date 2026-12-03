@@ -55,8 +55,12 @@ def main():
             number = rows[0]["number"]
             for query_name in ["effective_ownership", "ofac_50", "uk_owned_or_controlled", "psc_flags"]:
                 read_query(session, log, query_name, {"number": number})
+            log.write("question 4: Are there ownership loops longer than three companies, and which is the largest?\n")
+            read_query(session, log, "ownership_loops_long", {})
             log.write("write attempt over the read-only server:\n")
             call(session, log, "read_cypher", {"statement": "CREATE (:Probe {x: 1})"})
+            log.write("unbounded read under --safe (no LIMIT, no reducing aggregate):\n")
+            call(session, log, "read_cypher", {"statement": "MATCH (c:Company) RETURN c.number AS number"})
         finally:
             session.close()
     print(f"wrote {OUTPUT}")

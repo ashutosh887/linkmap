@@ -3,10 +3,12 @@ LinkMap,Saved queries for linkmap.rl served by relate serve --bolt,,1,,true,fals
 1. Picture: chain behind 32 Dental Care (07387595),Graph view of every ownership chain up to 4 hops.,MATCH p = (t:Company {number: '07387595'})<-[:OWNS*1..4]-(o) RETURN p,2,1,false,false
 2. Picture: OFAC 50% path to Robinbest (02873779),"Listed party, its SDN entry and the 75-100% stake into the target.",MATCH p = (s:Sanctioned)<-[:LISTED_AS]-(b)-[:OWNS*1..6]->(t:Company {number: '02873779'}) RETURN p,3,1,false,false
 3. Picture: owner on the UK designation date (01544410),"CEVA Ground Logistics UK, Jsc Russian Railways and its UK designation.","MATCH (t:Company {number: '01544410'})<-[stake:OWNS|OWNED]-(o) OPTIONAL MATCH (o)-[l:UK_LISTED_AS]->(d:UKDesignated) RETURN t, stake, o, l, d",4,1,false,false
-4. Set the company: Robinbest (02873779),Run first. The saved queries below read $number.,:param number => '02873779',5,1,false,false
-5. Set the company: 32 Dental Care (07387595),Run first. The saved queries below read $number.,:param number => '07387595',6,1,false,false
-6. Set the company: CEVA Ground Logistics UK (01544410),Run first. The saved queries below read $number.,:param number => '01544410',7,1,false,false
-7. ownership_chains,"Chains to each ultimate owner, with the stake range on every link.","MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
+4. Picture: ownership loop at John Lewis Partnership (00238937),"Two companies that each hold 75-100% of the other. Loops are to review, often legitimate.",MATCH p = (a:Company {number: '00238937'})-[:OWNS]->(b:Company)-[:OWNS]->(a) RETURN p,5,1,false,false
+5. Picture: the 14-company Clarion and PSPA loop,"The largest ownership loop, found by a strongly connected component; the 2- and 3-loop query cannot reach it.","MATCH (a:Company)-[r:OWNS]->(b:Company) WHERE a.number IN ['00454826', '05170380', '05170525', '05170671', '06501933', '06501939', '06501951', '06501958', '09359005', '09359116', '09369835', '09370042', '10026760', '10866972'] AND b.number IN ['00454826', '05170380', '05170525', '05170671', '06501933', '06501939', '06501951', '06501958', '09359005', '09359116', '09369835', '09370042', '10026760', '10866972'] RETURN a, r, b",6,1,false,false
+6. Set the company: Robinbest (02873779),Run first. The saved queries below read $number.,:param number => '02873779',7,1,false,false
+7. Set the company: 32 Dental Care (07387595),Run first. The saved queries below read $number.,:param number => '07387595',8,1,false,false
+8. Set the company: CEVA Ground Logistics UK (01544410),Run first. The saved queries below read $number.,:param number => '01544410',9,1,false,false
+9. ownership_chains,"Chains to each ultimate owner, with the stake range on every link.","MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
 WHERE NOT EXISTS { (o)<-[:OWNS]-() }
   AND all(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))
 RETURN coalesce(o.key, o.number) AS owner_id,
@@ -19,8 +21,8 @@ RETURN coalesce(o.key, o.number) AS owner_id,
        reduce(s = 1.0, x IN relationships(p) | s * x.shares_lo / 100.0) * 100 AS chain_lo,
        reduce(s = 1.0, x IN relationships(p) | s * x.shares_hi / 100.0) * 100 AS chain_hi,
        [x IN relationships(p) | elementId(x)] AS rel_ids
-ORDER BY owner_id, hops",8,1,false,false
-8. effective_ownership,"Effective share per ultimate owner: chains multiplied, then summed.","MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
+ORDER BY owner_id, hops",10,1,false,false
+10. effective_ownership,"Effective share per ultimate owner: chains multiplied, then summed.","MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
 WHERE NOT EXISTS { (o)<-[:OWNS]-() }
   AND all(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))
 WITH o,
@@ -33,8 +35,8 @@ RETURN coalesce(o.key, o.number) AS owner_id,
        chains,
        CASE WHEN raw_lo > 100 THEN 100.0 ELSE raw_lo END AS eff_lo,
        CASE WHEN raw_hi > 100 THEN 100.0 ELSE raw_hi END AS eff_hi
-ORDER BY eff_hi DESC, owner_id",9,1,false,false
-9. threshold_25,Owners at the 25% PSC threshold: confirmed or possible.,"MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
+ORDER BY eff_hi DESC, owner_id",11,1,false,false
+11. threshold_25,Owners at the 25% PSC threshold: confirmed or possible.,"MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)
 WHERE NOT EXISTS { (o)<-[:OWNS]-() }
   AND all(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))
 WITH o,
@@ -51,8 +53,8 @@ RETURN coalesce(o.key, o.number) AS owner_id,
        eff_lo,
        eff_hi,
        CASE WHEN eff_lo >= 25 THEN 'confirmed' ELSE 'possible' END AS verdict
-ORDER BY verdict, eff_hi DESC, owner_id",10,1,false,false
-10. ofac_50,US OFAC 50 Percent Rule verdict with the blocking paths.,"MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)
+ORDER BY verdict, eff_hi DESC, owner_id",12,1,false,false
+12. ofac_50,US OFAC 50 Percent Rule verdict with the blocking paths.,"MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)
 WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
 WITH DISTINCT blocker
 MATCH path = (blocker)-[:OWNS*1..6]->(target:Company {number: $number})
@@ -75,8 +77,8 @@ WITH target, lo_pct, hi_pct, blockers, count(listing) > 0 AS directly_listed
 RETURN target.number AS number, target.name AS name,
        lo_pct, hi_pct,
        lo_pct >= 50 AS confirmed, hi_pct >= 50 AS possible,
-       directly_listed, blockers",11,1,false,false
-11. uk_owned_or_controlled,UK OFSI owned-or-controlled verdict with its paths.,"MATCH (blocker)-[l:UK_LISTED_AS]->(:UKDesignated)
+       directly_listed, blockers",13,1,false,false
+13. uk_owned_or_controlled,UK OFSI owned-or-controlled verdict with its paths.,"MATCH (blocker)-[l:UK_LISTED_AS]->(:UKDesignated)
 WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)
 WITH DISTINCT blocker
 MATCH (target:Company {number: $number})
@@ -110,8 +112,8 @@ RETURN target.number AS number, target.name AS name, directly_designated,
        any(b IN blockers WHERE b.holds_over_50) AS owned,
        any(b IN blockers WHERE b.may_hold_over_50) AS owned_possible,
        any(b IN blockers WHERE b.controls) AS controlled,
-       blockers",12,1,false,false
-12. owners_on_designation_date,Who owned the company on the day its UK-designated party was listed.,"MATCH (target:Company {number: $number})
+       blockers",14,1,false,false
+14. owners_on_designation_date,Who owned the company on the day its UK-designated party was listed.,"MATCH (target:Company {number: $number})
 MATCH (target)<-[:OWNS|OWNED*0..6]-(party)
 WITH DISTINCT target, party
 MATCH (party)-[listing:UK_LISTED_AS]->(designation:UKDesignated)
@@ -131,8 +133,8 @@ RETURN coalesce(party.name, party.number) AS designated_party,
             WHEN listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
             ELSE 'weak name match' END AS strength,
        owners
-ORDER BY designated_on, designated_party",13,1,false,false
-13. post_designation_transfers,Stakes that ceased after the owner's designation.,"MATCH (owner)-[listing:UK_LISTED_AS]->(designation:UKDesignated)
+ORDER BY designated_on, designated_party",15,1,false,false
+15. post_designation_transfers,Stakes that ceased after the owner's designation.,"MATCH (owner)-[listing:UK_LISTED_AS]->(designation:UKDesignated)
 WHERE designation.designated_on IS NOT NULL AND designation.designated_on <> ''
 MATCH (owner)-[stake:OWNED]->(target:Company)
 WITH owner, listing, designation, stake, target, date(designation.designated_on) AS designated,
@@ -162,8 +164,8 @@ RETURN coalesce(owner.key, owner.number) AS owner_id,
        stake.shares_lo AS shares_lo, stake.shares_hi AS shares_hi,
        stake.notified_on AS notified_on, stake.ceased_on AS ceased_on,
        ceased_after AS ceased_after_days, successors
-ORDER BY ceased_after_days, target_number, owner_id",14,1,false,false
-14. control_paths,Control without ownership: board and voting rights.,"MATCH (t:Company {number: $number})<-[r:CONTROLS]-(c)
+ORDER BY ceased_after_days, target_number, owner_id",16,1,false,false
+16. control_paths,Control without ownership: board and voting rights.,"MATCH (t:Company {number: $number})<-[r:CONTROLS]-(c)
 RETURN coalesce(c.key, c.number) AS controller_id,
        c.name AS controller_name,
        labels(c)[0] AS controller_type,
@@ -173,11 +175,11 @@ RETURN coalesce(c.key, c.number) AS controller_id,
        r.voting_hi AS voting_hi,
        r.notified_on AS notified_on,
        elementId(r) AS rel_id
-ORDER BY controller_id",15,1,false,false
-15. psc_flags,"PSC statements, super-secure records and exemptions.","MATCH (c:Company {number: $number})-[h:HAS_FLAG]->(f:Flag)
+ORDER BY controller_id",17,1,false,false
+17. psc_flags,"PSC statements, super-secure records and exemptions.","MATCH (c:Company {number: $number})-[h:HAS_FLAG]->(f:Flag)
 RETURN f.type AS type, f.category AS category, f.description AS description, h.since AS since, h.until AS until
-ORDER BY category, type",16,1,false,false
-16. witness,How many of the store's ownership links the answer rests on.,"CALL {
+ORDER BY category, type",18,1,false,false
+18. witness,How many of the store's ownership links the answer rests on.,"CALL {
   MATCH ()-[r:OWNS|CONTROLS]->()
   RETURN count(r) AS n
 }
@@ -188,4 +190,40 @@ WITH n, o, [x IN relationships(p) | elementId(x)] AS rel_ids
 UNWIND rel_ids AS rid
 WITH n, o, count(DISTINCT rid) AS k
 RETURN coalesce(o.key, o.number) AS owner_id, k, n, toString(k) + ' of ' + toString(n) AS witness
-ORDER BY owner_id",17,1,false,false
+ORDER BY owner_id",19,1,false,false
+19. ownership_rings,"Every ownership loop of 2 and 3 companies, with the stake bands and any listing.","CALL {
+  MATCH (a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a)
+  WHERE a.number < b.number
+  WITH a, b,
+       max(r1.shares_lo) AS lo1, max(r1.shares_hi) AS hi1,
+       max(r2.shares_lo) AS lo2, max(r2.shares_hi) AS hi2
+  RETURN [a, b] AS members, [lo1, lo2] AS lo_stakes, [hi1, hi2] AS hi_stakes,
+         lo1 * lo2 / 100.0 AS circular_lo, hi1 * hi2 / 100.0 AS circular_hi
+  UNION ALL
+  MATCH (a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a)
+  WHERE a.number < b.number AND a.number < c.number AND b <> c
+  WITH a, b, c,
+       max(r1.shares_lo) AS lo1, max(r1.shares_hi) AS hi1,
+       max(r2.shares_lo) AS lo2, max(r2.shares_hi) AS hi2,
+       max(r3.shares_lo) AS lo3, max(r3.shares_hi) AS hi3
+  RETURN [a, b, c] AS members, [lo1, lo2, lo3] AS lo_stakes, [hi1, hi2, hi3] AS hi_stakes,
+         lo1 * lo2 * lo3 / 10000.0 AS circular_lo, hi1 * hi2 * hi3 / 10000.0 AS circular_hi
+}
+RETURN size(members) AS size,
+       [m IN members | m.number] AS numbers,
+       [m IN members | coalesce(m.name, '')] AS names,
+       lo_stakes, hi_stakes, circular_lo, circular_hi,
+       [m IN members | EXISTS { MATCH (m)-[l:LISTED_AS]->(:Sanctioned)
+                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2) }
+                       OR EXISTS { MATCH (m)-[l:UK_LISTED_AS]->(:UKDesignated)
+                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2) }] AS listed,
+       [m IN members | EXISTS { MATCH (m)-[:LISTED_AS|UK_LISTED_AS]->() }] AS listed_any,
+       [m IN members | EXISTS { MATCH (m)-[:HAS_FLAG]->(:Flag) }] AS flagged",20,1,false,false
+20. ownership_loops_long,Ownership loops of 4 to 14 companies.,"MATCH (a:Company)-[:OWNS]->(b:Company)
+WHERE EXISTS { (b)-[:OWNS]->(:Company) }
+MATCH p = (b)-[:OWNS*3..13]->(a)
+WHERE all(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))
+  AND all(x IN nodes(p) WHERE x:Company AND a.number <= x.number)
+WITH DISTINCT [a] + nodes(p)[..-1] AS members
+RETURN size(members) AS size, [m IN members | m.number] AS numbers, [m IN members | coalesce(m.name, '')] AS names
+ORDER BY size DESC, numbers",21,1,false,false

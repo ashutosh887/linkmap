@@ -12,7 +12,7 @@ The same `linkmap.rl` opens in Neo4j's own tools. `relate serve` speaks Bolt, so
 relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap
 ```
 
-Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. In the Queries panel, press Upload and choose `scripts/bolt/linkmap_saved_queries.csv`. It adds a LinkMap folder with 16 saved queries: three graph pictures, three `:param number` setters, and the 10 statements in `queries/`. The CSV is Browser's own export format, written by `scripts/bolt/browser_saved_queries.py`. Steps: `scripts/bolt/browser_guide.md`. The screenshots come from `scripts/bolt/browser_shots.mjs`.
+Open https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687 and enter the password `linkmap`. In the Queries panel, press Upload and choose `scripts/bolt/linkmap_saved_queries.csv`. It adds a LinkMap folder with 20 saved queries: five graph pictures, three `:param number` setters, and 12 statements in `queries/`. The CSV is Browser's own export format, written by `scripts/bolt/browser_saved_queries.py`. Steps: `scripts/bolt/browser_guide.md`. The screenshots come from `scripts/bolt/browser_shots.mjs`.
 
 ![The OFAC 50% path to Robinbest (02873779) in Neo4j Browser](../assets/readme/neo4j-browser-50-percent-02873779.png)
 

@@ -13,7 +13,7 @@ pass  file  queries/one_designation_away.cypher  bound: limit  --safe: safe
 pass  file  queries/owners_as_of.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/owners_on_designation_date.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/ownership_chains.cypher  bound: keyed  --safe: safe with LIMIT appended
-pass  file  queries/ownership_loops_long.cypher  bound: limit  --safe: safe
+pass  file  queries/ownership_loops_long.cypher  bound: whole graph  --safe: safe with LIMIT appended
 pass  file  queries/ownership_rings.cypher  bound: whole graph  --safe: refused by --safe
 pass  file  queries/post_designation_transfers.cypher  bound: whole graph  --safe: safe with LIMIT appended
 pass  file  queries/psc_flags.cypher  bound: keyed  --safe: safe with LIMIT appended

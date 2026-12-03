@@ -1,0 +1,15 @@
+case vault for 02873779: cases/02873779 (directory store, markdown codec: one note per node, relationships as wikilinks)
+written: 6 nodes, 5 relationships; reopened read-only: 6 nodes, 5 relationships; equal: True
+queries/ofac_50.cypher on the vault: confirmed True, lo 75.0%, hi 100.0%
+markdown notes: 11
+  Company/ROBINBEST LIMITED.md
+  Company/THE WILLETT HOTEL LIMITED.md
+  Company/index.md
+  Person/Mr Salim Ahmed Said.md
+  Person/index.md
+  Sanctioned/ROBINBEST LIMITED.md
+  Sanctioned/SAID, Salim Ahmed.md
+  Sanctioned/THE WILLETT HOTEL LIMITED.md
+  Sanctioned/index.md
+  index.md
+  log.md

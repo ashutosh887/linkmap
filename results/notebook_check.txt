@@ -1,0 +1,43 @@
+notebook: notebooks/linkmap_tour.ipynb
+executed with nbclient in 13 s, 13 cells
+
+PASS label counts: cell 1 contains 'Company'
+PASS OFAC verdict on 02873779: cell 3 contains 'THE WILLETT HOTEL LIMITED'
+PASS dental chain size: cell 6 contains 'behind 32 Dental Care'
+PASS SCC finds every Cypher loop company: cell 8 contains 'all found: True'
+PASS largest loop: cell 9 contains 'CLARION EVENTS LIMITED'
+PASS what-if rolls back: cell 11 contains 'screening after rollback equals screening before: True'
+  | 4 nodes, 3 relationships behind 32 Dental Care (07387595)
+  | candidate edges: 45871
+  | loops (SCCs of 2 or more companies): 369, sizes {2: 336, 3: 25, 4: 5, 5: 2, 14: 1}
+  | companies on a loop: 791; Cypher 2- and 3-loop companies: 759; all found: True
+  | companies only in longer loops: 32
+  | 14 companies in the largest loop:
+  |   00454826 CLARION EVENTS LIMITED
+  |   05170380 CLARION EVENTS GROUP LIMITED
+  |   05170525 CLARION EVENTS HOLDING LIMITED
+  |   05170671 FINTRY 3 LIMITED
+  |   06501933 CLARION UK MIDCO LIMITED
+  |   06501939 CLARION ACQUISITION LIMITED
+  |   06501951 CLARION UK HOLDCO LIMITED
+  |   06501958 CLARION UK TOPCO LIMITED
+  |   09359005 PSPA HOLDCO LIMITED
+  |   09359116 PSPA LIMITED
+  |   09369835 PSPA TOPCO LIMITED
+  |   09370042 PSPA MIDCO LIMITED
+  |   10026760 PSPA FINANCE LIMITED
+  |   10866972 COMET BIDCO LIMITED
+  | what-if: designate Company HARKERS ASSOCIATES LIMITED (node 330961) under the OFAC 50% rule
+  | blocked or possibly blocked before: 59; after: 1292
+  | newly blocked (confirmed, lo >= 50%): 1233; newly possible (hi >= 50%): 0
+  | inside the transaction the designation existed (1 node); after rollback: 0; screening after rollback equals screening before: True
+  |   07645529 None: 75.00% to 100.00% blocked
+  |   07645690 None: 75.00% to 100.00% blocked
+  |   07645778 None: 75.00% to 100.00% blocked
+  |   07645846 None: 75.00% to 100.00% blocked
+  |   07646035 None: 75.00% to 100.00% blocked
+  |   and 1228 more
+
+neo4j-viz renders: 3, saved as pictures: assets/notebook/robinbest-ofac-path.png, assets/notebook/dental-care-chain.png, assets/notebook/clarion-14-company-loop.png
+the committed notebook keeps the pictures, not the interactive NVL bundle (neo4j-viz is GPLv3; run the notebook to get the live view)
+checks: 6 of 6 passed
