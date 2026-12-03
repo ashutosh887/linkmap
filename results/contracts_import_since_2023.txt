@@ -1,0 +1,11 @@
+command: /tmp/lmvenv/bin/python scripts/contracts_import.py --source linkmap.rl --target data/work/contracts/linkmap_contracts_since_2023.rl --since 2023-01-01 --without-title --without-names --sample 00000950
+statements: queries/contracts_import.cypher, run in order with batched $buyers, $awards and $links parameters, then relate clone to compact
+scope: awards with at least one supplier that is a Company in the store; suppliers outside the store have no ownership data to screen; awards dated 2023-01-01 or later; award titles left out; supplier names as written on the notice left out
+parameters: buyers 6442, awards 75922, award-to-company links 100611
+stored: Award 75922, Buyer 6442, AWARDED 75922, AWARDED_TO 100611
+size before (linkmap.rl): 94,056,448 bytes; after clone: 103,026,688 bytes; increase 8,970,240 bytes (9.5%)
+target sha256: 16fd783a7273fad27c1ef69d45f9da6d4ac7dae3e4158ce46d2a6f51c61ed415
+queries/contracts_for_company.cypher for 00000950: 3 rows; first: {'award_date': '2025-03-31', 'buyer': 'HAMPSHIRE COUNTY COUNCIL', 'title': None, 'amount': 69552.0, 'currency': 'GBP', 'suppliers_on_award': 1, 'name_on_notice': None, 'source': 'cf', 'notice_url': 'https://www.contractsfinder.service.gov.uk/Notice/9ae62567-7996-4d3b-bf90-2a6c126acf34'}
+queries/contracts_for_company.cypher timing over 5 runs (ms): median 0.1, all 3.6, 0.2, 0.1, 0.1, 0.1
+queries/contracts_awards_downstream.cypher for 00000950: 1 rows; first: {'supplier_number': '00000950', 'supplier_name': 'CNA INSURANCE COMPANY LIMITED', 'awards': 3, 'total_gbp': 289324.0, 'latest_award': '2025-03-31'}
+seconds: 48

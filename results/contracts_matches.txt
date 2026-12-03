@@ -1,0 +1,3 @@
+# command: /tmp/lmvenv/bin/python scripts/contracts_join.py --database linkmap.rl
+# every award-supplier row whose supplier has an OFAC, UK or EU verdict in the store (all-blockers scope); company_blockers_only says whether the verdict stands with company blockers alone
+source	notice_id	notice_url	award_date	buyer	title	amount	currency	suppliers_on_award	supplier_number	supplier_name_on_notice	store_name	settled	possible	directly_listed	company_blockers_only	blockers
