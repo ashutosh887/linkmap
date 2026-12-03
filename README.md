@@ -109,7 +109,7 @@ Full source lines and licence notes are in `data/LICENCES.md`.
 - **One designation away:** up to 5 parties whose designation alone would put the company at a confirmed 50% or more. A lower bound, not a risk score.
 - **A verdict badge** to embed, a Cypher console with the memo's statements, and a Markdown download.
 
-Around the memo: `/portfolio` screens up to 500 numbers in the browser, `/what-if` ranks parties by what one designation would reach, and `/how-it-works` has the Bolt and MCP steps. Each section is explained in [docs/METHOD.md](docs/METHOD.md).
+Around the memo: `/portfolio` screens up to 500 numbers in the browser and shows what changed since the previous run, which it remembers in the browser, `/what-if` ranks parties by what one designation would reach, and `/how-it-works` has the Bolt and MCP steps. Each section is explained in [docs/METHOD.md](docs/METHOD.md).
 
 ![The LinkMap landing page with a real memo and real example companies](assets/readme/linkmap-site-home.png)
 
@@ -131,16 +131,20 @@ Each number comes from a script in `scripts/` that writes to `results/`. The ful
 | Store size | 92,684,288 bytes | `results/store_info.json` |
 | Chains still standing on the live Companies House pages | 20 of 20 | `results/handcheck_live.txt` |
 | Independent plain-Python walk agrees with the store | 364 of 364 companies | `results/independent_walk.txt` |
-| Page memos identical to the CLI memo | 200 of 200 random, 64 of 64 screened | `results/web_api_parity.txt` |
+| Page memos identical to the CLI memo, live site | 200 of 200 random, 64 of 64 screened, 759 of 759 in an ownership loop | `results/web_api_parity.txt` |
 | INCOMPLETE label and One designation away, CLI and page identical | 337 of 337 | `results/incomplete_parity.txt` |
 | Companies labelled INCOMPLETE | 432,110 (42.73%) | `results/incomplete_counts.txt` |
 | Companies with a One designation away section | 730,063 (72.20%) | `results/one_away_counts.txt` |
 | Portfolio screening, page against CLI | 100 of 100 | `results/portfolio_check.txt` |
-| Cypher gate, statements and recipes | 27 of 27 | `results/cypher_gate.txt` |
+| Cypher gate, statements and recipes | 28 of 28 | `results/cypher_gate.txt` |
 | Agent pack recipes | 10 of 10 | `results/agent_pack_check.txt` |
 | Console checks | every check passes, 0 failed | `results/console_check.txt` |
 | Linked repo paths and routes that exist | 59 of 59 | `results/web_link_check.txt` |
-| Cold load to first memo on the live site, headless Chromium | 4,053 ms | `results/web_api_timing.txt` |
+| Cold load to first memo on the live site, headless Chromium | 1,867 ms (engine load 549 ms) | `results/web_api_timing.txt` |
+| Memo statements in the browser's WASM engine, median | 5.1 ms | `results/web_api_timing.txt` |
+| Browser name search, recall@1 on 200 queries: hybrid against prefix only | 99.5% against 21.0% | `results/name_search_eval.txt` |
+| Extension store against the reference build | verdict MATCH | `results/extension_counts.txt` |
+| Browser interaction check, local run of the site | 0 failed | `results/web_interaction_check_live.txt` |
 | Lighthouse on `/` (performance, accessibility, best practices, SEO) | 98, 100, 100, 100 | `results/lighthouse.txt` |
 
 The 3 of 28 is the share a list lookup finds because the company is directly listed. The other 25 are blocked and on no list. The 158 of 500 comes from the same register as the declarations, so it is a hold-out test, not an outside check; see Limits.
@@ -181,9 +185,9 @@ Steps, caveats and four screenshots are in [docs/INTEGRATIONS.md](docs/INTEGRATI
 - **One designation away is a lower bound, not a risk score.** It shows on 72.20% of memos because any parent with 50% or more counts.
 - **The 20 of 20 live check is narrow.** It tests ownership links on the live register, for 20 companies. It does not test whether an owner is the same entity as its list entry.
 - **The hold-out is not independent.** The declarations and the chains come from the same register.
-- **Browser search is name-prefix.** An opt-in button searches every word and downloads about 10 MB once. CLI name search takes about 4.6 s because the full-text index is rebuilt each time the store opens.
-- **Browsers.** The site was tested in headless Chromium only.
-- **The extension builds the graph without person matching and ceased owners.** `results/extension_counts.txt` records the mismatch.
+- **Browser search is hybrid.** A name prefix match runs first, with a fuzzy fallback that tolerates typos, dropped LIMITED and reordered words (`scripts/name_search_eval.mjs`, `results/name_search_eval.txt`). CLI name search takes about 4.6 s because the full-text index is rebuilt each time the store opens.
+- **Browsers.** The site was tested in headless Chromium only. The interaction check in `results/web_interaction_check_live.txt` ran against a local copy of the site at 127.0.0.1, not the live URL.
+- **The extension store is uncompacted.** `relate run linkmap` matches the reference build on every count (verdict MATCH), but the final `relate clone` compaction needs the store path, so the extension store is 344.7 MB against 92.7 MB (`results/extension_counts.txt`).
 - **Not legal advice.** A memo is a lead list for a compliance analyst, not a sanctions determination.
 
 The full list is in [docs/RESULTS.md](docs/RESULTS.md).

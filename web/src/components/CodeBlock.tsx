@@ -11,7 +11,7 @@ export function CodeBlock({ code, label }: { code: string; label?: string }) {
   };
   return (
     <div className="relative min-w-0 max-w-full">
-      <pre className="overflow-x-auto rounded-lg bg-muted py-3 pr-12 pl-4 whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-[0.8125rem] leading-relaxed text-foreground"><code>{code}</code></pre>
+      <pre className="overflow-x-auto rounded-lg bg-muted py-3 pr-12 pl-4 whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-sm leading-relaxed text-foreground"><code>{code}</code></pre>
       <Button
         type="button"
         variant="ghost"

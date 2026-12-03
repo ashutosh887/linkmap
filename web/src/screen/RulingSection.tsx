@@ -1,7 +1,7 @@
-import { ExternalLinkIcon } from 'lucide-react';
+import { CircleCheckIcon, CodeIcon, ExternalLinkIcon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Listing, Memo } from '@/engine/types';
 import { OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL } from '@/engine/verdicts';
 import { cn } from '@/lib/utils';
@@ -11,11 +11,12 @@ import { leadNotes, listingText } from './helpers';
 import { type Ruling, type Rulings } from './rulingModel';
 
 const TINT = {
-  blocked: 'bg-danger-soft/60 ring-danger/25',
-  possible: 'bg-caution-soft/60 ring-caution/25',
-  ok: 'bg-success-soft/60 ring-success/25',
+  blocked: 'border-danger/40 bg-danger-soft/60',
+  possible: 'border-caution/40 bg-caution-soft/60',
+  ok: 'border-success/40 bg-success-soft/60',
 } as const;
 const WORD = { blocked: 'text-danger', possible: 'text-caution', ok: 'text-success' } as const;
+const ICON = { blocked: OctagonXIcon, possible: TriangleAlertIcon, ok: CircleCheckIcon } as const;
 
 interface CellProps {
   regime: 'ofac' | 'uk';
@@ -29,22 +30,38 @@ interface CellProps {
 
 function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote }: CellProps) {
   const { description, word } = ruling;
+  const unfinished = ruling.caveat !== null;
+  const Icon = ICON[description.status];
   return (
-    <Card className={cn('gap-4 shadow-none', TINT[description.status])}>
+    <Card
+      data-verdict={unfinished ? 'incomplete' : description.status}
+      className={cn('h-full gap-4 border shadow-none', unfinished ? 'border-dashed border-foreground/40 bg-muted/40' : TINT[description.status])}
+    >
       <CardHeader>
         <CardTitle className="text-base">
           <h4>{title}</h4>
         </CardTitle>
         <CardDescription>{subtitle}</CardDescription>
+        {unfinished ? <CardAction><Badge variant="outline">Incomplete</Badge></CardAction> : null}
       </CardHeader>
       <CardContent
         data-testid={`regime-${regime}`}
         data-values={JSON.stringify(description.values)}
         className="flex flex-1 flex-col gap-3"
       >
-        <p data-testid={`ruling-${regime}`} className={cn('ruling-word font-heading text-3xl leading-tight font-semibold tracking-tight', WORD[description.status])}>{word}</p>
+        <p
+          data-testid={`ruling-${regime}`}
+          className={cn(
+            'ruling-word flex items-start gap-2 font-heading leading-tight font-semibold tracking-tight text-balance',
+            word.length > 18 ? 'text-2xl' : 'text-4xl',
+            unfinished ? 'text-foreground' : WORD[description.status],
+          )}
+        >
+          <Icon aria-hidden="true" className="mt-1 size-[0.8em] shrink-0" />
+          <span>{word}</span>
+        </p>
         <p className="text-[0.95rem] leading-relaxed">{description.headline}</p>
-        {ruling.caveat ? <p className="text-sm font-medium text-caution">{ruling.caveat}</p> : null}
+        {ruling.caveat ? <p className="text-sm font-medium">{ruling.caveat}</p> : null}
         {directNote ? <p className="text-sm text-muted-foreground">{directNote}</p> : null}
         {description.blockers.length ? (
           <ul data-testid="blockers" className="blockers space-y-3 border-t border-border/70 pt-3 text-sm">
@@ -60,12 +77,14 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
             ))}
           </ul>
         ) : null}
+        <a href="#cypher" className="link mt-auto inline-flex min-h-11 items-center gap-1 pt-1 text-sm">
+          <CodeIcon className="size-3.5" /> Show query
+        </a>
       </CardContent>
-      <CardContent>
-        <Separator className="bg-border/70" />
+      <CardFooter className="flex-col items-stretch bg-transparent py-0">
         <Accordion>
           <AccordionItem value="rule" className="border-0">
-            <AccordionTrigger className="py-3 font-sans text-sm text-primary">The rule</AccordionTrigger>
+            <AccordionTrigger className="py-3 font-sans text-sm">The rule</AccordionTrigger>
             <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
               <p>{rule}</p>
               <a href={ruleUrl} className="link mt-2 inline-flex min-h-11 items-center gap-1">
@@ -74,7 +93,7 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </CardContent>
+      </CardFooter>
     </Card>
   );
 }
@@ -90,7 +109,7 @@ export function RulingSection({ memo, rulings }: { memo: Memo; rulings: Rulings 
       <p className="mt-2 max-w-prose text-sm text-muted-foreground">
         The same ownership graph under the US and the UK test. They can disagree, and each ruling lists its own paths.
       </p>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="mt-6 grid items-stretch gap-4 md:grid-cols-2">
         <RegimeCell regime="ofac" title="OFAC" subtitle="United States, 50 Percent Rule" ruling={rulings.ofac} rule={OFAC_RULE} ruleUrl={OFAC_RULE_URL} directNote={directNote(memo.directListings, 'Listed directly')} />
         <RegimeCell regime="uk" title="UK" subtitle="OFSI, owned or controlled" ruling={rulings.uk} rule={UK_RULE} ruleUrl={UK_RULE_URL} directNote={directNote(memo.directUkListings, 'Designated directly')} />
       </div>

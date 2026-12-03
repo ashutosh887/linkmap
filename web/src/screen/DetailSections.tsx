@@ -2,10 +2,13 @@ import type { Memo } from '@/engine/types';
 import { designationView, flagLine, flagValues } from '@/engine/verdicts';
 import { band, keepDate } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
+import { CircleCheckIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { StakeBar } from '@/components/StakeBar';
 import { cn } from '@/lib/utils';
+import { formatCompanyName } from '@/lib/companyName';
 import { MemoSection } from './MemoSection';
 
 export function DesignationSection({ memo }: { memo: Memo }) {
@@ -31,7 +34,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
             })}
           >
             <h4 className="font-heading text-xl font-semibold">
-              {party.party}
+              {formatCompanyName(party.party)}
               <span className="block font-sans text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>
             </h4>
             {party.owners.length ? (
@@ -74,39 +77,65 @@ export function DesignationSection({ memo }: { memo: Memo }) {
 }
 
 export function FlagsSection({ memo }: { memo: Memo }) {
+  if (!memo.flags.length) return null;
   return (
     <MemoSection id="flags" title="Register flags" lede="Current PSC statements, super-secure records and exemptions on the register for this company.">
-      {memo.flags.length ? (
-        <ul data-testid="flags" className="flags divide-y divide-border overflow-hidden rounded-xl ring-1 ring-foreground/10">
-          {memo.flags.map((flag) => (
-            <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="bg-card px-4 py-3 text-sm">
-              {flagLine(flag)}
-            </li>
-          ))}
-        </ul>
-      ) : <p className="text-sm">None.</p>}
+      <ul data-testid="flags" className="flags divide-y divide-border overflow-hidden rounded-xl ring-1 ring-foreground/10">
+        {memo.flags.map((flag) => (
+          <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="bg-card px-4 py-3 text-sm">
+            {flagLine(flag)}
+          </li>
+        ))}
+      </ul>
     </MemoSection>
   );
 }
 
 export function ControlsSection({ memo }: { memo: Memo }) {
+  if (!memo.controls.length) return null;
   return (
     <MemoSection id="control" title="Control without ownership">
-      {memo.controls.length ? (
-        <ul data-testid="controls" className="controls divide-y divide-border overflow-hidden rounded-xl text-sm ring-1 ring-foreground/10">
-          {memo.controls.map((control) => {
-            const flags: string[] = [];
-            if (control.appoints) flags.push('appoints directors');
-            if (control.influence) flags.push('significant influence');
-            if (control.voting_lo != null && control.voting_hi != null) flags.push(`voting ${band(control.voting_lo, control.voting_hi)}`);
-            return (
-              <li key={control.rel_id} className="bg-card px-4 py-3">
-                {control.controller_name ?? control.controller_id}: {flags.join(', ') || 'control'}
-              </li>
-            );
-          })}
-        </ul>
-      ) : <p className="text-sm">None recorded. These paths are not multiplied and do not count toward a share.</p>}
+      <ul data-testid="controls" className="controls divide-y divide-border overflow-hidden rounded-xl text-sm ring-1 ring-foreground/10">
+        {memo.controls.map((control) => {
+          const flags: string[] = [];
+          if (control.appoints) flags.push('appoints directors');
+          if (control.influence) flags.push('significant influence');
+          if (control.voting_lo != null && control.voting_hi != null) flags.push(`voting ${band(control.voting_lo, control.voting_hi)}`);
+          return (
+            <li key={control.rel_id} className="bg-card px-4 py-3">
+              {control.controller_name ?? control.controller_id}: {flags.join(', ') || 'control'}
+            </li>
+          );
+        })}
+      </ul>
     </MemoSection>
+  );
+}
+
+export function NothingFoundSection({ memo }: { memo: Memo }) {
+  const rows = [
+    { id: 'control', empty: !memo.controls.length, name: 'Control without ownership', note: 'None recorded. These paths are not multiplied and do not count toward a share.' },
+    { id: 'flags', empty: !memo.flags.length, name: 'Register flags', note: 'None.' },
+    { id: 'loops', empty: !memo.loops.length, name: 'Ownership loops', note: 'None. No company that this one owns, directly or through one more company, owns it back.' },
+  ].filter((row) => row.empty);
+  if (!rows.length) return null;
+  return (
+    <section id="checked" aria-labelledby="checked-title" className="scroll-mt-36 lg:scroll-mt-24">
+      <Separator className="mb-10" />
+      <h3 id="checked-title" className="font-heading text-2xl font-semibold tracking-tight">Checked, nothing found</h3>
+      <Card className="mt-6 gap-0 py-0 shadow-none">
+        <ul className="divide-y divide-border">
+          {rows.map((row) => (
+            <li key={row.id} id={row.id} className="flex scroll-mt-36 items-start gap-3 px-4 py-3 lg:scroll-mt-24">
+              <CircleCheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+              <div className="text-sm">
+                <p className="font-medium">{row.name}</p>
+                <p className="text-muted-foreground">{row.note}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </section>
   );
 }

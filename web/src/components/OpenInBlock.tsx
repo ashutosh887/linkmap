@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { openInMcp, openInNeo4j } from '@/content/open-in';
 
-const linkClass = 'inline-flex min-h-11 items-center font-mono text-primary underline underline-offset-2';
+const linkClass = 'path inline-flex min-h-11 items-center';
 
 export function OpenInBlock() {
   return (
@@ -22,7 +22,7 @@ export function OpenInBlock() {
           <ol className="space-y-5">
             {openInNeo4j.steps.map((step, index) => (
               <li key={step.text} className="grid gap-2 sm:grid-cols-[2rem_1fr]">
-                <span className="num flex size-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground" aria-hidden="true">{index + 1}</span>
+                <span className="num flex size-6 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-foreground" aria-hidden="true">{index + 1}</span>
                 <div className="min-w-0 max-w-3xl space-y-2">
                   <p><span className="sr-only">Step {index + 1}. </span>{step.text}</p>
                   {step.command ? <CodeBlock code={step.command} label={`step ${index + 1}`} /> : null}
@@ -35,7 +35,7 @@ export function OpenInBlock() {
           </p>
           <ul className="grid gap-3 md:grid-cols-3">
             {openInNeo4j.facts.map((fact) => (
-              <li key={fact.value} className="space-y-1 rounded-xl bg-muted p-4">
+              <li key={fact.value} className="space-y-1 rounded-lg bg-muted p-4">
                 <p className="num font-heading text-2xl leading-tight font-semibold">{fact.value}</p>
                 <p className="text-sm">{fact.label}</p>
                 <p className="font-mono text-xs break-words text-muted-foreground">{fact.source}</p>
@@ -64,9 +64,9 @@ export function OpenInBlock() {
           <div className="max-w-3xl space-y-3">
             <p className="text-muted-foreground">Point an MCP client at the store. It gets two tools, and write and schema statements are rejected.</p>
             <CodeBlock code={openInMcp.command} label="MCP server command" />
-            <ul className="space-y-1 text-[0.95rem]">
+            <ul className="space-y-1 text-base">
               {openInMcp.tools.map((tool) => (
-                <li key={tool.name}><code className="font-mono text-[0.9em] font-medium">{tool.name}</code> {tool.what}.</li>
+                <li key={tool.name}><code className="font-mono text-sm font-medium">{tool.name}</code> {tool.what}.</li>
               ))}
             </ul>
           </div>
@@ -79,7 +79,7 @@ export function OpenInBlock() {
                     <p className="font-medium">{item.question}</p>
                     <p className="num mt-1 text-sm text-muted-foreground">{item.calls} tool calls</p>
                   </div>
-                  <p className="text-[0.95rem] leading-relaxed">{item.answer}</p>
+                  <p className="text-base leading-relaxed">{item.answer}</p>
                 </li>
               ))}
             </ol>

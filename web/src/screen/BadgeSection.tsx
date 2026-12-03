@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CopyIcon, DownloadIcon } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { badgeDataUrl, badgeSnippets, badgeSvg, type BadgeSegment } from '@/engine/badge';
 import { incompleteCount } from '@/engine/incomplete';
@@ -55,11 +56,7 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       id="badge"
       testId="badge"
       title="Embed this verdict"
-      lede={<>
-        A small badge of this memo's two results as of the register snapshot date printed on it, drawn in your browser. It never updates: a later designation or register change is not reflected, so treat an old badge as stale. It links to /screen/{memo.number}. A screening lead, not legal advice.
-        When the memo is INCOMPLETE, the badge shows the results in amber, because the screen did not reach every owner.
-        GitHub strips inline data images from README files: download the SVG and commit it there. The HTML snippet works wherever inline images are allowed.
-      </>}
+      lede="A small badge of this memo's two results, drawn in your browser. It shows the snapshot date and never updates."
     >
       <p className="inline-block rounded-lg bg-muted px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -68,6 +65,14 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
         <Button type="button" variant="outline" className="gap-2" onClick={download}><DownloadIcon />Download SVG</Button>
       </div>
       <p role="status" className="mt-2 min-h-5 text-sm text-primary">{status}</p>
+      <Accordion className="mt-2 max-w-prose">
+        <AccordionItem value="notes" className="border-0">
+          <AccordionTrigger className="py-2 font-sans text-sm">Limits of the badge</AccordionTrigger>
+          <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+            A later designation or register change is not reflected, so treat an old badge as stale. It links to /screen/{memo.number}. A screening lead, not legal advice. When the memo is INCOMPLETE the badge shows its results in amber. GitHub strips inline data images from README files: download the SVG and commit it there. The HTML snippet works wherever inline images are allowed.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </MemoSection>
   );
 }

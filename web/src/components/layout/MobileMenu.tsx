@@ -21,7 +21,7 @@ export default function MobileMenu() {
           </SheetTrigger>
           <SheetContent side="right" className="bg-background">
             <SheetHeader>
-              <SheetTitle className="font-heading text-xl font-bold">LinkMap</SheetTitle>
+              <SheetTitle className="font-heading text-xl font-semibold">LinkMap</SheetTitle>
             </SheetHeader>
             <nav aria-label="Mobile" className="flex flex-col gap-1 px-4">
               {[{ to: '/', label: 'Home' }, ...NAV].map((item) => (
@@ -32,7 +32,7 @@ export default function MobileMenu() {
                       to={item.to}
                       end={item.to === '/'}
                       className={({ isActive }) =>
-                        cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'h-12 justify-start px-3 text-lg', isActive ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground')
+                        cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'h-12 justify-start px-3 text-lg', isActive ? 'font-semibold text-primary' : 'text-foreground')
                       }
                     />
                   }

@@ -16,7 +16,7 @@ export function TourLink({ className }: { className?: string }) {
   );
 }
 
-export function TourLauncher({ ready }: { ready: boolean }) {
+export function TourLauncher({ ready, inline = false }: { ready: boolean; inline?: boolean }) {
   const [params, setParams] = useSearchParams();
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(tourDismissed);
@@ -33,10 +33,10 @@ export function TourLauncher({ ready }: { ready: boolean }) {
   if (!ready) return null;
   return (
     <>
-      <div className="mb-3 flex justify-end">
-        <Button type="button" variant={dismissed ? 'ghost' : 'outline'} size="sm" data-testid="tour-start" className="h-11 gap-1.5" onClick={() => setOpen(true)}>
+      <div className={inline ? undefined : 'mb-3 flex justify-end'}>
+        <Button type="button" variant={dismissed ? 'ghost' : 'outline'} size="sm" data-testid="tour-start" aria-label={inline ? 'Take the tour' : undefined} className="h-11 gap-1.5" onClick={() => setOpen(true)}>
           <CompassIcon />
-          {dismissed ? 'Take the tour' : 'Take the tour, about 60 seconds'}
+          {inline ? <><span className="sm:hidden">Tour</span><span className="hidden sm:inline">Take the tour</span></> : dismissed ? 'Take the tour' : 'Take the tour, about 60 seconds'}
         </Button>
       </div>
       {open ? (

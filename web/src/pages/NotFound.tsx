@@ -23,7 +23,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto grid min-h-[60vh] max-w-6xl items-start gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
       <div>
-        <p className="num display text-7xl text-primary sm:text-8xl">404</p>
+        <p className="num font-heading text-6xl font-semibold text-foreground sm:text-7xl">404</p>
         <p className="sr-only">Error 404</p>
         <h1 className="mt-4 max-w-xl text-3xl font-bold sm:text-4xl">This page is not in the register</h1>
         <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">No page exists at this address. Company memos live at /screen/ followed by the company number, such as 01126618.</p>
@@ -41,7 +41,7 @@ export default function NotFound() {
             {content.examples.map((example) => (
               <li key={example.number}>
                 <Link to={`/screen/${example.number}`} className="flex min-h-11 flex-col gap-0.5 rounded-md px-2 py-2 hover:bg-muted">
-                  <span className="font-medium text-primary underline underline-offset-2">{example.name}</span>
+                  <span className="font-medium text-foreground underline underline-offset-2">{example.name}</span>
                   <span className="text-sm text-muted-foreground"><span className="num font-mono">{example.number}</span> {example.chip}</span>
                 </Link>
               </li>

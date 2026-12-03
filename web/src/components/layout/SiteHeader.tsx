@@ -14,7 +14,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     buttonVariants({ variant: 'ghost' }),
     'min-w-11 px-3.5 text-muted-foreground',
-    isActive && 'bg-accent font-semibold text-accent-foreground hover:bg-accent',
+    isActive && 'font-semibold text-primary hover:bg-muted hover:text-primary',
   );
 
 function MenuButton({ onClick }: { onClick: () => void }) {

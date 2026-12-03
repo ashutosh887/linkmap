@@ -25,6 +25,8 @@ const appLd = {
   '@type': 'WebApplication',
   name: 'LinkMap',
   url: ORIGIN,
+  image: `${ORIGIN}/icon-512.png`,
+  publisher: { '@type': 'Organization', name: 'LinkMap', url: ORIGIN, logo: { '@type': 'ImageObject', url: `${ORIGIN}/icon-512.png`, width: 512, height: 512 } },
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Any modern browser',
   description: ROUTES.home.description,

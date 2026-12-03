@@ -15,6 +15,8 @@ for (const [name, path] of shots) {
   await page.goto(`${base}${path}`);
   if (path.startsWith('/screen/')) await page.waitForSelector('[data-testid="company-number"]', { timeout: 120000 });
   await page.waitForTimeout(1500);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
   const file = join(root, 'assets', 'readme', `${name}.png`);
   await page.screenshot({ path: file, clip: { x: 0, y: 0, width: 1280, height: 800 } });
   console.log(file);

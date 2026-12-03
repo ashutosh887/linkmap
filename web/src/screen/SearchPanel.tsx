@@ -1,4 +1,4 @@
-import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { CheckCircle2Icon, LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -21,6 +21,7 @@ interface Props {
   scanError: string | null;
   activeNumber: string | undefined;
   compact: boolean;
+  action?: ReactNode;
 }
 
 function EngineStatus() {
@@ -54,7 +55,7 @@ function EngineStatus() {
   );
 }
 
-export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWord, suggestions, scan, scanError, activeNumber, compact }: Props) {
+export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWord, suggestions, scan, scanError, activeNumber, compact, action }: Props) {
   const engine = useEngine();
   const arrowed = useRef(false);
   
@@ -78,7 +79,8 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
 
   return (
     <section aria-label="Search" data-compact={compact} className={compact ? 'rounded-xl bg-card p-3 ring-1 ring-foreground/10' : 'rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:p-6'}>
-      <form onSubmit={submit} role="search" autoComplete="off">
+      <div className={action ? 'flex items-start gap-2' : undefined}>
+      <form onSubmit={submit} role="search" autoComplete="off" className={action ? 'min-w-0 flex-1' : undefined}>
         <label htmlFor="query" className={compact ? 'sr-only' : 'mb-1 block font-heading text-lg font-semibold'}>Company number or name</label>
         <p id="query-hint" className={compact ? 'sr-only' : 'mb-3 text-sm text-muted-foreground'}>A number such as 01544410 or SC123456, or the first words of the name.</p>
         <Command shouldFilter={false} className="overflow-visible rounded-none! bg-transparent p-0" loop>
@@ -128,6 +130,8 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
           ) : null}
         </Command>
       </form>
+      {action}
+      </div>
       {suggestions.kind === 'searching' ? <p role="status" className="mt-3 text-sm text-muted-foreground">Searching company names.</p> : null}
       {suggestions.kind === 'empty' ? (
         <div data-testid="suggestions" id="suggestions" aria-live="polite" className="mt-3">

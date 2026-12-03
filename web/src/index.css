@@ -57,7 +57,7 @@
   --secondary-foreground: #15143a;
   --muted: #ebecf5;
   --muted-foreground: #53557a;
-  --accent: #e3e4f6;
+  --accent: #ebecf5;
   --accent-foreground: #15143a;
   --destructive: #c42b1c;
   --border: #d9dbea;
@@ -84,17 +84,16 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-variation-settings: 'opsz' 14, 'wdth' 100;
+    font-variation-settings: 'wdth' 100;
     font-size: 1rem;
     line-height: 1.6;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    font-variation-settings: 'opsz' 48, 'wdth' 90;
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.15;
     text-wrap: balance;
-    font-weight: 650;
+    font-weight: 600;
   }
   a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
   code, kbd, pre, samp { font-family: var(--font-mono); font-feature-settings: 'zero' 1; }
@@ -118,17 +117,20 @@
   .prose-measure { max-width: 62ch; }
   .display {
     font-family: var(--font-heading);
-    font-variation-settings: 'opsz' 96, 'wdth' 82;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
   }
   .link {
-    color: var(--primary);
+    color: var(--foreground);
     text-decoration-line: underline;
     text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
   }
-  .link:hover { text-decoration-color: currentColor; }
+  .link:hover { text-decoration-color: var(--primary); }
+  .path { font-family: var(--font-mono); font-size: 0.75rem; color: var(--foreground); overflow-wrap: anywhere; word-break: normal; text-decoration: none; }
+  .path:hover { text-decoration: underline; text-decoration-color: var(--primary); }
+  .selected-rule { background: var(--muted); box-shadow: inset 2px 0 0 var(--foreground); }
+  .text-display { font-size: clamp(2.75rem, 5vw, 3.5rem); }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

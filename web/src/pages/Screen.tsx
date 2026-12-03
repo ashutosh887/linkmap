@@ -135,12 +135,13 @@ export default function Screen() {
         scanError={scanError}
         activeNumber={number}
         compact={Boolean(number)}
+        action={state.kind === 'ready' ? <TourLauncher ready inline /> : null}
       />
       <div id="memo" ref={memoRegion} tabIndex={-1} className={`scroll-mt-20 outline-none ${number ? 'mt-4 min-h-[150vh]' : 'mt-10'}`}>
         {failure ? null : <>
         {state.kind === 'queued' ? <MemoSkeleton text={`Queued: ${state.label} will open as soon as the engine has loaded.`} /> : null}
         {state.kind === 'loading' ? <MemoSkeleton text={`Fetching the ownership closure for ${state.number} from the register shards, then running the memo.`} /> : null}
-        {state.kind === 'ready' ? <><TourLauncher ready /><MemoView key={state.memo.number} memo={state.memo} /></> : null}
+        {state.kind === 'ready' ? <MemoView key={state.memo.number} memo={state.memo} /> : null}
         {state.kind === 'notfound' ? (
           <Alert data-testid="notfound">
             <SearchXIcon />

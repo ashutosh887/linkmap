@@ -8,6 +8,7 @@ import { incompleteCount } from '@/engine/incomplete';
 import { formatCount } from '@/lib/format';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { formatCompanyName } from '@/lib/companyName';
 import { Stamp } from '@/components/Stamp';
 import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
@@ -36,7 +37,7 @@ function DownloadButton({ number }: { number: string }) {
         <DownloadIcon />
         Download screening memo
       </Button>
-      <p className="mt-2 hidden text-xs leading-relaxed text-muted-foreground lg:block">
+      <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground lg:block">
         Markdown with every statement and parameter, the store sha256, the snapshot date and the one command that reruns it.
       </p>
       <p role="status" className="mt-1 text-sm text-primary">{status}</p>
@@ -53,14 +54,11 @@ function Figure({ label, value }: { label: string; value: string | number }) {
   );
 }
 
-function RulingRow({ label, ruling }: { label: string; ruling: Ruling }) {
+function StatusLine({ label, ruling }: { label: string; ruling: Ruling }) {
   return (
-    <div className="flex flex-col items-start gap-1.5 py-2">
+    <div className="flex items-center justify-between gap-2" data-tone={ruling.description.status}>
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd data-tone={ruling.description.status}>
-        <Stamp tone={toneOf(ruling.description.status)} size="lg">{ruling.short}</Stamp>
-        {ruling.caveat ? <span className="mt-1 block text-xs text-caution">{ruling.word}</span> : null}
-      </dd>
+      <dd><Stamp tone={ruling.caveat ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
     </div>
   );
 }
@@ -79,7 +77,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
       <CardHeader>
         <CardTitle>
           <h2 data-testid="company-name" className="company text-2xl leading-tight font-semibold [overflow-wrap:anywhere]">
-            {title}
+            <span title={title}>{formatCompanyName(title)}</span>
             <span data-testid="company-number" className="number num mt-2 block font-mono text-sm font-normal text-muted-foreground">{memo.number}</span>
           </h2>
         </CardTitle>
@@ -93,9 +91,9 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <dl className="divide-y divide-border rounded-lg bg-muted/60 px-3">
-          <RulingRow label="United States, OFAC 50 Percent Rule" ruling={rulings.ofac} />
-          <RulingRow label="United Kingdom, OFSI owned or controlled" ruling={rulings.uk} />
+        <dl className="space-y-1.5 rounded-lg bg-muted/60 p-3">
+          <StatusLine label="OFAC" ruling={rulings.ofac} />
+          <StatusLine label="UK" ruling={rulings.uk} />
         </dl>
         {rulings.finding.length ? (
           <div data-testid="designation-finding" className="mt-3 space-y-1 rounded-lg bg-caution-soft px-3 py-2 text-sm text-foreground">
@@ -103,7 +101,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
           </div>
         ) : null}
         {gaps ? (
-          <p data-testid="incomplete-summary" className="mt-3 text-sm font-medium text-caution">
+          <p data-testid="incomplete-summary" className="mt-3 text-sm font-medium">
             INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling section.
           </p>
         ) : null}

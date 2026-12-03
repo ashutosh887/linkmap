@@ -1,4 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { Fragment, lazy, Suspense } from 'react';
+import { ArrowRightIcon, ShieldAlertIcon } from 'lucide-react';
+import { Stamp } from '@/components/Stamp';
+import { formatCompanyName } from '@/lib/companyName';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -18,7 +21,7 @@ const chainText = (chain: ChainRow) => chain.path.join(' \u2192 ');
 const chainStakes = (chain: ChainRow) => chain.lo_stakes.map((lo, index) => band(lo, chain.hi_stakes[index] ?? lo)).join(' \u00d7 ');
 
 const VERDICT_STYLE: Record<Owner['verdict'], string> = {
-  confirmed: 'border-primary/25 bg-primary/10 text-primary',
+  confirmed: 'border-foreground/30 bg-muted font-semibold text-foreground',
   possible: 'border-caution/30 bg-caution-soft text-caution',
   'below 25%': 'border-border bg-muted text-muted-foreground',
 };
@@ -34,7 +37,7 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
     <Card data-testid="owner-detail" className="gap-4 shadow-none">
       <CardHeader>
         <CardTitle className="text-lg">
-          {owner.name}: <span className="num">{band(owner.lo, owner.hi)}</span>
+          {formatCompanyName(owner.name)}: <span className="num">{band(owner.lo, owner.hi)}</span>
         </CardTitle>
         <CardDescription className="max-w-prose leading-relaxed">
           Each chain multiplies the stakes along it; the chains add up{capped ? ' and are capped at 100%' : ''}. The answer rests on {owner.witnessK} of the {formatCount(owner.witnessN)} ownership links in this store; the witness statement under Cypher returns their ids.
@@ -43,13 +46,20 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
       <CardContent>
         <ol className="chains space-y-3">
           {owner.chains.map((chain) => (
-            <li key={chain.rel_ids.join()} className="border-l-2 border-primary pl-3 text-sm">
-              <div>{chainText(chain)}</div>
-              <div className="num text-muted-foreground">{chainStakes(chain)} = {band(chain.chain_lo, chain.chain_hi)}</div>
+            <li key={chain.rel_ids.join()} className="space-y-1.5 rounded-lg bg-muted/50 p-3 text-sm">
+              <div aria-label={chainText(chain)} className="flex flex-wrap items-center gap-1.5">
+                {chain.path.map((name, index) => (
+                  <Fragment key={`${name}-${index}`}>
+                    {index > 0 ? <ArrowRightIcon aria-hidden="true" className="size-3.5 text-muted-foreground" /> : null}
+                    <span className="rounded-md border border-border bg-background px-2 py-0.5 font-medium">{formatCompanyName(name)}</span>
+                  </Fragment>
+                ))}
+              </div>
+              <div className="font-mono tabular-nums">{chainStakes(chain)} = <strong>{band(chain.chain_lo, chain.chain_hi)}</strong></div>
             </li>
           ))}
         </ol>
-        <p className="num mt-4 border-t border-border pt-3 text-sm font-semibold">Sum{capped ? ' (capped)' : ''}: {band(owner.lo, owner.hi)}</p>
+        <p className="mt-4 border-t border-border pt-3 font-mono text-sm font-semibold tabular-nums">Sum{capped ? ' (capped)' : ''}: {band(owner.lo, owner.hi)}</p>
         {owner.listings.length ? <p className="mt-2 text-sm text-muted-foreground">On the OFAC SDN list: {owner.listings.map(listingText).join('; ')}.</p> : null}
         {owner.ukListings.length ? <p className="mt-2 text-sm text-muted-foreground">On the UK sanctions list: {owner.ukListings.map(listingText).join('; ')}.</p> : null}
       </CardContent>
@@ -107,16 +117,19 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                           toggle(owner.ownerId);
                         }
                       }}
-                      className={cn('cursor-pointer', isSelected && 'selected bg-accent hover:bg-accent shadow-[inset_3px_0_0_var(--color-primary)]')}
+                      className={cn('cursor-pointer', isSelected && 'selected bg-muted hover:bg-muted shadow-[inset_2px_0_0_var(--color-foreground)]')}
                     >
                       <TableCell className="whitespace-normal pl-4">
-                        <span className="font-medium">{owner.name}</span>
+                        <span className="font-medium" title={owner.name}>{formatCompanyName(owner.name)}</span>
                         {owner.listings.length || owner.ukListings.length ? (
-                          <span className="mt-0.5 block text-xs text-danger">
-                            {owner.listings.length ? `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}` : ''}
-                            {owner.listings.length && owner.ukListings.length ? ', ' : ''}
-                            {owner.ukListings.length ? `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}` : ''}
-                          </span>
+                          <Stamp tone="blocked" className="mt-1.5 flex h-auto w-fit max-w-full gap-1.5 py-0.5 whitespace-normal">
+                            <ShieldAlertIcon aria-hidden="true" />
+                            <span>
+                              {owner.listings.length ? `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}` : ''}
+                              {owner.listings.length && owner.ukListings.length ? ', ' : ''}
+                              {owner.ukListings.length ? `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}` : ''}
+                            </span>
+                          </Stamp>
                         ) : null}
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{owner.type}</TableCell>

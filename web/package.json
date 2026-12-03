@@ -16,6 +16,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "brand": "node scripts/brand.mjs write",
+    "brand:check": "node scripts/brand.mjs check",
     "sync-engine": "node scripts/sync-engine.mjs",
     "postinstall": "node scripts/sync-engine.mjs"
   },

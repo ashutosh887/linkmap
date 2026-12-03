@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, DownloadIcon, FileUpIcon, HistoryIcon, LockIcon, SearchIcon, Trash2Icon, UploadIcon } from 'lucide-react';
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, DownloadIcon, FileUpIcon, LockIcon, SearchIcon, Trash2Icon, UploadIcon } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
@@ -193,9 +193,9 @@ export default function Portfolio() {
     <>
       <Seo route={ROUTES.portfolio} />
       <PageHeader title="Screen a portfolio">
-        <p>Paste, drop or choose a list of up to {PORTFOLIO_LIMIT} UK company numbers. Each gets the OFAC 50% and UK owned-or-controlled ruling, register flags and ownership loops.</p>
+        <p>Paste, drop or choose up to {PORTFOLIO_LIMIT} UK company numbers. Each gets the OFAC 50% and UK owned-or-controlled ruling, register flags and ownership loops.</p>
       </PageHeader>
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
         <section aria-labelledby="portfolio-input-title" className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <Card>
             <CardHeader>
@@ -207,7 +207,7 @@ export default function Portfolio() {
                 onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={onDrop}
-                className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-dashed border-input p-4 transition-colors', dragging && 'border-primary bg-primary/5')}
+                className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 min-h-32 rounded-lg border border-dashed border-input p-4 transition-colors', dragging && 'border-primary bg-primary/5')}
               >
                 <UploadIcon aria-hidden className="size-5 text-muted-foreground" />
                 <p className="min-w-0 flex-1 basis-48 text-sm font-medium">Drop a CSV or text file here</p>
@@ -216,7 +216,7 @@ export default function Portfolio() {
                 <input ref={fileInput} id="portfolio-file" type="file" tabIndex={-1} aria-hidden="true" aria-label="Choose a company list file" accept=".csv,.tsv,.txt,text/csv,text/plain" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readFile(file); event.target.value = ''; }} />
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="portfolio-input" className="block text-sm font-medium">Or paste numbers</label>
+                <label htmlFor="portfolio-input" className="block text-sm font-medium">Or paste numbers <span className="font-normal text-muted-foreground">(one number per line)</span></label>
                 <Textarea
                   id="portfolio-input"
                   value={text}
@@ -224,7 +224,7 @@ export default function Portfolio() {
                   placeholder={'02873779\n1126618\nSC123456'}
                   spellCheck={false}
                   rows={5}
-                  className="max-h-56 min-h-28 overflow-y-auto font-mono text-sm"
+                  className="max-h-56 min-h-28 overflow-y-auto font-mono text-sm placeholder:text-muted-foreground/60"
                 />
               </div>
             </CardContent>
@@ -239,24 +239,20 @@ export default function Portfolio() {
               </p>
             </CardFooter>
           </Card>
-          <div className="space-y-4 self-start">
-            <Alert id="portfolio-privacy">
-              <LockIcon aria-hidden />
-              <AlertTitle>Nothing is uploaded</AlertTitle>
-              <AlertDescription>Your list stays in this tab. The page downloads public register shards and runs every Cypher statement here, in Relate compiled to WebAssembly.</AlertDescription>
-            </Alert>
-            <Alert id="portfolio-memory">
-              <HistoryIcon aria-hidden />
-              <AlertTitle>Saved runs</AlertTitle>
-              <AlertDescription>
+          <Alert id="portfolio-privacy" className="self-start">
+            <LockIcon aria-hidden />
+            <AlertTitle>Nothing is uploaded</AlertTitle>
+            <AlertDescription>
+              <p>Your list stays in this tab. The page downloads public register shards and runs every Cypher statement here, in Relate compiled to WebAssembly.</p>
+              <div id="portfolio-memory" className="mt-3 border-t border-border pt-3">
                 <p data-testid="memory-note">This browser keeps verdicts from your last {MAX_RUNS} runs to show what changed, and nothing leaves it.</p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Button id="portfolio-clear-runs" variant="outline" className="min-h-11" disabled={!storedRuns} onClick={clearRuns}><Trash2Icon />Clear saved runs</Button>
                   <span data-testid="memory-count" className="num text-muted-foreground">{storedRuns} saved</span>
                 </div>
-              </AlertDescription>
-            </Alert>
-          </div>
+              </div>
+            </AlertDescription>
+          </Alert>
         </section>
 
         {failure ? (
@@ -336,7 +332,7 @@ export default function Portfolio() {
                       return (
                         <TableRow key={row.number} data-number={row.number} data-risk={risk}>
                           <TableCell className="font-mono">
-                            {row.found ? <Link to={`/screen/${row.number}`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{row.number}</Link> : row.number}
+                            {row.found ? <Link to={`/screen/${row.number}`} className="inline-flex min-h-11 items-center text-foreground underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{row.number}</Link> : row.number}
                           </TableCell>
                           <TableCell className="min-w-40 max-w-56 whitespace-normal">{row.found ? (row.name ?? <span className="text-muted-foreground">Name not in the snapshot</span>) : <span className="text-muted-foreground">Not in the register snapshot</span>}</TableCell>
                           <TableCell><Stamp tone={RISK_TONES[risk]}>{RISK_WORDS[risk]}</Stamp></TableCell>
@@ -370,9 +366,24 @@ export default function Portfolio() {
           {outcome && progress.done ? <div className="mt-8"><RunChanges outcome={outcome} /></div> : null}
           </section>
         ) : (
-          <div id="portfolio-empty" className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">Results appear here as each company is screened.</p>
-            <p className="mt-1">Paste company numbers above, or choose the sample companies to see a run.</p>
+          <div id="portfolio-empty" className="space-y-3">
+            <p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">Results appear here as each company is screened.</span> Paste company numbers above, or choose the sample companies to see a run.</p>
+            <Card className="py-0">
+              <Table aria-hidden="true">
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    {['Company', 'OFAC 50%', 'UK owned or controlled', 'Flags'].map((label) => <TableHead key={label} className="px-3 font-medium text-muted-foreground">{label}</TableHead>)}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {Array.from({ length: 3 }, (_, index) => (
+                    <TableRow key={index} className="hover:bg-transparent">
+                      {[0, 1, 2, 3].map((cell) => <TableCell key={cell} className="px-3 py-4"><Skeleton className="h-4 w-3/4 animate-none" /></TableCell>)}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
           </div>
         )}
       </div>

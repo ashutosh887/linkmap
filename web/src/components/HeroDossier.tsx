@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Stamp } from '@/components/Stamp';
-import { StakeBar } from '@/components/StakeBar';
+import { StakeBar, StakeScale } from '@/components/StakeBar';
 import { heroCase } from '@/content/hero-case';
 
 function parseBand(stake: string) {
@@ -10,43 +10,41 @@ function parseBand(stake: string) {
   return { low, high };
 }
 
-function parseEffective(effective: string) {
-  return parseBand(effective);
-}
-
 export function HeroDossier() {
-  const links = heroCase.chain;
-  const effective = parseEffective(heroCase.effective);
+  const effective = parseBand(heroCase.effective);
   return (
     <figure>
-      <Card className="rounded-2xl shadow-lg ring-1 ring-foreground/10">
+      <Card className="rounded-lg shadow-none ring-1 ring-foreground/15">
         <CardHeader>
-          <CardTitle className="font-heading text-2xl">{heroCase.name}</CardTitle>
-          <p className="num font-mono text-sm text-muted-foreground">Company {heroCase.number}</p>
+          <CardTitle className="font-heading text-xl">{heroCase.name}</CardTitle>
+          <p className="num font-mono text-xs text-muted-foreground">Company {heroCase.number}</p>
         </CardHeader>
         <CardContent className="space-y-5">
-          <ol aria-label="Ownership chain, owner first" className="space-y-5">
-            {links.map((link) => {
-              const band = parseBand(link.stake);
-              return (
-                <li key={link.name} className="space-y-2">
-                  <div>
-                    <p className="font-semibold">{link.name}</p>
-                    <p className="text-sm text-muted-foreground">{link.kind}, {link.note}</p>
-                  </div>
-                  <StakeBar low={band.low} high={band.high} size="sm" showScale />
-                  <p className="num text-sm font-medium">holds {link.stake} of the next</p>
-                </li>
-              );
-            })}
-            <li className="space-y-2">
-              <p className="font-semibold">{heroCase.name}</p>
-              <StakeBar low={effective.low} high={effective.high} size="md" showScale />
-              <p className="num text-sm text-muted-foreground">Effective share of the owner: <span className="font-semibold text-foreground">{heroCase.effective}</span></p>
-            </li>
-          </ol>
-          <Separator />
-          <dl className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <StakeScale className="mb-1" />
+            <ol aria-label="Ownership chain, owner first" className="space-y-3">
+              {heroCase.chain.map((link) => {
+                const band = parseBand(link.stake);
+                return (
+                  <li key={link.name} className="space-y-1">
+                    <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                      <span className="font-semibold">{link.name}</span>
+                      <span className="num text-muted-foreground">holds {link.stake}</span>
+                    </p>
+                    <StakeBar low={band.low} high={band.high} size="sm" />
+                  </li>
+                );
+              })}
+              <li className="space-y-1 border-t border-border pt-3">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                  <span className="font-semibold">Owner's share of {heroCase.name}</span>
+                  <span className="num font-semibold">{heroCase.effective}</span>
+                </p>
+                <StakeBar low={effective.low} high={effective.high} size="md" />
+              </li>
+            </ol>
+          </div>
+          <dl className="grid gap-4 border-t border-border pt-5">
             <div className="space-y-2">
               <dt className="text-sm text-muted-foreground">United States, OFAC</dt>
               <dd><Stamp tone="blocked" size="lg" animate>{heroCase.ofac.word}</Stamp></dd>
@@ -56,14 +54,12 @@ export function HeroDossier() {
               <dd><Stamp tone="clear" size="lg" animate>{heroCase.uk.word}</Stamp></dd>
             </div>
           </dl>
-        </CardContent>
-        <CardFooter>
-          <Link to={`/screen/${heroCase.number}`} className="link inline-flex min-h-11 items-center text-sm font-medium">
+          <Button variant="outline" size="lg" className="w-full" render={<Link to={`/screen/${heroCase.number}`} />} nativeButton={false}>
             Open the full memo
-          </Link>
-        </CardFooter>
+          </Button>
+        </CardContent>
       </Card>
-      <figcaption className="mt-4 text-sm text-muted-foreground">From the 1 December 2026 register. The Willett Hotel is on the OFAC list, so the 50% rule blocks Robinbest. The UK test finds no designated person above 50% or in control.</figcaption>
+      <figcaption className="mt-3 text-sm text-muted-foreground">From the 1 December 2026 register. Each stake is a band, and bands multiply down the chain into one interval. The Willett Hotel is on the OFAC list, so the 50% rule blocks Robinbest. The UK test finds no designated person above 50% or in control.</figcaption>
     </figure>
   );
 }
