@@ -1,0 +1,523 @@
+command: /tmp/lmvenv/bin/python scripts/diff_generated.py
+engines: Relate CLI (Relate v1.5.0) on data/work/bughunt/synthetic.rl read-only (write statements on a fresh copy); Relate WASM (@relate/relate-wasm 1.5.0 under Node v24.14.0); Neo4j 2026.10.2 community over Bolt (a read statement in a transaction rolled back; a write statement committed, then the graph wiped and reloaded)
+data: scripts/diff_synthetic_graph.py (40 Co, 6 Per, 40 OWNS, 3 CONTROLS; loops, a diamond, parallel edges, a self-loop, a 10-hop chain, nulls, temporal values, points, 3-d vectors; plus a 5-node S graph with tied shortest paths)
+statements: 522 in scripts/diff_statements.py; rows compared order-insensitively unless the final RETURN has ORDER BY; floats to 1e-9 relative
+wall time: 28 s
+
+cli vs neo4j: both-error 35, error-one-side 10, match 460, rows-differ 17
+wasm vs cli: both-error 38, match 484
+wasm vs neo4j: both-error 35, error-one-side 10, match 460, rows-differ 17
+hangs, crashes or signals: 0 
+largest CLI max RSS: B07 25 MB, R113 23 MB, R117 23 MB
+largest WASM linear memory after a statement: R99 22 MB
+
+every statement where any pair differs, errors on one side, hangs or crashes:
+
+[C20] MATCH (o) WHERE (o)-[:OWNS]->{2}(:Co {id: 'c08'}) RETURN o.id ORDER BY o.id
+  cli vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Invalid input '{': expected '(' (line 1, column 30 (offset: 29))
+"MATCH (o) WHERE (o)-[:OWNS]->{2}(:Co {id: 'c08'}) RETURN o.id ORDER BY o.id"
+                              ^
+  wasm vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Invalid input '{': expected '(' (line 1, column 30 (offset: 29))
+"MATCH (o) WHERE (o)-[:OWNS]->{2}(:Co {id: 'c08'}) RETURN o.id ORDER BY o.id"
+                              ^
+  cli rows: [{"o.id": "c05"}, {"o.id": "p03"}]
+  wasm rows: [{"o.id": "c05"}, {"o.id": "p03"}]
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Invalid input '{': expected '(' (line 1, column 30 (offset: 29))
+"MATCH (o) WHERE (o)-[:OWNS]->{2}(:Co {id: 'c08'}) RETURN o.id ORDER BY o.id"
+                              ^
+
+[D13] MATCH (a:Co {id: 'c01'}), (b:Co {id: 'c01'}) MATCH p = shortestPath((a)-[:OWNS*]->(b)) RETURN length(p) AS len
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: execution: ShortestPathCommonEndNodes: The shortest path algorithm does not work when the start and end nodes are the same.
+  wasm error: ShortestPathCommonEndNodes: The shortest path algorithm does not work when the start and end nodes are the same.
+  neo4j error: Neo.DatabaseError.Statement.ExecutionFailed: The shortest path algorithm does not work when the start and end nodes are the same. This can happen if you
+perform a shortestPath search after a cartesian product that might have the same start and end nodes for some
+of the rows passed to shortestPath. I
+
+[F04] MATCH ()-[r:OWNS]->() RETURN percentileCont(r.lo, 0.5) AS pc, percentileDisc(r.lo, 0.5) AS pd, percentileCont(r.pct, 0.9) AS p9
+  cli vs neo4j: rows-differ first differing row: [["float", 50.0], 50, ["float", 0.966]] vs [50, 50, ["float", 0.966]]
+  wasm vs neo4j: rows-differ first differing row: [["float", 50.0], 50, ["float", 0.966]] vs [50, 50, ["float", 0.966]]
+  cli rows: [{"pc": 50.0, "pd": 50, "p9": 0.9659999999999999}]
+  wasm rows: [{"pc": 50.0, "pd": 50, "p9": 0.9659999999999999}]
+  neo4j rows: [{"pc": 50, "pd": 50, "p9": 0.9659999999999999}]
+
+[F05] MATCH ()-[r:OWNS]->() RETURN count(DISTINCT r.lo) AS d, collect(DISTINCT r.lo) AS l
+  cli vs neo4j: rows-differ first differing row: [10, [50, 25, 75, 10, 100, 60, 90, 40, 5, 70]] vs [10, [50, 25, 75, 10, 100, 90, 60, 5, 40, 70]]
+  wasm vs neo4j: rows-differ first differing row: [10, [50, 25, 75, 10, 100, 60, 90, 40, 5, 70]] vs [10, [50, 25, 75, 10, 100, 90, 60, 5, 40, 70]]
+  cli rows: [{"d": 10, "l": [50, 25, 75, 10, 100, 60, 90, 40, 5, 70]}]
+  wasm rows: [{"d": 10, "l": [50, 25, 75, 10, 100, 60, 90, 40, 5, 70]}]
+  neo4j rows: [{"d": 10, "l": [50, 25, 75, 10, 100, 90, 60, 5, 40, 70]}]
+
+[F15] MATCH ()-[r:OWNS]->() WHERE r.dur IS NOT NULL RETURN sum(r.dur) AS total, avg(r.dur) AS mean
+  cli vs neo4j: rows-differ first differing row: ["P32Y9M161DT129H", "P2Y4M13DT25H23M30.428571423S"] vs ["P32Y9M161DT129H", "P2Y4M14DT1H23M30.428571413S"]
+  wasm vs neo4j: rows-differ first differing row: ["P32Y9M161DT129H", "P2Y4M13DT25H23M30.428571423S"] vs ["P32Y9M161DT129H", "P2Y4M14DT1H23M30.428571413S"]
+  cli rows: [{"total": "P32Y9M161DT129H", "mean": "P2Y4M13DT25H23M30.428571423S"}]
+  wasm rows: [{"total": "P32Y9M161DT129H", "mean": "P2Y4M13DT25H23M30.428571423S"}]
+  neo4j rows: [{"total": "P32Y9M161DT129H", "mean": "P2Y4M14DT1H23M30.428571413S"}]
+
+[G19] RETURN size('héllo') AS s, size([1, [2, 3]]) AS l, toString([1, 2]) AS ts
+  cli vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Type mismatch: expected Boolean, Float, Integer, Point, String, UUID, Duration, Date, Time, LocalTime, LocalDateTime, DateTime, Vector, List<Any>, Map, Node, Relationship or Path but was List<Integer> (line 1, column 61 (offset: 60))
+"RETURN size('héllo') AS s,
+  wasm vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Type mismatch: expected Boolean, Float, Integer, Point, String, UUID, Duration, Date, Time, LocalTime, LocalDateTime, DateTime, Vector, List<Any>, Map, Node, Relationship or Path but was List<Integer> (line 1, column 61 (offset: 60))
+"RETURN size('héllo') AS s,
+  cli rows: [{"s": 5, "l": 2, "ts": "[1, 2]"}]
+  wasm rows: [{"s": 5, "l": 2, "ts": "[1, 2]"}]
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Type mismatch: expected Boolean, Float, Integer, Point, String, UUID, Duration, Date, Time, LocalTime, LocalDateTime, DateTime, Vector, List<Any>, Map, Node, Relationship or Path but was List<Integer> (line 1, column 61 (offset: 60))
+"RETURN size('héllo') AS s,
+
+[H04] MATCH p = (t:Co {id: 'c20'})<-[:OWNS*]-(o) RETURN o.id, reduce(s = 1, r IN relationships(p) | s * r.lo) AS prod ORDER BY o.id
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: integer out of range
+  wasm error: type error: integer out of range
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: long overflow
+
+[H05] MATCH p = (t:Co {id: 'c20'})<-[:OWNS*]-(o:Per) RETURN reduce(s = 1, r IN relationships(p) | s * r.hi) AS prod
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: integer out of range
+  wasm error: type error: integer out of range
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: long overflow
+
+[K13] RETURN $big + 1 AS overflow  params={"big": 9223372036854775807}
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: integer out of range
+  wasm error: type error: integer out of range
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: long overflow
+
+[K26] MATCH (a:Co {id: $a})-[:OWNS*1..$d]->(b) RETURN b.id  params={"a": "c10", "d": 2}
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: InvalidParameterUse: a parameter may not be used as a relationship predicate outside of CREATE
+  wasm error: syntax error: InvalidParameterUse: a parameter may not be used as a relationship predicate outside of CREATE
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Parameter maps cannot be used in `MATCH` patterns (use a literal map instead, e.g. `{id: $d.id}`) (line 1, column 33 (offset: 32))
+"MATCH (a:Co {id: $a})-[:OWNS*1..$d]->(b) RETURN b.id"
+                                 ^
+
+[K34] CREATE (n:Tmp {v: $v}) RETURN n.v AS v  params={"v": {"a": 1}}
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: InvalidPropertyType
+  wasm error: type error: InvalidPropertyType
+  neo4j error: Neo.ClientError.Statement.TypeError: Property values can only be of primitive types or arrays thereof. Encountered: Map{a -> Long(1)}.
+
+[K35] CREATE (n:Tmp {v: $v}) RETURN n.v AS v  params={"v": [[1], [2]]}
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: InvalidPropertyType
+  wasm error: type error: InvalidPropertyType
+  neo4j error: Neo.ClientError.Statement.TypeError: Collections containing collections can not be stored in properties.
+
+[L03] RETURN datetime('2024-03-10T01:30:00[America/New_York]') + duration('PT1H') AS dt
+  cli vs neo4j: rows-differ first differing row: ["datetime:2024-03-10T02:30:00-05:00[America/New_York]"] vs ["datetime:2024-03-10T03:30:00-04:00[America/New_York]"]
+  wasm vs neo4j: rows-differ first differing row: ["datetime:2024-03-10T02:30:00-05:00[America/New_York]"] vs ["datetime:2024-03-10T03:30:00-04:00[America/New_York]"]
+  cli rows: [{"dt": "2024-03-10T02:30:00-05:00[America/New_York]"}]
+  wasm rows: [{"dt": "2024-03-10T02:30:00-05:00[America/New_York]"}]
+  neo4j rows: [{"dt": "2024-03-10T03:30:00.000000000-04:00[America/New_York]"}]
+
+[L04] RETURN datetime('2024-01-01T00:00:00Z') - datetime('2023-01-01T00:00:00Z') AS diff
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: - type mismatch
+  wasm error: type error: - type mismatch
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Type mismatch: expected Duration but was DateTime (line 1, column 43 (offset: 42))
+"RETURN datetime('2024-01-01T00:00:00Z') - datetime('2023-01-01T00:00:00Z') AS diff"
+                                           ^
+
+[L23] RETURN date('2024-13-01') AS bad
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: invalid date '2024-13-01'
+  wasm error: syntax error: invalid date '2024-13-01'
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Invalid value for MonthOfYear (valid values 1 - 12): 13
+
+[L24] RETURN datetime('2024-01-02T03:04:05.123456789123Z') AS long
+  cli vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Text cannot be parsed to a DateTime
+"2024-01-02T03:04:05.123456789123Z"
+ ^
+  wasm vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Text cannot be parsed to a DateTime
+"2024-01-02T03:04:05.123456789123Z"
+ ^
+  cli rows: [{"long": "2024-01-02T03:04:05.123456789Z"}]
+  wasm rows: [{"long": "2024-01-02T03:04:05.123456789Z"}]
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Text cannot be parsed to a DateTime
+"2024-01-02T03:04:05.123456789123Z"
+ ^
+
+[M06] CALL db.index.fulltext.queryNodes('co_name', '"bank saderat"') YIELD node RETURN node.id ORDER BY node.id
+  cli vs neo4j: error-one-side syntax: syntax error: Invalid fulltext query term 'bank saderat': a literal term the analyzer reads as several is a phrase, which is not supported
+  wasm vs cli: both-error 
+  wasm vs neo4j: error-one-side syntax error: Invalid fulltext query term 'bank saderat': a literal term the analyzer reads as several is a phrase, which is not supported
+  cli error: syntax: syntax error: Invalid fulltext query term 'bank saderat': a literal term the analyzer reads as several is a phrase, which is not supported
+  wasm error: syntax error: Invalid fulltext query term 'bank saderat': a literal term the analyzer reads as several is a phrase, which is not supported
+  neo4j rows: [{"node.id": "c03"}]
+
+[M13] RETURN vector.similarity.cosine([0.0, 0.0], [1.0, 1.0]) AS zero
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: argument: semantic error: InvalidArgumentValue: not a valid vector
+  wasm error: semantic error: InvalidArgumentValue: not a valid vector
+  neo4j error: Neo.ClientError.Statement.ArgumentError: Invalid input for 'vector.similarity.cosine()': Argument a is not a valid vector for this similarity function.
+
+[O02] RETURN 1 / 0 AS boom
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: / by zero
+  wasm error: type error: / by zero
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: / by zero
+
+[O04] RETURN 9223372036854775807 + 1 AS overflow
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: integer out of range
+  wasm error: type error: integer out of range
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: long overflow
+
+[O05] RETURN -9223372036854775808 AS minint, -9223372036854775808 - 1 AS under
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: integer out of range
+  wasm error: type error: integer out of range
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: long overflow
+
+[O17] MATCH (c:Co {id: 'c05'}) RETURN keys(c) AS k, size(properties(c)) AS n
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: InvalidArgumentValue: Expected the value to be of type LIST<ANY>, STRING or VECTOR, but was of type MAP NOT NULL
+  wasm error: type error: InvalidArgumentValue: Expected the value to be of type LIST<ANY>, STRING or VECTOR, but was of type MAP NOT NULL
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Type mismatch: expected String, Vector or List<T> but was Map (line 1, column 52 (offset: 51))
+"MATCH (c:Co {id: 'c05'}) RETURN keys(c) AS k, size(properties(c)) AS n"
+                                                    ^
+
+[O26] RETURN coalesce(null, null, 3) AS a, coalesce() AS b
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: InvalidNumberOfArguments: coalesce() requires at least one argument, got 0
+  wasm error: syntax error: InvalidNumberOfArguments: coalesce() requires at least one argument, got 0
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Insufficient parameters for function 'coalesce' (line 1, column 38 (offset: 37))
+"RETURN coalesce(null, null, 3) AS a, coalesce() AS b"
+                                      ^
+
+[O38] MATCH (c:Co) RETURN count(*) AS n FINISH
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: InvalidClauseComposition: RETURN must terminate its query
+  wasm error: syntax error: InvalidClauseComposition: RETURN must terminate its query
+  neo4j error: Neo.ClientError.Statement.SyntaxError: RETURN can only be used at the end of the query. (line 1, column 14 (offset: 13))
+"MATCH (c:Co) RETURN count(*) AS n FINISH"
+              ^
+
+[O41] RETURN toString(1.0) AS a, toString(0.1 + 0.2) AS b, toString(1e20) AS c, toString(100000000.0) AS d, toString(-0.0) AS e
+  cli vs neo4j: rows-differ first differing row: ["1.0", "0.30000000000000004", "100000000000000000000.0", "100000000.0", "-0.0"] vs ["1.0", "0.30000000000000004", "1.0E20", "1.0E8", "-0.0"]
+  wasm vs neo4j: rows-differ first differing row: ["1.0", "0.30000000000000004", "100000000000000000000.0", "100000000.0", "-0.0"] vs ["1.0", "0.30000000000000004", "1.0E20", "1.0E8", "-0.0"]
+  cli rows: [{"a": "1.0", "b": "0.30000000000000004", "c": "100000000000000000000.0", "d": "100000000.0", "e": "-0.0"}]
+  wasm rows: [{"a": "1.0", "b": "0.30000000000000004", "c": "100000000000000000000.0", "d": "100000000.0", "e": "-0.0"}]
+  neo4j rows: [{"a": "1.0", "b": "0.30000000000000004", "c": "1.0E20", "d": "1.0E8", "e": "-0.0"}]
+
+[O57] CREATE (n:Tmp {l: [1, 'a']}) RETURN n.l AS l
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: InvalidPropertyType
+  wasm error: type error: InvalidPropertyType
+  neo4j error: Neo.ClientError.Statement.TypeError: Neo4j only supports a subset of Cypher types for storage as singleton or array properties. Please refer to section cypher/syntax/values of the manual for more details.
+
+[O58] CREATE (n:Tmp {m: {a: 1}}) RETURN n.m AS m
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: InvalidPropertyType
+  wasm error: type error: InvalidPropertyType
+  neo4j error: Neo.ClientError.Statement.TypeError: Property values can only be of primitive types or arrays thereof. Encountered: Map{a -> Long(1)}.
+
+[O61] MATCH (c:Co {id: 'c02'}) DELETE c
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: execution: ConstraintVerificationFailed: DeleteConnectedNode: Cannot delete node with relationships unless DETACH
+  wasm error: ConstraintVerificationFailed: DeleteConnectedNode: Cannot delete node with relationships unless DETACH
+  neo4j error: Neo.ClientError.Schema.ConstraintValidationFailed: Cannot delete node<67>, because it still has relationships. To delete this node, you must first delete its relationships.
+
+[O64] CALL db.propertyKeys() YIELD propertyKey RETURN propertyKey ORDER BY propertyKey
+  cli vs neo4j: rows-differ row count 25 vs 35
+  wasm vs neo4j: rows-differ row count 25 vs 35
+  cli rows: [{"propertyKey": "active"}, {"propertyKey": "born"}, {"propertyKey": "closes"}, {"propertyKey": "dur"}, {"propertyKey": "emb"}, {"propertyKey": "founded"}, {"propertyKey": "geo"}, {"propertyKey": "hi"}, {"propertyKey": "how"}, {"propertyKey": "id"}, {"propertyKey": "idx"}, {"propertyKey": "k"}, {"pr
+  wasm rows: [{"propertyKey": "active"}, {"propertyKey": "born"}, {"propertyKey": "closes"}, {"propertyKey": "dur"}, {"propertyKey": "emb"}, {"propertyKey": "founded"}, {"propertyKey": "geo"}, {"propertyKey": "hi"}, {"propertyKey": "how"}, {"propertyKey": "id"}, {"propertyKey": "idx"}, {"propertyKey": "k"}, {"pr
+  neo4j rows: [{"propertyKey": "a"}, {"propertyKey": "active"}, {"propertyKey": "b"}, {"propertyKey": "born"}, {"propertyKey": "closes"}, {"propertyKey": "d"}, {"propertyKey": "dur"}, {"propertyKey": "emb"}, {"propertyKey": "f"}, {"propertyKey": "founded"}, {"propertyKey": "geo"}, {"propertyKey": "hi"}, {"propert
+
+[P06] MATCH (a:S {id: 's0'}), (b:S {id: 's4'}) MATCH p = shortestPath((a)-[:OWNS*]->(b)) WHERE reduce(s = 0, r IN relationships(p) | s + r.lo) > 100 RETURN [n IN nodes(p) | n.id] AS ids
+  cli vs neo4j: rows-differ first differing row: [["s0", "s1", "s3", "s4"]] vs [["s0", "s1", "s2", "s4"]]
+  wasm vs neo4j: rows-differ first differing row: [["s0", "s1", "s3", "s4"]] vs [["s0", "s1", "s2", "s4"]]
+  cli rows: [{"ids": ["s0", "s1", "s3", "s4"]}]
+  wasm rows: [{"ids": ["s0", "s1", "s3", "s4"]}]
+  neo4j rows: [{"ids": ["s0", "s1", "s2", "s4"]}]
+
+[P28] MATCH (a:S {id: 's0'}), (b:S {id: 's4'}) MATCH p = shortestPath((a)-[:OWNS*2..]->(b)) RETURN [n IN nodes(p) | n.id] AS ids
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: InvalidPatternCharacter: shortestPath(...) does not support a minimal length different from 0 or 1
+  wasm error: syntax error: InvalidPatternCharacter: shortestPath(...) does not support a minimal length different from 0 or 1
+  neo4j error: Neo.ClientError.Statement.SyntaxError: shortestPath(...) does not support a minimal length different from 0 or 1 (line 1, column 76 (offset: 75))
+"MATCH (a:S {id: 's0'}), (b:S {id: 's4'}) MATCH p = shortestPath((a)-[:OWNS*2..]->(b)) RETURN [n IN nodes(p) | n.id] AS ids"
+                             
+
+[P29] MATCH (a:S {id: 's0'}), (b:S {id: 's4'}) MATCH p = shortestPath((a)-[:OWNS*3..3]->(b)) RETURN [n IN nodes(p) | n.id] AS ids
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: InvalidPatternCharacter: shortestPath(...) does not support a minimal length different from 0 or 1
+  wasm error: syntax error: InvalidPatternCharacter: shortestPath(...) does not support a minimal length different from 0 or 1
+  neo4j error: Neo.ClientError.Statement.SyntaxError: shortestPath(...) does not support a minimal length different from 0 or 1 (line 1, column 76 (offset: 75))
+"MATCH (a:S {id: 's0'}), (b:S {id: 's4'}) MATCH p = shortestPath((a)-[:OWNS*3..3]->(b)) RETURN [n IN nodes(p) | n.id] AS ids"
+                            
+
+[Q01] RETURN datetime('2024-11-03T01:30:00-04:00[America/New_York]') + duration('PT1H') AS dt
+  cli vs neo4j: rows-differ first differing row: ["datetime:2024-11-03T02:30:00-04:00[America/New_York]"] vs ["datetime:2024-11-03T01:30:00-05:00[America/New_York]"]
+  wasm vs neo4j: rows-differ first differing row: ["datetime:2024-11-03T02:30:00-04:00[America/New_York]"] vs ["datetime:2024-11-03T01:30:00-05:00[America/New_York]"]
+  cli rows: [{"dt": "2024-11-03T02:30:00-04:00[America/New_York]"}]
+  wasm rows: [{"dt": "2024-11-03T02:30:00-04:00[America/New_York]"}]
+  neo4j rows: [{"dt": "2024-11-03T01:30:00.000000000-05:00[America/New_York]"}]
+
+[Q03] RETURN datetime('2024-11-03T01:30:00[America/New_York]') AS overlap
+  cli vs neo4j: error-one-side syntax: syntax error: ambiguous datetime
+  wasm vs cli: both-error 
+  wasm vs neo4j: error-one-side syntax error: ambiguous datetime
+  cli error: syntax: syntax error: ambiguous datetime
+  wasm error: syntax error: ambiguous datetime
+  neo4j rows: [{"overlap": "2024-11-03T01:30:00.000000000-04:00[America/New_York]"}]
+
+[Q04] RETURN datetime('2024-03-09T02:30:00[America/New_York]') + duration('P1D') AS dt
+  cli vs neo4j: rows-differ first differing row: ["datetime:2024-03-10T02:30:00-05:00[America/New_York]"] vs ["datetime:2024-03-10T03:30:00-04:00[America/New_York]"]
+  wasm vs neo4j: rows-differ first differing row: ["datetime:2024-03-10T02:30:00-05:00[America/New_York]"] vs ["datetime:2024-03-10T03:30:00-04:00[America/New_York]"]
+  cli rows: [{"dt": "2024-03-10T02:30:00-05:00[America/New_York]"}]
+  wasm rows: [{"dt": "2024-03-10T02:30:00-05:00[America/New_York]"}]
+  neo4j rows: [{"dt": "2024-03-10T03:30:00.000000000-04:00[America/New_York]"}]
+
+[Q05] RETURN datetime('2024-03-09T12:00:00[Europe/London]') + duration('P30D') AS dt
+  cli vs neo4j: rows-differ first differing row: ["datetime:2024-04-08T12:00:00+00:00[Europe/London]"] vs ["datetime:2024-04-08T12:00:00+01:00[Europe/London]"]
+  wasm vs neo4j: rows-differ first differing row: ["datetime:2024-04-08T12:00:00+00:00[Europe/London]"] vs ["datetime:2024-04-08T12:00:00+01:00[Europe/London]"]
+  cli rows: [{"dt": "2024-04-08T12:00:00Z[Europe/London]"}]
+  wasm rows: [{"dt": "2024-04-08T12:00:00Z[Europe/London]"}]
+  neo4j rows: [{"dt": "2024-04-08T12:00:00.000000000+01:00[Europe/London]"}]
+
+[Q06] RETURN duration.between(datetime('2024-03-09T12:00:00[America/New_York]'), datetime('2024-03-10T12:00:00[America/New_York]')) AS d
+  cli vs neo4j: rows-differ first differing row: ["PT23H"] vs ["P1D"]
+  wasm vs neo4j: rows-differ first differing row: ["PT23H"] vs ["P1D"]
+  cli rows: [{"d": "PT23H"}]
+  wasm rows: [{"d": "PT23H"}]
+  neo4j rows: [{"d": "P1D"}]
+
+[Q08] RETURN datetime.truncate('day', datetime('2024-03-10T12:00:00[America/New_York]')) AS d
+  cli vs neo4j: rows-differ first differing row: ["datetime:2024-03-10T00:00:00-04:00[America/New_York]"] vs ["datetime:2024-03-10T00:00:00-05:00[America/New_York]"]
+  wasm vs neo4j: rows-differ first differing row: ["datetime:2024-03-10T00:00:00-04:00[America/New_York]"] vs ["datetime:2024-03-10T00:00:00-05:00[America/New_York]"]
+  cli rows: [{"d": "2024-03-10T00:00:00-04:00[America/New_York]"}]
+  wasm rows: [{"d": "2024-03-10T00:00:00-04:00[America/New_York]"}]
+  neo4j rows: [{"d": "2024-03-10T00:00:00.000000000-05:00[America/New_York]"}]
+
+[Q14] RETURN date('+10000-01-01') AS far
+  cli vs neo4j: error-one-side driver: BrokenRecordError: Record contains broken data at 0 ('far')
+  wasm vs neo4j: error-one-side driver: BrokenRecordError: Record contains broken data at 0 ('far')
+  cli rows: [{"far": "+10000-01-01"}]
+  wasm rows: [{"far": "+10000-01-01"}]
+  neo4j error: driver: BrokenRecordError: Record contains broken data at 0 ('far')
+
+[Q15] RETURN date('-0001-01-01') AS bc, date('0000-01-01') AS zero
+  cli vs neo4j: error-one-side driver: BrokenRecordError: Record contains broken data at 0 ('bc')
+  wasm vs neo4j: error-one-side driver: BrokenRecordError: Record contains broken data at 0 ('bc')
+  cli rows: [{"bc": "-0001-01-01", "zero": "0000-01-01"}]
+  wasm rows: [{"bc": "-0001-01-01", "zero": "0000-01-01"}]
+  neo4j error: driver: BrokenRecordError: Record contains broken data at 0 ('bc')
+
+[Q16] RETURN localtime('24:00') AS midnight
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: cannot parse time '24:00'
+  wasm error: syntax error: cannot parse time '24:00'
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Invalid value for HourOfDay (valid values 0 - 23): 24
+
+[Q17] RETURN time('23:59:60Z') AS leap
+  cli vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Invalid value for SecondOfMinute (valid values 0 - 59): 60
+  wasm vs neo4j: error-one-side Neo.ClientError.Statement.SyntaxError: Invalid value for SecondOfMinute (valid values 0 - 59): 60
+  cli rows: [{"leap": "23:59:60Z"}]
+  wasm rows: [{"leap": "23:59:60Z"}]
+  neo4j error: Neo.ClientError.Statement.SyntaxError: Invalid value for SecondOfMinute (valid values 0 - 59): 60
+
+[Q18] RETURN datetime({epochSeconds: -1}) AS e, datetime({epochSeconds: 253402300800}) AS y10k
+  cli vs neo4j: error-one-side driver: BrokenRecordError: Record contains broken data at 1 ('y10k')
+  wasm vs neo4j: error-one-side driver: BrokenRecordError: Record contains broken data at 1 ('y10k')
+  cli rows: [{"e": "1969-12-31T23:59:59Z", "y10k": "+10000-01-01T00:00:00Z"}]
+  wasm rows: [{"e": "1969-12-31T23:59:59Z", "y10k": "+10000-01-01T00:00:00Z"}]
+  neo4j error: driver: BrokenRecordError: Record contains broken data at 1 ('y10k')
+
+[Q23] RETURN duration.between(date('2024-01-31'), date('2024-02-29')) AS a, duration.between(date('2024-02-29'), date('2024-01-31')) AS b
+  cli vs neo4j: rows-differ first differing row: ["P1M", "P-29D"] vs ["P29D", "P-29D"]
+  wasm vs neo4j: rows-differ first differing row: ["P1M", "P-29D"] vs ["P29D", "P-29D"]
+  cli rows: [{"a": "P1M", "b": "P-29D"}]
+  wasm rows: [{"a": "P1M", "b": "P-29D"}]
+  neo4j rows: [{"a": "P29D", "b": "P-29D"}]
+
+[Q25] RETURN duration.inMonths(date('2024-01-31'), date('2024-02-29')) AS a, duration.inDays(datetime('2024-01-01T23:00:00Z'), datetime('2024-01-02T01:00:00Z')) AS b
+  cli vs neo4j: rows-differ first differing row: ["P1M", "PT0S"] vs ["PT0S", "PT0S"]
+  wasm vs neo4j: rows-differ first differing row: ["P1M", "PT0S"] vs ["PT0S", "PT0S"]
+  cli rows: [{"a": "P1M", "b": "PT0S"}]
+  wasm rows: [{"a": "P1M", "b": "PT0S"}]
+  neo4j rows: [{"a": "PT0S", "b": "PT0S"}]
+
+[Q31] RETURN date(datetime('2024-05-17T23:45:00-05:00')) AS d, localtime(datetime('2024-05-17T23:45:00-05:00')) AS t, datetime(date('2024-05-17')) AS dt
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: cannot convert to datetime
+  wasm error: type error: cannot convert to datetime
+  neo4j error: Neo.ClientError.Statement.TypeError: Cannot select datetime from: 2024-05-17
+
+[R03] RETURN toInteger(9.2233720368547758E18) AS edge, toInteger('9223372036854775808') AS over
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: InvalidArgumentValue: toInteger() expected 'input' to be of type INTEGER and in the range -9223372036854775808 to 9223372036854775807 but found 9223372036854775808
+  wasm error: type error: InvalidArgumentValue: toInteger() expected 'input' to be of type INTEGER and in the range -9223372036854775808 to 9223372036854775807 but found 9223372036854775808
+  neo4j error: Neo.ClientError.Statement.TypeError: integer, 9223372036854775808, is too large
+
+[R09] RETURN substring('abc', -1) AS a
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: argument: semantic error: NumberOutOfRange: substring() start
+  wasm error: semantic error: NumberOutOfRange: substring() start
+  neo4j error: Neo.ClientError.Statement.ArgumentError: Function argument to 'substring()' is out of range
+
+[R10] RETURN left('abc', -1) AS a
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: argument: semantic error: NumberOutOfRange: left() length
+  wasm error: semantic error: NumberOutOfRange: left() length
+  neo4j error: Neo.ClientError.Statement.ArgumentError: Function argument to 'left()' is out of range
+
+[R19] RETURN round(123.456, -1) AS a
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: argument: semantic error: NumberOutOfRange: Precision argument to 'round()' cannot be negative
+  wasm error: semantic error: NumberOutOfRange: Precision argument to 'round()' cannot be negative
+  neo4j error: Neo.ClientError.Statement.ArgumentError: Precision argument to 'round()' cannot be negative
+
+[R22] RETURN abs(-9223372036854775808) AS a
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: integer out of range
+  wasm error: type error: integer out of range
+  neo4j error: Neo.ClientError.Statement.ArithmeticError: numeric value out of range
+
+[R47] MATCH (a:Co {id: 'c08'}) RETURN COLLECT { MATCH (a)<-[r:OWNS]-(o) RETURN r.lo } AS los
+  cli vs neo4j: rows-differ first differing row: [[10, 25, 25, 50]] vs [[25, 50, 10, 25]]
+  wasm vs neo4j: rows-differ first differing row: [[10, 25, 25, 50]] vs [[25, 50, 10, 25]]
+  cli rows: [{"los": [10, 25, 25, 50]}]
+  wasm rows: [{"los": [10, 25, 25, 50]}]
+  neo4j rows: [{"los": [25, 50, 10, 25]}]
+
+[R85] RETURN point({longitude: 190, latitude: 95}) AS bad
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: argument: semantic error: InvalidArgumentValue: point() latitude must be in the range [-90, 90]
+  wasm error: semantic error: InvalidArgumentValue: point() latitude must be in the range [-90, 90]
+  neo4j error: Neo.ClientError.Statement.ArgumentError: Cannot create WGS84 point with invalid coordinate: [190.0, 95.0]. Valid range for Y coordinate is [-90, 90].
+
+[R90] MATCH (c:Co) SEARCH c IN (VECTOR INDEX co_emb FOR [1.0, 0.0] LIMIT 3) SCORE AS s RETURN c.id
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: type: type error: VectorIndexDimensionalityMismatch
+  wasm error: type error: VectorIndexDimensionalityMismatch
+  neo4j error: Neo.ClientError.Statement.TypeError: Vector index 'co_emb' has a configured dimensionality of 3, but the provided vector has dimension 2.
+
+[R94] CALL db.index.fulltext.queryNodes('co_name', 'chain -one') YIELD node RETURN node.id ORDER BY node.id
+  cli vs neo4j: error-one-side syntax: syntax error: Invalid fulltext query term '-one': a `-` clause modifier is not supported
+  wasm vs cli: both-error 
+  wasm vs neo4j: error-one-side syntax error: Invalid fulltext query term '-one': a `-` clause modifier is not supported
+  cli error: syntax: syntax error: Invalid fulltext query term '-one': a `-` clause modifier is not supported
+  wasm error: syntax error: Invalid fulltext query term '-one': a `-` clause modifier is not supported
+  neo4j rows: [{"node.id": "c11"}, {"node.id": "c12"}, {"node.id": "c13"}, {"node.id": "c14"}, {"node.id": "c15"}, {"node.id": "c16"}, {"node.id": "c17"}, {"node.id": "c18"}, {"node.id": "c19"}, {"node.id": "c20"}]
+
+[R99] CALL db.index.fulltext.queryNodes('co_name', 'brien') YIELD node RETURN node.id
+  cli vs neo4j: rows-differ row count 1 vs 0
+  wasm vs neo4j: rows-differ row count 1 vs 0
+  cli rows: [{"node.id": "c04"}]
+  wasm rows: [{"node.id": "c04"}]
+  neo4j rows: []
+
+[R100] CALL db.index.fulltext.queryNodes('co_name', 'holdings') YIELD node, score RETURN node.id, score ORDER BY score DESC, node.id
+  cli vs neo4j: rows-differ first differing row: ["c00", ["float", 0.970431017623]] vs ["c00", ["float", 0.965020775795]]
+  wasm vs neo4j: rows-differ first differing row: ["c00", ["float", 0.970431017623]] vs ["c00", ["float", 0.965020775795]]
+  cli rows: [{"node.id": "c27", "score": 1.156258233763314}, {"node.id": "c30", "score": 1.156258233763314}, {"node.id": "c00", "score": 0.9704310176227814}]
+  wasm rows: [{"node.id": "c27", "score": 1.156258233763314}, {"node.id": "c30", "score": 1.156258233763314}, {"node.id": "c00", "score": 0.9704310176227814}]
+  neo4j rows: [{"node.id": "c27", "score": 1.1511318683624268}, {"node.id": "c30", "score": 1.1511318683624268}, {"node.id": "c00", "score": 0.9650207757949829}]
+
+[R101] CALL db.index.fulltext.queryNodes('co_name', '') YIELD node RETURN count(*) AS n
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: syntax: syntax error: Invalid fulltext query '': the query is empty
+  wasm error: syntax error: Invalid fulltext query '': the query is empty
+  neo4j error: Neo.ClientError.Procedure.ProcedureCallFailed: Failed to invoke procedure `db.index.fulltext.queryNodes`: Caused by: org.apache.lucene.queryparser.classic.ParseException: Encountered "<EOF>" at line 1, column 0.
+Was expecting one of:
+    <NOT> ...
+    "+" ...
+    "-" ...
+    <BAREOPER> ...
+    "(" .
+
+[R119] MATCH (c:Co {id: 'c05'}) DELETE c RETURN c.id
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: execution: ConstraintVerificationFailed: DeleteConnectedNode: Cannot delete node with relationships unless DETACH
+  wasm error: ConstraintVerificationFailed: DeleteConnectedNode: Cannot delete node with relationships unless DETACH
+  neo4j error: Neo.ClientError.Statement.EntityNotFound: Node with id 569 has been deleted in this transaction
+
+[R120] MATCH (c:Co {id: 'c24'}) DELETE c RETURN c.id
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: execution: DeletedEntityAccess: cannot access properties of a deleted node
+  wasm error: DeletedEntityAccess: cannot access properties of a deleted node
+  neo4j error: Neo.ClientError.Statement.EntityNotFound: Node with id 639 has been deleted in this transaction
+
+[R121] MATCH (c:Co {id: 'c24'}) DELETE c WITH c RETURN labels(c) AS l
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: execution: DeletedEntityAccess: cannot access properties of a deleted node
+  wasm error: DeletedEntityAccess: cannot access properties of a deleted node
+  neo4j error: Neo.ClientError.Statement.EntityNotFound: Node with id 690 has been deleted in this transaction
+
+[R122] MATCH ()-[r:OWNS {k: 0}]->() DELETE r RETURN type(r) AS t, r.lo AS lo
+  cli vs neo4j: both-error 
+  wasm vs cli: both-error 
+  wasm vs neo4j: both-error 
+  cli error: execution: DeletedEntityAccess: cannot access properties of a deleted relationship
+  wasm error: DeletedEntityAccess: cannot access properties of a deleted relationship
+  neo4j error: Neo.ClientError.Statement.EntityNotFound: Relationship with id 307 has been deleted in this transaction

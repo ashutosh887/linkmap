@@ -4,9 +4,15 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: "1"
+
 jobs:
   typecheck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: web
@@ -20,16 +26,69 @@ jobs:
       - run: npm ci
       - run: npx tsc -b --noEmit
 
-  store-smoke:
-    runs-on: ubuntu-latest
+  explain-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - run: curl -sSfL https://relatedb.ai/install.sh | bash
-      - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install relate with the official script
+        run: |
+          curl -sSfL https://relatedb.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: relate --version
-      - run: relate --database ./linkmap.rl --read-only --mode envelope "MATCH (n:Company) RETURN count(n) AS companies"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/cypher_gate.py
-      - run: grep -E "^([0-9]+) of \1 passed$" results/cypher_gate.txt
+      - name: Build schema fixture stores from scripts/relate_fixture.sh
+        run: bash scripts/relate_fixture.sh "$RUNNER_TEMP/fixture"
+      - name: EXPLAIN every statement in queries/ on the fixtures
+        run: python scripts/explain_gate.py --fixture "$RUNNER_TEMP/fixture" --output "$RUNNER_TEMP/explain_gate.txt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: explain-gate
+          path: ${{ runner.temp }}/explain_gate.txt
+          if-no-files-found: ignore
+
+  store-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: store
+        name: Check that the committed store is in the checkout
+        run: |
+          if [ -f linkmap.rl ]; then
+            echo "present=yes" >> "$GITHUB_OUTPUT"
+            ls -l linkmap*.rl
+          else
+            echo "present=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::linkmap.rl is not in this checkout, store checks skipped"
+          fi
+      - if: steps.store.outputs.present == 'yes'
+        name: Install relate with the official script
+        run: |
+          curl -sSfL https://relatedb.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - if: steps.store.outputs.present == 'yes'
+        run: relate --version
+      - if: steps.store.outputs.present == 'yes'
+        run: relate --database ./linkmap.rl --read-only --mode envelope "MATCH (n:Company) RETURN count(n) AS companies"
+      - if: steps.store.outputs.present == 'yes'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.store.outputs.present == 'yes'
+        name: EXPLAIN every statement in queries/ on the committed stores
+        run: python scripts/explain_gate.py --output "$RUNNER_TEMP/explain_gate_store.txt"
+      - if: steps.store.outputs.present == 'yes'
+        name: Cypher gate over queries and agent recipes
+        run: |
+          python scripts/cypher_gate.py
+          grep -E "^([0-9]+) of \1 passed$" results/cypher_gate.txt

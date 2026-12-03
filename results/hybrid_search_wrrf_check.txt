@@ -1,0 +1,13 @@
+command: python3 scripts/hybrid_search_wrrf_check.py
+Relate by Neo4j Hackathon: LinkMap. What SEARCH ... COMBINE ... USING WRRF computes, on a 300-node synthetic store (full-text and 8-dimension vector index)
+for each probe: the COMBINE score of every returned node against sum(weight / (60 + rank)) over the sources, rank counted from 1 in each source's own SEARCH order
+
+'acme 5 holdings 3' weight 1, vector [1, 2, 3, 4, 5, 6, 7, 8] weight 1: 19 nodes, every score equal to the formula: True; rows come back in descending score with no ORDER BY: True
+  source ties: 6 of 10 full-text rows and 9 of 10 vector rows share a score with an earlier row, yet each still takes its own rank; tied nodes come back in internal id order (4:rl-id:n0, 4:rl-id:n13, 4:rl-id:n26, 4:rl-id:n39 ...)
+'acme 5 holdings 3' weight 2, vector [1, 2, 3, 4, 5, 6, 7, 8] weight 1: 19 nodes, every score equal to the formula: True; rows come back in descending score with no ORDER BY: True
+  source ties: 6 of 10 full-text rows and 9 of 10 vector rows share a score with an earlier row, yet each still takes its own rank; tied nodes come back in internal id order (4:rl-id:n0, 4:rl-id:n13, 4:rl-id:n26, 4:rl-id:n39 ...)
+'holdings 7' weight 1, vector [8, 1, 8, 1, 8, 1, 8, 1] weight 3: 19 nodes, every score equal to the formula: True; rows come back in descending score with no ORDER BY: True
+  source ties: 8 of 10 full-text rows and 9 of 10 vector rows share a score with an earlier row, yet each still takes its own rank; tied nodes come back in internal id order (4:rl-id:n6, 4:rl-id:n19, 4:rl-id:n32, 4:rl-id:n45 ...)
+
+COMBINE WRRF equals sum(weight / (60 + rank)) with ranks from 1: True
+so the stable CALL form in scripts/hybrid_search_eval.py (1.0 / (60 + rank + 1), rank from 0) is the same formula; where the two disagree in results/hybrid_search_eval.txt it is the order of tied source rows (the CALL form breaks ties by elementId, a string, so n104 sorts before n13)

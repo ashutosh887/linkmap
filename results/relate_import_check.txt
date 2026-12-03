@@ -1,0 +1,17 @@
+command: python3 scripts/relate_import_check.py --companies 100000
+Relate by Neo4j Hackathon: LinkMap. relate import (1.5.0) on a slice of the build CSVs
+slice: the first 100,000 rows of data/work/csv/companies.csv (build_graph.py output) and the 67,070 OWNS company-to-company rows inside it
+83,462 of the slice's companies have a name and get a 128-dimension INT8 trigram vector (scripts/hybrid_search_build.py)
+
+A. today's path: relate import (CSV), then LOAD CSV in 6 files of 15,000 rows (the 8 MiB LOAD CSV cap), then CREATE VECTOR INDEX
+   import 0.6 s, LOAD CSV vectors 11.3 s, index 1.4 s, total 13.4 s, store 123,158,528 bytes
+B. relate import (CSV) with the vector as a typed column name_vec:vector{coordinateType:byte,dimensions:128}, then CREATE VECTOR INDEX
+   import 2.2 s, index 1.4 s, total 3.6 s, store 18,432,000 bytes; report keys: check, elapsed_ms, indexes, nodes, nodes_by_label, peak_rss_bytes, rejected, relationships, relationships_by_type, schema, store
+C. relate import with companies from Parquet (5,795,186 bytes against 29,427,501 for the CSV), vector as a Parquet list<int8>, then CREATE VECTOR INDEX
+   import 1.9 s, index 1.3 s, total 3.2 s, store 18,432,000 bytes
+
+A: companies 100,000, with vector 83,462, OWNS 67,070; counts and first three vectors equal to A: True; vector top 3 for ['selvic shiping', 'kentston properties', 'shipping selvic']: [['01295372', '02701147', '00516824'], ['00000086', '00667763', '00607883'], ['01295372', '00140132', '00244198']]
+B: companies 100,000, with vector 83,462, OWNS 67,070; counts and first three vectors equal to A: True; vector top 3 for ['selvic shiping', 'kentston properties', 'shipping selvic']: [['01295372', '02701147', '00516824'], ['00000086', '00667763', '00607883'], ['01295372', '00140132', '00244198']]
+C: companies 100,000, with vector 83,462, OWNS 67,070; counts and first three vectors equal to A: True; vector top 3 for ['selvic shiping', 'kentston properties', 'shipping selvic']: [['01295372', '02701147', '00516824'], ['00000086', '00667763', '00607883'], ['01295372', '00140132', '00244198']]
+
+B against A: 3.7x faster for the same graph and vectors

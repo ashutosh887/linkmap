@@ -1,0 +1,181 @@
+command: /tmp/lmvenv/bin/python scripts/bolt/aura_prep_local.py
+what: scripts/bolt/aura_push.py and scripts/bolt/aura_check.py run end to end against a local Neo4j Community in Docker; nothing touches Aura
+
+machine at start: swap total = 5120.00M  used = 4048.12M  free = 1071.88M  (encrypted)
+  another agent's Relate process: 1.8 GB resident: /Users/ashutosh887/.local/bin/relate --database /Users/ashutosh887/Desktop/ashutosh887/linkmap/linkmap.rl --read-only --mode envelope --timings --param number="
+  another agent's Relate process: 0.9 GB resident: relate query --database /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/issue_repros/ft_1000000.rl --read-only --mode jsonl --timings
+  another agent's Relate process: 1.3 GB resident: /Users/ashutosh887/.local/bin/relate --database /Users/ashutosh887/Desktop/ashutosh887/linkmap/linkmap.rl --read-only --mode envelope --timings --param number="
+  another agent's Relate process: 1.2 GB resident: /Users/ashutosh887/.local/bin/relate --database /Users/ashutosh887/Desktop/ashutosh887/linkmap/linkmap.rl --read-only --mode envelope --timings --param number="
+linkmap.rl: 94,056,448 bytes on disk; 1,406,389 nodes (6,712,329 properties), 1,252,402 relationships (7,494,627 properties); a read-only Relate load of it peaked at 2.25 GB resident
+the whole store was not pushed here: the push holds the store in Relate (the peak above) beside Neo4j's 2 GB heap and 1 GB page cache, on a Mac whose swap is the line above with another agent's store loaded; it runs on the EC2 machine instead with the same command
+measured instead: the two stores below, the second a real 365k-node LinkMap store of the same schema family, and the full store's size modelled from it
+
+=== fixture: data/work/fixture/main.rl, 61,440 bytes, 8 nodes (55 properties), 15 relationships (93 properties), Relate load peak 21 MB
+Neo4j 2026.10.2 community in Docker (neo4j:community), heap 1 to 2 GB, page cache 1 GB, loopback only, fresh container
+empty database on disk: store files 0.7 MB, transaction logs 257.0 MB
+--- scripts/bolt/aura_push.py --env data/work/aura/local.env --source data/work/fixture/main.rl --drop-vectors (exit 0, 5 s in all) ---
+command: python3 scripts/bolt/aura_push.py --env /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/aura/local.env --source /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/fixture/main.rl --drop-vectors
+Relate v1.5.0
+target: Query API at http://localhost:7477, database neo4j (credentials not printed)
+source: data/work/fixture/main.rl, 61,440 bytes on disk
+source counts: 8 nodes, 15 relationships
+source copy data/work/aura/source.rl: vector properties removed, every relationship given push_key = elementId(r) so parallel relationships of one type survive the keyed merge (0.0 s)
+constraints first: 8 unique constraints (Company.id, EUDesignated.id, Flag.id, LegalEntity.lei, ListedName.id, Person.id, Sanctioned.id, UKDesignated.id) in 0.9 s
+
+dry run (0.0 s, nothing sent): 23 rows in 23 entities, batch size 5000
+    node         Company        total         1  created         1  updated         0  skipped      0  batches 1
+    node         EUDesignated   total         1  created         1  updated         0  skipped      0  batches 1
+    node         Flag           total         1  created         1  updated         0  skipped      0  batches 1
+    node         LegalEntity    total         1  created         1  updated         0  skipped      0  batches 1
+    node         ListedName     total         1  created         1  updated         0  skipped      0  batches 1
+    node         Person         total         1  created         1  updated         0  skipped      0  batches 1
+    node         Sanctioned     total         1  created         1  updated         0  skipped      0  batches 1
+    node         UKDesignated   total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (LegalEntity)-[:CONSOLIDATES]->(LegalEntity) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:CONTROLS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:CONTROLS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:EU_LISTED_AS]->(EUDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:EU_LISTED_AS]->(EUDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:HAS_FLAG]->(Flag) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:HAS_LEI]->(LegalEntity) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:LISTED_AS]->(Sanctioned) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:LISTED_AS]->(Sanctioned) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:OWNED]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:OWNED]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:OWNS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:OWNS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:UK_LISTED_AS]->(UKDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:UK_LISTED_AS]->(UKDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+
+push (3.3 s wall, 3.3 s sending): 23 statements, 23 rows, 17,677 bytes
+    node         Company        total         1  created         1  updated         0  skipped      0  batches 1
+    node         EUDesignated   total         1  created         1  updated         0  skipped      0  batches 1
+    node         Flag           total         1  created         1  updated         0  skipped      0  batches 1
+    node         LegalEntity    total         1  created         1  updated         0  skipped      0  batches 1
+    node         ListedName     total         1  created         1  updated         0  skipped      0  batches 1
+    node         Person         total         1  created         1  updated         0  skipped      0  batches 1
+    node         Sanctioned     total         1  created         1  updated         0  skipped      0  batches 1
+    node         UKDesignated   total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (LegalEntity)-[:CONSOLIDATES]->(LegalEntity) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:CONTROLS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:CONTROLS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:EU_LISTED_AS]->(EUDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:EU_LISTED_AS]->(EUDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:HAS_FLAG]->(Flag) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:HAS_LEI]->(LegalEntity) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:LISTED_AS]->(Sanctioned) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:LISTED_AS]->(Sanctioned) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:OWNED]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:OWNED]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:OWNS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:OWNS]->(Company) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Company)-[:UK_LISTED_AS]->(UKDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+    relationship (Person)-[:UK_LISTED_AS]->(UKDesignated) total         1  created         1  updated         0  skipped      0  batches 1
+  created in total: 23
+
+second push of the same store (0.8 s wall): 23 rows, created 0 (every row merged on its key), updated 23
+
+counts           source     remote
+  node Company                1          1
+  node EUDesignated           1          1
+  node Flag                   1          1
+  node LegalEntity            1          1
+  node ListedName             1          1
+  node Person                 1          1
+  node Sanctioned             1          1
+  node UKDesignated           1          1
+  rel  CONSOLIDATES           1          1
+  rel  CONTROLS               2          2
+  rel  EU_LISTED_AS           2          2
+  rel  HAS_FLAG               1          1
+  rel  HAS_LEI                1          1
+  rel  LISTED_AS              2          2
+  rel  OWNED                  2          2
+  rel  OWNS                   2          2
+  rel  UK_LISTED_AS           2          2
+counts match: True; second push created 0: True
+measured after both pushes: store files grew 0.3 MB (now 1.1 MB), transaction logs grew 0.0 MB (now 257.0 MB), container memory 1.463GiB / 7.748GiB
+--- scripts/bolt/aura_check.py --env data/work/aura/local.env --database data/work/fixture/main.rl --numbers x (exit 0, 6 s) ---
+command: python3 scripts/bolt/aura_check.py --env /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/aura/local.env --database /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/fixture/main.rl --numbers x
+target: Query API at http://localhost:7477 (credentials not printed); local: Relate CLI on main.rl, read-only, every row (--max-rows 0); element ids compared as <elementId>, since each engine mints its own
+statements: the 16 memo statements of scripts/memo.py at depth 4 (effective_ownership, threshold_25, ownership_chains, control_paths, witness, incomplete_branches, psc_flags, ofac_50, uk_owned_or_controlled, owners_on_designation_date, one_designation_away, eu_owned_or_controlled, un_owned_or_controlled, declared_parents, regimes_loaded, ownership_loops)
+$total (OWNS and CONTROLS edges): local 4, remote 4
+x: 16 of 16 statements identical (local 0.1 s with store load, remote 5.5 s)
+  control_paths: same 2 rows (counted identical); rows tied on the ORDER BY keys come back in another order
+total: 16 identical, 0 different, over 1 companies
+
+=== linkmap-lv: linkmap-lv.rl, 27,422,720 bytes, 365,289 nodes (2,041,800 properties), 385,988 relationships (1,125,936 properties), Relate load peak 748 MB
+Neo4j 2026.10.2 community in Docker (neo4j:community), heap 1 to 2 GB, page cache 1 GB, loopback only, fresh container
+empty database on disk: store files 0.7 MB, transaction logs 257.0 MB
+--- scripts/bolt/aura_push.py --env data/work/aura/local.env --source linkmap-lv.rl --drop-vectors (exit 0, 198 s in all) ---
+command: python3 scripts/bolt/aura_push.py --env /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/aura/local.env --source /Users/ashutosh887/Desktop/ashutosh887/linkmap/linkmap-lv.rl --drop-vectors
+Relate v1.5.0
+target: Query API at http://localhost:7477, database neo4j (credentials not printed)
+source: linkmap-lv.rl, 27,422,720 bytes on disk
+source counts: 365,289 nodes, 385,988 relationships
+source copy data/work/aura/source.rl: vector properties removed, every relationship given push_key = elementId(r) so parallel relationships of one type survive the keyed merge (3.3 s)
+constraints first: 5 unique constraints (Company.id, Person.id, Sanctioned.id, UKDesignated.id, EUDesignated.id) in 0.2 s
+
+dry run (4.3 s, nothing sent): 751,277 rows in 14 entities, batch size 5000
+    node         Company        total    171791  created    171791  updated         0  skipped      0  batches 35
+    node         EUDesignated   total      6303  created      6303  updated         0  skipped      0  batches 2
+    node         Person         total    163714  created    163714  updated         0  skipped      0  batches 33
+    node         Sanctioned     total     17717  created     17717  updated         0  skipped      0  batches 4
+    node         UKDesignated   total      5764  created      5764  updated         0  skipped      0  batches 2
+    relationship (Person)-[:BENEFICIAL_OWNER]->(Company) total    201068  created    201068  updated         0  skipped      0  batches 41
+    relationship (Company)-[:EU_LISTED_AS]->(EUDesignated) total        29  created        29  updated         0  skipped      0  batches 1
+    relationship (Person)-[:EU_LISTED_AS]->(EUDesignated) total        20  created        20  updated         0  skipped      0  batches 1
+    relationship (Company)-[:LISTED_AS]->(Sanctioned) total        15  created        15  updated         0  skipped      0  batches 1
+    relationship (Person)-[:LISTED_AS]->(Sanctioned) total        11  created        11  updated         0  skipped      0  batches 1
+    relationship (Company)-[:OWNS]->(Company) total     16143  created     16143  updated         0  skipped      0  batches 4
+    relationship (Person)-[:OWNS]->(Company) total    168685  created    168685  updated         0  skipped      0  batches 34
+    relationship (Company)-[:UK_LISTED_AS]->(UKDesignated) total        10  created        10  updated         0  skipped      0  batches 1
+    relationship (Person)-[:UK_LISTED_AS]->(UKDesignated) total         7  created         7  updated         0  skipped      0  batches 1
+
+push (106.2 s wall, 101.6 s sending): 161 statements, 751,277 rows, 370,520,625 bytes
+    node         Company        total    171791  created    171791  updated         0  skipped      0  batches 35
+    node         EUDesignated   total      6303  created      6303  updated         0  skipped      0  batches 2
+    node         Person         total    163714  created    163714  updated         0  skipped      0  batches 33
+    node         Sanctioned     total     17717  created     17717  updated         0  skipped      0  batches 4
+    node         UKDesignated   total      5764  created      5764  updated         0  skipped      0  batches 2
+    relationship (Person)-[:BENEFICIAL_OWNER]->(Company) total    201068  created    201068  updated         0  skipped      0  batches 41
+    relationship (Company)-[:EU_LISTED_AS]->(EUDesignated) total        29  created        29  updated         0  skipped      0  batches 1
+    relationship (Person)-[:EU_LISTED_AS]->(EUDesignated) total        20  created        20  updated         0  skipped      0  batches 1
+    relationship (Company)-[:LISTED_AS]->(Sanctioned) total        15  created        15  updated         0  skipped      0  batches 1
+    relationship (Person)-[:LISTED_AS]->(Sanctioned) total        11  created        11  updated         0  skipped      0  batches 1
+    relationship (Company)-[:OWNS]->(Company) total     16143  created     16143  updated         0  skipped      0  batches 4
+    relationship (Person)-[:OWNS]->(Company) total    168685  created    168685  updated         0  skipped      0  batches 34
+    relationship (Company)-[:UK_LISTED_AS]->(UKDesignated) total        10  created        10  updated         0  skipped      0  batches 1
+    relationship (Person)-[:UK_LISTED_AS]->(UKDesignated) total         7  created         7  updated         0  skipped      0  batches 1
+  created in total: 751,277
+
+second push of the same store (81.5 s wall): 751,277 rows, created 0 (every row merged on its key), updated 751,277
+
+counts           source     remote
+  node Company           171791     171791
+  node EUDesignated        6303       6303
+  node Person            163714     163714
+  node Sanctioned         17717      17717
+  node UKDesignated        5764       5764
+  rel  BENEFICIAL_OWNER    201068     201068
+  rel  EU_LISTED_AS          49         49
+  rel  LISTED_AS             26         26
+  rel  OWNS              184828     184828
+  rel  UK_LISTED_AS          17         17
+counts match: True; second push created 0: True
+measured after both pushes: store files grew 386.5 MB (now 387.2 MB), transaction logs grew 514.8 MB (now 771.8 MB), container memory 1.864GiB / 7.748GiB
+--- scripts/bolt/aura_check.py --env data/work/aura/local.env --database linkmap-lv.rl --numbers 40003134620 40203499463 (exit 0, 65 s) ---
+command: python3 scripts/bolt/aura_check.py --env /Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/aura/local.env --database /Users/ashutosh887/Desktop/ashutosh887/linkmap/linkmap-lv.rl --numbers 40003134620 40203499463
+target: Query API at http://localhost:7477 (credentials not printed); local: Relate CLI on linkmap-lv.rl, read-only, every row (--max-rows 0); element ids compared as <elementId>, since each engine mints its own
+statements: the 16 memo statements of scripts/memo.py at depth 4 (effective_ownership, threshold_25, ownership_chains, control_paths, witness, incomplete_branches, psc_flags, ofac_50, uk_owned_or_controlled, owners_on_designation_date, one_designation_away, eu_owned_or_controlled, un_owned_or_controlled, declared_parents, regimes_loaded, ownership_loops)
+$total (OWNS and CONTROLS edges): local 184828, remote 184828
+40003134620: 15 of 16 statements identical (local 31.8 s with store load, remote 8.4 s)
+  ownership_chains: same 978 rows (counted identical); rows tied on the ORDER BY keys come back in another order
+  one_designation_away: local error execution: NestedEvaluationBudgetExceeded: nested evaluation exceeds 1000000 passes per statement; nested subqueries compound per level (security budget). vs remote 2 rows
+40203499463: 16 of 16 statements identical (local 22.5 s with store load, remote 1.1 s)
+total: 31 identical, 1 different, over 2 companies
+
+MODELED, NOT SOURCED: the full store's Neo4j size scaled from linkmap-lv's measured store files
+  by nodes plus relationships: 1370 MB; by nodes, relationships and properties: 1667 MB; range 1370 to 1667 MB (vectors excluded, as Community stores none)
+  push time scaled the same way: about 12 minutes for dry run, push and second push together over loopback
+  for sizing: the Aura instance must hold the store files plus the indexes Aura builds for the 8 uniqueness constraints; Person.name_vec and ListedName.vec add 128 bytes of INTEGER8 per vector before overhead if pushed without --drop-vectors

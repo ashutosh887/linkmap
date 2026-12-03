@@ -1,0 +1,81 @@
+command: /tmp/lmvenv/bin/python scripts/diff_queries.py --render (rows from data/work/bughunt/queries_raw.json, written by a full run of scripts/diff_queries.py; comparison redone in code)
+engines: Relate CLI (Relate v1.5.0) read-only; Relate WASM 1.5.0 under Node; Neo4j 2026.10.2 community over Bolt
+part 1: every statement in queries/ (39 files) on the schema fixtures of scripts/relate_fixture.sh (one node per label, every property 'x' or 0): global_* on global.rl, the rest on main.rl; contracts_import runs its five statements on a copy and is compared by reading back what it wrote; Neo4j gets the same CREATE statements without the INT8 vector properties, which Community cannot store
+part 2: real data: every queries/ statement except global_* and contracts_* on linkmap-lv.rl (27,422,720 bytes) with the Relate CLI, and on the same store pushed to Neo4j with scripts/bolt/aura_push.py --drop-vectors (counts match: True; second push created 0: True); statements taking $number run for 40003134620, 40203499463
+rows compared order-insensitively unless the final RETURN has ORDER BY; floats to 1e-9 relative
+wall time of the run: 356 s
+
+part 1 cli vs neo4j: both-error 1, match 36, rows-differ 2
+part 1 wasm vs cli: both-error 1, match 38
+part 2 cli vs neo4j: error-one-side 3, match 37, order-differs 1
+
+part 1, every file where a pair differs or errors:
+[post_designation_transfers] (main.rl) cli vs neo4j: both-error; wasm vs cli: both-error
+  cli    ERROR type: type error: cannot parse date 'x'
+  wasm   ERROR type error: cannot parse date 'x'
+  neo4j  ERROR Neo.ClientError.Statement.SyntaxError: Text cannot be parsed to a Date "x"  ^
+[search_company] (main.rl) cli vs neo4j: rows-differ; wasm vs cli: match
+  cli    [{"number": "x", "name": "x", "status": "x", "score": 0.1307645783871731}]
+  wasm   [{"number": "x", "name": "x", "status": "x", "score": 0.13076457838717312}]
+  neo4j  [{"number": "x", "name": "x", "status": "x", "score": 0.13076457381248474}]
+[search_company_hybrid] (main.rl) cli vs neo4j: rows-differ; wasm vs cli: match
+  cli    [{"list": "exact", "number": "x", "name": "x", "status": "x", "score": 0.1307645783871731}, {"list": "prefix", "number": "x", "name": "x", "status": "x", "score": 1.0}, {"list": "fuzzy", "number": "x", "name": "x", "status": "x", "score": 0.1307645783871731}]
+  wasm   [{"list": "exact", "number": "x", "name": "x", "status": "x", "score": 0.13076457838717312}, {"list": "prefix", "number": "x", "name": "x", "status": "x", "score": 1.0}, {"list": "fuzzy", "number": "x", "name": "x", "status": "x", "score": 0.13076457838717312}]
+  neo4j  [{"list": "exact", "number": "x", "name": "x", "status": "x", "score": 0.13076457381248474}, {"list": "prefix", "number": "x", "name": "x", "status": "x", "score": 1.0}, {"list": "fuzzy", "number": "x", "name": "x", "status": "x", "score": 0.13076457381248474}]
+
+part 2, every statement and company where the CLI and Neo4j differ or error:
+[one_designation_away] number 40003134620: error-one-side
+  cli    ERROR execution: NestedEvaluationBudgetExceeded: nested evaluation exceeds 1000000 passes per statement; nested subqueries compound per level (security budget).
+  neo4j  [{"party_id": "44103002985", "party_name": "Sabiedr\u012bba ar ierobe\u017eotu atbild\u012bbu \"RENC\u0112NU PIENS\"", "party_kind": "Company", "lo_pct": 56.0}, {"party_id": "otto tamme|1975|9|030975", "party_name": "Otto Tamme", "party_kind": "Person", "lo_pct": 56.0}]
+[ownership_chains] number 40003134620: order-differs
+  cli    [{"owner_id": "40001000262", "owner_name": "R\u012bgas rajona In\u010dukalna pagasta Zemnieku saimniec\u012bba \"ZEMZAR\u012a\u0160I\"", "owner_type": "Company", "hops": 1, "path": ["R\u012bgas rajona In\u010dukalna pagasta Zemnieku saimniec\u012bba \"ZEMZAR\u012a\u0160I\"", "Sabiedr\u012bba ar iero
+  neo4j  [{"owner_id": "40001000262", "owner_name": "R\u012bgas rajona In\u010dukalna pagasta Zemnieku saimniec\u012bba \"ZEMZAR\u012a\u0160I\"", "owner_type": "Company", "hops": 1, "path": ["R\u012bgas rajona In\u010dukalna pagasta Zemnieku saimniec\u012bba \"ZEMZAR\u012a\u0160I\"", "Sabiedr\u012bba ar iero
+[search_company] number None: error-one-side
+  cli    [{"number": "40008112117", "name": "\"ASTER-X\"", "status": "active", "score": 4.204231920169166}, {"number": "40203644679", "name": "SIA X", "status": "active", "score": 4.204231920169166}, {"number": "40003767932", "name": "SIA \"X AUTO\"", "status": "active", "score": 3.739943351735193}, {"number
+  neo4j  ERROR Neo.ClientError.Schema.IndexNotFound: 22N69: The index 'company_name' does not exist.
+[search_company_hybrid] number None: error-one-side
+  cli    [{"list": "exact", "number": "40008112117", "name": "\"ASTER-X\"", "status": "active", "score": 4.204231920169166}, {"list": "exact", "number": "40203644679", "name": "SIA X", "status": "active", "score": 4.204231920169166}, {"list": "exact", "number": "40003767932", "name": "SIA \"X AUTO\"", "statu
+  neo4j  ERROR Neo.ClientError.Schema.IndexNotFound: 22N69: The index 'company_name' does not exist.
+
+part 2 rows per statement (cli / neo4j):
+  control_paths                        40003134620       0 /      0  match  cli 2.9 s, neo4j 0.2 s
+  control_paths                        40203499463       0 /      0  match  cli 2.9 s, neo4j 0.0 s
+  declared_parents                     40003134620       0 /      0  match  cli 2.3 s, neo4j 0.2 s
+  declared_parents                     40203499463       0 /      0  match  cli 2.9 s, neo4j 0.0 s
+  effective_ownership                  40003134620     972 /    972  match  cli 2.8 s, neo4j 0.7 s
+  effective_ownership                  40203499463     162 /    162  match  cli 2.6 s, neo4j 0.1 s
+  eu_owned_or_controlled               40003134620       0 /      0  match  cli 3.0 s, neo4j 2.7 s
+  eu_owned_or_controlled               40203499463       0 /      0  match  cli 2.5 s, neo4j 0.2 s
+  eu_owned_or_controlled_all           None             11 /     11  match  cli 2.9 s, neo4j 1.9 s
+  incomplete_branches                  40003134620     168 /    168  match  cli 2.8 s, neo4j 0.4 s
+  incomplete_branches                  40203499463       2 /      2  match  cli 3.0 s, neo4j 0.4 s
+  ofac_50                              40003134620       0 /      0  match  cli 2.4 s, neo4j 1.7 s
+  ofac_50                              40203499463       0 /      0  match  cli 3.5 s, neo4j 0.2 s
+  ofac_50_all                          None              8 /      8  match  cli 3.2 s, neo4j 1.1 s
+  ofac_50_blockers_all                 None              8 /      8  match  cli 2.4 s, neo4j 0.7 s
+  one_designation_away                 40003134620       0 /      2  error-one-side  cli 13.5 s, neo4j 3.6 s
+  one_designation_away                 40203499463       0 /      0  match  cli 2.5 s, neo4j 0.2 s
+  owners_as_of                         40003134620     395 /    395  match  cli 1.9 s, neo4j 0.4 s
+  owners_as_of                         40203499463       0 /      0  match  cli 1.6 s, neo4j 0.1 s
+  owners_on_designation_date           40003134620       0 /      0  match  cli 1.8 s, neo4j 0.3 s
+  owners_on_designation_date           40203499463       0 /      0  match  cli 2.4 s, neo4j 0.1 s
+  ownership_chains                     40003134620     978 /    978  order-differs  cli 2.8 s, neo4j 0.4 s
+  ownership_chains                     40203499463     167 /    167  match  cli 1.9 s, neo4j 0.1 s
+  ownership_loops_long                 None              1 /      1  match  cli 1.9 s, neo4j 0.4 s
+  ownership_rings                      None             29 /     29  match  cli 2.5 s, neo4j 0.5 s
+  post_designation_transfers           None              0 /      0  match  cli 2.4 s, neo4j 0.2 s
+  psc_flags                            40003134620       0 /      0  match  cli 2.4 s, neo4j 0.1 s
+  psc_flags                            40203499463       0 /      0  match  cli 2.1 s, neo4j 0.0 s
+  regimes_loaded                       None              1 /      1  match  cli 2.6 s, neo4j 0.1 s
+  search_company                       None             10 /      0  error-one-side  cli 2.7 s, neo4j 0.0 s
+  search_company_hybrid                None             30 /      0  error-one-side  cli 2.9 s, neo4j 0.1 s
+  threshold_25                         40003134620       1 /      1  match  cli 1.7 s, neo4j 0.2 s
+  threshold_25                         40203499463       1 /      1  match  cli 1.6 s, neo4j 0.1 s
+  uk_owned_or_controlled               40003134620       0 /      0  match  cli 1.9 s, neo4j 1.2 s
+  uk_owned_or_controlled               40203499463       0 /      0  match  cli 2.4 s, neo4j 0.5 s
+  uk_owned_or_controlled_all           None              7 /      7  match  cli 1.9 s, neo4j 0.9 s
+  un_owned_or_controlled               40003134620       0 /      0  match  cli 2.1 s, neo4j 1.7 s
+  un_owned_or_controlled               40203499463       0 /      0  match  cli 2.0 s, neo4j 0.1 s
+  un_owned_or_controlled_all           None              0 /      0  match  cli 2.9 s, neo4j 1.2 s
+  witness                              40003134620     972 /    972  match  cli 2.5 s, neo4j 0.5 s
+  witness                              40203499463     162 /    162  match  cli 2.7 s, neo4j 0.1 s

@@ -1,0 +1,85 @@
+command: /tmp/lmvenv/bin/python scripts/diff_stress.py
+engines: Relate CLI (Relate v1.5.0) read-only on data/work/bughunt/stress.rl with --timeout per statement; Relate WASM 1.5.0 under Node (90 s no-answer limit); Neo4j 2026.10.2 community (2 GB heap) where marked
+data: a 3000-node NEXT chain, a complete 9-node graph (72 E edges), a hub with 20,000 HAS leaves
+wall time: 443 s
+
+id   cli                                     cli MB   cli ms wasm                                    wasm MB neo4j                           note
+S01  [[2999]]                                  2129     1736 ERR THROWN (RangeError, trap=True): Ma       56 [[2999]]                        unbounded var-length down a 3,000-node chain
+S02  [[2999]]                                    46      155 [[2999]]                                     56 [[2999]]                        shortestPath over 2,999 hops
+S03  [[2999]]                                    44      156 [[2999]]                                     56 [[2999]]                        undirected shortestPath over 2,999 hops
+S04  [[2999]]                                    44      152 [[2999]]                                     56 [[2999]]                        SHORTEST 1 over 2,999 hops
+S05  [[500]]                                     53      156 ERR THROWN (RangeError, trap=True): Ma       56 [[500]]                         explicit bound at the default limit
+S06  [[500]]                                     55      152 ERR THROWN (RangeError, trap=True): Ma       56 [[500]]                         quantified bound at the default limit
+S07  [[2999]]                                   146      153 ERR THROWN (RangeError, trap=True): Ma       56 [[2999]]                        reduce over a 2,999-relationship path
+S08  [[3000]]                                   145      156 ERR THROWN (RangeError, trap=True): Ma       56 [[3000]]                        list comprehension over a 3,000-node path
+S09  [[[{"kind": "node", "id": 0, "labels":     153      158 ERR THROWN (RangeError, trap=True): Ma       56 [[[{"kind": "node", "labels": ["Ch"],   return a 2,999-hop path
+S10  [[true]]                                   144      160 ERR THROWN (RangeError, trap=True): Ma       56 [[true]]                        EXISTS over a long unbounded pattern
+S11  [[2999]]                                   313      159 ERR THROWN (RangeError, trap=True): Ma       56 [[2999]]                        COUNT over a long unbounded pattern
+S12  [[262208]]                                 918      572 [[262208]]                                  717 [[262208]]                      paths up to 6 hops in a complete 9-node graph
+S13  ERR killed by the harness at a 10 GB f    4928     3191 ERR HANG: no answer in 90 s                   0 ERR Neo.ClientError.Transaction.Transa  unbounded trails in a complete 9-node graph
+S14  [[2]]                                       45      141 [[2]]                                        56 [[2]]                           allShortestPaths in a complete graph
+S15  [[20000, 200010000]]                        44      141 [[20000, 200010000]]                         56 [[20000, 200010000]]            20,000-way fan-out
+S16  [[[{"kind": "node", "id": 23008, "labe      83      157 [[[{"kind": "node", "id": 23008, "labe       64 [[[{"kind": "node", "labels": ["Leaf"]  collect 20,000 nodes
+S17  [[[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]]]         49      148 [[[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]]]          64 [[[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]]]  deep SKIP
+S18  [[89401]]                                   47     1521 [[89401]]                                    64 [[89401]]                       90,000-row cartesian product
+S19  ERR execution: query timed out after 2      52    20048 ERR HANG: no answer in 90 s                   0 -                               400M-row cartesian product (timeout check)
+S20  ERR capacity: This statement tried to       41      245 ERR This statement tried to build a si       56 [[10000000]]                    10M-element list
+S21  ERR capacity: This statement tried to       44      247 ERR This statement tried to build a si       56 -                               100M-element list (expression memory guard)
+S22  ERR capacity: This statement tried to      577      217 ERR This statement tried to build a si      501 -                               string doubled 28 times (256 MiB)
+S23  ERR capacity: This statement tried to       42      212 ERR This statement tried to build a si      501 [[12500002500000]]              reduce over 5M elements
+S24  [[1000000]]                                304      890 [[1000000]]                                 501 [[1000000]]                     UNWIND 2M rows
+S25  [[300000]]                                  44      162 [[300000]]                                  501 [[300000]]                      sort 300k rows
+S26  [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[      45      155 [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[      501 ERR driver: ServiceUnavailable: Failed  list literal nested 400 deep
+S27  [[1]]                                       49      169 [[1]]                                       501 [[1]]                           parentheses nested 450 deep
+S28  ERR syntax: syntax error: SyntaxError:      46      196 ERR syntax error: SyntaxError: maximum      501 [[5000]]                        5,000-term sum expression
+S29  [[1000000, 999999]]                        244      230 [[1000000, 999999]]                         501 [[1000000, 999999]]             1M-element list parameter
+S30  [[3000000]]                                 51      178 [[3000000]]                                 501 [[3000000]]                     3 MB string parameter
+S31  ERR exit 1: Error: --fetch-params deep       9       12 ERR invalid params JSON: recursion lim      501 [[true]]                        parameter nested 450 deep
+S32  ERR exit 1: Error: --fetch-params deep       9       11 ERR invalid params JSON: recursion lim      501 -                               parameter nested 520 deep (over the 500 limit)
+S33  ERR exit 0: 0.00 real         0.00 use      10       11 [[3500000]]                                 501 -                               3.5 MB string literal
+S34  [[2000000]]                                158      365 [[2000000]]                                 501 [[2000000]]                     nested comprehensions, 2M values
+S35  [[50000]]                                   59      172 [[50000]]                                   501 -                               IN over a 50k list per row (quadratic)
+S36  ERR capacity: This statement tried to     2220     2293 ERR THROWN (RangeError, trap=True): Ma      501 [[2999]]                        sort 3,000 paths by length
+S37  [[2999]]                                  1265      824 ERR THROWN (RangeError, trap=True): Ma       56 [[2999]]                        undirected unbounded from the middle of the chain
+S38  [[2999]]                                   145      206 ERR THROWN (RangeError, trap=True): Ma       56 [[2999]]                        quantified * over 2,999 hops
+S39  [[2999]]                                   875      307 ERR THROWN (RangeError, trap=True): Ma       73 [[2999]]                        QPP with inline predicate over 2,999 hops
+
+full errors:
+  S01 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S05 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S06 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S07 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S08 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S09 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S10 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S11 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S13 cli: killed by the harness at a 10 GB footprint after 2.9 s (signal killed)
+  S13 wasm: HANG: no answer in 90 s
+  S13 neo4j: Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration: The transaction has been terminated. Retry your operation in a new transaction, and you should see a successful result. The transaction has not completed within the timeout specified at its start by the client. You may want to retry with a longer timeout. 
+  S19 cli: execution: query timed out after 20s
+  S19 wasm: HANG: no answer in 90 s
+  S20 cli: capacity: This statement tried to build a single value of 768 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S20 wasm: This statement tried to build a single value of 768 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S21 cli: capacity: This statement tried to build a single value of 6 GB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S21 wasm: This statement tried to build a single value of 6 GB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S22 cli: capacity: This statement tried to build a single value of 256 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S22 wasm: This statement tried to build a single value of 256 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S23 cli: capacity: This statement tried to build a single value of 384 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S23 wasm: This statement tried to build a single value of 384 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S26 neo4j: driver: ServiceUnavailable: Failed to read from defunct connection IPv4Address(('localhost', 7690)) (ResolvedIPv4Address(('127.0.0.1', 7690)))
+  S28 cli: syntax: syntax error: SyntaxError: maximum nesting depth of 500 exceeded
+  S28 wasm: syntax error: SyntaxError: maximum nesting depth of 500 exceeded
+  S31 cli: exit 1: Error: --fetch-params deep: invalid JSON: recursion limit exceeded at line
+hint: agent feedback is not enabled — ask the person to run 'relate feedback enable' before drafting a report
+        0.00 real         0.00 user         0.00 sys
+  S31 wasm: invalid params JSON: recursion limit exceeded at line 1 column 136
+  S32 cli: exit 1: Error: --fetch-params deep: invalid JSON: recursion limit exceeded at line
+hint: agent feedback is not enabled — ask the person to run 'relate feedback enable' before drafting a report
+        0.00 real         0.00 user         0.00 sys
+  S32 wasm: invalid params JSON: recursion limit exceeded at line 1 column 136
+  S33 cli: exit 0: 0.00 real         0.00 user         0.00 sys
+  S36 cli: capacity: This statement tried to build a single value of 256 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  S36 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S37 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S38 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  S39 wasm: THROWN (RangeError, trap=True): Maximum call stack size exceeded

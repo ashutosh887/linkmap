@@ -1,0 +1,26 @@
+command: python3 scripts/relate_http_check.py
+Relate by Neo4j Hackathon: LinkMap. One memo statement over Relate's HTTP Query API (Neo4j Query API v2 shape) on a read-only server
+server: relate serve --database linkmap.rl --read-only --http <port> --auth linkmap:<password>
+statement: queries/ofac_50.cypher, unchanged, parameter number=02873779
+
+ready after 10.1 s (store load)
+GET / (no credential): 200, discovery keys ['auth_config', 'neo4j_edition', 'neo4j_version', 'query', 'transaction'], neo4j_version '1.5.0'
+POST /db/neo4j/query/v2: 200 application/json, 8 ms wall, response keys ['bookmarks', 'data', 'planCache', 'timings']
+  data.fields: ['number', 'name', 'lo_pct', 'hi_pct', 'confirmed', 'possible', 'directly_listed', 'blockers']
+  first row: {"number": "02873779", "name": "ROBINBEST LIMITED", "lo_pct": 75.0, "hi_pct": 100.0, "confirmed": true, "possible": true, "directly_listed": true, "blockers": [{"blocked_by_rule": false, "chains": 1, "confirmed_blocked": true, "dob_match": false, "exact_id": true, "hi_pct": 100.0, "kind": "Company", "listed": true, "lo_pct": 75.0, "name": "THE WILLETT HOTEL LIMITED", "paths": [["THE WILLETT HOTEL LIMITED", "ROBINBEST LIMITED"]]}]}
+  timings.execute_ms 3.0, planCache 'miss', bookmarks []
+same request with Accept: application/vnd.neo4j.query: 200 application/vnd.neo4j.query, first value {"$type": "String", "_value": "02873779"}
+POST /db/neo4j/query/v2/tx with accessMode READ: 201, transaction 'tx-0', 1 row; commit: 200
+write on the read-only server: 400, {"code": "42N18", "message": "semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."}
+no credential: 401, {"code": "42NFF", "message": "authentication required"} after 1011 ms
+name after the refused write: 'ROBINBEST LIMITED'
+CLI, same statement and parameter (relate --read-only --mode envelope): 1 row, identical to the HTTP rows: True
+auth token file left beside the store: False
+
+pass  memo statement answered 200 with data.fields and data.values
+pass  typed values on request
+pass  explicit READ transaction begins with 201 and commits with 200
+pass  write refused with 400 42N18
+pass  no credential refused with 401 42NFF
+pass  HTTP rows equal CLI rows
+6 of 6 passed

@@ -1,0 +1,100 @@
+command: python3 scripts/hybrid_search_eval.py --database data/work/hybrid.rl
+Relate by Neo4j Hackathon: LinkMap. Company name search on Relate: current full-text paths against vector and WRRF fusion
+queries: 200, regenerated in Python from scripts/name_search_eval.mjs (seed 20261203, 40 per kind) over web/public/names (809,280 named companies); a hit means the row has the source company number
+store: data/work/hybrid.rl (linkmap.rl plus name_vec on every named company and the vector index, built by scripts/hybrid_search_build.py), opened by relate serve --read-only with RELATE_PREVIEW=hybrid-search
+fusion settings fixed before the run: full-text gets each word in lower case (so AND, OR and NOT in a name stay words) with LIMITED, LTD, LLP and PLC dropped, ~1 on words of 5 or more letters; vector gets the trigram vector of the same words; each source LIMIT 50, weight 1, constant 60, LIMIT 10
+generator check: the one miss listed in results/name_search_eval.txt, 'JEWRL UK LIMITED' wanting 10010600, is query 1 here
+time is the wall time of the HTTP request (Query API v2) to a warm server, summed when a path runs a fallback statement
+
+current: full-text AND, then OR (scripts/search.py search, queries/search_company.cypher)
+  top-1 71.5% (143/200), top-5 84.0% (168/200)
+  typo in one word             top-1  62.5%  top-5  77.5%
+  LIMITED dropped              top-1 100.0%  top-5 100.0%
+  tokens reordered             top-1 100.0%  top-5 100.0%
+  typo and LIMITED dropped     top-1  52.5%  top-5  72.5%
+  typo and tokens reordered    top-1  42.5%  top-5  70.0%
+  statements refused by Relate: 2, first: 'BRIDGE DENTAL AND IMPLANT CLINIC LIMITFD': syntax error: Invalid fulltext query term 'AND': an operator needs a term between it and the previous operator
+  time: median 2327 ms, p95 7589 ms, max 12408 ms
+current: three full-text lists fused in Python (scripts/search.py hybrid_search, queries/search_company_hybrid.cypher)
+  top-1 88.5% (177/200), top-5 94.0% (188/200)
+  typo in one word             top-1  80.0%  top-5  87.5%
+  LIMITED dropped              top-1 100.0%  top-5 100.0%
+  tokens reordered             top-1 100.0%  top-5 100.0%
+  typo and LIMITED dropped     top-1  85.0%  top-5  92.5%
+  typo and tokens reordered    top-1  77.5%  top-5  90.0%
+  statements refused by Relate: 2, first: 'BRIDGE DENTAL AND IMPLANT CLINIC LIMITFD': syntax error: Invalid fulltext query term 'AND': an operator needs a term between it and the previous operator
+  time: median 4239 ms, p95 15196 ms, max 22115 ms
+new: vector only, trigram vector index company_name_vec
+  top-1 95.0% (190/200), top-5 99.0% (198/200)
+  typo in one word             top-1  92.5%  top-5 100.0%
+  LIMITED dropped              top-1 100.0%  top-5 100.0%
+  tokens reordered             top-1 100.0%  top-5 100.0%
+  typo and LIMITED dropped     top-1  90.0%  top-5  97.5%
+  typo and tokens reordered    top-1  92.5%  top-5  97.5%
+  time: median 46 ms, p95 76 ms, max 224 ms
+new: SEARCH ... COMBINE (full-text fuzzy, vector) USING WRRF (preview hybrid-search)
+  top-1 99.0% (198/200), top-5 100.0% (200/200)
+  typo in one word             top-1  97.5%  top-5 100.0%
+  LIMITED dropped              top-1 100.0%  top-5 100.0%
+  tokens reordered             top-1 100.0%  top-5 100.0%
+  typo and LIMITED dropped     top-1  97.5%  top-5 100.0%
+  typo and tokens reordered    top-1 100.0%  top-5 100.0%
+  time: median 1283 ms, p95 2327 ms, max 2911 ms
+new: the same fusion in the stable CALL { ... UNION ALL ... } form
+  top-1 99.0% (198/200), top-5 100.0% (200/200)
+  typo in one word             top-1  97.5%  top-5 100.0%
+  LIMITED dropped              top-1 100.0%  top-5 100.0%
+  tokens reordered             top-1 100.0%  top-5 100.0%
+  typo and LIMITED dropped     top-1  97.5%  top-5 100.0%
+  typo and tokens reordered    top-1 100.0%  top-5 100.0%
+  time: median 1384 ms, p95 5694 ms, max 8288 ms
+
+COMBINE and CALL form return the same top 10 numbers in the same order for 102 of 200 queries
+
+misses at rank 1, current: full-text AND, then OR: 57
+  [typo in one word] 'JEWRL UK LIMITED' wanted 10010600 JEWLR UK LIMITED, rank not in top 10
+  [typo in one word] 'OASTHOUSE VENTURES HOLDINQS LIMITED' wanted 14806747 OASTHOUSE VENTURES HOLDINGS LIMITED, rank 2
+  [typo in one word] 'BRIDGE DENTAL AND IMPLANT CLINIC LIMITFD' wanted 07257790 BRIDGE DENTAL AND IMPLANT CLINIC LIMITED, rank not in top 10
+  [typo in one word] 'RFLLSTUD HOLDINGS LIMITED' wanted SC210523 ROLLSTUD HOLDINGS LIMITED, rank not in top 10
+  [typo in one word] 'VERITN SYSTEMS UK LIMITED' wanted 02602824 VERINT SYSTEMS UK LIMITED, rank not in top 10
+  [typo in one word] 'VISIONARY GVROUP LTD' wanted 10019224 VISIONARY GROUP LTD, rank 2
+  [typo in one word] 'HARE CONSULTLANTS LIMITED' wanted 08486014 HARE CONSULTANTS LIMITED, rank 6
+  [typo in one word] 'ARTISAN ADADEMY LTD' wanted SC773183 ARTISAN ACADEMY LTD, rank not in top 10
+  [typo in one word] 'BROFORD MILL PROPERTIES LIMITED' wanted 08361329 BROMFORD MILL PROPERTIES LIMITED, rank 6
+  [typo in one word] 'POLKA DOT CHLIDCARE LIMITED' wanted 14433878 POLKA DOT CHILDCARE LIMITED, rank 3
+  [typo in one word] 'LONG EATON HRUSE LIMITED' wanted 15341826 LONG EATON HOUSE LIMITED, rank 3
+  [typo in one word] 'SKA INVESTMENS LTD' wanted 10149733 SKA INVESTMENTS LTD, rank 2
+
+misses at rank 1, current: three full-text lists fused in Python: 23
+  [typo in one word] 'OASTHOUSE VENTURES HOLDINQS LIMITED' wanted 14806747 OASTHOUSE VENTURES HOLDINGS LIMITED, rank 2
+  [typo in one word] 'BRIDGE DENTAL AND IMPLANT CLINIC LIMITFD' wanted 07257790 BRIDGE DENTAL AND IMPLANT CLINIC LIMITED, rank not in top 10
+  [typo in one word] 'VERITN SYSTEMS UK LIMITED' wanted 02602824 VERINT SYSTEMS UK LIMITED, rank not in top 10
+  [typo in one word] 'VISIONARY GVROUP LTD' wanted 10019224 VISIONARY GROUP LTD, rank 2
+  [typo in one word] 'ARTISAN ADADEMY LTD' wanted SC773183 ARTISAN ACADEMY LTD, rank not in top 10
+  [typo in one word] 'BROFORD MILL PROPERTIES LIMITED' wanted 08361329 BROMFORD MILL PROPERTIES LIMITED, rank 6
+  [typo in one word] 'LONG EATON HRUSE LIMITED' wanted 15341826 LONG EATON HOUSE LIMITED, rank 3
+  [typo in one word] 'ROBERTSON MURIE LTD' wanted SC831675 ROBERTSON MURDIE LTD, rank 9
+  [typo and LIMITED dropped] 'FENTON GOLBAL HOLDINGS' wanted 11740019 FENTON GLOBAL HOLDINGS LIMITED, rank 6
+  [typo and LIMITED dropped] 'WARFTE TRADING' wanted 04594685 WARFET TRADING LTD, rank not in top 10
+  [typo and LIMITED dropped] 'NRG CAPIAL HOLDINGS' wanted 15023330 NRG CAPITAL HOLDINGS LTD, rank 4
+  [typo and LIMITED dropped] 'SQARE BOOK FINANCE' wanted 11971730 SQUARE BOOK FINANCE LTD, rank 2
+
+misses at rank 1, new: vector only, trigram vector index company_name_vec: 10
+  [typo in one word] 'JEWRL UK LIMITED' wanted 10010600 JEWLR UK LIMITED, rank 3
+  [typo in one word] 'RFLLSTUD HOLDINGS LIMITED' wanted SC210523 ROLLSTUD HOLDINGS LIMITED, rank 2
+  [typo in one word] 'PBNS HOLDINGS LIITED' wanted 12567479 PBNS HOLDINGS LIMITED, rank 2
+  [typo and LIMITED dropped] 'FENTON GOLBAL HOLDINGS' wanted 11740019 FENTON GLOBAL HOLDINGS LIMITED, rank 4
+  [typo and LIMITED dropped] 'WARFTE TRADING' wanted 04594685 WARFET TRADING LTD, rank 2
+  [typo and LIMITED dropped] 'THE STALEY GROUP' wanted 02264159 THE STANLEY GROUP LIMITED, rank 2
+  [typo and LIMITED dropped] 'CAMBRDIGE CONSTRUCTION' wanted 01116238 CAMBRIDGE CONSTRUCTION LIMITED, rank not in top 10
+  [typo and tokens reordered] 'GQOUP HOLDINGS BEYOND' wanted 11237928 BEYOND GROUP HOLDINGS LIMITED, rank 3
+  [typo and tokens reordered] '3 HG NOMINEES STAURN' wanted 13974081 HG SATURN 3 NOMINEES LIMITED, rank 7
+  [typo and tokens reordered] 'EVENS SJH' wanted 17289999 SJH EVENTS LIMITED, rank 2
+
+misses at rank 1, new: SEARCH ... COMBINE: 2
+  [typo in one word] 'OASTHOUSE VENTURES HOLDINQS LIMITED' wanted 14806747 OASTHOUSE VENTURES HOLDINGS LIMITED, rank 2
+  [typo and LIMITED dropped] 'THE STALEY GROUP' wanted 02264159 THE STANLEY GROUP LIMITED, rank 2
+
+misses at rank 1, new: the same fusion in the stable CALL { ... UNION ALL ... } form: 2
+  [typo in one word] 'OASTHOUSE VENTURES HOLDINQS LIMITED' wanted 14806747 OASTHOUSE VENTURES HOLDINGS LIMITED, rank 2
+  [typo and LIMITED dropped] 'THE STALEY GROUP' wanted 02264159 THE STANLEY GROUP LIMITED, rank 2

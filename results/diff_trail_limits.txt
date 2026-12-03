@@ -1,0 +1,15 @@
+command: /tmp/lmvenv/bin/python scripts/diff_trail_limits.py
+engine: Relate CLI (Relate v1.5.0) read-only on data/work/bughunt/k9.rl, a complete directed graph of 9 nodes (72 E relationships)
+statement: MATCH (a:K {i: 1})-[:E*]->(b) RETURN count(*) AS n
+the harness kills the process when its memory footprint (top) reaches 6 GB, so no case can take the machine down
+
+--timeout 2s                                               -> killed by the harness at a 7 GB footprint after 2.1 s
+                                                              peak footprint 6.9 GB after 2.2 s (3.1 GB/s), exit 1
+--timeout 30s                                              -> killed by the harness at a 7 GB footprint after 2.1 s
+                                                              peak footprint 7.4 GB after 2.3 s (3.2 GB/s), exit 1
+--timeout 30s --concurrent-logical-workspace-limit 1gb     -> killed by the harness at a 8 GB footprint after 2.1 s
+                                                              peak footprint 7.5 GB after 2.2 s (3.4 GB/s), exit 1
+--timeout 30s --expression-memory-limit 64mb               -> killed by the harness at a 7 GB footprint after 2.1 s
+                                                              peak footprint 7.2 GB after 2.2 s (3.3 GB/s), exit 1
+bounded *1..6 (control)                                    -> [{"n": 262208}]
+                                                              peak footprint 0.1 GB after 0.1 s (0.8 GB/s), exit 0

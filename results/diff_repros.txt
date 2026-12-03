@@ -1,0 +1,91 @@
+command: /tmp/lmvenv/bin/python scripts/diff_repros.py
+engines: Relate CLI (Relate v1.5.0) on a fresh store per repro, Relate WASM 1.5.0 under Node, Neo4j 2026.10.2 Community over Bolt
+every minimal repro in planning/RELATE-BUGHUNT.md, run on all three engines
+
+[tz-offset] WITH datetime('2024-03-09T12:00:00[Europe/London]') + duration('P30D') AS added, datetime('2024-04-08T12:00:00[Europe/London]') AS typed RETURN added, typed, added = typed AS equal, added.epochSeconds - typed.epochSeconds AS secondsApart
+  relate cli   [{"added": "2024-04-08T12:00:00Z[Europe/London]", "typed": "2024-04-08T12:00:00+01:00[Europe/London]", "equal": true, "secondsApart": 3600}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"added": "2024-04-08T12:00:00Z[Europe/London]", "typed": "2024-04-08T12:00:00+01:00[Europe/London]", "equal": true, "secondsApart": 3600}]
+  neo4j        [{"added": "2024-04-08T12:00:00.000000000+01:00[Europe/London]", "typed": "2024-04-08T12:00:00.000000000+01:00[Europe/London]", "equal": true, "secondsApart": 0}]  [0.1 s]
+
+[tz-gap] RETURN datetime('2024-03-10T01:30:00[America/New_York]') + duration('PT1H') AS dt
+  relate cli   [{"dt": "2024-03-10T02:30:00-05:00[America/New_York]"}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"dt": "2024-03-10T02:30:00-05:00[America/New_York]"}]
+  neo4j        [{"dt": "2024-03-10T03:30:00.000000000-04:00[America/New_York]"}]  [0.0 s]
+
+[tz-fallback] RETURN datetime('2024-11-03T01:30:00-04:00[America/New_York]') + duration('PT1H') AS dt
+  relate cli   [{"dt": "2024-11-03T02:30:00-04:00[America/New_York]"}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"dt": "2024-11-03T02:30:00-04:00[America/New_York]"}]
+  neo4j        [{"dt": "2024-11-03T01:30:00.000000000-05:00[America/New_York]"}]  [0.0 s]
+
+[tz-truncate] RETURN datetime.truncate('day', datetime('2024-03-10T12:00:00[America/New_York]')) AS truncated, datetime('2024-03-10T00:00:00[America/New_York]') AS typed
+  relate cli   [{"truncated": "2024-03-10T00:00:00-04:00[America/New_York]", "typed": "2024-03-10T00:00:00-05:00[America/New_York]"}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"truncated": "2024-03-10T00:00:00-04:00[America/New_York]", "typed": "2024-03-10T00:00:00-05:00[America/New_York]"}]
+  neo4j        [{"truncated": "2024-03-10T00:00:00.000000000-05:00[America/New_York]", "typed": "2024-03-10T00:00:00.000000000-05:00[America/New_York]"}]  [0.0 s]
+
+[tz-between] RETURN duration.between(datetime('2024-03-09T12:00:00[America/New_York]'), datetime('2024-03-10T12:00:00[America/New_York]')) AS d
+  relate cli   [{"d": "PT23H"}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"d": "PT23H"}]
+  neo4j        [{"d": "P1D"}]  [0.0 s]
+
+[tz-ambiguous] RETURN datetime('2024-11-03T01:30:00[America/New_York]') AS dt
+  relate cli   syntax: syntax error: ambiguous datetime  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  syntax error: ambiguous datetime
+  neo4j        [{"dt": "2024-11-03T01:30:00.000000000-04:00[America/New_York]"}]  [0.0 s]
+
+[month-end-between] RETURN duration.between(date('2024-01-31'), date('2024-02-29')) AS forward, duration.between(date('2024-02-29'), date('2024-01-31')) AS backward, duration.inMonths(date('2024-01-31'), date('2024-02-29')) AS months
+  relate cli   [{"forward": "P1M", "backward": "P-29D", "months": "P1M"}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"forward": "P1M", "backward": "P-29D", "months": "P1M"}]
+  neo4j        [{"forward": "P29D", "backward": "P-29D", "months": "PT0S"}]  [0.0 s]
+
+[leap-second] RETURN time('23:59:60Z') AS t, localtime('23:59:60') + duration('PT1S') AS next
+  relate cli   [{"t": "23:59:60Z", "next": "00:00:01"}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  [{"t": "23:59:60Z", "next": "00:00:01"}]
+  neo4j        Neo.ClientError.Statement.SyntaxError: Invalid value for SecondOfMinute (valid values 0 - 59): 60  [0.0 s]
+
+[trail-blowup] MATCH (a:K {i: 1})-[:E*]->(b) RETURN count(*) AS n
+  setup: UNWIND range(1, 9) AS i CREATE (:K {i: i}) ; MATCH (a:K), (b:K) WHERE a <> b CREATE (a)-[:E]->(b)
+  relate cli   killed by the harness at a 8 GB footprint after 2.2 s  [peak footprint 7.8 GB, 2.4 s]
+  relate wasm  HANG: no answer in 60 s
+  neo4j        Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration: The transaction has been terminated. Retry your operation in a new transaction, and you should see a successful result. The transaction has not completed within the timeout specified at its start by the client. You may want to retry with a longer timeout.   [31.7 s]
+
+[wasm-stack-varlength] MATCH (a:Ch {i: 1})-[:NEXT*]->(b) RETURN count(b) AS n
+  setup: UNWIND range(1, $n) AS i CREATE (:Ch {i: i}) ; CREATE INDEX ch_i FOR (c:Ch) ON (c.i) ; UNWIND range(1, $n - 1) AS i MATCH (a:Ch {i: i}), (b:Ch {i: i + 1}) CREATE (a)-[:NEXT]->(b)
+  relate cli   [{"n": 429}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  neo4j        [{"n": 429}]  [0.1 s]
+
+[wasm-stack-varlength-bounded] MATCH (a:Ch {i: 1})-[:NEXT*1..500]->(b) RETURN count(b) AS n
+  setup: UNWIND range(1, $n) AS i CREATE (:Ch {i: i}) ; CREATE INDEX ch_i FOR (c:Ch) ON (c.i) ; UNWIND range(1, $n - 1) AS i MATCH (a:Ch {i: i}), (b:Ch {i: i + 1}) CREATE (a)-[:NEXT]->(b)
+  relate cli   [{"n": 429}]  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  THROWN (RangeError, trap=True): Maximum call stack size exceeded
+  neo4j        [{"n": 429}]  [0.1 s]
+
+[group-keys-guard] UNWIND range(1, 3000000) AS i WITH i AS k, count(*) AS c RETURN count(*) AS groups
+  relate cli   capacity: This statement tried to build a single value of 384 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.  [peak footprint 0.3 GB, 1.0 s]
+  relate wasm  This statement tried to build a single value of 256 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit.
+  neo4j        [{"groups": 3000000}]  [1.9 s]
+
+[param-nesting] RETURN size($deep) AS n (+ a list parameter nested 130 deep)
+  relate cli   exit 1: Error: --fetch-params deep: invalid JSON: recursion limit exceeded at line
+hint: agent feedback is not enabled — ask the person to run 'relate feedback enable' before drafting a report
+        0.01 real         0.00 user         0.00 sys  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  invalid params JSON: recursion limit exceeded at line 1 column 136
+  neo4j        [{"n": 1}]  [0.0 s]
+
+[flat-or-600] UNWIND [599] AS x RETURN x = 0 OR x = 1 OR x = 2 OR x = 3 OR x = 4 OR x = 5 OR x = 6 OR x = 7 OR x = 8 OR x = 9 OR x = 10 OR x = 11 OR x = 12 OR x = 13 OR x = 14 OR x = 15 OR x = 16 OR x = 17 OR x = 18 OR x = 19 OR x = 20 OR x = 21 OR x = 22 OR x = 23 OR x = 24 OR x = 25 OR x = 26 OR x = 27 OR x = 2
+  relate cli   syntax: syntax error: SyntaxError: maximum nesting depth of 500 exceeded  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  syntax error: SyntaxError: maximum nesting depth of 500 exceeded
+  neo4j        [{"hit": true}]  [1.5 s]
+
+[fulltext-phrase] CALL db.index.fulltext.queryNodes('t', '"bank saderat"') YIELD node RETURN node.s AS s
+  setup: CREATE FULLTEXT INDEX t FOR (n:T) ON EACH [n.s] ; CREATE (:T {s: 'bank saderat plc'}), (:T {s: 'bank melli'})
+  relate cli   syntax: syntax error: Invalid fulltext query term 'bank saderat': a literal term the analyzer reads as several is a phrase, which is not supported  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  syntax error: Invalid fulltext query term 'bank saderat': a literal term the analyzer reads as several is a phrase, which is not supported
+  neo4j        [{"s": "bank saderat plc"}]  [0.1 s]
+
+[fulltext-minus] CALL db.index.fulltext.queryNodes('t', 'bank -melli') YIELD node RETURN node.s AS s
+  setup: CREATE FULLTEXT INDEX t FOR (n:T) ON EACH [n.s] ; CREATE (:T {s: 'bank saderat plc'}), (:T {s: 'bank melli'})
+  relate cli   syntax: syntax error: Invalid fulltext query term '-melli': a `-` clause modifier is not supported  [peak footprint 0.0 GB, 0.0 s]
+  relate wasm  syntax error: Invalid fulltext query term '-melli': a `-` clause modifier is not supported
+  neo4j        [{"s": "bank saderat plc"}]  [0.1 s]
+

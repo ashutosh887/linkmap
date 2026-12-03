@@ -1,0 +1,10 @@
+command: python3 scripts/hybrid_search_build.py --database data/work/hybrid.rl --copy-from linkmap.rl
+store: hybrid.rl, 1,011,235 Company nodes read, 809,280 vectors written, 809,280 Company nodes now hold name_vec
+vector: character trigrams of the name with LIMITED, LTD, LLP and PLC dropped, hashed into 128 INT8 dimensions (person_matching.trigram_vector)
+index: CREATE VECTOR INDEX company_name_vec IF NOT EXISTS FOR (c:Company) ON (c.name_vec) OPTIONS {indexConfig: {`vector.dimensions`: 128, `vector.similarity_function`: 'cosine'}}
+store bytes before 94,056,448, after 539,656,192
+read names: 6.0 s
+trigram vectors in python: 4.0 s
+load vectors with LOAD CSV: 47.1 s
+create vector index: 9.7 s
+total: 77.0 s

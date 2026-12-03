@@ -1,0 +1,16 @@
+command: python3 scripts/relate_live_check.py
+Relate by Neo4j Hackathon: LinkMap. --read-only=live: a reader follows a writer while a sanctions row is added and removed
+store: relate clone linkmap-global.rl data/work/live/global (a directory store; live follow refuses .rl files), so the committed store is never written
+reader: relate serve --read-only=live over HTTP, running queries/global_screen.cypher unchanged; control: relate serve --read-only (snapshot) started at the same time
+writer: separate one-shot relate processes on the same directory, each a commit; the row is a test row on the copy, never on a real list
+
+entity: LEI 0IKLU6X1B10WK7X42C15, direct parent LEI O2RNE8IBXP4R0TD8PU41, no listing anywhere on its chain (first GB entity by LEI with a direct parent and a clean chain)
+before: live reader OFAC verdict 'NO LISTING FOUND'; snapshot reader 'NO LISTING FOUND'
+writer added Sanctioned LIVE-TEST-ROW and a strong LISTED_AS from the parent (2441 ms, process start to exit; {"nodes_created": 1, "relationships_created": 1})
+after add: live reader 'CONTROL INDICATED, PERCENTAGE UNKNOWN', seen on poll 1, 238 ms after the writer exited (the time includes the screen statement itself)
+after add: snapshot reader 'NO LISTING FOUND' (frozen at its open)
+writer removed the test row (2019 ms; {"nodes_deleted": 1})
+after remove: live reader 'NO LISTING FOUND', seen on poll 1, 223 ms after the writer exited
+a new snapshot reader opened afterwards: 'NO LISTING FOUND'; test rows left: 0
+
+live follow picked up the add: True; the removal: True

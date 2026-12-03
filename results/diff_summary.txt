@@ -1,0 +1,115 @@
+command: /tmp/lmvenv/bin/python scripts/diff_summary.py
+sources: results/diff_generated.txt, results/diff_stress.txt, results/diff_queries.txt, results/diff_repros.txt (raw JSON under data/work/bughunt/)
+engines: Relate CLI 1.5.0, Relate WASM 1.5.0 under Node, Neo4j 2026.10.2 Community over Bolt
+
+generated statements (522, scripts/diff_statements.py on the synthetic graph):
+  cli vs neo4j: both-error 35, error-one-side 10, match 460, rows-differ 17
+  wasm vs cli: both-error 38, match 484
+stress statements (39, scripts/diff_stress.py: 3,000-node chain, complete 9-node graph, 20,000-leaf hub):
+  cli vs neo4j: both-error 1, error-one-side 6, match 25, neo4j not run 6, rows-differ 1
+  wasm vs cli: both-error 10, error-one-side 12, match 17
+queries/ on the schema fixtures (39 files, scripts/diff_queries.py part 1):
+  cli vs neo4j: both-error 1, match 36, rows-differ 2
+  wasm vs cli: both-error 1, match 38
+queries/ on real data, linkmap-lv.rl and the same store pushed to Neo4j (41 statement and company pairs, part 2):
+  cli vs neo4j: error-one-side 3, match 37, order-differs 1
+minimal repros (16, scripts/diff_repros.py): each run on a fresh CLI store, WASM and Neo4j; all confirmed, see results/diff_repros.txt
+statements run across the engines in all: 657
+
+S33 re-run after the harness fix (3.5 MB literal on stdin): [{"n": 3500000}]
+
+every generated mismatch (pairs other than match or both-error), with its triage:
+  [C20] cli/neo4j error-one-side, wasm/cli match: not a bug: Relate accepts a quantified relationship inside a WHERE pattern, Neo4j refuses it
+        MATCH (o) WHERE (o)-[:OWNS]->{2}(:Co {id: 'c08'}) RETURN o.id ORDER BY o.id
+  [F04] cli/neo4j rows-differ, wasm/cli match: documented: percentileCont returns FLOAT in Relate (functions reference), Neo4j returns the integer
+        MATCH ()-[r:OWNS]->() RETURN percentileCont(r.lo, 0.5) AS pc, percentileDisc(r.lo, 0.5) AS pd, percentileCont(r.pct, 0.9) AS p9
+  [F05] cli/neo4j rows-differ, wasm/cli match: not a bug: element order inside collect(DISTINCT) with no ORDER BY is unspecified
+        MATCH ()-[r:OWNS]->() RETURN count(DISTINCT r.lo) AS d, collect(DISTINCT r.lo) AS l
+  [F15] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #13 (avg of durations normalises 13DT25H where Neo4j carries to 14DT1H)
+        MATCH ()-[r:OWNS]->() WHERE r.dur IS NOT NULL RETURN sum(r.dur) AS total, avg(r.dur) AS mean
+  [G19] cli/neo4j error-one-side, wasm/cli match: not a bug: Relate's toString accepts a list, Neo4j refuses it
+        RETURN size('héllo') AS s, size([1, [2, 3]]) AS l, toString([1, 2]) AS ts
+  [L03] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #1 (named-zone offset not recomputed: spring-forward gap)
+        RETURN datetime('2024-03-10T01:30:00[America/New_York]') + duration('PT1H') AS dt
+  [L24] cli/neo4j error-one-side, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #12 (fraction digits past nine silently dropped)
+        RETURN datetime('2024-01-02T03:04:05.123456789123Z') AS long
+  [M06] cli/neo4j error-one-side, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #11 (full-text phrase refused; the search reference says it is read as separate words)
+        CALL db.index.fulltext.queryNodes('co_name', '"bank saderat"') YIELD node RETURN node.id ORDER BY node.id
+  [O41] cli/neo4j rows-differ, wasm/cli match: minor, not filed: toString(1e20) formats differently
+        RETURN toString(1.0) AS a, toString(0.1 + 0.2) AS b, toString(1e20) AS c, toString(100000000.0) AS d, toString(-0.0) AS e
+  [O64] cli/neo4j rows-differ, wasm/cli match: harness: Neo4j keeps property-key tokens from rolled-back transactions
+        CALL db.propertyKeys() YIELD propertyKey RETURN propertyKey ORDER BY propertyKey
+  [P06] cli/neo4j rows-differ, wasm/cli match: not a bug: two shortest paths of length 3 both pass the predicate; either is a valid answer
+        MATCH (a:S {id: 's0'}), (b:S {id: 's4'}) MATCH p = shortestPath((a)-[:OWNS*]->(b)) WHERE reduce(s = 0, r IN relationships(p) | s + r.lo) > 100 RETURN [n IN nodes(p) | n.id] AS ids
+  [Q01] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #1 (named-zone offset not recomputed: fall-back)
+        RETURN datetime('2024-11-03T01:30:00-04:00[America/New_York]') + duration('PT1H') AS dt
+  [Q03] cli/neo4j error-one-side, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #3 (ambiguous local time refused as a syntax error)
+        RETURN datetime('2024-11-03T01:30:00[America/New_York]') AS overlap
+  [Q04] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #1 (named-zone offset not recomputed: P1D into the gap)
+        RETURN datetime('2024-03-09T02:30:00[America/New_York]') + duration('P1D') AS dt
+  [Q05] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #1 (named-zone offset not recomputed: P30D across the change)
+        RETURN datetime('2024-03-09T12:00:00[Europe/London]') + duration('P30D') AS dt
+  [Q06] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #2 (duration.between across DST)
+        RETURN duration.between(datetime('2024-03-09T12:00:00[America/New_York]'), datetime('2024-03-10T12:00:00[America/New_York]')) AS d
+  [Q08] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #1 (datetime.truncate keeps the old offset)
+        RETURN datetime.truncate('day', datetime('2024-03-10T12:00:00[America/New_York]')) AS d
+  [Q14] cli/neo4j error-one-side, wasm/cli match: harness: the Neo4j Python driver cannot decode a year outside 1 to 9999
+        RETURN date('+10000-01-01') AS far
+  [Q15] cli/neo4j error-one-side, wasm/cli match: harness: the Neo4j Python driver cannot decode a year outside 1 to 9999
+        RETURN date('-0001-01-01') AS bc, date('0000-01-01') AS zero
+  [Q17] cli/neo4j error-one-side, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #5 (leap second accepted)
+        RETURN time('23:59:60Z') AS leap
+  [Q18] cli/neo4j error-one-side, wasm/cli match: harness: the Neo4j Python driver cannot decode a year outside 1 to 9999
+        RETURN datetime({epochSeconds: -1}) AS e, datetime({epochSeconds: 253402300800}) AS y10k
+  [Q23] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #4 (month-end duration.between is asymmetric)
+        RETURN duration.between(date('2024-01-31'), date('2024-02-29')) AS a, duration.between(date('2024-02-29'), date('2024-01-31')) AS b
+  [Q25] cli/neo4j rows-differ, wasm/cli match: Relate bug, planning/RELATE-BUGHUNT.md #4 (duration.inMonths at month end)
+        RETURN duration.inMonths(date('2024-01-31'), date('2024-02-29')) AS a, duration.inDays(datetime('2024-01-01T23:00:00Z'), datetime('2024-01-02T01:00:00Z')) AS b
+  [R47] cli/neo4j rows-differ, wasm/cli match: not a bug: element order inside COLLECT {} with no ORDER BY is unspecified
+        MATCH (a:Co {id: 'c08'}) RETURN COLLECT { MATCH (a)<-[r:OWNS]-(o) RETURN r.lo } AS los
+  [R94] cli/neo4j error-one-side, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #11 (full-text '-' refused; the search reference says it changes no result)
+        CALL db.index.fulltext.queryNodes('co_name', 'chain -one') YIELD node RETURN node.id ORDER BY node.id
+  [R99] cli/neo4j rows-differ, wasm/cli match: minor, not filed: the full-text analyzer splits O'Brien at the apostrophe, so 'brien' matches
+        CALL db.index.fulltext.queryNodes('co_name', 'brien') YIELD node RETURN node.id
+  [R100] cli/neo4j rows-differ, wasm/cli match: documented: BM25 scores are calibrated differently (search reference)
+        CALL db.index.fulltext.queryNodes('co_name', 'holdings') YIELD node, score RETURN node.id, score ORDER BY score DESC, node.id
+
+every both-error statement was read by hand: each pair refuses the same thing (overflow, bad literal, deleted entity, shortestPath limits); no wrong error class worth filing
+
+every stress mismatch, and every both-error case that is a finding, with its triage:
+  [S01] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 for WASM; the CLI answer cost 2.1 GB resident, see #8 (unbounded var-length down a 3,000-node chain)
+  [S05] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (WASM stack trap inside the documented 500-hop bound) (explicit bound at the default limit)
+  [S06] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (WASM stack trap inside the documented 500-hop bound; the group form is #1156) (quantified bound at the default limit)
+  [S07] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (reduce over a 2,999-relationship path)
+  [S08] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (list comprehension over a 3,000-node path)
+  [S09] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (return a 2,999-hop path)
+  [S10] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (EXISTS over a long unbounded pattern)
+  [S11] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (COUNT over a long unbounded pattern)
+  [S13] cli/neo4j both-error, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #6 (unbounded trails: memory grows until the OS kills the process) (unbounded trails in a complete 9-node graph)
+  [S16] cli/neo4j rows-differ, wasm/cli match: not a bug: element order inside collect() with no ORDER BY is unspecified (collect 20,000 nodes)
+  [S19] cli/neo4j neo4j not run, wasm/cli both-error: documented: the WASM build has no statement timeout (limitations reference) (400M-row cartesian product (timeout check))
+  [S20] cli/neo4j error-one-side, wasm/cli both-error: documented: the 256 MiB value guard; range() costs about 77 bytes per integer, Neo4j answers (10M-element list)
+  [S21] cli/neo4j neo4j not run, wasm/cli both-error: documented: the 256 MiB value guard (100M-element list (expression memory guard))
+  [S22] cli/neo4j neo4j not run, wasm/cli both-error: documented: the 256 MiB value guard (string doubled 28 times (256 MiB))
+  [S23] cli/neo4j error-one-side, wasm/cli both-error: documented: the 256 MiB value guard (the range under reduce), Neo4j answers (reduce over 5M elements)
+  [S26] cli/neo4j error-one-side, wasm/cli match: harness: the Neo4j Python driver fails to decode a list nested 400 deep (list literal nested 400 deep)
+  [S28] cli/neo4j error-one-side, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #10 (a flat 5,000-term sum refused as nesting) (5,000-term sum expression)
+  [S31] cli/neo4j error-one-side, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #9 (JSON parameter nesting capped at 128) (parameter nested 450 deep)
+  [S32] cli/neo4j neo4j not run, wasm/cli both-error: documented: over the 500-level limit (also hits #9 first) (parameter nested 520 deep (over the 500 limit))
+  [S33] cli/neo4j neo4j not run, wasm/cli error-one-side: harness: fixed (a statement on stdin needs the query subcommand); re-run below (3.5 MB string literal)
+  [S35] cli/neo4j neo4j not run, wasm/cli match: Neo4j not run (quadratic by design); the CLI and WASM agree (IN over a 50k list per row (quadratic))
+  [S36] cli/neo4j error-one-side, wasm/cli both-error: Relate bug, planning/RELATE-BUGHUNT.md #8 for the CLI (row buffer reported as a single value), #7 for WASM (sort 3,000 paths by length)
+  [S37] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (undirected unbounded from the middle of the chain)
+  [S38] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (quantified * over 2,999 hops)
+  [S39] cli/neo4j match, wasm/cli error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #7 (QPP with inline predicate over 2,999 hops)
+
+every queries/ fixture mismatch (see results/diff_queries.txt for rows and errors):
+  [post_designation_transfers] cli/neo4j both-error, wasm/cli both-error: fixture artefact: every property is 'x', which neither engine parses as a date
+  [search_company] cli/neo4j rows-differ, wasm/cli match: documented: BM25 scores differ at the eighth digit (Neo4j returns FLOAT32 scores)
+  [search_company_hybrid] cli/neo4j rows-differ, wasm/cli match: documented: BM25 scores differ at the eighth digit (Neo4j returns FLOAT32 scores)
+every queries/ real-data mismatch:
+  [one_designation_away] number 40003134620: error-one-side: Relate bug, planning/RELATE-BUGHUNT.md #14: the Relate CLI stops at the nested evaluation budget; Neo4j returns the rows
+  [ownership_chains] number 40003134620: order-differs: not a bug: rows tied on the ORDER BY keys (owner_id, hops) come back in another order
+  [search_company] number None: error-one-side: harness: relate push carries no full-text index, so Neo4j has no company_name index
+  [search_company_hybrid] number None: error-one-side: harness: relate push carries no full-text index, so Neo4j has no company_name index
+
