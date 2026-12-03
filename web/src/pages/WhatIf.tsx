@@ -90,12 +90,12 @@ export default function WhatIf() {
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
 
         <section aria-labelledby="ranking-title">
-         <Card>
+         <Card variant="ruled" className="border-t-0 pt-0">
           <CardHeader>
             <CardTitle><h2 id="ranking-title" className="text-xl">The top {data.rows.length} parties</h2></CardTitle>
             <CardDescription>
               It measures how much a party holds, not how likely a designation is. No real party is accused. Companies link to their screening memo.{' '}
-              <a href={repoFile('results/designation_impact.tsv')} className="inline-flex min-h-11 items-center font-mono text-foreground [overflow-wrap:anywhere] underline underline-offset-2">Full ranking: results/designation_impact.tsv</a>
+              <a href={repoFile('results/designation_impact.tsv')} className="link inline-flex min-h-11 items-center [overflow-wrap:anywhere]">Download the full ranking</a>
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -114,7 +114,7 @@ export default function WhatIf() {
             <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 rounded-full bg-primary" />Confirmed: lower bound at 50% or more</span>
             <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 rounded-full bg-primary/25" />Possible: upper bound only</span>
           </p>
-          <div role="region" aria-label="Ranked parties table, scrolls sideways on small screens" tabIndex={0} className="rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&_[data-slot=table-container]]:max-h-[70vh] [&_[data-slot=table-container]]:overflow-y-auto">
+          <div role="region" aria-label="Ranked parties table, scrolls sideways on small screens" tabIndex={0} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&_[data-slot=table-container]]:max-h-[70vh] [&_[data-slot=table-container]]:overflow-y-auto">
             <Table className="md:min-w-[46rem]">
               <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0">
                 <TableRow className="hover:bg-transparent">
@@ -140,8 +140,8 @@ export default function WhatIf() {
                   <TableRow key={row.rank} data-testid="what-if-row">
                     <TableCell className="num w-14 text-right text-muted-foreground">{row.rank}</TableCell>
                     <TableCell className="min-w-56 whitespace-normal">
-                      {row.memo ? <Link to={`/screen/${row.memo}`} className="inline-flex min-h-11 min-w-11 items-center py-1.5 font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-primary">{row.party}</Link> : <span className="font-medium">{row.party}</span>}
-                      {row.memo ? <span className="num ml-2 font-mono text-xs text-muted-foreground">{row.memo}</span> : null}
+                      {row.memo ? <Link to={`/screen/${row.memo}`} className="inline-flex min-h-11 min-w-11 items-center py-1.5 font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-primary">{row.party}</Link> : <span className="inline-flex min-h-11 items-center py-1.5 font-medium">{row.party}</span>}
+                      {row.memo ? <span className="num ml-2 text-xs text-muted-foreground">{row.memo}</span> : null}
                     </TableCell>
                     <TableCell className="w-24 text-muted-foreground max-md:hidden">{row.kind === 'Person' ? 'Person' : 'Company'}</TableCell>
                     <TableCell className="md:w-72">
@@ -166,19 +166,19 @@ export default function WhatIf() {
         </section>
 
         <section aria-labelledby="verified-title">
-          <h2 id="verified-title" className="text-2xl font-semibold">What was checked</h2>
-          <Card className="mt-3 py-0">
+          <h2 id="verified-title" className="text-2xl font-bold tracking-[-0.018em]">What was checked</h2>
+          <Card variant="ruled" className="mt-3 py-0">
             <Table className="lg:table-fixed">
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead scope="col" className="w-40 px-3 text-muted-foreground">Result</TableHead>
-                  <TableHead scope="col" className="px-3 text-muted-foreground">Claim</TableHead>
-                  <TableHead scope="col" className="px-3 text-muted-foreground max-lg:hidden lg:w-[18rem]">Script and output</TableHead>
+                  <TableHead scope="col" className="w-40 px-3">Result</TableHead>
+                  <TableHead scope="col" className="px-3">Claim</TableHead>
+                  <TableHead scope="col" className="px-3 max-lg:hidden lg:w-[18rem]">Script and output</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow data-testid="what-if-number" className="align-top">
-                  <TableCell className="num px-3 py-4 align-top text-xl font-semibold whitespace-nowrap text-foreground">{transaction.agreed} of {transaction.of}</TableCell>
+                  <TableCell className="num px-3 py-4 align-top text-xl font-bold whitespace-nowrap text-foreground">{transaction.agreed} of {transaction.of}</TableCell>
                   <TableCell className="px-3 py-4 align-top whitespace-normal">
                     <p className="font-medium">Top parties where the transaction matches the ranking, each with a clean rollback</p>
                     <div className="mt-2 lg:hidden"><SourceLine script="scripts/what_if_check.py" file="results/what_if_check.txt" /></div>
@@ -186,7 +186,7 @@ export default function WhatIf() {
                   <TableCell className="px-3 py-3 align-top whitespace-normal max-lg:hidden"><SourceLine script="scripts/what_if_check.py" file="results/what_if_check.txt" /></TableCell>
                 </TableRow>
                 <TableRow data-testid="what-if-number" className="align-top">
-                  <TableCell className="num px-3 py-4 align-top text-xl font-semibold whitespace-nowrap text-foreground">{handCheck.standing} of {handCheck.of}</TableCell>
+                  <TableCell className="num px-3 py-4 align-top text-xl font-bold whitespace-nowrap text-foreground">{handCheck.standing} of {handCheck.of}</TableCell>
                   <TableCell className="px-3 py-4 align-top whitespace-normal">
                     <p className="font-medium">Reached companies still showing the designated party at its snapshot band, on every link, on the live Companies House PSC page</p>
                     <p className="mt-1 max-w-prose text-sm text-muted-foreground">3 reached companies for each of 3 top parties, seed {handCheck.seed}. {handCheck.throughIntermediate} of the {handCheck.of} go through an intermediate company. The re-run on {handCheck.date} used {handCheck.freshRequests} fresh requests (cached pages). Filing pages were not fetched.</p>
@@ -195,7 +195,7 @@ export default function WhatIf() {
                   <TableCell className="px-3 py-3 align-top whitespace-normal max-lg:hidden"><SourceLine script="scripts/what_if_handcheck.py" file="results/what_if_handcheck.txt" /></TableCell>
                 </TableRow>
                 <TableRow data-testid="what-if-number" className="align-top">
-                  <TableCell className="num px-3 py-4 align-top text-xl font-semibold whitespace-nowrap text-foreground">{format(stats.partiesTenOrMore)}</TableCell>
+                  <TableCell className="num px-3 py-4 align-top text-xl font-bold whitespace-nowrap text-foreground">{format(stats.partiesTenOrMore)}</TableCell>
                   <TableCell className="px-3 py-4 align-top whitespace-normal">
                     <p className="font-medium">Parties whose designation alone would put 10 or more companies at a confirmed 50% or more</p>
                     <p className="mt-1 max-w-prose text-sm text-muted-foreground">{format(stats.partiesTwoOrMore)} parties reach 2 or more, out of {format(stats.partiesWithStake)} that own a company with a share band.</p>
@@ -210,22 +210,22 @@ export default function WhatIf() {
 
         <section aria-labelledby="method-title" className="grid gap-8 lg:grid-cols-2">
           <div>
-            <h2 id="method-title" className="text-2xl font-semibold">Method: a rolled-back transaction</h2>
-            <ol className="mt-3 divide-y divide-border rounded-xl border bg-card px-4">
+            <h2 id="method-title" className="text-2xl font-bold tracking-[-0.018em]">Method: a rolled-back transaction</h2>
+            <ol className="mt-3 divide-y divide-border border-t border-foreground">
               {STEPS.map((step, index) => (
                 <li key={step} className="grid grid-cols-[2rem_1fr] py-3">
-                  <span className="num font-mono text-sm text-muted-foreground">{index + 1}</span>
+                  <span className="num text-sm font-bold">{index + 1}</span>
                   <span>{step}</span>
                 </li>
               ))}
             </ol>
             <p className="mt-3 text-sm text-muted-foreground">
-              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other listed parties. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="inline-flex min-h-11 items-center font-mono text-foreground underline underline-offset-2">scripts/what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="inline-flex min-h-11 items-center font-mono text-foreground underline underline-offset-2">scripts/designation_impact.py</a>.
+              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other listed parties. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="link inline-flex min-h-11 items-center">what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="link inline-flex min-h-11 items-center">designation_impact.py</a>.
             </p>
           </div>
           <div id="reproduce" aria-labelledby="reproduce-title">
-            <h2 id="reproduce-title" className="text-2xl font-semibold">Reproduce it</h2>
-            <p className="mt-1 text-sm text-muted-foreground">From a clone with <code className="font-mono text-[0.9em]">linkmap.rl</code> at the root.</p>
+            <h2 id="reproduce-title" className="text-2xl font-bold tracking-[-0.018em]">Reproduce it</h2>
+            <p className="mt-1 text-sm text-muted-foreground">From a clone with <code>linkmap.rl</code> at the root.</p>
             <div className="mt-3"><CodeBlock code={REPRODUCE} label="reproduce commands" /></div>
           </div>
         </section>

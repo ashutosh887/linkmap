@@ -106,9 +106,21 @@ EDGE_FIELDS = [
 EDGE_SOURCE = ["shares_lo", "shares_hi", "voting_lo", "voting_hi", "appoints", "influence", "notified_on"]
 
 
+REGISTER_PREFIXES = frozenset((
+    "AC", "CE", "CS", "FC", "FE", "GE", "GS", "IC", "IP", "LP", "NC", "NF", "NI", "NL", "NO", "NP", "OC", "OE",
+    "PC", "R", "RC", "RS", "SA", "SC", "SE", "SF", "SG", "SI", "SL", "SO", "SP", "SR", "SZ", "ZC",
+))
+PREFIXED_NUMBER = re.compile(r"^([A-Z]{1,2})(\d+)$")
+
+
 def pad_number(raw):
     value = raw.strip().upper()
-    return value.zfill(8) if value.isdigit() else value
+    if value.isdigit():
+        return value.zfill(8)
+    found = PREFIXED_NUMBER.match(value)
+    if found and found[1] in REGISTER_PREFIXES and len(value) < 8:
+        return found[1] + found[2].zfill(8 - len(found[1]))
+    return value
 
 
 def person_key(name, year, month):

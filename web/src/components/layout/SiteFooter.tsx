@@ -3,7 +3,7 @@ import { Wordmark } from '@/components/Wordmark';
 import { site } from '@/content';
 import { store } from '@/content/measured';
 
-const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground';
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground lg:min-h-8';
 
 const COLUMNS = [
   {
@@ -12,6 +12,8 @@ const COLUMNS = [
       { label: 'A company', to: '/screen' },
       { label: 'A portfolio', to: '/portfolio' },
       { label: 'A Latvian company', to: '/lv' },
+      { label: 'An Estonian company', to: '/ee' },
+      { label: 'A Slovak company', to: '/sk' },
       { label: 'Any LEI', to: '/entity' },
       { label: 'What if', to: '/what-if' },
     ],
@@ -47,7 +49,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border">
+    <footer className="mt-auto border-t border-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 pb-8 sm:px-6 lg:grid-cols-[1fr_2fr]">
         <div>
           <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-foreground">
@@ -58,7 +60,7 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map((column) => (
             <div key={column.title}>
-              <h2 className="text-sm font-medium text-foreground">{column.title}</h2>
+              <h2 className="text-sm font-bold text-foreground">{column.title}</h2>
               <ul className="mt-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -71,7 +73,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-muted-foreground sm:px-6">
+        <p className="num mx-auto max-w-6xl px-4 py-5 text-sm text-muted-foreground sm:px-6">
           Register snapshot of {store.snapshot}. {site.hackathon} entry.
         </p>
       </div>

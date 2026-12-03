@@ -52,3 +52,9 @@ web/public/linkmap-web.json.gz
 !results/lv_counts.txt
 !results/lv_four_regime_counts.txt
 !results/neo4j_gds.txt
+!results/ee_counts.txt
+!results/sk_counts.txt
+!results/agent_ab_summary_deepseek-v3.2.txt
+!results/contracts_counts.txt
+!results/relate_http_check.txt
+!results/crossborder_chains.txt

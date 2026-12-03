@@ -1,0 +1,23 @@
+measure /home/ubuntu/linkmap_old 2026-12-03T18:02:25Z b12be0c7c891f7c95d2e2351b9626e75abe61caa35b961c57c52e7b4e9e64bba  linkmap.rl
+exit 1 store_info 0s
+exit 0 schema_counts 23s
+exit 0 ofac50 88s
+exit 0 sanctions_verdicts 62s
+exit 0 four_regimes 128s
+exit 0 ownership_rings 14s
+exit 0 what_if_check 119s
+exit 1 incomplete_counts 0s
+exit 1 one_away_counts 25s
+exit 0 designation_impact 21s
+exit 0 rule_store_check 97s
+exit 0 eval_run 333s
+exit 1 usefulness 3272s
+exit 0 independent_walk 257s
+exit 0 agent_ab_dry 70s
+done 2026-12-03T19:17:34Z
+exit 0 incomplete_counts 38s
+exit 0 one_away_counts 29s
+exit 0 store_info 0s
+exit 1 explain_gate 37s
+exit 0 relate_fixture_check 24s
+extra done 2026-12-03T19:20:00Z

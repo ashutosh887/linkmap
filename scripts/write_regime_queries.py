@@ -14,7 +14,7 @@ CONTROL_BASIS = ("[c IN control_edges | CASE WHEN c.appoints = 1 THEN 'right to 
                  "WHEN c.influence = 1 THEN 'significant influence or control' ELSE 'voting rights over 50%' END]")
 NAME = "coalesce({v}.name, {v}.number)"
 AGGREGATE_REGIMES = {
-    "ofac_50": {"rel": "LISTED_AS", "label": "Sanctioned", "strong": STRONG_PLAIN, "walk": "OWNS", "control": False},
+    "ofac_50": {"rel": "LISTED_AS", "label": "Sanctioned", "strong": STRONG_GUARDED, "walk": "OWNS", "control": False},
     "eu_owned_or_controlled": {"rel": "EU_LISTED_AS", "label": "EUDesignated", "strong": STRONG_GUARDED, "walk": "OWNS|CONTROLS", "control": True},
     "un_owned_or_controlled": {"rel": "UN_LISTED_AS", "label": "UNDesignated", "strong": STRONG_GUARDED, "walk": "OWNS|CONTROLS", "control": True},
 }

@@ -23,26 +23,26 @@ export default function NotFound() {
   return (
     <div className="mx-auto grid min-h-[60vh] max-w-6xl items-start gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
       <div>
-        <p className="num font-heading text-6xl font-semibold text-foreground sm:text-7xl">404</p>
+        <p className="num inline-block rounded-[3px] border-2 border-danger px-3 py-1 text-2xl font-bold text-danger">Not found</p>
         <p className="sr-only">Error 404</p>
-        <h1 className="mt-4 max-w-xl text-3xl font-bold sm:text-4xl">This page is not in the register</h1>
+        <h1 className="mt-5 max-w-xl text-[2rem] leading-[1.05] tracking-[-0.025em] sm:text-[2.75rem]">This page is not in the register</h1>
         <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">No page exists at this address. Company memos live at /screen/ followed by the company number, such as 01126618.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link to="/screen" className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5')}>Screen a company</Link>
           <Link to="/" className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5')}>Back to the start</Link>
         </div>
       </div>
-      <Card>
+      <Card variant="ruled">
         <CardHeader>
-          <CardTitle className="font-heading text-lg">Or open a real memo</CardTitle>
+          <CardTitle className="text-lg font-bold">Or open a real memo</CardTitle>
         </CardHeader>
-        <CardContent className="px-2">
+        <CardContent>
           <ul>
             {examples.map((example) => (
               <li key={example.number}>
-                <Link to={`/screen/${example.number}`} className="flex min-h-11 flex-col gap-0.5 rounded-md px-2 py-2 hover:bg-muted">
-                  <span className="font-medium text-foreground underline underline-offset-2">{example.name}</span>
-                  <span className="text-sm text-muted-foreground"><span className="num font-mono">{example.number}</span> {example.chip}</span>
+                <Link to={`/screen/${example.number}`} className="group flex min-h-11 flex-col gap-0.5 border-b border-border py-2.5">
+                  <span className="font-semibold text-foreground group-hover:underline group-hover:underline-offset-4">{example.name}</span>
+                  <span className="text-sm text-muted-foreground"><span className="num">{example.number}</span> {example.chip}</span>
                 </Link>
               </li>
             ))}

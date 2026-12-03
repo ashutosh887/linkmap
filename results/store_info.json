@@ -1,8 +1,8 @@
 {
   "label": "full store",
   "path": "./linkmap.rl",
-  "sha256": "b12be0c7c891f7c95d2e2351b9626e75abe61caa35b961c57c52e7b4e9e64bba",
-  "bytes": 94056448,
+  "sha256": "7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9",
+  "bytes": 101961728,
   "snapshot_date": "2026-12-01",
   "subset": false,
   "note": "This is the full store."

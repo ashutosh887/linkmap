@@ -1,4 +1,4 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T17:38:20.695Z
+LinkMap SEO and AEO check, web/dist, 2026-12-03T19:21:07.446Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 19 routes.
 
 PASS / title under 60 chars | 57: LinkMap: who owns a UK company, and do sanctions reach it
@@ -25,7 +25,7 @@ PASS / JSON-LD FAQPage | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPa
 PASS / JSON-LD SoftwareSourceCode | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
 PASS / FAQPage questions and answers are in the page text | 5 questions, 0 missing
 PASS / one h1 | 1
-PASS / descriptive h2 headings | 7
+PASS / descriptive h2 headings | 6
 PASS / internal links | 16
 PASS / lang en-GB
 PASS /screen title under 60 chars | 59: Screen a UK company for OFAC, UK and EU sanctions | LinkMap
@@ -52,30 +52,6 @@ PASS /screen one h1 | 1
 PASS /screen descriptive h2 headings | 2
 PASS /screen internal links | 16
 PASS /screen lang en-GB
-PASS /screen/07387595 title under 60 chars | 50: 32 Dental Care (07387595) screening memo | LinkMap
-PASS /screen/07387595 description under 160 chars | 157
-PASS /screen/07387595 canonical | https://trylinkmap.vercel.app/screen/07387595
-PASS /screen/07387595 og:title
-PASS /screen/07387595 og:description
-PASS /screen/07387595 og:url
-PASS /screen/07387595 og:image
-PASS /screen/07387595 og:type
-PASS /screen/07387595 og:site_name
-PASS /screen/07387595 twitter:card
-PASS /screen/07387595 twitter:title
-PASS /screen/07387595 twitter:description
-PASS /screen/07387595 twitter:image
-PASS /screen/07387595 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-07387595.png
-PASS /screen/07387595 og:image is per route | https://trylinkmap.vercel.app/og/screen-07387595.png
-PASS /screen/07387595 og:url equals canonical
-PASS /screen/07387595 JSON-LD parses | 3 blocks
-PASS /screen/07387595 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
-PASS /screen/07387595 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
-PASS /screen/07387595 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
-PASS /screen/07387595 breadcrumb ends at this page
-PASS /screen/07387595 one h1 | 1
-PASS /screen/07387595 internal links | 12
-PASS /screen/07387595 lang en-GB
 PASS /screen/02873779 title under 60 chars | 53: Robinbest Limited (02873779) screening memo | LinkMap
 PASS /screen/02873779 description under 160 chars | 156
 PASS /screen/02873779 canonical | https://trylinkmap.vercel.app/screen/02873779
@@ -100,6 +76,54 @@ PASS /screen/02873779 breadcrumb ends at this page
 PASS /screen/02873779 one h1 | 1
 PASS /screen/02873779 internal links | 12
 PASS /screen/02873779 lang en-GB
+PASS /screen/01544410 title under 60 chars | 50: CEVA Ground Logistics UK (01544410) screening memo
+PASS /screen/01544410 description under 160 chars | 156
+PASS /screen/01544410 canonical | https://trylinkmap.vercel.app/screen/01544410
+PASS /screen/01544410 og:title
+PASS /screen/01544410 og:description
+PASS /screen/01544410 og:url
+PASS /screen/01544410 og:image
+PASS /screen/01544410 og:type
+PASS /screen/01544410 og:site_name
+PASS /screen/01544410 twitter:card
+PASS /screen/01544410 twitter:title
+PASS /screen/01544410 twitter:description
+PASS /screen/01544410 twitter:image
+PASS /screen/01544410 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-01544410.png
+PASS /screen/01544410 og:image is per route | https://trylinkmap.vercel.app/og/screen-01544410.png
+PASS /screen/01544410 og:url equals canonical
+PASS /screen/01544410 JSON-LD parses | 3 blocks
+PASS /screen/01544410 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/01544410 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/01544410 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/01544410 breadcrumb ends at this page
+PASS /screen/01544410 one h1 | 1
+PASS /screen/01544410 internal links | 11
+PASS /screen/01544410 lang en-GB
+PASS /screen/07387595 title under 60 chars | 50: 32 Dental Care (07387595) screening memo | LinkMap
+PASS /screen/07387595 description under 160 chars | 157
+PASS /screen/07387595 canonical | https://trylinkmap.vercel.app/screen/07387595
+PASS /screen/07387595 og:title
+PASS /screen/07387595 og:description
+PASS /screen/07387595 og:url
+PASS /screen/07387595 og:image
+PASS /screen/07387595 og:type
+PASS /screen/07387595 og:site_name
+PASS /screen/07387595 twitter:card
+PASS /screen/07387595 twitter:title
+PASS /screen/07387595 twitter:description
+PASS /screen/07387595 twitter:image
+PASS /screen/07387595 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-07387595.png
+PASS /screen/07387595 og:image is per route | https://trylinkmap.vercel.app/og/screen-07387595.png
+PASS /screen/07387595 og:url equals canonical
+PASS /screen/07387595 JSON-LD parses | 3 blocks
+PASS /screen/07387595 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/07387595 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/07387595 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/07387595 breadcrumb ends at this page
+PASS /screen/07387595 one h1 | 1
+PASS /screen/07387595 internal links | 12
+PASS /screen/07387595 lang en-GB
 PASS /screen/16268871 title under 60 chars | 56: Atlas UK Investments (16268871) screening memo | LinkMap
 PASS /screen/16268871 description under 160 chars | 158
 PASS /screen/16268871 canonical | https://trylinkmap.vercel.app/screen/16268871
@@ -148,30 +172,6 @@ PASS /screen/01126618 breadcrumb ends at this page
 PASS /screen/01126618 one h1 | 1
 PASS /screen/01126618 internal links | 12
 PASS /screen/01126618 lang en-GB
-PASS /screen/01544410 title under 60 chars | 50: CEVA Ground Logistics UK (01544410) screening memo
-PASS /screen/01544410 description under 160 chars | 156
-PASS /screen/01544410 canonical | https://trylinkmap.vercel.app/screen/01544410
-PASS /screen/01544410 og:title
-PASS /screen/01544410 og:description
-PASS /screen/01544410 og:url
-PASS /screen/01544410 og:image
-PASS /screen/01544410 og:type
-PASS /screen/01544410 og:site_name
-PASS /screen/01544410 twitter:card
-PASS /screen/01544410 twitter:title
-PASS /screen/01544410 twitter:description
-PASS /screen/01544410 twitter:image
-PASS /screen/01544410 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-01544410.png
-PASS /screen/01544410 og:image is per route | https://trylinkmap.vercel.app/og/screen-01544410.png
-PASS /screen/01544410 og:url equals canonical
-PASS /screen/01544410 JSON-LD parses | 3 blocks
-PASS /screen/01544410 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
-PASS /screen/01544410 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
-PASS /screen/01544410 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
-PASS /screen/01544410 breadcrumb ends at this page
-PASS /screen/01544410 one h1 | 1
-PASS /screen/01544410 internal links | 11
-PASS /screen/01544410 lang en-GB
 PASS /screen/08539171 title under 60 chars | 51: Posh Dinosaur Productions (08539171) screening memo
 PASS /screen/08539171 description under 160 chars | 150
 PASS /screen/08539171 canonical | https://trylinkmap.vercel.app/screen/08539171
@@ -466,11 +466,11 @@ PASS /cases/what-one-designation-would-block internal links | 11
 PASS /cases/what-one-designation-would-block lang en-GB
 PASS unique title "LinkMap: who owns a UK company, and do s" | /
 PASS unique title "Screen a UK company for OFAC, UK and EU " | /screen
-PASS unique title "32 Dental Care (07387595) screening memo" | /screen/07387595
 PASS unique title "Robinbest Limited (02873779) screening m" | /screen/02873779
+PASS unique title "CEVA Ground Logistics UK (01544410) scre" | /screen/01544410
+PASS unique title "32 Dental Care (07387595) screening memo" | /screen/07387595
 PASS unique title "Atlas UK Investments (16268871) screenin" | /screen/16268871
 PASS unique title "Bank Saderat PLC (01126618) screening me" | /screen/01126618
-PASS unique title "CEVA Ground Logistics UK (01544410) scre" | /screen/01544410
 PASS unique title "Posh Dinosaur Productions (08539171) scr" | /screen/08539171
 PASS unique title "Screen a list of UK companies for sancti" | /portfolio
 PASS unique title "What if one owner were designated? | Lin" | /what-if
@@ -485,11 +485,11 @@ PASS unique title "A parent that GLEIF declares and the reg" | /cases/parent-mis
 PASS unique title "What one designation would block | LinkM" | /cases/what-one-designation-would-block
 PASS unique description "For compliance analysts: who owns any of" | /
 PASS unique description "For compliance analysts: enter a Compani" | /screen
-PASS unique description "Owned through a chain. The register page" | /screen/07387595
 PASS unique description "Blocked by OFAC, not by UK. THE WILLETT " | /screen/02873779
+PASS unique description "Stake sold after designation. JSC Russia" | /screen/01544410
+PASS unique description "Owned through a chain. The register page" | /screen/07387595
 PASS unique description "Control path. No chain of stakes reaches" | /screen/16268871
 PASS unique description "Listed directly. The company itself is o" | /screen/01126618
-PASS unique description "Stake sold after designation. JSC Russia" | /screen/01544410
 PASS unique description "Register red flag. Mr Michael James Dean" | /screen/08539171
 PASS unique description "For compliance analysts with a client li" | /portfolio
 PASS unique description "For analysts and Neo4j judges: owners ra" | /what-if
@@ -504,11 +504,11 @@ PASS unique description "The PSC register stops below Loews Corpo" | /cases/pare
 PASS unique description "If CSC Financial Services Holdings Limit" | /cases/what-one-designation-would-block
 PASS sitemap lists / with lastmod | 2026-12-03
 PASS sitemap lists /screen with lastmod | 2026-12-03
-PASS sitemap lists /screen/07387595 with lastmod | 2026-12-03
 PASS sitemap lists /screen/02873779 with lastmod | 2026-12-03
+PASS sitemap lists /screen/01544410 with lastmod | 2026-12-03
+PASS sitemap lists /screen/07387595 with lastmod | 2026-12-03
 PASS sitemap lists /screen/16268871 with lastmod | 2026-12-03
 PASS sitemap lists /screen/01126618 with lastmod | 2026-12-03
-PASS sitemap lists /screen/01544410 with lastmod | 2026-12-03
 PASS sitemap lists /screen/08539171 with lastmod | 2026-12-03
 PASS sitemap lists /portfolio with lastmod | 2026-12-03
 PASS sitemap lists /what-if with lastmod | 2026-12-03
@@ -547,14 +547,18 @@ PASS /screen rendered title equals prerendered | Screen a UK company for OFAC, U
 PASS /screen rendered page has one h1 | 1
 PASS /screen rendered canonical | https://trylinkmap.vercel.app/screen
 PASS /screen rendered og:image is per route | https://trylinkmap.vercel.app/og/screen.png
-PASS /screen/07387595 rendered title equals prerendered | 32 Dental Care (07387595) screening memo | LinkMap
-PASS /screen/07387595 rendered page has one h1 | 1
-PASS /screen/07387595 rendered canonical | https://trylinkmap.vercel.app/screen/07387595
-PASS /screen/07387595 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-07387595.png
 PASS /screen/02873779 rendered title equals prerendered | Robinbest Limited (02873779) screening memo | LinkMap
 PASS /screen/02873779 rendered page has one h1 | 1
 PASS /screen/02873779 rendered canonical | https://trylinkmap.vercel.app/screen/02873779
 PASS /screen/02873779 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-02873779.png
+PASS /screen/01544410 rendered title equals prerendered | CEVA Ground Logistics UK (01544410) screening memo
+PASS /screen/01544410 rendered page has one h1 | 1
+PASS /screen/01544410 rendered canonical | https://trylinkmap.vercel.app/screen/01544410
+PASS /screen/01544410 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-01544410.png
+PASS /screen/07387595 rendered title equals prerendered | 32 Dental Care (07387595) screening memo | LinkMap
+PASS /screen/07387595 rendered page has one h1 | 1
+PASS /screen/07387595 rendered canonical | https://trylinkmap.vercel.app/screen/07387595
+PASS /screen/07387595 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-07387595.png
 PASS /screen/16268871 rendered title equals prerendered | Atlas UK Investments (16268871) screening memo | LinkMap
 PASS /screen/16268871 rendered page has one h1 | 1
 PASS /screen/16268871 rendered canonical | https://trylinkmap.vercel.app/screen/16268871
@@ -563,10 +567,6 @@ PASS /screen/01126618 rendered title equals prerendered | Bank Saderat PLC (0112
 PASS /screen/01126618 rendered page has one h1 | 1
 PASS /screen/01126618 rendered canonical | https://trylinkmap.vercel.app/screen/01126618
 PASS /screen/01126618 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-01126618.png
-PASS /screen/01544410 rendered title equals prerendered | CEVA Ground Logistics UK (01544410) screening memo
-PASS /screen/01544410 rendered page has one h1 | 1
-PASS /screen/01544410 rendered canonical | https://trylinkmap.vercel.app/screen/01544410
-PASS /screen/01544410 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-01544410.png
 PASS /screen/08539171 rendered title equals prerendered | Posh Dinosaur Productions (08539171) screening memo
 PASS /screen/08539171 rendered page has one h1 | 1
 PASS /screen/08539171 rendered canonical | https://trylinkmap.vercel.app/screen/08539171

@@ -1,5 +1,5 @@
 MATCH (target:Company {number: $number})
-WHERE NOT EXISTS { MATCH (target)-[d:LISTED_AS]->(:Sanctioned) WHERE (coalesce(d.exact_id, false) OR (d.candidates = 1 AND NOT d.alias_only AND size(split(d.normalised_name, ' ')) >= 2)) }
+WHERE NOT EXISTS { MATCH (target)-[d:LISTED_AS]->(:Sanctioned) WHERE (coalesce(d.exact_id, false) OR (NOT coalesce(d.country_conflict, false) AND d.candidates = 1 AND NOT d.alias_only AND size(split(d.normalised_name, ' ')) >= 2)) }
 MATCH (target)<-[:OWNS*1..6]-(reached)
 WHERE reached <> target
 WITH target, collect(DISTINCT reached) AS parties
@@ -8,7 +8,7 @@ WITH target, parties, [target] + [n IN collect(DISTINCT up) WHERE n <> target] A
 WITH target, parties, closure, [c IN closure | [(c)<-[r:OWNS]-(o) WHERE r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | [o, r.shares_lo]]] AS stakes
 UNWIND parties AS party
 WITH target, closure, stakes, party
-WHERE NOT EXISTS { MATCH (party)-[l:LISTED_AS]->(:Sanctioned) WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)) }
+WHERE NOT EXISTS { MATCH (party)-[l:LISTED_AS]->(:Sanctioned) WHERE (coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)) }
 WITH target, closure, stakes, party, [(party)-[:OWNS]->(k) | k] AS kids
 WITH target, closure, stakes, party, kids, [party] AS lo0
 WITH target, closure, stakes, party, kids, lo0, lo0 + [i IN range(0, size(closure) - 1) WHERE CASE WHEN closure[i] IN kids AND NOT closure[i] IN lo0 THEN reduce(t = 0.0, s IN [x IN stakes[i] WHERE x[0] IN lo0 | x[1]] | t + s) >= 50 ELSE false END | closure[i]] AS lo1

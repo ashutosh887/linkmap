@@ -48,9 +48,9 @@ const shortWord = (word: string) => word.replace(/ in what the screen could see$
 const rulingsOf = (memo: { rulings: { ofac: string; uk: string; eu: string } }): CaseRuling[] =>
   (['ofac', 'uk', 'eu'] as const).map((key) => ({ regime: key.toUpperCase() as CaseRuling['regime'], word: shortWord(memo.rulings[key]), tone: toneOf(shortWord(memo.rulings[key])) }));
 
-const robinbest = live['02873779'];
-const [toWillett, toRobinbest] = hero.links as [(typeof hero.links)[number], (typeof hero.links)[number]];
-if (!toWillett || !toRobinbest) throw new Error('cases.json hero needs two links');
+const heroMemo = live['13645992'];
+const [toHolding, toHero] = hero.links as [(typeof hero.links)[number], (typeof hero.links)[number]];
+if (!toHolding || !toHero) throw new Error('cases.json hero needs two links');
 const { listLookup, loop, euOnly, latvia, gleif, whatIf } = cases;
 const loopMemo = live[loop.numbers[0] as keyof typeof live] as (typeof live)['00238937'];
 const euMemo = live['06296371'];
@@ -66,20 +66,20 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'blocked-but-on-no-list',
     title: 'Blocked under the 50% rule, but on no list',
-    summary: `${name(hero.name)} is on no sanctions list. Its owner is, so the OFAC 50% rule blocks it.`,
+    summary: `${name(hero.name)} is on no sanctions list, and neither is the company that owns it. The person at the top matches a list entry, so the OFAC 50% rule blocks it.`,
     topic: 'OFAC 50% rule',
     subject: { name: name(hero.name), id: hero.number, idLabel: 'Company' },
     body: [
-      `${name(hero.name)} (${hero.number}) is not on the OFAC list. ${name(toRobinbest.from)} holds ${band(toRobinbest.lo, toRobinbest.hi)} of it and is on the list, so the OFAC 50% rule blocks ${name(hero.name)} as well. ${hero.effective.owner} holds ${band(toWillett.lo, toWillett.hi)} of ${name(toWillett.to)}, which gives him ${band(hero.effective.lo, hero.effective.hi)} of ${name(hero.name)} through the chain.`,
-      `A list lookup finds ${listLookup.listed} of the ${listLookup.confirmed} UK companies that listed companies block under the rule. The other ${listLookup.unlisted} are on no list, and the only way to find them is to follow the register up through the companies that own them. The UK test reads the same chain differently: it does not add stakes together, and no single designated person holds more than 50% of ${name(hero.name)} or controls it.`,
+      `${name(hero.name)} (${hero.number}) is on no list. ${name(toHero.from)} holds ${band(toHero.lo, toHero.hi)} of it and is on no list either. ${hero.effective.owner} holds ${band(toHolding.lo, toHolding.hi)} of ${name(toHolding.to)}, and his ${hero.personMatch} with the OFAC entry for him, which gives him ${band(hero.effective.lo, hero.effective.hi)} of ${name(hero.name)} through the chain. The OFAC 50% rule blocks both companies.`,
+      `A list lookup finds ${listLookup.listed} of the ${listLookup.confirmed} UK companies the rule blocks. The other ${listLookup.unlisted} are on no list, and the only way to find them is to follow the register up through the companies that own them. A person match is a match to review, never an identity.`,
     ],
-    chain: { path: [hero.effective.owner, toWillett.to, toRobinbest.to], lo: [toWillett.lo, toRobinbest.lo], hi: [toWillett.hi, toRobinbest.hi], listed: [toWillett.to], listedOn: 'OFAC', firstIsPerson: true },
+    chain: { path: [hero.effective.owner, toHolding.to, toHero.to], lo: [toHolding.lo, toHero.lo], hi: [toHolding.hi, toHero.hi], listed: [hero.effective.owner], listedOn: 'OFAC', firstIsPerson: true },
     chainCaption: `${hero.effective.owner}'s share through the chain: ${band(hero.effective.lo, hero.effective.hi)}.`,
-    rulings: rulingsOf(robinbest),
+    rulings: rulingsOf(heroMemo),
     facts: [
       { value: `${listLookup.listed} of ${listLookup.confirmed}`, label: 'blocked UK companies that a list lookup finds', file: 'results/ofac50_counts.txt' },
       { value: String(listLookup.unlisted), label: 'blocked UK companies on no list at all', file: 'results/ofac50_counts.txt' },
-      { value: band(hero.effective.lo, hero.effective.hi), label: `${hero.effective.owner}'s effective share, the same in Neo4j after a push and pull`, file: 'results/neo4j_roundtrip.txt' },
+      { value: band(hero.effective.lo, hero.effective.hi), label: `${hero.effective.owner}'s effective share through the chain`, file: 'results/sanctions_verdicts.tsv' },
     ],
     memo: { to: `/screen/${hero.number}`, label: 'Open the live memo' },
     command: `python3 scripts/memo.py ${hero.number}`,
@@ -198,8 +198,8 @@ export const heroChain = {
   links: hero.links.map((link) => ({ ...link, from: name(link.from), to: name(link.to) })),
   listed: name(hero.listed.name),
   effective: { lo: hero.effective.lo, hi: hero.effective.hi },
-  ofac: shortWord(robinbest.rulings.ofac),
-  uk: shortWord(robinbest.rulings.uk),
+  ofac: shortWord(heroMemo.rulings.ofac),
+  uk: shortWord(heroMemo.rulings.uk),
 };
 
 export const caseMeta = (slug: string): RouteMeta => {

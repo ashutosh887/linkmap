@@ -1,5 +1,5 @@
 ownership loops to review: companies that own each other through OWNS edges
-store: ./linkmap.rl sha256 b12be0c7c891f7c95d2e2351b9626e75abe61caa35b961c57c52e7b4e9e64bba, snapshot 2026-12-01
+store: ./linkmap.rl sha256 00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e, snapshot 2026-12-01
 script: scripts/ownership_rings.py, statement: queries/ownership_rings.cypher, read-only
 
 pairs (A owns B and B owns A): 362

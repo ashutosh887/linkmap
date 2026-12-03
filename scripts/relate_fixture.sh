@@ -104,6 +104,8 @@ CYPHER
 echo "fixture sk: $out/sk.rl"
 rm -f "$out/main.rl"
 relate query --database "$out/main.rl" --mode envelope --max-rows 0 > /dev/null <<'CYPHER'
+CREATE (:`Award` {`amount`: 0.5, `award_date`: 'x', `currency`: 'x', `notice`: 'x', `source`: 'x', `suppliers_on_award`: 0});
+CREATE (:`Buyer` {`key`: 0, `name`: 'x'});
 CREATE (:`Company` {`external`: false, `id`: 'x', `name`: 'x', `number`: 'x', `status`: 'x'});
 CREATE (:`EUDesignated` {`address_countries`: 'x', `id`: 'x', `list_id`: 'x', `listed_on`: 'x', `name`: 'x', `programme`: 'x', `type`: 'x', `un_id`: 'x'});
 CREATE (:`Flag` {`category`: 'x', `description`: 'x', `id`: 'x', `type`: 'x'});
@@ -112,6 +114,8 @@ CREATE (:`ListedName` {`alias_only`: false, `dob_ranges`: 'x', `entry`: 'x', `id
 CREATE (:`Person` {`birth_month`: 0, `birth_year`: 0, `id`: 'x', `key`: 'x', `name`: 'x', `name_vec`: vector([x IN range(1, 128) | 1], 128, INT8)});
 CREATE (:`Sanctioned` {`dob_ranges`: 'x', `id`: 'x', `name`: 'x', `programs`: 'x', `sdn_id`: 'x', `type`: 'x'});
 CREATE (:`UKDesignated` {`designated_on`: 'x', `designation_source`: 'x', `dob_ranges`: 'x', `id`: 'x', `name`: 'x', `regime`: 'x', `sanctions_imposed`: 'x', `type`: 'x', `uk_id`: 'x'});
+MATCH (a:`Buyer`) MATCH (b:`Award`) WITH a, b LIMIT 1 CREATE (a)-[:`AWARDED` {}]->(b);
+MATCH (a:`Award`) MATCH (b:`Company`) WITH a, b LIMIT 1 CREATE (a)-[:`AWARDED_TO` {}]->(b);
 MATCH (a:`LegalEntity`) MATCH (b:`LegalEntity`) WITH a, b LIMIT 1 CREATE (a)-[:`CONSOLIDATES` {`in_psc_chain`: 'x', `kind`: 'x', `registration_status`: 'x'}]->(b);
 MATCH (a:`Company`) MATCH (b:`Company`) WITH a, b LIMIT 1 CREATE (a)-[:`CONTROLS` {`appoints`: 0, `influence`: 0, `notified_on`: 'x', `voting_hi`: 0, `voting_lo`: 0}]->(b);
 MATCH (a:`Person`) MATCH (b:`Company`) WITH a, b LIMIT 1 CREATE (a)-[:`CONTROLS` {`appoints`: 0, `influence`: 0, `notified_on`: 'x', `voting_hi`: 0, `voting_lo`: 0}]->(b);
@@ -127,6 +131,7 @@ MATCH (a:`Company`) MATCH (b:`Company`) WITH a, b LIMIT 1 CREATE (a)-[:`OWNS` {`
 MATCH (a:`Person`) MATCH (b:`Company`) WITH a, b LIMIT 1 CREATE (a)-[:`OWNS` {`appoints`: 0, `influence`: 0, `notified_on`: 'x', `shares_hi`: 0, `shares_lo`: 0, `voting_hi`: 0, `voting_lo`: 0}]->(b);
 MATCH (a:`Company`) MATCH (b:`UKDesignated`) WITH a, b LIMIT 1 CREATE (a)-[:`UK_LISTED_AS` {`alias_only`: false, `candidates`: 0, `confidence`: 'x', `exact_id`: false, `match_strength`: 'x', `method`: 'x', `normalised_name`: 'x', `similarity`: 0.5}]->(b);
 MATCH (a:`Person`) MATCH (b:`UKDesignated`) WITH a, b LIMIT 1 CREATE (a)-[:`UK_LISTED_AS` {`alias_only`: false, `candidates`: 0, `confidence`: 'x', `exact_id`: false, `match_strength`: 'x', `method`: 'x', `normalised_name`: 'x', `similarity`: 0.5}]->(b);
+CREATE INDEX `Buyer_key` IF NOT EXISTS FOR (n:`Buyer`) ON (n.`key`);
 CREATE INDEX `Company_number` IF NOT EXISTS FOR (n:`Company`) ON (n.`number`);
 CREATE INDEX `EUDesignated_list_id` IF NOT EXISTS FOR (n:`EUDesignated`) ON (n.`list_id`);
 CREATE INDEX `Flag_type` IF NOT EXISTS FOR (n:`Flag`) ON (n.`type`);

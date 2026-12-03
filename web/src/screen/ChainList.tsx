@@ -40,13 +40,13 @@ function OwnerChains({ owner, memo, selected, onSelect, marks }: { owner: Owner;
   const listed = (marks.get(owner.name) ?? []).length > 0;
   const target = memo.company?.name ?? '';
   return (
-    <li className={cn('p-4 sm:p-5', selected && 'shadow-[inset_2px_0_0_var(--color-foreground)]')}>
+    <li className={cn('px-1 py-4 sm:p-5', selected && 'shadow-[inset_2px_0_0_var(--color-foreground)]')}>
       <button
         type="button"
         data-testid="graph-owner"
         aria-pressed={selected}
         onClick={onSelect}
-        className="-m-2 flex min-h-11 w-[calc(100%+1rem)] items-start justify-between gap-4 rounded-md p-2 text-left transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"
+        className="-m-2 flex min-h-11 w-[calc(100%+1rem)] items-start justify-between gap-4 rounded-md p-2 text-left transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-foreground"
       >
         <span className="min-w-0">
           <span className="block font-semibold break-words">{formatCompanyName(owner.name)}</span>
@@ -80,7 +80,7 @@ export function ChainList({ memo, selectedId, onSelect, marks }: Props) {
   if (!owners.length) return null;
   const shown = allOwners ? owners : owners.slice(0, OWNERS_SHOWN);
   return (
-    <div data-testid="graph" className="overflow-hidden rounded-lg border border-border bg-card">
+    <div data-testid="graph" className="overflow-hidden border-y border-foreground bg-card">
       <ul className="divide-y divide-border">
         {shown.map((owner) => (
           <OwnerChains key={owner.ownerId} owner={owner} memo={memo} marks={marks} selected={owner.ownerId === selectedId} onSelect={() => onSelect(owner.ownerId)} />

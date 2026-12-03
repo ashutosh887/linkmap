@@ -60,7 +60,7 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       title="Embed this verdict"
       lede="A small badge of this memo's four regime results, drawn in your browser. It shows the snapshot date and never updates."
     >
-      <p className="inline-block rounded-lg bg-muted px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
+      <p className="inline-block border border-border px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('HTML snippet', snippets.html)}><CopyIcon />Copy HTML</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('Markdown snippet', snippets.markdown)}><CopyIcon />Copy Markdown</Button>

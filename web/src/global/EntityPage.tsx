@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { LoaderCircleIcon } from 'lucide-react';
-import { CONTAINER, Eyebrow } from '@/components/Section';
+import { CONTAINER } from '@/components/Section';
 import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/CodeBlock';
 import { Pill, type PillTone } from '@/components/Pill';
@@ -112,7 +112,7 @@ function Search({ initial }: { initial: string }) {
           {hits.slice(0, 8).map((hit) => (
             <li key={hit.lei}>
               <Link to={`/entity/${hit.lei}`} className="flex min-h-11 items-center justify-between gap-4 px-3 py-2 text-sm hover:bg-subtle">
-                <span>{hit.name}</span><span className="num font-mono text-muted-foreground">{hit.lei}</span>
+                <span>{hit.name}</span><span className="num text-muted-foreground">{hit.lei}</span>
               </Link>
             </li>
           ))}
@@ -127,7 +127,7 @@ function Ruling({ screen }: { screen: ScreenRow[] }) {
   const byRegime = new Map(screen.map((row) => [row.regime, row]));
   return (
     <section aria-labelledby="ruling" className="mt-12">
-      <h2 id="ruling" className="text-heading">Ruling</h2>
+      <h2 id="ruling" className="text-heading font-bold">Ruling</h2>
       <p className="mt-1 text-sm text-muted-foreground">A screening lead, not legal advice.</p>
       <dl className="mt-4 divide-y divide-border rounded-lg border border-border bg-card" data-testid="global-ruling">
         {REGIME_ORDER.map((regime) => {
@@ -148,7 +148,7 @@ function Ruling({ screen }: { screen: ScreenRow[] }) {
         <div className="grid gap-2 px-4 py-3 sm:grid-cols-[14rem_1fr] sm:items-center" data-regime="UN" data-verdict="NOT LOADED">
           <dt className="text-sm font-medium">UN Security Council list</dt>
           <dd className="flex flex-wrap items-center gap-3">
-            <Pill className="bg-muted text-muted-foreground">NOT LOADED</Pill>
+            <Pill className="text-muted-foreground">NOT LOADED</Pill>
             <span className="text-sm text-muted-foreground">The UN terms of use do not allow redistribution.</span>
           </dd>
         </div>
@@ -166,15 +166,15 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
   const rerun = `relate --database linkmap-global.rl --read-only --param lei='"${entity.lei}"' -c "$(cat queries/global_screen.cypher)"`;
   return (
     <article data-testid="global-memo" data-lei={entity.lei}>
-      <Eyebrow>Global screening memo</Eyebrow>
-      <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">{entity.name}</h1>
+      <p className="text-sm text-muted-foreground">Global screening memo</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">{entity.name}</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        <span className="num font-mono">{entity.lei}</span> · {entity.city ? `${entity.city}, ` : ''}{entity.country ?? '?'} · jurisdiction {entity.jurisdiction ?? '?'} · entity {entity.entity_status?.toLowerCase()} · LEI {entity.registration_status?.toLowerCase()}
+        <span className="num">{entity.lei}</span> · {entity.city ? `${entity.city}, ` : ''}{entity.country ?? '?'} · jurisdiction {entity.jurisdiction ?? '?'} · entity {entity.entity_status?.toLowerCase()} · LEI {entity.registration_status?.toLowerCase()}
         {' · '}<a className="underline" href={`https://search.gleif.org/#/record/${entity.lei}`} target="_blank" rel="noreferrer">GLEIF record</a>
       </p>
       <Ruling screen={memo.screen} />
       <section aria-labelledby="chain" className="mt-12">
-        <h2 id="chain" className="text-heading">Parent chain</h2>
+        <h2 id="chain" className="text-heading font-bold">Parent chain</h2>
         <p className="mt-1 text-sm text-muted-foreground">GLEIF accounting consolidation, child to ultimate parent.</p>
         <ol className="mt-4 space-y-2" data-testid="global-chain">
           <li className="rounded-lg border border-border bg-card px-4 py-2 text-sm"><span className="font-medium">{entity.name}</span> <span className="text-muted-foreground">({entity.country}) this entity</span></li>
@@ -199,7 +199,7 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
         {!hasUltimate ? <p className="mt-1 text-sm text-muted-foreground">{exceptionLine('ultimate', entity.ultimate_parent_exception)}</p> : null}
       </section>
       <section aria-labelledby="listings" className="mt-12">
-        <h2 id="listings" className="text-heading">Listings anywhere in the chain</h2>
+        <h2 id="listings" className="text-heading font-bold">Listings anywhere in the chain</h2>
         {listings.length ? (
           <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-card" tabIndex={0}>
             <table className="w-full text-sm" data-testid="global-listings">
@@ -212,7 +212,7 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
                     <td className="px-3 py-2 font-medium">{row.regime}</td>
                     <td className="px-3 py-2"><Pill size="sm" tone={row.strong ? 'blocked' : 'possible'}>{row.strong ? 'MATCH' : 'LEAD'}</Pill></td>
                     <td className="px-3 py-2">{row.hops === 0 ? 'this entity' : <>{row.name} <span className="text-muted-foreground">({row.country}), {row.hops} up</span></>}</td>
-                    <td className="px-3 py-2">{row.list_name} <span className="num font-mono text-muted-foreground">{row.list_id}</span><div className="text-xs text-muted-foreground">{row.programme}</div></td>
+                    <td className="px-3 py-2">{row.list_name} <span className="num text-muted-foreground">{row.list_id}</span><div className="text-xs text-muted-foreground">{row.programme}</div></td>
                     <td className="px-3 py-2 text-muted-foreground">{basisLine(row)}</td>
                   </tr>
                 ))}
@@ -222,12 +222,12 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
         ) : <p className="mt-2 text-sm text-muted-foreground">None on OFAC SDN, the UK Sanctions List or the EU financial sanctions list.</p>}
       </section>
       <section aria-labelledby="limits" className="mt-12 max-w-prose">
-        <h2 id="limits" className="text-heading">What this cannot tell you</h2>
+        <h2 id="limits" className="text-heading font-bold">What this cannot tell you</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{CONSOLIDATION_NOTE}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Name matches use exact normalised names. MATCH needs one list entry, a primary name, two or more words, no country conflict and only one LEI with that name, or an LEI quoted in the list entry. Anything weaker is a LEAD.</p>
       </section>
       <section aria-labelledby="rerun" className="mt-12">
-        <h2 id="rerun" className="text-heading">Re-run it</h2>
+        <h2 id="rerun" className="text-heading font-bold">Re-run it</h2>
         <div className="mt-2"><CodeBlock code={rerun} label="the re-run command" /></div>
         <p className="mt-2 text-xs text-muted-foreground">
           {memo.closure.entities} entities and {memo.closure.listings} list edges loaded from {memo.closure.shards.length} shard{memo.closure.shards.length === 1 ? '' : 's'}; queries {memo.queryMs.toFixed(0)} ms, total {memo.totalMs.toFixed(0)} ms. GLEIF Golden Copy 2026-12-02, CC0.
@@ -240,10 +240,10 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
 function Outside({ lei, record, recordError }: { lei: string; record: GleifRecord | null; recordError?: string }) {
   return (
     <article data-testid="global-outside" data-lei={lei}>
-      <Eyebrow>Global screening memo</Eyebrow>
-      <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em]">{record?.name ?? lei}</h1>
+      <p className="text-sm text-muted-foreground">Global screening memo</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em]">{record?.name ?? lei}</h1>
       {record ? (
-        <p className="mt-3 text-sm text-muted-foreground"><span className="num font-mono">{lei}</span> · {record.city ? `${record.city}, ` : ''}{record.country} · entity {record.entityStatus?.toLowerCase()} · LEI {record.registrationStatus?.toLowerCase()} (live GLEIF API record)</p>
+        <p className="mt-3 text-sm text-muted-foreground"><span className="num">{lei}</span> · {record.city ? `${record.city}, ` : ''}{record.country} · entity {record.entityStatus?.toLowerCase()} · LEI {record.registrationStatus?.toLowerCase()} (live GLEIF API record)</p>
       ) : <p className="mt-3 text-sm text-muted-foreground">{recordError ? `The GLEIF API did not answer (${recordError}).` : 'GLEIF has no record for this LEI.'}</p>}
       <dl className="mt-8 divide-y divide-border rounded-lg border border-border bg-card" data-testid="global-ruling">
         {REGIME_ORDER.map((regime) => (
@@ -308,7 +308,7 @@ export default function EntityPage() {
     <div className={cn(CONTAINER, idle ? 'pt-12 pb-16 sm:pt-20' : 'py-10 sm:py-14')}>
       {idle ? (
         <header className="mb-8">
-          <h1 id="global-intro" className="max-w-[22ch] text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Screen a company outside the UK</h1>
+          <h1 id="global-intro" className="max-w-[22ch] text-[2rem] font-extrabold tracking-[-0.025em] sm:text-[2.75rem]">Screen a company outside the UK</h1>
           <p className="mt-5 max-w-[64ch] text-lead text-muted-foreground">Enter an LEI or a name. LinkMap walks the GLEIF parent chain to the ultimate parent and checks every entity in it against OFAC, the UK and the EU.</p>
         </header>
       ) : null}
@@ -322,7 +322,7 @@ export default function EntityPage() {
                 <li key={example.lei}>
                   <Link to={`/entity/${example.lei}`} className="grid gap-1 px-4 py-3 text-sm transition-colors hover:bg-subtle sm:grid-cols-[1fr_auto]">
                     <span><span className="font-medium">{example.name}</span> <span className="text-muted-foreground">({example.country})</span><br /><span className="text-muted-foreground">{example.why}</span></span>
-                    <span className="num font-mono text-xs text-muted-foreground">{example.lei}</span>
+                    <span className="num text-xs text-muted-foreground">{example.lei}</span>
                   </Link>
                 </li>
               ))}

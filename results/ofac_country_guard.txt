@@ -1,0 +1,73 @@
+command: python3 scripts/ofac_country_guard.py
+rule: a company on the UK register (not a foreign owner node) matched to an OFAC SDN entity by name alone is a country conflict when the SDN entry's addresses or quoted registration numbers name only countries other than the United Kingdom; such a match stays in the store as a lead and no longer counts as a strong listing
+SDN entities with only non-UK addresses or registrations: 9962
+UK company name matches set to country_conflict: 37
+rule for foreign owner nodes (not on the UK register): a name match counts only when the full name, legal form included, equals the list name after case and punctuation are folded
+foreign owner name matches set to country_conflict: 19 of 26
+rule for list entries quoting a UK company number: a match by name alone is a different company, because the same number would have matched by registration number
+SDN entities quoting a UK company number: 76
+name matches to a different company number set to country_conflict: 3
+
+01081551  ARGOS LIMITED  matched SDN 51529 ARGOS  countries: russia
+02410542  ROBUST TRADING LIMITED  matched SDN 59186 ROBUST TRADING LLC  countries: united arab emirates
+02575323  MONITORING LIMITED  matched SDN 46581 OOO MONITORING  countries: russia
+02806690  ESTATE MANAGEMENT LIMITED  matched SDN 37787 ESTATE MANAGMENT COMPANY LIMITED  countries: russia
+02926265  PHOENIX ELECTRONICS LIMITED  matched SDN 41966 PHOENIX ELECTRONICS  countries: russia
+03261503  ARCH CONSULTING LIMITED  matched SDN 29783 ARCH CONSULTING  countries: lebanon
+04552089  BUOYANT HOLDINGS LIMITED  matched SDN 44269 BUOYANT HOLDINGS LIMITED  countries: cyprus
+05652635  OCEAN LTD  matched SDN 55728 OCEAN INC.  countries: marshall islands
+05837469  ARSENAL LIMITED  matched SDN 50813 LLC ARSENAL  countries: russia
+05851974  DGD INVESTMENTS LIMITED  matched SDN 23262 D.G.D. INVESTMENTS LTD.  countries: israel
+06295904  AFO LTD  matched SDN 8236 ARELLANO FELIX ORGANIZATION  countries: mexico
+07525345  KINGSTON HOLDING LIMITED  matched SDN 49761 KINGSTON HOLDING  countries: france
+07532137  STG (HOLDINGS) LTD  matched SDN 16830 STROYTRANSGAZ HOLDING  countries: cyprus
+08536835  HODICO LTD  matched SDN 50482 HEAVY OIL DISTRIBUTION COMPANY HODICO S.A.L.  countries: lebanon
+08871840  PASK LTD  matched SDN 15910 PARS AMAYESH SANAAT KISH  countries: iran
+09225198  BIOGRAD LIMITED  matched SDN 48544 JSC BIOGRAD  countries: russia
+10397891  ASCENT HOLDINGS LTD  matched SDN 44249 ASCENT HOLDINGS LIMITED  countries: united arab emirates
+10822482  IRG LTD  matched SDN 10391 ISLAMIC REVOLUTIONARY GUARD CORPS  countries: iran, syria
+10981345  GROWTH TRADING LTD  matched SDN 56428 GROWTH TRADING CO., LIMITED  countries: china, hong kong
+11156466  JST GROUP LTD  matched SDN 50817 JST GROUP LIMITED  countries: china, hong kong
+12482126  NOVA MANAGEMENT SERVICES LIMITED  matched SDN 55925 NOVA MANAGEMENT SERVICES LIMITED  countries: china, hong kong
+14917984  PARITET LIMITED  matched SDN 49314 PARITET  countries: russia
+15259058  PRINCE GROUP HOLDINGS LTD  matched SDN 55548 PRINCE GROUP HOLDINGS LIMITED  countries: china, hong kong
+15510916  ECT AVIATION SUPPORT LTD  matched SDN 58505 ECT AVIATION SUPPORT LLC  countries: united arab emirates
+15644670  LEISURE HOLIDAYS LTD  matched SDN 23206 INOVEST LIMITED  countries: malta
+15993801  RENOVA GROUP LTD  matched SDN 24303 RENOVA GROUP  countries: russia
+16546351  SMILE TECHNOLOGIES LIMITED  matched SDN 26604 SMILE TECHNOLOGIES S.A. LLC  countries: united states
+16546351  SMILE TECHNOLOGIES LIMITED  matched SDN 26465 SMILE TECHNOLOGIES S.A.  countries: argentina
+16577491  MARSHALL CAPITAL LIMITED  matched SDN 17449 MARSHALL CAPITAL PARTNERS  countries: russia
+17238742  3K GROUP LTD  matched SDN 50923 3K GROUP LIMITED  countries: china, hong kong
+17310440  TEACO LTD  matched SDN 16005 TOSEE EQTESAD AYANDEHSAZAN COMPANY  countries: iran
+17390689  KB INVESTMENTS LTD  matched SDN 23411 KB INVESTMENTS LIMITED  countries: malta
+17435983  SYMPHONY LTD  matched SDN 43319 LLC SYMPHONY  countries: russia
+NI044811  CK INTERNATIONAL LIMITED  matched SDN 23524 CK INTERNATIONAL LTD  countries: hong kong, korea, north
+SC223940  DIO LIMITED  matched SDN 10153 DEFENSE INDUSTRIES ORGANIZATION  countries: iran
+SC500807  TRILEMMA CONSULTING LIMITED  matched SDN 40803 TRILEMMA CONSULTING LTD EOOD  countries: bulgaria
+SC566654  ENETEC LIMITED  matched SDN 58052 ENETEC S.A.  countries: cuba
+
+foreign owner name matches set to country_conflict:
+00043089  M.C.S. International, S.A.  matched SDN 16013 MCS INTERNATIONAL GMBH
+00334317  Opera Limited  matched SDN 34058 OPERA
+02156619  Miran Limited  matched SDN 47690 MIRAN LLC
+042866152  Ptc Inc.  matched SDN 23146 PRINTING TRADE CENTER GMBH
+1010641262  Golden Wings Aviation Llc  matched SDN 26174 GOLDEN WINGS AVIATION
+10308475  Sb Securities Ltd  matched SDN 18753 SB SECURITIES SA
+1153668067541  Avangard Limited  matched SDN 35356 JOINT STOCK COMPANY AVANGARD
+11971233  Hms Group Limited  matched SDN 44970 JOINT STOCK COMPANY HMS GROUP
+305  109 779  Spb  matched SDN 47548 OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SISTEMY PRAKTICHESKOI BEZOPASNOSTI
+305 109 779  Spb  matched SDN 47548 OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SISTEMY PRAKTICHESKOI BEZOPASNOSTI
+305 109779  Spb  matched SDN 47548 OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SISTEMY PRAKTICHESKOI BEZOPASNOSTI
+305 10979  Spb  matched SDN 47548 OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SISTEMY PRAKTICHESKOI BEZOPASNOSTI
+BC1053173  Hollywood Vape Labs Inc.  matched SDN 45315 VALERIAN LABS DISTRIBUTION CORP.
+HRB 20215  Atlas Holding Gmbh  matched SDN 28527 ATLAS HOLDING
+HRB 202288  Wagner Group Gmbh  matched SDN 22543 PRIVATE MILITARY COMPANY 'WAGNER'
+ICC20171219  Lpc Limited  matched SDN 36411 JOINT STOCK COMPANY LOYALTY PROGRAMS CENTER
+MC-334317  Opera Limited  matched SDN 34058 OPERA
+NI032479  K.P.D Limited  matched SDN 12984 KPD S.A.
+SE000102  Nord Gold Se  matched SDN 37505 NORD GOLD PLC
+
+name matches to a different company number:
+12111939  SAMARIA HOLDINGS LIMITED  matched SDN 52067 SAMARIA HOLDINGS LIMITED  listed number: OE027369
+13393994  LEISURE FOCUS LIMITED  matched SDN 57846 LEISURE FOCUS LIMITED  listed number: OE006449
+SE000102  Nord Gold Se  matched SDN 37505 NORD GOLD PLC  listed number: 13287342

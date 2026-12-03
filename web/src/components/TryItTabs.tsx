@@ -18,7 +18,7 @@ export function TryItTabs() {
           <ol className="mt-6 space-y-5">
             {way.steps.map((step, index) => (
               <li key={step.text} className="grid gap-2 sm:grid-cols-[2rem_1fr]">
-                <span className="num flex size-6 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-foreground">{index + 1}</span>
+                <span className="num text-base font-bold text-foreground">{index + 1}</span>
                 <div className="min-w-0 space-y-2">
                   <p>{step.text}</p>
                   {step.command ? <CodeBlock code={step.command} label={way.title} /> : null}

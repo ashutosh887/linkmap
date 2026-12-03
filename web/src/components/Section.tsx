@@ -3,44 +3,39 @@ import { cn } from '@/lib/utils';
 
 export const CONTAINER = 'mx-auto w-full max-w-6xl px-4 sm:px-6';
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn('mb-3 text-sm font-medium text-primary', className)}>{children}</p>;
-}
+export const H2 = 'text-2xl font-bold tracking-[-0.018em] sm:text-title';
 
 interface SectionProps {
-  id?: string;
-  labelledBy?: string;
-  band?: boolean;
-  className?: string;
-  children: ReactNode;
-}
-
-export function Section({ id, labelledBy, band = false, className, children }: SectionProps) {
-  return (
-    <section id={id} aria-labelledby={labelledBy} className={cn(band && 'border-y border-border bg-card')}>
-      <div className={cn(CONTAINER, 'py-16 sm:py-24', className)}>{children}</div>
-    </section>
-  );
-}
-
-interface SectionHeaderProps {
-  id?: string;
-  eyebrow?: ReactNode;
+  id: string;
   title: ReactNode;
   lede?: ReactNode;
   action?: ReactNode;
   className?: string;
+  children: ReactNode;
 }
 
-export function SectionHeader({ id, eyebrow, title, lede, action, className }: SectionHeaderProps) {
+export function Section({ id, title, lede, action, className, children }: SectionProps) {
   return (
-    <div className={cn('flex flex-wrap items-end justify-between gap-x-8 gap-y-4', className)}>
-      <div className="max-w-2xl">
-        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        <h2 id={id} className="text-3xl font-semibold tracking-[-0.025em] sm:text-title">{title}</h2>
-        {lede ? <p className="mt-4 text-lead text-muted-foreground">{lede}</p> : null}
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-border">
+      <div className={cn(CONTAINER, 'py-12 sm:py-16', className)}>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div className="max-w-[68ch]">
+            <h2 id={`${id}-title`} className={H2}>{title}</h2>
+            {lede ? <p className="mt-3 text-muted-foreground">{lede}</p> : null}
+          </div>
+          {action ? <div className="shrink-0">{action}</div> : null}
+        </div>
+        <div className="mt-8">{children}</div>
       </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
+    </section>
+  );
+}
+
+export function WithNote({ note, className, children }: { note: ReactNode; className?: string; children: ReactNode }) {
+  return (
+    <div className={cn('grid gap-x-10 gap-y-2 lg:grid-cols-[minmax(0,1fr)_12rem]', className)}>
+      <div className="min-w-0">{children}</div>
+      <aside className="text-sm text-muted-foreground lg:border-l lg:border-border lg:pl-4">{note}</aside>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export const features = [
     title: 'A verdict badge to embed',
     body: 'Each memo makes a small SVG badge with the OFAC and UK verdicts, plus INCOMPLETE when it applies. Copy it as Markdown or HTML, or download it. The badge links back to the memo.',
     icon: 'file',
-    to: '/screen/02873779',
+    to: '/screen/13645992',
     relateFeature: 'Built in the tab from the verdicts the memo Cypher returned',
     measured: { value: `${badge.passed} of ${badge.total}`, label: 'example memos where the badge, its text and the copied Markdown and HTML check out' },
     source: { script: 'web/scripts/badge_check.mjs', file: 'results/badge_check.txt' },

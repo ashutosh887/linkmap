@@ -8,7 +8,7 @@ const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
 const dist = join(web, 'dist');
 const ORIGIN = 'https://trylinkmap.vercel.app';
-const examples = [...readFileSync(join(web, 'src', 'content', 'examples.ts'), 'utf8').matchAll(/number: '(\w{8})'/g)].map((match) => match[1]);
+const examples = [...new Set([...readFileSync(join(web, 'src', 'content', 'examples.ts'), 'utf8').matchAll(/number: '(\w{8})'/g)].map((match) => match[1]))];
 
 const caseSlugs = [...readFileSync(join(web, 'src', 'content', 'cases.ts'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((match) => match[1]);
 

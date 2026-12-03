@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
 import { openInMcp, openInNeo4j } from '../src/content/open-in';
-import { measuredStrip, steps, surfaces, trustRow } from '../src/content/landing';
+import { comparisons, steps, surfaces } from '../src/content/landing';
+import { heroExamples } from '../src/content/examples';
+import { ESTONIA, LATVIA, SLOVAKIA } from '../src/country/countries';
 import whatIf from '../src/data/what_if.json';
 import { caseMeta, caseStudies, type CaseStudy } from '../src/content/cases';
 import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
@@ -111,11 +113,10 @@ const companyLd = (number: string, route: RouteMeta, name: string) => ({
 
 const bodies: Record<keyof typeof ROUTES, () => string> = {
   home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p><p>${escape(content.site.disclaimer)}</p>
-<h2>Data from public registers, held in one Relate store</h2>${list(trustRow.map((item) => `<a href="${item.url}">${escape(item.name)}</a>: ${escape(item.detail)}`))}
-<h2>What a list lookup and a register page miss</h2>${list(measuredStrip.map((item) => `<strong>${escape(item.value)}</strong> ${escape(item.label)} Source: <a href="${repoFile(item.file)}">${escape(item.file)}</a>`))}
-<h2>From the register to a verdict in Cypher</h2><ol>${steps.map((step) => `<li><strong>${escape(step.title)}</strong>. ${escape(step.body)} <code>${escape(step.code)}</code></li>`).join('')}</ol>
+<h2>Try a real company</h2>${list(heroExamples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.outcome)}`))}
+<h2>What a list lookup misses</h2>${list(comparisons.map((row) => `<strong>${escape(row.question)}</strong>: list lookup ${escape(row.lookup)}; LinkMap ${escape(row.linkmap)}. Source: <a href="${repoFile(row.file)}">${escape(row.file)}</a>`))}
 <h2>Open a memo for a real company</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}. ${escape(example.story)}`))}
-<h2>One store, read by the CLI, the browser, MCP and Bolt</h2>${list(surfaces.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.body)} <code>${escape(surface.command)}</code> ${escape(surface.proof)} (<a href="${repoFile(surface.source)}">${escape(surface.source)}</a>)`))}
+<h2>One Relate file, every way in</h2>${list(surfaces.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.body)} <code>${escape(surface.command)}</code> ${escape(surface.proof)} (<a href="${repoFile(surface.source)}">${escape(surface.source)}</a>)`))}
 <h2>Try it in the browser, the terminal or your agent</h2>${list(content.tryItThreeWays.map((way) => `<strong>${escape(way.title)}</strong>. ${escape(way.summary)}`))}
 <h2>Questions a compliance analyst asks</h2>${landingFaq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
   screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap loads its ownership chains into your browser and gives the OFAC, UK and EU verdicts. The page needs JavaScript and WebAssembly.</p>
@@ -375,6 +376,7 @@ export function prerender(): Plugin {
         ...Object.values(ROUTES).map((route) => route.path),
         ...content.examples.map((example) => `/screen/${example.number}`),
         ...caseStudies.map((study) => `/cases/${study.slug}`),
+        ...[LATVIA, ESTONIA, SLOVAKIA].flatMap((country) => [country.path, ...country.examples.map((example) => `${country.path}/${example.number}`)]),
       ].map((path) => `  <url><loc>${ORIGIN}${path}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
       writeFileSync(join(outDir, 'robots.txt'), robotsText());
       writeFileSync(join(outDir, 'llms.txt'), llmsText());

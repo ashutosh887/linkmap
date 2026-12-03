@@ -13,7 +13,7 @@ const MobileMenu = lazy(() => import('./MobileMenu'));
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     'relative inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-sm transition-colors duration-150',
-    isActive ? 'text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-px after:bg-foreground' : 'text-muted-foreground hover:text-foreground',
+    isActive ? 'font-semibold text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-foreground' : 'text-muted-foreground hover:text-foreground',
   );
 
 function MenuButton({ onClick }: { onClick: () => void }) {
@@ -27,7 +27,7 @@ function MenuButton({ onClick }: { onClick: () => void }) {
 export function SiteHeader() {
   const [requested, setRequested] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <Link to="/" className="-mx-1 inline-flex min-h-11 min-w-11 items-center rounded-md px-1 text-foreground" aria-label="LinkMap home">
           <Wordmark />

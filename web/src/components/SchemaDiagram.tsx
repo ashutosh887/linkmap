@@ -10,9 +10,9 @@ type NodeProps = { x: number; y: number; w: number; h: number; name: string; ton
 
 const TONES: Record<NodeProps['tone'], { box: string; text: string; sub: string }> = {
   person: { box: 'fill-card stroke-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
-  company: { box: 'fill-muted stroke-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
-  listed: { box: 'fill-danger-soft stroke-danger', text: 'fill-danger', sub: 'fill-danger' },
-  flag: { box: 'fill-caution-soft stroke-caution', text: 'fill-caution', sub: 'fill-caution' },
+  company: { box: 'fill-card stroke-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
+  listed: { box: 'fill-card stroke-danger', text: 'fill-danger', sub: 'fill-danger' },
+  flag: { box: 'fill-card stroke-caution', text: 'fill-caution', sub: 'fill-caution' },
   names: { box: 'fill-card stroke-muted-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
 };
 
@@ -34,7 +34,7 @@ const Label = ({ x, y, children, anchor = 'middle' }: { x: number; y: number; ch
 export function SchemaDiagram() {
   return (
     <figure className="min-w-0">
-      <div role="region" aria-label="Graph schema diagram, scrolls sideways on small screens" tabIndex={0} className="overflow-x-auto rounded-lg bg-card ring-1 ring-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <div role="region" aria-label="Graph schema diagram, scrolls sideways on small screens" tabIndex={0} className="overflow-x-auto rounded-md border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         <svg viewBox="0 0 760 410" role="img" aria-labelledby="schema-diagram-title schema-diagram-desc" className="mx-auto block h-auto w-full min-w-[640px] max-w-[860px] text-foreground">
           <title id="schema-diagram-title">Graph schema of the LinkMap store</title>
           <desc id="schema-diagram-desc">A Person points to a Company with OWNS, CONTROLS and OWNED relationships. A Company points to another Company with OWNS. A Company points to a Flag with HAS_FLAG, to a Sanctioned entry with LISTED_AS and to a UKDesignated entry with UK_LISTED_AS. A Person can carry the same two listing relationships. ListedName nodes hold name vectors for search and have no relationship.</desc>

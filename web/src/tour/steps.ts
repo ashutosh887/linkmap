@@ -1,5 +1,5 @@
 export const TOUR_DISMISSED_KEY = 'linkmap.tour.dismissed';
-export const TOUR_COMPANY = '02873779';
+export const TOUR_COMPANY = '13645992';
 export const TOUR_PATH = `/screen/${TOUR_COMPANY}?tour=1`;
 
 export interface TourStep {

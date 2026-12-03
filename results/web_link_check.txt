@@ -1,8 +1,12 @@
-PASS data/LICENCES.md
+PASS README.md
 PASS linkmap.rl
+PASS results/agent_ab_summary_deepseek-v3.2.txt
 PASS results/badge_check.txt
 PASS results/bolt_check.txt
+PASS results/cases.txt
 PASS results/ceased_edges_counts.txt
+PASS results/contracts_counts.txt
+PASS results/designation_impact.txt
 PASS results/eval_results.txt
 PASS results/extension_counts.txt
 PASS results/four_regime_counts.txt
@@ -11,6 +15,8 @@ PASS results/graph_counts.txt
 PASS results/handcheck_live.txt
 PASS results/incomplete_counts.txt
 PASS results/independent_walk.txt
+PASS results/lv_counts.txt
+PASS results/lv_four_regime_counts.txt
 PASS results/mcp_transcript.txt
 PASS results/memo_timing.txt
 PASS results/neo4j_roundtrip.txt
@@ -21,6 +27,7 @@ PASS results/person_matching.txt
 PASS results/portfolio_check.txt
 PASS results/post_designation_transfers.txt
 PASS results/psc_flags_counts.txt
+PASS results/relate_http_check.txt
 PASS results/rings_handcheck_live.txt
 PASS results/sanctions_join_counts.txt
 PASS results/sanctions_verdict_counts.txt
@@ -63,4 +70,4 @@ PASS scripts/what_if_check.py
 PASS scripts/what_if_handcheck.py
 PASS web/scripts/badge_check.mjs
 PASS web/scripts/portfolio_check.mjs
-65 of 65 linked repo paths and routes exist
+72 of 72 linked repo paths and routes exist

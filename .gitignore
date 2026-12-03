@@ -16,3 +16,5 @@ scripts/bolt/node_modules/
 web/tsconfig.tsbuildinfo
 web/public/global/
 web/public/lv/
+web/public/ee/
+web/public/sk/

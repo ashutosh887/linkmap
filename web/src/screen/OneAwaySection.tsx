@@ -13,7 +13,7 @@ export function OneAwaySection({ memo }: { memo: Memo }) {
   const count = `${memo.oneAway.length} ${memo.oneAway.length === 1 ? 'party' : 'parties'}`;
   return (
     <MemoSection id="one-away" testId="one-away" title="One designation away">
-      <Accordion defaultValue={open ? ['one-away'] : []} className="rounded-lg bg-card px-4 border border-border">
+      <Accordion defaultValue={open ? ['one-away'] : []} className="border-y border-border">
         <AccordionItem value="one-away" className="border-b-0">
           <AccordionTrigger data-testid="one-away-toggle" className="items-center py-3 text-sm">
             <span>
@@ -27,7 +27,7 @@ export function OneAwaySection({ memo }: { memo: Memo }) {
               and multiplies stakes along the chain, which is not OFAC's link-by-link test. Not being listed here does not mean no single designation could reach this company. The{' '}
               <Link to="/what-if" className="link">what-if page</Link> shows how the check is run in a rolled-back transaction.
             </p>
-            <ul className="mt-4 divide-y divide-border overflow-hidden rounded-lg text-sm border border-border">
+            <ul className="mt-4 divide-y divide-border border-y border-border text-sm">
               {memo.oneAway.map((party) => (
                 <li key={party.party_id} data-testid="one-away-party" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-card px-4 py-3">
                   <span>

@@ -1,0 +1,244 @@
+== inputs 2026-12-03T18:06:37Z
+== base: PSC graph, ceased stakes, indexes, person matching 2026-12-03T18:06:37Z
+{"check":false,"store":"data/work/rebuild/base.rl","nodes":1365304,"relationships":1228807,"nodes_by_label":{"Company":1013613,"Flag":28,"Person":328182,"Sanctioned":17717,"UKDesignated":5764},"relationships_by_type":{"CONTROLS":175471,"HAS_FLAG":23636,"LISTED_AS":286,"OWNED":652,"OWNS":1028623,"UK_LISTED_AS":139},"indexes":[":Company(id)",":Person(id)",":Sanctioned(id)",":UKDesignated(id)",":Flag(id)"],"schema":[{"kind":"nodes","tag":"Company","files":["data/work/rebuild/csv/companies.csv"],"columns":[{"name":"id:ID(Entity)","type":"string"},{"name":"number","type":"string"},{"name":"name","type":"string"},{"name":"external","type":"boolean"},{"name":"status","type":"string"}]},{"kind":"nodes","tag":"Person","files":["data/work/rebuild/csv/persons.csv"],"columns":[{"name":"id:ID(Entity)","type":"string"},{"name":"key","type":"string"},{"name":"name","type":"string"},{"name":"birth_year","type":"int"},{"name":"birth_month","type":"int"}]},{"kind":"nodes","tag":"Sanctioned","files":["data/work/rebuild/csv/sanctioned.csv"],"columns":[{"name":"id:ID(Entity)","type":"string"},{"name":"sdn_id","type":"string"},{"name":"name","type":"string"},{"name":"type","type":"string"},{"name":"programs","type":"string"}]},{"kind":"nodes","tag":"UKDesignated","files":["data/work/rebuild/csv/ukdesignated.csv"],"columns":[{"name":"id:ID(Entity)","type":"string"},{"name":"uk_id","type":"string"},{"name":"name","type":"string"},{"name":"type","type":"string"},{"name":"regime","type":"string"},{"name":"designation_source","type":"string"},{"name":"sanctions_imposed","type":"string"},{"name":"designated_on","type":"string"}]},{"kind":"nodes","tag":"Flag","files":["data/work/rebuild/csv/flags.csv"],"columns":[{"name":"id:ID(Entity)","type":"string"},{"name":"type","type":"string"},{"name":"category","type":"string"},{"name":"description","type":"string"}]},{"kind":"relationships","tag":"OWNS","files":["data/work/rebuild/csv/owns_company.csv","data/work/rebuild/csv/owns_person.csv"],"columns":[{"name":":START_ID(Entity)","type":"string"},{"name":":END_ID(Entity)","type":"string"},{"name":"shares_lo","type":"int"},{"name":"shares_hi","type":"int"},{"name":"voting_lo","type":"int"},{"name":"voting_hi","type":"int"},{"name":"appoints","type":"int"},{"name":"influence","type":"int"},{"name":"notified_on","type":"string"}]},{"kind":"relationships","tag":"CONTROLS","files":["data/work/rebuild/csv/controls_company.csv","data/work/rebuild/csv/controls_person.csv"],"columns":[{"name":":START_ID(Entity)","type":"string"},{"name":":END_ID(Entity)","type":"string"},{"name":"shares_lo","type":"int"},{"name":"shares_hi","type":"int"},{"name":"voting_lo","type":"int"},{"name":"voting_hi","type":"int"},{"name":"appoints","type":"int"},{"name":"influence","type":"int"},{"name":"notified_on","type":"string"}]},{"kind":"relationships","tag":"LISTED_AS","files":["data/work/rebuild/csv/listed_as_company.csv","data/work/rebuild/csv/listed_as_person.csv","data/work/rebuild/csv/listed_as_ceased_company.csv","data/work/rebuild/csv/listed_as_ceased_person.csv"],"columns":[{"name":":START_ID(Entity)","type":"string"},{"name":":END_ID(Entity)","type":"string"},{"name":"method","type":"string"},{"name":"normalised_name","type":"string"},{"name":"confidence","type":"string"},{"name":"candidates","type":"int"},{"name":"alias_only","type":"boolean"},{"name":"exact_id","type":"boolean"}]},{"kind":"relationships","tag":"UK_LISTED_AS","files":["data/work/rebuild/csv/uk_listed_as_company.csv","data/work/rebuild/csv/uk_listed_as_person.csv","data/work/rebuild/csv/uk_listed_as_ceased_company.csv","data/work/rebuild/csv/uk_listed_as_ceased_person.csv"],"columns":[{"name":":START_ID(Entity)","type":"string"},{"name":":END_ID(Entity)","type":"string"},{"name":"method","type":"string"},{"name":"normalised_name","type":"string"},{"name":"confidence","type":"string"},{"name":"candidates","type":"int"},{"name":"alias_only","type":"boolean"},{"name":"exact_id","type":"boolean"}]},{"kind":"relationships","tag":"HAS_FLAG","files":["data/work/rebuild/csv/has_flag.csv"],"columns":[{"name":":START_ID(Entity)","type":"string"},{"name":":END_ID(Entity)","type":"string"},{"name":"since","type":"string"},{"name":"until","type":"string"}]},{"kind":"relationships","tag":"OWNED","files":["data/work/rebuild/csv/owned_person.csv","data/work/rebuild/csv/owned_company.csv"],"columns":[{"name":":START_ID(Entity)","type":"string"},{"name":":END_ID(Entity)","type":"string"},{"name":"shares_lo","type":"int"},{"name":"shares_hi","type":"int"},{"name":"voting_lo","type":"int"},{"name":"voting_hi","type":"int"},{"name":"appoints","type":"int"},{"name":"influence","type":"int"},{"name":"notified_on","type":"string"},{"name":"ceased_on","type":"string"}]}],"rejected":{"total":0,"rows":[],"truncated":false},"elapsed_ms":10738,"peak_rss_bytes":6737117184}
+OWNED_company_edges: 131
+OWNED_edges: 652
+OWNED_person_edges: 521
+ceased_rows: 2358425
+ceased_rows_for_store_companies: 595232
+dropped_ceased_before_notified: 183
+dropped_control_only_no_share_band: 125066
+dropped_legal_person_or_unnamed_or_no_registration_number: 10055
+dropped_outside_scope: 459236
+dropped_self_owned: 40
+new_company_nodes: 21
+new_listed_as_company_edges: 1
+new_listed_as_person_edges: 57
+new_person_nodes: 257
+new_uk_listed_as_company_edges: 1
+new_uk_listed_as_person_edges: 28
+same_day_notified_and_ceased_kept: 32739
+scope: relevant
+uk_designations_with_date: 5764
+/home/ubuntu/.local/bin/relate import --database data/work/rebuild/base.rl --nodes Company=data/work/rebuild/csv/companies.csv --nodes Person=data/work/rebuild/csv/persons.csv --nodes Sanctioned=data/work/rebuild/csv/sanctioned.csv --nodes UKDesignated=data/work/rebuild/csv/ukdesignated.csv --nodes Flag=data/work/rebuild/csv/flags.csv --relationships OWNS=data/work/rebuild/csv/owns_company.csv,data/work/rebuild/csv/owns_person.csv --relationships CONTROLS=data/work/rebuild/csv/controls_company.csv,data/work/rebuild/csv/controls_person.csv --relationships LISTED_AS=data/work/rebuild/csv/listed_as_company.csv,data/work/rebuild/csv/listed_as_person.csv,data/work/rebuild/csv/listed_as_ceased_company.csv,data/work/rebuild/csv/listed_as_ceased_person.csv --relationships UK_LISTED_AS=data/work/rebuild/csv/uk_listed_as_company.csv,data/work/rebuild/csv/uk_listed_as_person.csv,data/work/rebuild/csv/uk_listed_as_ceased_company.csv,data/work/rebuild/csv/uk_listed_as_ceased_person.csv --relationships HAS_FLAG=data/work/rebuild/csv/has_flag.csv --relationships OWNED=data/work/rebuild/csv/owned_person.csv,data/work/rebuild/csv/owned_company.csv
+persons_with_vector: 328165
+listed_names: 25931
+listed_individuals_with_dob_list: 10868
+vector search rows returned (top 10, birth month filter, score >= 0.9, that is cosine >= 0.8): 33
+before LISTED_AS person edges none: edges 167, persons 161
+before LISTED_AS person edges total: edges 167, persons 161
+before UK_LISTED_AS person edges none: edges 74, persons 73
+before UK_LISTED_AS person edges total: edges 74, persons 73
+labelled LISTED_AS person edges dob_conflict: edges 149, persons 143
+labelled LISTED_AS person edges dob_match: edges 14, persons 14
+labelled LISTED_AS person edges name_only: edges 4, persons 4
+labelled LISTED_AS person edges total: edges 167, persons 161
+labelled UK_LISTED_AS person edges dob_conflict: edges 63, persons 62
+labelled UK_LISTED_AS person edges dob_match: edges 8, persons 8
+labelled UK_LISTED_AS person edges name_only: edges 3, persons 3
+labelled UK_LISTED_AS person edges total: edges 74, persons 73
+after LISTED_AS person edges dob_match: edges 15, persons 15
+after LISTED_AS person edges name_only: edges 4, persons 4
+after LISTED_AS person edges total: edges 19, persons 19
+after UK_LISTED_AS person edges dob_match: edges 9, persons 9
+after UK_LISTED_AS person edges name_only: edges 3, persons 3
+after UK_LISTED_AS person edges total: edges 12, persons 12
+database bytes after compaction: 93097984
+companies_named_from_registry: 722915
+companies_unnamed: 201946
+company_ambiguous_nodes: 3
+company_edges: 115
+company_nodes_matched: 112
+company_single_token_names: 36
+ofac_exact_id_edges: 46
+ofac_numbers_not_in_companies_house: 45
+ofac_numbers_parsed: 91
+ofac_numbers_verified_in_companies_house: 46
+ofac_verified_numbers_added_as_companies: 35
+ofac_verified_numbers_already_in_store: 11
+person_ambiguous_nodes: 3
+person_common_name_nodes: 53
+person_edges: 110
+person_nodes_matched: 107
+person_skipped_single_token: 11
+uk_company_ambiguous_nodes: 7
+uk_company_edges: 62
+uk_company_nodes_matched: 55
+uk_company_single_token_names: 34
+uk_exact_id_edges: 11
+uk_numbers_not_in_companies_house: 5
+uk_numbers_parsed: 16
+uk_numbers_verified_in_companies_house: 11
+uk_person_ambiguous_nodes: 0
+uk_person_common_name_nodes: 24
+uk_person_edges: 46
+uk_person_nodes_matched: 46
+uk_person_skipped_single_token: 11
+uk_verified_numbers_added_as_companies: 8
+uk_verified_numbers_already_in_store: 3
+LISTED_AS Company exact_id: nodes 46, edges 46
+LISTED_AS Company strong_name: nodes 28, edges 28
+LISTED_AS Company weak_name: nodes 43, edges 45
+LISTED_AS Person exact_id: nodes 0, edges 0
+LISTED_AS Person strong_name: nodes 11, edges 11
+LISTED_AS Person weak_name: nodes 8, edges 8
+UK_LISTED_AS Company exact_id: nodes 11, edges 11
+UK_LISTED_AS Company strong_name: nodes 7, edges 7
+UK_LISTED_AS Company weak_name: nodes 41, edges 47
+UK_LISTED_AS Person exact_id: nodes 0, edges 0
+UK_LISTED_AS Person strong_name: nodes 9, edges 9
+UK_LISTED_AS Person weak_name: nodes 3, edges 3
+store LISTED_AS edges: 138
+store UK_LISTED_AS edges: 77
+store Sanctioned nodes: 17717
+store UKDesignated nodes: 5764
+companies in store: 1013613
+companies in store with at least one current flag: 23437
+HAS_FLAG edges: 23636
+per type: type | category | register current records | register companies | store companies
+all-beneficial-owners-identified | overseas-entity-statement | 30247 | 30091 | 60
+at-least-one-beneficial-owner-unidentified | overseas-entity-statement | 454 | 454 | 1
+at-least-one-beneficial-owner-unidentified-and-information-not-provided-for-at-least-one-beneficial-owner | overseas-entity-statement | 6 | 6 | 0
+awaiting-confirmation-from-psc | psc-unresolved | 932 | 861 | 50
+change-beneficial-owner-relevant-period | overseas-entity-statement | 3 | 3 | 0
+disclosure-transparency-rules-chapter-five-applies | exemption | 80 | 80 | 36
+information-not-provided-for-at-least-one-beneficial-owner | overseas-entity-statement | 5 | 5 | 0
+no-beneficial-owner-identified | overseas-entity-statement | 3249 | 3244 | 14
+no-individual-or-entity-with-signficant-control | no-registrable-person | 478111 | 478094 | 22654
+no-individual-or-entity-with-signficant-control-partnership | no-registrable-person | 1873 | 1873 | 156
+nobody-has-become-or-ceased-to-be-a-beneficial-owner | overseas-entity-statement | 29477 | 29392 | 70
+psc-contacted-but-no-response | psc-unresolved | 1469 | 1303 | 50
+psc-contacted-but-no-response-partnership | psc-unresolved | 4 | 4 | 0
+psc-details-not-confirmed | psc-unresolved | 7389 | 7191 | 101
+psc-details-not-confirmed-partnership | psc-unresolved | 582 | 580 | 77
+psc-exempt-as-shares-admitted-on-market | exemption | 90 | 90 | 37
+psc-exempt-as-trading-on-eu-regulated-market | exemption | 2 | 2 | 2
+psc-exempt-as-trading-on-regulated-market | exemption | 22 | 22 | 4
+psc-exempt-as-trading-on-uk-regulated-market | exemption | 2 | 2 | 2
+psc-exists-but-not-identified | psc-unresolved | 4257 | 4153 | 79
+psc-exists-but-not-identified-partnership | psc-unresolved | 364 | 360 | 0
+psc-has-failed-to-confirm-changed-details | psc-unresolved | 32 | 31 | 3
+restrictions-notice-issued-to-psc | psc-unresolved | 59 | 56 | 4
+somebody-has-become-or-ceased-to-be-a-beneficial-owner | overseas-entity-statement | 1657 | 1656 | 2
+steps-to-find-psc-not-yet-completed | steps-not-completed | 5680 | 5680 | 94
+steps-to-find-psc-not-yet-completed-partnership | steps-not-completed | 2637 | 2637 | 18
+super-secure-beneficial-owner | super-secure | 162 | 105 | 0
+super-secure-person-with-significant-control | super-secure | 285 | 211 | 59
+per category: category | store companies
+exemption | 38
+no-registrable-person | 22810
+overseas-entity-statement | 75
+psc-unresolved | 353
+steps-not-completed | 112
+super-secure | 59
+parts: 33
+max_companies: none
+nodes Company: 1013613
+nodes Flag: 28
+nodes ListedName: 25931
+nodes Person: 328182
+nodes Sanctioned: 17717
+nodes UKDesignated: 5764
+nodes Company external=true: 290691
+relationships CONTROLS: 175471
+relationships HAS_FLAG: 23636
+relationships LISTED_AS: 138
+relationships OWNED: 652
+relationships OWNS: 1028623
+relationships UK_LISTED_AS: 77
+chain Person-OWNS->Company-OWNS->Company sample: ['Mr Stuart William Piccaver', '00492990', '14555944', '75', '100', '75', '100']
+chain paths: 465892
+nodes Company with null name: 201946
+base.rl bytes: 93097984
+rebuild seconds: 2832
+== expand: EU list and GLEIF parents, then relate clone 2026-12-03T18:58:47Z
+eu_source=https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw
+eu_generation_date=2026-11-27T12:03:46.168+01:00
+eu_sha256=f12da5aeef57e6df3c80cf1f16aede5a70641d279f53553810bdb545820e7938
+un_source=https://scsanctions.un.org/resources/xml/en/consolidated.xml
+un_date_generated=2026-12-03T00:00:03.389Z
+un_sha256=bb0be797ce9db1d1b3be1b257b84936ce64c1d99b50834ada1e209506cfe5556
+eu_designations_entity=1798
+eu_designations_individual=4505
+eu_name_rows=30929
+eu_alias_rows=24626
+eu_individuals_with_birth_year=3784
+eu_individuals_with_birth_month=3287
+eu_entities_with_uk_company_number=2
+eu_uk_company_numbers=2
+eu_entities_with_address_outside_uk_only=1483
+eu_entries_citing_un_reference=87
+un_designations_entity=275
+un_designations_individual=733
+un_name_rows=3752
+un_alias_rows=2744
+un_individuals_with_birth_year=680
+un_individuals_with_birth_month=417
+un_entities_with_uk_company_number=2
+un_uk_company_numbers=2
+un_entities_with_address_outside_uk_only=174
+un_entries_citing_un_reference=1008
+wrote queries/ofac_50.cypher
+wrote queries/ofac_50_blockers_all.cypher
+wrote queries/eu_owned_or_controlled.cypher
+wrote queries/eu_owned_or_controlled_all.cypher
+wrote queries/un_owned_or_controlled.cypher
+wrote queries/un_owned_or_controlled_all.cypher
+wrote queries/ofac_50_all.cypher
+wrote queries/one_designation_away.cypher
+wrote queries/uk_owned_or_controlled.cypher
+wrote queries/uk_owned_or_controlled_all.cypher
+source store: base.rl
+target store: data/work/expand/regimes.rl
+companies read: 1013613
+persons read: 328182
+eu: EUDesignated nodes 6303; EU_LISTED_AS edges 60; strong edges (blockers) 8
+    eu_companies_added_by_number=0
+    eu_numbers_parsed=2
+    eu_person_edges_dropped_dob_conflict=34
+    store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=False: 15
+    store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=True: 33
+    store EU_LISTED_AS from Company match_strength=registration_number exact_id=True country_conflict=False: 2
+    store EU_LISTED_AS from Person match_strength=dob_match exact_id=False country_conflict=False: 1
+    store EU_LISTED_AS from Person match_strength=name_only exact_id=False country_conflict=False: 9
+un: not loaded (--regimes eu)
+seconds: 33
+GLEIF layer in the store: UK companies, their LEIs and the parents GLEIF declares for them
+Level 1 source: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308350/20261202-1600-gleif-goldencopy-lei2-golden-copy.csv.zip
+Level 2 source: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308395/20261202-1600-gleif-goldencopy-rr-golden-copy.csv.zip
+Publisher: GLEIF Golden Copy, publish date 2026-12-02 16:00 UTC, licence CC0 1.0 (https://www.gleif.org/en/about/open-data)
+source store: regimes.rl; target store: gleif.rl
+Only UK LEIs with a GLEIF parent, and those parents, are loaded. Model: (:Company)-[:HAS_LEI]->(:LegalEntity); (parent:LegalEntity)-[:CONSOLIDATES {kind, in_psc_chain}]->(child:LegalEntity). Accounting consolidation, no percentage: a control path, never multiplied into a share and never used by the OFAC, UK, EU or UN tests.
+LegalEntity nodes: 11282; HAS_LEI edges: 9180; CONSOLIDATES edges: 14671
+UK LEIs (registration authority RA000585) matched to a Company node by number: 50080
+matched UK LEIs with a GLEIF parent: 7978
+matched UK LEIs with at least one GLEIF parent absent from their PSC chain (8 hops, OWNS or CONTROLS): 3101
+distinct absent parents: 1787; registered outside Companies House: 1436
+absent parents by legal address country, top 10: GB 404, US 343, DE 124, FR 88, JP 72, NL 63, CH 50, SE 46, IN 44, LU 42
+CONSOLIDATES edges by kind and PSC presence:
+    direct absent: 2254
+    direct name: 570
+    direct number: 4240
+    ultimate absent: 2711
+    ultimate name: 794
+    ultimate number: 4102
+GLEIF parents whose normalised legal name equals a primary entity name of 2 or more tokens on OFAC, UK, EU or UN (leads, not matches): 2
+    ADMIRAL GROUP PLC (213800FGVM7Z9EJB2685) -> EU EU.13396.31; present in PSC chain
+    BANK SADERAT IRAN (549300KBNGV4NYY3GE68) -> OFAC 10368, UK INU0302; present in PSC chain
+seconds: 42
+-rw------- 1 ubuntu ubuntu 94466048 Dec  3 19:00 data/work/rebuild/expanded.rl
+== contracts: awards from 2024-01-01 without titles or names, then relate clone 2026-12-03T19:00:24Z
+command: /tmp/lmvenv/bin/python scripts/contracts_import.py --source expanded.rl --target data/work/rebuild/contracts.rl --since 2024-01-01 --without-title --without-names --sample 06695717
+statements: scripts/contracts_import.cypher, run in order with batched $buyers, $awards and $links parameters, then relate clone to compact
+scope: awards with at least one supplier that is a Company in the store; suppliers outside the store have no ownership data to screen; awards dated 2024-01-01 or later; award titles left out; supplier names as written on the notice left out
+parameters: buyers 5405, awards 60180, award-to-company links 81176
+stored: Award 60180, Buyer 5405, AWARDED 60180, AWARDED_TO 81176
+size before (expanded.rl): 94,466,048 bytes; after clone: 101,961,728 bytes; increase 7,495,680 bytes (7.9%)
+target sha256: 00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e
+queries/contracts_for_company.cypher for 06695717: 8 rows; first: {'award_date': '2029-01-18', 'buyer': 'Aylesbury Vale District Council', 'title': None, 'amount': 0.0, 'currency': 'GBP', 'suppliers_on_award': 1, 'name_on_notice': None, 'source': 'cf', 'notice_url': 'https://www.contractsfinder.service.gov.uk/Notice/68d29e39-74b9-499a-bbf9-da8b801c846a'}
+queries/contracts_for_company.cypher timing over 5 runs (ms): median 0.6, all 1.3, 0.7, 0.6, 0.5, 0.6
+queries/contracts_awards_downstream.cypher for 06695717: 1 rows; first: {'supplier_number': '06695717', 'supplier_name': 'LATCHAM DIRECT LIMITED', 'awards': 8, 'total_gbp': 1178961.4, 'latest_award': '2029-01-18'}
+seconds: 61
+== final 2026-12-03T19:01:26Z
+-rw------- 1 ubuntu ubuntu 101961728 Dec  3 19:01 data/work/rebuild/linkmap.rl
+00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e  data/work/rebuild/linkmap.rl

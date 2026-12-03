@@ -39,6 +39,12 @@ import globalParentsText from '../../../results/global_listed_parent_counts.txt?
 import globalParityText from '../../../results/global_parity.txt?raw';
 import latviaText from '../../../results/lv_counts.txt?raw';
 import latviaRegimeText from '../../../results/lv_four_regime_counts.txt?raw';
+import estoniaText from '../../../results/ee_counts.txt?raw';
+import slovakiaText from '../../../results/sk_counts.txt?raw';
+import agentAbText from '../../../results/agent_ab_summary_deepseek-v3.2.txt?raw';
+import httpText from '../../../results/relate_http_check.txt?raw';
+import crossborderText from '../../../results/crossborder_chains.txt?raw';
+import contractsText from '../../../results/contracts_counts.txt?raw';
 import { formatInteger } from './numberFormat';
 
 export { formatInteger, of } from './numberFormat';
@@ -124,10 +130,10 @@ const ofacScope = (scope: string, label: string): number =>
   captured(ofac50Text, OFAC50, new RegExp(`^${scope} ${label.replace(/[()>=<]/g, '\\$&')}: (\\d+)$`, 'm'));
 
 export const ofac50 = {
-  confirmed: ofacScope('company-blockers-only', 'confirmed (lo>=50)'),
-  listed: ofacScope('company-blockers-only', 'confirmed and directly listed'),
-  unlisted: ofacScope('company-blockers-only', 'confirmed, blocked but on no list'),
-  possible: ofacScope('company-blockers-only', 'possible only (lo<50, hi>=50)'),
+  confirmed: ofacScope('company-and-dob-matched-person-blockers', 'confirmed (lo>=50)'),
+  listed: ofacScope('company-and-dob-matched-person-blockers', 'confirmed and directly listed'),
+  unlisted: ofacScope('company-and-dob-matched-person-blockers', 'confirmed, blocked but on no list'),
+  possible: ofacScope('company-and-dob-matched-person-blockers', 'possible only (lo<50, hi>=50)'),
   allConfirmed: ofacScope('all-blockers', 'confirmed (lo>=50)'),
   weakExcluded: captured(ofac50Text, OFAC50, /^weakly listed nodes \(excluded\) Company: (\d+)$/m),
 };
@@ -410,3 +416,36 @@ export const latvia = {
 };
 
 
+
+const countryCounts = (text: string, file: string, adjective: string) => ({
+  companies: captured(text, file, new RegExp(`^\\s*${adjective}-registered companies: (\\d+)$`, 'm')),
+  owns: captured(text, file, /^\s*OWNS edges: (\d+);/m),
+  verdicts: captured(text, file, /^\s*\[all-blockers\] companies with a verdict under at least one regime: (\d+)$/m),
+});
+
+export const estonia = countryCounts(estoniaText, 'results/ee_counts.txt', 'Estonian');
+export const slovakia = countryCounts(slovakiaText, 'results/sk_counts.txt', 'Slovak');
+
+const AGENT_AB = 'results/agent_ab_summary_deepseek-v3.2.txt';
+const [agentGraph, agentQuestions] = capturedPair(agentAbText, AGENT_AB, /^arm graph: (\d+) of (\d+) correct/m);
+export const agentAb = {
+  graph: agentGraph,
+  flat: captured(agentAbText, AGENT_AB, /^arm flat: (\d+) of \d+ correct/m),
+  questions: agentQuestions,
+  model: capturedText(agentAbText, AGENT_AB, /^model: (\S+)/m),
+};
+
+const CONTRACTS = 'results/contracts_counts.txt';
+const [contractAwards, contractSuppliers] = capturedPair(contractsText, CONTRACTS, /^INCOMPLETE, the controlling chain ends at a company registered outside the UK \(headline\): awards (\d+), unique suppliers (\d+),/m);
+export const contracts = { awards: contractAwards, suppliers: contractSuppliers };
+
+const HTTP = 'results/relate_http_check.txt';
+const [httpPassed, httpTotal] = capturedPair(httpText, HTTP, /^(\d+) of (\d+) passed$/m);
+export const httpCheck = { passed: httpPassed, total: httpTotal };
+
+const CROSSBORDER = 'results/crossborder_chains.txt';
+export const crossborder = {
+  links: captured(crossborderText, CROSSBORDER, /links kept \(.*\): (\d+)$/m),
+  companies: captured(crossborderText, CROSSBORDER, /distinct companies held through a cross-border link \(.*\): (\d+)$/m),
+  twoBorders: captured(crossborderText, CROSSBORDER, /chains crossing two borders \(.*\): (\d+)$/m),
+};

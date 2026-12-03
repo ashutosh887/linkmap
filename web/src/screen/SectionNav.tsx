@@ -53,7 +53,7 @@ export function SectionList() {
               aria-current={active === section.id ? 'location' : undefined}
               className={cn(
                 'flex min-h-9 items-center border-l-2 px-3 text-sm transition-colors',
-                active === section.id ? 'border-foreground bg-muted font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground',
+                active === section.id ? 'border-foreground font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground',
               )}
             >
               {section.label}

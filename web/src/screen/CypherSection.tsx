@@ -16,7 +16,7 @@ export function CypherSection({ memo }: { memo: Memo }) {
         </p>
       ) : null}
       <p className="mb-3 max-w-prose text-sm text-muted-foreground">Every figure comes from one of these statements, read from the repository file named on each line. Parameter: $number.</p>
-      <Accordion multiple defaultValue={[names[0] as string]} className="rounded-lg bg-card px-4 border border-border">
+      <Accordion multiple defaultValue={[names[0] as string]} className="border-y border-border">
         {names.map((name) => (
           <AccordionItem key={name} value={name}>
             <AccordionTrigger className="font-mono text-[0.82rem]">

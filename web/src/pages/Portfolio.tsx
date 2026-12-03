@@ -201,7 +201,7 @@ export default function Portfolio() {
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
         <section aria-labelledby="portfolio-input-title" className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <Card>
+          <Card variant="ruled" className="border-t-0 pt-0">
             <CardHeader>
               <CardTitle><h2 id="portfolio-input-title" className="text-xl">Your companies</h2></CardTitle>
               <CardDescription>One number per line, or a CSV with a column named number or company_number.</CardDescription>
@@ -228,7 +228,7 @@ export default function Portfolio() {
                   placeholder={'02873779\n1126618\nSC123456'}
                   spellCheck={false}
                   rows={5}
-                  className="max-h-56 min-h-28 overflow-y-auto font-mono text-sm placeholder:text-muted-foreground/60"
+                  className="max-h-56 min-h-28 overflow-y-auto text-sm placeholder:text-muted-foreground/60"
                 />
               </div>
             </CardContent>
@@ -268,7 +268,7 @@ export default function Portfolio() {
 
         {progress ? (
           <section aria-labelledby="portfolio-results-title">
-          <Card>
+          <Card variant="ruled">
             <CardHeader>
               <CardTitle><h2 id="portfolio-results-title" className="text-xl">Results</h2></CardTitle>
               <CardDescription id="portfolio-status" aria-live="polite">
@@ -308,7 +308,7 @@ export default function Portfolio() {
                   <Input aria-label="Filter by number or name" placeholder="Filter by number or name" value={search} onChange={(event) => setSearch(event.target.value)} className="pl-9" />
                 </div>
               </div>
-              <div className="rounded-lg border [&_[data-slot=table-container]]:max-h-[32rem] [&_[data-slot=table-container]]:overflow-y-auto">
+              <div className="[&_[data-slot=table-container]]:max-h-[32rem] [&_[data-slot=table-container]]:overflow-y-auto">
                 <Table id="portfolio-table" className="min-w-[64rem]">
                   <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0">
                     <TableRow className="hover:bg-transparent">
@@ -327,7 +327,7 @@ export default function Portfolio() {
                       const risk = riskOf(row);
                       return (
                         <TableRow key={row.number} data-number={row.number} data-risk={risk}>
-                          <TableCell className="font-mono">
+                          <TableCell className="num">
                             {row.found ? <Link to={`/screen/${row.number}`} className="inline-flex min-h-11 items-center text-foreground underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{row.number}</Link> : row.number}
                           </TableCell>
                           <TableCell className="min-w-40 max-w-56 whitespace-normal">{row.found ? (row.name ?? <span className="text-muted-foreground">Name not in the snapshot</span>) : <span className="text-muted-foreground">Not in the register snapshot</span>}</TableCell>
@@ -365,7 +365,7 @@ export default function Portfolio() {
         ) : (
           <div id="portfolio-empty" className="space-y-3">
             <p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">Results appear here as each company is screened.</span> Paste company numbers above, or choose the sample companies to see a run.</p>
-            <Card className="py-0">
+            <Card variant="ruled" className="py-0">
               <Table aria-hidden="true">
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
@@ -373,11 +373,9 @@ export default function Portfolio() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {Array.from({ length: 3 }, (_, index) => (
-                    <TableRow key={index} className="hover:bg-transparent">
-                      {[0, 1, 2, 3].map((cell) => <TableCell key={cell} className="px-3 py-4"><Skeleton className="h-4 w-3/4 animate-none" /></TableCell>)}
-                    </TableRow>
-                  ))}
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={4} className="px-3 py-6 text-muted-foreground">No companies screened yet.</TableCell>
+                  </TableRow>
                 </TableBody>
               </Table>
             </Card>

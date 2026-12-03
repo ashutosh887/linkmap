@@ -1,5 +1,5 @@
 MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)
-WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
+WHERE (coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
 WITH collect(DISTINCT blocker) AS listed
 MATCH (target:Company {number: $number})
 OPTIONAL MATCH (target)<-[:OWNS*1..5]-(up:Company)
@@ -49,7 +49,7 @@ WITH target, collect({name: coalesce(owner.name, owner.number), kind: labels(own
 WITH target, blockers, CASE WHEN total_lo > 100 THEN 100.0 ELSE total_lo END AS lo_pct,
      CASE WHEN total_hi > 100 THEN 100.0 ELSE total_hi END AS hi_pct
 OPTIONAL MATCH (target)-[listing:LISTED_AS]->(:Sanctioned)
-WHERE (coalesce(listing.exact_id, false) OR (listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2))
+WHERE (coalesce(listing.exact_id, false) OR (NOT coalesce(listing.country_conflict, false) AND listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2))
 WITH target, lo_pct, hi_pct, blockers, count(listing) > 0 AS directly_listed
 RETURN target.number AS number, target.name AS name,
        lo_pct, hi_pct,

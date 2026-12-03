@@ -1,0 +1,43 @@
+LinkMap hold-out evaluation
+
+Design
+- Ground truth: a company A with a person P declared directly on the UK PSC register at shares_lo >= 25, where a chain of 2 to 4 OWNS hops from P to A through other companies also exists in the store. The pool and the frozen sample are in results/eval_pool.txt and evals/frozen_set.csv (sha256 in evals/frozen_set.sha256, checked before the run).
+- Hold-out: the store is not modified. The id of the single direct A<-P OWNS edge is looked up and passed as a parameter. Every chain query (effective_ownership, threshold_25, ownership_chains) adds `none(x IN relationships(p) WHERE elementId(x) = $excluded)`. The baseline excludes the same id. Company-person pairs with more than one direct edge are not in the pool, so one id removes the whole declaration.
+- LinkMap arm: the full memo queries from queries/ at depth cap 4. P counts as found when P is in the computed owner list with eff_lo >= 25 (confirmed) or eff_hi >= 25 (possible).
+- Baseline arm: direct shareholders only (depth 1), same exclusion.
+
+Limits
+- The register publishes ownership bands (for example 25-50%), not exact stakes. Chain products of bands are intervals, so a person is "possible" when only the upper bound clears 25%.
+- Person identity is a normalised name plus birth year and month. Two people sharing both collapse to one node, and one person with spelling variants splits into two.
+- The held-out edge design tests whether the store's other edges recover a declaration. It is not a test against an independent external truth: the chain and the declaration come from the same register, so a company that also declares its parent chain is the favourable case.
+- Baseline depth 1 with the declared edge removed cannot contain P by construction. The baseline row measures how much of the answer the direct edge alone carried, not a competing method's skill.
+- "Undeclared extra owners" are ultimate owners computed at eff_lo >= 25 who are not among the register's direct declarations for that company. The register declares only direct controllers, so ultimate owners behind a corporate controller are expected to be absent from it. They are findings the register does not state, not errors, and this evaluation has no ground truth to call any of them right or wrong.
+- Timing is the sum of the four memo statements (the witness statement is timed in results/memo_timing.txt) as reported by relate (elapsed_ms, excluding process start), several statements per process.
+
+Pool
+database: eval.rl (copy of linkmap.rl)
+seed: 887
+max chain depth: 4
+direct person declarations with shares_lo >= 25: 329150
+of those, company-person pairs with exactly one direct edge: 328427
+candidate pool (single direct edge and a 2+ hop chain also present): 10591
+distinct companies in pool: 9119
+requested sample size: 500
+frozen set size: 500
+sha256: f35209dbfc737b37b910b63114784e4cfa60bac7b3dac2b69c5a5898379d5837
+
+Results (n = 500)
+LinkMap confirmed (eff_lo >= 25): 158 (31.6%)
+LinkMap possible only (eff_hi >= 25, eff_lo < 25): 342 (68.4%)
+LinkMap confirmed or possible: 500 (100.0%)
+LinkMap computed band overlaps declared band: 462 (92.4%)
+LinkMap missed: 0
+Baseline (direct only) found, confirmed: 0, confirmed or possible: 0 (0.0%)
+Found only through 2+ hops (LinkMap found, baseline did not): 500 (100.0%)
+Confirmed only through 2+ hops: 158 (31.6%)
+Computed owners at eff_lo >= 25 across all memos: 371
+Undeclared extra owners: 15 (4.04% of computed confirmed owners; 14 memos, 2.8%)
+Held-out edge present in any returned chain (must be 0): 0
+Time per memo, four statements (ms): median 2.0, p95 2.7
+Time of effective_ownership alone (ms): median 0.6, p95 0.9
+.rl size: 94056448 bytes (94.1 MB)

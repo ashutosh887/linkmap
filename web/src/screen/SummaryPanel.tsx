@@ -16,7 +16,7 @@ function Figure({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="flex items-baseline justify-between gap-3 py-1.5">
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="num font-heading text-lg font-semibold">{value}</dd>
+      <dd className="num text-lg font-bold">{value}</dd>
     </div>
   );
 }
@@ -30,12 +30,12 @@ const SOURCE: Record<string, string> = {
 
 function StatusLine({ label, ruling }: { label: string; ruling: Ruling }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5" data-tone={ruling.description.status}>
-      <dt className="min-w-0">
-        <span className="block text-sm font-medium">{label}</span>
-        <span className="block text-sm text-muted-foreground">{ruling.loaded ? SOURCE[label] : 'Not in the published store'}</span>
+    <div className="py-3" data-tone={ruling.description.status}>
+      <dt className="min-w-0 text-sm">
+        <span className="font-bold">{label}</span>{' '}
+        <span className="text-muted-foreground">{ruling.loaded ? SOURCE[label] : 'Not in the published store'}</span>
       </dt>
-      <dd><Stamp tone={ruling.caveat || !ruling.loaded ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
+      <dd className="mt-1.5"><Stamp tone={ruling.caveat || !ruling.loaded ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
     </div>
   );
 }
@@ -50,12 +50,12 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
   const gaps = incompleteCount(memo.incomplete);
   return (
     <aside aria-label="Memo summary">
-    <Card className="gap-5 shadow-none">
+    <Card variant="ruled" className="gap-5">
       <CardHeader>
         <CardTitle>
-          <h2 data-testid="company-name" className="company text-2xl leading-tight font-semibold [overflow-wrap:anywhere]">
+          <h2 data-testid="company-name" className="company text-2xl leading-tight font-extrabold tracking-[-0.015em] [overflow-wrap:anywhere]">
             <span title={title}>{formatCompanyName(title)}</span>
-            <span data-testid="company-number" className="number num mt-2 block font-mono text-sm font-normal text-muted-foreground">{memo.number}</span>
+            <span data-testid="company-number" className="number num mt-2 block text-sm font-normal text-muted-foreground">{memo.number}</span>
           </h2>
         </CardTitle>
         {named ? null : (
@@ -68,7 +68,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <dl className="divide-y divide-border rounded-lg border border-border px-3">
+        <dl className="divide-y divide-border border-y border-border">
           <StatusLine label="OFAC" ruling={rulings.ofac} />
           <StatusLine label="UK" ruling={rulings.uk} />
           <StatusLine label="EU" ruling={rulings.eu} />

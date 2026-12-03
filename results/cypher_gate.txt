@@ -1,8 +1,13 @@
 Relate by Neo4j Hackathon: LinkMap. Cypher gate
 Relate v1.5.0, store: linkmap.rl, every statement planned with EXPLAIN on a read-only relate serve, nothing executed
 checks: parses, no write operator or keyword, bounded by LIMIT or a company key or a --timeout, recipes pass --read-only
+pass  file  queries/contracts_awards_downstream.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/contracts_for_company.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/contracts_incomplete_controlling.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/control_paths.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/declared_parents.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/ee_declared_beneficial_owners.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/ee_foreign_owners.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/effective_ownership.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/eu_owned_or_controlled.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/eu_owned_or_controlled_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
@@ -30,6 +35,7 @@ pass  file  queries/psc_flags.cypher  bound: keyed  --safe: safe with LIMIT appe
 pass  file  queries/regimes_loaded.cypher  bound: whole graph  --safe: safe with LIMIT appended
 pass  file  queries/search_company.cypher  bound: limit  --safe: safe with LIMIT appended
 pass  file  queries/search_company_hybrid.cypher  bound: limit  --safe: refused by --safe
+pass  file  queries/sk_foreign_owners.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/threshold_25.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/uk_owned_or_controlled.cypher  bound: keyed  --safe: safe with LIMIT appended
 pass  file  queries/uk_owned_or_controlled_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
@@ -50,4 +56,4 @@ rejected  control  write  writes: operators SetProperty, keywords SET
 rejected  control  syntax error  does not parse: syntax error: parse error: expected RightParen, got "RETURN" (RETURN)   EXPLAIN MATCH (c:Compa
 rejected  control  unbounded read  whole-graph statement without --timeout or LIMIT
 negative controls: 3 of 3 rejected
-45 of 45 passed
+51 of 51 passed

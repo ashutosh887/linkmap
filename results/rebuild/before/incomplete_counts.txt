@@ -1,0 +1,20 @@
+INCOMPLETE definition (queries/incomplete_branches.cypher plus the root rule in scripts/memo.py and web/src/engine/incomplete.ts):
+  branch: a Company owner reached by a simple OWNS chain of at most 6 hops that either has no incoming OWNS edge, or sits at exactly 6 hops and has incoming OWNS edges (the chain continues past the screening limit)
+  the ownership chains in the memo stop at 4 hops; the INCOMPLETE walk goes to 6, the same depth as the page's closure shards
+  root gap: the register states its owner is unknown or unconfirmed (web/src/data/register_statements.json ownerUnknown), or the company has no terminal owner within the chain depth, no branch and no no-owner or exemption statement
+companies in linkmap.rl: 1011235
+companies with at least one owner (incoming OWNS): 862336
+companies INCOMPLETE by a branch: 298321 (29.50%)
+  of which the branch is only visible past the 4-hop chain depth: 39784
+  of which the chain continues past the 6-hop limit (no terminal reached): 18768
+  with a branch ending outside the UK register data (external company): 94007
+companies INCOMPLETE by the root rule: 133882
+  owner unknown or unconfirmed statement: 535
+  only a control record, no ownership stake: 79849
+  no owner and no register statement: 53498
+companies INCOMPLETE, branch or root rule: 432110 (42.73%)
+terminal corporate owners (Company with no incoming OWNS that owns a company): 81284, of which external 39710
+  of those, with a register statement: 20381, with a control record: 20698
+shards of 5000 companies by sorted number: 203
+shards with at least one INCOMPLETE company: 203
+share of a shard's companies INCOMPLETE: min 18.6%, median 39.5%, max 100.0%

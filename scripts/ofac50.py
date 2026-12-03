@@ -22,7 +22,7 @@ DOB_MATCHED_PERSONS = ("MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)\nWHERE (",
                        "MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)\nWHERE (blocker:Company OR l.match_strength = 'dob_match') AND (")
 WEAK_RULE = ("strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, "
              "not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops")
-STRONG = "(coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))"
+STRONG = "(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))"
 
 
 def run(statement, parameters=None):

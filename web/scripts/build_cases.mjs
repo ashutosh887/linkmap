@@ -32,31 +32,31 @@ const band = (text) => {
 
 const section = (title) => log.push('', title);
 
-section('hero: Robinbest Limited, 02873779');
-const robinbest = tsvRow('sanctions_verdicts.tsv', '02873779');
-const willett = tsvRow('sanctions_verdicts.tsv', '02824078');
-const [, saidName, saidLo, saidHi, saidVerdict] = grab('neo4j_roundtrip.txt', /^ {2}source verdicts: OFAC blocked, owners \[\('([^']+)', ([\d.]+), ([\d.]+), '(\w+)'\)\]$/m);
-const [saidMatch] = grab('person_matching.txt', /^ {2}OFAC SDN \d+ SAID, Salim Ahmed .*$/m);
+section('hero: Zhong Yun Ltd, 13645992');
+const zhongYun = tsvRow('sanctions_verdicts.tsv', '13645992');
+const hengYuZhu = tsvRow('sanctions_verdicts.tsv', '13337949');
+const [zhuMatch] = grab('person_matching.txt', /^ {2}OFAC SDN \d+ ZHU, Zhongbiao .*$/m);
+const zhuName = hengYuZhu.ofac_paths.split(' > ')[0];
 const hero = {
-  number: '02873779',
-  name: robinbest.name,
+  number: '13645992',
+  name: zhongYun.name,
   links: [
-    { from: willett.ofac_paths.split(' > ')[0], fromKind: 'Person', to: willett.name, toNumber: '02824078', lo: Number(willett.ofac_lo_pct), hi: Number(willett.ofac_hi_pct) },
-    { from: robinbest.ofac_paths.split(' > ')[0], fromKind: 'Company', to: robinbest.name, toNumber: '02873779', lo: Number(robinbest.ofac_lo_pct), hi: Number(robinbest.ofac_hi_pct) },
+    { from: zhuName, fromKind: 'Person', to: hengYuZhu.name, toNumber: '13337949', lo: Number(hengYuZhu.ofac_lo_pct), hi: Number(hengYuZhu.ofac_hi_pct) },
+    { from: hengYuZhu.name, fromKind: 'Company', to: zhongYun.name, toNumber: '13645992', lo: Number(zhongYun.ofac_lo_pct), hi: Number(zhongYun.ofac_hi_pct) },
   ],
-  listed: { name: willett.name, directly: willett.ofac_verdict === 'blocked' },
-  effective: { owner: saidName, lo: Number(saidLo), hi: Number(saidHi), verdict: saidVerdict },
-  ofac: robinbest.ofac_verdict,
-  uk: robinbest.uk_verdict,
-  personMatch: /month and year agree/.test(saidMatch) ? 'name and birth month and year agree' : 'name only',
-  sources: ['results/sanctions_verdicts.tsv', 'results/neo4j_roundtrip.txt', 'results/person_matching.txt'],
+  listed: { name: zhuName, directly: true },
+  effective: { owner: zhuName, lo: (Number(hengYuZhu.ofac_lo_pct) * Number(zhongYun.ofac_lo_pct)) / 100, hi: (Number(hengYuZhu.ofac_hi_pct) * Number(zhongYun.ofac_hi_pct)) / 100, verdict: 'confirmed' },
+  ofac: zhongYun.ofac_verdict,
+  uk: zhongYun.uk_verdict,
+  personMatch: /month and year agree/.test(zhuMatch) ? 'name and birth month and year agree' : 'name only',
+  sources: ['results/sanctions_verdicts.tsv', 'results/person_matching.txt'],
 };
 
 section('case: list lookup against the graph');
 const listLookup = {
-  listed: number('ofac50_counts.txt', /^company-blockers-only confirmed and directly listed: (\d+)$/m),
-  confirmed: number('ofac50_counts.txt', /^company-blockers-only confirmed \(lo>=50\): (\d+)$/m),
-  unlisted: number('ofac50_counts.txt', /^company-blockers-only confirmed, blocked but on no list: (\d+)$/m),
+  listed: number('ofac50_counts.txt', /^company-and-dob-matched-person-blockers confirmed and directly listed: (\d+)$/m),
+  confirmed: number('ofac50_counts.txt', /^company-and-dob-matched-person-blockers confirmed \(lo>=50\): (\d+)$/m),
+  unlisted: number('ofac50_counts.txt', /^company-and-dob-matched-person-blockers confirmed, blocked but on no list: (\d+)$/m),
 };
 
 section('case: ownership loop');
@@ -151,7 +151,7 @@ const chainsOf = (memo) => memo.owners.map((owner) => ({
   chains: owner.chains.map((chain) => ({ path: chain.path, lo: chain.lo_stakes, hi: chain.hi_stakes, chainLo: chain.chain_lo, chainHi: chain.chain_hi })),
 }));
 const live = {};
-for (const company of ['02873779', loopA, euOnly.number, gleif.number]) {
+for (const company of ['13645992', loopA, euOnly.number, gleif.number]) {
   const memo = await memoJson(company);
   live[company] = {
     name: memo.company.name,
@@ -179,7 +179,7 @@ await browser.close();
 server.close();
 
 const checks = [
-  ['hero effective stake equals the live memo', live['02873779'].owners.some((owner) => owner.name === hero.effective.owner && owner.lo === hero.effective.lo && owner.hi === hero.effective.hi)],
+  ['hero effective stake equals the live memo', live['13645992'].owners.some((owner) => owner.name === hero.effective.owner && owner.lo === hero.effective.lo && owner.hi === hero.effective.hi)],
   ['EU-only company has an EU blocker in the live memo', live[euOnly.number].eu.length > 0],
   ['loop company shows a loop in the live memo', live[loopA].loops.length > 0],
   ['GLEIF case shows a declared parent in the live memo', live[gleif.number].declaredParents.some((row) => row.parent_lei === gleif.parentLei)],

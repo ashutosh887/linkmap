@@ -115,8 +115,8 @@ export default function Screen() {
       <Seo route={number ? companyMeta(number, state.kind === 'ready' ? state.memo.company?.name : undefined) : ROUTES.screen} />
       {number ? <a href="#memo" className="sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-2 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background">Skip to the memo</a> : null}
       <header className={number ? 'sr-only' : 'mb-6 max-w-3xl'}>
-        <h1 className="font-heading text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">Screen a company</h1>
-        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+        <h1 className="text-[2rem] leading-[1.05] tracking-[-0.025em] sm:text-[2.75rem]">Screen a company</h1>
+        <p className="mt-3 max-w-[62ch] text-lead text-muted-foreground">
           Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC, UK and EU tests.
         </p>
       </header>

@@ -1,0 +1,10 @@
+what-if transaction against the impact ranking, top 8 parties (designation_impact.tsv)
+1. CSC FINANCIAL SERVICES HOLDINGS LIMITED: ranking 1708, transaction 1708, rollback clean True
+2. Pleasington Golf Club: ranking 1437, transaction 1437, rollback clean True
+3. Mr Andrew Simon Davis: ranking 1265, transaction 1265, rollback clean True
+4. HARKERS ASSOCIATES LIMITED: ranking 1233, transaction 1233, rollback clean True
+5. Mr Douglas John David Perkins: ranking 1100, transaction 1100, rollback clean True
+6. Mrs Mary Lesley Perkins: ranking 1100, transaction 1100, rollback clean True
+7. SPECSAVERS OPTICAL SUPERSTORES LIMITED: ranking 1072, transaction 1072, rollback clean True
+8. SPECSAVERS UK HOLDINGS LIMITED: ranking 1058, transaction 1058, rollback clean True
+agree with a clean rollback: 8 of 8

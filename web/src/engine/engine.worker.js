@@ -8,7 +8,7 @@ const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], ca
 const EU_LISTED_FIELDS = `${LISTED_FIELDS}, country_conflict: r[9]`;
 const ROW_WIDTHS = {
   ukdesignated: 8, eudesignated: 5, legal_entities: 5, eu_listed_person: 10, eu_listed_company: 10, consolidates: 4, owned_person: 10, owned_company: 10,
-  listed_person: 9, listed_company: 9, uk_listed_person: 9, uk_listed_company: 9,
+  listed_person: 10, listed_company: 10, uk_listed_person: 9, uk_listed_company: 9,
 };
 
 const NODE_STATEMENTS = [
@@ -31,8 +31,8 @@ const RELATIONSHIP_STATEMENTS = [
   ['owned_company', relationshipStatement('OWNED', 'Company', 'number', 'Company', 'number', OWNED_FIELDS)],
   ['controls_person', relationshipStatement('CONTROLS', 'Person', 'key', 'Company', 'number', OWN_FIELDS)],
   ['controls_company', relationshipStatement('CONTROLS', 'Company', 'number', 'Company', 'number', OWN_FIELDS)],
-  ['listed_person', relationshipStatement('LISTED_AS', 'Person', 'key', 'Sanctioned', 'sdn_id', LISTED_FIELDS)],
-  ['listed_company', relationshipStatement('LISTED_AS', 'Company', 'number', 'Sanctioned', 'sdn_id', LISTED_FIELDS)],
+  ['listed_person', relationshipStatement('LISTED_AS', 'Person', 'key', 'Sanctioned', 'sdn_id', EU_LISTED_FIELDS)],
+  ['listed_company', relationshipStatement('LISTED_AS', 'Company', 'number', 'Sanctioned', 'sdn_id', EU_LISTED_FIELDS)],
   ['uk_listed_person', relationshipStatement('UK_LISTED_AS', 'Person', 'key', 'UKDesignated', 'id', LISTED_FIELDS)],
   ['uk_listed_company', relationshipStatement('UK_LISTED_AS', 'Company', 'number', 'UKDesignated', 'id', LISTED_FIELDS)],
   ['eu_listed_person', relationshipStatement('EU_LISTED_AS', 'Person', 'key', 'EUDesignated', 'id', EU_LISTED_FIELDS)],

@@ -1,22 +1,73 @@
-verify_all: LinkMap, 2026-12-03T15:31:00Z, python=/tmp/lmvenv/bin/python, relate=Relate v1.5.0, full=0
+verify_all: LinkMap, 2026-12-03T19:19:11Z, python=python3, relate=Relate v1.5.0, full=0
 PASS relate installed (0s)
-PASS store opens read-only (7s)
+PASS store opens read-only (4s)
 PASS store sha256 matches results/store_info.json (0s)
-PASS expected node and edge counts (18s)
-PASS ofac50 counts reproduce results/ofac50_counts.txt (65s)
-PASS cypher_gate: every query and recipe parses, reads only, is bounded (12s)
+PASS expected node and edge counts (10s)
+FAIL ofac50 counts reproduce results/ofac50_counts.txt (37s, exit 1)
+     < company-blockers-only aggregate hi at the 100 cap: 27
+     < company-and-dob-matched-person-blockers companies with aggregate hi>=50 (confirmed or possible): 59
+     < company-and-dob-matched-person-blockers confirmed (lo>=50): 44
+     ---
+     > company-blockers-only aggregate hi at the 100 cap: 29
+     > company-and-dob-matched-person-blockers companies with aggregate hi>=50 (confirmed or possible): 61
+     > company-and-dob-matched-person-blockers confirmed (lo>=50): 46
+     33c33
+     < company-and-dob-matched-person-blockers confirmed and directly listed: 14
+     ---
+     > company-and-dob-matched-person-blockers confirmed and directly listed: 16
+     38c38
+     < company-and-dob-matched-person-blockers aggregate hi at the 100 cap: 44
+     ---
+     > company-and-dob-matched-person-blockers aggregate hi at the 100 cap: 46
+PASS cypher_gate: every query and recipe parses, reads only, is bounded (11s)
 PASS rule fixture: OFAC FAQ 398/399/401, OFSI 4.1 and EU para 63 cases agree in Python and Cypher (2s)
-PASS what_if_check: 8 of 8 agree, clean rollback (62s)
-PASS ownership_rings counts reproduce (7s)
-PASS four_regimes counts reproduce results/four_regime_counts.txt (81s)
-PASS GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain (7s)
-PASS saved Neo4j Browser queries all run read-only (109s)
-PASS independent_walk: 0 disagreements (115s)
+SKIP what_if_check (the relate Python driver is not installed for python3; pip install relate-db, or set PYTHON)
+FAIL ownership_rings counts reproduce (6s, exit 1)
+     2c2
+     < store: ./linkmap.rl sha256 b12be0c7c891f7c95d2e2351b9626e75abe61caa35b961c57c52e7b4e9e64bba, snapshot 2026-12-01
+     ---
+     > store: ./linkmap.rl sha256 00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e, snapshot 2026-12-01
+FAIL four_regimes counts reproduce results/four_regime_counts.txt (55s, exit 1)
+     > [company-and-dob-matched-person-blockers] companies with a verdict under at least one regime: 72
+     > [company-and-dob-matched-person-blockers] OFAC blocked: 46; possible only: 15
+     > [company-and-dob-matched-person-blockers] UK owned or controlled: 14; possible only: 0
+     44c44
+     < [company-and-dob-matched-person-blockers]     1000: 35
+     ---
+     > [company-and-dob-matched-person-blockers]     1000: 36
+     46c46
+     < [company-and-dob-matched-person-blockers]     1100: 9
+     ---
+     > [company-and-dob-matched-person-blockers]     1100: 10
+     49c49
+     < [company-and-dob-matched-person-blockers] all four regimes settled: 0; regimes disagree: 55
+     ---
+     > [company-and-dob-matched-person-blockers] all four regimes settled: 0; regimes disagree: 57
+FAIL GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain (4s, exit 1)
+PASS saved Neo4j Browser queries all run read-only (95s)
+PASS EXPLAIN gate on schema fixtures: every statement plans read-only, negative controls rejected (3s)
+PASS Latvia, Estonia and Slovakia stores open with their company counts (5s)
+PASS independent_walk: 0 disagreements (105s)
 PASS web install (0s)
 PASS web typecheck (tsc -b --noEmit) (1s)
 PASS web link check (0s)
 PASS dev server on port 5311 (1s)
-PASS badge_check (7s)
-PASS interaction_check (77s)
+PASS badge_check (8s)
+FAIL interaction_check (67s, exit 1)
+     PASS 1280: tour starts on the verdict The verdict
+     PASS 1280: tour focuses its Next button
+     PASS 1280: tour advances by keyboard The ownership chain
+     PASS 1280: tour has 5 or 6 steps 6
+     PASS 1280: tour closes on Escape
+     PASS 1280: tour dismissal remembered
+     PASS 1280: tour ends on the console Run the Cypher yourself
+     PASS 1280: tour Done closes
+     PASS 1280: /portfolio returns 200 200
+     PASS 1280: /portfolio renders a heading
+     PASS 1280: /portfolio has no console errors
+     PASS 1280: /what-if returns 200 200
+     PASS 1280: /what-if renders a heading
+     PASS 1280: /what-if has no console errors
+     PASS 1280: no page errors
 SKIP full-only steps (run with --full)
-passed 19, failed 0, skipped 1
+passed 15, failed 5, skipped 2

@@ -76,10 +76,10 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
   };
 
   return (
-    <section aria-label="Search" data-compact={compact} className={compact ? 'rounded-lg bg-card p-3 border border-border' : 'rounded-lg bg-card p-4 border border-border sm:p-6'}>
+    <section aria-label="Search" data-compact={compact} className={compact ? 'border-b border-border pb-3' : 'border-t border-foreground pt-5'}>
       <div className={action ? 'flex items-start gap-2' : undefined}>
       <form onSubmit={submit} role="search" autoComplete="off" className={action ? 'min-w-0 flex-1' : undefined}>
-        <label htmlFor="query" className={compact ? 'sr-only' : 'mb-1 block font-heading text-lg font-semibold'}>Company number or name</label>
+        <label htmlFor="query" className={compact ? 'sr-only' : 'mb-1 block text-lg font-bold'}>Company number or name</label>
         <p id="query-hint" className={compact ? 'sr-only' : 'mb-3 text-sm text-muted-foreground'}>A number such as 01544410 or SC123456, or the first words of the name.</p>
         <Command shouldFilter={false} className="overflow-visible rounded-none! bg-transparent p-0" loop>
           <InputGroup className="h-11 bg-background">

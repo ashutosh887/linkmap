@@ -15,8 +15,8 @@ WORK = ROOT / "data" / "work" / "contracts"
 RESULTS = ROOT / "results"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 IMPORT = ROOT / "scripts" / "contracts_import.cypher"
-MEMO = ROOT / "scripts" / "contracts" / "contracts_for_company.cypher"
-DOWNSTREAM = ROOT / "scripts" / "contracts" / "contracts_awards_downstream.cypher"
+MEMO = ROOT / "queries" / "contracts_for_company.cypher"
+DOWNSTREAM = ROOT / "queries" / "contracts_awards_downstream.cypher"
 BATCH = 5000
 COUNT = ("MATCH (a:Award) WITH count(a) AS awards OPTIONAL MATCH (b:Buyer) WITH awards, count(b) AS buyers "
          "OPTIONAL MATCH ()-[x:AWARDED]->() WITH awards, buyers, count(x) AS awarded "

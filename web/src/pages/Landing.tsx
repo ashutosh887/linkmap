@@ -1,27 +1,19 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRightIcon, ArrowUpRightIcon, SearchIcon } from 'lucide-react';
-import { TourLink } from '@/tour/TourLauncher';
+import { SearchIcon } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { Coverage } from '@/components/Coverage';
 import { HeroDossier } from '@/components/HeroDossier';
-import { FilterPill } from '@/components/Pill';
-import { Eyebrow } from '@/components/Section';
-import { repoFile } from '@/components/SourceLine';
-import { TryItTabs } from '@/components/TryItTabs';
-import { buttonVariants } from '@/components/ui/button';
+import { CONTAINER, H2 } from '@/components/Section';
+import { Cite } from '@/components/SourceLine';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
-import { examples, faq, hero, site } from '@/content';
-import { caseFilters, measuredStrip, steps, surfaces, trustRow } from '@/content/landing';
+import { hero, site } from '@/content';
+import { heroExamples } from '@/content/examples';
+import { comparisons, surfaces } from '@/content/landing';
 import { formatInteger, schemaCountsMeasured, store } from '@/content/measured';
 import { ROUTES } from '@/lib/routes';
-import { useReveal } from '@/lib/reveal';
+import { TOUR_PATH } from '@/tour/steps';
 import { cn } from '@/lib/utils';
-
-const WRAP = 'mx-auto max-w-6xl px-4 sm:px-6';
-const SECTION = `${WRAP} py-14 sm:py-20`;
-const H2 = 'font-heading text-3xl font-semibold tracking-[-0.025em] sm:text-4xl';
-const LANDING_FAQ = ['What is LinkMap?', 'Is this legal advice?', 'How is this different from searching a sanctions list?', 'Why do the US and UK tests give different answers?', 'Does the browser send company names to a server?', 'How are people matched to sanctions lists?'];
 
 function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size?: 'lg' | 'md' }) {
   const navigate = useNavigate();
@@ -34,13 +26,13 @@ function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size
   return (
     <form onSubmit={submit} role="search" aria-label={label}>
       <label htmlFor={id} className="sr-only">{hero.searchLabel}</label>
-      <InputGroup className={cn('shadow-soft rounded-lg bg-card', size === 'lg' ? 'h-14' : 'h-12')}>
+      <InputGroup className={cn('rounded-md border-foreground bg-card', size === 'lg' ? 'h-14' : 'h-12')}>
         <InputGroupAddon>
-          <SearchIcon aria-hidden="true" />
+          <SearchIcon aria-hidden="true" className="text-foreground" />
         </InputGroupAddon>
-        <InputGroupInput id={id} value={text} onChange={(event) => setText(event.target.value)} placeholder="Company name or number, e.g. 02873779" autoComplete="off" className="md:text-base" />
+        <InputGroupInput id={id} value={text} onChange={(event) => setText(event.target.value)} placeholder="Company name or number" autoComplete="off" className="text-base md:text-base" />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton type="submit" variant="default" size="sm" className="h-11 rounded-md px-5">Screen</InputGroupButton>
+          <InputGroupButton type="submit" variant="default" size="sm" className="h-11 rounded-[3px] px-3 text-sm font-semibold sm:px-4"><span className="sm:hidden">Screen</span><span className="max-sm:hidden">Screen a company</span></InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </form>
@@ -49,37 +41,33 @@ function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="border-b border-border">
-      <div className={`${WRAP} grid items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:pt-20 lg:pb-24`}>
+    <section aria-labelledby="hero-title">
+      <div className={cn(CONTAINER, 'grid items-start gap-10 pt-8 pb-10 sm:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pt-12 lg:pb-12')}>
         <div>
-          <a href="https://relate.devpost.com" className="enter inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground">
-            An entry to the Relate by Neo4j Hackathon
-          </a>
-          <h1 id="hero-title" className="enter display mt-5 max-w-[16ch] text-[2.5rem] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]" style={{ animationDelay: '60ms' }}>
+          <h1 id="hero-title" className="display max-w-[17ch] text-[2.375rem] sm:text-5xl lg:text-[3.375rem]">
             {hero.title}
           </h1>
-          <p className="enter prose-measure mt-6 text-base text-muted-foreground sm:text-lg" style={{ animationDelay: '120ms' }}>
-            {hero.lede}
-          </p>
-          <div className="enter mt-8 max-w-xl" style={{ animationDelay: '180ms' }}>
+          <p className="mt-5 max-w-[56ch] text-lead text-muted-foreground">{hero.lede}</p>
+          <div className="mt-7 max-w-xl">
             <SearchBox id="hero-query" label="Screen a company" />
-            <p className="mt-4 text-sm text-muted-foreground">{hero.examplesLead}</p>
-            <ul className="mt-1 flex flex-wrap gap-x-2">
-              {examples.slice(0, 3).map((example) => (
-                <li key={example.number}>
-                  <Link to={`/screen/${example.number}`} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1 text-sm font-medium underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-primary">
-                    {example.chip}
+            <h2 className="mt-8 text-sm font-semibold">{hero.examplesLead}</h2>
+            <ul className="mt-2 border-t border-foreground">
+              {heroExamples.map((example) => (
+                <li key={example.number} className="border-b border-border">
+                  <Link to={`/screen/${example.number}`} className="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-3 hover:bg-subtle">
+                    <span className="font-semibold group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{example.name}</span>
+                    <span className="num text-sm text-muted-foreground">{example.number}</span>
+                    <span className="col-span-2 text-sm text-muted-foreground">{example.outcome}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="enter mt-4 flex flex-wrap items-center gap-3" style={{ animationDelay: "240ms" }}>
-            <TourLink className="h-11 rounded-md" />
-            <Link to="/how-it-works" className="group inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium">
-              How it works
-              <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            <p className="mt-3">
+              <Link to={TOUR_PATH} data-testid="tour-start" className="link inline-flex min-h-11 items-center font-semibold">Take the tour of a real memo</Link>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              An entry to the <a href="https://relate.devpost.com" className="link text-muted-foreground">Relate by Neo4j Hackathon</a>. Register snapshot of <span className="num">{store.snapshot}</span>.
+            </p>
           </div>
         </div>
         <HeroDossier />
@@ -88,206 +76,88 @@ function Hero() {
   );
 }
 
-function TrustRow() {
+function Misses() {
   return (
-    <section aria-labelledby="sources-title" className="border-b border-border bg-card">
-      <div className={`${WRAP} flex flex-col gap-3 py-6 lg:flex-row lg:items-center lg:gap-10`}>
-        <h2 id="sources-title" className="shrink-0 text-sm text-muted-foreground">Built from open data</h2>
-        <ul className="flex flex-wrap gap-x-6">
-          {trustRow.map((item) => (
-            <li key={item.name}>
-              <a href={item.url} title={item.detail} className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">{item.name}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function CoverageBand() {
-  return (
-    <div className={`${WRAP} pt-14 sm:pt-20`}>
-      <Coverage className="reveal bg-card" />
-    </div>
-  );
-}
-
-function Numbers() {
-  return (
-    <section aria-labelledby="numbers-title" className={SECTION}>
-      <div className="reveal flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Eyebrow>Measured on the register snapshot of {store.snapshot}</Eyebrow>
-          <h2 id="numbers-title" className={`${H2} max-w-[22ch]`}>What a list lookup and a register page miss</h2>
+    <section id="misses" aria-labelledby="misses-title" className="border-t border-foreground">
+      <div className={cn(CONTAINER, 'py-10 sm:py-12')}>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+          <h2 id="misses-title" className={H2}>What a list lookup misses</h2>
+          <Link to="/results" className="link inline-flex min-h-11 items-center text-sm">Every result with its script</Link>
         </div>
-        <Link to="/results" className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
-          Each result with its script
-          <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+        <table className="mt-6 w-full border-collapse text-left max-md:border-t max-md:border-foreground">
+          <caption className="sr-only">A sanctions list lookup compared with LinkMap, each row measured by a script in the repository</caption>
+          <thead className="max-md:sr-only">
+            <tr className="border-b border-foreground text-sm">
+              <th scope="col" className="py-2 pr-6 font-semibold">Measured</th>
+              <th scope="col" className="w-[22%] py-2 pr-6 font-semibold">List lookup</th>
+              <th scope="col" className="w-[28%] py-2 pr-6 font-semibold">LinkMap</th>
+              <th scope="col" className="w-[15rem] py-2 font-semibold max-lg:sr-only">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisons.map((row) => (
+              <tr key={row.id} data-testid={`miss-${row.id}`} className="grid grid-cols-2 gap-x-4 gap-y-1 border-b border-border py-4 md:table-row md:py-0">
+                <th scope="row" className="col-span-2 pr-6 align-top text-base font-normal md:py-3">{row.question}</th>
+                <td className="num pr-6 align-top md:py-3">
+                  <span className="block text-xs text-muted-foreground md:hidden">List lookup</span>
+                  <span className="text-muted-foreground">{row.lookup}</span>
+                </td>
+                <td className="num pr-6 align-top md:py-3">
+                  <span className="block text-xs text-muted-foreground md:hidden">LinkMap</span>
+                  <span className={cn('font-bold', row.linkmapTone === 'incomplete' ? 'text-caution' : 'text-foreground')}>{row.linkmap}</span>
+                </td>
+                <td className="col-span-2 align-top md:py-3 lg:border-l lg:border-border lg:pl-4">
+                  <Cite file={row.file} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <dl className="mt-10 grid overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4" style={{ gap: '1px' }}>
-        {measuredStrip.map((item, index) => (
-          <div key={item.file} className="reveal flex flex-col bg-card p-6" style={{ transitionDelay: `${index * 80}ms` }}>
-            <dt className="order-2 mt-3 text-sm text-muted-foreground">{item.label}</dt>
-            <dd className="num order-1 font-heading text-4xl font-semibold tracking-[-0.03em]">{item.value}</dd>
-            <dd className="order-3 mt-auto pt-4">
-              <a href={repoFile(item.file)} title={`Source: ${item.file}`} className="path inline-flex min-h-11 items-center text-muted-foreground">{item.file}</a>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
-function Steps() {
-  return (
-    <section aria-labelledby="how-title" className="border-y border-border bg-card">
-      <div className={SECTION}>
-        <div className="reveal">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 id="how-title" className={`${H2} max-w-[24ch]`}>From the register to a verdict in Cypher</h2>
-        </div>
-        <ol className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
-          {steps.map((step, index) => (
-            <li key={step.title} className="reveal min-w-0 border-t border-foreground/80 pt-5" style={{ transitionDelay: `${index * 100}ms` }}>
-              <p className="num font-mono text-sm text-muted-foreground">Step {index + 1}</p>
-              <h3 className="mt-2 font-heading text-xl font-semibold">{step.title}</h3>
-              <p className="mt-3 text-muted-foreground">{step.body}</p>
-              <code className="mt-5 block rounded-lg border border-border bg-muted px-3 py-2.5 font-mono text-xs break-words whitespace-pre-wrap">{step.code}</code>
-            </li>
-          ))}
-        </ol>
-        <p className="reveal mt-10">
-          <Link to="/how-it-works" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'rounded-lg')}>Read the full method</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Cases() {
-  const [filter, setFilter] = useState<string>('all');
-  const active = caseFilters.find((item) => item.id === filter);
-  const shown = examples.filter((example) => !active || !('numbers' in active) || (active.numbers as readonly string[]).includes(example.number));
-  return (
-    <section aria-labelledby="cases-title" className={SECTION}>
-      <div className="reveal flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <Eyebrow>Real UK companies</Eyebrow>
-          <h2 id="cases-title" className={H2}>Open a memo for a real company</h2>
-          <Link to="/cases" className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
-            Read six cases, each with its memo
-            <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-        <div role="group" aria-label="Filter the companies" className="flex flex-wrap gap-2">
-          {caseFilters.map((item) => (
-            <FilterPill key={item.id} active={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}</FilterPill>
-          ))}
-        </div>
-      </div>
-      <ul className="mt-10 grid gap-4 md:grid-cols-2">
-        {shown.map((example) => (
-          <li key={example.number}>
-            <Link to={`/screen/${example.number}`} className="group flex h-full flex-col rounded-lg border border-border bg-card p-6 transition-[border-color,box-shadow] hover:border-foreground/30">
-              <span className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-sm font-medium text-muted-foreground">{example.chip}</span>
-                <span className="num font-mono text-sm text-muted-foreground">{example.number}</span>
-              </span>
-              <span className="mt-4 font-heading text-xl font-semibold">{example.name}</span>
-              <span className="mt-2 text-muted-foreground">{example.story}</span>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium">
-                Open the memo
-                <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
 
 function Surfaces() {
   return (
-    <section aria-labelledby="relate-title" className="border-y border-border bg-card">
-      <div className={SECTION}>
-        <div className="reveal grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <div>
-            <Eyebrow>Relate and Neo4j</Eyebrow>
-            <h2 id="relate-title" className={H2}>One store, read by the CLI, the browser, MCP and Bolt</h2>
+    <section id="every-way-in" aria-labelledby="surfaces-title" className="border-t border-foreground">
+      <div className={cn(CONTAINER, 'py-10 sm:py-12')}>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+          <div className="max-w-[68ch]">
+            <h2 id="surfaces-title" className={H2}>One Relate file, every way in</h2>
+            <p className="mt-3 text-muted-foreground">The store is linkmap.rl, one {store.snapshot} snapshot committed to the repository. Each surface below reads that same file.</p>
           </div>
-          <p className="text-muted-foreground lg:pb-1">The store is one Relate file, linkmap.rl, committed to the repository. The page, the CLI, Neo4j Browser, the Neo4j driver and an MCP client read that file. Each card links the output file behind its claim.</p>
+          <Link to="/how-it-works#open-in" className="link inline-flex min-h-11 items-center text-sm">Open the store in Neo4j or your agent</Link>
         </div>
-        <ul className="mt-12 divide-y divide-border border-y border-border">
+        <ul className="mt-6 border-t border-foreground">
           {surfaces.map((surface) => (
-            <li key={surface.title} className="reveal grid min-w-0 gap-x-8 gap-y-3 py-6 lg:grid-cols-[1fr_1.1fr_0.8fr]">
+            <li key={surface.title} className="grid gap-x-8 gap-y-2 border-b border-border py-3 lg:grid-cols-[17rem_minmax(0,1fr)_15rem]">
               <div>
-                <h3 className="font-heading text-lg font-semibold">{surface.title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{surface.body}</p>
+                <h3 className="text-base font-bold">{surface.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{surface.body}</p>
               </div>
-              <code className="block self-start rounded-md border border-border bg-muted px-3 py-2.5 font-mono text-xs break-words whitespace-pre-wrap">{surface.command}</code>
-              <div className="flex flex-col items-start gap-1 lg:items-end lg:text-right">
-                <p className="text-sm text-muted-foreground">{surface.proof}</p>
-                <a href={repoFile(surface.source)} title={`Source: ${surface.source}`} className="path inline-flex min-h-11 items-center text-muted-foreground">{surface.source}</a>
+              <code className="block self-start rounded-md bg-subtle px-3 py-2 text-[0.8125rem] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">{surface.command}</code>
+              <div className="text-sm lg:border-l lg:border-border lg:pl-4">
+                <p className="num font-medium">{surface.proof}</p>
+                <Cite file={surface.source} />
               </div>
             </li>
           ))}
         </ul>
-        <p className="reveal mt-8">
-          <Link to="/how-it-works#open-in" className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
-            Open the store in Neo4j or your agent
-            <ArrowRightIcon aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </p>
       </div>
     </section>
   );
 }
 
-function TryIt() {
+function CoverageSection() {
   return (
-    <section aria-labelledby="try-title" className={SECTION}>
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="reveal">
-          <Eyebrow>Try it</Eyebrow>
-          <h2 id="try-title" className={H2}>In the browser, the terminal or your agent</h2>
-          <p className="mt-4 text-muted-foreground">The browser needs nothing installed. The terminal and the agent read the committed store, so a memo there is the same one the page shows.</p>
+    <section id="coverage" aria-labelledby="coverage-title" className="border-t border-foreground">
+      <div className={cn(CONTAINER, 'py-10 sm:py-12')}>
+        <div className="max-w-[68ch]">
+          <h2 id="coverage-title" className={H2}>Registers it reads</h2>
+          <p className="mt-3 text-muted-foreground">Each register is its own Relate store with the same OFAC, UK and EU statements.</p>
         </div>
-        <div className="reveal min-w-0 rounded-lg border border-border bg-card p-5 sm:p-6">
-          <TryItTabs />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Questions() {
-  const items = LANDING_FAQ.map((question) => faq.find((item) => item.question === question)).filter((item) => item !== undefined);
-  return (
-    <section aria-labelledby="faq-title" className="border-t border-border bg-card">
-      <div className={`${SECTION} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
-        <div className="reveal">
-          <Eyebrow>Questions</Eyebrow>
-          <h2 id="faq-title" className={H2}>Questions a compliance analyst asks</h2>
-          <p className="mt-4 text-muted-foreground">
-            More answers are on the how-it-works page, and every number is on the results page.
-          </p>
-          <p className="mt-4 flex flex-wrap gap-x-6">
-            <Link to="/how-it-works#faq" className="link inline-flex min-h-11 items-center">All questions</Link>
-            <Link to="/results" className="link inline-flex min-h-11 items-center">All results</Link>
-          </p>
-        </div>
-        <dl className="divide-y divide-border border-y border-border">
-          {items.map((item) => (
-            <div key={item.question} className="reveal py-6">
-              <dt className="font-heading text-lg font-semibold">{item.question}</dt>
-              <dd className="mt-2 text-muted-foreground">{item.answer}</dd>
-            </div>
-          ))}
-        </dl>
+        <Coverage className="mt-6" />
       </div>
     </section>
   );
@@ -295,21 +165,15 @@ function Questions() {
 
 function Closing() {
   return (
-    <section aria-labelledby="closing-title" className={`${WRAP} py-16 sm:py-24`}>
-      <div className="reveal grid gap-8 rounded-lg border border-border bg-card p-6 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
+    <section aria-labelledby="closing-title" className="border-t border-foreground bg-subtle">
+      <div className={cn(CONTAINER, 'grid gap-6 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14')}>
         <div>
-          <h2 id="closing-title" className={`${H2} max-w-[16ch]`}>Screen a UK company</h2>
-          <p className="mt-4 max-w-md text-muted-foreground">Any of {formatInteger(schemaCountsMeasured.nodes.Company ?? 0)} UK companies. Nothing to install, and no company name leaves your browser.</p>
-          <p className="mt-6">
-            <a href={site.repoUrl} className="group inline-flex min-h-11 items-center gap-1 text-sm font-medium">
-              Read the source on GitHub
-              <ArrowUpRightIcon aria-hidden="true" className="size-4" />
-            </a>
-          </p>
+          <h2 id="closing-title" className={H2}>Screen a UK company</h2>
+          <p className="mt-3 max-w-md text-muted-foreground">Any of <span className="num">{formatInteger(schemaCountsMeasured.nodes.Company ?? 0)}</span> UK companies. Nothing to install, and no company name leaves your browser.</p>
         </div>
         <div>
           <SearchBox id="closing-query" label="Screen another company" size="md" />
-          <p className="mt-4 text-sm text-muted-foreground">{site.disclaimer}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer} <a href={site.repoUrl} className="link text-muted-foreground">Read the source on GitHub</a>.</p>
         </div>
       </div>
     </section>
@@ -317,19 +181,13 @@ function Closing() {
 }
 
 export default function Landing() {
-  useReveal('landing');
   return (
     <>
       <Seo route={ROUTES.home} />
       <Hero />
-      <TrustRow />
-      <CoverageBand />
-      <Numbers />
-      <Steps />
-      <Cases />
+      <Misses />
       <Surfaces />
-      <TryIt />
-      <Questions />
+      <CoverageSection />
       <Closing />
     </>
   );

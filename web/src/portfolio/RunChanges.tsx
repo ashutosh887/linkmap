@@ -14,7 +14,7 @@ const toneOf = (status: string): StampTone => (status.startsWith('blocked') ? 'b
 
 const CompanyCell = ({ number, name }: { number: string; name: string | null }) => (
   <TableCell className="min-w-28 whitespace-normal">
-    <Link to={`/screen/${number}`} className="inline-flex min-h-11 items-center font-mono text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{number}</Link>
+    <Link to={`/screen/${number}`} className="num inline-flex min-h-11 items-center text-foreground underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{number}</Link>
     <span className="block text-muted-foreground">{name ?? 'Name not in the snapshot'}</span>
   </TableCell>
 );
@@ -30,7 +30,7 @@ const Section = ({ testId, title, count, children }: { testId: string; title: st
 );
 
 const StatusTable = ({ changes }: { changes: StatusChange[] }) => (
-  <div className="rounded-lg border">
+  <div>
     <Table>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
@@ -53,7 +53,7 @@ const StatusTable = ({ changes }: { changes: StatusChange[] }) => (
 );
 
 const OwnerTable = ({ changes }: { changes: OwnerChange[] }) => (
-  <div className="rounded-lg border">
+  <div>
     <Table>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
@@ -83,7 +83,7 @@ export function RunChanges({ outcome }: { outcome: MemoryOutcome }) {
   const { diff, saved } = outcome;
   const date = diff ? diff.previousAt.slice(0, 10) : null;
   return (
-    <Card id="portfolio-changes" data-testid="run-changes" aria-labelledby="portfolio-changes-title">
+    <Card variant="ruled" id="portfolio-changes" data-testid="run-changes" aria-labelledby="portfolio-changes-title">
       <CardHeader>
         <CardTitle><h2 id="portfolio-changes-title" className="text-xl">Changes since the last run</h2></CardTitle>
         <CardDescription>

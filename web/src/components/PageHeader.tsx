@@ -1,22 +1,22 @@
 import type { ReactNode } from 'react';
-import { CONTAINER, Eyebrow } from '@/components/Section';
+import { CONTAINER } from '@/components/Section';
 import { cn } from '@/lib/utils';
 
 interface PageHeaderProps {
   title: string;
-  eyebrow?: ReactNode;
+  crumb?: ReactNode;
   actions?: ReactNode;
   children?: ReactNode;
 }
 
-export function PageHeader({ title, eyebrow, actions, children }: PageHeaderProps) {
+export function PageHeader({ title, crumb, actions, children }: PageHeaderProps) {
   return (
-    <header className="border-b border-border">
-      <div className={cn(CONTAINER, 'pt-12 pb-10 sm:pt-20 sm:pb-14')}>
-        {eyebrow ? <Eyebrow className="enter">{eyebrow}</Eyebrow> : null}
-        <h1 className="enter max-w-[22ch] text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">{title}</h1>
-        {children ? <div className="enter mt-5 max-w-[64ch] text-lead text-muted-foreground" style={{ animationDelay: '60ms' }}>{children}</div> : null}
-        {actions ? <div className="enter mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: '120ms' }}>{actions}</div> : null}
+    <header className="border-b border-foreground">
+      <div className={cn(CONTAINER, 'pt-10 pb-8 sm:pt-14 sm:pb-10')}>
+        {crumb ? <div className="mb-2 text-sm text-muted-foreground">{crumb}</div> : null}
+        <h1 className="max-w-[24ch] text-[2rem] leading-[1.05] tracking-[-0.025em] sm:text-[2.75rem]">{title}</h1>
+        {children ? <div className="mt-4 max-w-[68ch] text-lead text-muted-foreground">{children}</div> : null}
+        {actions ? <div className="mt-6 flex flex-wrap items-center gap-3">{actions}</div> : null}
       </div>
     </header>
   );

@@ -37,7 +37,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
               <span className="block font-sans text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>
             </h4>
             {party.owners.length ? (
-              <ul className="holders mt-3 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+              <ul className="holders mt-3 divide-y divide-border border-y border-border">
                 <li aria-hidden="true" className="hidden grid-cols-[minmax(0,1fr)_12rem_minmax(0,1fr)] gap-x-6 bg-subtle px-4 py-2 text-sm text-muted-foreground sm:grid">
                   <span>Holder</span>
                   <span>Stake</span>
@@ -73,7 +73,7 @@ export function FlagsSection({ memo }: { memo: Memo }) {
   if (!memo.flags.length) return null;
   return (
     <MemoSection id="flags" title="Register flags" lede="Current PSC statements, super-secure records and exemptions on the register for this company.">
-      <ul data-testid="flags" className="flags divide-y divide-border overflow-hidden rounded-lg border border-border">
+      <ul data-testid="flags" className="flags divide-y divide-border border-y border-border">
         {memo.flags.map((flag) => (
           <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="bg-card px-4 py-3 text-sm">
             {flagLine(flag)}
@@ -88,7 +88,7 @@ export function ControlsSection({ memo }: { memo: Memo }) {
   if (!memo.controls.length) return null;
   return (
     <MemoSection id="control" title="Control without ownership">
-      <ul data-testid="controls" className="controls divide-y divide-border overflow-hidden rounded-lg text-sm border border-border">
+      <ul data-testid="controls" className="controls divide-y divide-border border-y border-border text-sm">
         {memo.controls.map((control) => {
           const flags: string[] = [];
           if (control.appoints) flags.push('appoints directors');
@@ -115,7 +115,7 @@ export function DeclaredParentsSection({ memo }: { memo: Memo }) {
       title="Declared parents"
       lede="The parents this company's LEI record names in GLEIF (accounting consolidation, CC0). A control path, not a share: no sanctions test uses it."
     >
-      <ul data-testid="declared-parents" className="divide-y divide-border overflow-hidden rounded-lg text-sm border border-border">
+      <ul data-testid="declared-parents" className="divide-y divide-border border-y border-border text-sm">
         {memo.declaredParents.map((parent) => {
           const absent = parent.in_psc_chain === 'absent';
           return (
@@ -130,7 +130,7 @@ export function DeclaredParentsSection({ memo }: { memo: Memo }) {
                   {formatCompanyName(parent.parent_name ?? parent.parent_lei)}
                 </p>
                 <p className="text-muted-foreground">
-                  <a href={`${GLEIF_RECORD}${encodeURIComponent(parent.parent_lei)}`} className="link num font-mono text-[0.82rem]">LEI {parent.parent_lei}</a>
+                  <a href={`${GLEIF_RECORD}${encodeURIComponent(parent.parent_lei)}`} className="link num text-sm">LEI {parent.parent_lei}</a>
                   {parent.country ? `, ${parent.country}` : ''}
                   {parent.registration_authority ? `, ${parent.registration_authority} ${parent.registration_id ?? ''}` : ''}
                 </p>
@@ -158,7 +158,7 @@ export function NothingFoundSection({ memo }: { memo: Memo }) {
     <section id="checked" aria-labelledby="checked-title" className="scroll-mt-36 lg:scroll-mt-24">
       <Separator className="mb-10" />
       <h3 id="checked-title" className="font-heading text-2xl font-semibold tracking-tight">Checked, nothing found</h3>
-      <Card className="mt-6 gap-0 py-0 shadow-none">
+      <Card variant="ruled" className="mt-6 gap-0 py-0">
         <ul className="divide-y divide-border">
           {rows.map((row) => (
             <li key={row.id} id={row.id} className="flex scroll-mt-36 items-start gap-3 px-4 py-3 lg:scroll-mt-24">

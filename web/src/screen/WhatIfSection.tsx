@@ -104,7 +104,7 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
       <div aria-live="polite">
         {result ? (
           <div data-testid="what-if-result" className="mt-4 space-y-3">
-            <dl className="grid gap-px overflow-hidden rounded-lg bg-border text-sm border border-border sm:grid-cols-2">
+            <dl className="grid gap-px overflow-hidden border-y border-border bg-border text-sm sm:grid-cols-2">
               <div className="bg-card p-4">
                 <dt className="text-muted-foreground">Now</dt>
                 <dd className="mt-2 flex flex-wrap items-center gap-2"><Stamp tone={result.before.tone}><span data-testid="what-if-before">{result.before.word}</span></Stamp><span className="num text-muted-foreground">{result.before.band}</span></dd>

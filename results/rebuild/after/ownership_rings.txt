@@ -1,0 +1,63 @@
+ownership loops to review: companies that own each other through OWNS edges
+store: ./linkmap.rl sha256 00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e, snapshot 2026-12-01
+script: scripts/ownership_rings.py, statement: queries/ownership_rings.cypher, read-only
+
+pairs (A owns B and B owns A): 362
+pairs with a lower bound of 50% or more both ways: 272
+three-company loops (A owns B, B owns C, C owns A): 27
+three-company loops with a lower bound of 50% or more on every link: 14
+loops in all: 389, on 759 distinct companies
+loops with a member on a sanctions list (strong listing: registration number, or a unique non-alias name match): 0
+loops with a member that has only a weak listing lead (alias or ambiguous name match): 1
+loops with a member that carries a current register flag: 8
+loops that touch a listed party or a register-flag company: 8
+loops with a trustee, nominee, custodian or EOT company among the members (by name): 249
+
+definitions
+  a loop is listed once, from its lowest company number; a 3-loop and its reverse are two loops
+  several OWNS edges between the same two companies are collapsed to the highest band
+  circular stake: the product of the stakes round the loop, for the lower bounds and for the upper bounds; two links of 75-100% give 56.25-100%
+  register flag: any current PSC statement, super-secure record or exemption on the company (HAS_FLAG)
+  these are loops to review. Many are legitimate group structures (employee trusts, nominee and trustee companies) or register errors
+
+top 10 by weakest link, then circular stake
+  1. 00238937 00481406  JOHN LEWIS PARTNERSHIP PLC | JOHN LEWIS PARTNERSHIP TRUST LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  2. 00314850 03697011  A. ANDREWS & SONS (MARBLES & TILES) LIMITED | A. ANDREWS TRUSTEE LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  3. 00368338 16380096  CADOGAN SETTLED ESTATES SHAREHOLDING COMPANY LIMITED | CYFRWY LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  4. 00368338 16380097  CADOGAN SETTLED ESTATES SHAREHOLDING COMPANY LIMITED | TRYCHRUG LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  5. 00436741 15198673  WECORI LIMITED | WECORI (TRUSTEE) EOT LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  6. 00450367 11519432  Mander Organs Limited | Mander Organs Eot Limited
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  7. 00491384 00955198  J.T. JEWELL LIMITED | J.JEWELL LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  8. 00641359 01687581  POSSFUND NOMINEES LIMITED | POSSFUND CUSTODIAN TRUSTEE LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+  9. 00681667 14622182  IMPERIAL HOTEL(GT.YARMOUTH)LIMITED | IMPERIAL HOTEL (GT. YARMOUTH) EOT TRUSTEE COMPANY LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+ 10. 00818919 00912862  A.C. EGERTON (HOLDINGS) LIMITED | CHANNELL LIMITED
+     links 75-100% > 75-100%; weakest lower bound 75%; circular stake 56.25-100%
+
+loops that touch a listed party, a weak listing lead or a register-flag company
+354. 02922163 02922198  Vp No. 1 | Vp No. 2
+     links 25-50% > 25-50%; weakest lower bound 25%; circular stake 6.25-25%; register flag on 02922163;02922198
+355. 02922198 09150271  Vp No. 2 | Vp No. 3
+     links 25-50% > 25-50%; weakest lower bound 25%; circular stake 6.25-25%; register flag on 02922198;09150271
+356. 04552586 04552588  Tuesday One | Tuesday Two
+     links 25-50% > 25-50%; weakest lower bound 25%; circular stake 6.25-25%; register flag on 04552586;04552588
+357. 04552586 04552628  Tuesday One | Tuesday Three
+     links 25-50% > 25-50%; weakest lower bound 25%; circular stake 6.25-25%; register flag on 04552586;04552628
+358. 04552588 04552628  Tuesday Two | Tuesday Three
+     links 25-50% > 25-50%; weakest lower bound 25%; circular stake 6.25-25%; register flag on 04552588;04552628
+361. 01123042 01123346  3m Uk Nominee Limited | 3m Limited
+     links 25-50% > 25-50%; weakest lower bound 25%; circular stake 6.25-25%; listing lead on 01123346
+383. 02922163 02922198 09150271  Vp No. 1 | Vp No. 2 | Vp No. 3
+     links 25-50% > 25-50% > 25-50%; weakest lower bound 25%; circular stake 1.5625-12.5%; register flag on 02922163;02922198;09150271
+384. 04552586 04552588 04552628  Tuesday One | Tuesday Two | Tuesday Three
+     links 25-50% > 25-50% > 25-50%; weakest lower bound 25%; circular stake 1.5625-12.5%; register flag on 04552586;04552588;04552628
+385. 04552586 04552628 04552588  Tuesday One | Tuesday Three | Tuesday Two
+     links 25-50% > 25-50% > 25-50%; weakest lower bound 25%; circular stake 1.5625-12.5%; register flag on 04552586;04552628;04552588

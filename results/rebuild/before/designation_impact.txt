@@ -1,0 +1,30 @@
+parties that own a company with a share band: 640983
+parties whose designation alone would reach 50% (upper bound) in at least one company: 640953
+parties that would put 2 or more companies at a confirmed 50% or more: 216717
+parties that would put 10 or more companies at a confirmed 50% or more: 19509
+convention (OFAC FAQ 401): the party alone is designated; a company it owns 50% or more of, directly or through companies so blocked, is blocked and its stakes count in full; lo from share-band lower bounds, hi from upper bounds; companies within 6 OWNS hops; counts exclude the party itself and ignore other listed parties (the what-if transaction adds those)
+1. Company CSC FINANCIAL SERVICES HOLDINGS LIMITED 10763268 (node 145288): 1708 confirmed, 1728 possible, 1728 reached
+2. Company Pleasington Golf Club N/A (node 2009): 1437 confirmed, 1739 possible, 1739 reached
+3. Person Mr Andrew Simon Davis  (node 1017856): 1265 confirmed, 1269 possible, 1269 reached
+4. Company HARKERS ASSOCIATES LIMITED 07343707 (node 330961): 1233 confirmed, 1233 possible, 1233 reached
+5. Person Mr Douglas John David Perkins  (node 1050831): 1100 confirmed, 1860 possible, 1860 reached
+6. Person Mrs Mary Lesley Perkins  (node 1050832): 1100 confirmed, 1860 possible, 1860 reached
+7. Company SPECSAVERS OPTICAL SUPERSTORES LIMITED 01721624 (node 93775): 1072 confirmed, 1831 possible, 1831 reached
+8. Company SPECSAVERS UK HOLDINGS LIMITED 10837649 (node 20991): 1058 confirmed, 1817 possible, 1817 reached
+9. Company CSC ITG HOLDINGS LIMITED 06263011 (node 156022): 855 confirmed, 858 possible, 858 reached
+10. Company CSC CAPITAL MARKETS UK LIMITED 10780001 (node 500217): 837 confirmed, 850 possible, 850 reached
+11. Company CSC CAPITAL MARKETS HOLDING COMPANY LIMITED 10779544 (node 500181): 836 confirmed, 849 possible, 849 reached
+12. Company CSC CORPORATE SERVICES (UK) LIMITED 10831084 (node 305138): 830 confirmed, 843 possible, 843 reached
+13. Company CSC MANAGEMENT SERVICES (UK) LIMITED 03853947 (node 90320): 829 confirmed, 832 possible, 832 reached
+14. Company CSC CORPORATE SERVICES (LONDON) LIMITED 03920255 (node 153848): 817 confirmed, 819 possible, 819 reached
+15. Company FRASERS GROUP PLC 06035106 (node 38384): 666 confirmed, 775 possible, 775 reached
+16. Person Radovan Koljevic  (node 1096216): 651 confirmed, 661 possible, 661 reached
+17. Company Fd Secretarial Ltd 09361466 (node 468577): 650 confirmed, 651 possible, 651 reached
+18. Company OSTREA PARTICIPATIONS LIMITED 09438960 (node 188885): 632 confirmed, 634 possible, 634 reached
+19. Company HAMPDEN HOLDINGS LIMITED 03079558 (node 34481): 603 confirmed, 604 possible, 604 reached
+20. Company HAMPDEN CAPITAL LIMITED 04174389 (node 112492): 535 confirmed, 535 possible, 535 reached
+21. Company BANIJAY ENTERTAINMENT UK LIMITED 17040112 (node 286083): 525 confirmed, 554 possible, 554 reached
+22. Company LLOYDS BANKING GROUP PLC SC095000 (node 39): 510 confirmed, 656 possible, 656 reached
+23. Company NOMINA PLC 03382553 (node 132959): 510 confirmed, 510 possible, 510 reached
+24. Company BARRATT REDROW PLC 00604574 (node 3510): 493 confirmed, 509 possible, 509 reached
+25. Company Iwg Plc 00122154 (node 71950): 485 confirmed, 485 possible, 485 reached

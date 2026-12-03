@@ -1,0 +1,9 @@
+{
+  "label": "full store",
+  "path": "./data/work/rebuild/linkmap.rl",
+  "sha256": "00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e",
+  "bytes": 101961728,
+  "snapshot_date": "2026-12-01",
+  "subset": false,
+  "note": "This is the full store."
+}

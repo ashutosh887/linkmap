@@ -1,0 +1,6 @@
+command: cp data/work/rebuild/linkmap.rl vec_probe.rl; relate --database vec_probe.rl "DROP INDEX listed_name_vec IF EXISTS"; relate --database vec_probe.rl "MATCH (n:ListedName) REMOVE n.vec"; relate --database vec_probe.rl "MATCH (p:Person) REMOVE p.name_vec"; relate clone vec_probe.rl vec_probe_clone.rl
+question: would loading the name vectors as a typed relate import column (results/relate_import_check.txt, 18 MB against 123 MB on a 100k slice) shrink the committed store?
+vectors in the rebuilt store: ListedName.vec 25931, Person.name_vec 27 (matched persons only; person_matching.py removes the rest), one vector index listed_name_vec
+rebuilt store: 101961728 bytes; the same store with every vector and the vector index removed, then relate clone: 97665024 bytes
+all vectors and the vector index together take 4296704 bytes of the store
+answer: no measurable gain. The 123 MB in the slice test is an uncompacted store after LOAD CSV; the build already runs relate clone after person matching and again after the EU, GLEIF and contracts layers, which drops that garbage. A typed column can only save part of the 4.3 MB the vectors and index occupy, and the vectors are kept on purpose (agents SEARCH list names). build_graph.py and person_matching.py are left as they are.

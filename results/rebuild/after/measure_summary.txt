@@ -1,0 +1,14 @@
+measure /home/ubuntu/linkmap_rebuild 2026-12-03T19:01:59Z 00a70a230dde059b8602b6f65e70a5a8b9eba1123830f527c71fc440e0292c1e  linkmap.rl
+exit 0 store_info 0s
+exit 0 schema_counts 26s
+exit 0 ofac50 96s
+exit 0 sanctions_verdicts 68s
+exit 0 four_regimes 138s
+exit 0 ownership_rings 15s
+exit 1 what_if_check 29s
+exit 0 incomplete_counts 32s
+exit 0 one_away_counts 26s
+exit 0 designation_impact 24s
+exit 0 rule_store_check 103s
+exit 0 eval_run 372s
+exit 0 what_if_check 195s

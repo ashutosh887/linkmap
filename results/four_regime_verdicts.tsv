@@ -1,16 +1,14 @@
 number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	uk_directly_listed	eu_directly_listed	un_directly_listed
+01126618	BANK SADERAT PLC	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 01295372	SELVIC SHIPPING SERVICES LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 01517853	KALA LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 01573317	KALA PENSION TRUST LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-01689568	WARBRICK PROPERTY COMPANY LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+02772297	NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 02824078	THE WILLETT HOTEL LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 02831201	SELVIC HANDLING & WAREHOUSING LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 02873779	ROBINBEST LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 03356589		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-03466083		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-03690496	BUOYANT UPHOLSTERY LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 03818292		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-04076734	KINGSTON LEASING LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 04218020	PERSIA INTERNATIONAL BANK PLC	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 04735023	CRYSTAL CLOVER LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 05716547		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
@@ -18,42 +16,28 @@ number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	u
 06296526	Aricom Finance Uk Limited	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06414048		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 06528140		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-06562582		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 06716164		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06716182	Aricom B Finance Plc	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06716227		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06716259		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-07510124		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-07967035	ST&R LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-08142575		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 08311287	EVRAZ NORTH AMERICA PLC	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 08336970		not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 08343277	Lc New Vision Limited	not blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
 08343873		not blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
 09728782	SUNTANG INTERNATIONAL LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-09979110	LIFE QUOTE DIRECT LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-10300733	DAVID NAVIN HOLDINGS LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 10430636		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 10695706	POLYUS FINANCE PLC	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-11357330	IREVIEW LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-11581765	GROWTH TRADING PROPERTIES LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-11608958	RIBBLE VALLEY ACCOUNTANTS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 11648866	SANOVO LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-12116526	SAMARIA DEVELOPMENTS LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 12122640	TERRA COTTA WARRIORS ISLE OF DOGS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 12170407	LMJ TRADING LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 12640220	PERKINS ESTATE AGENTS LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-12783886		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-12838116	FORTIFIX LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13034694	FF UK PROPERTY LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13114202	SHUQUN LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 13287342	Nord Gold Plc	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	true	false	false
 13337949	HENG YU ZHU GROUP CO LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13636430		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13645992	ZHONG YUN LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13648003		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13749638		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13788264		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13942742	ZAFAR IQBAL HOLDINGS LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 14278434	MINGMEN LONDON LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
@@ -61,19 +45,8 @@ number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	u
 14730199	AAGRAH SALTAIRE LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 14752579	CHASCA LONDON LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 15217074	LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-15343690		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-15346359		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-15348851		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-15348896		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-15350299	TACOSMASH BIRMINGHAM LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-15350342		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15634799	AZIZ & BEGUM PROPERTIES LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 15645910	G3 GROUP PROPERTIES LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 15652979	G7 GROUP PROPERTIES LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-15797443	THAAM LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15817972	CHARCO CHARCO HOLBORN LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 15928462	CUCUMBER SWEET WAVES LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-16170485	RENOVA GAS (NW) LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-16257639	RENOVA ELECTRICAL LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-17259870	3K SMILES LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-17337405	ST&R ELITE LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false

@@ -79,7 +79,7 @@ for (const width of [390, 1280]) {
   }
 
   {
-    const page = await open('/');
+    const page = await open('/how-it-works');
     await page.waitForTimeout(600);
     const tabs = page.getByRole('tab');
     const count = await tabs.count();

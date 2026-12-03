@@ -1,0 +1,9 @@
+one designation away: a party whose designation alone puts the company at a confirmed 50% or more (lower bound, OFAC FAQ 401: companies it blocks count their stakes in full, up to 6 OWNS hops; same walk as scripts/designation_impact.py)
+companies in linkmap.rl: 1013613
+companies reached at a confirmed 50% by at least one single designation: 732926 (72.31%)
+of those, already blocked at a confirmed 50% or directly listed on the OFAC list (the memo shows no section): 49
+companies whose memo shows a One designation away section: 732877 (72.30%)
+companies with at least 2 such parties: 364384
+companies whose section links a company ranked on /what-if (181 ranked companies with a memo, web/src/data/what_if.json): 3381
+companies with more than 5 such parties (the memo lists 5): 26174
+hide rule, the same in the CLI memo and the page: no section when the OFAC verdict is blocked; the query itself returns no rows when the company is strongly listed (exact id, or a single non-alias candidate with a two-word name)

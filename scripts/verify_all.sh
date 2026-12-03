@@ -72,8 +72,8 @@ check_expected_counts() {
   local nodes edges
   nodes="$(query "MATCH (n) RETURN labels(n)[0] AS l, count(n) AS n ORDER BY l" | tr -d '\n')"
   edges="$(query "MATCH ()-[r]->() RETURN type(r) AS t, count(r) AS n ORDER BY t" | tr -d '\n')"
-  local expected_nodes='{"l":"Company","n":1011235}{"l":"EUDesignated","n":6303}{"l":"Flag","n":28}{"l":"LegalEntity","n":11282}{"l":"ListedName","n":25931}{"l":"Person","n":328129}{"l":"Sanctioned","n":17717}{"l":"UKDesignated","n":5764}'
-  local expected_edges='{"t":"CONSOLIDATES","n":14671}{"t":"CONTROLS","n":175439}{"t":"EU_LISTED_AS","n":59}{"t":"HAS_FLAG","n":23617}{"t":"HAS_LEI","n":9179}{"t":"LISTED_AS","n":136}{"t":"OWNED","n":652}{"t":"OWNS","n":1028575}{"t":"UK_LISTED_AS","n":74}'
+  local expected_nodes='{"l":"Award","n":60180}{"l":"Buyer","n":5405}{"l":"Company","n":1013613}{"l":"EUDesignated","n":6303}{"l":"Flag","n":28}{"l":"LegalEntity","n":11282}{"l":"ListedName","n":25931}{"l":"Person","n":328182}{"l":"Sanctioned","n":17717}{"l":"UKDesignated","n":5764}'
+  local expected_edges='{"t":"AWARDED","n":60180}{"t":"AWARDED_TO","n":81176}{"t":"CONSOLIDATES","n":14671}{"t":"CONTROLS","n":175471}{"t":"EU_LISTED_AS","n":60}{"t":"HAS_FLAG","n":23636}{"t":"HAS_LEI","n":9180}{"t":"LISTED_AS","n":138}{"t":"OWNED","n":652}{"t":"OWNS","n":1028623}{"t":"UK_LISTED_AS","n":77}'
   [ "$nodes" = "$expected_nodes" ] || { echo "nodes differ: $nodes"; return 1; }
   [ "$edges" = "$expected_edges" ] || { echo "edges differ: $edges"; return 1; }
 }
