@@ -273,6 +273,26 @@ def score(key, parsed):
     return False
 
 
+def saved_row(path):
+    if not path.exists():
+        return None
+    for line in reversed(path.read_text().splitlines()):
+        item = json.loads(line)
+        if item.get("event") == "score":
+            return {k: v for k, v in item.items() if k != "event"}
+    return None
+
+
+def with_parseable_arguments(message):
+    calls = message.get("tool_calls") or []
+    for call in calls:
+        try:
+            json.loads(call["function"].get("arguments") or "{}")
+        except json.JSONDecodeError:
+            call["function"]["arguments"] = "{}"
+    return message
+
+
 async def run_arm(arm, questions, brain, out_dir, max_turns, python):
     out_dir.mkdir(parents=True, exist_ok=True)
     params = StdioServerParameters(command=python, args=[str(SERVER), "--toolset", arm], cwd=str(ROOT))
@@ -283,6 +303,11 @@ async def run_arm(arm, questions, brain, out_dir, max_turns, python):
             tools = openai_tools(await session.list_tools())
             tools_chars = len(json.dumps(tools))
             for question in questions:
+                saved = saved_row(out_dir / f"{question['id']}.jsonl")
+                if saved is not None:
+                    rows.append(saved)
+                    print(f"{arm} {question['id']} {question['type']}: {'right' if saved['correct'] else 'wrong'} (saved)", flush=True)
+                    continue
                 rows.append(await run_question(arm, question, brain, session, tools, tools_chars, out_dir, max_turns))
                 print(f"{arm} {question['id']} {question['type']}: {'right' if rows[-1]['correct'] else 'wrong'} "
                       f"({rows[-1]['model_calls']} model calls, {rows[-1]['tool_calls']} tool calls)", flush=True)
@@ -304,7 +329,13 @@ async def run_question(arm, question, brain, session, tools, tools_chars, out_di
         final = turn == max_turns
         if final:
             messages.append({"role": "user", "content": FINAL_NUDGE})
-        message, used = await brain(messages, tools, final)
+        try:
+            message, used = await brain(messages, tools, final)
+        except RuntimeError as error:
+            log.append({"event": "model_error", "turn": turn, "error": str(error)[:1000]})
+            hit_limit = True
+            break
+        message = with_parseable_arguments(message)
         model_calls += 1
         usage["input_tokens"] += used["input_tokens"]
         usage["output_tokens"] += used["output_tokens"]

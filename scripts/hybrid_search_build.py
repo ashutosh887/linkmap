@@ -10,6 +10,8 @@ import time
 from multiprocessing import Pool
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from person_matching import DIMENSIONS, trigram_vector
 

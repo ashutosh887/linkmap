@@ -7,6 +7,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from placeholder_numbers import clean, is_placeholder, owner_key
 

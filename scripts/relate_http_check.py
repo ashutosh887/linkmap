@@ -10,6 +10,8 @@ import urllib.request
 from base64 import b64encode
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 ROOT = Path(__file__).resolve().parent.parent
 AUTH = "linkmap:readonly-check"
 NUMBER = "02873779"

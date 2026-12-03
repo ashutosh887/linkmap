@@ -76,11 +76,10 @@ def pin_queries(ref):
 
 def four_regimes():
     started = time.time()
-    rows = fr.all_rows(DATABASE)
     loaded = sv.regimes_loaded(DATABASE)
     out = [f"store: {DATABASE.name}", f"lists loaded: OFAC true, UK true, EU {str(loaded['eu']).lower()}, UN {str(loaded['un']).lower()}"]
     for scope in sv.SCOPES:
-        scope_lines, combined = fr.summary(rows, scope)
+        scope_lines, combined = fr.summary(fr.all_rows(DATABASE, scope), scope)
         out += scope_lines
         if scope == "all-blockers":
             fr.tsv(combined, FOUR_TSV)
@@ -179,7 +178,7 @@ def main():
     parser.add_argument("--queries-ref", default="HEAD", help="git ref for queries/, or 'worktree'")
     args = parser.parse_args()
     pinned = pin_queries(args.queries_ref)
-    lines = [f"store: {DATABASE.relative_to(ROOT)}",
+    lines = ["command: RELATE_MAX_ROWS=0 /tmp/lmvenv/bin/python scripts/lv_counts.py", f"store: {DATABASE.relative_to(ROOT)}",
              f"queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from {pinned}", ""]
     for block in (store_lines, listing_lines, four_regimes, example_lines, uk_exact_lines, declared_bo_lines, merge_lines):
         lines += block() + [""]

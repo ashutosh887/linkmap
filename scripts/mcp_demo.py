@@ -3,6 +3,9 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search import fulltext_queries

@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 ROOT = Path(__file__).resolve().parent.parent
 SUBSET_STORE = ROOT / "web" / "public" / "linkmap-web.rl"
 SNAPSHOT_SOURCE = ROOT / "data" / "work" / "company_names.source"

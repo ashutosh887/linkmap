@@ -10,6 +10,8 @@ import ownership_rules
 import sanctions_verdicts as sv
 import write_regime_queries
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "tests" / "ofac_faq401_fixture" / "cases.json"
 STORE = ROOT / "data" / "work" / "rule_fixture.rl"

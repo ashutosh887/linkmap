@@ -5,6 +5,9 @@ import random
 import subprocess
 import sys
 from pathlib import Path
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 ROOT = Path(__file__).resolve().parent.parent
 RELATE = Path.home() / ".local" / "bin" / "relate"

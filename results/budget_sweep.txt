@@ -1,0 +1,118 @@
+command: python3 scripts/budget_sweep.py report --selection data/work/queryfix/main_selection.json data/work/queryfix/main_random.json --runs data/work/queryfix/main_before.jsonl data/work/queryfix/main_selection_after.jsonl data/work/queryfix/main_random_before.jsonl data/work/queryfix/main_random_after.jsonl data/work/queryfix/lv_before.jsonl data/work/queryfix/lv_after.jsonl --labels main_before main_after main_random_before main_random_after lv_before lv_after --compare main_before:main_after main_random_before:main_random_after lv_before:lv_after --show 20 --output data/work/queryfix/budget_sweep.txt --note  notes: - runs were made on the build box (Relate 1.5.0, Python driver relate.connect read_only, 120 s statement timeout); before = queries/one_designation_away.cypher at git HEAD (copied to data/work/queryfix/one_designation_away.before.cypher), after = the rewritten queries/one_designation_away.cypher (data/work/queryfix/one_designation_away.after.cypher); every other statement unchanged - the statement set is every statement the CLI memo (scripts/memo.py: core at depth 4, screening, web/queries/ownership_loops.cypher) and the browser memo (web/src/engine/memo.ts: the same files plus graph_edges at depth 4, listed_party, uk_listed_party and the company record lookup) runs; listed_party and uk_listed_party ran once per company with owner_id = the company number, since their cost does not depend on the id - lv_before was stopped at the lead time box after 60,316 of 171,791 Latvian companies (every Latvian company sorted by number, so the oldest registrations with the largest owner sets came first); lv_after covers all 171,791 - Neo4j 2026.10.2 for 40003134620 (results/diff_queries.txt part 2): RENCENU PIENS 44103002985 56.0 and Otto Tamme 56.0; the rewrite returns exactly these two rows; 40003557519 has no Neo4j answer on file (after: 0 rows) - browser path: node scripts/budget_sweep_wasm.mjs drives web/src/engine/engine.worker.js in Node 24 with the WASM engine and the Latvia closure shards, running the 17 browser memo statements; before: one_designation_away fails with NestedEvaluationBudgetExceeded on 40003134620 (37.7 s) and 40003557519 (37.2 s), all other statements ok; after: all 17 ok on 40003134620 (one_designation_away 1.07 s, the two Neo4j rows), 40003557519 (0.89 s, 0 rows), 40003310145, 40003411777 (same 1 row as before) and 40203499463 - CLI memo: python3 scripts/memo.py 40003134620 --database linkmap-lv.rl raised RuntimeError (NestedEvaluationBudgetExceeded) before; after it renders, one_designation_away = the two Neo4j rows (collapsed, OFAC verdict none)
+
+how the sweep set was chosen:
+  linkmap.rl: top 2000 companies by distinct direct OWNS owners; top 2000 by OWNS walks of 1 to 6 hops upward; top 2000 by the deepest upward OWNS|CONTROLS walk (capped at 10, ties by walks); top 2000 by distinct owners within 6 hops times (1 + companies within 5 hops) over the 20000 with most walks and the top by owners; every company in results/four_regime_verdicts.tsv, results/sanctions_verdicts.tsv
+    counts {"owners": 2000, "chains": 2000, "depth": 2000, "one_away_cost": 2000, "verdict": 78, "union": 6313}; largest values {"owners": 15, "chains": 1364, "depth": 10, "one_away_cost": 380}
+  linkmap.rl: 5000 companies drawn at random (seed 7) from all 1011235
+    counts {"random": 5000}; largest values {}
+
+run main_before: data/work/queryfix/main_before.jsonl
+  store linkmap.rl, companies 6313 of 6313, statement timeout 120 s, overrides {}
+  run command: scripts/budget_sweep.py run --database linkmap.rl --numbers data/work/queryfix/main_selection.json --workers 2 --chunk 4 --output data/work/queryfix/main_before.jsonl
+  statement                              ok  budget  timeout  error  slowest
+  effective_ownership                  6313       0        0      0  0.01 s (07656571)
+  threshold_25                         6313       0        0      0  0.01 s (09697414)
+  ownership_chains                     6313       0        0      0  0.01 s (04176182)
+  control_paths                        6313       0        0      0  0.01 s (12997887)
+  witness                              6313       0        0      0  0.01 s (16679895)
+  incomplete_branches                  6313       0        0      0  0.07 s (04176182)
+  psc_flags                            6313       0        0      0  0.01 s (13119019)
+  ofac_50                              6313       0        0      0  0.05 s (00707919)
+  uk_owned_or_controlled               6313       0        0      0  0.03 s (00707919)
+  owners_on_designation_date           6313       0        0      0  0.01 s (02075517)
+  one_designation_away                 6313       0        0      0  0.13 s (04176182)
+  eu_owned_or_controlled               6313       0        0      0  0.04 s (05774507)
+  un_owned_or_controlled               6313       0        0      0  0.02 s (05774507)
+  declared_parents                     6313       0        0      0  0.01 s (14136103)
+  regimes_loaded                       6313       0        0      0  0.02 s (05774507)
+  ownership_loops                      6313       0        0      0  0.01 s (00785160)
+  graph_edges                          6313       0        0      0  0.01 s (14482424)
+  listed_party                         6313       0        0      0  0.04 s (00707828)
+  uk_listed_party                      6313       0        0      0  0.02 s (00707828)
+  company_record                       6313       0        0      0  0.01 s (13116589)
+  successful runs at or over 5 s: 0
+  every failing statement and company (0):
+
+run main_after: data/work/queryfix/main_selection_after.jsonl
+  store linkmap.rl, companies 6313 of 6313, statement timeout 120 s, overrides {"one_designation_away": "data/work/queryfix/one_designation_away.after.cypher"}
+  run command: scripts/budget_sweep.py run --database linkmap.rl --numbers data/work/queryfix/main_selection.json --workers 2 --chunk 16 --only one_designation_away --override one_designation_away=data/work/queryfix/one_designation_away.after.cypher --output data/work/queryfix/main_selection_after.jsonl
+  statement                              ok  budget  timeout  error  slowest
+  one_designation_away                 6313       0        0      0  0.02 s (07016100)
+  successful runs at or over 5 s: 0
+  every failing statement and company (0):
+
+run main_random_before: data/work/queryfix/main_random_before.jsonl
+  store linkmap.rl, companies 5000 of 5000, statement timeout 120 s, overrides {"one_designation_away": "data/work/queryfix/one_designation_away.before.cypher"}
+  run command: scripts/budget_sweep.py run --database linkmap.rl --numbers data/work/queryfix/main_random.json --workers 2 --chunk 16 --only one_designation_away --override one_designation_away=data/work/queryfix/one_designation_away.before.cypher --output data/work/queryfix/main_random_before.jsonl
+  statement                              ok  budget  timeout  error  slowest
+  one_designation_away                 5000       0        0      0  0.03 s (06708759)
+  successful runs at or over 5 s: 0
+  every failing statement and company (0):
+
+run main_random_after: data/work/queryfix/main_random_after.jsonl
+  store linkmap.rl, companies 5000 of 5000, statement timeout 120 s, overrides {"one_designation_away": "data/work/queryfix/one_designation_away.after.cypher"}
+  run command: scripts/budget_sweep.py run --database linkmap.rl --numbers data/work/queryfix/main_random.json --workers 2 --chunk 16 --only one_designation_away --override one_designation_away=data/work/queryfix/one_designation_away.after.cypher --output data/work/queryfix/main_random_after.jsonl
+  statement                              ok  budget  timeout  error  slowest
+  one_designation_away                 5000       0        0      0  0.02 s (00331386)
+  successful runs at or over 5 s: 0
+  every failing statement and company (0):
+
+run lv_before: data/work/queryfix/lv_before.jsonl
+  store linkmap-lv.rl, companies 60316 of 171791, statement timeout 120 s, overrides {}
+  run command: scripts/budget_sweep.py run --database linkmap-lv.rl --workers 3 --output data/work/queryfix/lv_before.jsonl
+  statement                              ok  budget  timeout  error  slowest
+  effective_ownership                 60316       0        0      0  0.05 s (40003557519)
+  threshold_25                        60316       0        0      0  0.03 s (40003557519)
+  ownership_chains                    60316       0        0      0  0.08 s (40003557519)
+  control_paths                       60316       0        0      0  0.01 s (40003061350)
+  witness                             60316       0        0      0  0.05 s (40003557519)
+  incomplete_branches                 60316       0        0      0  0.01 s (40003557519)
+  psc_flags                           60316       0        0      0  0.01 s (40103892975)
+  ofac_50                             60316       0        0      0  0.09 s (40003557519)
+  uk_owned_or_controlled              60316       0        0      0  0.04 s (40203044211)
+  owners_on_designation_date          60316       0        0      0  0.01 s (40103634458)
+  one_designation_away                60314       2        0      0  27.34 s (40003134620)
+  eu_owned_or_controlled              60316       0        0      0  0.23 s (40003134620)
+  un_owned_or_controlled              60316       0        0      0  0.16 s (40003134620)
+  declared_parents                    60316       0        0      0  0.01 s (40003735621)
+  regimes_loaded                      60316       0        0      0  0.03 s (40103614983)
+  ownership_loops                     60316       0        0      0  0.01 s (40103629673)
+  graph_edges                         60316       0        0      0  0.11 s (40003134620)
+  listed_party                        60316       0        0      0  0.06 s (40003013115)
+  uk_listed_party                     60316       0        0      0  0.03 s (40203044175)
+  company_record                      60316       0        0      0  0.01 s (40003605560)
+  successful runs at or over 5 s: 0
+  every failing statement and company (2):
+    one_designation_away 40003134620 budget after 27.34 s: OperationalError: NestedEvaluationBudgetExceeded: nested evaluation exceeds 1000000 passes per statement; nested subqueries compound per level (security budget).
+    one_designation_away 40003557519 budget after 24.60 s: OperationalError: NestedEvaluationBudgetExceeded: nested evaluation exceeds 1000000 passes per statement; nested subqueries compound per level (security budget).
+
+run lv_after: data/work/queryfix/lv_after.jsonl
+  store linkmap-lv.rl, companies 171791 of 171791, statement timeout 120 s, overrides {"one_designation_away": "data/work/queryfix/one_designation_away.after.cypher"}
+  run command: scripts/budget_sweep.py run --database linkmap-lv.rl --workers 2 --chunk 64 --only one_designation_away --override one_designation_away=data/work/queryfix/one_designation_away.after.cypher --output data/work/queryfix/lv_after.jsonl
+  statement                              ok  budget  timeout  error  slowest
+  one_designation_away               171791       0        0      0  0.79 s (40003557519)
+  successful runs at or over 5 s: 0
+  every failing statement and company (0):
+
+before/after: main_before vs main_after, statements one_designation_away
+  one_designation_away: identical rows where before succeeded 6313 (of which 4452 return at least one row); different 0; failed before and succeed now 0; still failing 0; not in the after run 0
+  one_designation_away time: before median 10.1 ms, max 0.13 s; after median 2.3 ms, max 0.02 s
+
+before/after: main_random_before vs main_random_after, statements one_designation_away
+  one_designation_away: identical rows where before succeeded 5000 (of which 3643 return at least one row); different 0; failed before and succeed now 0; still failing 0; not in the after run 0
+  one_designation_away time: before median 1.9 ms, max 0.03 s; after median 1.0 ms, max 0.02 s
+
+before/after: lv_before vs lv_after, statements one_designation_away
+  one_designation_away: identical rows where before succeeded 60314 (of which 46991 return at least one row); different 0; failed before and succeed now 2; still failing 0; not in the after run 0
+    FIXED 40003134620: before budget, after 2 rows [{"lo_pct": 56.0, "party_id": "44103002985", "party_kind": "Company", "party_name": "Sabiedrība ar ierobežotu atbildību \"RENCĒNU PIENS\""}, {"lo_pct": 56.0, "party_id": "otto tamme|1975|9|030975", "party_kind": "Person", "party_name": "Otto Tamme"}] in 0.54 s
+    FIXED 40003557519: before budget, after 0 rows [] in 0.79 s
+  one_designation_away time: before median 2.4 ms, max 4.94 s; after median 0.8 ms, max 0.79 s
+
+
+notes:
+- runs were made on the build box (Relate 1.5.0, Python driver relate.connect read_only, 120 s statement timeout); before = queries/one_designation_away.cypher at git HEAD (copied to data/work/queryfix/one_designation_away.before.cypher), after = the rewritten queries/one_designation_away.cypher (data/work/queryfix/one_designation_away.after.cypher); every other statement unchanged
+- the statement set is every statement the CLI memo (scripts/memo.py: core at depth 4, screening, web/queries/ownership_loops.cypher) and the browser memo (web/src/engine/memo.ts: the same files plus graph_edges at depth 4, listed_party, uk_listed_party and the company record lookup) runs; listed_party and uk_listed_party ran once per company with owner_id = the company number, since their cost does not depend on the id
+- lv_before was stopped at the lead time box after 60,316 of 171,791 Latvian companies (every Latvian company sorted by number, so the oldest registrations with the largest owner sets came first); lv_after covers all 171,791
+- Neo4j 2026.10.2 for 40003134620 (results/diff_queries.txt part 2): RENCENU PIENS 44103002985 56.0 and Otto Tamme 56.0; the rewrite returns exactly these two rows; 40003557519 has no Neo4j answer on file (after: 0 rows)
+- browser path: node scripts/budget_sweep_wasm.mjs drives web/src/engine/engine.worker.js in Node 24 with the WASM engine and the Latvia closure shards, running the 17 browser memo statements; before: one_designation_away fails with NestedEvaluationBudgetExceeded on 40003134620 (37.7 s) and 40003557519 (37.2 s), all other statements ok; after: all 17 ok on 40003134620 (one_designation_away 1.07 s, the two Neo4j rows), 40003557519 (0.89 s, 0 rows), 40003310145, 40003411777 (same 1 row as before) and 40203499463
+- CLI memo: python3 scripts/memo.py 40003134620 --database linkmap-lv.rl raised RuntimeError (NestedEvaluationBudgetExceeded) before; after it renders, one_designation_away = the two Neo4j rows (collapsed, OFAC verdict none)

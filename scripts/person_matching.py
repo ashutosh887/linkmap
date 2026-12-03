@@ -10,6 +10,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 ROOT = Path(__file__).resolve().parent.parent
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 SDN_PATH = ROOT / "data" / "raw" / "sdn.csv"

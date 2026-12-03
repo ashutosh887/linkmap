@@ -13,6 +13,8 @@ import urllib.request
 from base64 import b64encode
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hybrid_search_build import VECTOR_INDEX, search_key
 from person_matching import trigram_vector

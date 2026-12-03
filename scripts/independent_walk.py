@@ -13,6 +13,8 @@ from pathlib import Path
 
 from placeholder_numbers import is_placeholder, owner_key
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "data" / "raw" / "psc_snapshot_2026-12-01"
 DATABASE = ROOT / "linkmap.rl"

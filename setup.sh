@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export RELATE_MAX_ROWS=0
 
 cd "$(dirname "$0")"
 company_number="${1:-00186222}"

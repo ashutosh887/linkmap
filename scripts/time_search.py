@@ -4,6 +4,9 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search import ROOT, hybrid_search, search

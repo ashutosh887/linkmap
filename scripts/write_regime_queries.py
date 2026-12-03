@@ -177,21 +177,35 @@ def uk_statement(single):
     return text
 
 
+def one_away_round(previous, first):
+    held = "closure[i] IN kids AND " if first else ""
+    return (f"{previous} + [i IN range(0, size(closure) - 1) WHERE CASE WHEN {held}NOT closure[i] IN {previous} "
+            f"THEN reduce(t = 0.0, s IN [x IN stakes[i] WHERE x[0] IN {previous} | x[1]] | t + s) >= 50 ELSE false END | closure[i]]")
+
+
 def one_designation_away_statement():
     strong = AGGREGATE_REGIMES["ofac_50"]["strong"]
+    carry = "target, closure, stakes, party, kids"
     text = ("MATCH (target:Company {number: $number})\n"
             f"WHERE NOT EXISTS {{ MATCH (target)-[d:LISTED_AS]->(:Sanctioned) WHERE ({strong.format(v='d')}) }}\n"
+            "MATCH (target)<-[:OWNS*1..6]-(reached)\n"
+            "WHERE reached <> target\n"
+            "WITH target, collect(DISTINCT reached) AS parties\n"
             "OPTIONAL MATCH (target)<-[:OWNS*1..5]-(up:Company)\n"
-            "WITH target, [target] + [n IN collect(DISTINCT up) WHERE n <> target] AS closure\n"
-            "MATCH (target)<-[:OWNS*1..6]-(party)\n"
-            f"WHERE party <> target AND NOT EXISTS {{ MATCH (party)-[l:LISTED_AS]->(:Sanctioned) WHERE ({strong.format(v='l')}) }}\n"
-            "WITH DISTINCT target, closure, party\n"
-            "WITH target, closure, party, [party] AS lo0\n")
-    for step in range(1, ROUNDS + 1):
-        previous = f"lo{step - 1}"
-        text += (f"WITH target, closure, party, {previous} + [c IN closure WHERE NOT c IN {previous} AND "
-                 f"{stake_sum(previous, 'shares_lo', 'c')} >= 50] AS lo{step}\n")
-    text += (f"WITH target, party, {stake_sum(f'lo{ROUNDS}', 'shares_lo', 'target')} AS lo_pct\n"
+            "WITH target, parties, [target] + [n IN collect(DISTINCT up) WHERE n <> target] AS closure\n"
+            f"WITH target, parties, closure, [c IN closure | [(c)<-[r:OWNS]-(o) WHERE {SHARED} | [o, r.shares_lo]]] AS stakes\n"
+            "UNWIND parties AS party\n"
+            "WITH target, closure, stakes, party\n"
+            f"WHERE NOT EXISTS {{ MATCH (party)-[l:LISTED_AS]->(:Sanctioned) WHERE ({strong.format(v='l')}) }}\n"
+            f"WITH {carry.removesuffix(', kids')}, [(party)-[:OWNS]->(k) | k] AS kids\n"
+            f"WITH {carry}, [party] AS lo0\n"
+            f"WITH {carry}, lo0, {one_away_round('lo0', True)} AS lo1\n")
+    for step in range(2, ROUNDS + 1):
+        before, previous = f"lo{step - 2}", f"lo{step - 1}"
+        text += (f"WITH {carry}, {previous}, CASE WHEN size({previous}) = size({before}) "
+                 f"THEN {previous} ELSE {one_away_round(previous, False)} END AS lo{step}\n")
+    text += (f"WITH party, CASE WHEN size(lo{ROUNDS}) = 1 AND NOT target IN kids THEN 0.0 "
+             f"ELSE reduce(t = 0.0, s IN [x IN stakes[0] WHERE x[0] IN lo{ROUNDS} | x[1]] | t + s) END AS lo_pct\n"
              "WHERE lo_pct >= 50\n"
              "RETURN coalesce(party.key, party.number) AS party_id,\n"
              "       party.name AS party_name,\n"

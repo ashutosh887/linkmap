@@ -12,6 +12,8 @@ import urllib.request
 from base64 import b64encode
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_pack_check import RECIPE, SKILL
 

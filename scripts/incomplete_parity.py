@@ -8,6 +8,9 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import relate
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from incomplete_counts import classify

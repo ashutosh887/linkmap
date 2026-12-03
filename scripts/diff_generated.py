@@ -4,6 +4,9 @@ import sys
 import time
 from collections import Counter
 from pathlib import Path
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diff_lib as lib

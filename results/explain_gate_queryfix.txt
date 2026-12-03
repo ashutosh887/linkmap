@@ -1,0 +1,63 @@
+command: python3 scripts/explain_gate.py
+Relate by Neo4j Hackathon: LinkMap. EXPLAIN gate
+Relate v1.5.0; every statement is planned with EXPLAIN on relate serve --read-only, once plain and once with --safe; nothing is executed
+stores: global=linkmap-global.rl, lv=linkmap-lv.rl, main=linkmap.rl
+a statement passes when it plans on at least one store with no unknown label or relationship type and every SEARCH index present there (its home store), and no plan on any store holds a write operator or a writing procedure
+unknown labels in the opt-in UN list are noted, not failed: the UN list is opt-in (REGIMES=eu,un scripts/expand_store.sh) and its terms keep it out of the committed store
+unknown-property warnings are noted, not failed: Relate 1.5.0 also raises them for keys of computed maps and for duration fields such as .days (planning/RELATE-ISSUES.md)
+--safe is reported, not enforced: safe mode refuses a MATCH read without LIMIT, and the keyed memo statements carry no LIMIT
+
+FAIL  queries/contracts_awards_downstream.cypher  home: none  --safe: n/a  unknown label Award; unknown relationship type AWARDED_TO
+FAIL  queries/contracts_for_company.cypher  home: none  --safe: n/a  unknown label Award; unknown label Buyer; unknown relationship type AWARDED; unknown relationship type AWARDED_TO
+pass  queries/contracts_incomplete_controlling.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/control_paths.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/declared_parents.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/ee_declared_beneficial_owners.cypher  home: lv  --safe: refused (unbounded read)
+pass  queries/ee_foreign_owners.cypher  home: lv,main  --safe: refused (unbounded read)  (unknown-property warning on country,foreign_id)
+pass  queries/effective_ownership.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/eu_owned_or_controlled.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/eu_owned_or_controlled_all.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/global_entities_per_country.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_entity.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_listed_parent_counts.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_listings.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_other_names.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_parent_chain.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_screen.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/global_search.cypher  home: global  --safe: allowed
+pass  queries/global_subsidiaries.cypher  home: global  --safe: refused (unbounded read)
+pass  queries/incomplete_branches.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/ofac_50.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/ofac_50_all.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/ofac_50_blockers_all.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/one_designation_away.cypher  home: lv,main  --safe: allowed
+pass  queries/owners_as_of.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/owners_on_designation_date.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/ownership_chains.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/ownership_loops_long.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/ownership_rings.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/post_designation_transfers.cypher  home: main  --safe: refused (unbounded read)  (unknown-property warning on days)
+pass  queries/psc_flags.cypher  home: main  --safe: refused (unbounded read)
+pass  queries/regimes_loaded.cypher  home: global,lv,main  --safe: refused (unbounded read)  (opt-in labels UNDesignated)
+pass  queries/search_company.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/search_company_hybrid.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/sk_foreign_owners.cypher  home: lv,main  --safe: refused (unbounded read)  (unknown-property warning on country,foreign_id)
+pass  queries/threshold_25.cypher  home: lv,main  --safe: refused (unbounded read)
+pass  queries/uk_owned_or_controlled.cypher  home: main  --safe: refused (unbounded read)  (unknown-property warning on controls,holds_over_50,may_hold_over_50)
+pass  queries/uk_owned_or_controlled_all.cypher  home: main  --safe: refused (unbounded read)  (unknown-property warning on controls,holds_over_50,may_hold_over_50)
+pass  queries/un_owned_or_controlled.cypher  home: main  --safe: refused (unbounded read)  (opt-in labels UNDesignated,UN_LISTED_AS)
+pass  queries/un_owned_or_controlled_all.cypher  home: main  --safe: refused (unbounded read)  (opt-in labels UNDesignated,UN_LISTED_AS)
+pass  queries/witness.cypher  home: main  --safe: refused (unbounded read)
+
+rejected  control: write  writes: SetProperty
+rejected  control: write through a procedure  writes: ProcedureCall db.createLabel
+rejected  control: syntax error  does not plan: syntax error: parse error: expected RightParen, got "RETURN" (RETURN)   EXPLAIN MATCH (c:Company RETURN c.name               
+rejected  control: misspelled label  unknown label Compnay
+rejected  control: misspelled relationship type  unknown relationship type OWNZ
+rejected  control: missing search index  missing index company_nme
+
+statements: 39 of 41 passed
+--safe allows 2 of 41 as written
+noted: 3 use the opt-in UN labels, 5 draw an unknown-property warning
+negative controls: 6 of 6 rejected
+seconds: 54.5

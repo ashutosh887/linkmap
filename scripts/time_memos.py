@@ -5,6 +5,9 @@ import statistics
 import subprocess
 import sys
 from pathlib import Path
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from memo import QUERY_NAMES, RELATE, ROOT, SCREENING_QUERY_NAMES, build_memo

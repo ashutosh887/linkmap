@@ -8,6 +8,8 @@ import sys
 import time
 from pathlib import Path
 
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hybrid_search_build import INDEX_STATEMENT, VECTOR_INDEX, VECTOR_PROPERTY, search_key
 from person_matching import DIMENSIONS, trigram_vector

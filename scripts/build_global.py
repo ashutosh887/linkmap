@@ -11,6 +11,9 @@ import time
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+import os
+
+os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_sanctions import normalise
