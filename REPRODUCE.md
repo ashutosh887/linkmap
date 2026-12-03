@@ -28,6 +28,16 @@ relate --database ./linkmap.rl --read-only --mode jsonl "MATCH (n) RETURN labels
 relate --database ./linkmap.rl --read-only --mode jsonl "MATCH ()-[r]->() RETURN type(r) AS t, count(r) AS n ORDER BY t"
 ```
 
+## Rebuild the EU and GLEIF layers
+
+`linkmap.rl` is the PSC build (`scripts/build_graph.py`) plus one step that adds the EU sanctions list and the GLEIF parents to a copy and compacts it:
+
+```
+PYTHON=python3 scripts/expand_store.sh linkmap.rl linkmap.rl
+```
+
+It needs the `relate-db` Python driver, the EU XML (downloaded on first run), the UN XML, and the GLEIF files in `data/work/gleif/` (see `scripts/gleif_join.py`). It takes about a minute. Counts go to `results/eu_un_sanctions_counts.txt`, `results/regime_join_counts.txt` and `results/gleif_layer_counts.txt`. `REGIMES=eu,un` adds the UN list to a local store; the committed store leaves it out because of the UN terms of use (`data/LICENCES.md`).
+
 ## 3. Run every cheap check
 
 ```
@@ -45,10 +55,12 @@ Steps, in order:
 5. `scripts/ofac50.py --all` reproduces `results/ofac50_counts.txt`
 6. `scripts/what_if_check.py` agrees on 8 of 8 parties with a clean rollback
 7. `scripts/ownership_rings.py` reproduces the ownership loop counts
-8. `scripts/independent_walk.py` finds 0 disagreements (skipped when `data/raw/psc_snapshot_2026-12-01` is absent, because the raw data is not in git)
-9. web typecheck with `npx tsc -b --noEmit`
-10. web link check
-11. a local dev server on port 5311, then `badge_check` and `interaction_check` against it
+8. `scripts/four_regimes.py` reproduces `results/four_regime_counts.txt` and `results/four_regime_verdicts.tsv`
+9. the store holds 3,108 UK LEIs with a GLEIF parent absent from the PSC chain
+10. `scripts/independent_walk.py` finds 0 disagreements (skipped when `data/raw/psc_snapshot_2026-12-01` is absent, because the raw data is not in git)
+11. web typecheck with `npx tsc -b --noEmit`
+12. web link check
+13. a local dev server on port 5311, then `badge_check` and `interaction_check` against it
 
 The server is stopped when the script exits.
 

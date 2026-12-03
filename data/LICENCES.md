@@ -26,3 +26,25 @@ The UK test in queries/uk_owned_or_controlled.cypher implements, and results/san
 
 The statement, super-secure and exemption records come from the same PSC snapshot as the ownership edges (https://download.companieshouse.gov.uk/en_pscdata.html, 2026-12-01).
 Licence: Open Government Licence v3.0. Contains public sector information licensed under the Open Government Licence v3.0.
+
+## EU Consolidated Financial Sanctions File 1.1
+
+Source: https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw (generationDate 2026-11-27, SHA-256 in `results/eu_un_sanctions_counts.txt`), listed on data.europa.eu as "Consolidated list of persons, groups and entities subject to EU financial sanctions".
+Licence: the data.europa.eu record gives the European Commission reuse notice, Commission Decision 2011/833/EU (http://data.europa.eu/eli/dec/2011/833/oj), which allows reuse with acknowledgement of the source.
+Source: European Commission, Financial Sanctions Files.
+
+The EU ownership test in `queries/eu_owned_or_controlled.cypher` implements paragraphs 63 and 64 of the EU Best Practices for the effective implementation of restrictive measures, Council document 11623/24 of 3 July 2024 (https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf).
+
+## UN Security Council Consolidated List
+
+Source: https://scsanctions.un.org/resources/xml/en/consolidated.xml (dateGenerated 2026-12-03).
+Terms: the UN website terms of use (https://www.un.org/en/about-us/terms-of-use) allow download and copy "for the User's personal, non-commercial use, without any right to resell or redistribute them or to compile or create derivative works therefrom". The committed `linkmap.rl` therefore does not contain the UN list. `REGIMES=eu,un scripts/expand_store.sh` adds it to a local store; `results/regime_join_counts_with_un.txt` and `results/four_regime_counts_with_un.txt` are the counts from such a local build. Most UN listings are also carried by the EU and UK lists, which are in the store.
+
+## GLEIF Golden Copy (LEI Level 1 and Level 2)
+
+Source: https://goldencopy.gleif.org/ (publish date 2026-12-02 16:00 UTC; file URLs in `results/gleif_layer_counts.txt`).
+Licence: CC0 1.0. GLEIF's open data page (https://www.gleif.org/en/about/open-data) says "The data on GLEIF's website is provided under a Creative Commons (CC0) license."
+
+## Open Ownership BODS bulk data (evaluated, not used)
+
+Source: https://bods-data.openownership.org/. Licence: CC0 1.0 for both sources it publishes. Sizes, dates and the reason it is not imported are in `results/bods_evaluation.txt`.

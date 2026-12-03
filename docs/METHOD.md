@@ -85,6 +85,24 @@ One designation away (leads to review, not findings): a single new designation o
 
 The current owner is not sanctioned. The memo shows who owned the company on 24 March 2022, the day of designation, and that the stake ended 14 days later. The owner now is a French company with no UK register entry, so the memo says INCOMPLETE: nothing above CMA CGM S.A. was screened.
 
+## Four regimes and declared parents (CLI memo)
+
+`scripts/memo.py` screens each company under four rules from the same graph. The site still shows OFAC and UK.
+
+| Regime | Test | Aggregates holdings | Control counts | Statement |
+|---|---|---|---|---|
+| OFAC | 50% or more | yes | no | `queries/ofac_50.cypher` |
+| UK (OFSI 4.1) | more than 50% held by one person | no | yes | `queries/uk_owned_or_controlled.cypher` |
+| EU (Best Practices 11623/24, paras 63 to 64) | 50% or more | yes | yes | `queries/eu_owned_or_controlled.cypher` |
+| UN | the EU test applied to UN-listed parties; the Security Council sets no percentage | yes | yes | `queries/un_owned_or_controlled.cypher` |
+
+- **EU list.** `scripts/build_eu_un_sanctions.py` parses the EU file: 1,798 entities and 4,505 persons, 30,929 name rows (`results/eu_un_sanctions_counts.txt`). `scripts/add_regimes.py` joins them to the store the same way as the UK list: a UK registration number when the entry quotes one, otherwise an exact normalised name. Person leads whose birth year is more than 2 years from every listed year are dropped. 59 `EU_LISTED_AS` edges, 8 of them strong enough to block (`results/regime_join_counts.txt`).
+- **Foreign-address guard.** A company name match does not block when every address on the EU entry is outside the UK. Without it, ADMIRAL GROUP PLC, the UK insurer, would match "Admiral Group", an EU listing under the Ukraine programme, and every subsidiary would read as owned. 32 of 47 name-matched company edges carry `country_conflict`.
+- **What it finds.** The EU lists Petropavlovsk PLC (04343841) by its UK registration number since 20 May 2025. OFAC and the UK list do not name it, so its UK subsidiaries, for example Aricom Treasury Uk Limited (06296371) at 56.25% to 100%, are owned or controlled under the EU test and clear under the other three. 8 companies have an EU verdict and no OFAC or UK verdict, 5 of them with company blockers only (`results/four_regime_counts.txt`).
+- **UN list.** The UN terms of use do not allow redistribution, so the committed store leaves the UN list out and the memo says so. `REGIMES=eu,un scripts/expand_store.sh` adds it locally: 1,008 entries, 10 edges, 1 blocker, 2 companies owned or controlled, both through a common-name person lead (`results/regime_join_counts_with_un.txt`, `results/four_regime_counts_with_un.txt`).
+- **Declared parents (GLEIF).** `scripts/add_gleif.py` loads the UK LEIs that have a GLEIF parent and those parents: 11,282 `LegalEntity` nodes, 9,179 `HAS_LEI` and 14,671 `CONSOLIDATES` edges. Each edge records whether the PSC chain shows the parent. 3,108 UK companies have a declared parent that their PSC chain does not show, and 1,435 of the 1,786 absent parents are registered outside Companies House (`results/gleif_layer_counts.txt`). GLEIF parents are accounting consolidation with no percentage, so they never enter a sanctions test. `queries/declared_parents.cypher` feeds the memo section.
+- **Rebuild.** `scripts/expand_store.sh BASE OUT` runs all of the above on a copy of the base store and compacts it with `relate clone`. Two runs give the same counts in every results file.
+
 ## Ownership loops to review
 
 The "company ownership rings" of Michael Hunger's list, as a section of the memo. `queries/ownership_rings.cypher` finds companies that own each other through OWNS: A owns B and B owns A, or A owns B, B owns C and C owns A. A loop is listed once, from its lowest company number, and the memo shows the circular stake, the product of the stakes round the loop for the lower and the upper bounds.

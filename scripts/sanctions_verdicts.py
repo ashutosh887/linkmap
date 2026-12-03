@@ -21,6 +21,16 @@ UK_RULE = ("OFSI general guidance 4.1: an entity is owned or controlled when the
            "OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons\u2019 holdings in a company, unless, for example, "
            "the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\" "
            "https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance")
+EU_RULE = ("EU Best Practices for the effective implementation of restrictive measures (Council doc. 11623/24, 3 July 2024), "
+           "para 63: ownership is \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\", and "
+           "\"the aggregated ownership of the entity should, also be taken into account\"; para 64: control includes the right to appoint or remove "
+           "a majority of the board, a majority of voting rights, or a dominant influence. https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf")
+UN_RULE = ("UN Security Council asset freezes reach the listed party and what it owns or controls, directly or indirectly, but the Council sets no percentage. "
+           "LinkMap applies the EU test above (50% or more in aggregate, or control) to parties on the UN Security Council Consolidated List, "
+           "because the EU carries UN listings into EU law and applies its own ownership test to them. "
+           "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list")
+REGIME_QUERIES = {"eu": "eu_owned_or_controlled", "un": "un_owned_or_controlled"}
+REGIME_NAMES = {"eu": "EU", "un": "UN"}
 SCOPES = ("all-blockers", "company-blockers-only", "company-and-dob-matched-person-blockers")
 
 
@@ -76,6 +86,24 @@ def uk_view(row, scope="all-blockers"):
             "controlled": controlled, "directly_designated": row["directly_designated"], "blockers": blockers}
 
 
+def regime_view(row, scope="all-blockers"):
+    if row is None:
+        return None
+    blockers = sorted((b for b in row["blockers"] if in_scope(b, scope)), key=lambda b: b["name"])
+    if not blockers:
+        return None
+    lo = cap(sum(b["lo_pct"] for b in blockers))
+    hi = cap(sum(b["hi_pct"] for b in blockers))
+    controlled = any(b["controls"] for b in blockers)
+    if hi < 50 and not controlled:
+        return None
+    verdict = "owned or controlled" if lo >= 50 or controlled else "possibly owned"
+    return {"number": row["number"], "name": row["name"], "verdict": verdict, "lo_pct": lo, "hi_pct": hi,
+            "owned": lo >= 50, "possible": hi >= 50, "controlled": controlled,
+            "directly_listed": row["directly_listed"], "blockers": blockers,
+            "largest_single_lo": max(b["lo_pct"] for b in blockers)}
+
+
 def basis(blocker):
     if blocker.get("exact_id"):
         return "registration number"
@@ -119,6 +147,44 @@ def describe_uk(view, ofac):
         lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis(blocker)}]: {'; '.join(parts)}")
         lines += [f"        {describe_path(path)}" for path in sorted(blocker["paths"], key=describe_path) if len(path) > 1]
     return "\n".join(lines)
+
+
+NOT_LOADED = {"eu": "EU: the EU list is not loaded in this store; run scripts/expand_store.sh",
+              "un": "UN: the UN list is not loaded in this store. The UN terms of use do not allow redistribution, so the committed store leaves it out; "
+                    "add it locally with REGIMES=eu,un scripts/expand_store.sh"}
+
+
+def describe_regime(prefix, view, loaded=True):
+    name = REGIME_NAMES[prefix]
+    if not loaded:
+        return NOT_LOADED[prefix]
+    if view is None:
+        return f"{name}: no {name}-listed party holds 50% or more in aggregate or controls this company"
+    lines = [f"{name}: {view['verdict']}, aggregate {view['lo_pct']:.2f}% to {view['hi_pct']:.2f}% "
+             f"(50% or more in aggregate, or control); directly listed: {view['directly_listed']}"]
+    for blocker in view["blockers"]:
+        parts = [f"{blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}% over {blocker['chains']} chain(s)"]
+        parts += sorted(set(blocker["control_basis"]))
+        lines.append(f"    {blocker['name']} [{blocker.get('kind', '?')}, {basis(blocker)}]: {'; '.join(parts)}")
+        lines += [f"        {describe_path(path)}" for path in sorted(blocker["paths"], key=describe_path)]
+    return "\n".join(lines)
+
+
+def render_four(ofac, uk, eu, un, loaded=None):
+    loaded = loaded or {"eu": True, "un": True}
+    return "\n".join([describe_ofac(ofac), describe_uk(uk, ofac), describe_regime("eu", eu, loaded["eu"]), describe_regime("un", un, loaded["un"])])
+
+
+def regimes_loaded(database):
+    return run(database, load_statement("regimes_loaded"))[0]
+
+
+def regime_verdicts(database, number):
+    views = {}
+    for prefix, query in REGIME_QUERIES.items():
+        rows = run(database, load_statement(query), {"number": number})
+        views[prefix] = regime_view(rows[0] if rows else None)
+    return views
 
 
 def company_verdicts(database, number):
@@ -216,6 +282,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("number", nargs="?")
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--four", action="store_true")
     parser.add_argument("--database", type=Path, default=DATABASE)
     parser.add_argument("--counts-file", type=Path, default=RESULTS / "sanctions_verdict_counts.txt")
     parser.add_argument("--tsv-file", type=Path, default=RESULTS / "sanctions_verdicts.tsv")
@@ -225,7 +292,11 @@ def main():
     elif args.number:
         number = args.number.zfill(8) if args.number.isdigit() else args.number.upper()
         ofac, uk = company_verdicts(args.database, number)
-        print(f"{number}\n{render(ofac, uk)}")
+        if args.four:
+            views = regime_verdicts(args.database, number)
+            print(f"{number}\n{render_four(ofac, uk, views['eu'], views['un'], regimes_loaded(args.database))}")
+        else:
+            print(f"{number}\n{render(ofac, uk)}")
     else:
         sys.exit("give a company number or --all")
 

@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 QUERY_DIR = ROOT / "queries"
 RELATE = Path.home() / ".local" / "bin" / "relate"
 QUERY_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness", "incomplete_branches"]
-SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date", "one_designation_away"]
+SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date", "one_designation_away",
+                         "eu_owned_or_controlled", "un_owned_or_controlled", "declared_parents", "regimes_loaded"]
 DEPTH_PATTERN = re.compile(r"\*1\.\.\d+")
 FIXED_DEPTH_STATEMENTS = {"incomplete_branches"}
 INCOMPLETE_DEPTH = 6
@@ -195,6 +196,8 @@ def build_memo(database, number, depth):
     uk_rows = extra["uk_owned_or_controlled"]["rows"]
     ofac = sanctions_verdicts.ofac_view(ofac_rows[0] if ofac_rows else None)
     uk = sanctions_verdicts.uk_view(uk_rows[0] if uk_rows else None)
+    regimes = {prefix: sanctions_verdicts.regime_view(extra[f"{prefix}_owned_or_controlled"]["rows"][0] if extra[f"{prefix}_owned_or_controlled"]["rows"] else None)
+               for prefix in ("eu", "un")}
     verdicts = {row["owner_id"]: row for row in results["threshold_25"]}
     witnesses = {row["owner_id"]: row for row in results["witness"]}
     chains_by_owner = {}
@@ -239,9 +242,13 @@ def build_memo(database, number, depth):
         "owners": owners,
         "control_paths": results["control_paths"],
         "psc_flags": extra["psc_flags"]["rows"],
+        "declared_parents": extra["declared_parents"]["rows"],
         "ownership_loops": loops,
         "owners_on_designation_date": extra["owners_on_designation_date"]["rows"],
-        "sanctions": {"ofac": ofac, "uk": uk, "ofac_rule": sanctions_verdicts.OFAC_RULE, "uk_rule": sanctions_verdicts.UK_RULE},
+        "sanctions": {"ofac": ofac, "uk": uk, "eu": regimes["eu"], "un": regimes["un"],
+                      "ofac_rule": sanctions_verdicts.OFAC_RULE, "uk_rule": sanctions_verdicts.UK_RULE,
+                      "eu_rule": sanctions_verdicts.EU_RULE, "un_rule": sanctions_verdicts.UN_RULE,
+                      "loaded": extra["regimes_loaded"]["rows"][0]},
         "cypher": statements,
         "cypher_screening": screening,
         "elapsed_ms_screening": {name: envelope["timings"]["elapsed_ms"] for name, envelope in extra.items()},
@@ -301,6 +308,14 @@ def render_text(memo):
             flags.append(f"voting {control['voting_lo']}-{control['voting_hi']}%")
         lines.append(f"    {control['controller_name']}: {', '.join(flags) or 'control'}")
     lines.append("")
+    lines.append("Declared parents (GLEIF accounting consolidation, CC0; a control path, not a share, not used by any sanctions test):")
+    if not memo["declared_parents"]:
+        lines.append("    none, or this company has no LEI")
+    for parent in memo["declared_parents"]:
+        where = "not on the PSC register above this company" if parent["in_psc_chain"] == "absent" else f"also in the PSC chain (by {parent['in_psc_chain']})"
+        lines.append(f"    {parent['kind']} parent: {parent['parent_name']} (LEI {parent['parent_lei']}, {parent['country']}, "
+                     f"{parent['registration_authority']} {parent['registration_id']}); {where}")
+    lines.append("")
     lines.append("Ownership loops to review (companies that own each other round a loop through this company; many are legitimate group structures or register errors):")
     if not memo["ownership_loops"]:
         lines.append("    none")
@@ -318,8 +333,9 @@ def render_text(memo):
         dates += f" (until {flag['until']})" if flag["until"] else ""
         lines.append(f"    [{flag['category']}] {flag['type']}: {flag['description']}{dates}")
     lines.append("")
-    lines.append("Sanctions screening (one graph, two regimes; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):")
-    lines.append(sanctions_verdicts.render(memo["sanctions"]["ofac"], memo["sanctions"]["uk"]))
+    lines.append("Sanctions screening (one graph, four regimes: OFAC, UK, EU, UN; match strength per blocker: registration number, name + DOB month/year match to review, or name lead):")
+    sanctions = memo["sanctions"]
+    lines.append(sanctions_verdicts.render_four(sanctions["ofac"], sanctions["uk"], sanctions["eu"], sanctions["un"], sanctions["loaded"]))
     one_away = one_away_lines(memo["one_designation_away"], memo["one_designation_away_open"])
     if one_away:
         lines.append("")

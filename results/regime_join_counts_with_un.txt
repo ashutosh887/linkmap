@@ -1,0 +1,22 @@
+source store: linkmap_pre_expansion_3dec.rl
+target store: data/work/expand/regimes.rl
+companies read: 1011235
+persons read: 328129
+eu: EUDesignated nodes 6303; EU_LISTED_AS edges 59; strong edges (blockers) 8
+    eu_companies_added_by_number=0
+    eu_numbers_parsed=2
+    eu_person_edges_dropped_dob_conflict=34
+    store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=False: 15
+    store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=True: 32
+    store EU_LISTED_AS from Company match_strength=registration_number exact_id=True country_conflict=False: 2
+    store EU_LISTED_AS from Person match_strength=dob_match exact_id=False country_conflict=False: 1
+    store EU_LISTED_AS from Person match_strength=name_only exact_id=False country_conflict=False: 9
+un: UNDesignated nodes 1008; UN_LISTED_AS edges 10; strong edges (blockers) 1
+    un_companies_added_by_number=0
+    un_numbers_not_in_companies_house=2
+    un_numbers_parsed=2
+    un_person_edges_dropped_dob_conflict=26
+    store UN_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=False: 3
+    store UN_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=True: 2
+    store UN_LISTED_AS from Person match_strength=name_only exact_id=False country_conflict=False: 5
+seconds: 21

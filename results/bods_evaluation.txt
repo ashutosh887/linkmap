@@ -1,0 +1,21 @@
+Open Ownership BODS bulk data: what it would add to LinkMap
+index: https://bods-data.openownership.org/
+sources published: 2: gleif_version_0_4, uk_version_0_4
+licence on the index page for every source: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+    gleif_version_0_4/csv.zip: 1,148,647,243 bytes, last modified Tue, 11 Mar 2025 13:28:34 GMT
+    gleif_version_0_4/parquet.zip: 1,106,855,920 bytes, last modified Tue, 11 Mar 2025 13:22:04 GMT
+    gleif_version_0_4/sqlite.zip: 1,879,132,851 bytes, last modified Tue, 11 Mar 2025 13:14:00 GMT
+    uk_version_0_4/csv.zip: 3,615,436,426 bytes, last modified Tue, 11 Mar 2025 17:12:24 GMT
+    uk_version_0_4/parquet.zip: 3,671,142,401 bytes, last modified Tue, 11 Mar 2025 16:44:05 GMT
+    uk_version_0_4/sqlite.zip: 5,988,021,173 bytes, last modified Tue, 11 Mar 2025 16:22:52 GMT
+uk_version_0_4 statements: entity 5,790,763, person 12,152,361, relationship 13,925,340
+uk_version_0_4 entity identifiers by scheme, top 6: GB-COH 5,630,269, (none) 55,122, DE-CR 1,891, FR-RCS 1,225, NL-KVK 1,200, CH-FDJP 1,188
+uk_version_0_4 entity statements with a Register of Overseas Entities number (OE...): 30,330
+OE numbers in Companies House BasicCompanyData 2026-12-01 (data/work/company_names.csv): 30,141
+OE numbers with a beneficial-owner row in LinkMap's PSC extract (data/work/psc_*.tsv): 5
+
+Reading:
+- Open Ownership's bulk site publishes two BODS sources, GLEIF and the UK PSC register with the Register of Overseas Entities. No other national register is on it.
+- LinkMap already reads both at source, and fresher: the PSC snapshot of 2026-12-01 and the GLEIF Golden Copy of 2026-12-02. The BODS copies are dated 2025-03-11.
+- The one register the BODS UK source carries that LinkMap's PSC snapshot barely does is the Register of Overseas Entities. Its BODS copy is 21 months old.
+- Decision: no BODS import. A national register outside the UK needs a source that is not on this site.

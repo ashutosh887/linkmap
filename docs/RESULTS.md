@@ -18,7 +18,7 @@ Script: `scripts/usefulness.py`. Output: `results/usefulness.json`, `results/use
 **A full screening memo runs 8 statements in 4.9 ms median** (min 4.7, max 6.9) over 50 random companies, seed 887. The witness count N (1,204,014 ownership edges) takes 445.9 ms once per store and is reported separately.
 Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 
-**The store is 92.7 MB** (92,684,288 bytes, `ls -l linkmap.rl`; `results/store_info.json`). Node and relationship counts: `scripts/build_graph.py`, output `results/graph_counts.txt`.
+**The store is 94.1 MB** (94,056,448 bytes, `ls -l linkmap.rl`; `results/store_info.json`). Node and relationship counts: `scripts/build_graph.py`, output `results/graph_counts.txt`.
 
 **20 of 20 checked chains still stand on the live Companies House pages**, checked on 2026-12-03 against the final store (dated in `results/handcheck_live.txt`). These are seeded, frozen company-blocked entities that no list names. Script: `scripts/handcheck_live_select.py` and `scripts/handcheck_live_check.py`. Output: `results/handcheck_live.txt`, set checksum in `evals/handcheck_live_set.sha256`. See Limits for what this does and does not test.
 
@@ -46,7 +46,16 @@ Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 
 **Rebuild diff.** `scripts/rebuild_diff.py` compares every number before and after the store was rebuilt with person matching and ceased owners: `results/rebuild_diff.txt`.
 
+**Four regimes, one graph (CLI).** With every person lead counted, 75 companies have a verdict under at least one of OFAC, UK and EU: 44 OFAC-blocked, 14 UK owned or controlled, 8 EU owned or controlled. No company is settled under all three. 8 are EU only, among them the UK subsidiaries of Petropavlovsk PLC, which the EU lists by its UK number. Script: `scripts/four_regimes.py`. Output: `results/four_regime_counts.txt`, `results/four_regime_verdicts.tsv`.
+
+**Declared parents the register does not show.** 3,108 UK companies in the store have a parent in GLEIF Level 2 that their PSC chain does not show within 8 hops. No GLEIF parent matches an OFAC, UK or EU primary entity name except two already in the PSC chain (BANK SADERAT IRAN, and ADMIRAL GROUP PLC against an unrelated EU listing). Script: `scripts/add_gleif.py`. Output: `results/gleif_layer_counts.txt`.
+
 ## Limits
+
+- **EU and UN matching is as strict as the UK join, no stricter.** Only 2 EU entries quote a UK company number. All other EU company matches are exact normalised names, guarded by the address check. Person matches are name leads; 1 EU person edge also agrees on birth month and year.
+- **The UN rule is LinkMap's reading.** The Security Council sets no ownership percentage. The UN column applies the EU test to UN-listed parties.
+- **The page does not show EU, UN or GLEIF yet.** Shards are built from explicit labels, so the page still screens OFAC and UK.
+
 
 - **Bands, not exact stakes.** The register publishes bands, so results are intervals. Confirmed uses lower bounds and is conservative; many results are possible only (68.4% in the hold-out).
 - **Person matches are to review, never identities.** A person is matched to a list entry by name plus birth month and year (15 OFAC and 9 UK `dob_match` edges, `results/person_matching.txt`). 4 OFAC and 3 UK person edges stay name-only leads, because the list gives no usable date of birth (`results/ofac50_counts.txt`, `results/person_matching.txt`). Person identity inside the store is a normalised name plus birth year and month, so two people can collapse into one node and one person can split into two.
@@ -56,7 +65,7 @@ Script: `scripts/time_memos.py`. Output: `results/memo_timing.txt`.
 - **Browser search is name-prefix.** The page matches the start of a company name or its number ("bank sad" finds BANK SADERAT PLC, "saderat" does not). A button runs an opt-in search over every word in the names and downloads about 10 MB once (the 103 name files, 10,327,588 bytes). A full-text index over 1,011,235 names does not fit a static host.
 - **CLI search is slow to start.** A two-term name search takes about 4.6 s wall (medians 4,623 to 4,682 ms for the matched terms in `results/search_timing.txt`, 9.4 s for unmatched terms, 12.5 s for search plus memo) because the full-text index is rebuilt each time the store opens. A memo by company number does not pay this.
 - **The extension store is uncompacted.** `relate run linkmap` matches the reference build (verdict MATCH) but is 344.7 MB against 92.7 MB (see "The Relate extension").
-- **Store size.** 92.7 MB, under GitHub's 100 MB file limit and the 95 MB budget set for the rebuild.
+- **Store size.** 94.1 MB, under GitHub's 100 MB file limit and the 95 MB budget set for the rebuild. The EU list and the GLEIF layer added 1.4 MB after `relate clone`; before `relate clone` the build is about 150 MB (154,021,888 bytes for the local build with the UN list).
 - **The 20 of 20 live check is narrow.** The 20 chains start from 12 distinct owners, and 5 of them (JST Group, Renova Group, Nord Gold, Kingston Holding, DGD Investments) account for 13 of the 20, so it is mostly a handful of blockers. It tests ownership links only: that each PSC is Active on the live page with an unchanged band. It does not test whether an owner is the same entity as its sanctions-list entry. It is the only check against something outside the snapshot, and it covers 20 companies.
 - **Hold-out is not independent.** The 158 of 500 comes from the same register as the declarations; a company that also declares its parent chain is the favourable case (`results/eval_results.txt`). The direct-only baseline scores 0% on the hold-out because the declared edge is removed, which is true by construction and says nothing about LinkMap.
 - **Foreign owners end the chain.** A foreign parent has no register entry above it, so a chain stops there. 66,423 of the 460,100 corporate-only companies have no complete chain within 4 hops, and 154,565 more have chains that end at a company.

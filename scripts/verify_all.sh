@@ -72,8 +72,8 @@ check_expected_counts() {
   local nodes edges
   nodes="$(query "MATCH (n) RETURN labels(n)[0] AS l, count(n) AS n ORDER BY l" | tr -d '\n')"
   edges="$(query "MATCH ()-[r]->() RETURN type(r) AS t, count(r) AS n ORDER BY t" | tr -d '\n')"
-  local expected_nodes='{"l":"Company","n":1011235}{"l":"Flag","n":28}{"l":"ListedName","n":25931}{"l":"Person","n":328129}{"l":"Sanctioned","n":17717}{"l":"UKDesignated","n":5764}'
-  local expected_edges='{"t":"CONTROLS","n":175439}{"t":"HAS_FLAG","n":23617}{"t":"LISTED_AS","n":136}{"t":"OWNED","n":652}{"t":"OWNS","n":1028575}{"t":"UK_LISTED_AS","n":74}'
+  local expected_nodes='{"l":"Company","n":1011235}{"l":"EUDesignated","n":6303}{"l":"Flag","n":28}{"l":"LegalEntity","n":11282}{"l":"ListedName","n":25931}{"l":"Person","n":328129}{"l":"Sanctioned","n":17717}{"l":"UKDesignated","n":5764}'
+  local expected_edges='{"t":"CONSOLIDATES","n":14671}{"t":"CONTROLS","n":175439}{"t":"EU_LISTED_AS","n":59}{"t":"HAS_FLAG","n":23617}{"t":"HAS_LEI","n":9179}{"t":"LISTED_AS","n":136}{"t":"OWNED","n":652}{"t":"OWNS","n":1028575}{"t":"UK_LISTED_AS","n":74}'
   [ "$nodes" = "$expected_nodes" ] || { echo "nodes differ: $nodes"; return 1; }
   [ "$edges" = "$expected_edges" ] || { echo "edges differ: $edges"; return 1; }
 }
@@ -109,6 +109,16 @@ check_ownership_rings() {
     grep -q "^loops in all: 389, on 759 distinct companies" results/ownership_rings.txt &&
     diff "$WORK/rings_before.txt" results/ownership_rings.txt &&
     diff "$WORK/rings_before.tsv" results/ownership_rings.tsv
+}
+
+check_four_regimes() {
+  (cd scripts && "$PYTHON" four_regimes.py --counts-file "$WORK/four_regime_counts.txt" --tsv-file "$WORK/four_regime_verdicts.tsv" > /dev/null) &&
+    diff <(grep -v '^seconds:' "$ROOT/results/four_regime_counts.txt") <(grep -v '^seconds:' "$WORK/four_regime_counts.txt") &&
+    diff "$ROOT/results/four_regime_verdicts.tsv" "$WORK/four_regime_verdicts.tsv"
+}
+
+check_gleif_layer() {
+  query "MATCH (:LegalEntity)-[r:CONSOLIDATES {in_psc_chain: 'absent'}]->(e:LegalEntity)<-[:HAS_LEI]-(:Company) RETURN count(DISTINCT e) AS n" | grep -q '"n":3108'
 }
 
 check_independent_walk() {
@@ -165,6 +175,8 @@ step "ofac50 counts reproduce results/ofac50_counts.txt" check_ofac50
 step "cypher_gate: every query and recipe parses, reads only, is bounded" check_cypher_gate
 step "what_if_check: 8 of 8 agree, clean rollback" check_what_if
 step "ownership_rings counts reproduce" check_ownership_rings
+step "four_regimes counts reproduce results/four_regime_counts.txt" check_four_regimes
+step "GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain" check_gleif_layer
 
 if [ -d data/raw/psc_snapshot_2026-12-01 ]; then
   step "independent_walk: 0 disagreements" check_independent_walk

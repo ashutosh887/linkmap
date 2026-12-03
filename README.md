@@ -36,9 +36,9 @@ The idea comes from judge Michael Hunger's [relate-ideas](https://github.com/jex
 
 ## How it uses Relate
 
-- **Mode:** single file. `linkmap.rl` at the repo root, 92,684,288 bytes (`results/store_info.json`), always opened with `--read-only`.
+- **Mode:** single file. `linkmap.rl` at the repo root, 94,056,448 bytes (`results/store_info.json`), always opened with `--read-only`.
 - **Why this mode:** a judge, an analyst or an agent gets the whole graph by cloning the repo. There is no server to start, no credentials, and no company name leaves the machine. A memo is a set of read-only statements, so one file with no writer lease is enough. The same file is opened by the CLI and the Python driver, served read-only over MCP and Bolt by `relate serve`, and cut into per-company closures for the WASM build in the browser. The what-if runs its writes inside a transaction on a copy and rolls them back.
-- **What the graph models:** UK companies and the people who own or control them, past owners with the date their stake ended, and the US and UK sanctions lists with the matches between them. Counts are from `results/graph_counts.txt`.
+- **What the graph models:** UK companies and the people who own or control them, past owners with the date their stake ended, the US, UK and EU sanctions lists with the matches between them, and the parents GLEIF declares for UK companies. Counts are from `results/graph_counts.txt`, `results/regime_join_counts.txt` and `results/gleif_layer_counts.txt`.
 
 | Nodes | Count | Relationships | Count |
 |---|---|---|---|
@@ -88,7 +88,7 @@ To rerun every check, see `REPRODUCE.md`. The web app source is in `web/`.
 
 ## Where the data lives
 
-`linkmap.rl` is committed at the repo root, 92.7 MB, so a judge can open it without rebuilding. Rebuild steps are in `scripts/` (`scripts/fetch_psc.sh`, `scripts/build_graph.py`, `scripts/build_sanctions.py`, `scripts/build_uk_sanctions.py`). The raw downloads and intermediate files are not committed. Every measured number has its output in `results/`.
+`linkmap.rl` is committed at the repo root, 94.1 MB, so a judge can open it without rebuilding. Rebuild steps are in `scripts/` (`scripts/fetch_psc.sh`, `scripts/build_graph.py`, `scripts/build_sanctions.py`, `scripts/build_uk_sanctions.py`), then `scripts/expand_store.sh linkmap.rl linkmap.rl` adds the EU list and the GLEIF parents. The raw downloads and intermediate files are not committed. Every measured number has its output in `results/`.
 
 | Source | Snapshot | Licence |
 |---|---|---|
@@ -96,13 +96,17 @@ To rerun every check, see `REPRODUCE.md`. The web app source is in `web/`.
 | Companies House BasicCompanyData (names, numbers, status) | December 2026 | Open Government Licence v3.0 |
 | OFAC SDN list and aliases | downloaded 2026-12-01 | US government work, public domain |
 | UK Sanctions List (FCDO) | report date 01-Dec-2026 | Open Government Licence v3.0, assumed (see Limits) |
+| EU Consolidated Financial Sanctions File 1.1 | generated 2026-11-27 | European Commission reuse notice (Decision 2011/833/EU) |
+| GLEIF Golden Copy, Level 1 and Level 2 | published 2026-12-02 | CC0 1.0 |
+| UN Security Council Consolidated List | generated 2026-12-03 | UN terms of use, no redistribution: not in the committed store, opt-in local step |
 
 Full source lines and licence notes are in `data/LICENCES.md`.
 
 ## What the memo shows
 
 - **Owners at 25% or more** through chains of up to 4 hops, each with its band, its chains and a witness count (`k of N` ownership relationships).
-- **OFAC and UK verdicts** side by side, with the chain and the match strength of each blocker.
+- **OFAC, UK and EU verdicts** side by side, with the chain and the match strength of each blocker. The UN line says the list is not loaded unless it was added locally. EU, UN and GLEIF are in the CLI memo (`scripts/memo.py`); the page still shows OFAC and UK.
+- **Declared parents (GLEIF)**: the direct and ultimate parents GLEIF records, marked when the PSC register does not show them. A control path, never a share. CLI memo only for now.
 - **Owners on the designation date,** and stakes that ended after a UK designation, as divestments to review.
 - **Control paths, register flags and ownership loops to review.**
 - **INCOMPLETE** when a chain stops at an owner with no ownership record. A verdict of not blocked does not cover what sits behind that owner.
@@ -128,7 +132,9 @@ Each number comes from a script in `scripts/` that writes to `results/`. The ful
 | Computed band overlaps the declared band | 462 of 500 (92.4%) | `results/eval_results.txt` |
 | Corporate-only companies where LinkMap names a person at 25% or more, confirmed | 124,042 of 460,100 (26.96%) | `results/usefulness.txt` |
 | Full memo, 8 statements, median | 4.9 ms | `results/memo_timing.txt` |
-| Store size | 92,684,288 bytes | `results/store_info.json` |
+| Store size | 94,056,448 bytes | `results/store_info.json` |
+| UK companies owned or controlled under the EU test with no OFAC or UK verdict | 8 (5 counting company blockers only) | `results/four_regime_counts.txt` |
+| UK companies with a GLEIF-declared parent that their PSC chain does not show | 3,108 | `results/gleif_layer_counts.txt` |
 | Chains still standing on the live Companies House pages | 20 of 20 | `results/handcheck_live.txt` |
 | Independent plain-Python walk agrees with the store | 364 of 364 companies | `results/independent_walk.txt` |
 | Page memos identical to the CLI memo, live site | 200 of 200 random, 64 of 64 screened, 759 of 759 in an ownership loop | `results/web_api_parity.txt` |

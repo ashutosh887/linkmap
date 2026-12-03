@@ -1,0 +1,54 @@
+store: linkmap_with_un.rl
+lists loaded: OFAC true, UK true, EU true, UN true
+rule OFAC: OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or indirectly, by one or more blocked persons are themselves blocked. https://ofac.treasury.gov/faqs/topic/1521
+rule UK: OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes. OFSI 4.1.4: "OFSI would not simply aggregate different designated persons’ holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another." https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance
+rule EU: EU Best Practices for the effective implementation of restrictive measures (Council doc. 11623/24, 3 July 2024), para 63: ownership is "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it", and "the aggregated ownership of the entity should, also be taken into account"; para 64: control includes the right to appoint or remove a majority of the board, a majority of voting rights, or a dominant influence. https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf
+rule UN: UN Security Council asset freezes reach the listed party and what it owns or controls, directly or indirectly, but the Council sets no percentage. LinkMap applies the EU test above (50% or more in aggregate, or control) to parties on the UN Security Council Consolidated List, because the EU carries UN listings into EU law and applies its own ownership test to them. https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list
+blockers: registration-number matches and strong name matches (one list entry for the name, a primary name, 2 or more tokens); person blockers are name leads unless match_strength is dob_match
+[all-blockers] companies with a verdict under at least one regime: 75
+[all-blockers] OFAC blocked: 44; possible only: 15
+[all-blockers] UK owned or controlled: 14; possible only: 0
+[all-blockers] EU owned or controlled: 8; possible only: 3
+[all-blockers] UN owned or controlled: 2; possible only: 0
+[all-blockers] settled-verdict patterns (OFAC,UK,EU,UN; 1 = blocked or owned or controlled):
+[all-blockers]     1000: 35
+[all-blockers]     0000: 18
+[all-blockers]     1100: 9
+[all-blockers]     0010: 6
+[all-blockers]     0100: 5
+[all-blockers]     0011: 2
+[all-blockers] all four regimes settled: 0; regimes disagree: 57
+[all-blockers] EU owned or controlled but UK not (aggregation or EU-only listing): 8
+[all-blockers] EU owned or controlled with no verdict under OFAC, UK or UN: 6
+[all-blockers] UN verdict of any kind: 2
+[company-blockers-only] companies with a verdict under at least one regime: 48
+[company-blockers-only] OFAC blocked: 28; possible only: 10
+[company-blockers-only] UK owned or controlled: 7; possible only: 0
+[company-blockers-only] EU owned or controlled: 5; possible only: 1
+[company-blockers-only] UN owned or controlled: 0; possible only: 0
+[company-blockers-only] settled-verdict patterns (OFAC,UK,EU,UN; 1 = blocked or owned or controlled):
+[company-blockers-only]     1000: 25
+[company-blockers-only]     0000: 11
+[company-blockers-only]     0010: 5
+[company-blockers-only]     0100: 4
+[company-blockers-only]     1100: 3
+[company-blockers-only] all four regimes settled: 0; regimes disagree: 37
+[company-blockers-only] EU owned or controlled but UK not (aggregation or EU-only listing): 5
+[company-blockers-only] EU owned or controlled with no verdict under OFAC, UK or UN: 5
+[company-blockers-only] UN verdict of any kind: 0
+[company-and-dob-matched-person-blockers] companies with a verdict under at least one regime: 69
+[company-and-dob-matched-person-blockers] OFAC blocked: 44; possible only: 15
+[company-and-dob-matched-person-blockers] UK owned or controlled: 13; possible only: 0
+[company-and-dob-matched-person-blockers] EU owned or controlled: 5; possible only: 1
+[company-and-dob-matched-person-blockers] UN owned or controlled: 0; possible only: 0
+[company-and-dob-matched-person-blockers] settled-verdict patterns (OFAC,UK,EU,UN; 1 = blocked or owned or controlled):
+[company-and-dob-matched-person-blockers]     1000: 35
+[company-and-dob-matched-person-blockers]     0000: 16
+[company-and-dob-matched-person-blockers]     1100: 9
+[company-and-dob-matched-person-blockers]     0010: 5
+[company-and-dob-matched-person-blockers]     0100: 4
+[company-and-dob-matched-person-blockers] all four regimes settled: 0; regimes disagree: 53
+[company-and-dob-matched-person-blockers] EU owned or controlled but UK not (aggregation or EU-only listing): 5
+[company-and-dob-matched-person-blockers] EU owned or controlled with no verdict under OFAC, UK or UN: 5
+[company-and-dob-matched-person-blockers] UN verdict of any kind: 0
+seconds: 22
