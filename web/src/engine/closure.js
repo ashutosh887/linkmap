@@ -16,7 +16,8 @@ const LISTING_TABLES = [
 ];
 
 const OWNERSHIP_TABLES = ['owns_company', 'owns_person', 'owned_company', 'owned_person'];
-const COMPANY_OWNER_TABLES = new Set(['owns_company', 'owned_company']);
+const CONTROL_TABLES = ['controls_company', 'controls_person'];
+const COMPANY_OWNER_TABLES = new Set(['owns_company', 'owned_company', 'controls_company']);
 
 const byFirst = (rows) => new Map(rows.map((row) => [row[0], row]));
 
@@ -29,9 +30,17 @@ export function indexShard(raw) {
       incoming.get(row[1]).push([table, row]);
     }
   }
+  const controllers = new Map();
+  for (const table of CONTROL_TABLES) {
+    for (const row of shard[table]) {
+      if (!controllers.has(row[1])) controllers.set(row[1], []);
+      controllers.get(row[1]).push([table, row]);
+    }
+  }
   return {
     shard,
     incoming,
+    controllers,
     companies: byFirst(shard.companies),
     persons: byFirst(shard.persons),
     sanctioned: byFirst(shard.sanctioned),
@@ -50,11 +59,14 @@ export function extractClosure(indexed, number) {
   const companies = new Set([number]);
   const persons = new Set();
   const seen = new Set([number]);
+  const taken = new Set();
   let frontier = [number];
   for (let hop = 0; hop < OWNER_HOPS && frontier.length; hop += 1) {
     const following = [];
     for (const target of frontier) {
-      for (const [table, row] of indexed.incoming.get(target) ?? []) {
+      for (const [table, row] of [...(indexed.incoming.get(target) ?? []), ...(indexed.controllers.get(target) ?? [])]) {
+        if (taken.has(row)) continue;
+        taken.add(row);
         payload[table].push(row);
         if (COMPANY_OWNER_TABLES.has(table)) {
           companies.add(row[0]);
@@ -69,9 +81,10 @@ export function extractClosure(indexed, number) {
     }
     frontier = following;
   }
-  for (const table of ['controls_company', 'controls_person']) {
+  for (const table of CONTROL_TABLES) {
     for (const row of indexed.shard[table]) {
-      if (!companies.has(row[1])) continue;
+      if (!companies.has(row[1]) || taken.has(row)) continue;
+      taken.add(row);
       payload[table].push(row);
       (table === 'controls_company' ? companies : persons).add(row[0]);
     }

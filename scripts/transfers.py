@@ -77,6 +77,8 @@ def ceased_rows(parts):
 
 def candidate_edges(graph, parts, companies, stats):
     edges, conflicts, new_persons, new_companies = [], [], {}, {}
+    known = graph.KNOWN_NUMBERS or set(graph.load_company_names())
+    countries = graph.load_owner_countries()
     for row in ceased_rows(parts):
         stats["ceased_rows"] += 1
         company = graph.pad_number(row["company_number"])
@@ -91,7 +93,7 @@ def candidate_edges(graph, parts, companies, stats):
             owner = f"P{key}"
             new_persons.setdefault(key, (row["name"], row["birth_year"], row["birth_month"]))
         elif row["kind"] == "C" and row["registration_number"].strip():
-            number = graph.pad_number(row["registration_number"])
+            number = graph.owner_number(row, known, countries)
             if number == company:
                 stats["dropped_self_owned"] += 1
                 continue

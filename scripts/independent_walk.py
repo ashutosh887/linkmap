@@ -11,9 +11,12 @@ from collections import defaultdict
 from multiprocessing import Pool
 from pathlib import Path
 
+from placeholder_numbers import is_placeholder, owner_key
+
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "data" / "raw" / "psc_snapshot_2026-12-01"
 DATABASE = ROOT / "linkmap.rl"
+REGISTER = ROOT / "data" / "work" / "company_names.csv"
 VERDICTS = ROOT / "results" / "sanctions_verdicts.tsv"
 QUERIES = ROOT / "queries"
 OUTPUT = ROOT / "results" / "independent_walk.txt"
@@ -60,10 +63,13 @@ def read_zip(args):
     path, strong_person_keys = args
     corporate = []
     personal = []
+    filed = set()
     with zipfile.ZipFile(path) as archive:
         for member in archive.namelist():
             with archive.open(member) as handle:
                 for line in handle:
+                    if b'"ceased_on"' not in line:
+                        filed.add(pad(line.split(b'"company_number":"', 1)[-1].split(b'"', 1)[0].decode()))
                     if b"ownership-of-shares" not in line or b'"ceased_on"' in line:
                         continue
                     record = json.loads(line)
@@ -81,8 +87,11 @@ def read_zip(args):
                         registration = (data.get("identification") or {}).get("registration_number") or ""
                         if registration.strip():
                             owner = pad(registration)
+                            identification = data.get("identification") or {}
+                            country = identification.get("country_registered") or identification.get("place_registered") or ""
+                            placeholder = owner_key(owner, data.get("name", "").replace("\t", " "), country.strip()) if is_placeholder(owner) else None
                             if owner != owned:
-                                corporate.append((owned, owner, band[0], band[1]))
+                                corporate.append((owned, owner, placeholder, band[0], band[1]))
                     elif kind == "individual-person-with-significant-control":
                         name = data.get("name", "")
                         if not name.strip():
@@ -91,7 +100,7 @@ def read_zip(args):
                         key = person_key(name, birth.get("year", ""), birth.get("month", ""))
                         if key in strong_person_keys:
                             personal.append((owned, key, band[0], band[1]))
-    return corporate, personal
+    return corporate, personal, filed
 
 
 def strong_parties():
@@ -108,14 +117,21 @@ def build_edges(strong_companies, strong_persons, workers):
     owned_by = defaultdict(list)
     corporate_nodes = set()
     personal_edges = []
+    found = []
+    filed = set()
     with Pool(workers) as pool:
-        for corporate, personal in pool.imap_unordered(read_zip, [(part, strong_persons) for part in parts]):
-            for owned, owner, lo, hi in corporate:
-                corporate_nodes.add(owned)
-                corporate_nodes.add(owner)
-                owners_of[owned].append((("C", owner), lo, hi))
-                owned_by[("C", owner)].append((owned, lo, hi))
+        for corporate, personal, numbers in pool.imap_unordered(read_zip, [(part, strong_persons) for part in parts]):
+            found += corporate
+            filed |= numbers
             personal_edges += personal
+    with REGISTER.open(newline="") as handle:
+        known = filed | {row["number"] for row in csv.DictReader(handle)}
+    for owned, number, placeholder, lo, hi in found:
+        owner = placeholder if placeholder and number not in known else number
+        corporate_nodes.add(owned)
+        corporate_nodes.add(owner)
+        owners_of[owned].append((("C", owner), lo, hi))
+        owned_by[("C", owner)].append((owned, lo, hi))
     companies = corporate_nodes | strong_companies
     kept_personal = 0
     for owned, key, lo, hi in personal_edges:
@@ -239,6 +255,7 @@ def main():
     lines = [
         f"independent walk of the raw Companies House PSC snapshot ({zips} zips) against {DATABASE.name}",
         "reads only data/raw/psc_snapshot_2026-12-01; the store supplies the strongly listed parties once and the comparison values",
+        "corporate owners with a placeholder registration number (N/A, 00000000, ...) that is not a Companies House number are keyed on number + name + country of registration, as scripts/build_graph.py does",
         "convention (OFAC FAQ 401, as scripts/ofac50.py): a company owned 50% or more in aggregate by blocked parties is blocked and its stakes count in full; "
         "fixpoint over the raw edges with no hop limit (the store stops at 6 OWNS hops), lo over companies blocked at the lower bounds, hi at the upper bounds, each capped at 100; "
         "compared: lo, hi and the number of blocked direct owners",

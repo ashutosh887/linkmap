@@ -7,7 +7,7 @@ import { serve } from './serve.mjs';
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [numbersFile, outFile, remote] = process.argv.slice(2);
 const numbers = readFileSync(numbersFile, 'utf8').split('\n').filter(Boolean);
-const server = remote ? null : await serve([['/', join(web, 'dist')]]);
+const server = remote ? null : await serve([['/', process.env.LINKMAP_DIST ?? join(web, 'dist')]]);
 const base = remote ?? `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_sanctions import normalise
+from placeholder_numbers import is_placeholder, owner_key
 import transfers
 import person_matching
 
@@ -40,9 +41,10 @@ INDEX_STATEMENTS = (
 
 
 def use_work_dir(work):
-    global WORK, NAMES_FILE, SANCTIONS_FILE, SANCTION_IDS_FILE, UK_NAMES_FILE, UK_IDS_FILE, UK_DESIGNATIONS_FILE
+    global WORK, NAMES_FILE, OWNER_COUNTRIES_FILE, SANCTIONS_FILE, SANCTION_IDS_FILE, UK_NAMES_FILE, UK_IDS_FILE, UK_DESIGNATIONS_FILE
     WORK = Path(work)
     NAMES_FILE = WORK / "company_names.csv"
+    OWNER_COUNTRIES_FILE = WORK / "owner_countries.tsv"
     SANCTIONS_FILE = WORK / "sanctions.csv"
     SANCTION_IDS_FILE = WORK / "sanction_ids.csv"
     UK_NAMES_FILE = WORK / "uk_sanctions.csv"
@@ -52,6 +54,7 @@ def use_work_dir(work):
 
 use_work_dir(ROOT / "data" / "work")
 STATEMENT_DIR = None
+KNOWN_NUMBERS = set()
 
 FLAG_CATEGORIES = {
     "no-individual-or-entity-with-signficant-control": "no-registrable-person",
@@ -117,6 +120,22 @@ def person_key(name, year, month):
 def person_normalised(name):
     text = HONORIFICS.sub("", " ".join(name.casefold().split()))
     return normalise(text, "entity")
+
+
+def load_owner_countries():
+    if not OWNER_COUNTRIES_FILE.exists():
+        sys.exit(f"missing {OWNER_COUNTRIES_FILE}; run scripts/extract_owner_countries.py")
+    with open(OWNER_COUNTRIES_FILE, newline="") as handle:
+        return {(pad_number(row["company_number"]), row["name"], row["registration_number"]): row["country"]
+                for row in csv.DictReader(handle, delimiter="\t")}
+
+
+def owner_number(row, known, countries):
+    number = pad_number(row["registration_number"])
+    if number in known or not is_placeholder(number):
+        return number
+    country = countries.get((pad_number(row["company_number"]), row["name"], row["registration_number"]), "")
+    return owner_key(number, row["name"], country)
 
 
 def load_company_names():
@@ -296,14 +315,17 @@ def relationship_type(row):
     return "OWNS" if row["shares_lo"] else "CONTROLS"
 
 
-def select(parts, max_companies):
+def select(parts, max_companies, registry, countries):
+    global KNOWN_NUMBERS
     registered = set()
-    corporate_edges = []
+    corporate_rows = []
     for row in rows(parts):
         owned = pad_number(row["company_number"])
         registered.add(owned)
         if row["kind"] == "C" and row["registration_number"].strip():
-            corporate_edges.append((owned, pad_number(row["registration_number"]), row))
+            corporate_rows.append((owned, row))
+    KNOWN_NUMBERS = registered | set(registry)
+    corporate_edges = [(owned, owner_number(row, KNOWN_NUMBERS, countries), row) for owned, row in corporate_rows]
     corporate_edges.sort(key=lambda edge: (edge[0], edge[1]))
     companies = {}
     chosen = []
@@ -522,7 +544,8 @@ def main():
     STATEMENT_DIR = Path(parts[0]).resolve().parent
     started = time.time()
     registry = load_company_names()
-    registered, companies, corporate_edges = select(parts, args.max_companies)
+    countries = load_owner_countries()
+    registered, companies, corporate_edges = select(parts, args.max_companies, registry, countries)
     stats = defaultdict(int)
     files, register_counts = write_graph(parts, registered, companies, corporate_edges, registry, stats, args.csv_dir)
     transfers.extend_graph(sys.modules[__name__], files, args.csv_dir, WORK, args.ceased_scope)

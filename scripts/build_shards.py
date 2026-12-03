@@ -103,10 +103,10 @@ def build_shard(members, tables, index, incoming, controls, listings, flags, pre
         for _ in range(OWNER_HOPS):
             following = []
             for target in frontier:
-                for table, position in incoming.get(target, ()):
+                for table, position in [*incoming.get(target, ()), *controls.get(target, ())]:
                     rows[table].add(position)
                     start = tables[table][position][0]
-                    if table == "owns_company":
+                    if table in ("owns_company", "controls_company"):
                         nodes["companies"].add(start)
                         if start not in seen:
                             seen.add(start)

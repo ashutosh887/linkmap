@@ -1,20 +1,20 @@
-local build served from web/dist
-base: http://127.0.0.1:49632/
+local build served from a private copy of web/dist, shards rebuilt 3 Dec with CONTROLS in the closure
+base: http://127.0.0.1:65222/
 page errors: 0
-engine load (wasm instantiate), ms: 18
-cold: navigation to first memo on screen, ms: 495 (page script clock 464)
-cold: first shard, wire bytes 383318, json bytes 1494972
-memos opened: 275 (252 needed a shard fetch, 23 reused a cached shard)
-shard fetch ms over uncached opens: median 1, p95 1, max 2
-warm: pull a closure from a cached shard (extract + import), ms: median 1.2
-memo query time in WASM, ms: median 4.7, p95 5.7, max 9.7
-open to memo data (pull, import and all queries), ms wall: median 16, p95 22, max 27
-shard wire bytes: min 82386, median 392939, max 436337
+engine load (wasm instantiate), ms: 24
+cold: navigation to first memo on screen, ms: 538 (page script clock 513)
+cold: first shard, wire bytes 397170, json bytes 1550845
+memos opened: 278 (252 needed a shard fetch, 26 reused a cached shard)
+shard fetch ms over uncached opens: median 1, p95 4, max 5
+warm: pull a closure from a cached shard (extract + import), ms: median 1.4
+memo query time in WASM, ms: median 10.0, p95 14.4, max 23.6
+open to memo data (pull, import and all queries), ms wall: median 22, p95 29, max 35
+shard wire bytes: min 82386, median 405903, max 450870
 nodes pulled per memo: min 1, median 4, max 11
-search 'bank saderat': 1 hits of 1, 1 name chunk(s), 7 ms
-search 'tesco': 25 hits of 98, 1 name chunk(s), 5 ms
-search 'willett hotel': 1 hits of 1, None name chunk(s), 519 ms
-search 'saderat': 0 hits of 0, 1 name chunk(s), 10 ms
+search 'bank saderat': 1 hits of 1, 1 name chunk(s), 10 ms
+search 'tesco': 25 hits of 98, 1 name chunk(s), 7 ms
+search 'willett hotel': 1 hits of 1, None name chunk(s), 507 ms
+search 'saderat': 0 hits of 0, 1 name chunk(s), 15 ms
 search 'bank saderat': 1 hits of 1, 1 name chunk(s), 0 ms
-search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 9 ms
-search 'ab': 0 hits of None, None name chunk(s), 0 ms
+search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 8 ms
+search 'ab': 0 hits of None, None name chunk(s), 1 ms

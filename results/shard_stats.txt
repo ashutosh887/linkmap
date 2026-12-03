@@ -5,12 +5,12 @@ eu_listings: 59
 has_lei_edges: 9179
 declared_parent_edges: 14671
 shard_files: 204
-shard_bytes_total: 76585349
-shard_bytes_largest: 436337
-shard_bytes_median: 391488
+shard_bytes_total: 79682115
+shard_bytes_largest: 450870
+shard_bytes_median: 404609
 name_files: 103
 name_entries: 809280
 name_bytes: 10327588
 name_biggest_file_bytes: 116431
 files_total: 307
-bytes_total: 86912937
+bytes_total: 90009703
