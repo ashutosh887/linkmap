@@ -5,6 +5,7 @@ import { badgeDataUrl, badgeSnippets, badgeSvg, type BadgeSegment } from '@/engi
 import { incompleteCount } from '@/engine/incomplete';
 import { loadStoreInfo } from '@/engine/markdown';
 import type { Memo } from '@/engine/types';
+import { MemoSection } from './MemoSection';
 import type { Rulings } from './rulingModel';
 
 const TONE = { blocked: 'blocked', possible: 'possible', ok: 'clear' } as const;
@@ -23,13 +24,13 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
     const ruled = (status: keyof typeof TONE) => (incomplete && status === 'ok' ? 'possible' : TONE[status]);
     const segments: BadgeSegment[] = [
       { text: `LinkMap ${memo.number}`, tone: 'label' },
-      { text: `OFAC ${rulings.ofac.word}`, tone: ruled(rulings.ofac.description.status) },
-      { text: `UK ${rulings.uk.word}`, tone: ruled(rulings.uk.description.status) },
+      { text: `OFAC ${rulings.ofac.short}`, tone: ruled(rulings.ofac.description.status) },
+      { text: `UK ${rulings.uk.short}`, tone: ruled(rulings.uk.description.status) },
       ...(incomplete ? [{ text: 'INCOMPLETE', tone: 'possible' } satisfies BadgeSegment] : []),
       { text: snapshot, tone: 'label' },
     ];
     const built = badgeSvg(memo.number, segments);
-    const description = `LinkMap screening lead for company ${memo.number}: OFAC ${rulings.ofac.word}, UK ${rulings.uk.word}${incomplete ? ', INCOMPLETE' : ''}, ${snapshot}`;
+    const description = `LinkMap screening lead for company ${memo.number}: OFAC ${rulings.ofac.short}, UK ${rulings.uk.short}${incomplete ? ', INCOMPLETE' : ''}, ${snapshot}`;
     return { svg: built, alt: description, snippets: badgeSnippets(memo.number, built, `${SITE}/screen/${memo.number}`, description) };
   }, [memo.number, rulings, incomplete, snapshot]);
   const copy = async (label: string, text: string) => {
@@ -50,20 +51,23 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
     setStatus(`Saved linkmap-badge-${memo.number}.svg`);
   };
   return (
-    <section id="badge" aria-labelledby="badge-title" data-testid="badge" className="scroll-mt-20">
-      <h3 id="badge-title" className="font-heading text-2xl">Embed this verdict</h3>
-      <p className="mt-1 max-w-prose text-sm text-ink-soft">
+    <MemoSection
+      id="badge"
+      testId="badge"
+      title="Embed this verdict"
+      lede={<>
         A small badge of this memo's two results as of the register snapshot date printed on it, drawn in your browser. It never updates: a later designation or register change is not reflected, so treat an old badge as stale. It links to /screen/{memo.number}. A screening lead, not legal advice.
         When the memo is INCOMPLETE, the badge shows the results in amber, because the screen did not reach every owner.
         GitHub strips inline data images from README files: download the SVG and commit it there. The HTML snippet works wherever inline images are allowed.
-      </p>
-      <p className="mt-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      </>}
+    >
+      <p><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
+      <div className="mt-4 flex flex-wrap gap-2">
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('HTML snippet', snippets.html)}><CopyIcon />Copy HTML</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('Markdown snippet', snippets.markdown)}><CopyIcon />Copy Markdown</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={download}><DownloadIcon />Download SVG</Button>
       </div>
-      <p role="status" className="mt-2 text-xs font-medium text-teal">{status}</p>
-    </section>
+      <p role="status" className="mt-2 text-sm text-teal">{status}</p>
+    </MemoSection>
   );
 }

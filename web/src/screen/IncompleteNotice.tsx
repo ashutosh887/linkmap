@@ -3,10 +3,10 @@ import { INCOMPLETE_ABSENT_NOTE, incompleteBranchLine, incompleteCount, incomple
 import type { IncompleteView } from '@/engine/types';
 
 export function IncompleteNotice({ incomplete }: { incomplete: IncompleteView }) {
-  if (!incompleteCount(incomplete)) return <p data-testid="incomplete-absent" className="mb-4 text-sm text-ink-soft">{INCOMPLETE_ABSENT_NOTE}</p>;
+  if (!incompleteCount(incomplete)) return <p data-testid="incomplete-absent" className="text-sm text-ink-soft">{INCOMPLETE_ABSENT_NOTE}</p>;
   return (
-    <div data-testid="incomplete" role="note" className="mb-4 rounded-md border border-review border-l-[6px] bg-review-tint p-4 text-sm">
-      <p className="flex items-start gap-2 font-semibold text-review">
+    <div data-testid="incomplete" role="note" className="border border-review bg-review-tint p-4 text-sm">
+      <p className="flex items-start gap-2 font-medium text-review">
         <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         <span>{incompleteHeadline(incomplete)}.</span>
       </p>

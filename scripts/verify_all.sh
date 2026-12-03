@@ -145,6 +145,12 @@ check_badges() {
   (cd web && node scripts/badge_check.mjs "http://127.0.0.1:$PORT/") && ! grep -q "^FAIL" "$ROOT/results/badge_check.txt"
 }
 
+check_cypher_gate() {
+  "$PYTHON" scripts/cypher_gate.py >/dev/null &&
+    grep -Eq "^([0-9]+) of \1 passed$" results/cypher_gate.txt &&
+    grep -q "^negative controls: 3 of 3 rejected$" results/cypher_gate.txt
+}
+
 check_interactions() {
   (cd web && LINKMAP_URL="http://127.0.0.1:$PORT/" node scripts/interaction_check.mjs)
 }
@@ -156,6 +162,7 @@ step "store opens read-only" check_store_opens
 step "store sha256 matches results/store_info.json" check_store_hash
 step "expected node and edge counts" check_expected_counts
 step "ofac50 counts reproduce results/ofac50_counts.txt" check_ofac50
+step "cypher_gate: every query and recipe parses, reads only, is bounded" check_cypher_gate
 step "what_if_check: 8 of 8 agree, clean rollback" check_what_if
 step "ownership_rings counts reproduce" check_ownership_rings
 

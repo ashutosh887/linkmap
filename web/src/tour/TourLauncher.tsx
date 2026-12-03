@@ -34,7 +34,7 @@ export function TourLauncher({ ready }: { ready: boolean }) {
   return (
     <>
       <div className="mb-3 flex justify-end">
-        <Button type="button" variant={dismissed ? 'ghost' : 'outline'} size="sm" data-testid="tour-start" className="gap-1.5" onClick={() => setOpen(true)}>
+        <Button type="button" variant={dismissed ? 'ghost' : 'outline'} size="sm" data-testid="tour-start" className="h-11 gap-1.5" onClick={() => setOpen(true)}>
           <CompassIcon />
           {dismissed ? 'Take the tour' : 'Take the tour, about 60 seconds'}
         </Button>

@@ -1,5 +1,4 @@
 import { lazy, Suspense } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { InfoIcon } from 'lucide-react';
@@ -7,6 +6,7 @@ import type { ChainRow, Memo, Owner } from '@/engine/types';
 import { BASIS_BADGES } from '@/engine/verdicts';
 import { band, formatCount } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { MemoSection } from './MemoSection';
 import { graphMarks, listingText, strongestBasis } from './helpers';
 const OwnershipGraph = lazy(() => import('./OwnershipGraph'));
 
@@ -14,9 +14,9 @@ const chainText = (chain: ChainRow) => chain.path.join(' \u2192 ');
 const chainStakes = (chain: ChainRow) => chain.lo_stakes.map((lo, index) => band(lo, chain.hi_stakes[index] ?? lo)).join(' \u00d7 ');
 
 const VERDICT_STYLE: Record<Owner['verdict'], string> = {
-  confirmed: 'border-teal text-teal bg-accent',
-  possible: 'border-review text-review bg-review-tint',
-  'below 25%': 'border-rule text-ink-soft bg-muted',
+  confirmed: 'text-teal font-semibold',
+  possible: 'text-review font-semibold',
+  'below 25%': 'text-ink-soft',
 };
 
 function OwnerDetail({ owner }: { owner: Owner | undefined }) {
@@ -27,8 +27,8 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
   const rawHi = owner.chains.reduce((sum, chain) => sum + chain.chain_hi, 0);
   const capped = rawLo > 100 || rawHi > 100;
   return (
-    <div data-testid="owner-detail" className="rounded-md border border-rule bg-sheet p-4">
-      <h4 className="font-heading text-lg">
+    <div data-testid="owner-detail" className="border-t border-rule pt-4">
+      <h4 className="font-heading text-xl font-medium">
         {owner.name}: <span className="num">{band(owner.lo, owner.hi)}</span>
       </h4>
       <p className="mt-1 text-sm text-ink-soft">
@@ -36,7 +36,7 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
       </p>
       <ol className="chains mt-3 space-y-2">
         {owner.chains.map((chain) => (
-          <li key={chain.rel_ids.join()} className="border-l-2 border-teal-mid pl-3 text-sm">
+          <li key={chain.rel_ids.join()} className="border-l border-teal pl-3 text-sm">
             <div>{chainText(chain)}</div>
             <div className="num text-ink-soft">{chainStakes(chain)} = {band(chain.chain_lo, chain.chain_hi)}</div>
           </li>
@@ -60,33 +60,28 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
   const toggle = (ownerId: string) => onSelect(ownerId === selectedId ? null : ownerId);
   return (
     <>
-      <section id="graph" aria-labelledby="graph-title" className="scroll-mt-20">
-        <h3 id="graph-title" className="font-heading text-2xl">Ownership graph</h3>
-        <p className="mt-1 max-w-prose text-sm text-ink-soft">
-          Percentages are the stake along each link. Select an owner to trace the chains behind its share.
-        </p>
-        <div className="mt-4 space-y-4">
+      <MemoSection id="graph" title="Ownership graph" lede="Percentages are the stake along each link. Select an owner to trace the chains behind its share.">
+        <div className="space-y-6">
           {memo.edges.length ? (
-            <Suspense fallback={<div className="h-[360px] rounded-md border border-rule bg-sheet" aria-hidden="true" />}>
+            <Suspense fallback={<div className="h-[360px] border border-rule" aria-hidden="true" />}>
               <OwnershipGraph memo={memo} selectedId={selectedId} onSelect={toggle} marks={graphMarks(memo)} />
             </Suspense>
           ) : null}
           <OwnerDetail owner={selected} />
         </div>
-      </section>
-      <section id="owners" aria-labelledby="owners-title" className="scroll-mt-20">
-        <h3 id="owners-title" className="font-heading text-2xl">Owners now, at the 25% threshold</h3>
+      </MemoSection>
+      <MemoSection id="owners" title="Owners now, at the 25% threshold">
         {memo.owners.length ? (
-          <div className="mt-4 overflow-hidden rounded-md border border-rule bg-sheet">
+          <div className="border-y border-ink">
             <Table data-testid="owners-table">
               <TableHeader>
-                <TableRow className="bg-muted/70 hover:bg-muted/70">
-                  <TableHead className="px-3">Owner</TableHead>
-                  <TableHead className="hidden sm:table-cell">Type</TableHead>
-                  <TableHead className="text-right">Effective share</TableHead>
-                  <TableHead>25% verdict</TableHead>
-                  <TableHead className="hidden text-right md:table-cell">Chains</TableHead>
-                  <TableHead className="hidden pr-3 text-right md:table-cell">Witness</TableHead>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="text-ink-soft">Owner</TableHead>
+                  <TableHead className="hidden text-ink-soft sm:table-cell">Type</TableHead>
+                  <TableHead className="text-right text-ink-soft">Effective share</TableHead>
+                  <TableHead className="text-ink-soft">25% verdict</TableHead>
+                  <TableHead className="hidden text-right text-ink-soft md:table-cell">Chains</TableHead>
+                  <TableHead className="hidden text-right text-ink-soft md:table-cell">Witness</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -104,22 +99,25 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                           toggle(owner.ownerId);
                         }
                       }}
-                      className={cn('cursor-pointer', isSelected && 'selected bg-accent hover:bg-accent')}
+                      className={cn('cursor-pointer', isSelected && 'selected bg-accent hover:bg-accent shadow-[inset_2px_0_0_var(--color-teal)]')}
                     >
-                      <TableCell className="px-3 whitespace-normal">
+                      <TableCell className="whitespace-normal">
                         <span className="font-medium">{owner.name}</span>
-                        <span className="mt-1 flex flex-wrap gap-1">
-                          {owner.listings.length ? <Badge variant="outline" className="border-stamp text-stamp">SDN {BASIS_BADGES[strongestBasis(owner.listings)]}</Badge> : null}
-                          {owner.ukListings.length ? <Badge variant="outline" className="border-stamp text-stamp">UK {BASIS_BADGES[strongestBasis(owner.ukListings)]}</Badge> : null}
-                        </span>
+                        {owner.listings.length || owner.ukListings.length ? (
+                          <span className="mt-0.5 block text-xs text-stamp">
+                            {owner.listings.length ? `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}` : ''}
+                            {owner.listings.length && owner.ukListings.length ? ', ' : ''}
+                            {owner.ukListings.length ? `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}` : ''}
+                          </span>
+                        ) : null}
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{owner.type}</TableCell>
                       <TableCell className="num text-right">{band(owner.lo, owner.hi)}</TableCell>
                       <TableCell>
-                        <span className={cn('pill inline-block border px-1.5 py-0.5 text-xs font-semibold', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</span>
+                        <span className={cn('pill text-sm', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</span>
                       </TableCell>
                       <TableCell className="num hidden text-right md:table-cell">{owner.chainCount}</TableCell>
-                      <TableCell className="num hidden pr-3 text-right md:table-cell">{owner.witnessK} of {formatCount(owner.witnessN)}</TableCell>
+                      <TableCell className="num hidden text-right md:table-cell">{owner.witnessK} of {formatCount(owner.witnessN)}</TableCell>
                     </TableRow>
                   );
                 })}
@@ -127,7 +125,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
             </Table>
           </div>
         ) : (
-          <Alert className="mt-4">
+          <Alert>
             <InfoIcon />
             <AlertTitle>No owners recorded.</AlertTitle>
             <AlertDescription>
@@ -135,7 +133,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
             </AlertDescription>
           </Alert>
         )}
-      </section>
+      </MemoSection>
     </>
   );
 }

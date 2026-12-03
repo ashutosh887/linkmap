@@ -1,0 +1,35 @@
+Relate by Neo4j Hackathon: LinkMap. Cypher gate
+Relate v1.5.0, store: linkmap.rl, every statement planned with EXPLAIN on a read-only relate serve, nothing executed
+checks: parses, no write operator or keyword, bounded by LIMIT or a company key or a --timeout, recipes pass --read-only
+pass  file  queries/control_paths.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/effective_ownership.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/incomplete_branches.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/ofac_50.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/ofac_50_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/one_designation_away.cypher  bound: limit  --safe: safe
+pass  file  queries/owners_as_of.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/owners_on_designation_date.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/ownership_chains.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/ownership_rings.cypher  bound: whole graph  --safe: refused by --safe
+pass  file  queries/post_designation_transfers.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/psc_flags.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/search_company.cypher  bound: limit  --safe: safe with LIMIT appended
+pass  file  queries/threshold_25.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/uk_owned_or_controlled.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  file  queries/uk_owned_or_controlled_all.cypher  bound: whole graph  --safe: safe with LIMIT appended
+pass  file  queries/witness.cypher  bound: keyed  --safe: safe with LIMIT appended
+pass  recipe 1  Find a company by name  bound: limit  --safe: safe with LIMIT appended
+pass  recipe 2  Who owns company X, with the chain  bound: keyed  --safe: safe with LIMIT appended
+pass  recipe 3  Who crosses 25 percent, summed over chains  bound: keyed  --safe: safe with LIMIT appended
+pass  recipe 4  Is company X blocked at 50 percent (OFAC)  bound: keyed  --safe: safe with LIMIT appended
+pass  recipe 5  Is company X owned or controlled under the UK test  bound: keyed  --safe: safe with LIMIT appended
+pass  recipe 6  One designation away  bound: limit  --safe: safe
+pass  recipe 7  Ownership loops  bound: whole graph with timeout  --safe: refused by --safe
+pass  recipe 8  INCOMPLETE branches  bound: keyed  --safe: safe with LIMIT appended
+pass  recipe 9  Divestments to review  bound: whole graph with timeout  --safe: safe with LIMIT appended
+pass  recipe 10  Person matches confirmed by birth month and year  bound: limit  --safe: safe
+rejected  control  write  writes: operators SetProperty, keywords SET
+rejected  control  syntax error  does not parse: syntax error: parse error: expected RightParen, got "RETURN" (RETURN)   EXPLAIN MATCH (c:Compa
+rejected  control  unbounded read  whole-graph statement without --timeout or LIMIT
+negative controls: 3 of 3 rejected
+27 of 27 passed

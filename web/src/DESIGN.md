@@ -58,6 +58,17 @@ Body measure: `prose-measure` (62ch). Links in prose: `link` class (teal, hairli
 - `CodeBlock`: sheet background, hairline, mono.
 - `Separator`: use instead of a styled `hr`.
 
+## Memo page
+
+- One h1 per page. On `/screen/:number` the h1 is the visually hidden "Screen a company"; the company name is the h2 at the top of the summary column.
+- Summary column (`SummaryPanel`): a ruled definition list. Company, number, status line, the two rulings as `dt`/`dd` rows in their verdict colour, the key counts, then the download. No cards, no stamps.
+- Section index (`SectionNav`): sticky list in the left column on desktop, a sticky native select under the header on mobile. Its sections are Ruling, Ownership graph, Owners, Control paths, Loops, One designation away and Cypher console.
+- Every memo section uses `MemoSection`: a 1px ink rule on top, a serif h3, an optional `text-sm` lede.
+- The ruling is two ruled cells side by side. A 3px top bar carries the verdict colour.
+- An INCOMPLETE memo never shows green. A clean result is worded "Not blocked in what the screen could see" and shown in `review` amber, with a one-line caveat. Green (`clear`) is only for a complete, clean memo. Red stays for blocked.
+- Tables and lists use hairlines (`border-y border-rule`, `divide-rule`). Verdicts and listings in tables are coloured words, not chips.
+- Cypher text uses `CodeBlock`.
+
 ## Motion
 
 Only opacity and 4px translate, 240ms or less. Everything is switched off under `prefers-reduced-motion` by the global rule in `index.css`. The busy bar in Screen is the only looping animation.

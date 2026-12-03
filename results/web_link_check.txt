@@ -1,19 +1,19 @@
 PASS data/LICENCES.md
 PASS linkmap.rl
-FAIL results/badge_check.txt (not tracked in git, so the GitHub link 404s)
+PASS results/badge_check.txt
 PASS results/bolt_check.txt
 PASS results/ceased_edges_counts.txt
 PASS results/eval_results.txt
 PASS results/extension_counts.txt
 PASS results/graph_counts.txt
 PASS results/handcheck_live.txt
-FAIL results/incomplete_counts.txt (not tracked in git, so the GitHub link 404s)
+PASS results/incomplete_counts.txt
 PASS results/independent_walk.txt
 PASS results/mcp_transcript.txt
 PASS results/memo_timing.txt
 PASS results/neo4j_roundtrip.txt
 PASS results/ofac50_counts.txt
-FAIL results/one_away_counts.txt (not tracked in git, so the GitHub link 404s)
+PASS results/one_away_counts.txt
 PASS results/ownership_rings.txt
 PASS results/person_matching.txt
 PASS results/portfolio_check.txt
@@ -37,11 +37,11 @@ PASS scripts/build_shards.py
 PASS scripts/eval_run.py
 PASS scripts/extension_counts.py
 PASS scripts/handcheck_live_check.py
-FAIL scripts/incomplete_counts.py (not tracked in git, so the GitHub link 404s)
+PASS scripts/incomplete_counts.py
 PASS scripts/independent_walk.py
 PASS scripts/mcp_transcript.py
 PASS scripts/ofac50.py
-FAIL scripts/one_away_counts.py (not tracked in git, so the GitHub link 404s)
+PASS scripts/one_away_counts.py
 PASS scripts/ownership_rings.py
 PASS scripts/person_matching.py
 PASS scripts/person_matching_report.py
@@ -55,6 +55,6 @@ PASS scripts/usefulness.py
 PASS scripts/web_api_parity.py
 PASS scripts/what_if_check.py
 PASS scripts/what_if_handcheck.py
-FAIL web/scripts/badge_check.mjs (not tracked in git, so the GitHub link 404s)
+PASS web/scripts/badge_check.mjs
 PASS web/scripts/portfolio_check.mjs
-53 of 59 linked repo paths and routes exist
+59 of 59 linked repo paths and routes exist

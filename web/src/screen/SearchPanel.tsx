@@ -153,7 +153,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
       {scanError ? <p role="status" className="mt-2 text-sm text-stamp">Could not read the name files: {scanError}. Try again.</p> : null}
       {compact ? (
         <details className="mt-2 text-sm">
-          <summary className="cursor-pointer text-teal underline-offset-4 hover:underline">Examples and engine status</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-teal underline-offset-4 hover:underline">Examples and engine status</summary>
           <Examples activeNumber={activeNumber} onOpen={onOpen} />
           <div className="mt-3"><EngineStatus /><Notice companies={companies} /></div>
         </details>

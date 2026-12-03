@@ -121,11 +121,11 @@ export default function Tour({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="tour-title"
         aria-describedby="tour-body"
-        className="absolute rounded-md border border-rule bg-sheet p-4 shadow-lg"
+        className="absolute rounded-md border border-rule bg-sheet p-4"
         style={cardStyle}
       >
         <div className="flex items-start justify-between gap-3">
-          <p className="text-xs font-medium text-teal" aria-live="polite">Step {index + 1} of {steps.length}</p>
+          <p className="text-sm font-medium text-teal" aria-live="polite">Step {index + 1} of {steps.length}</p>
           <Button type="button" variant="ghost" size="icon-sm" aria-label="Close the tour" onClick={close}>
             <XIcon />
           </Button>

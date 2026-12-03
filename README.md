@@ -140,7 +140,7 @@ Around the memo: `/portfolio` screens up to 500 numbers in the browser, `/what-i
 
 [![The live screening memo for CEVA GROUND LOGISTICS UK LIMITED (01544410)](assets/readme/linkmap-memo-01544410.png)](https://trylinkmap.vercel.app/screen/01544410)
 
-*CEVA Ground Logistics UK (01544410): the owner at designation, and when its stake ended. Screenshots are the first screen of the live pages at 1280 px wide (`web/scripts/readme_shots.mjs`), taken before the INCOMPLETE label and the badge were added.*
+*CEVA Ground Logistics UK (01544410): the owner at designation, and when its stake ended. Screenshots are the first screen of the live pages at 1280 px wide (`web/scripts/readme_shots.mjs`).*
 
 ## Results
 

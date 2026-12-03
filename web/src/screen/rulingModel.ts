@@ -7,7 +7,9 @@ import type { StampTone } from '@/components/Stamp';
 
 export interface Ruling {
   word: string;
+  short: string;
   description: Description;
+  caveat: string | null;
 }
 
 export interface Rulings {
@@ -64,9 +66,19 @@ export function rulingsOf(memo: Memo): Rulings {
       : incomplete ? 'Neither law finds a listed owner among the owners the screen could see'
       : 'Neither law finds a listed owner'
     : ofacText.status === ukText.status ? 'Both laws reach the same answer' : 'The two laws disagree';
+  const caveat = 'Not a full clearance: the screen did not reach every owner.';
+  const rule = (status: Description, seenWord: string, word: string): Ruling => {
+    const unfinished = incomplete && status.status === 'ok';
+    return {
+      word: unfinished ? seenWord : word,
+      short: word,
+      description: unfinished ? { ...status, status: 'possible' } : status,
+      caveat: unfinished ? caveat : null,
+    };
+  };
   return {
-    ofac: { word: ofac ? OFAC_WORDS[ofac.verdict] : listed ? 'Listed directly' : 'Not blocked', description: ofacText },
-    uk: { word: uk ? UK_WORDS[uk.verdict] : designated ? 'Designated directly' : 'Not owned or controlled', description: ukText },
+    ofac: rule(ofacText, 'Not blocked in what the screen could see', ofac ? OFAC_WORDS[ofac.verdict] : listed ? 'Listed directly' : 'Not blocked'),
+    uk: rule(ukText, 'Not owned or controlled in what the screen could see', uk ? UK_WORDS[uk.verdict] : designated ? 'Designated directly' : 'Not owned or controlled'),
     summary,
     finding,
   };

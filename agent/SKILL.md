@@ -17,6 +17,10 @@ relate --database ./linkmap.rl --read-only --mode envelope --param number='"0018
 
 Exit codes: 0 success (an empty result is also 0), 1 runtime failure, 2 usage error, 5 locked store, 6 rejected statement (syntax, or a write against the read-only store), 7 timeout. Run `relate agent-context` for the full flag list.
 
+## Safe mode
+
+The MCP server runs with `--read-only --safe`. `--safe` refuses a `MATCH` read with no `LIMIT` and no reducing aggregate, and a new named node without a label. The recipes below are bounded by a company number, so through MCP append `LIMIT 200` to them. Without it the server answers `SafeModeViolation` (exit code 6 on the CLI). `--read-only` alone is what blocks writes. `results/cypher_gate.txt` lists which statements `--safe` accepts.
+
 ## Row-limit habits
 
 - Add `LIMIT` to any exploratory statement. The recipes below are bounded by one company or by a stated limit.
@@ -99,7 +103,7 @@ Rows: 1
 
 ### 9. Divestments to review
 ```bash
-relate --database ./linkmap.rl --read-only --mode envelope --param window=30 "$(cat queries/post_designation_transfers.cypher)"
+relate --database ./linkmap.rl --read-only --mode envelope --timeout 600000 --param window=30 "$(cat queries/post_designation_transfers.cypher)"
 ```
 Rows: 1
 

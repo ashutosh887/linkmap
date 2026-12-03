@@ -1,0 +1,63 @@
+GLEIF layer prototype: UK LEIs joined to the LinkMap PSC graph
+
+Level 1 source: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308350/20261202-1600-gleif-goldencopy-lei2-golden-copy.csv.zip
+Level 2 source: https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/02/1308395/20261202-1600-gleif-goldencopy-rr-golden-copy.csv.zip
+Publisher: GLEIF Golden Copy, publish date 2026-12-02 16:00 UTC, licence CC0 1.0 (https://www.gleif.org/en/about/open-data)
+PSC graph: linkmap.rl, opened read-only. GLEIF graph: data/work/gleif.rl
+Parent links used: ACTIVE IS_DIRECTLY_CONSOLIDATED_BY and IS_ULTIMATELY_CONSOLIDATED_BY between two LEIs
+
+GLEIF store: 166752 LegalEntity nodes, 17263 DIRECT_PARENT, 18325 ULTIMATE_PARENT
+LEI records with registration authority RA000585 (Companies House): 114799
+Distinct Companies House numbers among them: 114624
+   found in Companies House BasicCompanyData 2026-12-01 (live companies): 97645
+   linkmap.rl holds only companies on a corporate PSC edge (owner or owned) or a list match (scripts/build_graph.py select), so most UK LEIs are not in it
+
+1. UK LEIs matched to a Company node in linkmap.rl by company number: 50075 LEIs, 49973 distinct numbers
+   of which the company is only an owner or list match in the store (external=true): 5767
+2. Of those, with a GLEIF parent (direct or ultimate): 7978
+   with a direct parent: 7064; with an ultimate parent: 7607
+3. Of those, with at least one GLEIF parent that is not a corporate owner anywhere above the company in the PSC graph (up to 8 hops, OWNS or CONTROLS): 3108
+   companies with a GLEIF parent but no corporate owner at all in the PSC graph: 533
+   distinct absent parent LEIs: 1786; of these registered outside Companies House: 1435
+   absent parents by legal address country, top 10: GB 404, US 342, DE 124, FR 88, JP 72, NL 63, CH 50, SE 46, IN 44, LU 42
+   parent links by kind and how the PSC graph holds the parent:
+     DIRECT_PARENT absent: 2253
+     DIRECT_PARENT name: 583
+     DIRECT_PARENT number: 4228
+     ULTIMATE_PARENT absent: 2721
+     ULTIMATE_PARENT name: 802
+     ULTIMATE_PARENT number: 4084
+   A parent counts as present when an owner in the chain has the parent's Companies House number or registration authority entity id, or the same normalised name as the parent.
+
+4. GLEIF parents of matched companies checked against OFAC SDN and the UK Sanctions List: 3820 distinct parents
+   LEIs quoted in list entries (Legal Entity Number): 176
+   exact LEI matches: 0 (of absent parents: 0)
+   exact Companies House registration-number matches: 0 (of absent parents: 0)
+   exact normalised-name leads, strong under the repo rule: 1 (of absent parents: 0)
+   exact normalised-name leads, weak: 1 (of absent parents: 0)
+   Strong name rule as in scripts/ofac50.py, applied per list: one entry on that list for the name, a primary name rather than an alias only, 2 or more tokens. Name leads are leads, not matches.
+   name_weak: SIG PLC (213800VDC1BKJEZ8PV53, GB) -> UK INU0270; parent of 1 matched UK companies; present in PSC chain
+   name_strong: BANK SADERAT IRAN (549300KBNGV4NYY3GE68, IR) -> OFAC SDN 10368, UK INU0302; parent of 1 matched UK companies; present in PSC chain
+
+5. Example companies where GLEIF names a parent the PSC register does not
+   1. CNA INSURANCE COMPANY LIMITED, company 00000950, LEI 2138005IN7V37NDR3H65
+      GLEIF ULTIMATE_PARENT: LOEWS CORPORATION (R8V1FN4M5ITGZOG7BS19, US, registration authority RA000602 id 733122)
+      PSC register owner: Company CNA EUROPE HOLDINGS LIMITED 03526047, OWNS 75-100%
+   2. BA (GI) LIMITED, company 00003002, LEI 549300ZTZZO4A3FXBX65
+      GLEIF DIRECT_PARENT: NATIONAL INDEMNITY COMPANY (25490048BWQX1WZUAN47, US, registration authority RA000746 id 20087)
+      PSC register owner: Company Berkshire Hathaway Inc. 47-0813844, CONTROLS control only
+   3. STADCO LIMITED, company 00008614, LEI 529900LTNZ4PNDRBBD27
+      GLEIF DIRECT_PARENT: MAGNA INTERNATIONAL INC. (95RWVLFZX6VGDZNNTN43, CA, registration authority RA000079 id 1982928)
+      GLEIF ULTIMATE_PARENT: MAGNA INTERNATIONAL INC. (95RWVLFZX6VGDZNNTN43, CA, registration authority RA000079 id 1982928)
+      PSC register owner: Company STADCO AUTOMOTIVE LIMITED 07163622, OWNS 75-100%
+   4. FERGUSON UK HOLDINGS LIMITED, company 00029846, LEI 54930002PNHNLUYPJH03
+      GLEIF DIRECT_PARENT: FERGUSON HOLDINGS LIMITED (2138005UHP5J9Y2RM657, JE, registration authority RA000414 id 106605)
+      GLEIF ULTIMATE_PARENT: FERGUSON ENTERPRISES INC. (2138003JYQMRP3SLX189, US, registration authority RA000602 id 3047060)
+      PSC register: no owner in the store
+   5. COBHAM LIMITED, company 00030470, LEI 213800A41R9NL49E5632
+      GLEIF DIRECT_PARENT: AI CONVOY (LUXEMBOURG) S.À R.L. (222100GQMVQ4KP4KJS35, LU, registration authority RA000432 id B236989)
+      GLEIF ULTIMATE_PARENT: AI CONVOY (LUXEMBOURG) S.À R.L. (222100GQMVQ4KP4KJS35, LU, registration authority RA000432 id B236989)
+      PSC register: no owner in the store
+      PSC register flags: no-individual-or-entity-with-signficant-control
+
+Run time: 166 s

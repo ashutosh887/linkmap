@@ -2,7 +2,7 @@
   "mcpServers": {
     "linkmap": {
       "command": "relate",
-      "args": ["serve", "--mcp", "stdio", "--database", "./linkmap.rl", "--read-only"]
+      "args": ["serve", "--mcp", "stdio", "--database", "./linkmap.rl", "--read-only", "--safe"]
     }
   }
 }

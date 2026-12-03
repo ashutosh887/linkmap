@@ -124,7 +124,7 @@ export default function CypherConsole({ number }: { number: string }) {
             data-testid="console-select"
             value={selected}
             onChange={(event) => pick(event.target.value)}
-            className="h-10 w-full rounded-md border border-rule bg-sheet px-2 font-mono text-sm"
+            className="h-11 w-full rounded-md border border-input bg-sheet px-2 font-mono text-sm"
           >
             {selected === CUSTOM_ID ? <option value={CUSTOM_ID}>Edited query</option> : null}
             <optgroup label="Statements the memo ran">
@@ -135,7 +135,7 @@ export default function CypherConsole({ number }: { number: string }) {
             </optgroup>
           </select>
         </div>
-        <Button type="button" variant="outline" size="sm" className="h-10 gap-1.5" disabled={!current && selected !== CUSTOM_ID} onClick={() => pick(current?.id ?? DEFAULT_QUERY_ID)}>
+        <Button type="button" variant="outline" size="sm" className="h-11 gap-1.5" disabled={!current && selected !== CUSTOM_ID} onClick={() => pick(current?.id ?? DEFAULT_QUERY_ID)}>
           <RotateCcwIcon />
           Reset
         </Button>
@@ -158,14 +158,14 @@ export default function CypherConsole({ number }: { number: string }) {
           }
         }}
         rows={12}
-        className="block max-h-[28rem] min-h-48 w-full resize-y rounded-sm border border-teal-deep bg-teal-deep p-3 font-mono text-xs leading-relaxed text-[#d7e5e1] outline-none focus-visible:ring-3 focus-visible:ring-teal-mid"
+        className="block max-h-[28rem] min-h-48 w-full resize-y rounded-md border border-rule bg-sheet p-3 font-mono text-[0.8125rem] leading-relaxed text-ink outline-none focus-visible:ring-3 focus-visible:ring-teal-mid"
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" data-testid="console-run" className="h-10 gap-1.5 px-4" disabled={busy || !text.trim()} onClick={() => void execute()}>
+        <Button type="button" data-testid="console-run" className="h-11 gap-1.5 px-4" disabled={busy || !text.trim()} onClick={() => void execute()}>
           <PlayIcon />
           {busy ? 'Running' : 'Run'}
         </Button>
-        <Button type="button" variant="outline" size="sm" className="h-10 gap-1.5" onClick={() => void copy('query', text)} aria-label="Copy the query">
+        <Button type="button" variant="outline" size="sm" className="h-11 gap-1.5" onClick={() => void copy('query', text)} aria-label="Copy the query">
           {copied === 'query' ? <CheckIcon /> : <CopyIcon />}
           {copied === 'query' ? 'Copied' : 'Copy'}
         </Button>
@@ -203,7 +203,7 @@ export default function CypherConsole({ number }: { number: string }) {
           role="region"
           aria-label="Query results"
           tabIndex={0}
-          className="max-h-[28rem] overflow-auto rounded-md border border-rule bg-sheet outline-none focus-visible:ring-3 focus-visible:ring-teal-mid"
+          className="max-h-[28rem] overflow-auto border-y border-rule outline-none focus-visible:ring-3 focus-visible:ring-teal-mid"
         >
           <Table data-testid="console-table">
             <TableHeader>

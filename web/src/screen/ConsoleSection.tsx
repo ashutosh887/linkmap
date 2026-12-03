@@ -1,27 +1,31 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ChevronDownIcon, TerminalIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { MemoSection } from './MemoSection';
 import { readPermalink } from './consolePermalink';
 
 const CypherConsole = lazy(() => import('./CypherConsole'));
 
 export function ConsoleSection({ number }: { number: string }) {
   const [open, setOpen] = useState(() => readPermalink().kind !== 'none');
-  const section = useRef<HTMLElement>(null);
+  const section = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (readPermalink().kind !== 'none') section.current?.scrollIntoView({ block: 'start' });
   }, []);
   return (
-    <section ref={section} id="run-cypher" aria-labelledby="run-cypher-title" className="scroll-mt-20" data-console-open={open}>
-      <h3 id="run-cypher-title" className="font-heading text-2xl">Run the Cypher</h3>
-      <p className="mt-1 text-sm text-ink-soft">Pick a query from the repo, edit it and run it against the graph loaded in this tab for {number}. Nothing leaves the browser. Copy a link to share the query, or copy the command that runs it on linkmap.rl.</p>
+    <div ref={section} data-console-open={open}>
+    <MemoSection
+      id="run-cypher"
+      title="Run the Cypher"
+      lede={<>Pick a query from the repo, edit it and run it against the graph loaded in this tab for {number}. Nothing leaves the browser. Copy a link to share the query, or copy the command that runs it on linkmap.rl.</>}
+    >
       <Button
         type="button"
         variant="outline"
         data-testid="console-toggle"
         aria-expanded={open}
         aria-controls="run-cypher-body"
-        className="mt-3 h-10 gap-2"
+        className="h-11 gap-2"
         onClick={() => setOpen((value) => !value)}
       >
         <TerminalIcon />
@@ -35,6 +39,7 @@ export function ConsoleSection({ number }: { number: string }) {
           </Suspense>
         ) : null}
       </div>
-    </section>
+    </MemoSection>
+    </div>
   );
 }

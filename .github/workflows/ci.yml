@@ -28,3 +28,8 @@ jobs:
       - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: relate --version
       - run: relate --database ./linkmap.rl --read-only --mode envelope "MATCH (n:Company) RETURN count(n) AS companies"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/cypher_gate.py
+      - run: grep -E "^([0-9]+) of \1 passed$" results/cypher_gate.txt

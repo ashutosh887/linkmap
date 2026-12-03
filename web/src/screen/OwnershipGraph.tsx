@@ -129,7 +129,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
 
   return (
     <TooltipProvider>
-    <div className="relative overflow-hidden rounded-md border border-rule bg-sheet" data-testid="graph">
+    <div className="relative overflow-hidden border border-rule bg-sheet" data-testid="graph">
       <div
         ref={frame}
         role="group"
@@ -197,7 +197,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                   tabIndex={interactive ? 0 : undefined}
                   role={interactive ? 'button' : undefined}
                   aria-pressed={interactive ? selected : undefined}
-                  aria-label={owner ? `${node.name}, ${band(owner.lo, owner.hi)}${listed ? `, listed ${tags.join(' and ')}` : ''}` : undefined}
+                  aria-label={owner ? `${node.name}, ${band(owner.lo, owner.hi)}${listed ? ` ${tags.join(' ')}, listed` : ''}` : undefined}
                   onClick={interactive ? () => onSelect(node.id) : undefined}
                   onKeyDown={interactive ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(node.id); } } : undefined}
                   className={cn('outline-none', interactive && 'cursor-pointer', !inRelevantChain && 'opacity-45', 'focus-visible:[&>rect]:stroke-teal-mid focus-visible:[&>rect]:stroke-[3px]')}
@@ -205,26 +205,26 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                   <rect
                     width={NODE_WIDTH}
                     height={NODE_HEIGHT}
-                    rx={node.type === 'Person' ? 37 : 3}
-                    strokeWidth={selected ? 3 : listed ? 2.5 : 1.5}
+                    rx={node.type === 'Person' ? 37 : 2}
+                    strokeWidth={selected || isTarget ? 3 : listed ? 2.5 : 1.5}
                     className={cn(
-                      isTarget ? 'fill-teal-deep stroke-teal-deep' : listed ? 'fill-stamp-tint stroke-stamp' : selected ? 'fill-accent stroke-teal' : 'fill-sheet stroke-ink-soft',
+                      isTarget ? 'fill-sheet stroke-ink' : listed ? 'fill-stamp-tint stroke-stamp' : selected ? 'fill-accent stroke-teal' : 'fill-sheet stroke-ink-soft',
                     )}
                   />
-                  {node.lines.map((line, index) => (
-                    <text key={line} x={node.type === 'Person' ? 20 : 12} y={nameY + index * 19} className={cn('text-[16px] font-semibold', isTarget ? 'fill-white' : 'fill-ink')}>
-                      {line}
-                    </text>
-                  ))}
-                  <text x={node.type === 'Person' ? 20 : 12} y={subY} className={cn('num text-[13.5px]', isTarget ? 'fill-[#b4cbc5]' : 'fill-ink-soft')}>
-                    {sub}
+                  <text className="text-[15px] font-semibold fill-ink">
+                    {node.lines.map((line, index) => (
+                      <tspan key={line} x={node.type === 'Person' ? 20 : 12} y={nameY + index * 19}>{index > 0 ? ' ' : ''}{line}</tspan>
+                    ))}
+                  </text>
+                  <text x={node.type === 'Person' ? 20 : 12} y={subY} className={cn('num text-[13.5px]', 'fill-ink-soft')}>
+                    {' '}{sub}
                   </text>
                   {tags.map((tag, index) => (
                     <text key={tag} x={NODE_WIDTH - (node.type === 'Person' ? 20 : 12) - index * 40} y={subY} textAnchor="end" className="fill-stamp text-[13px] font-bold">
-                      {tag}
+                      {' '}{tag}
                     </text>
                   ))}
-                  <title>{`${node.name} (${node.type})`}</title>
+                  {interactive ? null : <title>{`${node.name} (${node.type})`}</title>}
                 </g>
               );
               return <g key={node.id}>{body}</g>;
@@ -237,7 +237,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
         <GraphButton label="Zoom out" onClick={() => zoomCentre(1 / 1.25)}><MinusIcon /></GraphButton>
         <GraphButton label="Fit the whole graph" onClick={() => fit(false)}><MaximizeIcon /></GraphButton>
       </div>
-      <p className="border-t border-rule bg-muted/60 px-3 py-1.5 text-xs text-ink-soft">
+      <p className="border-t border-rule px-3 py-2 text-sm text-ink-soft">
         Drag to pan, buttons or Ctrl and scroll to zoom. Select an owner to trace its chains.
       </p>
     </div>
