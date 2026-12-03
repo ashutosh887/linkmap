@@ -1,6 +1,6 @@
 rule: OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or indirectly, by one or more blocked persons are themselves blocked.
 source: https://ofac.treasury.gov/faqs/topic/1521
-convention: per chain lo = product of shares_lo/100, hi = product of shares_hi/100; summed across chains; up to 6 OWNS hops; aggregate lo and hi each capped at 100; chains through another strongly listed party are not counted
+convention (OFAC FAQ 401): a company owned 50% or more in aggregate by blocked parties is itself blocked, and its own stakes then count in full; aggregate = sum of the stakes held directly by blocked parties, lo from the share-band lower bounds over companies blocked at the lower bounds, hi from the upper bounds; up to 6 OWNS hops; aggregate lo and hi each capped at 100; tests/ofac_faq401_fixture checks FAQ 398, 399 and 401
 weak-match rule: strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops
 listed nodes Company: 114
 listed nodes Person: 19
@@ -17,7 +17,7 @@ all-blockers confirmed, blocked but on no list: 30
 all-blockers possible only, on no list: 12
 all-blockers blocked-or-possible but on no list: 42
 all-blockers aggregate lo at the 100 cap: 0
-all-blockers aggregate hi at the 100 cap: 42
+all-blockers aggregate hi at the 100 cap: 44
 company-blockers-only companies with aggregate hi>=50 (confirmed or possible): 38
 company-blockers-only confirmed (lo>=50): 28
 company-blockers-only possible only (lo<50, hi>=50): 10
@@ -35,6 +35,6 @@ company-and-dob-matched-person-blockers confirmed, blocked but on no list: 30
 company-and-dob-matched-person-blockers possible only, on no list: 12
 company-and-dob-matched-person-blockers blocked-or-possible but on no list: 42
 company-and-dob-matched-person-blockers aggregate lo at the 100 cap: 0
-company-and-dob-matched-person-blockers aggregate hi at the 100 cap: 42
+company-and-dob-matched-person-blockers aggregate hi at the 100 cap: 44
 listed Person nodes by match_strength dob_match: 15
 listed Person nodes by match_strength name_only: 4

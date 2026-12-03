@@ -1,0 +1,166 @@
+{
+  "sources": {
+    "ofac_faq_398": "https://ofac.treasury.gov/faqs/398",
+    "ofac_faq_399": "https://ofac.treasury.gov/faqs/399",
+    "ofac_faq_401": "https://ofac.treasury.gov/faqs/401",
+    "ofsi_4_1": "https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance",
+    "eu_best_practices_11623_24": "https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf"
+  },
+  "verdicts": {
+    "ofac": ["blocked", "possible", "none"],
+    "uk": ["owned or controlled", "possible", "none"],
+    "eu": ["owned or controlled", "possible", "none"]
+  },
+  "cases": [
+    {
+      "id": "faq401_ex1",
+      "source": "OFAC FAQ 401 example 1: X owns 50% of A, A owns 50% of B; B is blocked",
+      "persons": ["X"], "companies": ["A", "B"], "listed": ["X"],
+      "owns": [["X", "A", 50, 50], ["A", "B", 50, 50]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "blocked"},
+                   "uk": {"A": "none", "B": "none"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled"}}
+    },
+    {
+      "id": "faq401_ex2",
+      "source": "OFAC FAQ 401 example 2: X owns 50% of A and of B, A and B each own 25% of C; C is blocked",
+      "persons": ["X"], "companies": ["A", "B", "C"], "listed": ["X"],
+      "owns": [["X", "A", 50, 50], ["X", "B", 50, 50], ["A", "C", 25, 25], ["B", "C", 25, 25]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "blocked", "C": "blocked"},
+                   "uk": {"A": "none", "B": "none", "C": "none"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled", "C": "owned or controlled"}}
+    },
+    {
+      "id": "faq401_ex3",
+      "source": "OFAC FAQ 401 example 3: X owns 50% of A and 10% of B, A owns 40% of B; B is blocked",
+      "persons": ["X"], "companies": ["A", "B"], "listed": ["X"],
+      "owns": [["X", "A", 50, 50], ["X", "B", 10, 10], ["A", "B", 40, 40]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "blocked"},
+                   "uk": {"A": "none", "B": "none"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled"}}
+    },
+    {
+      "id": "faq401_ex4",
+      "source": "OFAC FAQ 401 example 4: X owns 50% of A and 25% of B, A and B each own 25% of C; C is not blocked",
+      "persons": ["X"], "companies": ["A", "B", "C"], "listed": ["X"],
+      "owns": [["X", "A", 50, 50], ["X", "B", 25, 25], ["A", "C", 25, 25], ["B", "C", 25, 25]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "none", "C": "none"},
+                   "uk": {"A": "none", "B": "none", "C": "none"},
+                   "eu": {"A": "owned or controlled", "B": "none", "C": "none"}}
+    },
+    {
+      "id": "faq401_ex5",
+      "source": "OFAC FAQ 401 example 5: X owns 25% of A and of B, A and B each own 50% of C; C is not blocked",
+      "persons": ["X"], "companies": ["A", "B", "C"], "listed": ["X"],
+      "owns": [["X", "A", 25, 25], ["X", "B", 25, 25], ["A", "C", 50, 50], ["B", "C", 50, 50]], "controls": [],
+      "expected": {"ofac": {"A": "none", "B": "none", "C": "none"},
+                   "uk": {"A": "none", "B": "none", "C": "none"},
+                   "eu": {"A": "none", "B": "none", "C": "none"}}
+    },
+    {
+      "id": "faq399",
+      "source": "OFAC FAQ 399: X owns 25% of A and Y owns another 25%; A is blocked. OFSI 4.1.4: no aggregation across designated persons",
+      "persons": ["X", "Y"], "companies": ["A"], "listed": ["X", "Y"],
+      "owns": [["X", "A", 25, 25], ["Y", "A", 25, 25]], "controls": [],
+      "expected": {"ofac": {"A": "blocked"}, "uk": {"A": "none"}, "eu": {"A": "owned or controlled"}}
+    },
+    {
+      "id": "faq398_control_only",
+      "source": "OFAC FAQ 398: control without 50% ownership does not block; OFSI 4.1 and EU para 64 count the right to appoint a majority of the board",
+      "persons": ["X"], "companies": ["A"], "listed": ["X"],
+      "owns": [], "controls": [["X", "A", "appoints"]],
+      "expected": {"ofac": {"A": "none"}, "uk": {"A": "owned or controlled"}, "eu": {"A": "owned or controlled"}}
+    },
+    {
+      "id": "eu_bp_para63",
+      "source": "EU Best Practices 11623/24 para 63: one designated person owns 30% and another 25%; owned by designated persons",
+      "persons": ["X", "Y"], "companies": ["A"], "listed": ["X", "Y"],
+      "owns": [["X", "A", 30, 30], ["Y", "A", 25, 25]], "controls": [],
+      "expected": {"ofac": {"A": "blocked"}, "uk": {"A": "none"}, "eu": {"A": "owned or controlled"}}
+    },
+    {
+      "id": "majority_chain",
+      "source": "X owns 60% of A, A owns 60% of B: B is reached in full through a majority-owned entity (product would be 36%)",
+      "persons": ["X"], "companies": ["A", "B"], "listed": ["X"],
+      "owns": [["X", "A", 60, 60], ["A", "B", 60, 60]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "blocked"},
+                   "uk": {"A": "owned or controlled", "B": "owned or controlled"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled"}}
+    },
+    {
+      "id": "control_then_shares",
+      "source": "X can appoint A's board, A owns 60% of B: UK and EU reach B through the controlled A; OFAC does not (FAQ 398)",
+      "persons": ["X"], "companies": ["A", "B"], "listed": ["X"],
+      "owns": [["A", "B", 60, 60]], "controls": [["X", "A", "appoints"]],
+      "expected": {"ofac": {"A": "none", "B": "none"},
+                   "uk": {"A": "owned or controlled", "B": "owned or controlled"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled"}}
+    },
+    {
+      "id": "two_owners_two_subsidiaries",
+      "source": "X owns 60% of A, Y owns 60% of B, A and B each own 30% of C: OFAC and EU aggregate (60%), UK does not (30% each)",
+      "persons": ["X", "Y"], "companies": ["A", "B", "C"], "listed": ["X", "Y"],
+      "owns": [["X", "A", 60, 60], ["Y", "B", 60, 60], ["A", "C", 30, 30], ["B", "C", 30, 30]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "blocked", "C": "blocked"},
+                   "uk": {"A": "owned or controlled", "B": "owned or controlled", "C": "none"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled", "C": "owned or controlled"}}
+    },
+    {
+      "id": "own_plus_subsidiary",
+      "source": "X owns 30% of C directly and 60% of A, which owns 30% of C: one person's direct and indirect holdings add up (60%)",
+      "persons": ["X"], "companies": ["A", "C"], "listed": ["X"],
+      "owns": [["X", "C", 30, 30], ["X", "A", 60, 60], ["A", "C", 30, 30]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "C": "blocked"},
+                   "uk": {"A": "owned or controlled", "C": "owned or controlled"},
+                   "eu": {"A": "owned or controlled", "C": "owned or controlled"}}
+    },
+    {
+      "id": "two_owners_deep",
+      "source": "X owns 50% of A, Y owns 50% of B, A and B each own 30% of C, C owns 100% of D: blocked owners aggregate two hops down",
+      "persons": ["X", "Y"], "companies": ["A", "B", "C", "D"], "listed": ["X", "Y"],
+      "owns": [["X", "A", 50, 50], ["Y", "B", 50, 50], ["A", "C", 30, 30], ["B", "C", 30, 30], ["C", "D", 100, 100]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "blocked", "C": "blocked", "D": "blocked"},
+                   "uk": {"A": "none", "B": "none", "C": "none", "D": "none"},
+                   "eu": {"A": "owned or controlled", "B": "owned or controlled", "C": "owned or controlled", "D": "owned or controlled"}}
+    },
+    {
+      "id": "six_hops",
+      "source": "A chain of six 75-100% PSC bands from X: every link is blocked at its lower bound",
+      "persons": ["X"], "companies": ["A1", "A2", "A3", "A4", "A5", "A6"], "listed": ["X"],
+      "owns": [["X", "A1", 75, 100], ["A1", "A2", 75, 100], ["A2", "A3", 75, 100], ["A3", "A4", 75, 100], ["A4", "A5", 75, 100], ["A5", "A6", 75, 100]], "controls": [],
+      "expected": {"ofac": {"A1": "blocked", "A2": "blocked", "A3": "blocked", "A4": "blocked", "A5": "blocked", "A6": "blocked"},
+                   "uk": {"A1": "owned or controlled", "A2": "owned or controlled", "A3": "owned or controlled", "A4": "owned or controlled", "A5": "owned or controlled", "A6": "owned or controlled"},
+                   "eu": {"A1": "owned or controlled", "A2": "owned or controlled", "A3": "owned or controlled", "A4": "owned or controlled", "A5": "owned or controlled", "A6": "owned or controlled"}}
+    },
+    {
+      "id": "loop_without_support",
+      "source": "X owns 30% of A, A owns 60% of B, B owns 30% of A: a loop cannot block itself (A would need B, B would need A)",
+      "persons": ["X"], "companies": ["A", "B"], "listed": ["X"],
+      "owns": [["X", "A", 30, 30], ["A", "B", 60, 60], ["B", "A", 30, 30]], "controls": [],
+      "expected": {"ofac": {"A": "none", "B": "none"}, "uk": {"A": "none", "B": "none"}, "eu": {"A": "none", "B": "none"}}
+    },
+    {
+      "id": "band_25_50_single",
+      "source": "X holds a 25-50% PSC band of A: OFAC and EU may reach 50% (possible); UK needs more than 50%",
+      "persons": ["X"], "companies": ["A"], "listed": ["X"],
+      "owns": [["X", "A", 25, 50]], "controls": [],
+      "expected": {"ofac": {"A": "possible"}, "uk": {"A": "none"}, "eu": {"A": "possible"}}
+    },
+    {
+      "id": "band_25_50_two_owners",
+      "source": "X and Y each hold a 25-50% band (more than 25% each): aggregate above 50% for OFAC and EU; UK does not aggregate",
+      "persons": ["X", "Y"], "companies": ["A"], "listed": ["X", "Y"],
+      "owns": [["X", "A", 25, 50], ["Y", "A", 25, 50]], "controls": [],
+      "expected": {"ofac": {"A": "blocked"}, "uk": {"A": "none"}, "eu": {"A": "owned or controlled"}}
+    },
+    {
+      "id": "band_50_75_chain",
+      "source": "X holds 50-75% of A (more than 50%), A holds 25-50% of B: B is possible under OFAC and EU, not UK",
+      "persons": ["X"], "companies": ["A", "B"], "listed": ["X"],
+      "owns": [["X", "A", 50, 75], ["A", "B", 25, 50]], "controls": [],
+      "expected": {"ofac": {"A": "blocked", "B": "possible"},
+                   "uk": {"A": "owned or controlled", "B": "none"},
+                   "eu": {"A": "owned or controlled", "B": "possible"}}
+    }
+  ]
+}

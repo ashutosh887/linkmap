@@ -22,7 +22,6 @@ PERSON_KINDS = {"corporate-entity-person-with-significant-control", "individual-
 SPOT_CHECKS = 6
 SEED = 20261201
 SAMPLE_SIZE = 300
-MAX_HOPS = 6
 TOLERANCE = 1e-6
 SHARE_BAND = re.compile(r"^ownership-of-shares-(\d+)-to-(\d+)-percent$")
 HONORIFICS = re.compile(r"^(mr|mrs|ms|miss|dr|prof|sir|lord|lady|dame|mx|rev)\b\.?\s+")
@@ -130,74 +129,46 @@ def build_edges(strong_companies, strong_persons, workers):
 class Walker:
     def __init__(self, owners_of, strong_companies, strong_persons):
         self.owners_of = owners_of
-        self.strong = {("C", number) for number in strong_companies} | {("P", key) for key in strong_persons}
+        strong = {("C", number) for number in strong_companies} | {("P", key) for key in strong_persons}
+        self.blocked_lo = self.fixpoint(strong, 1)
+        self.blocked_hi = self.fixpoint(strong, 2) | self.blocked_lo
+
+    def fixpoint(self, strong, column):
+        blocked = set(strong)
+        changed = True
+        while changed:
+            changed = False
+            for number, owners in self.owners_of.items():
+                if ("C", number) in blocked:
+                    continue
+                if sum(stake[column] for stake in owners if stake[0] in blocked) >= 50:
+                    blocked.add(("C", number))
+                    changed = True
+        return blocked
 
     def aggregate(self, target):
-        chains = []
-        self.climb(("C", target), 1.0, 1.0, set(), chains)
-        if not chains:
+        stakes = [stake for stake in self.owners_of.get(target, ()) if stake[0] in self.blocked_hi]
+        if not stakes:
             return None
-        lo = min(100.0, sum(chain[0] for chain in chains) * 100)
-        hi = min(100.0, sum(chain[1] for chain in chains) * 100)
-        return lo, hi, len(chains)
+        lo = min(100.0, float(sum(stake[1] for stake in stakes if stake[0] in self.blocked_lo)))
+        hi = min(100.0, float(sum(stake[2] for stake in stakes)))
+        return lo, hi, len({stake[0] for stake in stakes})
 
-    def climb(self, node, lo, hi, used, chains):
-        if len(used) >= MAX_HOPS:
-            return
-        for index, (owner, share_lo, share_hi) in enumerate(self.owners_of.get(node[1], ())):
-            edge_id = (node[1], index)
-            if edge_id in used:
-                continue
-            next_lo = lo * share_lo / 100.0
-            next_hi = hi * share_hi / 100.0
-            if owner in self.strong:
-                chains.append((next_lo, next_hi))
-                continue
-            if owner[0] == "P":
-                continue
-            self.climb(owner, next_lo, next_hi, used | {edge_id}, chains)
+    def reached(self):
+        return {number: value for number in self.owners_of if (value := self.aggregate(number))}
 
 
-def forward_all(owned_by, strong_companies, strong_persons):
-    strong = {("C", number) for number in strong_companies} | {("P", key) for key in strong_persons}
-    totals = defaultdict(lambda: [0.0, 0.0, 0])
-
-    def descend(node, lo, hi, used, depth):
-        if depth >= MAX_HOPS:
-            return
-        for index, (owned, share_lo, share_hi) in enumerate(owned_by.get(node, ())):
-            edge_id = (node, index)
-            if edge_id in used:
-                continue
-            next_lo = lo * share_lo / 100.0
-            next_hi = hi * share_hi / 100.0
-            total = totals[owned]
-            total[0] += next_lo
-            total[1] += next_hi
-            total[2] += 1
-            if ("C", owned) in strong:
-                continue
-            descend(("C", owned), next_lo, next_hi, used | {edge_id}, depth + 1)
-
-    for blocker in strong:
-        descend(blocker, 1.0, 1.0, frozenset(), 0)
-    return {number: (min(100.0, lo * 100), min(100.0, hi * 100), chains) for number, (lo, hi, chains) in totals.items()}
+def blocker_view(row):
+    return row["lo_pct"], row["hi_pct"], len(row["blockers"])
 
 
-def store_rows(numbers):
-    statement = (QUERIES / "ofac_50.cypher").read_text()
-    single = "(target:Company {number: $number})\nWHERE all("
-    assert single in statement
-    batch = statement.replace(single, "(target:Company)\nWHERE target.number IN $numbers AND all(")
-    rows = relate(batch, {"numbers": sorted(numbers)})
-    return {row["number"]: (row["lo_pct"], row["hi_pct"], sum(blocker["chains"] for blocker in row["blockers"])) for row in rows}
+def store_rows():
+    return {row["number"]: blocker_view(row) for row in relate((QUERIES / "ofac_50_blockers_all.cypher").read_text())}
 
 
 def store_row_single(number):
     rows = relate((QUERIES / "ofac_50.cypher").read_text(), {"number": number})
-    if not rows:
-        return None
-    return rows[0]["lo_pct"], rows[0]["hi_pct"], sum(blocker["chains"] for blocker in rows[0]["blockers"])
+    return blocker_view(rows[0]) if rows else None
 
 
 def verdict_numbers():
@@ -216,7 +187,7 @@ def compare(label, number, walked, stored):
 
 
 def fmt(value):
-    return "none" if value is None else f"lo={value[0]:.4f} hi={value[1]:.4f} chains={value[2]}"
+    return "none" if value is None else f"lo={value[0]:.4f} hi={value[1]:.4f} blocked_owners={value[2]}"
 
 
 def main():
@@ -237,7 +208,7 @@ def main():
     disagreements = []
     agreed = {"random": 0, "verdict": 0}
     nonzero = {"random": 0, "verdict": 0}
-    stored_batch = store_rows({number for _, number in targets})
+    stored_batch = store_rows()
     for label, number in targets:
         walked = walker.aggregate(number)
         stored = stored_batch.get(number)
@@ -251,10 +222,9 @@ def main():
 
     spot = [number for number in sorted(stored_batch)][:SPOT_CHECKS] + sample[:SPOT_CHECKS // 2]
     spot_mismatch = [number for number in spot if store_row_single(number) != stored_batch.get(number)]
-    forward = forward_all(owned_by, strong_companies, strong_persons)
-    reached_store = store_rows(set(forward))
-    reached_problems = [problem for number in sorted(set(forward) | set(reached_store))
-                        if (problem := compare("reached", number, forward.get(number), reached_store.get(number)))]
+    forward = walker.reached()
+    reached_problems = [problem for number in sorted(set(forward) | set(stored_batch))
+                        if (problem := compare("reached", number, forward.get(number), stored_batch.get(number)))]
     reached_count = len(forward)
     forward = {number: value for number, value in forward.items() if value[1] >= 50}
     stored_all = {row["number"]: (row["lo_pct"], row["hi_pct"], forward.get(row["number"], (0, 0, None))[2])
@@ -269,23 +239,24 @@ def main():
     lines = [
         f"independent walk of the raw Companies House PSC snapshot ({zips} zips) against {DATABASE.name}",
         "reads only data/raw/psc_snapshot_2026-12-01; the store supplies the strongly listed parties once and the comparison values",
-        f"convention (scripts/ofac50.py): per chain product of share bands, summed, {MAX_HOPS} OWNS hops, lo and hi each capped at 100, "
-        "chains stop at strongly listed parties, relationships not repeated within a chain",
+        "convention (OFAC FAQ 401, as scripts/ofac50.py): a company owned 50% or more in aggregate by blocked parties is blocked and its stakes count in full; "
+        "fixpoint over the raw edges with no hop limit (the store stops at 6 OWNS hops), lo over companies blocked at the lower bounds, hi at the upper bounds, each capped at 100; "
+        "compared: lo, hi and the number of blocked direct owners",
         f"strongly listed parties from the store: {len(strong_companies)} companies, {len(strong_persons)} persons",
         f"companies in the independent edge set: {len(companies)}; store Company nodes: {store_total}",
         f"current share-band corporate edges: {sum(len(v) for v in owners_of.values()) - personal_kept}; person edges to strong persons: {personal_kept}",
         f"seed {SEED}; sample {SAMPLE_SIZE} random companies plus {len(verdict_set)} sanctions-verdict companies",
-        f"random sample agree: {agreed['random']} of {SAMPLE_SIZE} (companies with any blocker chain: {nonzero['random']})",
-        f"verdict companies agree: {agreed['verdict']} of {len(verdict_set)} (companies with any blocker chain: {nonzero['verdict']})",
+        f"random sample agree: {agreed['random']} of {SAMPLE_SIZE} (companies with a blocked direct owner: {nonzero['random']})",
+        f"verdict companies agree: {agreed['verdict']} of {len(verdict_set)} (companies with a blocked direct owner: {nonzero['verdict']})",
         f"total agree: {sum(agreed.values())} of {len(targets)}",
         f"full store: companies with hi>=50, independent {len(forward)}, store {len(stored_all)}, "
         f"agree {len(all_numbers) - len(all_disagreements)} of {len(all_numbers)}",
         f"independent walk: hi>=50 {len(forward)}, lo>=50 {sum(v[0] >= 50 for v in forward.values())}; "
         f"store: hi>=50 {len(stored_all)}, lo>=50 {sum(v[0] >= 50 for v in stored_all.values())}",
         f"single-number ofac_50.cypher spot check on {len(spot)} companies: {len(spot) - len(spot_mismatch)} identical to the batched run",
-        f"every company reached by any blocker chain (any share, with chain counts): independent {reached_count}, "
-        f"store batch returned {len(reached_store)}, disagreements {len(reached_problems)}",
-        f"disagreements: {len(disagreements)} in the 364 targets, {len(all_disagreements)} in the full store",
+        f"every company with a stake held by a blocked party (any share): independent {reached_count}, "
+        f"store returned {len(stored_batch)}, disagreements {len(reached_problems)}",
+        f"disagreements: {len(disagreements)} in the {len(targets)} targets, {len(all_disagreements)} in the full store",
     ]
     lines += disagreements + all_disagreements + reached_problems
     lines.append(f"seconds: reading {read_seconds:.0f}, total {time.time() - started:.0f}")

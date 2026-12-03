@@ -1,0 +1,12 @@
+store: linkmap.rl
+python: scripts/ownership_rules.py fixpoint over every OWNS and CONTROLS edge leaving a node within 12 hops of a strongly listed party, no hop limit in the rule
+cypher: the store-wide statements written by scripts/write_regime_queries.py (6 hops, unrolled rounds), read through scripts/sanctions_verdicts.py views
+ofac: seeds 83, edges walked 68, python verdicts 59, cypher verdicts 59, disagreements 0
+ofac: python blocked: 44; cypher blocked: 44
+ofac: python possible: 15; cypher possible: 15
+uk: seeds 26, edges walked 23, python verdicts 14, cypher verdicts 14, disagreements 0
+uk: python owned or controlled: 14; cypher owned or controlled: 14
+eu: seeds 8, edges walked 15, python verdicts 14, cypher verdicts 14, disagreements 0
+eu: python owned or controlled: 12; cypher owned or controlled: 12
+eu: python possible: 2; cypher possible: 2
+seconds: 41

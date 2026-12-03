@@ -181,6 +181,11 @@ check_badges() {
   (cd web && node scripts/badge_check.mjs "http://127.0.0.1:$PORT/") && ! grep -q "^FAIL" "$ROOT/results/badge_check.txt"
 }
 
+check_rule_fixture() {
+  (cd scripts && "$PYTHON" rule_fixture_check.py --output "$WORK/ofac_faq401_check.txt" > /dev/null) &&
+    diff "$ROOT/results/ofac_faq401_check.txt" "$WORK/ofac_faq401_check.txt"
+}
+
 check_cypher_gate() {
   "$PYTHON" scripts/cypher_gate.py >/dev/null &&
     grep -Eq "^([0-9]+) of \1 passed$" results/cypher_gate.txt &&
@@ -199,6 +204,7 @@ step "store sha256 matches results/store_info.json" check_store_hash
 step "expected node and edge counts" check_expected_counts
 step "ofac50 counts reproduce results/ofac50_counts.txt" check_ofac50
 step "cypher_gate: every query and recipe parses, reads only, is bounded" check_cypher_gate
+step "rule fixture: OFAC FAQ 398/399/401, OFSI 4.1 and EU para 63 cases agree in Python and Cypher" check_rule_fixture
 if has_modules relate; then
   step "what_if_check: 8 of 8 agree, clean rollback" check_what_if
 else

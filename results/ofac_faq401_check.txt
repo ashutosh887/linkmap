@@ -1,0 +1,177 @@
+rule fixture: tests/ofac_faq401_fixture/cases.json, hand-made ownership trees with the outcome each source gives
+source ofac_faq_398: https://ofac.treasury.gov/faqs/398
+source ofac_faq_399: https://ofac.treasury.gov/faqs/399
+source ofac_faq_401: https://ofac.treasury.gov/faqs/401
+source ofsi_4_1: https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance
+source eu_best_practices_11623_24: https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf
+paths checked: scripts/ownership_rules.py (plain Python fixpoint, no Cypher); queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher per company; their store-wide forms (ofac_50_blockers_all, uk_owned_or_controlled_all, eu_owned_or_controlled_all); each Cypher row read through scripts/sanctions_verdicts.py views
+queries on disk match scripts/write_regime_queries.py: yes
+previous cypher: the same three statements at commit f510515, the chain-product convention
+cases: 18; expected verdicts: 123
+
+case faq401_ex1: OFAC FAQ 401 example 1: X owns 50% of A, A owns 50% of B; B is blocked
+  expected ofac: A blocked, B blocked
+  expected uk: A none, B none
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac B expected blocked, got none; eu B expected owned or controlled, got none
+
+case faq401_ex2: OFAC FAQ 401 example 2: X owns 50% of A and of B, A and B each own 25% of C; C is blocked
+  expected ofac: A blocked, B blocked, C blocked
+  expected uk: A none, B none, C none
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac C expected blocked, got none; eu C expected owned or controlled, got none
+
+case faq401_ex3: OFAC FAQ 401 example 3: X owns 50% of A and 10% of B, A owns 40% of B; B is blocked
+  expected ofac: A blocked, B blocked
+  expected uk: A none, B none
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac B expected blocked, got none; eu B expected owned or controlled, got none
+
+case faq401_ex4: OFAC FAQ 401 example 4: X owns 50% of A and 25% of B, A and B each own 25% of C; C is not blocked
+  expected ofac: A blocked, B none, C none
+  expected uk: A none, B none, C none
+  expected eu: A owned or controlled, B none, C none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case faq401_ex5: OFAC FAQ 401 example 5: X owns 25% of A and of B, A and B each own 50% of C; C is not blocked
+  expected ofac: A none, B none, C none
+  expected uk: A none, B none, C none
+  expected eu: A none, B none, C none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case faq399: OFAC FAQ 399: X owns 25% of A and Y owns another 25%; A is blocked. OFSI 4.1.4: no aggregation across designated persons
+  expected ofac: A blocked
+  expected uk: A none
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case faq398_control_only: OFAC FAQ 398: control without 50% ownership does not block; OFSI 4.1 and EU para 64 count the right to appoint a majority of the board
+  expected ofac: A none
+  expected uk: A owned or controlled
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case eu_bp_para63: EU Best Practices 11623/24 para 63: one designated person owns 30% and another 25%; owned by designated persons
+  expected ofac: A blocked
+  expected uk: A none
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case majority_chain: X owns 60% of A, A owns 60% of B: B is reached in full through a majority-owned entity (product would be 36%)
+  expected ofac: A blocked, B blocked
+  expected uk: A owned or controlled, B owned or controlled
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac B expected blocked, got none; uk B expected owned or controlled, got none; eu B expected owned or controlled, got none
+
+case control_then_shares: X can appoint A's board, A owns 60% of B: UK and EU reach B through the controlled A; OFAC does not (FAQ 398)
+  expected ofac: A none, B none
+  expected uk: A owned or controlled, B owned or controlled
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: uk B expected owned or controlled, got none; eu B expected owned or controlled, got none
+
+case two_owners_two_subsidiaries: X owns 60% of A, Y owns 60% of B, A and B each own 30% of C: OFAC and EU aggregate (60%), UK does not (30% each)
+  expected ofac: A blocked, B blocked, C blocked
+  expected uk: A owned or controlled, B owned or controlled, C none
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac C expected blocked, got none; eu C expected owned or controlled, got none
+
+case own_plus_subsidiary: X owns 30% of C directly and 60% of A, which owns 30% of C: one person's direct and indirect holdings add up (60%)
+  expected ofac: A blocked, C blocked
+  expected uk: A owned or controlled, C owned or controlled
+  expected eu: A owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac C expected blocked, got none; uk C expected owned or controlled, got none; eu C expected owned or controlled, got none
+
+case two_owners_deep: X owns 50% of A, Y owns 50% of B, A and B each own 30% of C, C owns 100% of D: blocked owners aggregate two hops down
+  expected ofac: A blocked, B blocked, C blocked, D blocked
+  expected uk: A none, B none, C none, D none
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled, D owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac C expected blocked, got none; ofac D expected blocked, got none; eu C expected owned or controlled, got none; eu D expected owned or controlled, got none
+
+case six_hops: A chain of six 75-100% PSC bands from X: every link is blocked at its lower bound
+  expected ofac: A1 blocked, A2 blocked, A3 blocked, A4 blocked, A5 blocked, A6 blocked
+  expected uk: A1 owned or controlled, A2 owned or controlled, A3 owned or controlled, A4 owned or controlled, A5 owned or controlled, A6 owned or controlled
+  expected eu: A1 owned or controlled, A2 owned or controlled, A3 owned or controlled, A4 owned or controlled, A5 owned or controlled, A6 owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac A3 expected blocked, got possible; ofac A4 expected blocked, got possible; ofac A5 expected blocked, got possible; ofac A6 expected blocked, got possible; uk A3 expected owned or controlled, got possible; uk A4 expected owned or controlled, got possible; uk A5 expected owned or controlled, got possible; uk A6 expected owned or controlled, got possible; eu A3 expected owned or controlled, got possible; eu A4 expected owned or controlled, got possible; eu A5 expected owned or controlled, got possible; eu A6 expected owned or controlled, got possible
+
+case loop_without_support: X owns 30% of A, A owns 60% of B, B owns 30% of A: a loop cannot block itself (A would need B, B would need A)
+  expected ofac: A none, B none
+  expected uk: A none, B none
+  expected eu: A none, B none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case band_25_50_single: X holds a 25-50% PSC band of A: OFAC and EU may reach 50% (possible); UK needs more than 50%
+  expected ofac: A possible
+  expected uk: A none
+  expected eu: A possible
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case band_25_50_two_owners: X and Y each hold a 25-50% band (more than 25% each): aggregate above 50% for OFAC and EU; UK does not aggregate
+  expected ofac: A blocked
+  expected uk: A none
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: all match
+
+case band_50_75_chain: X holds 50-75% of A (more than 50%), A holds 25-50% of B: B is possible under OFAC and EU, not UK
+  expected ofac: A blocked, B possible
+  expected uk: A owned or controlled, B none
+  expected eu: A owned or controlled, B possible
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+  previous cypher: ofac B expected possible, got none; eu B expected possible, got none
+
+python disagreements with the sources: 0
+cypher disagreements with the sources: 0
+cypher store-wide disagreements with the sources: 0
+previous cypher disagreements with the sources: 34

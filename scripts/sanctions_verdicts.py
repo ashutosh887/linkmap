@@ -105,6 +105,8 @@ def regime_view(row, scope="all-blockers"):
 
 
 def basis(blocker):
+    if blocker.get("blocked_by_rule"):
+        return "not listed, itself owned or controlled by listed parties"
     if blocker.get("exact_id"):
         return "registration number"
     if blocker.get("kind") != "Person":
@@ -197,11 +199,21 @@ def render(ofac, uk):
     return "\n".join([describe_ofac(ofac), describe_uk(uk, ofac)])
 
 
-def store_wide_rows(database):
-    ofac_statement = load_statement(OFAC_QUERY).replace("(target:Company {number: $number})", "(target:Company)")
-    ofac_rows = {row["number"]: row for row in run(database, ofac_statement)}
-    uk_rows = {row["number"]: row for row in run(database, load_statement("uk_owned_or_controlled_all"))}
-    return ofac_rows, uk_rows
+def scoped(statement, scope):
+    head, rest = statement.split("\nWHERE (", 1)
+    if scope == "all-blockers":
+        return statement
+    if scope == "company-blockers-only":
+        return head.replace("MATCH (blocker)-", "MATCH (blocker:Company)-", 1) + "\nWHERE (" + rest
+    return head + "\nWHERE (blocker:Company OR l.match_strength = 'dob_match') AND (" + rest
+
+
+def scoped_rows(database, name, scope):
+    return {row["number"]: row for row in run(database, scoped(load_statement(name), scope))}
+
+
+def store_wide_rows(database, scope="all-blockers"):
+    return scoped_rows(database, "ofac_50_blockers_all", scope), scoped_rows(database, "uk_owned_or_controlled_all", scope)
 
 
 def combine(ofac_rows, uk_rows, scope):
@@ -257,14 +269,14 @@ def tsv_rows(combined):
 
 
 def store_wide(database, counts_file=RESULTS / "sanctions_verdict_counts.txt", tsv_file=RESULTS / "sanctions_verdicts.tsv"):
-    ofac_rows, uk_rows = store_wide_rows(database)
     lines = [f"rule OFAC: {OFAC_RULE}", f"rule UK: {UK_RULE}",
-             "UK limbs: more than 50% held by one designated person, summed over that person's own chains only; "
+             "UK limbs: more than 50% held by one designated person, counting in full the stakes of entities that person holds more than 50% of or can appoint the board of (UK sanctions regulations, Schedule on ownership and control), never adding two designated persons together; "
              "control limb = a direct edge with right to appoint or remove directors, significant influence or control, or voting rights over 50%; "
              "PSC share bands have an exclusive lower bound at 25 and 50, so the 50-to-75 band counts as more than 50%",
              "blockers: registration-number matches and strong name matches; Person blockers are name-only leads unless the edge has match_strength dob_match (name plus birth month and year agree with the list), which is still a match to review",
              "scopes: all-blockers; company-blockers-only (no person blockers); company-and-dob-matched-person-blockers (persons only where birth month and year agree)"]
     for scope in SCOPES:
+        ofac_rows, uk_rows = store_wide_rows(database, scope)
         combined = combine(ofac_rows, uk_rows, scope)
         lines += count_lines(scope, combined)
         if scope == "all-blockers":

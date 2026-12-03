@@ -24,22 +24,37 @@ def load(connection):
     return edges, listed
 
 
-def reach(source, edges, listed):
-    total = defaultdict(lambda: [0.0, 0.0])
-
-    def walk(node, lo, hi, used, depth):
-        for index, (target, share_lo, share_hi) in enumerate(edges.get(node, ())):
-            edge = (node, index)
-            if edge in used:
+def closure(source, edges):
+    depth = {source: 0}
+    frontier = [source]
+    while frontier:
+        following = []
+        for node in frontier:
+            if depth[node] >= MAX_HOPS:
                 continue
-            path_lo, path_hi = lo * share_lo, hi * share_hi
-            total[target][0] += path_lo
-            total[target][1] += path_hi
-            if depth < MAX_HOPS and target not in listed:
-                walk(target, path_lo, path_hi, used | {edge}, depth + 1)
+            for target, _, _ in edges.get(node, ()):
+                if target not in depth:
+                    depth[target] = depth[node] + 1
+                    following.append(target)
+        frontier = following
+    return set(depth)
 
-    walk(source, 1.0, 1.0, frozenset(), 1)
-    return total
+
+def blocked_set(source, edges, members, column):
+    blocked = {source}
+    totals = defaultdict(float)
+    queue = [source]
+    while queue:
+        node = queue.pop()
+        for stake in edges.get(node, ()):
+            target = stake[0]
+            if target in blocked or target not in members:
+                continue
+            totals[target] += stake[column]
+            if totals[target] * 100 >= 50 - 1e-9:
+                blocked.add(target)
+                queue.append(target)
+    return blocked
 
 
 def impact(edges, listed):
@@ -47,11 +62,11 @@ def impact(edges, listed):
     for source in edges:
         if source in listed:
             continue
-        total = reach(source, edges, listed)
-        confirmed = sum(1 for target, (lo, _) in total.items() if target != source and lo * 100 >= 50)
-        possible = sum(1 for target, (_, hi) in total.items() if target != source and hi * 100 >= 50)
+        members = closure(source, edges)
+        confirmed = len(blocked_set(source, edges, members, 1)) - 1
+        possible = len(blocked_set(source, edges, members, 2)) - 1
         if possible:
-            rows.append((confirmed, possible, source, len(total)))
+            rows.append((confirmed, possible, source, len(members) - 1))
     rows.sort(key=lambda row: (-row[0], -row[1], row[2]))
     return rows
 
@@ -83,8 +98,8 @@ def main():
              f"parties whose designation alone would reach 50% (upper bound) in at least one company: {len(ranked)}",
              f"parties that would put 2 or more companies at a confirmed 50% or more: {sum(1 for row in ranked if row[0] >= 2)}",
              f"parties that would put 10 or more companies at a confirmed 50% or more: {sum(1 for row in ranked if row[0] >= 10)}",
-             "convention: per chain lo = product of shares_lo/100, summed across chains, up to 6 OWNS hops, chains stop at strongly listed parties; "
-             "counts exclude the party itself and ignore stakes held through other blockers (the what-if transaction adds those)"]
+             "convention (OFAC FAQ 401): the party alone is designated; a company it owns 50% or more of, directly or through companies so blocked, is blocked and its stakes count in full; "
+             "lo from share-band lower bounds, hi from upper bounds; companies within 6 OWNS hops; counts exclude the party itself and ignore other listed parties (the what-if transaction adds those)"]
     for rank, (confirmed, possible, source, kind, name, number, reached) in enumerate(rows[:args.top], 1):
         lines.append(f"{rank}. {kind} {name} {number or ''} (node {source}): {confirmed} confirmed, {possible} possible, {reached} reached")
     (RESULTS / "designation_impact.txt").write_text("\n".join(lines) + "\n")

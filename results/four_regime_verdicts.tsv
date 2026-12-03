@@ -17,10 +17,11 @@ number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	u
 06296371	Aricom Treasury Uk Limited	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06296526	Aricom Finance Uk Limited	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06414048		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+06528140		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06562582		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 06716164		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06716182	Aricom B Finance Plc	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-06716227		not blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+06716227		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06716259		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 07510124		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
@@ -67,6 +68,8 @@ number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	u
 15350299	TACOSMASH BIRMINGHAM LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15350342		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15634799	AZIZ & BEGUM PROPERTIES LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+15645910	G3 GROUP PROPERTIES LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+15652979	G7 GROUP PROPERTIES LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 15797443	THAAM LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15817972	CHARCO CHARCO HOLBORN LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 15928462	CUCUMBER SWEET WAVES LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false

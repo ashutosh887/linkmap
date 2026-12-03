@@ -64,8 +64,9 @@ def summarise(label, rows):
 def store_wide():
     statement = (QUERIES / "ofac_50_all.cypher").read_text()
     lines = [f"rule: {RULE_TEXT}", f"source: {RULE_URL}",
-             "convention: per chain lo = product of shares_lo/100, hi = product of shares_hi/100; summed across chains; "
-             "up to 6 OWNS hops; aggregate lo and hi each capped at 100; chains through another strongly listed party are not counted",
+             "convention (OFAC FAQ 401): a company owned 50% or more in aggregate by blocked parties is itself blocked, and its own stakes then count in full; "
+             "aggregate = sum of the stakes held directly by blocked parties, lo from the share-band lower bounds over companies blocked at the lower bounds, "
+             "hi from the upper bounds; up to 6 OWNS hops; aggregate lo and hi each capped at 100; tests/ofac_faq401_fixture checks FAQ 398, 399 and 401",
              f"weak-match rule: {WEAK_RULE}"]
     listed = run("MATCH (n)-[l:LISTED_AS]->(:Sanctioned) RETURN labels(n)[0] AS label, count(DISTINCT n) AS n ORDER BY label")
     lines += [f"listed nodes {row['label']}: {row['n']}" for row in listed]

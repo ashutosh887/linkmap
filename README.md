@@ -41,7 +41,7 @@ The idea comes from judge Michael Hunger's [relate-ideas](https://github.com/jex
 | ListedName (one per listed name or alias of an individual, with a vector) | 25,931 | `UK_LISTED_AS` | 74 |
 | Flag (register statements, exemptions) | 28 | `HAS_FLAG` | 23,617 |
 
-Stakes come as bands such as 25-50%, so a chain's effective stake is an interval, the product of the lower bounds to the product of the upper bounds, summed per owner and capped at 100. A person is confirmed when the lower bound reaches the threshold and possible when only the upper bound does.
+Stakes come as bands such as 25-50%, so a chain's effective stake is an interval, the product of the lower bounds to the product of the upper bounds, summed per owner and capped at 100. A person is confirmed when the lower bound reaches the threshold and possible when only the upper bound does. The sanctions tests do not multiply. Under OFAC FAQ 401 a company owned 50% or more by blocked parties is itself blocked and its own stakes count in full, and the EU and UK tests follow the same idea with their own thresholds. `tests/ofac_faq401_fixture` holds 18 hand-made ownership trees taken from OFAC FAQs 398, 399 and 401, OFSI 4.1 and EU Best Practices para 63, and the Python and Cypher paths agree with all 123 expected verdicts (`results/ofac_faq401_check.txt`).
 
 | Relate feature | Where LinkMap uses it |
 |---|---|
@@ -97,6 +97,10 @@ The repo root holds `linkmap.rl`, 94.1 MB, so a judge can open it without a rebu
 
 `data/LICENCES.md` has the full source lines and licence notes.
 
+## Outside the UK: any LEI
+
+`linkmap-global.rl` (20.5 MB) screens companies in any country. It holds 186,774 LEI entities that have a GLEIF parent, a child or a list edge, out of the 3,514,651 in the GLEIF Golden Copy, plus their consolidation chains and OFAC, UK and EU list matches. It uses the same name guards as the UK store and adds one more: exactly one LEI may carry a matched name. Within their chains, 101 entities have a listed parent, 100 of them outside the UK, for example Lukoil International GmbH in Austria and Nayara Energy Singapore (`results/global_listed_parent_counts.txt`). GLEIF records consolidation and no percentages, so the OFAC reading is "control indicated, percentage unknown". Run `python3 scripts/global_memo.py 5299007PQV6X4DPL9Y20`. On the site the same memo is at `/entity/<LEI>`. The browser memo matched the CLI on 135 of 135 LEIs (`results/global_parity.txt`). [docs/GLOBAL.md](docs/GLOBAL.md) has the method and the limits.
+
 ## What the memo shows
 
 - Owners at 25% or more through chains of up to 4 hops, each with its band, its chains and a witness count (`k of N` ownership relationships).
@@ -128,14 +132,14 @@ A script in `scripts/` writes each number to `results/`. [docs/RESULTS.md](docs/
 | Companies with only corporate owners on the register where LinkMap names a person at 25% or more, confirmed | 124,042 of 460,100 (26.96%) | `results/usefulness.txt` |
 | Full CLI memo, 8 statements (EU and GLEIF not timed), median | 11.5 ms | `results/memo_timing.txt` |
 | Store size | 94,056,448 bytes | `results/store_info.json` |
-| UK companies owned or controlled under the EU test with no OFAC or UK verdict | 8 (5 counting listed companies only) | `results/four_regime_counts.txt` |
+| UK companies owned or controlled under the EU test with no OFAC or UK verdict | 12 (7 counting listed companies only) | `results/four_regime_counts.txt` |
 | UK companies with a GLEIF declared parent that their PSC chain does not show | 3,108 | `results/gleif_layer_counts.txt` |
 | Chains still standing on the live Companies House pages | 20 of 20 | `results/handcheck_live.txt` |
 | Independent plain-Python walk agrees with the store | 364 of 364 companies | `results/independent_walk.txt` |
 | Page memos identical to the CLI memo on the live site, OFAC, UK, EU and GLEIF parents included | 200 of 200 random, 75 of 75 with an OFAC, UK or EU verdict, 759 of 759 in an ownership loop | `results/web_api_parity.txt` (local build: `results/web_api_parity_local.txt`) |
 | INCOMPLETE label and One designation away, CLI and page identical | 337 of 337 | `results/incomplete_parity.txt` |
 | Companies labelled INCOMPLETE | 432,110 (42.73%) | `results/incomplete_counts.txt` |
-| Companies with a One designation away section | 730,063 (72.20%) | `results/one_away_counts.txt` |
+| Companies with a One designation away section | 732,869 (72.47%) | `results/one_away_counts.txt` |
 | Portfolio screening, page against CLI | 100 of 100 | `results/portfolio_check.txt` |
 | Cypher gate, statements and recipes | 35 of 35 | `results/cypher_gate.txt` |
 | Agent pack recipes | 10 of 10 | `results/agent_pack_check.txt` |
@@ -198,7 +202,7 @@ The notebook `notebooks/linkmap_tour.ipynb` runs the same steps and draws the pa
 - **UK Sanctions List licence.** The page gives no separate licence for the data files. Open Government Licence v3.0 is an assumption.
 - **Snapshot, not real time.** Everything is as of 2026-12-01, and nothing updates the store.
 - **INCOMPLETE marks where the screen stopped.** It does not mean anything is hidden.
-- **One designation away is a lower bound, not a risk score.** It shows on 72.20% of memos because any parent with 50% or more counts.
+- **One designation away is a lower bound, not a risk score.** It shows on 72.47% of memos because any parent with 50% or more counts.
 - **The 20 of 20 live check is narrow.** It tests ownership links on the live register for 20 companies. It does not test whether an owner is the same entity as its list entry.
 - **The hold-out is not independent.** The declarations and the chains come from the same register.
 - **CLI name search is slow.** "selvic shipping" takes 14,724 ms wall, median (`results/search_timing.txt`), because Relate rebuilds the full-text index each time it opens the store. Browser search is a prefix match with a fuzzy fallback (`scripts/name_search_eval.mjs`, `results/name_search_eval.txt`).

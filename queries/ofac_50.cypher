@@ -1,17 +1,50 @@
 MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)
 WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
-WITH DISTINCT blocker
-MATCH path = (blocker)-[:OWNS*1..6]->(target:Company {number: $number})
-WHERE all(r IN relationships(path) WHERE r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL)
-  AND none(n IN nodes(path)[1..-1] WHERE EXISTS { MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)) })
-WITH target, blocker, path,
-     reduce(lo = 1.0, r IN relationships(path) | lo * r.shares_lo / 100.0) AS path_lo,
-     reduce(hi = 1.0, r IN relationships(path) | hi * r.shares_hi / 100.0) AS path_hi
-WITH target, blocker, count(path) AS chains, sum(path_lo) * 100 AS lo_pct, sum(path_hi) * 100 AS hi_pct,
-     collect([n IN nodes(path) | coalesce(n.name, n.number)]) AS paths
-WITH target, collect({name: blocker.name, kind: labels(blocker)[0], exact_id: EXISTS { MATCH (blocker)-[x:LISTED_AS]->(:Sanctioned) WHERE coalesce(x.exact_id, false) },
-              dob_match: EXISTS { MATCH (blocker)-[x:LISTED_AS]->(:Sanctioned) WHERE x.match_strength = 'dob_match' },
-                      chains: chains, lo_pct: lo_pct, hi_pct: hi_pct, paths: paths}) AS blockers,
+WITH collect(DISTINCT blocker) AS listed
+MATCH (target:Company {number: $number})
+OPTIONAL MATCH (target)<-[:OWNS*1..5]-(up:Company)
+WITH listed, target, [target] + [n IN collect(DISTINCT up) WHERE n <> target] AS closure
+WITH listed, target, closure, listed AS lo0, listed AS hi0
+WITH listed, target, closure,
+     lo0 + [c IN closure WHERE NOT c IN lo0 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo0 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo1,
+     hi0 + [c IN closure WHERE NOT c IN hi0 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi0 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi1
+WITH listed, target, closure,
+     lo1 + [c IN closure WHERE NOT c IN lo1 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo1 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo2,
+     hi1 + [c IN closure WHERE NOT c IN hi1 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi1 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi2
+WITH listed, target, closure,
+     lo2 + [c IN closure WHERE NOT c IN lo2 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo2 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo3,
+     hi2 + [c IN closure WHERE NOT c IN hi2 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi2 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi3
+WITH listed, target, closure,
+     lo3 + [c IN closure WHERE NOT c IN lo3 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo3 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo4,
+     hi3 + [c IN closure WHERE NOT c IN hi3 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi3 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi4
+WITH listed, target, closure,
+     lo4 + [c IN closure WHERE NOT c IN lo4 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo4 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo5,
+     hi4 + [c IN closure WHERE NOT c IN hi4 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi4 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi5
+WITH listed, target, closure,
+     lo5 + [c IN closure WHERE NOT c IN lo5 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo5 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo6,
+     hi5 + [c IN closure WHERE NOT c IN hi5 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi5 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi6
+WITH listed, target, closure,
+     lo6 + [c IN closure WHERE NOT c IN lo6 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo6 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo7,
+     hi6 + [c IN closure WHERE NOT c IN hi6 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi6 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi7
+WITH listed, target, closure,
+     lo7 + [c IN closure WHERE NOT c IN lo7 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN lo7 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_lo] | t + s) >= 50] AS lo8,
+     hi7 + [c IN closure WHERE NOT c IN hi7 AND reduce(t = 0.0, s IN [(c)<-[r:OWNS]-(o) WHERE o IN hi7 AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL | r.shares_hi] | t + s) >= 50] AS hi8
+WITH listed, target, closure, lo8 AS blocked_lo, hi8 AS blocked_hi
+MATCH (target)<-[r:OWNS]-(owner)
+WHERE owner IN blocked_hi
+WITH listed, blocked_lo, blocked_hi, target, owner, collect(r) AS edges
+WITH listed, blocked_lo, blocked_hi, target, owner,
+     reduce(t = 0.0, r IN edges | t + CASE WHEN owner IN blocked_lo AND r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL THEN r.shares_lo ELSE 0 END) AS lo_pct,
+     reduce(t = 0.0, r IN edges | t + CASE WHEN r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL THEN r.shares_hi ELSE 0 END) AS hi_pct
+WHERE hi_pct > 0
+WITH listed, blocked_lo, blocked_hi, target, owner, lo_pct, hi_pct,
+     CASE WHEN owner IN listed THEN [[coalesce(owner.name, owner.number), coalesce(target.name, target.number)]]
+          ELSE [p = (owner)<-[:OWNS*1..5]-(s) WHERE s IN listed AND all(n IN nodes(p)[..-1] WHERE n IN blocked_hi) | reverse([n IN nodes(p) | coalesce(n.name, n.number)]) + [coalesce(target.name, target.number)]][..5] END AS paths
+WITH target, collect({name: coalesce(owner.name, owner.number), kind: labels(owner)[0], listed: owner IN listed, blocked_by_rule: NOT owner IN listed,
+              confirmed_blocked: owner IN blocked_lo,
+              exact_id: EXISTS { MATCH (owner)-[x:LISTED_AS]->(:Sanctioned) WHERE coalesce(x.exact_id, false) },
+              dob_match: EXISTS { MATCH (owner)-[x:LISTED_AS]->(:Sanctioned) WHERE x.match_strength = 'dob_match' },
+              chains: size(paths), lo_pct: lo_pct, hi_pct: hi_pct, paths: paths}) AS blockers,
      sum(lo_pct) AS total_lo, sum(hi_pct) AS total_hi
 WITH target, blockers, CASE WHEN total_lo > 100 THEN 100.0 ELSE total_lo END AS lo_pct,
      CASE WHEN total_hi > 100 THEN 100.0 ELSE total_hi END AS hi_pct

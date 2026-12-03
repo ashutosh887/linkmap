@@ -12,16 +12,16 @@ number	name	ofac_verdict	ofac_lo_pct	ofac_hi_pct	ofac_paths	uk_verdict	uk_contro
 03818292		blocked	75.00	100.00	Nord Gold Plc > 03818292	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 03818292 | Nord Gold Plc > 03818292
 04076734	KINGSTON LEASING LIMITED	blocked	75.00	100.00	KINGSTON HOLDING LIMITED > KINGSTON LEASING LIMITED	not owned or controlled		
 04218020	PERSIA INTERNATIONAL BANK PLC	possibly blocked	25.00	50.00	Bank Tejarat > PERSIA INTERNATIONAL BANK PLC	not owned or controlled		
-04735023	CRYSTAL CLOVER LTD	possibly blocked	18.75	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > CRYSTAL CLOVER LTD	not owned or controlled		
+04735023	CRYSTAL CLOVER LTD	possibly blocked	0.00	100.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > CRYSTAL CLOVER LTD	not owned or controlled		
 05716547		blocked	75.00	100.00	Nord Gold Plc > 05716547	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 05716547 | Nord Gold Plc > 05716547
-06414048		possibly blocked	18.75	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > 06414048	not owned or controlled		
+06414048		possibly blocked	0.00	100.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > 06414048	not owned or controlled		
 06562582		blocked	75.00	100.00	Sb Securities Ltd > 06562582	not owned or controlled		
 06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	25.00	50.00	Mr John Anthony Fallon > MADE IN ITALY MOTORCYCLES LIMITED	not owned or controlled		
 07510124		blocked	75.00	100.00	KINGSTON HOLDING LIMITED > 07510124	not owned or controlled		
 07967035	ST&R LIMITED	blocked	75.00	100.00	JST GROUP LTD > ST&R LIMITED	not owned or controlled		
 08142575		blocked	75.00	100.00	JST GROUP LTD > 08142575	not owned or controlled		
 08311287	EVRAZ NORTH AMERICA PLC	not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC
-08336970		not blocked				owned or controlled		EVRAZ PLC > EVRAZ NORTH AMERICA PLC > 08336970
+08336970		not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC > 08336970
 09728782	SUNTANG INTERNATIONAL LIMITED	possibly blocked	25.00	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED	not owned or controlled		
 09979110	LIFE QUOTE DIRECT LIMITED	blocked	75.00	100.00	JST GROUP LTD > LIFE QUOTE DIRECT LIMITED	not owned or controlled		
 10300733	DAVID NAVIN HOLDINGS LIMITED	blocked	75.00	100.00	DGD INVESTMENTS LIMITED > DAVID NAVIN HOLDINGS LIMITED	not owned or controlled		
@@ -34,18 +34,18 @@ number	name	ofac_verdict	ofac_lo_pct	ofac_hi_pct	ofac_paths	uk_verdict	uk_contro
 12116526	SAMARIA DEVELOPMENTS LIMITED	possibly blocked	25.00	50.00	SAMARIA HOLDINGS LIMITED > SAMARIA DEVELOPMENTS LIMITED	not owned or controlled		
 12122640	TERRA COTTA WARRIORS ISLE OF DOGS LTD	blocked	75.00	100.00	Mr Ka On Kong > TERRA COTTA WARRIORS ISLE OF DOGS LTD	not owned or controlled		
 12170407	LMJ TRADING LTD	possibly blocked	25.00	50.00	Mr John Anthony Fallon > LMJ TRADING LTD	not owned or controlled		
-12640220	PERKINS ESTATE AGENTS LIMITED	not blocked				owned or controlled	significant influence or control	
+12640220	PERKINS ESTATE AGENTS LIMITED	not blocked				owned or controlled	significant influence or control	Mr Ahmad Taheri > PERKINS ESTATE AGENTS LIMITED
 12783886		blocked	75.00	100.00	Golden Wings Aviation Llc > 12783886	not owned or controlled		
 12838116	FORTIFIX LIMITED	blocked	75.00	100.00	JST GROUP LTD > FORTIFIX LIMITED	not owned or controlled		
 13034694	FF UK PROPERTY LTD	blocked	75.00	100.00	Atlas Holding Gmbh > FF UK PROPERTY LTD	not owned or controlled		
 13114202	SHUQUN LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SHUQUN LTD	not owned or controlled		
 13287342	Nord Gold Plc	blocked	50.00	75.00	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc	owned or controlled		Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc
 13337949	HENG YU ZHU GROUP CO LTD	blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD	owned or controlled	voting rights over 50%	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD
-13636430		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430
-13645992	ZHONG YUN LTD	blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD
-13648003		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003
+13636430		blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430
+13645992	ZHONG YUN LTD	blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD
+13648003		blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003
 13749638		possibly blocked	25.00	50.00	ARCH CONSULTING LIMITED > 13749638	not owned or controlled		
-13788264		blocked	56.25	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264	owned or controlled		Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264
+13788264		blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264
 14278434	MINGMEN LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > MINGMEN LONDON LTD	not owned or controlled		
 14575184	EAST LINK LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > EAST LINK LONDON LTD	not owned or controlled		
 14752579	CHASCA LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHASCA LONDON LIMITED	not owned or controlled		

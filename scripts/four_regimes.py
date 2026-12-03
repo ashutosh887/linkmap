@@ -13,11 +13,11 @@ NONE_LABEL = {"ofac": "not blocked", "uk": "not owned or controlled", "eu": "not
 SETTLED = {"ofac": "blocked", "uk": "owned or controlled", "eu": "owned or controlled", "un": "owned or controlled"}
 
 
-def all_rows(database):
-    ofac_rows, uk_rows = sv.store_wide_rows(database)
+def all_rows(database, scope):
+    ofac_rows, uk_rows = sv.store_wide_rows(database, scope)
     rows = {"ofac": ofac_rows, "uk": uk_rows}
     for prefix in ("eu", "un"):
-        rows[prefix] = {row["number"]: row for row in sv.run(database, sv.load_statement(f"{prefix}_owned_or_controlled_all"))}
+        rows[prefix] = sv.scoped_rows(database, f"{prefix}_owned_or_controlled_all", scope)
     return rows
 
 
@@ -76,13 +76,12 @@ def main():
     parser.add_argument("--tsv-file", type=Path, default=RESULTS / "four_regime_verdicts.tsv")
     args = parser.parse_args()
     started = time.time()
-    rows = all_rows(args.database)
     loaded = sv.regimes_loaded(args.database)
     lines = [f"store: {args.database.name}", f"lists loaded: OFAC true, UK true, EU {str(loaded['eu']).lower()}, UN {str(loaded['un']).lower()}", f"rule OFAC: {sv.OFAC_RULE}", f"rule UK: {sv.UK_RULE}", f"rule EU: {sv.EU_RULE}", f"rule UN: {sv.UN_RULE}",
              "blockers: registration-number matches and strong name matches (one list entry for the name, a primary name, 2 or more tokens); "
              "person blockers are name leads unless match_strength is dob_match"]
     for scope in sv.SCOPES:
-        scope_lines, combined = summary(rows, scope)
+        scope_lines, combined = summary(all_rows(args.database, scope), scope)
         lines += scope_lines
         if scope == "all-blockers":
             tsv(combined, args.tsv_file)

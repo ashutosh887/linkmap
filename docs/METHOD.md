@@ -6,7 +6,7 @@ How LinkMap builds the screening memo, and what each section means. Back to the 
 
 1. **Build.** `scripts/build_graph.py` reads the PSC snapshot and turns each statement of control into OWNS (with a band) or CONTROLS (no share). It loads BasicCompanyData for names. `scripts/build_sanctions.py` and `scripts/build_uk_sanctions.py` add the OFAC and UK lists.
 2. **Matching.** LinkMap joins a company to a list entry by exact registration number when the entry quotes one that exists in Companies House data. Otherwise it needs an exact normalised name with a single candidate, of at least two words, and not through an alias alone. Weaker name matches stay in the store, marked weak, and never count as listed parties.
-3. **Chains.** Up to 4 OWNS hops for ownership and 6 for the OFAC test, with no repeated node on a chain. Chain stakes multiply as intervals and sum per owner.
+3. **Chains.** Up to 4 OWNS hops for ownership and 6 for the OFAC test, with no repeated node on a chain. For the 25% ownership test, chain stakes multiply as intervals and sum per owner. The sanctions tests do not multiply: a company that is itself blocked, or owned or controlled, passes on its own stakes in full (OFAC FAQ 401), checked by 18 hand-made cases in `tests/ofac_faq401_fixture` (`results/ofac_faq401_check.txt`).
 4. **Verdicts.** The 25% rule gives confirmed or possible. The OFAC test sums over all chains from every listed party, including chains through listed intermediaries, and caps at 100. The UK test counts one designated person's own chains only, with a control limb for the right to appoint or remove directors, significant influence or control, or voting rights over 50%.
 5. **Witness count.** Each stake carries `k of N`, the ownership relationships behind it out of all of them, so one query re-runs the number.
 6. **Register flags.** PSC statements such as "no registrable person" or "steps to find the PSC not completed", super-secure records and exemptions are Flag nodes on the memo (counts in `results/psc_flags_counts.txt`).
@@ -18,9 +18,9 @@ The browser page (`web/`) runs the same statements in the tab on a shard for the
 
 ## A plain Python walk agrees with the store on 364 of 364 companies
 
-`scripts/independent_walk.py` recomputes the OFAC 50% aggregate in plain Python from the raw Companies House PSC snapshot (33 zips, current share-band records only), with no graph and no Cypher. It takes only the 72 company and 11 person strong listings from the store, once. It follows the same convention as `scripts/ofac50.py`: the product of bands per chain, summed, 6 hops, capped at 100, with chains stopping at strongly listed parties.
+`scripts/independent_walk.py` recomputes the OFAC 50% aggregate in plain Python from the raw Companies House PSC snapshot (33 zips, current share-band records only), with no graph and no Cypher. It takes only the 72 company and 11 person strong listings from the store, once. It follows the same convention as `scripts/ofac50.py` (OFAC FAQ 401): a company owned 50% or more by blocked parties is blocked and its stakes count in full, worked out as a fixpoint over the raw edges with no hop limit, capped at 100.
 
-It matches the store on 364 of 364 companies (300 seeded random plus the 64 companies with a sanctions verdict), on all 59 companies with a chain from a listed party (lo, hi and chain count), and on the 59 at hi 50 or more (44 at lo 50 or more). None of the 300 random companies has such a chain, so the 64 verdict companies carry the test. Output `results/independent_walk.txt`. Run `python3 scripts/independent_walk.py` (about 70 seconds).
+It matches the store on 364 of 364 companies (300 seeded random plus the 64 companies with a sanctions verdict), on all 59 companies with a stake held by a blocked party (lo, hi and the number of blocked owners), and on the 59 at hi 50 or more (44 at lo 50 or more). None of the 300 random companies has such a chain, so the 64 verdict companies carry the test. Output `results/independent_walk.txt`. Run `python3 scripts/independent_walk.py` (about 90 seconds).
 
 ## Any of 1,011,235 companies opens in the browser
 
@@ -97,9 +97,11 @@ The current owner is not listed. The memo shows who owned the company on 24 Marc
 | EU (Best Practices 11623/24, paras 63 to 64) | 50% or more | yes | yes | `queries/eu_owned_or_controlled.cypher` |
 | UN | the EU test applied to UN-listed parties; the Security Council sets no percentage | yes | yes | `queries/un_owned_or_controlled.cypher` |
 
+How indirect holdings count. OFAC (FAQ 401): a company owned 50% or more in aggregate by blocked parties is itself blocked, so its stakes count in full toward its subsidiaries' test, added to any other blocked owner's stakes; a company short of 50% passes on nothing. EU: the same, and a company the listed parties control also passes on its stakes. UK (OFSI 4.1, 4.1.4): each designated person on its own, counting in full the stakes of companies it holds more than 50% of or can appoint the board of, and never adding two designated persons together. `scripts/write_regime_queries.py` writes all four statements; `scripts/rule_fixture_check.py` runs them, and a plain-Python version (`scripts/ownership_rules.py`), against `tests/ofac_faq401_fixture/cases.json` (`results/ofac_faq401_check.txt`), and `scripts/rule_store_check.py` compares the two on the whole store (`results/rule_store_check.txt`).
+
 - **EU list.** `scripts/build_eu_un_sanctions.py` parses the EU file into 1,798 entities, 4,505 persons and 30,929 name rows (`results/eu_un_sanctions_counts.txt`). `scripts/add_regimes.py` joins them to the store the way the UK join works: a UK registration number when the entry quotes one, otherwise an exact normalised name. It drops person leads whose birth year is more than 2 years from every listed year. That leaves 59 `EU_LISTED_AS` edges, 8 of them strong enough to count as listed parties (`results/regime_join_counts.txt`).
 - **Foreign-address guard.** A company name match does not count when every address on the EU entry is outside the UK. Without the guard, ADMIRAL GROUP PLC, the UK insurer, would match "Admiral Group", an EU listing under the Ukraine programme, and every subsidiary would read as owned. 32 of 47 name-matched company edges carry `country_conflict`.
-- **Petropavlovsk subsidiaries are EU only.** The EU lists Petropavlovsk PLC (04343841) by its UK registration number since 20 May 2025. OFAC and the UK list do not name it, so its UK subsidiaries, for example Aricom Treasury Uk Limited (06296371) at 56.25% to 100%, are owned or controlled under the EU test and clear under the other three. 8 companies have an EU verdict and no OFAC or UK verdict, 5 of them counting listed companies only (`results/four_regime_counts.txt`).
+- **Petropavlovsk subsidiaries are EU only.** The EU lists Petropavlovsk PLC (04343841) by its UK registration number since 20 May 2025. OFAC and the UK list do not name it, so its UK subsidiaries, for example Aricom Treasury Uk Limited (06296371) at 75% to 100%, are owned or controlled under the EU test and clear under the other three. 12 companies have an EU verdict and no OFAC or UK verdict, 7 of them counting listed companies only (`results/four_regime_counts.txt`).
 - **UN list.** The UN terms of use forbid redistribution, so the committed store leaves the UN list out and the memo says so. `REGIMES=eu,un scripts/expand_store.sh` adds it locally: 1,008 entries, 10 edges, 1 listed party, and 2 companies owned or controlled, both through a common-name person lead (`results/regime_join_counts_with_un.txt`, `results/four_regime_counts_with_un.txt`).
 - **Declared parents (GLEIF).** `scripts/add_gleif.py` loads the UK LEIs that have a GLEIF parent, and those parents: 11,282 `LegalEntity` nodes, 9,179 `HAS_LEI` and 14,671 `CONSOLIDATES` edges. Each edge records whether the PSC chain shows the parent. 3,108 UK companies have a declared parent that their PSC chain does not show, and 1,435 of the 1,786 absent parents sit outside Companies House (`results/gleif_layer_counts.txt`). GLEIF parents mean accounting consolidation with no percentage, so they never enter a sanctions test, and they do not extend an ownership chain into a foreign register. `queries/declared_parents.cypher` feeds the memo section.
 - **Rebuild.** `scripts/expand_store.sh BASE OUT` runs all of the above on a copy of the base store and compacts it with `relate clone`. Two runs give the same counts in every results file.
@@ -153,15 +155,17 @@ Top 5 (`results/designation_impact.txt`, full ranking in `results/designation_im
 
 | Rank | Party | Companies at confirmed 50% or more |
 |---|---|---|
-| 1 | HARKERS ASSOCIATES LIMITED (07343707) | 1233 |
-| 2 | Pleasington Golf Club | 1217 |
-| 3 | Mr Andrew Simon Davis | 1114 |
-| 4 | SPECSAVERS UK HOLDINGS LIMITED (10837649) | 908 |
-| 5 | CSC CORPORATE SERVICES (UK) LIMITED (10831084) | 826 |
+| 1 | CSC FINANCIAL SERVICES HOLDINGS LIMITED (10763268) | 1708 |
+| 2 | Pleasington Golf Club (registration number N/A, see below) | 1437 |
+| 3 | Mr Andrew Simon Davis | 1265 |
+| 4 | HARKERS ASSOCIATES LIMITED (07343707) | 1233 |
+| 5 | Mr Douglas John David Perkins | 1100 |
+
+Row 2 is not one golf club. The register files more than a thousand foreign owners under the registration number "N/A", and the committed store keys them on that number, so they merge into one node. `scripts/build_graph.py` now keys such owners on number, name and country of registration (`results/placeholder_owners.txt`); the committed store is rebuilt with it at the next store swap.
 
 The transaction agrees with the ranking for 8 of 8 top parties, each with a clean rollback (`scripts/what_if_check.py`, `results/what_if_check.txt`). A live hand-check took 3 reached companies for each of 3 top parties (seed 887, 10 requests to Companies House) and found 9 of 9 still showing every link as an active PSC at the store's band (`scripts/what_if_handcheck.py`, `results/what_if_handcheck.txt`). Only 1 of the 9 goes through an intermediate company, and the check did not fetch the `/filing` pages.
 
-Large holding groups and corporate-services nominees top the list, so the ranking measures how much a party holds, not how likely a designation is. The result is a lead for analysts, not an accusation. The ranking counts ignore stakes held through other listed parties, and the transaction includes them.
+Large holding groups and corporate-services nominees top the list, so the ranking measures how much a party holds, not how likely a designation is. The result is a lead for analysts, not an accusation. The ranking designates the party alone and ignores other listed parties; the transaction includes them.
 
 `/what-if` on the site shows the top 200 rows of `results/designation_impact.tsv` as a searchable table, with each company linked to its memo (`/screen/<number>`). The page explains the method and shows the checks from `results/what_if_check.txt` and `results/what_if_handcheck.txt`. `node web/scripts/build_what_if_data.mjs` reads the TSV and the two check files and writes `web/src/data/what_if.json`, so nobody types the table by hand.
 

@@ -47,7 +47,7 @@ Relationships
 - `HAS_FLAG` (23,617), Company to Flag: `since`, `until`.
 - `LISTED_AS` (136), Company or Person to Sanctioned, and `UK_LISTED_AS` (74), to UKDesignated. Both carry `exact_id`, `candidates`, `alias_only`, `match_strength`, `confidence`, `method`, `normalised_name`.
 
-Stakes are bands, so every share figure is an interval. `shares_lo` and `shares_hi` are percentages. A chain multiplies the lows and the highs separately. Treat `exact_id` or a single non-alias candidate with two or more name tokens as a strong listing, and `match_strength = 'dob_match'` as a person confirmed by birth month and year. Name-only matches are leads.
+Stakes are bands, so every share figure is an interval. `shares_lo` and `shares_hi` are percentages. A chain multiplies the lows and the highs separately. That is for the 25% ownership test. For sanctions, run `queries/ofac_50.cypher`, `queries/uk_owned_or_controlled.cypher` and `queries/eu_owned_or_controlled.cypher` as written: a blocked company's own stakes count in full (OFAC FAQ 401), so do not multiply along the chain. Treat `exact_id` or a single non-alias candidate with two or more name tokens as a strong listing, and `match_strength = 'dob_match'` as a person confirmed by birth month and year. Name-only matches are leads.
 
 ## Recipes
 

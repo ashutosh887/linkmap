@@ -5,7 +5,7 @@ from pathlib import Path
 import relate
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from designation_impact import DATABASE, load, reach
+from designation_impact import DATABASE, blocked_set, closure, load
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "one_away_counts.txt"
@@ -20,9 +20,8 @@ def one_away_map(edges, listed):
     for source in edges:
         if source in listed:
             continue
-        for target, (lo, _) in reach(source, edges, listed).items():
-            if target != source and lo * 100 >= 50:
-                away.setdefault(target, []).append(source)
+        for target in blocked_set(source, edges, closure(source, edges), 1) - {source}:
+            away.setdefault(target, []).append(source)
     return away
 
 
@@ -40,7 +39,7 @@ def main():
     total = len(numbers)
     shown = {node: parties for node, parties in away.items() if numbers.get(node) not in blocked and node not in listed}
     lines = [
-        "one designation away: a party whose designation alone puts the company at a confirmed 50% or more (lower bound, up to 6 OWNS hops, chains stop at strongly listed parties; same walk as scripts/designation_impact.py)",
+        "one designation away: a party whose designation alone puts the company at a confirmed 50% or more (lower bound, OFAC FAQ 401: companies it blocks count their stakes in full, up to 6 OWNS hops; same walk as scripts/designation_impact.py)",
         f"companies in linkmap.rl: {total}",
         f"companies reached at a confirmed 50% by at least one single designation: {len(away)} ({100 * len(away) / total:.2f}%)",
         f"of those, already blocked at a confirmed 50% or directly listed on the OFAC list (the memo shows no section): {len(away) - len(shown)}",
