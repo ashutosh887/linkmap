@@ -1,0 +1,85 @@
+store: data/work/linkmap-lv.rl
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 1fadbd4
+
+Store
+  companies (all Company nodes): 171791
+  Latvian-registered companies: 167489
+  foreign corporate owners (no Latvian number): 4302
+  persons: 163714
+  owners with an OWNS edge (persons + companies): 143888
+  OWNS edges: 184828; from persons 168685; from companies 16143
+  companies with at least one shareholder: 140557
+  companies with a corporate shareholder: 12636
+  companies with a foreign corporate shareholder: 4950
+  two-hop chains Person-OWNS->Company-OWNS->Company: 14066
+  BENEFICIAL_OWNER edges (declared, no percentage): 201068
+
+Strong list edges (the blockers the queries use)
+  OFAC Company name_only: nodes 1, edges 1
+  OFAC Company registration_number: nodes 6, edges 6
+  OFAC Person dob_match: nodes 1, edges 1
+  OFAC Person name_only: nodes 7, edges 7
+  UK Company name_only: nodes 1, edges 1
+  UK Person name_only: nodes 5, edges 5
+  EU Company name_only: nodes 1, edges 1
+  EU Person name_only: nodes 12, edges 12
+
+Blocked under each regime (scripts/four_regimes.py on this store; full output results/lv_four_regime_counts.txt)
+  [all-blockers] companies with a verdict under at least one regime: 26
+  [all-blockers] OFAC blocked: 8; possible only: 0
+  [all-blockers] UK owned or controlled: 7; possible only: 0
+  [all-blockers] EU owned or controlled: 11; possible only: 0
+  [all-blockers] UN owned or controlled: 0; possible only: 0
+  [company-blockers-only] companies with a verdict under at least one regime: 3
+  [company-blockers-only] OFAC blocked: 2; possible only: 0
+  [company-blockers-only] UK owned or controlled: 1; possible only: 0
+  [company-blockers-only] EU owned or controlled: 0; possible only: 0
+  [company-blockers-only] UN owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] companies with a verdict under at least one regime: 3
+  [company-and-dob-matched-person-blockers] OFAC blocked: 2; possible only: 0
+  [company-and-dob-matched-person-blockers] UK owned or controlled: 1; possible only: 0
+  [company-and-dob-matched-person-blockers] EU owned or controlled: 0; possible only: 0
+  [company-and-dob-matched-person-blockers] UN owned or controlled: 0; possible only: 0
+
+Top examples (ordered: registration number, company name, person with birth month, person name lead)
+  OFAC | 40103836713 SIA "SAHIN" | blocker Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" (registration number) | 100.0% | Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" -> SIA "SAHIN"
+  OFAC | 40103486373 "LEGAL INTELLIGENCE GROUP" SIA | blocker LEGAL INTELLIGENCE GROUP LIMITED (company name) | 100.0% | LEGAL INTELLIGENCE GROUP LIMITED -> "LEGAL INTELLIGENCE GROUP" SIA
+  UK | 40103552058 SIA "TransBaltic OIL" | blocker BNK (UK) Limited (company name) | 100.0% | BNK (UK) Limited -> SIA "TransBaltic OIL"
+  EU | 40003879415 Sabiedrība ar ierobežotu atbildību "ALEONS" | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> Sabiedrība ar ierobežotu atbildību "ALEONS"
+  EU | 40103108234 Sabiedrība ar ierobežotu atbildību "BIKLAT" | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> Sabiedrība ar ierobežotu atbildību "BIKLAT"
+  EU | 40103768262 "OSVO 78" SIA | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> "OSVO 78" SIA
+  EU | 40203006489 SIA "GOODSERVISS" | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> SIA "GOODSERVISS"
+  EU | 40203244196 SIA "VD LOGISTIC" | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> SIA "VD LOGISTIC"
+  EU | 43603080484 SIA "AIS Tech" | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> SIA "AIS Tech"
+  EU | 44103096980 "J-grupa" SIA | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> "J-grupa" SIA
+  EU | 51203064971 SIA "Studio Perfezione Group" | blocker Jeļena Ivanova (person name only (lead)) | 100.0% | Jeļena Ivanova -> SIA "Studio Perfezione Group"
+  EU | 43603021601 SIA "I-DATI" | blocker Jeļena Ivanova (person name only (lead)) | 58.0% | Jeļena Ivanova -> SIA "I-DATI"
+  EU | 40103019237 Sabiedrība ar ierobežotu atbildību SISTEMSERVISS | blocker Jeļena Ivanova (person name only (lead)) | 50.0% | Jeļena Ivanova -> Sabiedrība ar ierobežotu atbildību SISTEMSERVISS
+  EU | 40103975779 SIA Fashion tribe | blocker Jeļena Ivanova (person name only (lead)) | 50.0% | Jeļena Ivanova -> SIA Fashion tribe
+  OFAC | 40003667024 SIA "ALBIUS" | blocker Irina Ņikitina (person name only (lead)) | 100.0% | Irina Ņikitina -> SIA "ALBIUS"
+  example rows in total: 26; by basis: {"company name": 2, "person name only (lead)": 23, "registration number": 1}
+
+UK 'more than 50%' check on exact percentages (Latvian edges carry pct; the UK query reads integer bands)
+  UK verdicts: 7; of which the exact holding is 50% or less: 0
+
+Declared beneficial owners who match a list (BENEFICIAL_OWNER edges; Latvian BO means over 25% or control, so these are leads, not 50% verdicts)
+  OFAC dob_match: persons 1, companies 4
+  OFAC name_only: persons 7, companies 8
+  UK name_only: persons 5, companies 11
+  EU name_only: persons 12, companies 13
+  OFAC dob_match: Aivars Lembergs (born 1953) = LEMBERGS, Aivars [GLOMAG]: 41203017621 Akciju sabiedrība "L.V.K."; 40003100234 SIA "INTER-RĪGA"; 41203064700 Sabiedrība ar ierobežotu atbildību "LIVEVO"; 41203000150 SIA "SEASTAR"
+  OFAC dob_match: Pjotrs Avens (born 1955) = AVEN, Petr Olegovich [RUSSIA-EO14024]: 40103430647 Sabiedrība ar ierobežotu atbildību "Klauģu Muiža"; 40008302411 Fonds "Aven Foundation"; 40008128300 Pētera Avena labdarības fonds "Paaudze"; 45401009402 Sabiedrība ar ierobežotu atbildību "EZERMAĻU MEŽU ĪPAŠUMI"; 40203232159 Sabiedrība ar ierobežotu atbildību "KLAUĢU MUIŽA RE"
+
+Merge with the UK store
+  foreign corporate owners of Latvian companies: 4302
+  whose normalised name equals a Companies House name (BasicCompanyData 2026-12-01): 266; with exactly one UK company of that name: 257
+  Latvian companies owned by those uniquely matched UK companies: 316
+    Nordic Partners Limited -> UK 08901145; owns 11 Latvian companies (e.g. 40003497402)
+    MID BALTIC REALTY LIMITED -> UK 03591663; owns 7 Latvian companies (e.g. 40003835783)
+    NEW OST INVESTMENTS LIMITED -> UK 04012012; owns 4 Latvian companies (e.g. 40003668335)
+    EVERFIELD UK LTD -> UK 14073232; owns 4 Latvian companies (e.g. 40003932716)
+    London Industry Limited -> UK 03735169; owns 3 Latvian companies (e.g. 40003410343)
+    VANDIRECT LIMITED -> UK 17440617; owns 3 Latvian companies (e.g. 40003426715)
+    RENESA MVG -> UK NI657973; owns 3 Latvian companies (e.g. 40203019322)
+    PAYBIS LTD -> UK SC533961; owns 3 Latvian companies (e.g. 40203305109)
+  company number collisions between stores: Latvian numbers are 11 digits, UK numbers 8 characters: 0 Latvian-store numbers of length 8

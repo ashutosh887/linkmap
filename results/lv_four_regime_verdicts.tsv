@@ -1,0 +1,27 @@
+number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	uk_directly_listed	eu_directly_listed	un_directly_listed
+40003667024	"SIA ""ALBIUS"""	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40003711407	"SIA ""PORTEO"""	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40003879415	"Sabiedrība ar ierobežotu atbildību ""ALEONS"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40103019237	Sabiedrība ar ierobežotu atbildību SISTEMSERVISS	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40103108234	"Sabiedrība ar ierobežotu atbildību ""BIKLAT"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40103486373	"""LEGAL INTELLIGENCE GROUP"" SIA"	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40103552058	"SIA ""TransBaltic OIL"""	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40103556007	"SIA ""Osmium Holdings"""	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40103768262	"""OSVO 78"" SIA"	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40103836713	"SIA ""SAHIN"""	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40103873809	"SIA ""Taste Riga"""	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40103975779	SIA Fashion tribe	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40203006489	"SIA ""GOODSERVISS"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40203244196	"SIA ""VD LOGISTIC"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+40203288167	"SIA ""Nordicons"""	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40203367058	"SIA ""San Ban Limited"""	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40203417310	SIA SAN PAOLO	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+40203570609	SIA Traversare	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+43603021601	"SIA ""I-DATI"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+43603080484	"SIA ""AIS Tech"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+44103096980	"""J-grupa"" SIA"	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+45403041088	"Sabiedrība ar ierobežotu atbildību ""FALCON INTERNATIONAL"""	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+50103333381	"SIA ""INOVESTING"""	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+50103735901	"SIA ""RĀGA-1"""	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+50203240321	Royal Present Embroidery SIA	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+51203064971	"SIA ""Studio Perfezione Group"""	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false

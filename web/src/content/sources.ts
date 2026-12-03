@@ -31,7 +31,7 @@ export const dataSources = [
     licence: 'US government work, public domain',
     licenceUrl: 'https://sanctionslistservice.ofac.treas.gov/',
     snapshot: 'Downloaded 2026-12-01',
-    usedFor: 'Blocked parties for the OFAC 50 Percent Rule.',
+    usedFor: 'Listed parties for the OFAC 50% rule.',
   },
   {
     id: 'uk',
@@ -41,7 +41,7 @@ export const dataSources = [
     licence: 'Open Government Licence v3.0 (assumed: the page gives no separate licence for the data files)',
     licenceUrl: ogl,
     snapshot: 'Report date 01-Dec-2026',
-    usedFor: 'Designated parties and designation dates for the UK owned-or-controlled test.',
+    usedFor: 'Listed parties and designation dates for the UK owned or controlled test.',
   },
   {
     id: 'ofsi',

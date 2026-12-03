@@ -1,4 +1,4 @@
-import { formatInteger, parity, store } from './measured';
+import { bolt, formatInteger, independentWalk, mcpQuestions, memoTiming, of, ofac50, parity, roundtrip, savedQueries, shardStats, store, usefulness, whatIf } from './measured';
 
 export const trustRow = [
   { name: 'Companies House', detail: 'PSC register, 1 Dec 2026', url: 'https://download.companieshouse.gov.uk/en_pscdata.html' },
@@ -11,37 +11,37 @@ export const trustRow = [
 ] as const;
 
 export const measuredStrip = [
-  { value: '3 of 28', label: 'companies blocked through company blockers that a sanctions list lookup finds. LinkMap finds all 28.', file: 'results/ofac50_counts.txt' },
-  { value: '124,042', label: 'companies whose register page names no person, where LinkMap names one holding 25% or more.', file: 'results/usefulness.txt' },
-  { value: '1,011,235', label: 'UK companies that open as a memo in the browser, with no server running queries.', file: 'results/shard_stats.txt' },
-  { value: '364 of 364', label: 'companies where a plain Python walk of the raw register agrees with the graph on the OFAC aggregate.', file: 'results/independent_walk.txt' },
+  { value: `${ofac50.listed} of ${ofac50.confirmed}`, label: `UK companies blocked under the OFAC 50% rule that a list lookup finds, counting listed companies only. LinkMap finds all ${ofac50.confirmed}.`, file: 'results/ofac50_counts.txt' },
+  { value: formatInteger(usefulness.confirmed), label: `companies whose register page names no person. LinkMap names a person with an effective stake of 25% or more for each.`, file: 'results/usefulness.txt' },
+  { value: formatInteger(shardStats.companies ?? 0), label: 'UK companies you can open as a screening memo in the browser. No server runs a query.', file: 'results/shard_stats.txt' },
+  { value: of({ matched: independentWalk.agree, total: independentWalk.total }), label: 'companies where a plain Python walk of the raw register gives the same OFAC aggregate as the graph.', file: 'results/independent_walk.txt' },
 ] as const;
 
 export const steps = [
   {
-    title: 'One graph from public registers',
-    body: 'The PSC register, company names, the OFAC, UK and EU lists and GLEIF parents load into one Relate store: companies and people as nodes, each stake an OWNS edge with its published band.',
+    title: 'Load the public registers into one store',
+    body: 'LinkMap loads the PSC register, company names, the OFAC, UK and EU lists and GLEIF declared parents into one Relate store. Companies and people are nodes. Each stake is an OWNS edge that carries its published band.',
     code: '(:Person)-[:OWNS {shares_lo: 75, shares_hi: 100}]->(:Company)',
   },
   {
-    title: 'Walk the chains up to the people',
-    body: 'Cypher follows OWNS edges upward from the company and multiplies the bands along each chain, so a share through two holding companies becomes one interval.',
+    title: 'Follow each ownership chain up to the people',
+    body: 'Cypher follows OWNS edges up from the company and multiplies the bands along each chain. A stake held through two holding companies becomes one effective stake, a lower and an upper bound.',
     code: 'MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o)',
   },
   {
-    title: 'Apply three tests to the same graph',
-    body: 'OFAC adds up every blocked party\'s share and blocks at 50%. The UK test takes one designated person at a time, needs more than 50%, and checks control. The EU test adds shares like OFAC and checks control like the UK.',
+    title: 'Run three regimes on the same graph',
+    body: 'OFAC adds up the stakes of every listed party and blocks at 50%. The UK test takes one listed party at a time, needs more than 50% and checks control. The EU test adds stakes like OFAC and checks control like the UK.',
     code: 'sum(path_lo) * 100 AS lo_pct, lo_pct >= 50 AS confirmed',
   },
 ] as const;
 
 export const surfaces = [
-  { title: 'In the browser, as WebAssembly', body: 'The page loads one closure shard into Relate WASM and runs the memo Cypher in the tab.', command: 'npm --prefix web run build', source: 'results/web_api_parity_local.txt', proof: `${formatInteger(parity.random.matched)} of ${formatInteger(parity.random.total)} memos equal the CLI` },
-  { title: 'On the command line', body: `The whole graph is one ${store.sizeLabel} file in the repo, opened read-only with no server.`, command: 'relate --database ./linkmap.rl --read-only', source: 'results/memo_timing.txt', proof: 'Full memo in 4.9 ms, median' },
-  { title: 'Neo4j Browser and drivers over Bolt', body: 'relate serve --bolt speaks the Neo4j protocol, so the official driver and Neo4j Browser read the same file. 20 saved queries ship for the Browser.', command: 'relate serve --database ./linkmap.rl --read-only --bolt 7687', source: 'results/bolt_check.txt', proof: 'neo4j-driver 6 on Bolt 5.4' },
-  { title: 'Push to Neo4j and pull back', body: 'One case, the Robinbest closure, goes to Neo4j Community in Docker and comes back with the same verdicts.', command: 'python3 scripts/bolt/neo4j_roundtrip.py', source: 'results/neo4j_roundtrip.txt', proof: 'Counts and memo identical' },
-  { title: 'Your own agent over MCP', body: 'An MCP client gets read_cypher and get_schema on the store. Write and schema statements are rejected.', command: 'relate serve --mcp stdio --database ./linkmap.rl --read-only', source: 'results/mcp_transcript.txt', proof: '3 recorded agent questions' },
-  { title: 'What-if in a rolled-back transaction', body: 'Designate one party inside a transaction, rerun the OFAC statement, roll back and prove the store is unchanged.', command: 'python3 scripts/what_if.py 07343707', source: 'results/what_if_check.txt', proof: '8 of 8 equal the ranking' },
+  { title: 'In the browser, on Relate WASM', body: 'The page loads one shard into Relate compiled to WebAssembly and runs the memo Cypher in your tab.', command: 'npm --prefix web run build', source: 'results/web_api_parity_local.txt', proof: `${of(parity.random)} memos equal the CLI` },
+  { title: 'On the command line', body: `The whole graph is one ${store.sizeLabel} file in the repo. You open it read-only, with no server.`, command: 'relate --database ./linkmap.rl --read-only', source: 'results/memo_timing.txt', proof: `Full memo in ${memoTiming.medianMs} ms, median` },
+  { title: 'Neo4j Browser and drivers over Bolt', body: `relate serve --bolt speaks the Neo4j protocol, so the official driver and Neo4j Browser read the same file. The repo ships ${savedQueries.entries} saved queries for the Browser.`, command: 'relate serve --database ./linkmap.rl --read-only --bolt 7687', source: 'results/bolt_check.txt', proof: `neo4j-driver 6 on Bolt ${bolt.protocol}` },
+  { title: 'Push to Neo4j and pull back', body: 'We push one case, the Robinbest closure, to Neo4j Community in Docker and pull it back. The verdicts do not change.', command: 'python3 scripts/bolt/neo4j_roundtrip.py', source: 'results/neo4j_roundtrip.txt', proof: roundtrip.countsMatch && roundtrip.memoIdentical ? 'Counts and memo identical' : 'Counts or memo differ' },
+  { title: 'Your own agent over MCP', body: 'An MCP client gets read_cypher and get_schema on the store. Relate rejects write and schema statements.', command: 'relate serve --mcp stdio --database ./linkmap.rl --read-only', source: 'results/mcp_transcript.txt', proof: `${mcpQuestions} recorded agent questions` },
+  { title: 'What-if in a rolled-back transaction', body: 'Designate one party inside a transaction, rerun the OFAC statement, roll back and check that the store did not change.', command: 'python3 scripts/what_if.py 07343707', source: 'results/what_if_check.txt', proof: `${whatIf.agree} of ${whatIf.total} equal the ranking` },
 ] as const;
 
 export const caseFilters = [

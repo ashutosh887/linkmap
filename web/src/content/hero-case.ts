@@ -8,5 +8,5 @@ export const heroCase = {
   effective: '56.25–100%',
   ofac: { word: 'Blocked', tone: 'blocked' },
   uk: { word: 'Not owned or controlled', tone: 'clear' },
-  caption: 'A real memo from the 1 December 2026 register: Robinbest Limited, company 02873779. Mr Salim Ahmed Said holds 75–100% of THE WILLETT HOTEL LIMITED, which holds 75–100% of Robinbest, an effective 56.25–100%. The Willett Hotel is on the OFAC list, so the company is blocked under the 50% rule. The UK test finds no designated person holding more than 50% or controlling it.',
+  caption: 'A real memo from the 1 December 2026 register: Robinbest Limited, company 02873779. Mr Salim Ahmed Said holds 75–100% of THE WILLETT HOTEL LIMITED, which holds 75–100% of Robinbest, an effective 56.25–100%. The Willett Hotel is on the OFAC list, so the OFAC 50% rule blocks the company. The UK test finds no listed party that holds more than 50% or controls it.',
 } as const;

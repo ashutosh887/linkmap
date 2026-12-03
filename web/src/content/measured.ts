@@ -2,9 +2,37 @@ import storeInfo from '../../../results/store_info.json';
 import schemaCountsFile from '../../../results/schema_counts.json';
 import shardStatsText from '../../../results/shard_stats.txt?raw';
 import parityText from '../../../results/web_api_parity_local.txt?raw';
+import liveParityText from '../../../results/web_api_parity.txt?raw';
 import fourRegimeText from '../../../results/four_regime_counts.txt?raw';
 import gleifText from '../../../results/gleif_layer_counts.txt?raw';
 import timingText from '../../../results/web_api_timing.txt?raw';
+import ofac50Text from '../../../results/ofac50_counts.txt?raw';
+import verdictText from '../../../results/sanctions_verdict_counts.txt?raw';
+import usefulnessText from '../../../results/usefulness.txt?raw';
+import walkText from '../../../results/independent_walk.txt?raw';
+import evalText from '../../../results/eval_results.txt?raw';
+import memoTimingText from '../../../results/memo_timing.txt?raw';
+import incompleteText from '../../../results/incomplete_counts.txt?raw';
+import oneAwayText from '../../../results/one_away_counts.txt?raw';
+import ringsText from '../../../results/ownership_rings.txt?raw';
+import whatIfText from '../../../results/what_if_check.txt?raw';
+import whatIfHandText from '../../../results/what_if_handcheck.txt?raw';
+import portfolioText from '../../../results/portfolio_check.txt?raw';
+import personText from '../../../results/person_matching.txt?raw';
+import transfersText from '../../../results/post_designation_transfers.txt?raw';
+import flagsText from '../../../results/psc_flags_counts.txt?raw';
+import searchText from '../../../results/search_timing.txt?raw';
+import joinText from '../../../results/sanctions_join_counts.txt?raw';
+import badgeText from '../../../results/badge_check.txt?raw';
+import handcheckText from '../../../results/handcheck_live.txt?raw';
+import ringsLiveText from '../../../results/rings_handcheck_live.txt?raw';
+import savedQueriesText from '../../../results/saved_queries_check.txt?raw';
+import boltText from '../../../results/bolt_check.txt?raw';
+import extensionText from '../../../results/extension_counts.txt?raw';
+import graphText from '../../../results/graph_counts.txt?raw';
+import ceasedText from '../../../results/ceased_edges_counts.txt?raw';
+import mcpText from '../../../results/mcp_transcript.txt?raw';
+import roundtripText from '../../../results/neo4j_roundtrip.txt?raw';
 
 const capturedPair = (text: string, file: string, pattern: RegExp): [number, number] => {
   const match = text.match(pattern);
@@ -12,6 +40,21 @@ const capturedPair = (text: string, file: string, pattern: RegExp): [number, num
   return [Number(match[1]), Number(match[2] ?? Number.NaN)];
 };
 const captured = (text: string, file: string, pattern: RegExp): number => capturedPair(text, file, pattern)[0];
+const capturedCountAndShare = (text: string, file: string, pattern: RegExp): [number, string] => {
+  const match = text.match(pattern);
+  if (!match?.[1] || !match[2]) throw new Error(`${file} has no line matching ${pattern}`);
+  return [Number(match[1]), `${match[2]}%`];
+};
+const capturedText = (text: string, file: string, pattern: RegExp): string => {
+  const match = text.match(pattern);
+  if (!match?.[1]) throw new Error(`${file} has no line matching ${pattern}`);
+  return match[1];
+};
+const countedLines = (text: string, file: string, pattern: RegExp): number => {
+  const count = text.split('\n').filter((line) => pattern.test(line)).length;
+  if (count === 0) throw new Error(`${file} has no line matching ${pattern}`);
+  return count;
+};
 
 const keyValues = (text: string): Record<string, number> =>
   Object.fromEntries(text.split('\n').filter((line) => line.includes(': ')).map((line) => {
@@ -19,10 +62,9 @@ const keyValues = (text: string): Record<string, number> =>
     return [key, Number(value)];
   }));
 
-const parityLine = (label: string): { matched: number; total: number } => {
-  const match = parityText.match(new RegExp(`memos identical, ${label}[^:]*: (\\d+)/(\\d+)`));
-  if (!match) throw new Error(`results/web_api_parity_local.txt has no line for ${label}`);
-  return { matched: Number(match[1]), total: Number(match[2]) };
+const parityLine = (text: string, file: string, label: string): { matched: number; total: number } => {
+  const [matched, total] = capturedPair(text, file, new RegExp(`memos identical, ${label}[^:]*: (\\d+)/(\\d+)`));
+  return { matched, total };
 };
 
 export const store = {
@@ -36,11 +78,14 @@ export const schemaCountsMeasured: { nodes: Record<string, number>; relationship
 
 export const shardStats = keyValues(shardStatsText);
 
+const PARITY = 'results/web_api_parity_local.txt';
 export const parity = {
-  random: parityLine('random sample'),
-  screened: parityLine('companies with an'),
-  loops: parityLine('every company in an ownership loop'),
+  random: parityLine(parityText, PARITY, 'random sample'),
+  screened: parityLine(parityText, PARITY, 'companies with an'),
+  loops: parityLine(parityText, PARITY, 'every company in an ownership loop'),
 };
+
+export const liveParity = { random: parityLine(liveParityText, 'results/web_api_parity.txt', 'random sample') };
 
 const regimeCompanies = captured(fourRegimeText, 'results/four_regime_counts.txt', /^\[all-blockers\] companies with a verdict under at least one regime: (\d+)$/m);
 const [euOwned, euPossible] = capturedPair(fourRegimeText, 'results/four_regime_counts.txt', /^\[all-blockers\] EU owned or controlled: (\d+); possible only: (\d+)$/m);
@@ -65,4 +110,266 @@ const [opened] = capturedPair(timingText, TIMING, /^memos opened: (\d+) \((\d+) 
 
 export const liveTiming = { openMedian, queryMedian, coldMs, opened };
 
+const OFAC50 = 'results/ofac50_counts.txt';
+const ofacScope = (scope: string, label: string): number =>
+  captured(ofac50Text, OFAC50, new RegExp(`^${scope} ${label.replace(/[()>=<]/g, '\\$&')}: (\\d+)$`, 'm'));
+
+export const ofac50 = {
+  confirmed: ofacScope('company-blockers-only', 'confirmed (lo>=50)'),
+  listed: ofacScope('company-blockers-only', 'confirmed and directly listed'),
+  unlisted: ofacScope('company-blockers-only', 'confirmed, blocked but on no list'),
+  possible: ofacScope('company-blockers-only', 'possible only (lo<50, hi>=50)'),
+  allConfirmed: ofacScope('all-blockers', 'confirmed (lo>=50)'),
+  weakExcluded: captured(ofac50Text, OFAC50, /^weakly listed nodes \(excluded\) Company: (\d+)$/m),
+};
+
+const VERDICTS = 'results/sanctions_verdict_counts.txt';
+const verdictScope = (scope: string) => {
+  const row = (label: string): number => captured(verdictText, VERDICTS, new RegExp(`^\\[${scope}\\] ${label}: (\\d+)$`, 'm'));
+  return {
+    total: row('companies with a verdict under either regime'),
+    ofacOnly: row('OFAC blocked / UK not owned or controlled'),
+    both: row('OFAC blocked / UK owned or controlled'),
+    ukOnly: row('OFAC not blocked / UK owned or controlled'),
+    ofacPossible: row('OFAC possibly blocked / UK not owned or controlled'),
+    ofacBlocked: row('OFAC blocked \\(aggregate lo >= 50\\)'),
+  };
+};
+
+export const verdicts = {
+  companies: verdictScope('company-blockers-only'),
+  all: verdictScope('all-blockers'),
+  dob: verdictScope('company-and-dob-matched-person-blockers'),
+};
+
+const USEFULNESS = 'results/usefulness.txt';
+const [usefulConfirmed, usefulConfirmedPct] = capturedCountAndShare(usefulnessText, USEFULNESS, /^Named natural person, confirmed \(eff_lo >= 25\): (\d+) \(([\d.]+)%\)$/m);
+const [usefulEither, usefulEitherPct] = capturedCountAndShare(usefulnessText, USEFULNESS, /^Confirmed or possible: (\d+) \(([\d.]+)%\)$/m);
+
+export const usefulness = {
+  population: captured(usefulnessText, USEFULNESS, /^- Companies with a corporate-only PSC page: (\d+)$/m),
+  confirmed: usefulConfirmed,
+  confirmedPct: usefulConfirmedPct,
+  either: usefulEither,
+  eitherPct: usefulEitherPct,
+  endsAtCompany: captured(usefulnessText, USEFULNESS, /^ {2}of which at least one chain exists[^:]*: (\d+)$/m),
+  noChain: captured(usefulnessText, USEFULNESS, /^ {2}of which no complete OWNS chain within 4 hops[^:]*: (\d+)$/m),
+};
+
+const WALK = 'results/independent_walk.txt';
+const [walkAgree, walkTotal] = capturedPair(walkText, WALK, /^total agree: (\d+) of (\d+)$/m);
+const [walkChainAgree, walkChainTotal] = capturedPair(walkText, WALK, /^full store: companies with hi>=50, independent \d+, store \d+, agree (\d+) of (\d+)$/m);
+
+export const independentWalk = {
+  agree: walkAgree,
+  total: walkTotal,
+  random: captured(walkText, WALK, /^random sample agree: (\d+) of \d+/m),
+  verdict: captured(walkText, WALK, /^verdict companies agree: (\d+) of \d+/m),
+  chainAgree: walkChainAgree,
+  chainTotal: walkChainTotal,
+};
+
+const EVAL = 'results/eval_results.txt';
+const [holdoutConfirmed, holdoutConfirmedPct] = capturedCountAndShare(evalText, EVAL, /^LinkMap confirmed \(eff_lo >= 25\): (\d+) \(([\d.]+)%\)$/m);
+const [holdoutPossible, holdoutPossiblePct] = capturedCountAndShare(evalText, EVAL, /^LinkMap possible only[^:]*: (\d+) \(([\d.]+)%\)$/m);
+const [holdoutOverlap, holdoutOverlapPct] = capturedCountAndShare(evalText, EVAL, /^LinkMap computed band overlaps declared band: (\d+) \(([\d.]+)%\)$/m);
+
+export const holdout = {
+  size: captured(evalText, EVAL, /^Results \(n = (\d+)\)$/m),
+  confirmed: holdoutConfirmed,
+  confirmedPct: holdoutConfirmedPct,
+  possible: holdoutPossible,
+  possiblePct: holdoutPossiblePct,
+  overlap: holdoutOverlap,
+  overlapPct: holdoutOverlapPct,
+  missed: captured(evalText, EVAL, /^LinkMap missed: (\d+)$/m),
+};
+
+const MEMO = 'results/memo_timing.txt';
+export const memoTiming = {
+  companies: captured(memoTimingText, MEMO, /^companies: (\d+) random/m),
+  seed: captured(memoTimingText, MEMO, /seed (\d+)$/m),
+  minMs: captured(memoTimingText, MEMO, /^full_memo_min_ms: ([\d.]+)/m),
+  medianMs: captured(memoTimingText, MEMO, /^full_memo_median_ms: ([\d.]+)$/m),
+  maxMs: captured(memoTimingText, MEMO, /^full_memo_max_ms: ([\d.]+)$/m),
+  witnessEdges: captured(memoTimingText, MEMO, /^witness_n_edges: (\d+)$/m),
+  witnessCountMs: captured(memoTimingText, MEMO, /^witness_n_count_ms: ([\d.]+)/m),
+};
+
+const INCOMPLETE = 'results/incomplete_counts.txt';
+const [incompleteTotal, incompletePct] = capturedCountAndShare(incompleteText, INCOMPLETE, /^companies INCOMPLETE, branch or root rule: (\d+) \(([\d.]+)%\)$/m);
+const [incompleteBranch, incompleteBranchPct] = capturedCountAndShare(incompleteText, INCOMPLETE, /^companies INCOMPLETE by a branch: (\d+) \(([\d.]+)%\)$/m);
+
+export const incomplete = {
+  companies: captured(incompleteText, INCOMPLETE, /^companies in linkmap\.rl: (\d+)$/m),
+  total: incompleteTotal,
+  pct: incompletePct,
+  branch: incompleteBranch,
+  branchPct: incompleteBranchPct,
+  external: captured(incompleteText, INCOMPLETE, /^ {2}with a branch ending outside the UK register data[^:]*: (\d+)$/m),
+  root: captured(incompleteText, INCOMPLETE, /^companies INCOMPLETE by the root rule: (\d+)$/m),
+  controlOnly: captured(incompleteText, INCOMPLETE, /^ {2}only a control record, no ownership stake: (\d+)$/m),
+  noOwner: captured(incompleteText, INCOMPLETE, /^ {2}no owner and no register statement: (\d+)$/m),
+  ownerUnknown: captured(incompleteText, INCOMPLETE, /^ {2}owner unknown or unconfirmed statement: (\d+)$/m),
+};
+
+const ONE_AWAY = 'results/one_away_counts.txt';
+const [oneAwayShown, oneAwayPct] = capturedCountAndShare(oneAwayText, ONE_AWAY, /^companies whose memo shows a One designation away section: (\d+) \(([\d.]+)%\)$/m);
+
+export const oneAway = {
+  shown: oneAwayShown,
+  pct: oneAwayPct,
+  atLeastTwo: captured(oneAwayText, ONE_AWAY, /^companies with at least 2 such parties: (\d+)$/m),
+  moreThanFive: captured(oneAwayText, ONE_AWAY, /^companies with more than 5 such parties[^:]*: (\d+)$/m),
+};
+
+const RINGS = 'results/ownership_rings.txt';
+const [loopsTotal, loopCompanies] = capturedPair(ringsText, RINGS, /^loops in all: (\d+), on (\d+) distinct companies$/m);
+
+export const loops = {
+  total: loopsTotal,
+  companies: loopCompanies,
+  pairs: captured(ringsText, RINGS, /^pairs \(A owns B and B owns A\): (\d+)$/m),
+  pairsMajority: captured(ringsText, RINGS, /^pairs with a lower bound of 50% or more both ways: (\d+)$/m),
+  threes: captured(ringsText, RINGS, /^three-company loops \(A owns B, B owns C, C owns A\): (\d+)$/m),
+  listed: captured(ringsText, RINGS, /^loops with a member on a sanctions list \([^)]*\): (\d+)$/m),
+  flagged: captured(ringsText, RINGS, /^loops with a member that carries a current register flag: (\d+)$/m),
+  trustee: captured(ringsText, RINGS, /^loops with a trustee, nominee, custodian or EOT company[^:]*: (\d+)$/m),
+};
+
+const [whatIfAgree, whatIfTotal] = capturedPair(whatIfText, 'results/what_if_check.txt', /^agree with a clean rollback: (\d+) of (\d+)$/m);
+const [whatIfStanding, whatIfSampled] = capturedPair(whatIfHandText, 'results/what_if_handcheck.txt', /^(\d+) of (\d+) sampled reached companies still show/m);
+
+export const whatIf = { agree: whatIfAgree, total: whatIfTotal, standing: whatIfStanding, sampled: whatIfSampled };
+
+const PORTFOLIO = 'results/portfolio_check.txt';
+const [portfolioEqual, portfolioTotal] = capturedPair(portfolioText, PORTFOLIO, /^verdicts equal: (\d+) of (\d+)$/m);
+
+export const portfolioCheck = {
+  equal: portfolioEqual,
+  total: portfolioTotal,
+  wallSeconds: captured(portfolioText, PORTFOLIO, /^total wall time: ([\d.]+) s$/m),
+  medianMs: captured(portfolioText, PORTFOLIO, /^median per-company ms: ([\d.]+)$/m),
+  shardFetches: captured(portfolioText, PORTFOLIO, /^shard fetches: (\d+)$/m),
+};
+
+const PERSON = 'results/person_matching.txt';
+const personList = (list: string) => {
+  const row = (label: string): number => captured(personText, PERSON, new RegExp(`^\\[${list}\\] ${label}: (\\d+)`, 'm'));
+  const before = row('person leads before \\(edges / persons\\)');
+  const after = row('person edges after \\(edges / persons\\)');
+  const review = row('dob_match edges after, total \\(edges / persons\\)');
+  return { before, after, review, leads: after - review, dropped: row('dropped \\(list DOBs exclude the PSC birth month/year\\)'), newByVector: row('new dob_match edges found by vector SEARCH') };
+};
+const [handSampled, handPool] = capturedPair(personText, PERSON, /^hand-check: seed \d+, (\d+) of (\d+) dob_match edges/m);
+
+export const personMatching = {
+  ofac: personList('OFAC SDN'),
+  uk: personList('UK list'),
+  hand: {
+    sampled: handSampled,
+    pool: handPool,
+    nameAgrees: captured(personText, PERSON, /^hand-check name agrees: (\d+)$/m),
+    dobAgrees: captured(personText, PERSON, /^hand-check DOB month and year agree with the list text: (\d+)$/m),
+  },
+};
+
+const TRANSFERS = 'results/post_designation_transfers.txt';
+const [transfersLive, transfersLiveTotal] = capturedPair(transfersText, TRANSFERS, /^hand-check on the live Companies House PSC pages: (\d+) of (\d+) cases confirmed/m);
+
+export const transfers = {
+  cases: captured(transfersText, TRANSFERS, /^context: (\d+) cases at any lag/m),
+  within30: captured(transfersText, TRANSFERS, /^window 30 days: (\d+) cases/m),
+  within90: captured(transfersText, TRANSFERS, /^window 90 days: (\d+) cases/m),
+  within180: captured(transfersText, TRANSFERS, /^window 180 days: (\d+) cases/m),
+  live: transfersLive,
+  liveTotal: transfersLiveTotal,
+  checked: capturedText(transfersText, TRANSFERS, /^check date: (\S+)$/m),
+};
+
+export const flags = {
+  companies: captured(flagsText, 'results/psc_flags_counts.txt', /^companies in store with at least one current flag: (\d+)$/m),
+  edges: captured(flagsText, 'results/psc_flags_counts.txt', /^HAS_FLAG edges: (\d+)$/m),
+};
+
+const SEARCH = 'results/search_timing.txt';
+const [selvicSearchMs, selvicWallMs] = capturedPair(searchText, SEARCH, /^'selvic shipping': rows \d+, [^,]+, search_ms median (\d+) \([^)]*\), wall_ms median (\d+)$/m);
+
+export const searchTiming = {
+  selvicSearchMs,
+  selvicWallMs,
+  unmatchedWallMs: captured(searchText, SEARCH, /^'zzqxv unmatched': rows 0, [^,]+, search_ms median \d+ \([^)]*\), wall_ms median (\d+)$/m),
+  endToEndMs: captured(searchText, SEARCH, /^end to end, search\.py 'selvic shipping' --pick 1[^:]*: exit 0, (\d+) ms wall$/m),
+};
+
+const JOIN = 'results/sanctions_join_counts.txt';
+export const sanctionsJoin = {
+  ofacParsed: captured(joinText, JOIN, /^ofac_numbers_parsed: (\d+)$/m),
+  ofacFound: captured(joinText, JOIN, /^ofac_numbers_verified_in_companies_house: (\d+)$/m),
+  ofacMissing: captured(joinText, JOIN, /^ofac_numbers_not_in_companies_house: (\d+)$/m),
+  ukParsed: captured(joinText, JOIN, /^uk_numbers_parsed: (\d+)$/m),
+  ukFound: captured(joinText, JOIN, /^uk_numbers_verified_in_companies_house: (\d+)$/m),
+  ukMissing: captured(joinText, JOIN, /^uk_numbers_not_in_companies_house: (\d+)$/m),
+};
+
+const [badgePassed, badgeTotal] = capturedPair(badgeText, 'results/badge_check.txt', /^badge check: (\d+) of (\d+) passed$/m);
+export const badge = { passed: badgePassed, total: badgeTotal, height: captured(badgeText, 'results/badge_check.txt', /badge \d+x(\d+),/) };
+
+const [chainsStanding, chainsChecked] = capturedPair(handcheckText, 'results/handcheck_live.txt', /^(\d+) of (\d+) still standing$/m);
+export const liveChains = { standing: chainsStanding, total: chainsChecked, checked: capturedText(handcheckText, 'results/handcheck_live.txt', /^check date: (\S+)$/m) };
+
+const [loopsStanding, loopsChecked] = capturedPair(ringsLiveText, 'results/rings_handcheck_live.txt', /^(\d+) of (\d+) ownership loops still standing/m);
+export const liveLoops = { standing: loopsStanding, total: loopsChecked, checked: capturedText(ringsLiveText, 'results/rings_handcheck_live.txt', /^check date: (\S+)$/m) };
+
+const SAVED = 'results/saved_queries_check.txt';
+const [savedPassed, savedRunnable] = capturedPair(savedQueriesText, SAVED, /^passed: (\d+) of (\d+) runnable queries$/m);
+const savedPictures = countedLines(savedQueriesText, SAVED, /^(PASS|FAIL) \d+\. Picture:/);
+const savedSetters = countedLines(savedQueriesText, SAVED, /^SKIP \d+\. Set the company:/);
+export const savedQueries = {
+  entries: captured(savedQueriesText, SAVED, /, (\d+) entries, each run read-only/),
+  passed: savedPassed,
+  runnable: savedRunnable,
+  pictures: savedPictures,
+  setters: savedSetters,
+  statements: savedRunnable - savedPictures,
+};
+
+const BOLT = 'results/bolt_check.txt';
+export const bolt = {
+  readySeconds: captured(boltText, BOLT, /^relate serve --bolt ready in ([\d.]+) s$/m),
+  agent: capturedText(boltText, BOLT, /server agent: (\S+),/),
+  protocol: capturedText(boltText, BOLT, /protocol ([\d.]+)$/m),
+  companies: captured(boltText, BOLT, /^nodes Company: (\d+)$/m),
+};
+
+const EXTENSION = 'results/extension_counts.txt';
+const extensionCompared = countedLines(extensionText, EXTENSION, /^(?!key \|)[^=].* \| .* \| .* \| \w+$/);
+export const extension = {
+  compared: extensionCompared,
+  matched: countedLines(extensionText, EXTENSION, /^[^=].* \| .* \| .* \| match$/),
+  verdict: capturedText(extensionText, EXTENSION, /^verdict: (\w+)$/m),
+  uncompactedMb: (captured(extensionText, EXTENSION, /^store bytes \(not compared\): extension (\d+)/m) / 1e6).toFixed(1),
+  buildWall: capturedText(extensionText, EXTENSION, /relate run linkmap took (\S+) wall/),
+};
+
+const GRAPH = 'results/graph_counts.txt';
+export const graphCounts = {
+  chainPaths: captured(graphText, GRAPH, /^chain paths: (\d+)$/m),
+  external: captured(graphText, GRAPH, /^nodes Company external=true: (\d+)$/m),
+  unnamed: captured(graphText, GRAPH, /^nodes Company with null name: (\d+)$/m),
+};
+
+export const ceasedEdges = captured(ceasedText, 'results/ceased_edges_counts.txt', /^OWNED_edges: (\d+)$/m);
+
+export const mcpQuestions = countedLines(mcpText, 'results/mcp_transcript.txt', /^question \d+: /);
+
+const ROUNDTRIP = 'results/neo4j_roundtrip.txt';
+export const roundtrip = {
+  neo4j: capturedText(roundtripText, ROUNDTRIP, /^Neo4j ([\d.]+) community/m),
+  countsMatch: capturedText(roundtripText, ROUNDTRIP, /^counts match: (\w+)$/m) === 'True',
+  memoIdentical: capturedText(roundtripText, ROUNDTRIP, /^memo identical: (\w+)$/m) === 'True',
+};
+
 export const formatInteger = (value: number): string => value.toLocaleString('en-GB');
+
+export const of = ({ matched, total }: { matched: number; total: number }): string => `${formatInteger(matched)} of ${formatInteger(total)}`;

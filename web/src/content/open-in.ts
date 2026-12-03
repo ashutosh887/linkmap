@@ -1,9 +1,10 @@
 import type { OpenInMcp, OpenInNeo4j } from './types';
+import { bolt, formatInteger, mcpQuestions, roundtrip, savedQueries } from './measured';
 
 export const openInNeo4j = {
   steps: [
     {
-      text: 'Serve the committed store read-only over Bolt. Wait for "Bolt enabled on 127.0.0.1:7687", about 5 s.',
+      text: `Serve the committed store read-only over Bolt. Wait for "Bolt enabled on 127.0.0.1:7687". It took ${bolt.readySeconds} s in our check.`,
       command: 'relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap',
     },
     {
@@ -11,7 +12,7 @@ export const openInNeo4j = {
       command: 'https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687',
     },
     {
-      text: 'In the Queries panel press Upload and choose the CSV in the repository. A LinkMap folder appears with 20 saved queries: five graph pictures, three that set $number to a real case, and 12 statements in queries/.',
+      text: `In the Queries panel press Upload and choose the CSV in the repository. A LinkMap folder appears with ${savedQueries.entries} saved queries. ${savedQueries.pictures} draw a graph, ${savedQueries.setters} set $number to a real case, and ${savedQueries.statements} are the statements in queries/.`,
       command: 'scripts/bolt/linkmap_saved_queries.csv',
     },
     {
@@ -24,9 +25,10 @@ export const openInNeo4j = {
     },
   ],
   facts: [
-    { value: 'Relate/1.5.0', label: 'server agent the official driver reads, over Bolt 5.4', source: 'results/bolt_check.txt' },
-    { value: '1,011,235', label: 'Company nodes counted over Bolt by neo4j-driver 6', source: 'results/bolt_check.txt' },
-    { value: '0 created, 11 updated', label: 'second push of the 02873779 closure to Neo4j Community 2026.10.2; the pulled-back store gives the identical memo verdicts', source: 'results/neo4j_roundtrip.txt' },
+    { value: bolt.agent, label: `server agent the official driver reads, over Bolt ${bolt.protocol}`, source: 'results/bolt_check.txt' },
+    { value: formatInteger(bolt.companies), label: 'Company nodes counted over Bolt by neo4j-driver 6', source: 'results/bolt_check.txt' },
+    { value: `${savedQueries.passed} of ${savedQueries.runnable}`, label: 'runnable saved queries that pass on linkmap.rl', source: 'results/saved_queries_check.txt' },
+    { value: roundtrip.countsMatch && roundtrip.memoIdentical ? 'identical' : 'different', label: `memo verdicts after the 02873779 closure goes to Neo4j Community ${roundtrip.neo4j} and comes back`, source: 'results/neo4j_roundtrip.txt' },
   ],
   shots: [
     { src: '/neo4j/neo4j-browser-50-percent-02873779.png', alt: 'Neo4j Browser showing the OFAC 50% path to Robinbest Limited (02873779) as a graph, served from linkmap.rl over Bolt', width: 1400, height: 800 },
@@ -34,8 +36,8 @@ export const openInNeo4j = {
   ],
   caveats: [
     'relate push in Relate 1.5.0 sends application/vnd.neo4j.query.v1.2. Neo4j 5.26 and 2025.12 answer HTTP 415. Neo4j 2026.10 accepts it.',
-    'Neo4j Community cannot store vector properties, so the round trip drops name_vec from a temporary copy first. linkmap.rl is untouched.',
-    'The round trip covers one case, the 02873779 closure, in Docker. Pushing the whole store and pushing to Aura are untested.',
+    'Neo4j Community cannot store vector properties, so the round trip drops name_vec from a temporary copy first. linkmap.rl does not change.',
+    'The round trip covers one case, the 02873779 closure, in Docker. Pushing the whole store and pushing to Aura are untested. Neo4j does not endorse this project.',
   ],
   source: { script: 'scripts/bolt/bolt_check.mjs', file: 'results/bolt_check.txt' },
 } satisfies OpenInNeo4j;
@@ -66,7 +68,7 @@ export const openInMcp = {
   writeAttempt: 'A write statement over the same server returns "Only MATCH queries are allowed for read-query".',
   skill: {
     command: 'relate skill install',
-    note: 'Copies the Relate skill bundle (SKILL.md plus 18 reference files, 135,910 bytes, version 1.5.0) into each coding agent it detects, for example ~/.claude/skills/relate. relate skill list and check report its state. Tested with a temporary HOME: install, list, check and remove all worked.',
+    note: `Copies the Relate skill bundle, SKILL.md plus its reference files, into each coding agent it detects, for example ~/.claude/skills/relate. relate skill list and relate skill check report its state. We tested install, list, check and remove with a temporary HOME. The transcript records ${mcpQuestions} agent questions.`,
   },
   source: { script: 'scripts/mcp_transcript.py', file: 'results/mcp_transcript.txt' },
 } satisfies OpenInMcp;

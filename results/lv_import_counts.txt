@@ -1,0 +1,23 @@
+store: data/work/linkmap-lv.rl
+source members.csv: licence CC0-1.0, modified 2026-12-02T21:25:54.864343, bytes 24839697, sha256 d373490e52691407cfa9f322e4e6aeaa078ac6fba2ced105908d02a7685398b4
+source beneficial_owners.csv: licence CC0-1.0, modified 2026-12-02T21:26:03.354719, bytes 17799071, sha256 d6f58026f1401c75ada2f21441851c4a275bc139581462770fff75385fb33ce2
+source register.csv: licence CC0-1.0, modified 2026-12-02T21:25:09.557717, bytes 129170829, sha256 1bec5ee607f5e34f362e5f974ae601d2e7eae879f053335effef09cbef686a7e
+nodes by label: {"Company": 171791, "EUDesignated": 6303, "Person": 163714, "Sanctioned": 17717, "UKDesignated": 5764}
+relationships by type: {"BENEFICIAL_OWNER": 201068, "EU_LISTED_AS": 49, "LISTED_AS": 26, "OWNS": 184828, "UK_LISTED_AS": 17}
+rejected rows: 0
+OWNS edges with exact pct: 184828; pct 100: 114211; pct >= 50: 147249; pct exactly 50: 22556; pct exactly 25: 2666
+Latvian registration numbers parsed from lists (before register check): {"ofac": 7}
+verified in the Latvian register: {"ofac": 6}
+list edges written: {"EU_LISTED_AS": 49, "LISTED_AS": 26, "UK_LISTED_AS": 17}
+companies_with_zero_capital_skipped: 2
+eu_lv_company_name_edges_dropped_foreign_legal_form: 5
+eu_lv_company_name_edges_dropped_list_address_outside_latvia: 79
+eu_person_edges_dropped_dob_conflict: 3
+member_rows_skipped_joint_owners: 167
+ofac_companies_added_by_number: 4
+ofac_lv_company_name_edges_dropped_list_address_outside_latvia: 117
+ofac_person_edges_dropped_dob_conflict: 9
+person_names_from_bo_file: 151426
+uk_lv_company_name_edges_dropped_foreign_legal_form: 2
+uk_lv_company_name_edges_dropped_list_address_outside_latvia: 84
+seconds: 44

@@ -1,0 +1,47 @@
+Second beneficial-ownership register: evaluation
+run: Thu Dec  3 09:20:37 UTC 2026
+
+Probes (HTTP status, size, dates as served now):
+  LV https://data.gov.lv/dati/api/3/action/package_show?id=members: 200 length=4753 last_modified= licence=CC0-1.0 modified=2026-12-02T21:25:56.372148 resources=['Dati par sabiedrību ar ierobežotu atbildību dalībniekiem', 'Sabiedrību ar ierobežotu atbildību dalībnieku - kopdaļu īpašnieku dati']
+  LV https://data.gov.lv/dati/api/3/action/package_show?id=patiesie-labuma-guveji: 200 length=5676 last_modified= licence=CC0-1.0 modified=2026-12-02T21:26:03.363371 resources=['Patiesie labuma guvēji']
+  LV https://data.gov.lv/dati/api/3/action/package_show?id=uz: 200 length=5381 last_modified= licence=CC0-1.0 modified=2026-12-02T21:25:09.569457 resources=['Uzņēmumu reģistra atvērtie dati']
+  EE https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__osanikud.json.zip: 200 length=34088488 last_modified=Wed, 02 Dec 2026 09:11:51 GMT
+  EE https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__kasusaajad.json.zip: 200 length=28034027 last_modified=Wed, 02 Dec 2026 09:11:19 GMT
+  DK http://distribution.virk.dk/cvr-permanent/virksomhed/_search: error HTTPError: HTTP Error 401: Unauthorized
+  SK https://rpvs.gov.sk/opendatav2/PartneriVerejnehoSektora?$top=1: error HTTPError: HTTP Error 400: Bad Request
+  NO https://data.brreg.no/enhetsregisteret/api/enheter/lastned: 200 length=211222208 last_modified=Thu Dec 03 04:27:49 CET 2026
+  CZ https://dataor.justice.cz/api/3/action/package_list: 200 length=276667 last_modified=
+  FR https://data.inpi.fr/: error HTTPError: HTTP Error 403: Forbidden
+
+List exposure (measured from the list files LinkMap already holds):
+  code | OFAC SDN rows naming country | OFAC rows with a registration number of that country | UK designations naming country | EU entries with that country code | EU entries with a regnumber of that country
+  LV | 16 | 3 | 7 | 6 | 0
+  EE | 14 | 9 | 7 | 3 | 0
+  DK | 2 | 0 | 0 | 1 | 0
+  SK | 14 | 9 | 1 | 0 | 0
+  NO | 2 | 1 | 3 | 2 | 0
+  CZ | 7 | 2 | 2 | 5 | 2
+  FR | 49 | 3 | 29 | 15 | 0
+
+Scores 0-5. Weights: licence 3, freshness 1, percentages 3, bulk size and access 2, person identifiers 1. Max 50.
+code | licence | fresh | pct | bulk | ids | total | source
+LV | 5 | 5 | 4 | 5 | 4 | 46 | Latvia Enterprise Register (data.gov.lv): members.csv, beneficial_owners.csv, register.csv
+     licence: CC0-1.0; freshness: daily; percentages: shares and nominal per member; % = member capital / company capital; bulk: 186,820 member rows, 201,068 BO rows, all entity types; bulk CSV, no key; persons: masked personal code gives birth day and month; BO file has forename and surname
+EE | 4 | 5 | 5 | 4 | 2 | 42 | Estonia e-Business Register open data: osanikud (shareholders), kasusaajad (BOs)
+     licence: CC-BY-4.0; freshness: daily; percentages: osaluse_protsent explicit per shareholder; bulk: 773 MB JSON shareholders file; bulk, no key; persons: personal codes and birth dates removed (null) in the open file
+DK | 2 | 5 | 4 | 2 | 2 | 29 | Denmark CVR via Virk system-to-system (Erhvervsstyrelsen)
+     licence: free reuse, but access needs a registered user and agreement; freshness: live; percentages: EJERANDEL_PROCENT in bands (5%, 10%, 15%, 20%, 25%, 33.33%, 50%, 66.67%, 90%, 100%); bulk: Elasticsearch API, credentials required; no anonymous bulk file; persons: names only
+SK | 2 | 4 | 1 | 2 | 3 | 20 | Slovakia RPVS (register of public-sector partners)
+     licence: open data, no explicit licence; freshness: live; percentages: beneficial owners without percentages; bulk: only firms contracting with the state (about 40k); persons: names, some birth dates
+NO | 1 | 2 | 2 | 1 | 3 | 16 | Norway: Bronnoysund Enhetsregisteret + Skatteetaten Aksjonaerregisteret
+     licence: NLOD for Enhetsregisteret; shareholder register not an open bulk download; freshness: yearly (shareholders); percentages: shareholdings exist, but only via Skatteetaten on request or third parties; bulk: Enhetsregisteret bulk file has no ownership; persons: birth year in shareholder register
+CZ | 2 | 3 | 2 | 3 | 3 | 24 | Czech public register open data (dataor.justice.cz)
+     licence: open data, no explicit licence; freshness: yearly XML per court; percentages: shareholder podil as free text; BO register (ESM) closed to the public since 2022; bulk: per-court XML, about 500k companies; persons: names, birth dates
+FR | 0 | 4 | 0 | 0 | 0 | 4 | France INPI RBE (registre des beneficiaires effectifs)
+     licence: restricted to legitimate-interest access since 2024 (CJEU C-37/20); freshness: live; percentages: percentages exist, not public; bulk: no public bulk; persons: not public
+
+winner: LV (46), runner-up: EE (42)
+Reading: LV and EE both publish daily bulk shareholder files under licences that allow redistribution.
+LV wins on licence (CC0, no attribution duty) and on person matching (birth day and month from the masked code).
+EE has explicit percentages but strips birth dates, so person list matches there could only ever be name-only leads.
+EE is the next import; the same importer shape fits its osaluse_protsent field directly.

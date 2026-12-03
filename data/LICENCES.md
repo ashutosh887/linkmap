@@ -48,3 +48,8 @@ Licence: CC0 1.0. GLEIF's open data page (https://www.gleif.org/en/about/open-da
 ## Open Ownership BODS bulk data (evaluated, not used)
 
 Source: https://bods-data.openownership.org/. Licence: CC0 1.0 for both sources it publishes. Sizes, dates and the reason it is not imported are in `results/bods_evaluation.txt`.
+
+## Latvia Enterprise Register open data (Uzņēmumu reģistrs)
+
+Shareholders of limited companies (`members.csv`), declared beneficial owners (`beneficial_owners.csv`) and the register of legal entities (`register.csv`), from data.gov.lv datasets `members`, `patiesie-labuma-guveji` and `uz` (files of 2026-12-02, SHA-256 in `results/lv_import_counts.txt`).
+Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ (the `license_id` on each data.gov.lv dataset). Used only for the separate store `data/work/linkmap-lv.rl` (docs/LV.md).
