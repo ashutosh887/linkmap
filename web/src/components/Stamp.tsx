@@ -30,7 +30,7 @@ export function Stamp({ tone, children, size = 'md', animate = false, className 
       variant="outline"
       className={cn(
         'font-semibold',
-        size === 'lg' ? 'h-auto min-h-11 w-full justify-start gap-2 rounded-md px-3 py-2 text-lg whitespace-normal [&>svg]:size-5!' : 'h-7 gap-1.5 px-2.5 text-sm [&>svg]:size-4!',
+        size === 'lg' ? 'h-auto min-h-11 w-full justify-start gap-2 rounded-lg px-3 py-2 text-lg whitespace-normal [&>svg]:size-5!' : 'h-7 gap-1.5 rounded-full px-3 text-sm [&>svg]:size-4!',
         animate && 'motion-safe:animate-[ink-down_240ms_ease-out_both]',
         TONES[tone],
         className,

@@ -1,4 +1,5 @@
 import type { RelateSurface } from './types';
+import { store } from './measured';
 
 export const relateUsage = [
   {
@@ -13,7 +14,7 @@ export const relateUsage = [
     title: 'WASM in the browser',
     why: 'The page loads @relate/relate-wasm 1.5.0, fetches one closure shard for the company, imports it into a fresh store in the tab and runs the memo Cypher. No server runs queries and no company name leaves the browser.',
     language: 'bash',
-    code: 'python3 scripts/build_shards.py   # 204 closure shards + 103 name files, 81 MB, served as static files',
+    code: 'python3 scripts/build_shards.py   # 204 closure shards + 103 name files, 86 MB, served as static files',
   },
   {
     id: 'mcp',
@@ -46,7 +47,7 @@ export const relateUsage = [
   {
     id: 'clone',
     title: 'relate clone',
-    why: 'Compacts a store into a smaller file. The extension wrote 306.9 MB uncompacted, and the final store is 92.7 MB.',
+    why: `Compacts a store into a smaller file. The extension wrote 306.9 MB uncompacted, and the final store, after the EU list and GLEIF layer, is ${store.sizeLabel}.`,
     language: 'bash',
     code: 'relate clone my.rl linkmap.rl',
   },

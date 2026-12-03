@@ -102,6 +102,27 @@ check_what_if() {
     diff "$WORK/what_if_before.txt" results/what_if_check.txt
 }
 
+has_modules() {
+  "$PYTHON" -c "import $1" > /dev/null 2>&1
+}
+
+check_saved_queries() {
+  "$PYTHON" scripts/bolt/saved_queries_check.py > /dev/null &&
+    grep -Eq "^passed: ([0-9]+) of \1 runnable queries$" results/saved_queries_check.txt &&
+    ! grep -q "^FAIL" results/saved_queries_check.txt
+}
+
+check_notebook() {
+  "$PYTHON" scripts/notebook_check.py > /dev/null &&
+    grep -Eq "^checks: ([0-9]+) of \1 passed$" results/notebook_check.txt
+}
+
+check_graph_algorithms() {
+  "$PYTHON" scripts/graph_algorithms.py --out "$WORK/graph_algorithms.txt" --tsv "$WORK/graph_algorithms_groups.tsv" > /dev/null &&
+    diff <(grep -Ev "time:| in [0-9.]+ s$" "$ROOT/results/graph_algorithms.txt") <(grep -Ev "time:| in [0-9.]+ s$" "$WORK/graph_algorithms.txt") &&
+    diff "$ROOT/results/graph_algorithms_groups.tsv" "$WORK/graph_algorithms_groups.tsv"
+}
+
 check_ownership_rings() {
   cp results/ownership_rings.txt "$WORK/rings_before.txt"
   cp results/ownership_rings.tsv "$WORK/rings_before.tsv"
@@ -173,10 +194,21 @@ step "store sha256 matches results/store_info.json" check_store_hash
 step "expected node and edge counts" check_expected_counts
 step "ofac50 counts reproduce results/ofac50_counts.txt" check_ofac50
 step "cypher_gate: every query and recipe parses, reads only, is bounded" check_cypher_gate
-step "what_if_check: 8 of 8 agree, clean rollback" check_what_if
+if has_modules relate; then
+  step "what_if_check: 8 of 8 agree, clean rollback" check_what_if
+else
+  skip "what_if_check" "the relate Python driver is not installed for $PYTHON; pip install relate-db, or set PYTHON"
+fi
 step "ownership_rings counts reproduce" check_ownership_rings
 step "four_regimes counts reproduce results/four_regime_counts.txt" check_four_regimes
 step "GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain" check_gleif_layer
+step "saved Neo4j Browser queries all run read-only" check_saved_queries
+
+if has_modules "relate, nbformat, nbclient, neo4j_viz"; then
+  step "notebook_check: the relate-db notebook runs and every expected output appears" check_notebook
+else
+  skip "notebook_check" "needs relate-db, nbclient and neo4j-viz for $PYTHON (pip install -r notebooks/requirements.txt)"
+fi
 
 if [ -d data/raw/psc_snapshot_2026-12-01 ]; then
   step "independent_walk: 0 disagreements" check_independent_walk
@@ -202,7 +234,11 @@ else
 fi
 
 if [ "$FULL" -eq 1 ]; then
-  step "web_store_parity" "$PYTHON" scripts/web_store_parity.py
+  if has_modules "relate, networkx"; then
+    step "graph_algorithms reproduce results/graph_algorithms.txt" check_graph_algorithms
+  else
+    skip "graph_algorithms" "needs relate-db and networkx for $PYTHON"
+  fi
 else
   skip "full-only steps" "run with --full"
 fi

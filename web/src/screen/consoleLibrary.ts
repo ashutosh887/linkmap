@@ -26,6 +26,8 @@ const MEMO_CHECKED_ON: Record<StatementName, string> = {
   incomplete_branches: '01544410',
   ofac_50: '02873779',
   uk_owned_or_controlled: '08311287',
+  eu_owned_or_controlled: '06296371',
+  declared_parents: '00000950',
   psc_flags: '08539171',
   owners_on_designation_date: '01544410',
   one_designation_away: '01544410',

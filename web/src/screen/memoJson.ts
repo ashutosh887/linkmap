@@ -15,6 +15,8 @@ export function buildMemoJson(memo: Memo, rulings: Rulings, info: StoreInfo, lin
     rulings: {
       ofac: { word: rulings.ofac.word, status: rulings.ofac.description.status, caveat: rulings.ofac.caveat },
       uk: { word: rulings.uk.word, status: rulings.uk.description.status, caveat: rulings.uk.caveat },
+      eu: { word: rulings.eu.word, status: rulings.eu.loaded ? rulings.eu.description.status : 'not loaded', caveat: rulings.eu.caveat },
+      un: { word: rulings.un.word, status: 'not loaded', caveat: rulings.un.description.headline },
       summary: rulings.summary,
       findings: rulings.finding,
     },
@@ -26,6 +28,9 @@ export function buildMemoJson(memo: Memo, rulings: Rulings, info: StoreInfo, lin
     one_designation_away: memo.oneAway,
     ofac_50: memo.ofac,
     uk_owned_or_controlled: memo.uk,
+    eu_owned_or_controlled: memo.eu,
+    regimes_loaded: memo.regimesLoaded,
+    declared_parents: memo.declaredParents,
     control_paths: memo.controls.map(({ rel_id: _, ...control }) => control),
     psc_flags: memo.flags,
     ownership_loops: memo.loops,

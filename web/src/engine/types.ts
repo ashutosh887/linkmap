@@ -4,7 +4,13 @@ export interface EngineStats {
   engineMs: number;
   companies: number;
   witnessTotalEdges: number;
+  regimesLoaded: RegimesLoaded;
   totalMs: number;
+}
+
+export interface RegimesLoaded {
+  eu: boolean;
+  un: boolean;
 }
 
 export interface PullStats {
@@ -143,6 +149,27 @@ export interface UkBlocker {
   paths: string[][];
 }
 
+export interface EuBlocker extends OfacBlocker {
+  controls: boolean;
+  control_basis: string[];
+}
+
+export interface EuRow {
+  directly_listed: boolean;
+  blockers: EuBlocker[];
+}
+
+export interface DeclaredParentRow {
+  lei: string;
+  kind: 'direct' | 'ultimate';
+  parent_lei: string;
+  parent_name: string | null;
+  country: string | null;
+  registration_authority: string | null;
+  registration_id: string | null;
+  in_psc_chain: string;
+}
+
 export interface UkRow {
   directly_designated: boolean;
   blockers: UkBlocker[];
@@ -227,6 +254,9 @@ export interface Memo {
   controls: ControlRow[];
   ofac: OfacRow | null;
   uk: UkRow | null;
+  eu: EuRow | null;
+  regimesLoaded: RegimesLoaded;
+  declaredParents: DeclaredParentRow[];
   flags: FlagRow[];
   loops: LoopRow[];
   onDesignationDate: DesignationRow[];

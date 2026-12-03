@@ -141,6 +141,11 @@ for (const [width, height] of viewports) {
     try {
       await page.goto(`${base}${path}`, { waitUntil: 'load' });
       await page.waitForTimeout(800);
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(900);
       if (path === '/portfolio') {
         await page.click('#portfolio-sample', { timeout: 10000 }).catch(() => {});
         await page.waitForFunction(

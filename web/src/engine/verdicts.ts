@@ -1,5 +1,5 @@
 import { band, keepDate, pct } from '@/lib/format';
-import type { DesignationRow, FlagRow, Listing, OfacBlocker, OfacRow, UkBlocker, UkRow } from './types';
+import type { DesignationRow, EuBlocker, EuRow, FlagRow, Listing, OfacBlocker, OfacRow, UkBlocker, UkRow } from './types';
 
 const cap = (value: number) => (value > 100 ? 100 : value);
 const byName = <Item extends { name: string }>(a: Item, b: Item) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -14,6 +14,12 @@ export const OFAC_RULE = 'OFAC 50 Percent Rule: entities owned 50 percent or mor
 export const OFAC_RULE_URL = 'https://ofac.treasury.gov/faqs/topic/1521';
 export const UK_RULE = 'OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person\u2019s wishes. OFSI 4.1.4: \u201cOFSI would not simply aggregate different designated persons\u2019 holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\u201d';
 export const UK_RULE_URL = 'https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance';
+
+export const EU_RULE = 'EU Best Practices for the effective implementation of restrictive measures (Council doc. 11623/24, 3 July 2024), para 63: ownership is \u201cthe possession of 50% or more of the proprietary rights of an entity or having majority interest in it\u201d, and \u201cthe aggregated ownership of the entity should, also be taken into account\u201d; para 64: control includes the right to appoint or remove a majority of the board, a majority of voting rights, or a dominant influence.';
+export const EU_RULE_URL = 'https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf';
+export const UN_RULE = 'UN Security Council asset freezes reach the listed party and what it owns or controls, directly or indirectly, but the Council sets no percentage. LinkMap applies the EU test (50% or more in aggregate, or control) to parties on the UN Security Council Consolidated List, because the EU carries UN listings into EU law and applies its own ownership test to them.';
+export const UN_RULE_URL = 'https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list';
+export const UN_NOT_LOADED = 'The UN terms of use do not allow redistribution, so the published store leaves the UN list out. Add it to a local copy with REGIMES=eu,un scripts/expand_store.sh.';
 
 export type Basis = 'registration number' | 'name + DOB month/year match, to review' | 'name lead' | 'name match';
 export type Status = 'blocked' | 'possible' | 'ok';
@@ -42,8 +48,8 @@ export const BASIS_RANK: Basis[] = ['registration number', DOB_BASIS, 'name matc
 
 const kindWord = (kind: string | null) => (kind ? kind.toLowerCase() : 'party');
 const chainsWord = (count: number) => `${count} chain${Number(count) === 1 ? '' : 's'}`;
-const blockerLabel = (blocker: OfacBlocker | UkBlocker) => `${blocker.name} (${kindWord(blocker.kind)}, ${BASIS_WORDS[basisOf(blocker)]})`;
-const blockerValues = (blocker: OfacBlocker | UkBlocker) => ({
+const blockerLabel = (blocker: OfacBlocker | UkBlocker | EuBlocker) => `${blocker.name} (${kindWord(blocker.kind)}, ${BASIS_WORDS[basisOf(blocker)]})`;
+const blockerValues = (blocker: OfacBlocker | UkBlocker | EuBlocker) => ({
   name: blocker.name,
   kind: blocker.kind ?? '?',
   basis: basisOf(blocker),
@@ -90,6 +96,26 @@ export function ukView(row: UkRow | null): UkView | null {
     verdict: owned || controlled ? 'owned or controlled' : 'possibly owned',
     directlyDesignated: row.directly_designated, blockers,
   };
+}
+
+export interface EuView {
+  lo: number;
+  hi: number;
+  verdict: 'owned or controlled' | 'possibly owned';
+  controlled: boolean;
+  directlyListed: boolean;
+  blockers: EuBlocker[];
+}
+
+export function euView(row: EuRow | null): EuView | null {
+  if (!row) return null;
+  const blockers = [...row.blockers].sort(byName);
+  if (!blockers.length) return null;
+  const lo = cap(blockers.reduce((sum, blocker) => sum + blocker.lo_pct, 0));
+  const hi = cap(blockers.reduce((sum, blocker) => sum + blocker.hi_pct, 0));
+  const controlled = blockers.some((blocker) => blocker.controls);
+  if (hi < 50 && !controlled) return null;
+  return { lo, hi, verdict: lo >= 50 || controlled ? 'owned or controlled' : 'possibly owned', controlled, directlyListed: row.directly_listed, blockers };
 }
 
 const HOPS = 'ownership chains of up to 6 hops';
@@ -154,6 +180,26 @@ export function describeUk(view: UkView | null, ofac: OfacView | null, designate
         values: { ...identity, ...(share ? { share, lo, hi } : {}), control },
         line: `${blockerLabel(blocker)}: ${parts.join('; ')}`,
         paths: [...blocker.paths].filter((path) => path.length > 1).sort(byPath).map(describePath),
+      };
+    }),
+  };
+}
+
+export function describeEu(view: EuView | null): Description {
+  if (!view) {
+    return { status: 'ok', values: { verdict: 'none' }, headline: 'No EU-listed party holds 50% or more in aggregate or controls this company.', blockers: [] };
+  }
+  const control = view.controlled ? ', or one has control' : '';
+  return {
+    status: view.verdict === 'owned or controlled' ? 'blocked' : 'possible',
+    values: { verdict: view.verdict, lo: pct(view.lo), hi: pct(view.hi), controlled: view.controlled, direct: Boolean(view.directlyListed) },
+    headline: `EU-listed parties hold ${band(view.lo, view.hi)} in aggregate${control}; the test applies at 50% or more, or control.${view.directlyListed ? '' : ' Not listed itself.'}`,
+    blockers: view.blockers.map((blocker) => {
+      const control = [...new Set(blocker.control_basis)].sort();
+      return {
+        values: { ...blockerValues(blocker), chains: Number(blocker.chains), control },
+        line: `${blockerLabel(blocker)}: ${[`${band(blocker.lo_pct, blocker.hi_pct)} over ${chainsWord(blocker.chains)}`, ...control].join('; ')}`,
+        paths: [...blocker.paths].sort(byPath).map(describePath),
       };
     }),
   };

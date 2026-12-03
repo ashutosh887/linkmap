@@ -11,7 +11,7 @@ export const openInNeo4j = {
       command: 'https://browser.neo4j.io/?connectURL=bolt://neo4j@localhost:7687',
     },
     {
-      text: 'In the Queries panel press Upload and choose the CSV in the repository. A LinkMap folder appears with 16 saved queries: three graph pictures, three that set $number to a real case, and the 10 statements in queries/.',
+      text: 'In the Queries panel press Upload and choose the CSV in the repository. A LinkMap folder appears with 20 saved queries: five graph pictures, three that set $number to a real case, and 12 statements in queries/.',
       command: 'scripts/bolt/linkmap_saved_queries.csv',
     },
     {

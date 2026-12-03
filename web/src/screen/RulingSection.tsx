@@ -1,9 +1,9 @@
-import { CircleCheckIcon, CodeIcon, ExternalLinkIcon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
+import { CircleCheckIcon, CircleDashedIcon, CodeIcon, ExternalLinkIcon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Listing, Memo } from '@/engine/types';
-import { OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL } from '@/engine/verdicts';
+import { EU_RULE, EU_RULE_URL, OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL, UN_RULE, UN_RULE_URL } from '@/engine/verdicts';
 import { cn } from '@/lib/utils';
 import { IncompleteNotice } from './IncompleteNotice';
 import { MemoSection } from './MemoSection';
@@ -19,7 +19,7 @@ const WORD = { blocked: 'text-danger', possible: 'text-caution', ok: 'text-succe
 const ICON = { blocked: OctagonXIcon, possible: TriangleAlertIcon, ok: CircleCheckIcon } as const;
 
 interface CellProps {
-  regime: 'ofac' | 'uk';
+  regime: 'ofac' | 'uk' | 'eu' | 'un';
   title: string;
   subtitle: string;
   ruling: Ruling;
@@ -31,11 +31,12 @@ interface CellProps {
 function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote }: CellProps) {
   const { description, word } = ruling;
   const unfinished = ruling.caveat !== null;
-  const Icon = ICON[description.status];
+  const muted = unfinished || !ruling.loaded;
+  const Icon = ruling.loaded ? ICON[description.status] : CircleDashedIcon;
   return (
     <Card
-      data-verdict={unfinished ? 'incomplete' : description.status}
-      className={cn('h-full gap-4 border shadow-none', unfinished ? 'border-dashed border-foreground/40 bg-muted/40' : TINT[description.status])}
+      data-verdict={!ruling.loaded ? 'not-loaded' : unfinished ? 'incomplete' : description.status}
+      className={cn('h-full gap-4 border shadow-none', muted ? 'border-dashed border-foreground/40 bg-muted/40' : TINT[description.status])}
     >
       <CardHeader>
         <CardTitle className="text-base">
@@ -54,7 +55,7 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
           className={cn(
             'ruling-word flex items-start gap-2 font-heading leading-tight font-semibold tracking-tight text-balance',
             word.length > 18 ? 'text-2xl' : 'text-4xl',
-            unfinished ? 'text-foreground' : WORD[description.status],
+            !ruling.loaded ? 'text-muted-foreground' : unfinished ? 'text-foreground' : WORD[description.status],
           )}
         >
           <Icon aria-hidden="true" className="mt-1 size-[0.8em] shrink-0" />
@@ -77,9 +78,11 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
             ))}
           </ul>
         ) : null}
-        <a href="#cypher" className="link mt-auto inline-flex min-h-11 items-center gap-1 pt-1 text-sm">
-          <CodeIcon className="size-3.5" /> Show query
-        </a>
+        {ruling.loaded ? (
+          <a href="#cypher" className="link mt-auto inline-flex min-h-11 items-center gap-1 pt-1 text-sm">
+            <CodeIcon className="size-3.5" /> Show query
+          </a>
+        ) : null}
       </CardContent>
       <CardFooter className="flex-col items-stretch bg-transparent py-0">
         <Accordion>
@@ -107,11 +110,13 @@ export function RulingSection({ memo, rulings }: { memo: Memo; rulings: Rulings 
     <MemoSection id="ruling" title="Ruling" divider={false}>
       <p className="max-w-prose font-heading text-xl leading-snug font-medium">{rulings.summary}</p>
       <p className="mt-2 max-w-prose text-sm text-muted-foreground">
-        The same ownership graph under the US and the UK test. They can disagree, and each ruling lists its own paths.
+        The same ownership graph under the US, UK and EU tests. They can disagree, and each ruling lists its own paths.
       </p>
       <div className="mt-6 grid items-stretch gap-4 md:grid-cols-2">
         <RegimeCell regime="ofac" title="OFAC" subtitle="United States, 50 Percent Rule" ruling={rulings.ofac} rule={OFAC_RULE} ruleUrl={OFAC_RULE_URL} directNote={directNote(memo.directListings, 'Listed directly')} />
         <RegimeCell regime="uk" title="UK" subtitle="OFSI, owned or controlled" ruling={rulings.uk} rule={UK_RULE} ruleUrl={UK_RULE_URL} directNote={directNote(memo.directUkListings, 'Designated directly')} />
+        <RegimeCell regime="eu" title="EU" subtitle="Council, owned or controlled" ruling={rulings.eu} rule={EU_RULE} ruleUrl={EU_RULE_URL} directNote={null} />
+        <RegimeCell regime="un" title="UN" subtitle="Security Council list" ruling={rulings.un} rule={UN_RULE} ruleUrl={UN_RULE_URL} directNote={null} />
       </div>
       <div className="mt-6">
         <IncompleteNotice incomplete={memo.incomplete} />

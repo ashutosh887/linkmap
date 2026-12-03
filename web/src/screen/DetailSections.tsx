@@ -112,9 +112,51 @@ export function ControlsSection({ memo }: { memo: Memo }) {
   );
 }
 
+const GLEIF_RECORD = 'https://search.gleif.org/#/record/';
+
+export function DeclaredParentsSection({ memo }: { memo: Memo }) {
+  if (!memo.declaredParents.length) return null;
+  return (
+    <MemoSection
+      id="parents"
+      title="Declared parents"
+      lede="The parents this company's LEI record names in GLEIF (accounting consolidation, CC0). A control path, not a share: no sanctions test uses it."
+    >
+      <ul data-testid="declared-parents" className="divide-y divide-border overflow-hidden rounded-xl text-sm ring-1 ring-foreground/10">
+        {memo.declaredParents.map((parent) => {
+          const absent = parent.in_psc_chain === 'absent';
+          return (
+            <li
+              key={`${parent.kind}-${parent.parent_lei}`}
+              data-values={JSON.stringify({ kind: parent.kind, parent_lei: parent.parent_lei, in_psc_chain: parent.in_psc_chain })}
+              className="flex flex-col gap-1.5 bg-card px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+            >
+              <div className="min-w-0">
+                <p className="font-medium">
+                  <span className="text-muted-foreground">{parent.kind === 'direct' ? 'Direct' : 'Ultimate'} parent: </span>
+                  {formatCompanyName(parent.parent_name ?? parent.parent_lei)}
+                </p>
+                <p className="text-muted-foreground">
+                  <a href={`${GLEIF_RECORD}${encodeURIComponent(parent.parent_lei)}`} className="link num font-mono text-[0.82rem]">LEI {parent.parent_lei}</a>
+                  {parent.country ? `, ${parent.country}` : ''}
+                  {parent.registration_authority ? `, ${parent.registration_authority} ${parent.registration_id ?? ''}` : ''}
+                </p>
+              </div>
+              {absent
+                ? <Badge variant="outline" className="shrink-0 border-caution/30 bg-caution-soft text-caution">not on the PSC register above this company</Badge>
+                : <Badge variant="outline" className="shrink-0">also in the PSC chain, by {parent.in_psc_chain}</Badge>}
+            </li>
+          );
+        })}
+      </ul>
+    </MemoSection>
+  );
+}
+
 export function NothingFoundSection({ memo }: { memo: Memo }) {
   const rows = [
     { id: 'control', empty: !memo.controls.length, name: 'Control without ownership', note: 'None recorded. These paths are not multiplied and do not count toward a share.' },
+    { id: 'parents', empty: !memo.declaredParents.length, name: 'Declared parents', note: 'None. This company has no LEI with a parent declared in GLEIF.' },
     { id: 'flags', empty: !memo.flags.length, name: 'Register flags', note: 'None.' },
     { id: 'loops', empty: !memo.loops.length, name: 'Ownership loops', note: 'None. No company that this one owns, directly or through one more company, owns it back.' },
   ].filter((row) => row.empty);

@@ -1,8 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
 import { openInMcp, openInNeo4j } from '../src/content/open-in';
+import { measuredStrip, steps, surfaces, trustRow } from '../src/content/landing';
 import whatIf from '../src/data/what_if.json';
 import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
 
@@ -12,13 +14,46 @@ const escape = (text: string | number) =>
 const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 const repoFile = (path: string) => `${content.site.repoUrl}/blob/main/${path}`;
 const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/how-it-works#open-in">Open in Neo4j</a> <a href="/screen/01544410?tour=1">Tour</a> <a href="/results">Results</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
-const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
+const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p><nav aria-label="Footer"><a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="/how-it-works#sources">Data and licences</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="/sitemap.xml">Sitemap</a></nav>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
 
-const faqLd = {
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const LANDING_FAQ = ['What is LinkMap?', 'Is this legal advice?', 'How is this different from searching a sanctions list?', 'Why do the US and UK tests give different answers?', 'Does the browser send company names to a server?', 'How are people matched to sanctions lists?'];
+const landingFaq = LANDING_FAQ.map((question) => content.faq.find((item) => item.question === question)).filter((item) => item !== undefined);
+
+const faqLdOf = (items: typeof content.faq) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: content.faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+  mainEntity: items.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+});
+
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'LinkMap',
+  url: ORIGIN,
+  description: ROUTES.home.description,
+  inLanguage: 'en-GB',
 };
+
+const codeLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'LinkMap',
+  description: 'Source, Cypher queries, scripts and the committed Relate store linkmap.rl for LinkMap, a UK company ownership and sanctions screening tool.',
+  codeRepository: content.site.repoUrl,
+  url: content.site.repoUrl,
+  programmingLanguage: ['Cypher', 'Python', 'TypeScript'],
+  runtimePlatform: 'Relate 1.5.0',
+  license: `${content.site.repoUrl}/blob/main/LICENSE`,
+  author: { '@type': 'Person', name: 'ashutosh887', url: 'https://github.com/ashutosh887' },
+};
+
+const crumbLd = (trail: RouteMeta[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [ROUTES.home, ...trail].map((route, index) => ({ '@type': 'ListItem', position: index + 1, name: route.crumb ?? route.title, item: `${ORIGIN}${route.path}` })),
+});
 
 const appLd = {
   '@context': 'https://schema.org',
@@ -40,7 +75,7 @@ const datasetLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'LinkMap ownership and sanctions graph (linkmap.rl)',
-  description: `${content.storeFacts.note} UK People with Significant Control register, BasicCompanyData, the OFAC SDN list and the UK Sanctions List, as of ${content.storeFacts.snapshot}.`,
+  description: `${content.storeFacts.note} UK People with Significant Control register, BasicCompanyData, the OFAC SDN list, the UK Sanctions List, the EU consolidated financial sanctions list and GLEIF parent records, as of ${content.storeFacts.snapshot}.`,
   url: `${ORIGIN}/how-it-works`,
   isBasedOn: content.dataSources.map((source) => source.url),
   temporalCoverage: content.storeFacts.snapshot,
@@ -74,12 +109,20 @@ const companyLd = (number: string, route: RouteMeta, name: string) => ({
 });
 
 const bodies: Record<keyof typeof ROUTES, () => string> = {
-  home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p>
-<h2>Why a register page is not enough</h2>${list(content.problems.map((problem) => `<strong>${escape(problem.title)}</strong>. ${escape(problem.body)} ${escape(problem.number.value)}: ${escape(problem.number.label)}. Source: <a href="${repoFile(problem.source.file)}">${escape(problem.source.file)}</a>`))}
-<h2>What the memo tells you</h2>${list(content.features.map((feature) => `<strong>${escape(feature.title)}</strong>. ${escape(feature.body)}`))}
-<h2>Six real companies</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}. ${escape(example.story)}`))}`,
-  screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC and UK tests. The page needs JavaScript and WebAssembly.</p>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}`,
-  portfolio: () => `<h1>Screen a portfolio</h1><p>Paste or drop a list of up to 500 UK company numbers, one per line or as a CSV with a number or company_number column. Each company gets the OFAC 50 Percent Rule and UK owned-or-controlled ruling, register flags and ownership loops, with a link to its memo and a downloadable Markdown and CSV report. Nothing is uploaded: the list stays in the browser and every Cypher statement runs locally in Relate compiled to WebAssembly. The page needs JavaScript and WebAssembly.</p>`,
+  home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p><p>${escape(content.site.disclaimer)}</p>
+<h2>Built on public registers and open tools</h2>${list(trustRow.map((item) => `<a href="${item.url}">${escape(item.name)}</a>: ${escape(item.detail)}`))}
+<h2>What a register page and a list lookup miss</h2>${list(measuredStrip.map((item) => `<strong>${escape(item.value)}</strong> ${escape(item.label)} Source: <a href="${repoFile(item.file)}">${escape(item.file)}</a>`))}
+<h2>From the register to a ruling in three Cypher steps</h2><ol>${steps.map((step) => `<li><strong>${escape(step.title)}</strong>. ${escape(step.body)} <code>${escape(step.code)}</code></li>`).join('')}</ol>
+<h2>Companies to try</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}. ${escape(example.story)}`))}
+<h2>One store file, six ways to open it</h2>${list(surfaces.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.body)} <code>${escape(surface.command)}</code> ${escape(surface.proof)} (<a href="${repoFile(surface.source)}">${escape(surface.source)}</a>)`))}
+<h2>Try it three ways</h2>${list(content.tryItThreeWays.map((way) => `<strong>${escape(way.title)}</strong>. ${escape(way.summary)}`))}
+<h2>Plain answers</h2>${landingFaq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
+  screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC, UK and EU tests. The page needs JavaScript and WebAssembly.</p>
+<h2>Example companies to screen</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}
+<h2>What the memo contains</h2>${list(content.features.map((feature) => `<strong>${escape(feature.title)}</strong>. ${escape(feature.body)}`))}`,
+  portfolio: () => `<h1>Screen a portfolio</h1><p>Paste or drop a list of up to 500 UK company numbers, one per line or as a CSV with a number or company_number column. Each company gets the OFAC 50 Percent Rule and UK owned-or-controlled ruling, register flags and ownership loops, with a link to its memo and a downloadable Markdown and CSV report. Nothing is uploaded: the list stays in the browser and every Cypher statement runs locally in Relate compiled to WebAssembly. The page needs JavaScript and WebAssembly.</p>
+<h2>How the list is screened</h2><p>Each number runs the same Cypher as its memo. In a check of 100 companies the verdicts equalled the command-line memo on all 100 (<a href="${repoFile('results/portfolio_check.txt')}">results/portfolio_check.txt</a>).</p>
+<h2>Try a single company first</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}`,
   whatIf: () => `<h1>What if one party were designated?</h1><p>For every owner in the UK PSC register, how many companies the OFAC 50 Percent Rule would newly block if that one party alone were designated. Each what-if runs in a Relate transaction on a copy of the store and is rolled back. The top of the list is leads for an analyst: large holding groups and nominee or corporate-services firms. No real party is accused.</p>
 <p>Checks: the transaction matches the ranking for ${whatIf.transaction.agreed} of ${whatIf.transaction.of} top parties with a clean rollback, and ${whatIf.handCheck.standing} of ${whatIf.handCheck.of} sampled reached companies still show the designated party at its snapshot band on the live Companies House page.</p>
 <h2>Top ${whatIf.rows.length} parties</h2>${list(whatIf.rows.map((row) => `${row.rank}. ${row.memo ? `<a href="/screen/${row.memo}">${escape(row.party)} (${row.memo})</a>` : escape(row.party)}: ${row.confirmed.toLocaleString('en-GB')} companies at a confirmed 50% or more`))}
@@ -95,27 +138,32 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 };
 
 const ldFor: Record<keyof typeof ROUTES, object[]> = {
-  home: [appLd, datasetLd],
-  screen: [appLd],
-  portfolio: [appLd],
-  whatIf: [datasetLd],
-  howItWorks: [datasetLd, faqLd],
-  results: [datasetLd],
+  home: [siteLd, appLd, datasetLd, codeLd, faqLdOf(landingFaq)],
+  screen: [appLd, crumbLd([ROUTES.screen])],
+  portfolio: [appLd, crumbLd([ROUTES.portfolio])],
+  whatIf: [datasetLd, crumbLd([ROUTES.whatIf])],
+  howItWorks: [datasetLd, codeLd, faqLdOf(content.faq), crumbLd([ROUTES.howItWorks])],
+  results: [datasetLd, codeLd, crumbLd([ROUTES.results])],
 };
 
 const ldScript = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
 function render(template: string, route: RouteMeta, body: string, lds: object[], indexable = true): string {
   const url = `${ORIGIN}${route.path}`;
+  const image = `${ORIGIN}${route.image ?? '/og.png'}`;
   const head = [
     `<title>${escape(route.title)}</title>`,
     `<meta name="description" content="${escape(route.description)}" />`,
     indexable ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex" />',
+    ...(indexable ? ['<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />'] : []),
     `<meta property="og:title" content="${escape(route.title)}" />`,
     `<meta property="og:description" content="${escape(route.description)}" />`,
     ...(indexable ? [`<meta property="og:url" content="${url}" />`] : []),
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:alt" content="${escape(route.title)}" />`,
     `<meta name="twitter:title" content="${escape(route.title)}" />`,
     `<meta name="twitter:description" content="${escape(route.description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
     ...lds.map(ldScript),
   ].join('\n    ');
   return template
@@ -127,8 +175,8 @@ const page = (template: string, key: keyof typeof ROUTES) => render(template, RO
 
 function companyPage(template: string, example: (typeof content.examples)[number]): string {
   const route = companyMeta(example.number);
-  const body = `<h1>${escape(example.name)} (${example.number}): screening memo</h1><p>${escape(example.chip)}. ${escape(example.story)}</p><p><a href="/screen/${example.number}">Open the live memo</a> for the OFAC and UK rulings, the ownership graph and the Cypher behind each figure. The memo needs JavaScript and WebAssembly.</p>`;
-  return render(template, route, body, [companyLd(example.number, route, example.name), datasetLd]);
+  const body = `<h1>${escape(example.name)} (${example.number}): screening memo</h1><p>${escape(example.chip)}. ${escape(example.story)}</p><p><a href="/screen/${example.number}">Open the live memo</a> for the OFAC, UK and EU rulings, the declared parents, the ownership graph and the Cypher behind each figure. The memo needs JavaScript and WebAssembly.</p>`;
+  return render(template, route, body, [companyLd(example.number, route, example.name), datasetLd, crumbLd([ROUTES.screen, route])]);
 }
 
 function notFoundPage(template: string): string {
@@ -148,6 +196,7 @@ function llmsText(): string {
     '## Pages',
     ...Object.values(ROUTES).map((route) => `- [${route.title}](${ORIGIN}${route.path}): ${route.description}`),
     `- [Source code and the store linkmap.rl](${content.site.repoUrl})`,
+    `- [Full description with every number and the Cypher](${ORIGIN}/llms-full.txt)`,
     '',
     '## Example companies',
     ...content.examples.map((example) => `- [${example.name} (${example.number})](${ORIGIN}/screen/${example.number}): ${example.chip}. ${example.story}`),
@@ -172,6 +221,97 @@ function llmsText(): string {
   ];
   return lines.join('\n');
 }
+
+const QUERY_FILES = [
+  ['Ownership chains up to the people', 'ownership_chains.cypher'],
+  ['Effective ownership per owner', 'effective_ownership.cypher'],
+  ['Owners at 25% or more', 'threshold_25.cypher'],
+  ['Control paths', 'control_paths.cypher'],
+  ['OFAC 50 Percent Rule', 'ofac_50.cypher'],
+  ['UK owned-or-controlled test', 'uk_owned_or_controlled.cypher'],
+  ['EU owned-or-controlled test', 'eu_owned_or_controlled.cypher'],
+  ['GLEIF declared parents', 'declared_parents.cypher'],
+  ['INCOMPLETE branches', 'incomplete_branches.cypher'],
+  ['One designation away', 'one_designation_away.cypher'],
+  ['Owners on the designation date', 'owners_on_designation_date.cypher'],
+  ['Register flags', 'psc_flags.cypher'],
+  ['Ownership loops', 'ownership_rings.cypher'],
+  ['Witness count', 'witness.cypher'],
+] as const;
+
+function llmsFullText(): string {
+  const queries = QUERY_FILES.flatMap(([title, file]) => {
+    const path = join(repoRoot, 'queries', file);
+    return existsSync(path) ? [`### ${title} (queries/${file})`, '', '```cypher', readFileSync(path, 'utf8').trim(), '```', ''] : [];
+  });
+  const lines = [
+    '# LinkMap, full description',
+    '',
+    `> ${ROUTES.home.description}`,
+    '',
+    `${content.site.disclaimer} Person-to-sanctions matches are leads to review, never identities.`,
+    '',
+    `Live site: ${ORIGIN}. Source and the store: ${content.site.repoUrl}. Built for the ${content.site.hackathon}. ${content.site.licence} licence.`,
+    '',
+    '## What it does',
+    '',
+    content.hero.lede,
+    '',
+    ...steps.flatMap((step, index) => [`${index + 1}. ${step.title}. ${step.body} \`${step.code}\``]),
+    '',
+    '## How it works',
+    '',
+    ...content.howItWorks.flatMap((section) => [`### ${section.title}`, '', ...section.paragraphs.flatMap((paragraph) => [paragraph, ''])]),
+    '## The data',
+    '',
+    ...content.dataSources.map((source) => `- [${source.name}](${source.url}), ${source.publisher}, ${source.snapshot}, ${source.licence}. Used for: ${source.usedFor}`),
+    '',
+    `The store is ${content.storeFacts.file}, ${content.storeFacts.sizeLabel} (${content.storeFacts.bytes} bytes), sha256 ${content.storeFacts.sha256}, snapshot ${content.storeFacts.snapshot}, ${content.storeFacts.relateVersion}. ${content.storeFacts.note}`,
+    '',
+    '### What the graph holds',
+    '',
+    ...content.schemaCounts.map((row) => `- ${row.name} (${row.kind}): ${row.count.toLocaleString('en-GB')}. ${row.description}`),
+    '',
+    '## Measured results',
+    '',
+    'Every number comes from a script in the repository; its output is under results/.',
+    '',
+    ...content.results.map((result) => `- **${result.value}**: ${result.label}. ${result.detail} Script \`${result.source.script}\`, output \`${result.source.file}\`.`),
+    '',
+    '## Example companies',
+    '',
+    ...content.examples.map((example) => `- [${example.name} (${example.number})](${ORIGIN}/screen/${example.number}): ${example.chip}. ${example.story}`),
+    '',
+    '## How it uses Relate',
+    '',
+    ...content.relateUsage.flatMap((surface) => [`### ${surface.title}`, '', surface.why, '', `\`\`\`${surface.language}`, surface.code, '\`\`\`', '']),
+    '## Open in Neo4j or your agent',
+    '',
+    ...openInNeo4j.steps.map((step) => `- ${step.text}${step.command ? ` \`${step.command}\`` : ''}`),
+    `- MCP, read-only: \`${openInMcp.command}\``,
+    ...openInMcp.questions.map((item) => `- ${item.question} ${item.answer}`),
+    '',
+    '## The Cypher behind the memo',
+    '',
+    ...queries,
+    '## Limits',
+    '',
+    ...content.limits.map((limit) => `- ${limit.title}. ${limit.body}${limit.source ? ` (${limit.source})` : ''}`),
+    '',
+    '## Questions',
+    '',
+    ...content.faq.flatMap((item) => [`### ${item.question}`, '', item.answer, '']),
+  ];
+  return lines.join('\n');
+}
+
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+
+const robotsText = () => [
+  ...['*', ...AI_BOTS].flatMap((agent) => [`User-agent: ${agent}`, 'Allow: /', 'Disallow: /shards/', 'Disallow: /names/', '']),
+  `Sitemap: ${ORIGIN}/sitemap.xml`,
+  '',
+].join('\n');
 
 export function prerender(): Plugin {
   let outDir = 'dist';
@@ -198,9 +338,10 @@ export function prerender(): Plugin {
       writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
         ...Object.values(ROUTES).map((route) => route.path),
         ...content.examples.map((example) => `/screen/${example.number}`),
-      ].map((path) => `  <url><loc>${ORIGIN}${path}</loc><lastmod>2026-12-02</lastmod></url>`).join('\n')}\n</urlset>\n`);
-      writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /shards/\nDisallow: /names/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+      ].map((path) => `  <url><loc>${ORIGIN}${path}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+      writeFileSync(join(outDir, 'robots.txt'), robotsText());
       writeFileSync(join(outDir, 'llms.txt'), llmsText());
+      writeFileSync(join(outDir, 'llms-full.txt'), llmsFullText());
     },
   };
 }

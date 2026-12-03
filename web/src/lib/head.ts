@@ -25,6 +25,9 @@ export function applyHead(route: RouteMeta) {
   meta('property', 'og:url', url);
   meta('name', 'twitter:title', route.title);
   meta('name', 'twitter:description', route.description);
+  const image = `${ORIGIN}${route.image ?? '/og.png'}`;
+  meta('property', 'og:image', image);
+  meta('name', 'twitter:image', image);
   upsert('link[rel="canonical"]', () => {
     const node = document.createElement('link');
     node.setAttribute('rel', 'canonical');

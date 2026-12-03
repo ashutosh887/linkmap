@@ -1,0 +1,400 @@
+LinkMap SEO and AEO check, web/dist, 2026-12-03T08:15:36.197Z
+Script: web/scripts/seo_check.mjs after npm --prefix web run build. 12 routes.
+
+PASS / title under 60 chars | 53: LinkMap: UK company ownership and sanctions screening
+PASS / description under 160 chars | 141
+PASS / canonical | https://trylinkmap.vercel.app/
+PASS / og:title
+PASS / og:description
+PASS / og:url
+PASS / og:image
+PASS / og:type
+PASS / og:site_name
+PASS / twitter:card
+PASS / twitter:title
+PASS / twitter:description
+PASS / twitter:image
+PASS / og:image file is in dist | https://trylinkmap.vercel.app/og/home.png
+PASS / og:image is per route | https://trylinkmap.vercel.app/og/home.png
+PASS / og:url equals canonical
+PASS / JSON-LD parses | 5 blocks
+PASS / JSON-LD WebSite | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
+PASS / JSON-LD WebApplication | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
+PASS / JSON-LD Dataset | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
+PASS / JSON-LD FAQPage | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
+PASS / JSON-LD SoftwareSourceCode | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
+PASS / FAQPage questions and answers are in the page text | 6 questions, 0 missing
+PASS / one h1 | 1
+PASS / descriptive h2 headings | 7
+PASS / internal links | 15
+PASS / lang en-GB
+PASS /screen title under 60 chars | 53: Screen a UK company for sanctions ownership | LinkMap
+PASS /screen description under 160 chars | 135
+PASS /screen canonical | https://trylinkmap.vercel.app/screen
+PASS /screen og:title
+PASS /screen og:description
+PASS /screen og:url
+PASS /screen og:image
+PASS /screen og:type
+PASS /screen og:site_name
+PASS /screen twitter:card
+PASS /screen twitter:title
+PASS /screen twitter:description
+PASS /screen twitter:image
+PASS /screen og:image file is in dist | https://trylinkmap.vercel.app/og/screen.png
+PASS /screen og:image is per route | https://trylinkmap.vercel.app/og/screen.png
+PASS /screen og:url equals canonical
+PASS /screen JSON-LD parses | 2 blocks
+PASS /screen JSON-LD WebApplication | WebApplication,BreadcrumbList
+PASS /screen JSON-LD BreadcrumbList | WebApplication,BreadcrumbList
+PASS /screen breadcrumb ends at this page
+PASS /screen one h1 | 1
+PASS /screen descriptive h2 headings | 2
+PASS /screen internal links | 15
+PASS /screen lang en-GB
+PASS /screen/07387595 title under 60 chars | 50: 32 Dental Care (07387595) screening memo | LinkMap
+PASS /screen/07387595 description under 160 chars | 157
+PASS /screen/07387595 canonical | https://trylinkmap.vercel.app/screen/07387595
+PASS /screen/07387595 og:title
+PASS /screen/07387595 og:description
+PASS /screen/07387595 og:url
+PASS /screen/07387595 og:image
+PASS /screen/07387595 og:type
+PASS /screen/07387595 og:site_name
+PASS /screen/07387595 twitter:card
+PASS /screen/07387595 twitter:title
+PASS /screen/07387595 twitter:description
+PASS /screen/07387595 twitter:image
+PASS /screen/07387595 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-07387595.png
+PASS /screen/07387595 og:image is per route | https://trylinkmap.vercel.app/og/screen-07387595.png
+PASS /screen/07387595 og:url equals canonical
+PASS /screen/07387595 JSON-LD parses | 3 blocks
+PASS /screen/07387595 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/07387595 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/07387595 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/07387595 breadcrumb ends at this page
+PASS /screen/07387595 one h1 | 1
+PASS /screen/07387595 internal links | 11
+PASS /screen/07387595 lang en-GB
+PASS /screen/02873779 title under 60 chars | 53: Robinbest Limited (02873779) screening memo | LinkMap
+PASS /screen/02873779 description under 160 chars | 156
+PASS /screen/02873779 canonical | https://trylinkmap.vercel.app/screen/02873779
+PASS /screen/02873779 og:title
+PASS /screen/02873779 og:description
+PASS /screen/02873779 og:url
+PASS /screen/02873779 og:image
+PASS /screen/02873779 og:type
+PASS /screen/02873779 og:site_name
+PASS /screen/02873779 twitter:card
+PASS /screen/02873779 twitter:title
+PASS /screen/02873779 twitter:description
+PASS /screen/02873779 twitter:image
+PASS /screen/02873779 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-02873779.png
+PASS /screen/02873779 og:image is per route | https://trylinkmap.vercel.app/og/screen-02873779.png
+PASS /screen/02873779 og:url equals canonical
+PASS /screen/02873779 JSON-LD parses | 3 blocks
+PASS /screen/02873779 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/02873779 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/02873779 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/02873779 breadcrumb ends at this page
+PASS /screen/02873779 one h1 | 1
+PASS /screen/02873779 internal links | 11
+PASS /screen/02873779 lang en-GB
+PASS /screen/16268871 title under 60 chars | 56: Atlas UK Investments (16268871) screening memo | LinkMap
+PASS /screen/16268871 description under 160 chars | 158
+PASS /screen/16268871 canonical | https://trylinkmap.vercel.app/screen/16268871
+PASS /screen/16268871 og:title
+PASS /screen/16268871 og:description
+PASS /screen/16268871 og:url
+PASS /screen/16268871 og:image
+PASS /screen/16268871 og:type
+PASS /screen/16268871 og:site_name
+PASS /screen/16268871 twitter:card
+PASS /screen/16268871 twitter:title
+PASS /screen/16268871 twitter:description
+PASS /screen/16268871 twitter:image
+PASS /screen/16268871 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-16268871.png
+PASS /screen/16268871 og:image is per route | https://trylinkmap.vercel.app/og/screen-16268871.png
+PASS /screen/16268871 og:url equals canonical
+PASS /screen/16268871 JSON-LD parses | 3 blocks
+PASS /screen/16268871 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/16268871 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/16268871 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/16268871 breadcrumb ends at this page
+PASS /screen/16268871 one h1 | 1
+PASS /screen/16268871 internal links | 11
+PASS /screen/16268871 lang en-GB
+PASS /screen/01126618 title under 60 chars | 52: Bank Saderat PLC (01126618) screening memo | LinkMap
+PASS /screen/01126618 description under 160 chars | 142
+PASS /screen/01126618 canonical | https://trylinkmap.vercel.app/screen/01126618
+PASS /screen/01126618 og:title
+PASS /screen/01126618 og:description
+PASS /screen/01126618 og:url
+PASS /screen/01126618 og:image
+PASS /screen/01126618 og:type
+PASS /screen/01126618 og:site_name
+PASS /screen/01126618 twitter:card
+PASS /screen/01126618 twitter:title
+PASS /screen/01126618 twitter:description
+PASS /screen/01126618 twitter:image
+PASS /screen/01126618 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-01126618.png
+PASS /screen/01126618 og:image is per route | https://trylinkmap.vercel.app/og/screen-01126618.png
+PASS /screen/01126618 og:url equals canonical
+PASS /screen/01126618 JSON-LD parses | 3 blocks
+PASS /screen/01126618 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/01126618 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/01126618 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/01126618 breadcrumb ends at this page
+PASS /screen/01126618 one h1 | 1
+PASS /screen/01126618 internal links | 11
+PASS /screen/01126618 lang en-GB
+PASS /screen/01544410 title under 60 chars | 50: CEVA Ground Logistics UK (01544410) screening memo
+PASS /screen/01544410 description under 160 chars | 156
+PASS /screen/01544410 canonical | https://trylinkmap.vercel.app/screen/01544410
+PASS /screen/01544410 og:title
+PASS /screen/01544410 og:description
+PASS /screen/01544410 og:url
+PASS /screen/01544410 og:image
+PASS /screen/01544410 og:type
+PASS /screen/01544410 og:site_name
+PASS /screen/01544410 twitter:card
+PASS /screen/01544410 twitter:title
+PASS /screen/01544410 twitter:description
+PASS /screen/01544410 twitter:image
+PASS /screen/01544410 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-01544410.png
+PASS /screen/01544410 og:image is per route | https://trylinkmap.vercel.app/og/screen-01544410.png
+PASS /screen/01544410 og:url equals canonical
+PASS /screen/01544410 JSON-LD parses | 3 blocks
+PASS /screen/01544410 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/01544410 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/01544410 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/01544410 breadcrumb ends at this page
+PASS /screen/01544410 one h1 | 1
+PASS /screen/01544410 internal links | 10
+PASS /screen/01544410 lang en-GB
+PASS /screen/08539171 title under 60 chars | 51: Posh Dinosaur Productions (08539171) screening memo
+PASS /screen/08539171 description under 160 chars | 150
+PASS /screen/08539171 canonical | https://trylinkmap.vercel.app/screen/08539171
+PASS /screen/08539171 og:title
+PASS /screen/08539171 og:description
+PASS /screen/08539171 og:url
+PASS /screen/08539171 og:image
+PASS /screen/08539171 og:type
+PASS /screen/08539171 og:site_name
+PASS /screen/08539171 twitter:card
+PASS /screen/08539171 twitter:title
+PASS /screen/08539171 twitter:description
+PASS /screen/08539171 twitter:image
+PASS /screen/08539171 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-08539171.png
+PASS /screen/08539171 og:image is per route | https://trylinkmap.vercel.app/og/screen-08539171.png
+PASS /screen/08539171 og:url equals canonical
+PASS /screen/08539171 JSON-LD parses | 3 blocks
+PASS /screen/08539171 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
+PASS /screen/08539171 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
+PASS /screen/08539171 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
+PASS /screen/08539171 breadcrumb ends at this page
+PASS /screen/08539171 one h1 | 1
+PASS /screen/08539171 internal links | 11
+PASS /screen/08539171 lang en-GB
+PASS /portfolio title under 60 chars | 47: Screen up to 500 UK companies at once | LinkMap
+PASS /portfolio description under 160 chars | 137
+PASS /portfolio canonical | https://trylinkmap.vercel.app/portfolio
+PASS /portfolio og:title
+PASS /portfolio og:description
+PASS /portfolio og:url
+PASS /portfolio og:image
+PASS /portfolio og:type
+PASS /portfolio og:site_name
+PASS /portfolio twitter:card
+PASS /portfolio twitter:title
+PASS /portfolio twitter:description
+PASS /portfolio twitter:image
+PASS /portfolio og:image file is in dist | https://trylinkmap.vercel.app/og/portfolio.png
+PASS /portfolio og:image is per route | https://trylinkmap.vercel.app/og/portfolio.png
+PASS /portfolio og:url equals canonical
+PASS /portfolio JSON-LD parses | 2 blocks
+PASS /portfolio JSON-LD WebApplication | WebApplication,BreadcrumbList
+PASS /portfolio JSON-LD BreadcrumbList | WebApplication,BreadcrumbList
+PASS /portfolio breadcrumb ends at this page
+PASS /portfolio one h1 | 1
+PASS /portfolio descriptive h2 headings | 2
+PASS /portfolio internal links | 15
+PASS /portfolio lang en-GB
+PASS /what-if title under 60 chars | 44: What if one owner were designated? | LinkMap
+PASS /what-if description under 160 chars | 149
+PASS /what-if canonical | https://trylinkmap.vercel.app/what-if
+PASS /what-if og:title
+PASS /what-if og:description
+PASS /what-if og:url
+PASS /what-if og:image
+PASS /what-if og:type
+PASS /what-if og:site_name
+PASS /what-if twitter:card
+PASS /what-if twitter:title
+PASS /what-if twitter:description
+PASS /what-if twitter:image
+PASS /what-if og:image file is in dist | https://trylinkmap.vercel.app/og/what-if.png
+PASS /what-if og:image is per route | https://trylinkmap.vercel.app/og/what-if.png
+PASS /what-if og:url equals canonical
+PASS /what-if JSON-LD parses | 2 blocks
+PASS /what-if JSON-LD Dataset | Dataset,BreadcrumbList
+PASS /what-if JSON-LD BreadcrumbList | Dataset,BreadcrumbList
+PASS /what-if breadcrumb ends at this page
+PASS /what-if one h1 | 1
+PASS /what-if descriptive h2 headings | 2
+PASS /what-if internal links | 185
+PASS /what-if lang en-GB
+PASS /how-it-works title under 60 chars | 53: How LinkMap works: Relate, Cypher and Neo4j | LinkMap
+PASS /how-it-works description under 160 chars | 147
+PASS /how-it-works canonical | https://trylinkmap.vercel.app/how-it-works
+PASS /how-it-works og:title
+PASS /how-it-works og:description
+PASS /how-it-works og:url
+PASS /how-it-works og:image
+PASS /how-it-works og:type
+PASS /how-it-works og:site_name
+PASS /how-it-works twitter:card
+PASS /how-it-works twitter:title
+PASS /how-it-works twitter:description
+PASS /how-it-works twitter:image
+PASS /how-it-works og:image file is in dist | https://trylinkmap.vercel.app/og/how-it-works.png
+PASS /how-it-works og:image is per route | https://trylinkmap.vercel.app/og/how-it-works.png
+PASS /how-it-works og:url equals canonical
+PASS /how-it-works JSON-LD parses | 4 blocks
+PASS /how-it-works JSON-LD Dataset | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
+PASS /how-it-works JSON-LD FAQPage | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
+PASS /how-it-works JSON-LD SoftwareSourceCode | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
+PASS /how-it-works JSON-LD BreadcrumbList | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
+PASS /how-it-works FAQPage questions and answers are in the page text | 15 questions, 0 missing
+PASS /how-it-works breadcrumb ends at this page
+PASS /how-it-works one h1 | 1
+PASS /how-it-works descriptive h2 headings | 12
+PASS /how-it-works internal links | 10
+PASS /how-it-works lang en-GB
+PASS /results title under 60 chars | 48: Measured results, each with its script | LinkMap
+PASS /results description under 160 chars | 147
+PASS /results canonical | https://trylinkmap.vercel.app/results
+PASS /results og:title
+PASS /results og:description
+PASS /results og:url
+PASS /results og:image
+PASS /results og:type
+PASS /results og:site_name
+PASS /results twitter:card
+PASS /results twitter:title
+PASS /results twitter:description
+PASS /results twitter:image
+PASS /results og:image file is in dist | https://trylinkmap.vercel.app/og/results.png
+PASS /results og:image is per route | https://trylinkmap.vercel.app/og/results.png
+PASS /results og:url equals canonical
+PASS /results JSON-LD parses | 3 blocks
+PASS /results JSON-LD Dataset | Dataset,SoftwareSourceCode,BreadcrumbList
+PASS /results JSON-LD SoftwareSourceCode | Dataset,SoftwareSourceCode,BreadcrumbList
+PASS /results JSON-LD BreadcrumbList | Dataset,SoftwareSourceCode,BreadcrumbList
+PASS /results breadcrumb ends at this page
+PASS /results one h1 | 1
+PASS /results descriptive h2 headings | 1
+PASS /results internal links | 10
+PASS /results lang en-GB
+PASS unique title "LinkMap: UK company ownership and sancti" | /
+PASS unique title "Screen a UK company for sanctions owners" | /screen
+PASS unique title "32 Dental Care (07387595) screening memo" | /screen/07387595
+PASS unique title "Robinbest Limited (02873779) screening m" | /screen/02873779
+PASS unique title "Atlas UK Investments (16268871) screenin" | /screen/16268871
+PASS unique title "Bank Saderat PLC (01126618) screening me" | /screen/01126618
+PASS unique title "CEVA Ground Logistics UK (01544410) scre" | /screen/01544410
+PASS unique title "Posh Dinosaur Productions (08539171) scr" | /screen/08539171
+PASS unique title "Screen up to 500 UK companies at once | " | /portfolio
+PASS unique title "What if one owner were designated? | Lin" | /what-if
+PASS unique title "How LinkMap works: Relate, Cypher and Ne" | /how-it-works
+PASS unique title "Measured results, each with its script |" | /results
+PASS unique description "Free screening memo for any of 1,011,235" | /
+PASS unique description "Enter a Companies House number or name. " | /screen
+PASS unique description "Owned through a chain. The register page" | /screen/07387595
+PASS unique description "Blocked by OFAC, not by UK. THE WILLETT " | /screen/02873779
+PASS unique description "Control path. No chain of stakes reaches" | /screen/16268871
+PASS unique description "Listed directly. The company itself is o" | /screen/01126618
+PASS unique description "Stake sold after designation. JSC Russia" | /screen/01544410
+PASS unique description "Register red flag. Mr Michael James Dean" | /screen/08539171
+PASS unique description "Paste up to 500 Companies House numbers " | /portfolio
+PASS unique description "Owners ranked by how many UK companies t" | /what-if
+PASS unique description "How the PSC register, GLEIF and the OFAC" | /how-it-works
+PASS unique description "Every LinkMap number with the script and" | /results
+PASS sitemap lists / with lastmod | 2026-12-03
+PASS sitemap lists /screen with lastmod | 2026-12-03
+PASS sitemap lists /screen/07387595 with lastmod | 2026-12-03
+PASS sitemap lists /screen/02873779 with lastmod | 2026-12-03
+PASS sitemap lists /screen/16268871 with lastmod | 2026-12-03
+PASS sitemap lists /screen/01126618 with lastmod | 2026-12-03
+PASS sitemap lists /screen/01544410 with lastmod | 2026-12-03
+PASS sitemap lists /screen/08539171 with lastmod | 2026-12-03
+PASS sitemap lists /portfolio with lastmod | 2026-12-03
+PASS sitemap lists /what-if with lastmod | 2026-12-03
+PASS sitemap lists /how-it-works with lastmod | 2026-12-03
+PASS sitemap lists /results with lastmod | 2026-12-03
+PASS robots.txt allows *
+PASS robots.txt allows GPTBot
+PASS robots.txt allows ClaudeBot
+PASS robots.txt allows PerplexityBot
+PASS robots.txt allows Google-Extended
+PASS robots.txt names the sitemap
+PASS llms.txt starts with a title and summary
+PASS llms.txt links llms-full.txt
+PASS llms-full.txt carries the memo Cypher | 16 cypher blocks
+PASS llms-full.txt cites results files that exist | 29 cited, missing: none
+PASS llms-full.txt has "## The data"
+PASS llms-full.txt has "## Measured results"
+PASS llms-full.txt has "## The Cypher behind the memo"
+PASS llms-full.txt has "## Limits"
+PASS llms-full.txt has "## Questions"
+PASS llms-full.txt says not legal advice
+PASS / rendered title equals prerendered | LinkMap: UK company ownership and sanctions screening
+PASS / rendered page has one h1 | 1
+PASS / rendered canonical | https://trylinkmap.vercel.app/
+PASS / rendered og:image is per route | https://trylinkmap.vercel.app/og/home.png
+PASS /screen rendered title equals prerendered | Screen a UK company for sanctions ownership | LinkMap
+PASS /screen rendered page has one h1 | 1
+PASS /screen rendered canonical | https://trylinkmap.vercel.app/screen
+PASS /screen rendered og:image is per route | https://trylinkmap.vercel.app/og/screen.png
+PASS /screen/07387595 rendered title equals prerendered | 32 Dental Care (07387595) screening memo | LinkMap
+PASS /screen/07387595 rendered page has one h1 | 1
+PASS /screen/07387595 rendered canonical | https://trylinkmap.vercel.app/screen/07387595
+PASS /screen/07387595 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-07387595.png
+PASS /screen/02873779 rendered title equals prerendered | Robinbest Limited (02873779) screening memo | LinkMap
+PASS /screen/02873779 rendered page has one h1 | 1
+PASS /screen/02873779 rendered canonical | https://trylinkmap.vercel.app/screen/02873779
+PASS /screen/02873779 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-02873779.png
+PASS /screen/16268871 rendered title equals prerendered | Atlas UK Investments (16268871) screening memo | LinkMap
+PASS /screen/16268871 rendered page has one h1 | 1
+PASS /screen/16268871 rendered canonical | https://trylinkmap.vercel.app/screen/16268871
+PASS /screen/16268871 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-16268871.png
+PASS /screen/01126618 rendered title equals prerendered | Bank Saderat PLC (01126618) screening memo | LinkMap
+PASS /screen/01126618 rendered page has one h1 | 1
+PASS /screen/01126618 rendered canonical | https://trylinkmap.vercel.app/screen/01126618
+PASS /screen/01126618 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-01126618.png
+PASS /screen/01544410 rendered title equals prerendered | CEVA Ground Logistics UK (01544410) screening memo
+PASS /screen/01544410 rendered page has one h1 | 1
+PASS /screen/01544410 rendered canonical | https://trylinkmap.vercel.app/screen/01544410
+PASS /screen/01544410 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-01544410.png
+PASS /screen/08539171 rendered title equals prerendered | Posh Dinosaur Productions (08539171) screening memo
+PASS /screen/08539171 rendered page has one h1 | 1
+PASS /screen/08539171 rendered canonical | https://trylinkmap.vercel.app/screen/08539171
+PASS /screen/08539171 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-08539171.png
+PASS /portfolio rendered title equals prerendered | Screen up to 500 UK companies at once | LinkMap
+PASS /portfolio rendered page has one h1 | 1
+PASS /portfolio rendered canonical | https://trylinkmap.vercel.app/portfolio
+PASS /portfolio rendered og:image is per route | https://trylinkmap.vercel.app/og/portfolio.png
+PASS /what-if rendered title equals prerendered | What if one owner were designated? | LinkMap
+PASS /what-if rendered page has one h1 | 1
+PASS /what-if rendered canonical | https://trylinkmap.vercel.app/what-if
+PASS /what-if rendered og:image is per route | https://trylinkmap.vercel.app/og/what-if.png
+PASS /how-it-works rendered title equals prerendered | How LinkMap works: Relate, Cypher and Neo4j | LinkMap
+PASS /how-it-works rendered page has one h1 | 1
+PASS /how-it-works rendered canonical | https://trylinkmap.vercel.app/how-it-works
+PASS /how-it-works rendered og:image is per route | https://trylinkmap.vercel.app/og/how-it-works.png
+PASS /results rendered title equals prerendered | Measured results, each with its script | LinkMap
+PASS /results rendered page has one h1 | 1
+PASS /results rendered canonical | https://trylinkmap.vercel.app/results
+PASS /results rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
+
+395 passed, 0 failed

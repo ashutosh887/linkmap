@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } fro
 import { Link } from 'react-router-dom';
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, DownloadIcon, FileUpIcon, LockIcon, SearchIcon, Trash2Icon, UploadIcon } from 'lucide-react';
 import { Seo } from '@/components/Seo';
+import { CountPill, FilterPill } from '@/components/Pill';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -229,7 +230,7 @@ export default function Portfolio() {
               </div>
             </CardContent>
             <CardFooter className="flex-wrap items-center gap-x-4 gap-y-2">
-              <Button id="portfolio-run" size="lg" className="h-10 px-5" disabled={running || !parsed.numbers.length} onClick={() => start(parsed.numbers)}>Screen {parsed.numbers.length || ''} {parsed.numbers.length === 1 ? 'company' : 'companies'}</Button>
+              <Button id="portfolio-run" size="lg" className="h-11 px-5" disabled={running || !parsed.numbers.length} onClick={() => start(parsed.numbers)}>Screen {parsed.numbers.length || ''} {parsed.numbers.length === 1 ? 'company' : 'companies'}</Button>
               {running ? <Button size="lg" variant="outline" className="h-10 px-5" onClick={stop}>Stop</Button> : null}
               <p id="portfolio-parsed" className="min-w-0 flex-1 basis-60 text-sm text-muted-foreground" aria-live="polite">
                 {parsed.numbers.length} compan{parsed.numbers.length === 1 ? 'y' : 'ies'} ready
@@ -294,17 +295,9 @@ export default function Portfolio() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <div role="group" aria-label="Filter by result" className="flex flex-wrap gap-1.5">
                   {(['all', ...RISK_ORDER] as Filter[]).map((level) => (
-                    <Button
-                      key={level}
-                      type="button"
-                      size="sm"
-                      variant={filter === level ? 'default' : 'outline'}
-                      data-filter={level}
-                      aria-pressed={filter === level}
-                      onClick={() => setFilter(level)}
-                    >
-                      {level === 'all' ? 'All' : RISK_WORDS[level]} <span className="num">{counts[level]}</span>
-                    </Button>
+                    <FilterPill key={level} data-filter={level} active={filter === level} onClick={() => setFilter(level)}>
+                      {level === 'all' ? 'All' : RISK_WORDS[level]} <CountPill className={filter === level ? 'border-background/30 bg-background/15 text-background' : undefined}>{counts[level]}</CountPill>
+                    </FilterPill>
                   ))}
                 </div>
                 <div className="relative ml-auto w-full sm:w-64">

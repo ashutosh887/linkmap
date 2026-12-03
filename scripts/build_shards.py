@@ -18,14 +18,17 @@ STATS_FILE = ROOT / "results" / "shard_stats.txt"
 OWNER_HOPS = 7
 DEFAULT_SHARD_COMPANIES = 5000
 NAME_CHUNK = 8000
-NODE_TABLES = ("companies", "persons", "sanctioned", "ukdesignated", "flags")
+NODE_TABLES = ("companies", "persons", "sanctioned", "ukdesignated", "eudesignated", "flags", "legal_entities")
 OWN_TABLES = ("owns_company", "owns_person")
 CONTROL_TABLES = ("controls_company", "controls_person")
 OWNED_TABLES = ("owned_company", "owned_person")
 LISTING_TABLES = {
     "listed_company": ("companies", "sanctioned"), "listed_person": ("persons", "sanctioned"),
     "uk_listed_company": ("companies", "ukdesignated"), "uk_listed_person": ("persons", "ukdesignated"),
+    "eu_listed_company": ("companies", "eudesignated"), "eu_listed_person": ("persons", "eudesignated"),
 }
+LEI_TABLES = ("has_lei", "consolidates")
+REGIMES_LOADED = ROOT / "queries" / "regimes_loaded.cypher"
 
 
 def normalise_name(name):
@@ -47,7 +50,9 @@ def load():
         "persons": {row[0]: row for row in tables["persons"]},
         "sanctioned": {row[0]: row for row in tables["sanctioned"]},
         "ukdesignated": {row[0]: row for row in tables["ukdesignated"]},
+        "eudesignated": {row[0]: row for row in tables["eudesignated"]},
         "flags": {row[0]: row for row in tables["flags"]},
+        "legal_entities": {row[0]: row for row in tables["legal_entities"]},
     }
     incoming = defaultdict(list)
     for table in OWN_TABLES:
@@ -68,12 +73,29 @@ def load():
     flags = defaultdict(list)
     for position, row in enumerate(tables["has_flag"]):
         flags[row[0]].append(position)
-    return tables, index, incoming, controls, listings, flags, previous
+    leis = defaultdict(list)
+    for position, row in enumerate(tables["has_lei"]):
+        leis[row[0]].append(position)
+    parents = defaultdict(list)
+    for position, row in enumerate(tables["consolidates"]):
+        parents[row[1]].append(position)
+    return tables, index, incoming, controls, listings, flags, previous, leis, parents
 
 
-def build_shard(members, tables, index, incoming, controls, listings, flags, previous):
+def add_declared_parents(members, tables, leis, parents, nodes, rows):
+    for member in members:
+        for position in leis.get(member, ()):
+            rows["has_lei"].add(position)
+            lei = tables["has_lei"][position][1]
+            nodes["legal_entities"].add(lei)
+            for parent in parents.get(lei, ()):
+                rows["consolidates"].add(parent)
+                nodes["legal_entities"].add(tables["consolidates"][parent][0])
+
+
+def build_shard(members, tables, index, incoming, controls, listings, flags, previous, leis, parents):
     nodes = {name: set() for name in NODE_TABLES}
-    rows = {name: set() for name in list(OWN_TABLES) + list(CONTROL_TABLES) + list(OWNED_TABLES) + list(LISTING_TABLES) + ["has_flag"]}
+    rows = {name: set() for name in list(OWN_TABLES) + list(CONTROL_TABLES) + list(OWNED_TABLES) + list(LISTING_TABLES) + list(LEI_TABLES) + ["has_flag"]}
     nodes["companies"].update(members)
     for member in members:
         seen = {member}
@@ -109,6 +131,7 @@ def build_shard(members, tables, index, incoming, controls, listings, flags, pre
             for table, position in listings.get((kind, key), ()):
                 rows[table].add(position)
                 nodes[LISTING_TABLES[table][1]].add(tables[table][position][1])
+    add_declared_parents(members, tables, leis, parents, nodes, rows)
     payload = {name: [index[name][key] for key in sorted(nodes[name])] for name in NODE_TABLES}
     for name, positions in rows.items():
         payload[name] = [tables[name][position] for position in sorted(positions)]
@@ -150,7 +173,7 @@ def build_names(tables, incoming, out_dir):
 
 
 def build(out_dir, names, shard_companies):
-    tables, index, incoming, controls, listings, flags, previous = load()
+    tables, index, incoming, controls, listings, flags, previous, leis, parents = load()
     ordered = sorted(index["companies"])
     target = out_dir / "shards"
     if target.exists():
@@ -158,15 +181,18 @@ def build(out_dir, names, shard_companies):
     sizes = []
     starts = []
     for position, members in enumerate(chunked(ordered, shard_companies)):
-        payload = build_shard(members, tables, index, incoming, controls, listings, flags, previous)
+        payload = build_shard(members, tables, index, incoming, controls, listings, flags, previous, leis, parents)
         sizes.append((write_gzip(target / f"{position:04d}.json.gz", payload), len(members)))
         starts.append(members[0])
     witness_total = sum(len(tables[name]) for name in OWN_TABLES + CONTROL_TABLES)
-    write_manifest(target / "manifest.json", {"starts": starts, "companies": len(ordered), "witness_total_edges": witness_total})
+    write_manifest(target / "manifest.json", {"starts": starts, "companies": len(ordered), "witness_total_edges": witness_total, "regimes_loaded": dict(zip(("eu", "un"), run_rows(FULL_STORE, REGIMES_LOADED.read_text())[0]))})
     stats = {
         "companies": len(ordered),
         "companies_per_shard": shard_companies,
         "witness_total_edges": witness_total,
+        "eu_listings": len(tables["eu_listed_company"]) + len(tables["eu_listed_person"]),
+        "has_lei_edges": len(tables["has_lei"]),
+        "declared_parent_edges": len(tables["consolidates"]),
         "shard_files": len(sizes) + 1,
         "shard_bytes_total": sum(size for size, _ in sizes),
         "shard_bytes_largest": max(sizes)[0],

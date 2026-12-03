@@ -5,6 +5,8 @@ PASS results/bolt_check.txt
 PASS results/ceased_edges_counts.txt
 PASS results/eval_results.txt
 PASS results/extension_counts.txt
+PASS results/four_regime_counts.txt
+PASS results/gleif_layer_counts.txt
 PASS results/graph_counts.txt
 PASS results/handcheck_live.txt
 PASS results/incomplete_counts.txt
@@ -27,6 +29,7 @@ PASS results/shard_stats.txt
 PASS results/store_info.json
 PASS results/usefulness.txt
 PASS results/web_api_parity.txt
+PASS results/web_api_parity_local.txt
 PASS results/web_api_timing.txt
 PASS results/what_if_check.txt
 PASS results/what_if_handcheck.txt
@@ -36,6 +39,8 @@ PASS scripts/build_graph.py
 PASS scripts/build_shards.py
 PASS scripts/eval_run.py
 PASS scripts/extension_counts.py
+PASS scripts/four_regimes.py
+PASS scripts/gleif_join.py
 PASS scripts/handcheck_live_check.py
 PASS scripts/incomplete_counts.py
 PASS scripts/independent_walk.py
@@ -57,4 +62,4 @@ PASS scripts/what_if_check.py
 PASS scripts/what_if_handcheck.py
 PASS web/scripts/badge_check.mjs
 PASS web/scripts/portfolio_check.mjs
-59 of 59 linked repo paths and routes exist
+64 of 64 linked repo paths and routes exist

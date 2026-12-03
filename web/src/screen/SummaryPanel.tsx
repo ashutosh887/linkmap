@@ -24,7 +24,7 @@ function StatusLine({ label, ruling }: { label: string; ruling: Ruling }) {
   return (
     <div className="flex items-center justify-between gap-2" data-tone={ruling.description.status}>
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd><Stamp tone={ruling.caveat ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
+      <dd><Stamp tone={ruling.caveat || !ruling.loaded ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
     </div>
   );
 }
@@ -60,6 +60,8 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
         <dl className="space-y-1.5 rounded-lg bg-muted/60 p-3">
           <StatusLine label="OFAC" ruling={rulings.ofac} />
           <StatusLine label="UK" ruling={rulings.uk} />
+          <StatusLine label="EU" ruling={rulings.eu} />
+          <StatusLine label="UN" ruling={rulings.un} />
         </dl>
         {rulings.finding.length ? (
           <div data-testid="designation-finding" className="mt-3 space-y-1 rounded-lg bg-caution-soft px-3 py-2 text-sm text-foreground">

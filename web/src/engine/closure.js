@@ -1,9 +1,9 @@
 export const OWNER_HOPS = 7;
 
 export const TABLE_NAMES = [
-  'companies', 'persons', 'sanctioned', 'ukdesignated', 'flags',
+  'companies', 'persons', 'sanctioned', 'ukdesignated', 'eudesignated', 'flags', 'legal_entities',
   'owns_person', 'owns_company', 'owned_person', 'owned_company', 'controls_person', 'controls_company',
-  'listed_person', 'listed_company', 'uk_listed_person', 'uk_listed_company', 'has_flag',
+  'listed_person', 'listed_company', 'uk_listed_person', 'uk_listed_company', 'eu_listed_person', 'eu_listed_company', 'has_flag', 'has_lei', 'consolidates',
 ];
 
 const LISTING_TABLES = [
@@ -11,6 +11,8 @@ const LISTING_TABLES = [
   ['listed_person', 'persons', 'sanctioned'],
   ['uk_listed_company', 'companies', 'ukdesignated'],
   ['uk_listed_person', 'persons', 'ukdesignated'],
+  ['eu_listed_company', 'companies', 'eudesignated'],
+  ['eu_listed_person', 'persons', 'eudesignated'],
 ];
 
 const OWNERSHIP_TABLES = ['owns_company', 'owns_person', 'owned_company', 'owned_person'];
@@ -34,7 +36,9 @@ export function indexShard(raw) {
     persons: byFirst(shard.persons),
     sanctioned: byFirst(shard.sanctioned),
     ukdesignated: byFirst(shard.ukdesignated),
+    eudesignated: byFirst(shard.eudesignated),
     flags: byFirst(shard.flags),
+    legalEntities: byFirst(shard.legal_entities),
   };
 }
 
@@ -72,15 +76,26 @@ export function extractClosure(indexed, number) {
       (table === 'controls_company' ? companies : persons).add(row[0]);
     }
   }
-  const sanctioned = new Set();
-  const ukdesignated = new Set();
+  const listed = { sanctioned: new Set(), ukdesignated: new Set(), eudesignated: new Set() };
   for (const [table, nodeKind, listKind] of LISTING_TABLES) {
     const scope = nodeKind === 'companies' ? companies : persons;
     for (const row of indexed.shard[table]) {
       if (!scope.has(row[0])) continue;
       payload[table].push(row);
-      (listKind === 'sanctioned' ? sanctioned : ukdesignated).add(row[1]);
+      listed[listKind].add(row[1]);
     }
+  }
+  const leis = new Set();
+  for (const row of indexed.shard.has_lei) {
+    if (row[0] !== number) continue;
+    payload.has_lei.push(row);
+    leis.add(row[1]);
+  }
+  const entities = new Set(leis);
+  for (const row of indexed.shard.consolidates) {
+    if (!leis.has(row[1])) continue;
+    payload.consolidates.push(row);
+    entities.add(row[0]);
   }
   const flagIds = new Set();
   for (const row of indexed.shard.has_flag) {
@@ -91,10 +106,12 @@ export function extractClosure(indexed, number) {
   const pick = (map, ids) => [...ids].map((id) => map.get(id)).filter(Boolean);
   payload.companies = pick(indexed.companies, companies);
   payload.persons = pick(indexed.persons, persons);
-  payload.sanctioned = pick(indexed.sanctioned, sanctioned);
-  payload.ukdesignated = pick(indexed.ukdesignated, ukdesignated);
+  payload.sanctioned = pick(indexed.sanctioned, listed.sanctioned);
+  payload.ukdesignated = pick(indexed.ukdesignated, listed.ukdesignated);
+  payload.eudesignated = pick(indexed.eudesignated, listed.eudesignated);
   payload.flags = pick(indexed.flags, flagIds);
-  payload.nodes = payload.companies.length + payload.persons.length + payload.sanctioned.length + payload.ukdesignated.length + payload.flags.length;
+  payload.legal_entities = pick(indexed.legalEntities, entities);
+  payload.nodes = ['companies', 'persons', 'sanctioned', 'ukdesignated', 'eudesignated', 'flags', 'legal_entities'].reduce((sum, name) => sum + payload[name].length, 0);
   return payload;
 }
 

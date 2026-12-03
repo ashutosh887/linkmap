@@ -15,7 +15,7 @@ from memo import LOOPS_QUERY, QUERY_DIR, RELATE, edge_count, load_query, run_sta
 ROOT = Path(__file__).resolve().parent.parent
 FULL = ROOT / "linkmap.rl"
 DRIVER = ROOT / "web" / "scripts" / "closure_run.mjs"
-VERDICTS = ROOT / "results" / "sanctions_verdicts.tsv"
+VERDICTS = ROOT / "results" / "four_regime_verdicts.tsv"
 RINGS = ROOT / "results" / "ownership_rings.tsv"
 SEED = 887
 SAMPLE = 200
@@ -53,13 +53,13 @@ def normalise(value):
     return value
 
 
-SCREENING_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled"]
+SCREENING_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "eu_owned_or_controlled", "declared_parents"]
 OWNER_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness"]
 
 
 def order_free(signature):
     result = dict(signature)
-    for key in ("ofac", "uk"):
+    for key in ("ofac", "uk", "eu"):
         row = result.get(key)
         if row:
             blockers = [dict(blocker, paths=sorted(blocker["paths"], key=json.dumps)) for blocker in row["blockers"]]
@@ -88,6 +88,8 @@ def cli_signature(number):
         "owners": owners,
         "ofac": rows["ofac_50"][0] if rows["ofac_50"] else None,
         "uk": rows["uk_owned_or_controlled"][0] if rows["uk_owned_or_controlled"] else None,
+        "eu": rows["eu_owned_or_controlled"][0] if rows["eu_owned_or_controlled"] else None,
+        "parents": rows["declared_parents"],
         "flags": rows["psc_flags"],
         "controls": controls,
         "loops": sorted(rows["ownership_loops"], key=json.dumps),
@@ -96,7 +98,7 @@ def cli_signature(number):
 
 def page_signature(memo):
     owners = sorted([owner["id"], owner["lo"], owner["hi"], owner["verdict"], owner["chains"], owner["witnessK"]] for owner in memo["owners"])
-    return normalise({"owners": owners, "ofac": memo["ofac"], "uk": memo["uk"], "flags": memo["flags"], "controls": memo["controls"], "loops": sorted(memo["loops"], key=json.dumps)})
+    return normalise({"owners": owners, "ofac": memo["ofac"], "uk": memo["uk"], "eu": memo["eu"], "parents": memo["declaredParents"], "flags": memo["flags"], "controls": memo["controls"], "loops": sorted(memo["loops"], key=json.dumps)})
 
 
 def drive(numbers, remote, cache):
@@ -180,10 +182,10 @@ def main():
         f"companies in linkmap.rl: {len(numbers)}",
         f"sampled (seed {SEED}, from all companies): {SAMPLE}, of which {with_owners} have owners",
         "path: closure shard fetched in the page, imported into the WASM store, the memo statements run there",
-        "compared with scripts/memo.py on linkmap.rl (order of blockers and of paths inside a verdict ignored, because path enumeration order is not defined): owners (id, lo, hi, 25% verdict, chain count, witness k), OFAC row, UK row, register flags, control paths (relationship ids excluded), ownership loops",
+        "compared with scripts/memo.py on linkmap.rl (order of blockers and of paths inside a verdict ignored, because path enumeration order is not defined): owners (id, lo, hi, 25% verdict, chain count, witness k), OFAC row, UK row, EU row, GLEIF declared parents, register flags, control paths (relationship ids excluded), ownership loops",
         f"base: {run['base']}",
         f"memos identical, random sample: {matches}/{SAMPLE}",
-        f"memos identical, companies with an OFAC or UK verdict (results/sanctions_verdicts.tsv): {screened_matches}/{len(screened)}",
+        f"memos identical, companies with an OFAC, UK or EU verdict (results/four_regime_verdicts.tsv): {screened_matches}/{len(screened)}",
         f"memos identical, every company in an ownership loop (results/ownership_rings.tsv): {loop_matches}/{len(looped)}",
     ]
     if mismatches or screened_mismatches or loop_mismatches:

@@ -1,0 +1,10 @@
+Lighthouse (npx lighthouse, mobile emulation, simulated throttling, headless Chrome) against local builds, 3 Dec 2026.
+Server: LINKMAP_GZIP=1 node web/scripts/serve.mjs (gzip, no CDN). The live figures in results/lighthouse.txt (98 on /) come from Vercel with brotli and a CDN, so local runs read lower.
+Baseline: HEAD (d030cce) built in a temporary git worktree and served the same way. Redesign: the working tree after this change.
+
+HEAD / {'performance': 95, 'accessibility': 100, 'best-practices': 100, 'seo': 100} FCP 1.8 s LCP 2.7 s CLS 0 TBT 0 ms
+HEAD / {'performance': 95, 'accessibility': 100, 'best-practices': 100, 'seo': 100} FCP 1.8 s LCP 2.7 s CLS 0 TBT 0 ms
+redesign / {'performance': 95, 'accessibility': 100, 'best-practices': 100, 'seo': 100} FCP 1.8 s LCP 2.7 s CLS 0 TBT 0 ms
+redesign / {'performance': 96, 'accessibility': 100, 'best-practices': 100, 'seo': 100} FCP 0.9 s LCP 2.7 s CLS 0 TBT 0 ms
+
+LCP element in both builds: the header wordmark, painted when the 153 KB (gzip) main bundle renders. The live run is still to do after his deploy.

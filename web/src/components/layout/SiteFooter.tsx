@@ -2,21 +2,70 @@ import { Link } from 'react-router-dom';
 import { Wordmark } from '@/components/Wordmark';
 import { site } from '@/content';
 
-const linkClass = 'link inline-flex min-h-11 items-center text-sm';
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground';
+
+const COLUMNS = [
+  {
+    title: 'Screen',
+    links: [
+      { label: 'A company', to: '/screen' },
+      { label: 'A portfolio', to: '/portfolio' },
+      { label: 'What if', to: '/what-if' },
+      { label: 'Take the tour', to: '/screen/02873779?tour=1' },
+    ],
+  },
+  {
+    title: 'Method',
+    links: [
+      { label: 'How it works', to: '/how-it-works' },
+      { label: 'Results', to: '/results' },
+      { label: 'Open in Neo4j', to: '/how-it-works#open-in' },
+      { label: 'Data and licences', to: '/how-it-works#sources' },
+    ],
+  },
+  {
+    title: 'For machines',
+    links: [
+      { label: 'llms.txt', href: '/llms.txt' },
+      { label: 'llms-full.txt', href: '/llms-full.txt' },
+      { label: 'Sitemap', href: '/sitemap.xml' },
+      { label: 'Store info', href: '/store-info.json' },
+    ],
+  },
+  {
+    title: 'Source',
+    links: [
+      { label: 'GitHub', href: site.repoUrl },
+      { label: 'Relate', href: 'https://relatedb.ai' },
+      { label: `${site.licence} licence`, href: `${site.repoUrl}/blob/main/LICENSE` },
+    ],
+  },
+] as const;
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-x-8 gap-y-2 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-foreground">
-          <Wordmark />
-        </Link>
-        <p className="max-w-xl text-sm text-muted-foreground">{site.disclaimer}</p>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5">
-          <Link to="/how-it-works#sources" className={linkClass}>Data and licences</Link>
-          <a href={site.repoUrl} className={linkClass}>Source on GitHub</a>
-          <a href="https://relatedb.ai" className={linkClass}>Built on Relate</a>
-          <span className="text-sm text-muted-foreground">{site.licence} licence</span>
+    <footer className="border-t border-border bg-card">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.2fr_2fr]">
+        <div className="space-y-3">
+          <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-foreground">
+            <Wordmark />
+          </Link>
+          <p className="max-w-sm text-sm text-muted-foreground">{site.disclaimer}</p>
+          <p className="text-sm text-muted-foreground">Register snapshot of 1 December 2026. {site.hackathon} entry.</p>
+        </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          {COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h2 className="text-sm font-semibold">{column.title}</h2>
+              <ul className="mt-2">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    {'to' in link ? <Link to={link.to} className={linkClass}>{link.label}</Link> : <a href={link.href} className={linkClass}>{link.label}</a>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
@@ -16,7 +17,13 @@ export function serve(mounts, port = 0) {
       let file = join(directory, relative);
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
       if (!existsSync(file)) continue;
-      response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size });
+      const type = TYPES[extname(file)] ?? 'application/octet-stream';
+      if (process.env.LINKMAP_GZIP && /text|javascript|json|svg|xml|wasm/.test(type) && /gzip/.test(request.headers['accept-encoding'] ?? '')) {
+        response.writeHead(200, { 'content-type': type, 'content-encoding': 'gzip' });
+        createReadStream(file).pipe(createGzip()).pipe(response);
+        return;
+      }
+      response.writeHead(200, { 'content-type': type, 'content-length': statSync(file).size });
       createReadStream(file).pipe(response);
       return;
     }

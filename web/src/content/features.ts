@@ -3,8 +3,8 @@ import type { Feature } from './types';
 export const features = [
   {
     id: 'two-laws',
-    title: 'One graph, two laws',
-    body: 'The memo gives the OFAC 50% verdict and the UK owned-or-controlled verdict for the same company, side by side, from one store.',
+    title: 'One graph, three sanctions tests',
+    body: 'The memo gives the OFAC 50% verdict and the UK and EU owned-or-controlled verdicts for the same company, side by side, from one store. The UN list stays out of the published store because its terms forbid redistribution.',
     icon: 'scale',
     to: '/screen',
     relateFeature: 'Variable-length path patterns in Cypher over one graph',
@@ -74,7 +74,7 @@ export const features = [
     icon: 'shield',
     to: '/screen/01544410',
     relateFeature: 'An OWNS path pattern that ends at a Company with no incoming OWNS (queries/incomplete_branches.cypher)',
-    measured: { value: '384,404', label: 'companies INCOMPLETE (38.01%); 258,537 of them through a branch that ends at an owner with no record' },
+    measured: { value: '432,110', label: 'companies INCOMPLETE (42.73%); 298,321 of them through a branch that ends at an owner with no record' },
     source: { script: 'scripts/incomplete_counts.py', file: 'results/incomplete_counts.txt' },
   },
   {
@@ -84,7 +84,7 @@ export const features = [
     icon: 'scale',
     to: '/screen/07387595',
     relateFeature: 'OWNS paths of up to 6 hops with the lower bounds multiplied, the same walk as the what-if ranking (queries/one_designation_away.cypher)',
-    measured: { value: '730,092', label: 'companies whose memo shows the section (72.20%); 315,107 have at least 2 such parties' },
+    measured: { value: '730,063', label: 'companies whose memo shows the section (72.20%); 315,103 have at least 2 such parties' },
     source: { script: 'scripts/one_away_counts.py', file: 'results/one_away_counts.txt' },
   },
   {
@@ -174,7 +174,7 @@ export const features = [
     id: 'neo4j',
     around: true,
     title: 'Open in Neo4j Browser',
-    body: 'relate serve speaks Bolt, so Neo4j Browser and the official drivers open linkmap.rl unchanged, with 16 saved queries to import. One case also round-trips through Neo4j with relate push and pull.',
+    body: 'relate serve speaks Bolt, so Neo4j Browser and the official drivers open linkmap.rl unchanged, with 20 saved queries to import. One case also round-trips through Neo4j with relate push and pull.',
     icon: 'database',
     to: '/how-it-works#open-in',
     action: 'Open it in Neo4j',

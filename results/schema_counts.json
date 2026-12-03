@@ -1,0 +1,23 @@
+{
+  "nodes": {
+    "Company": 1011235,
+    "EUDesignated": 6303,
+    "Flag": 28,
+    "LegalEntity": 11282,
+    "ListedName": 25931,
+    "Person": 328129,
+    "Sanctioned": 17717,
+    "UKDesignated": 5764
+  },
+  "relationships": {
+    "CONSOLIDATES": 14671,
+    "CONTROLS": 175439,
+    "EU_LISTED_AS": 59,
+    "HAS_FLAG": 23617,
+    "HAS_LEI": 9179,
+    "LISTED_AS": 136,
+    "OWNED": 652,
+    "OWNS": 1028575,
+    "UK_LISTED_AS": 74
+  }
+}

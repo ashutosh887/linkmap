@@ -1,8 +1,10 @@
-import { describeOfac, describeUk, designationView, ofacView, ukView, type Description, type Status } from '@/engine/verdicts';
+import { describeEu, describeOfac, describeUk, designationView, euView, ofacView, ukView, UN_NOT_LOADED, type Description, type Status } from '@/engine/verdicts';
 import { incompleteCount } from '@/engine/incomplete';
 import { band, keepDate } from '@/lib/format';
 import type { Memo } from '@/engine/types';
 import { OFAC_WORDS, UK_WORDS } from './helpers';
+
+const NOT_LOADED_WORD = 'Not loaded';
 import type { StampTone } from '@/components/Stamp';
 
 export interface Ruling {
@@ -10,11 +12,14 @@ export interface Ruling {
   short: string;
   description: Description;
   caveat: string | null;
+  loaded: boolean;
 }
 
 export interface Rulings {
   ofac: Ruling;
   uk: Ruling;
+  eu: Ruling;
+  un: Ruling;
   summary: string;
   finding: string[];
 }
@@ -58,14 +63,17 @@ export function rulingsOf(memo: Memo): Rulings {
   const designated = memo.directUkListings.length > 0;
   const ofacText = describeOfac(ofac, listed);
   const ukText = describeUk(uk, ofac, designated);
+  const eu = euView(memo.eu);
+  const euText = describeEu(eu);
   const { lines: finding, divestments } = designationFindings(memo);
   const incomplete = incompleteCount(memo.incomplete) > 0;
-  const bothClear = ofacText.status === 'ok' && ukText.status === 'ok';
-  const summary = bothClear
+  const statuses = [ofacText.status, ukText.status, ...(memo.regimesLoaded.eu ? [euText.status] : [])];
+  const allClear = statuses.every((status) => status === 'ok');
+  const summary = allClear
     ? divestments > 0 ? 'No listed owner in this snapshot, but a designated owner left after designation'
-      : incomplete ? 'Neither law finds a listed owner among the owners the screen could see'
-      : 'Neither law finds a listed owner'
-    : ofacText.status === ukText.status ? 'Both laws reach the same answer' : 'The two laws disagree';
+      : incomplete ? 'No regime finds a listed owner among the owners the screen could see'
+      : 'No regime finds a listed owner'
+    : statuses.every((status) => status === statuses[0]) ? 'The regimes reach the same answer' : 'The regimes disagree';
   const caveat = 'Not a full clearance: the screen did not reach every owner.';
   const rule = (status: Description, seenWord: string, word: string): Ruling => {
     const unfinished = incomplete && status.status === 'ok';
@@ -74,11 +82,20 @@ export function rulingsOf(memo: Memo): Rulings {
       short: word,
       description: unfinished ? { ...status, status: 'possible' } : status,
       caveat: unfinished ? caveat : null,
+      loaded: true,
     };
   };
+  const notLoaded = (headline: string): Ruling => ({
+    word: NOT_LOADED_WORD, short: NOT_LOADED_WORD, caveat: null, loaded: false,
+    description: { status: 'ok', values: { verdict: 'not loaded' }, headline, blockers: [] },
+  });
   return {
     ofac: rule(ofacText, 'Not blocked in what the screen could see', ofac ? OFAC_WORDS[ofac.verdict] : listed ? 'Listed directly' : 'Not blocked'),
     uk: rule(ukText, 'Not owned or controlled in what the screen could see', uk ? UK_WORDS[uk.verdict] : designated ? 'Designated directly' : 'Not owned or controlled'),
+    eu: memo.regimesLoaded.eu
+      ? rule(euText, 'Not owned or controlled in what the screen could see', eu ? UK_WORDS[eu.verdict] : 'Not owned or controlled')
+      : notLoaded('The EU list is not loaded in this store; run scripts/expand_store.sh.'),
+    un: notLoaded(UN_NOT_LOADED),
     summary,
     finding,
   };

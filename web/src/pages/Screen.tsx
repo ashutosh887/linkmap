@@ -118,7 +118,7 @@ export default function Screen() {
       <header className={number ? 'sr-only' : 'mb-6 max-w-3xl'}>
         <h1 className="font-heading text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">Screen a company</h1>
         <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
-          Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC and UK tests.
+          Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC, UK and EU tests.
         </p>
       </header>
       <SearchPanel

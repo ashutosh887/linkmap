@@ -9,7 +9,7 @@ export function TryItTabs() {
     <Tabs defaultValue={first.id}>
       <TabsList className="h-auto w-full flex-wrap justify-start">
         {tryItThreeWays.map((way) => (
-          <TabsTrigger key={way.id} value={way.id} className="h-9 flex-1 px-4 text-sm sm:flex-none">{way.title}</TabsTrigger>
+          <TabsTrigger key={way.id} value={way.id} className="h-11 flex-1 px-4 text-sm sm:flex-none">{way.title}</TabsTrigger>
         ))}
       </TabsList>
       {tryItThreeWays.map((way) => (

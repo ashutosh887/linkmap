@@ -7,18 +7,20 @@ import controlPaths from '../../../queries/control_paths.cypher?raw';
 import witness from '../../../queries/witness.cypher?raw';
 import ofac50 from '../../../queries/ofac_50.cypher?raw';
 import ukOwnedOrControlled from '../../../queries/uk_owned_or_controlled.cypher?raw';
+import euOwnedOrControlled from '../../../queries/eu_owned_or_controlled.cypher?raw';
+import declaredParents from '../../../queries/declared_parents.cypher?raw';
 import ownersOnDesignationDate from '../../../queries/owners_on_designation_date.cypher?raw';
 import pscFlags from '../../../queries/psc_flags.cypher?raw';
 import graphEdges from '../../queries/graph_edges.cypher?raw';
 import listedParty from '../../queries/listed_party.cypher?raw';
 import ukListedParty from '../../queries/uk_listed_party.cypher?raw';
 import { OWNERSHIP_LOOPS_SOURCE, OWNERSHIP_LOOPS_STATEMENT, type LoopRow } from '../features/rings';
-import { findCompany, run } from './client';
+import { findCompany, regimesLoaded, run } from './client';
 import { incompleteView } from './incomplete';
 import { oneAwayView } from './oneAway';
 import { searchNames, searchEveryWord, type NameSearch } from './names';
 import type {
-  ChainRow, CompanyHit, CompanyRecord, ControlRow, DesignationRow, Envelope, FlagRow, GraphEdgeRow, IncompleteRow, Listing, Memo, OfacRow, OneAwayRow,
+  ChainRow, CompanyHit, CompanyRecord, ControlRow, DeclaredParentRow, DesignationRow, Envelope, EuRow, FlagRow, GraphEdgeRow, IncompleteRow, Listing, Memo, OfacRow, OneAwayRow,
   OwnerRow, UkRow, VerdictRow, WitnessRow,
 } from './types';
 
@@ -38,6 +40,8 @@ export const STATEMENTS = {
   incomplete_branches: incompleteBranches.trim(),
   ofac_50: ofac50.trim(),
   uk_owned_or_controlled: ukOwnedOrControlled.trim(),
+  eu_owned_or_controlled: euOwnedOrControlled.trim(),
+  declared_parents: declaredParents.trim(),
   psc_flags: pscFlags.trim(),
   owners_on_designation_date: ownersOnDesignationDate.trim(),
   one_designation_away: oneDesignationAway.trim(),
@@ -61,6 +65,8 @@ export const SOURCES: Record<StatementName, string> = {
   incomplete_branches: 'queries/incomplete_branches.cypher',
   ofac_50: 'queries/ofac_50.cypher',
   uk_owned_or_controlled: 'queries/uk_owned_or_controlled.cypher',
+  eu_owned_or_controlled: 'queries/eu_owned_or_controlled.cypher',
+  declared_parents: 'queries/declared_parents.cypher',
   psc_flags: 'queries/psc_flags.cypher',
   owners_on_designation_date: 'queries/owners_on_designation_date.cypher',
   one_designation_away: 'queries/one_designation_away.cypher',
@@ -145,6 +151,9 @@ export async function buildMemo(number: string, witnessTotalEdges: number): Prom
     controls: rows<ControlRow>('control_paths'),
     ofac,
     uk: rows<UkRow>('uk_owned_or_controlled')[0] ?? null,
+    eu: rows<EuRow>('eu_owned_or_controlled')[0] ?? null,
+    regimesLoaded: regimesLoaded(),
+    declaredParents: rows<DeclaredParentRow>('declared_parents'),
     flags: rows<FlagRow>('psc_flags'),
     loops: rows<LoopRow>('ownership_loops'),
     onDesignationDate: rows<DesignationRow>('owners_on_designation_date'),

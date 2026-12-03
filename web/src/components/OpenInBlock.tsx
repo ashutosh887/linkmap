@@ -14,8 +14,8 @@ export function OpenInBlock() {
 
       <Tabs defaultValue="neo4j" className="mt-5">
         <TabsList className="h-auto w-full flex-wrap justify-start">
-          <TabsTrigger value="neo4j" className="h-9 min-w-11 flex-none px-4">Neo4j Browser over Bolt</TabsTrigger>
-          <TabsTrigger value="mcp" className="h-9 min-w-11 flex-none px-4">MCP, read-only</TabsTrigger>
+          <TabsTrigger value="neo4j" className="h-11 min-w-11 flex-none px-4">Neo4j Browser over Bolt</TabsTrigger>
+          <TabsTrigger value="mcp" className="h-11 min-w-11 flex-none px-4">MCP, read-only</TabsTrigger>
         </TabsList>
 
         <TabsContent value="neo4j" keepMounted className="space-y-8 pt-6">

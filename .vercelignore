@@ -9,3 +9,10 @@ web/dist
 !queries/*.cypher
 web/public/linkmap-web.rl
 web/public/linkmap-web.json.gz
+!results
+!results/store_info.json
+!results/schema_counts.json
+!results/shard_stats.txt
+!results/web_api_parity_local.txt
+!results/four_regime_counts.txt
+!results/gleif_layer_counts.txt

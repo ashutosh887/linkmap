@@ -3,7 +3,7 @@ import type { Memo } from '@/engine/types';
 import { BadgeSection } from './BadgeSection';
 import { OneAwaySection } from './OneAwaySection';
 import { WhatIfSection } from './WhatIfSection';
-import { ControlsSection, DesignationSection, FlagsSection, NothingFoundSection } from './DetailSections';
+import { ControlsSection, DeclaredParentsSection, DesignationSection, FlagsSection, NothingFoundSection } from './DetailSections';
 import { CypherSection } from './CypherSection';
 import { ConsoleSection } from './ConsoleSection';
 import { LoopsSection } from '@/features/rings';
@@ -29,6 +29,7 @@ export function MemoView({ memo }: { memo: Memo }) {
         <OwnersSection memo={memo} selectedId={selectedId} onSelect={setSelectedId} />
         <DesignationSection memo={memo} />
         <ControlsSection memo={memo} />
+        <DeclaredParentsSection memo={memo} />
         <FlagsSection memo={memo} />
         {memo.loops.length ? <LoopsSection loops={memo.loops} currentNumber={memo.number} /> : null}
         <NothingFoundSection memo={memo} />

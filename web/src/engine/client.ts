@@ -1,4 +1,4 @@
-import type { CompanyHit, EngineStats, Envelope, PullStats } from './types';
+import type { CompanyHit, EngineStats, Envelope, PullStats, RegimesLoaded } from './types';
 
 interface Reply {
   id: number;
@@ -39,7 +39,15 @@ function call<Result>(message: Record<string, unknown>): Promise<Result> {
   });
 }
 
-export const initEngine = () => call<EngineStats>({ op: 'init' });
+let loadedRegimes: RegimesLoaded = { eu: false, un: false };
+
+export async function initEngine(): Promise<EngineStats> {
+  const stats = await call<EngineStats>({ op: 'init' });
+  loadedRegimes = stats.regimesLoaded;
+  return stats;
+}
+
+export const regimesLoaded = (): RegimesLoaded => loadedRegimes;
 export const findCompany = (candidates: string[]) => call<CompanyHit | null>({ op: 'find', candidates });
 export const pullCompany = (number: string) => call<PullStats>({ op: 'open', number });
 export const run = <Row>(statement: string, params?: Record<string, unknown>) =>

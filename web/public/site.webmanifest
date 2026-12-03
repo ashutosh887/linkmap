@@ -3,8 +3,8 @@
   "short_name": "LinkMap",
   "start_url": "/",
   "display": "browser",
-  "theme_color": "#f5f6fa",
-  "background_color": "#f5f6fa",
+  "theme_color": "#fafaf8",
+  "background_color": "#fafaf8",
   "icons": [
     {
       "src": "/icon-32.png",

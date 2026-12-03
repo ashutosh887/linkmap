@@ -108,8 +108,8 @@ Full source lines and licence notes are in `data/LICENCES.md`.
 ## What the memo shows
 
 - **Owners at 25% or more** through chains of up to 4 hops, each with its band, its chains and a witness count (`k of N` ownership relationships).
-- **OFAC, UK and EU verdicts** side by side, with the chain and the match strength of each blocker. The UN line says the list is not loaded unless it was added locally. EU, UN and GLEIF are in the CLI memo (`scripts/memo.py`); the page still shows OFAC and UK.
-- **Declared parents (GLEIF)**: the direct and ultimate parents GLEIF records, marked when the PSC register does not show them. A control path, never a share. CLI memo only for now.
+- **OFAC, UK and EU verdicts** side by side, with the chain and the match strength of each blocker. The UN line says the list is not loaded unless it was added locally. The page and the CLI memo (`scripts/memo.py`) show the same four regime cells.
+- **Declared parents (GLEIF)**: the direct and ultimate parents GLEIF records, marked when the PSC register does not show them. A control path, never a share. In the page memo and the CLI memo.
 - **Owners on the designation date,** and stakes that ended after a UK designation, as divestments to review.
 - **Control paths, register flags and ownership loops to review.**
 - **INCOMPLETE** when a chain stops at an owner with no ownership record. A verdict of not blocked does not cover what sits behind that owner.
@@ -140,7 +140,7 @@ Each number comes from a script in `scripts/` that writes to `results/`. The ful
 | UK companies with a GLEIF-declared parent that their PSC chain does not show | 3,108 | `results/gleif_layer_counts.txt` |
 | Chains still standing on the live Companies House pages | 20 of 20 | `results/handcheck_live.txt` |
 | Independent plain-Python walk agrees with the store | 364 of 364 companies | `results/independent_walk.txt` |
-| Page memos identical to the CLI memo, live site | 200 of 200 random, 64 of 64 screened, 759 of 759 in an ownership loop | `results/web_api_parity.txt` |
+| Page memos identical to the CLI memo, OFAC, UK, EU and GLEIF parents included | 200 of 200 random, 75 of 75 with an OFAC, UK or EU verdict, 759 of 759 in an ownership loop | `results/web_api_parity_local.txt` |
 | INCOMPLETE label and One designation away, CLI and page identical | 337 of 337 | `results/incomplete_parity.txt` |
 | Companies labelled INCOMPLETE | 432,110 (42.73%) | `results/incomplete_counts.txt` |
 | Companies with a One designation away section | 730,063 (72.20%) | `results/one_away_counts.txt` |
@@ -209,7 +209,7 @@ The notebook `notebooks/linkmap_tour.ipynb` runs the same steps and draws the pa
 - **The hold-out is not independent.** The declarations and the chains come from the same register.
 - **Browser search is hybrid.** A name prefix match runs first, with a fuzzy fallback that tolerates typos, dropped LIMITED and reordered words (`scripts/name_search_eval.mjs`, `results/name_search_eval.txt`). CLI name search takes about 4.6 s because the full-text index is rebuilt each time the store opens.
 - **Browsers.** The site was tested in headless Chromium only. The interaction check in `results/web_interaction_check_live.txt` ran against a local copy of the site at 127.0.0.1, not the live URL.
-- **The extension store is uncompacted.** `relate run linkmap` matches the reference build on every count (verdict MATCH), but the final `relate clone` compaction needs the store path, so the extension store is 344.7 MB against 92.7 MB (`results/extension_counts.txt`).
+- **The extension store is uncompacted.** `relate run linkmap` matches the reference build on every count (verdict MATCH), but the final `relate clone` compaction needs the store path, so the extension store is 344.7 MB against the 92.7 MB reference build, before the EU and GLEIF layers (`results/extension_counts.txt`).
 - **Not legal advice.** A memo is a lead list for a compliance analyst, not a sanctions determination.
 
 The full list is in [docs/RESULTS.md](docs/RESULTS.md).

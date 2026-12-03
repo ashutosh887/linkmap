@@ -1,0 +1,11 @@
+web_store_parity.txt (40/64 screened) compares linkmap.rl with web/public/linkmap-web.rl, the 1 Dec subset store.
+The site does not open that file: it loads closure shards (scripts/build_shards.py), and .vercelignore keeps the subset store out of the deploy.
+OFAC LISTED_AS edges by start label and how many carry match_strength (added by the F3 person matching on 2 Dec, 3b537be):
+  web/public/linkmap-web.rl:
+    {"label":"Company","edges":116,"with_match_strength":0}
+    {"label":"Person","edges":110,"with_match_strength":0}
+  linkmap.rl:
+    {"label":"Company","edges":117,"with_match_strength":117}
+    {"label":"Person","edges":19,"with_match_strength":19}
+The subset store predates the person-matching rebuild, so its person listings differ from the full store; the 24 screened mismatches measure a stale file, not the shipped browser path.
+Shipped browser path, same day: memos identical, companies with an OFAC, UK or EU verdict (results/four_regime_verdicts.tsv): 75/75

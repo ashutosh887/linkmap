@@ -7,6 +7,7 @@ const SECTIONS = [
   { id: 'owners', label: 'Owners' },
   { id: 'designation', label: 'Designation date' },
   { id: 'control', label: 'Control paths' },
+  { id: 'parents', label: 'Declared parents' },
   { id: 'flags', label: 'Register flags' },
   { id: 'loops', label: 'Loops' },
   { id: 'checked', label: 'Checked, nothing found' },

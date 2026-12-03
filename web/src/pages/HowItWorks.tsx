@@ -168,7 +168,7 @@ export default function HowItWorks() {
             <Tabs defaultValue={relateUsage[0]?.id} className="mt-4">
               <TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto p-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
                 {relateUsage.map((surface) => (
-                  <TabsTrigger key={surface.id} value={surface.id} className="h-10 min-w-11 flex-none px-3">{SURFACE_LABELS[surface.id] ?? surface.id}</TabsTrigger>
+                  <TabsTrigger key={surface.id} value={surface.id} className="h-11 min-w-11 flex-none px-3">{SURFACE_LABELS[surface.id] ?? surface.id}</TabsTrigger>
                 ))}
               </TabsList>
               {relateUsage.map((surface) => (

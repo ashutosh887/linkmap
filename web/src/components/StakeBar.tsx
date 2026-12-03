@@ -6,6 +6,7 @@ interface StakeBarProps {
   size?: 'sm' | 'md';
   className?: string;
   showScale?: boolean;
+  delay?: number;
 }
 
 function clamp(value: number) {
@@ -23,7 +24,7 @@ export function StakeScale({ className }: { className?: string }) {
   );
 }
 
-export function StakeBar({ low, high, size = 'md', className, showScale = false }: StakeBarProps) {
+export function StakeBar({ low, high, size = 'md', className, showScale = false, delay }: StakeBarProps) {
   const start = clamp(Math.min(low, high));
   const end = clamp(Math.max(low, high));
   const width = Math.max(end - start, 1);
@@ -40,8 +41,8 @@ export function StakeBar({ low, high, size = 'md', className, showScale = false 
       >
         <div className="absolute inset-y-0 right-0 w-1/2 bg-marker/70" />
         <div
-          className="absolute inset-y-0 bg-primary"
-          style={{ left: `${start}%`, width: `${Math.min(width, 100 - start)}%` }}
+          className={cn('absolute inset-y-0 bg-primary', delay !== undefined && 'fill-x')}
+          style={{ left: `${start}%`, width: `${Math.min(width, 100 - start)}%`, animationDelay: delay !== undefined ? `${delay}ms` : undefined }}
         />
         <div className="absolute inset-y-0 left-1/4 w-0.5 bg-foreground/70" />
         <div className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-foreground" />

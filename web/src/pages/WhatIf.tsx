@@ -95,7 +95,7 @@ export default function WhatIf() {
             <CardTitle><h2 id="ranking-title" className="text-xl">The top {data.rows.length} parties</h2></CardTitle>
             <CardDescription>
               It measures how much a party holds, not how likely a designation is. No real party is accused. Companies link to their screening memo.{' '}
-              <a href={repoFile('results/designation_impact.tsv')} className="inline-flex min-h-8 items-center font-mono text-foreground [overflow-wrap:anywhere] underline underline-offset-2">Full ranking: results/designation_impact.tsv</a>
+              <a href={repoFile('results/designation_impact.tsv')} className="inline-flex min-h-11 items-center font-mono text-foreground [overflow-wrap:anywhere] underline underline-offset-2">Full ranking: results/designation_impact.tsv</a>
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -140,7 +140,7 @@ export default function WhatIf() {
                   <TableRow key={row.rank} data-testid="what-if-row">
                     <TableCell className="num w-14 text-right text-muted-foreground">{row.rank}</TableCell>
                     <TableCell className="min-w-56 whitespace-normal">
-                      {row.memo ? <Link to={`/screen/${row.memo}`} className="inline-flex min-h-11 items-center py-1.5 font-medium text-primary underline underline-offset-2">{row.party}</Link> : <span className="font-medium">{row.party}</span>}
+                      {row.memo ? <Link to={`/screen/${row.memo}`} className="inline-flex min-h-11 min-w-11 items-center py-1.5 font-medium text-primary underline underline-offset-2">{row.party}</Link> : <span className="font-medium">{row.party}</span>}
                       {row.memo ? <span className="num ml-2 font-mono text-xs text-muted-foreground">{row.memo}</span> : null}
                     </TableCell>
                     <TableCell className="w-24 text-muted-foreground max-md:hidden">{row.kind === 'Person' ? 'Person' : 'Company'}</TableCell>

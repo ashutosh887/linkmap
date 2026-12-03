@@ -5,8 +5,9 @@ const BATCH = 5000;
 const OWN_FIELDS = 'shares_lo: r[2], shares_hi: r[3], voting_lo: r[4], voting_hi: r[5], appoints: r[6], influence: r[7], notified_on: r[8]';
 const OWNED_FIELDS = `${OWN_FIELDS}, ceased_on: r[9]`;
 const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], candidates: r[5], alias_only: r[6], exact_id: r[7], match_strength: r[8]';
+const EU_LISTED_FIELDS = `${LISTED_FIELDS}, country_conflict: r[9]`;
 const ROW_WIDTHS = {
-  ukdesignated: 8, owned_person: 10, owned_company: 10,
+  ukdesignated: 8, eudesignated: 5, legal_entities: 5, eu_listed_person: 10, eu_listed_company: 10, consolidates: 4, owned_person: 10, owned_company: 10,
   listed_person: 9, listed_company: 9, uk_listed_person: 9, uk_listed_company: 9,
 };
 
@@ -15,7 +16,9 @@ const NODE_STATEMENTS = [
   ['persons', 'UNWIND $rows AS r CREATE (:Person {key: r[0], name: r[1], birth_year: r[2], birth_month: r[3]})'],
   ['sanctioned', 'UNWIND $rows AS r CREATE (:Sanctioned {sdn_id: r[0], name: r[1], type: r[2], programs: r[3]})'],
   ['ukdesignated', 'UNWIND $rows AS r CREATE (:UKDesignated {id: r[0], uk_id: r[1], name: r[2], type: r[3], regime: r[4], designation_source: r[5], sanctions_imposed: r[6], designated_on: r[7]})'],
+  ['eudesignated', 'UNWIND $rows AS r CREATE (:EUDesignated {id: r[0], name: r[1], type: r[2], programme: r[3], listed_on: r[4]})'],
   ['flags', 'UNWIND $rows AS r CREATE (:Flag {id: r[0], type: r[1], category: r[2], description: r[3]})'],
+  ['legal_entities', 'UNWIND $rows AS r CREATE (:LegalEntity {lei: r[0], name: r[1], country: r[2], ra: r[3], ra_entity_id: r[4]})'],
 ];
 
 const relationshipStatement = (type, from, fromProperty, to, toProperty, fields) =>
@@ -32,7 +35,11 @@ const RELATIONSHIP_STATEMENTS = [
   ['listed_company', relationshipStatement('LISTED_AS', 'Company', 'number', 'Sanctioned', 'sdn_id', LISTED_FIELDS)],
   ['uk_listed_person', relationshipStatement('UK_LISTED_AS', 'Person', 'key', 'UKDesignated', 'id', LISTED_FIELDS)],
   ['uk_listed_company', relationshipStatement('UK_LISTED_AS', 'Company', 'number', 'UKDesignated', 'id', LISTED_FIELDS)],
+  ['eu_listed_person', relationshipStatement('EU_LISTED_AS', 'Person', 'key', 'EUDesignated', 'id', EU_LISTED_FIELDS)],
+  ['eu_listed_company', relationshipStatement('EU_LISTED_AS', 'Company', 'number', 'EUDesignated', 'id', EU_LISTED_FIELDS)],
   ['has_flag', relationshipStatement('HAS_FLAG', 'Company', 'number', 'Flag', 'id', 'since: r[2], until: r[3]')],
+  ['has_lei', 'UNWIND $rows AS r MATCH (a:Company {number: r[0]}) MATCH (b:LegalEntity {lei: r[1]}) CREATE (a)-[:HAS_LEI]->(b)'],
+  ['consolidates', relationshipStatement('CONSOLIDATES', 'LegalEntity', 'lei', 'LegalEntity', 'lei', 'kind: r[2], in_psc_chain: r[3]')],
 ];
 
 let relate;
@@ -135,8 +142,8 @@ async function init() {
   await loadEngine();
   const engineMs = performance.now() - started;
   db = new relate.RelateDb();
-  const { companies, witness_total_edges: witnessTotalEdges } = await loadManifest();
-  return { engineMs, companies, witnessTotalEdges, totalMs: performance.now() - started };
+  const { companies, witness_total_edges: witnessTotalEdges, regimes_loaded: regimesLoaded } = await loadManifest();
+  return { engineMs, companies, witnessTotalEdges, regimesLoaded: regimesLoaded ?? { eu: false, un: false }, totalMs: performance.now() - started };
 }
 
 async function find({ candidates }) {

@@ -27,7 +27,7 @@ export function graphMarks(memo: Memo): Marks {
 }
 
 export function leadNotes(memo: Memo): string[] {
-  const blockers = [...(memo.ofac?.blockers ?? []), ...(memo.uk?.blockers ?? [])];
+  const blockers = [...(memo.ofac?.blockers ?? []), ...(memo.uk?.blockers ?? []), ...(memo.eu?.blockers ?? [])];
   const listings = [...memo.owners.flatMap((owner) => [...owner.listings, ...owner.ukListings]), ...memo.directListings, ...memo.directUkListings];
   const bases = new Set<Basis>([...blockers.map(basisOf), ...listings.map(listingBasis)]);
   const notes: string[] = [];

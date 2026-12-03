@@ -42,6 +42,8 @@ export type MemoSummary =
     oneAway: Memo['oneAway'];
     ofac: Memo['ofac'];
     uk: Memo['uk'];
+    eu: Memo['eu'];
+    declaredParents: Memo['declaredParents'];
     flags: Memo['flags'];
     loops: Memo['loops'];
     controls: Omit<ControlRow, 'rel_id'>[];
@@ -61,6 +63,8 @@ async function memoSummary(number: string, witnessTotalEdges: number): Promise<M
     oneAway: memo.oneAway,
     ofac: memo.ofac,
     uk: memo.uk,
+    eu: memo.eu,
+    declaredParents: memo.declaredParents,
     flags: memo.flags,
     loops: memo.loops,
     controls: memo.controls.map(({ rel_id: _, ...control }) => control),
