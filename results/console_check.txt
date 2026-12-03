@@ -1,4 +1,4 @@
-PASS permalink: Copy link puts a ?q= link on the clipboard http://127.0.0.1:5330/screen/02873779?q=TUFUQ0ggKGM6Q29tcGFueSB7bnVtYmVyOiAkbnVtYmVyfSkKUk
+PASS permalink: Copy link puts a ?q= link on the clipboard http://127.0.0.1:5199/screen/02873779?q=TUFUQ0ggKGM6Q29tcGFueSB7bnVtYmVyOiAkbnVtYmVyfSkKUk
 PASS permalink: ?q= is base64url of the query
 PASS permalink: address bar carries the same ?q=
 PASS permalink: console opens on its own from the link
@@ -24,69 +24,51 @@ PASS library: ownership_rings names a company it was checked on
 PASS library: ofac_50_all names a company it was checked on
 PASS library: uk_owned_or_controlled_all names a company it was checked on
 INFO library has 18 queries
-PASS library: effective_ownership on 01544410 returns rows 1 row in 2.1 ms. effective_ownership (queries/effective_ownership.cypher) [company]
-PASS library: threshold_25 on 01544410 returns rows 1 row in 0.6 ms. threshold_25 (queries/threshold_25.cypher) [company]
-PASS library: ownership_chains on 01544410 returns rows 1 row in 0.6 ms. ownership_chains (queries/ownership_chains.cypher) [company]
+PASS library: effective_ownership on 01544410 returns rows 1 row in 1.3 ms. effective_ownership (queries/effective_ownership.cypher) [company]
+PASS library: threshold_25 on 01544410 returns rows 1 row in 0.5 ms. threshold_25 (queries/threshold_25.cypher) [company]
+PASS library: ownership_chains on 01544410 returns rows 1 row in 0.5 ms. ownership_chains (queries/ownership_chains.cypher) [company]
 PASS library: witness on 01544410 returns rows 1 row in 0.6 ms. witness (queries/witness.cypher) [company]
-PASS library: incomplete_branches on 01544410 returns rows 1 row in 0.7 ms. incomplete_branches (queries/incomplete_branches.cypher) [company]
-PASS library: owners_on_designation_date on 01544410 returns rows 1 row in 0.8 ms. owners_on_designation_date (queries/owners_on_designation_date.cypher) [company]
-PASS library: one_designation_away on 01544410 returns rows 1 row in 0.7 ms. one_designation_away (queries/one_designation_away.cypher) [company]
-PASS library: graph_edges on 01544410 returns rows 1 row in 0.7 ms. graph_edges (web/queries/graph_edges.cypher (drawing only)) [company]
-PASS library: owners_as_of on 01544410 returns rows 1 row in 1.1 ms. owners_as_of (queries/owners_as_of.cypher) [company]
-PASS library: post_designation_transfers on 01544410 returns rows 1 row in 4.9 ms. post_designation_transfers (queries/post_designation_transfers.cypher) [loaded graph]
-PASS library: control_paths on 16268871 returns rows 1 row in 1.2 ms. control_paths (queries/control_paths.cypher) [company]
-PASS library: ofac_50 on 02873779 returns rows 1 row in 2.4 ms. ofac_50 (queries/ofac_50.cypher) [company]
-PASS library: ofac_50_all on 02873779 returns rows 2 rows in 2.6 ms. ofac_50_all (queries/ofac_50_all.cypher) [loaded graph]
-PASS library: uk_owned_or_controlled on 08311287 returns rows 1 row in 1.9 ms. uk_owned_or_controlled (queries/uk_owned_or_controlled.cypher) [company]
-PASS library: uk_owned_or_controlled_all on 08311287 returns rows 1 row in 3.2 ms. uk_owned_or_controlled_all (queries/uk_owned_or_controlled_all.cypher) [loaded graph]
-PASS library: psc_flags on 08539171 returns rows 1 row in 0.9 ms. psc_flags (queries/psc_flags.cypher) [company]
-PASS library: ownership_loops on 00238937 returns rows 1 row in 1.4 ms. ownership_loops (web/queries/ownership_loops.cypher) [company]
-PASS library: ownership_rings on 00238937 returns rows 1 row in 4.9 ms. ownership_rings (queries/ownership_rings.cypher) [loaded graph]
+PASS library: incomplete_branches on 01544410 returns rows 1 row in 0.5 ms. incomplete_branches (queries/incomplete_branches.cypher) [company]
+PASS library: owners_on_designation_date on 01544410 returns rows 1 row in 0.7 ms. owners_on_designation_date (queries/owners_on_designation_date.cypher) [company]
+PASS library: one_designation_away on 01544410 returns rows 1 row in 0.6 ms. one_designation_away (queries/one_designation_away.cypher) [company]
+PASS library: graph_edges on 01544410 returns rows 1 row in 0.5 ms. graph_edges (web/queries/graph_edges.cypher (drawing only)) [company]
+PASS library: owners_as_of on 01544410 returns rows 1 row in 1.3 ms. owners_as_of (queries/owners_as_of.cypher) [company]
+PASS library: post_designation_transfers on 01544410 returns rows 1 row in 5.0 ms. post_designation_transfers (queries/post_designation_transfers.cypher) [loaded graph]
+PASS library: control_paths on 16268871 returns rows 1 row in 1.1 ms. control_paths (queries/control_paths.cypher) [company]
+PASS library: ofac_50 on 02873779 returns rows 1 row in 2.2 ms. ofac_50 (queries/ofac_50.cypher) [company]
+PASS library: ofac_50_all on 02873779 returns rows 2 rows in 2.5 ms. ofac_50_all (queries/ofac_50_all.cypher) [loaded graph]
+PASS library: uk_owned_or_controlled on 08311287 returns rows 1 row in 2.1 ms. uk_owned_or_controlled (queries/uk_owned_or_controlled.cypher) [company]
+PASS library: uk_owned_or_controlled_all on 08311287 returns rows 1 row in 2.7 ms. uk_owned_or_controlled_all (queries/uk_owned_or_controlled_all.cypher) [loaded graph]
+PASS library: psc_flags on 08539171 returns rows 1 row in 0.7 ms. psc_flags (queries/psc_flags.cypher) [company]
+PASS library: ownership_loops on 00238937 returns rows 1 row in 1.7 ms. ownership_loops (web/queries/ownership_loops.cypher) [company]
+PASS library: ownership_rings on 00238937 returns rows 1 row in 5.1 ms. ownership_rings (queries/ownership_rings.cypher) [loaded graph]
 PASS cli copy: effective_ownership has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH p = (t:Company {number: \$
-PASS cli copy: effective_ownership runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: threshold_25 has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH p = (t:Company {number: \$
-PASS cli copy: threshold_25 runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: ownership_chains has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH p = (t:Company {number: \$
-PASS cli copy: ownership_chains runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: witness has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'total=1204014' --param 'number="01544410"' "WITH \$t
-PASS cli copy: witness runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: incomplete_branches has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH p = (t:Company {number: \$
-PASS cli copy: incomplete_branches runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: owners_on_designation_date has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH (target:Company {number: \
-PASS cli copy: owners_on_designation_date runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: one_designation_away has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH path = (t:Company {number:
-PASS cli copy: one_designation_away runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: graph_edges has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' "MATCH p = (t:Company {number: \$
-PASS cli copy: graph_edges runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: owners_as_of has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="01544410"' --param 'date="2022-03-01"' "MATC
-PASS cli copy: owners_as_of runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: post_designation_transfers has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'window=365' "MATCH (owner)-[listing:UK_LISTED_AS]->(
-PASS cli copy: post_designation_transfers runs on linkmap.rl 2 rows on the full store, 1 in the browser
 PASS cli copy: control_paths has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="16268871"' "MATCH (t:Company {number: \$numb
-PASS cli copy: control_paths runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: ofac_50 has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="02873779"' "MATCH (blocker)-[l:LISTED_AS]->(
-PASS cli copy: ofac_50 runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: ofac_50_all has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope "MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned) WHERE (coalesce
-PASS cli copy: ofac_50_all runs on linkmap.rl 59 rows on the full store, 2 in the browser
 PASS cli copy: uk_owned_or_controlled has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="08311287"' "MATCH (blocker)-[l:UK_LISTED_AS]
-PASS cli copy: uk_owned_or_controlled runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: uk_owned_or_controlled_all has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope "MATCH (blocker)-[l:UK_LISTED_AS]->(:UKDesignated) WHERE coal
-PASS cli copy: uk_owned_or_controlled_all runs on linkmap.rl 14 rows on the full store, 1 in the browser
 PASS cli copy: psc_flags has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="08539171"' "MATCH (c:Company {number: \$numb
-PASS cli copy: psc_flags runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: ownership_loops has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope --param 'number="00238937"' "MATCH (a:Company {number: \$numb
-PASS cli copy: ownership_loops runs on linkmap.rl 1 rows on the full store, 1 in the browser
 PASS cli copy: ownership_rings has the relate shape and JSON-quoted params relate --database ./linkmap.rl --read-only --mode envelope "CALL {   MATCH (a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]-
-PASS cli copy: ownership_rings runs on linkmap.rl 389 rows on the full store, 1 in the browser
 PASS write refused: CREATE The query did not run Read-only console: CREATE would change the store, so it was not run. Use MATCH, WITH, UN
 PASS write refused: SET The query did not run Read-only console: SET would change the store, so it was not run. Use MATCH, WITH, UNWIN
 PASS write refused: DETACH The query did not run Read-only console: DETACH would change the store, so it was not run. Use MATCH, WITH, UN
 PASS write refused: MERGE The query did not run Read-only console: MERGE would change the store, so it was not run. Use MATCH, WITH, UNW
 PASS write refused: the message sits in an aria-live region assertive
-PASS write check ignores a write word inside a string 1 row in 0.3 ms.
+PASS write check ignores a write word inside a string 1 row in 0.2 ms.
 PASS store unchanged after the refused writes 1
 PASS a parameter the console does not supply is named The query did not run No value for $nothing. The console supplies no parameters for this query.
-PASS keyboard: Cmd or Ctrl + Enter runs 500 rows in 1.7 ms, showing the first 200.
+PASS keyboard: Cmd or Ctrl + Enter runs 500 rows in 1.5 ms, showing the first 200.
 PASS keyboard: Ctrl + Enter runs 3 rows in 0.2 ms.
 PASS keyboard: results table takes focus and scrolls with keys scrollTop 0 to 6194
 PASS timeout: a slow query stops after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 

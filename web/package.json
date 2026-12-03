@@ -2,6 +2,15 @@
   "name": "linkmap-web",
   "private": true,
   "version": "0.1.0",
+  "description": "LinkMap site and screening app: UK company ownership chains, the OFAC 50 Percent Rule and the UK owned-or-controlled test, running in the browser on Relate.",
+  "author": "ashutosh887",
+  "license": "MIT",
+  "homepage": "https://trylinkmap.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashutosh887/linkmap.git",
+    "directory": "web"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,13 +21,13 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/public-sans": "^5.3.0",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
     "@relate/relate-wasm": "1.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
     "lucide-react": "^1.86.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

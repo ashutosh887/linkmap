@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { XIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { TOUR_STEPS, rememberTourDismissed } from './steps';
 
 interface Box {
@@ -109,37 +110,39 @@ export default function Tour({ onClose }: { onClose: () => void }) {
         <div
           aria-hidden="true"
           data-testid="tour-highlight"
-          className="pointer-events-none absolute rounded-md ring-2 ring-teal-mid motion-safe:transition-all motion-safe:duration-300"
-          style={{ ...box, boxShadow: '0 0 0 9999px rgba(10, 30, 28, 0.55)' }}
+          className="pointer-events-none absolute rounded-lg ring-2 ring-primary shadow-[0_0_0_9999px] shadow-foreground/55 motion-safe:transition-all motion-safe:duration-300"
+          style={box}
         />
       ) : (
-        <div aria-hidden="true" className="absolute inset-0 bg-[rgba(10,30,28,0.55)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-foreground/55" />
       )}
-      <div
+      <Card
         ref={card}
         role="dialog"
         aria-modal="true"
         aria-labelledby="tour-title"
         aria-describedby="tour-body"
-        className="absolute rounded-md border border-rule bg-sheet p-4"
+        className="absolute shadow-lg"
         style={cardStyle}
       >
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-sm font-medium text-teal" aria-live="polite">Step {index + 1} of {steps.length}</p>
-          <Button type="button" variant="ghost" size="icon-sm" aria-label="Close the tour" onClick={close}>
+        <CardHeader>
+          <p className="text-sm font-medium text-primary" aria-live="polite">Step {index + 1} of {steps.length}</p>
+          <CardTitle><h2 id="tour-title" className="text-xl">{step.title}</h2></CardTitle>
+          <Button type="button" variant="ghost" size="icon-sm" aria-label="Close the tour" onClick={close} className="absolute top-3 right-3">
             <XIcon />
           </Button>
-        </div>
-        <h2 id="tour-title" className="font-heading text-xl font-semibold">{step.title}</h2>
-        <p id="tour-body" className="mt-1.5 text-sm leading-relaxed text-ink-soft">{step.body}</p>
-        <div className="mt-4 flex items-center justify-between gap-2">
+        </CardHeader>
+        <CardContent>
+          <p id="tour-body" className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+        </CardContent>
+        <CardFooter className="justify-between gap-2">
           <Button type="button" variant="ghost" size="sm" onClick={close}>Skip</Button>
           <div className="flex gap-2">
             <Button type="button" variant="outline" size="sm" onClick={back} disabled={index === 0}>Back</Button>
             <Button ref={next} type="button" size="sm" data-testid="tour-next" onClick={forward}>{last ? 'Done' : 'Next'}</Button>
           </div>
-        </div>
-      </div>
+        </CardFooter>
+      </Card>
     </div>
   );
 }

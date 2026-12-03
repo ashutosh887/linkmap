@@ -17,12 +17,12 @@ export function MemoView({ memo }: { memo: Memo }) {
   const [selectedId, setSelectedId] = useState<string | null>(first?.ownerId ?? null);
   const rulings = rulingsOf(memo);
   return (
-    <div data-testid="memo" className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
+    <div data-testid="memo" className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
       <div>
         <SummaryPanel memo={memo} rulings={rulings} />
         <SectionList />
       </div>
-      <div className="min-w-0 space-y-10 pb-16">
+      <div className="min-w-0 space-y-12 pb-16">
         <SectionSelect />
         <RulingSection memo={memo} rulings={rulings} />
         <OwnersSection memo={memo} selectedId={selectedId} onSelect={setSelectedId} />

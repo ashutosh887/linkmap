@@ -15,6 +15,8 @@ Production build: `npm run build` (writes `dist/`, including one prerendered `in
 ## Routes
 
 - `/` what LinkMap is, the problem with measured numbers, the six example companies, try it three ways, where the database is.
+- `/portfolio` screens a pasted or dropped list of up to 500 company numbers in the browser.
+- `/what-if` ranks owners by how many companies one more designation would newly block.
 - `/screen` and `/screen/:number` the screening app. `/screen?company=N` and `/screen?q=text` also work.
 - `/how-it-works` the store, how it uses Relate (CLI, WASM, MCP, Bolt, indexes, extension), the schema with counts, data sources, questions.
 - `/results` every number with its script and output file, and the limits.
@@ -25,7 +27,7 @@ Production build: `npm run build` (writes `dist/`, including one prerendered `in
 - `src/engine/` the worker, shard closure, memo statements, verdict wording, name search and markdown memo.
 - `src/screen/` the memo dossier: summary, rulings, ownership graph (pan and zoom), owners, designation date, flags, control paths, Cypher.
 - `build/prerender.ts` the per-route HTML, JSON-LD, sitemap, robots and llms.txt.
-- `DESIGN.md` colour, type and layout tokens.
+- `DESIGN.md` colour, type and shape tokens.
 
 ## Check
 

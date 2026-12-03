@@ -6,8 +6,10 @@ import { buildMarkdown, loadStoreInfo } from '@/engine/markdown';
 import type { Memo } from '@/engine/types';
 import { incompleteCount } from '@/engine/incomplete';
 import { formatCount } from '@/lib/format';
-import { cn } from '@/lib/utils';
-import type { Ruling, Rulings } from './rulingModel';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Stamp } from '@/components/Stamp';
+import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
 const REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/';
 
@@ -34,30 +36,31 @@ function DownloadButton({ number }: { number: string }) {
         <DownloadIcon />
         Download screening memo
       </Button>
-      <p className="mt-2 hidden text-sm leading-relaxed text-ink-soft lg:block">
+      <p className="mt-2 hidden text-xs leading-relaxed text-muted-foreground lg:block">
         Markdown with every statement and parameter, the store sha256, the snapshot date and the one command that reruns it.
       </p>
-      <p role="status" className="mt-1 text-sm text-teal">{status}</p>
+      <p role="status" className="mt-1 text-sm text-primary">{status}</p>
     </div>
   );
 }
 
-const WORD = { blocked: 'text-stamp', possible: 'text-review', ok: 'text-clear' } as const;
-
 function Figure({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2 last:border-b-0">
-      <dt className="text-sm text-ink-soft">{label}</dt>
-      <dd className="num font-heading text-lg font-medium">{value}</dd>
+    <div className="flex items-baseline justify-between gap-3 py-1.5">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="num font-heading text-lg font-semibold">{value}</dd>
     </div>
   );
 }
 
 function RulingRow({ label, ruling }: { label: string; ruling: Ruling }) {
   return (
-    <div className="border-b border-rule py-3 last:border-b-0">
-      <dt className="text-sm text-ink-soft">{label}</dt>
-      <dd data-tone={ruling.description.status} className={cn('mt-0.5 font-heading text-lg leading-snug font-medium', WORD[ruling.description.status])}>{ruling.word}</dd>
+    <div className="flex flex-col items-start gap-1.5 py-2">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd data-tone={ruling.description.status}>
+        <Stamp tone={toneOf(ruling.description.status)} size="lg">{ruling.short}</Stamp>
+        {ruling.caveat ? <span className="mt-1 block text-xs text-caution">{ruling.word}</span> : null}
+      </dd>
     </div>
   );
 }
@@ -71,42 +74,53 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
   const companyStatus = memo.company?.status ? `${memo.company.status}. ` : '';
   const gaps = incompleteCount(memo.incomplete);
   return (
-    <aside aria-label="Memo summary" className="border-t-2 border-ink pt-4">
-      <h2 data-testid="company-name" className="company font-heading text-3xl leading-[1.1] font-medium [overflow-wrap:anywhere]">
-        {title}
-        <span data-testid="company-number" className="number num mt-2 block font-mono text-sm font-normal text-ink-soft">{memo.number}</span>
-      </h2>
-      {named ? null : (
-        <p className="unnamed mt-2 text-sm text-ink-soft">
-          Name not in the 1 Dec snapshot; <a href={`${REGISTER}${encodeURIComponent(memo.number)}`} className="link">see Companies House</a>.
-        </p>
-      )}
-      <p className="status-line mt-3 text-sm text-ink-soft">
-        Screening memo. {companyStatus}{confirmed} owner{confirmed === 1 ? '' : 's'} confirmed at 25% or more, {possible} possible. Computed in {memo.totalMs.toFixed(0)} ms, depth cap {DEPTH} hops.
-      </p>
-      {rulings.finding.length ? (
-        <div data-testid="designation-finding" className="mt-4 space-y-1 border-l-2 border-review pl-3 text-sm text-ink">
-          {rulings.finding.map((line) => <p key={line}>{line}</p>)}
-        </div>
-      ) : null}
-      <dl className="mt-4 border-t border-rule">
-        <RulingRow label="United States, OFAC 50 Percent Rule" ruling={rulings.ofac} />
-        <RulingRow label="United Kingdom, OFSI owned or controlled" ruling={rulings.uk} />
-      </dl>
-      {gaps ? (
-        <p data-testid="incomplete-summary" className="border-t border-rule pt-3 text-sm font-medium text-review">
-          INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling section.
-        </p>
-      ) : null}
-      <dl className="mt-3 border-t border-rule">
-        <Figure label="Owners at 25% or more" value={confirmed} />
-        <Figure label="Possible owners" value={possible} />
-        <Figure label="Owners on a list" value={listedOwners} />
-        <Figure label="Links in this store" value={formatCount(memo.owners[0]?.witnessN ?? 0)} />
-      </dl>
-      <div className="mt-4 border-t border-rule pt-4">
+    <aside aria-label="Memo summary">
+    <Card className="gap-5 shadow-none">
+      <CardHeader>
+        <CardTitle>
+          <h2 data-testid="company-name" className="company text-2xl leading-tight font-semibold [overflow-wrap:anywhere]">
+            {title}
+            <span data-testid="company-number" className="number num mt-2 block font-mono text-sm font-normal text-muted-foreground">{memo.number}</span>
+          </h2>
+        </CardTitle>
+        {named ? null : (
+          <CardDescription className="unnamed">
+            Name not in the 1 Dec snapshot; <a href={`${REGISTER}${encodeURIComponent(memo.number)}`} className="link">see Companies House</a>.
+          </CardDescription>
+        )}
+        <CardDescription className="status-line mt-1 leading-relaxed">
+          Screening memo. {companyStatus}{confirmed} owner{confirmed === 1 ? '' : 's'} confirmed at 25% or more, {possible} possible. Computed in {memo.totalMs.toFixed(0)} ms, depth cap {DEPTH} hops.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <dl className="divide-y divide-border rounded-lg bg-muted/60 px-3">
+          <RulingRow label="United States, OFAC 50 Percent Rule" ruling={rulings.ofac} />
+          <RulingRow label="United Kingdom, OFSI owned or controlled" ruling={rulings.uk} />
+        </dl>
+        {rulings.finding.length ? (
+          <div data-testid="designation-finding" className="mt-3 space-y-1 rounded-lg bg-caution-soft px-3 py-2 text-sm text-foreground">
+            {rulings.finding.map((line) => <p key={line}>{line}</p>)}
+          </div>
+        ) : null}
+        {gaps ? (
+          <p data-testid="incomplete-summary" className="mt-3 text-sm font-medium text-caution">
+            INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling section.
+          </p>
+        ) : null}
+      </CardContent>
+      <CardContent>
+        <Separator />
+        <dl className="mt-2">
+          <Figure label="Owners at 25% or more" value={confirmed} />
+          <Figure label="Possible owners" value={possible} />
+          <Figure label="Owners on a list" value={listedOwners} />
+          <Figure label="Links in this store" value={formatCount(memo.owners[0]?.witnessN ?? 0)} />
+        </dl>
+      </CardContent>
+      <CardContent>
         <DownloadButton number={memo.number} />
-      </div>
+      </CardContent>
+    </Card>
     </aside>
   );
 }

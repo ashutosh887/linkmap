@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Wordmark } from '@/components/Wordmark';
+import { Separator } from '@/components/ui/separator';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { dataSources, site } from '@/content';
 
 const linkClass = 'link inline-flex min-h-11 items-center text-sm';
@@ -16,44 +18,51 @@ const explore = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-12 border-t border-rule bg-paper">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.4fr_1fr]">
+    <footer className="mt-16 border-t border-border bg-card">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
         <div className="space-y-4">
-          <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-teal-deep">
+          <Link to="/" aria-label="LinkMap, back to the start page" className="inline-flex min-h-11 items-center text-foreground">
             <Wordmark />
           </Link>
-          <p className="prose-measure text-sm text-ink-soft">{site.tagline}</p>
-          <p className="text-sm font-medium">{site.disclaimer}</p>
-        </div>
-        <div>
-          <h2 className="eyebrow">Data sources and licences</h2>
-          <ul className="mt-4 divide-y divide-rule border-y border-rule text-sm">
-            {dataSources.map((source) => (
-              <li key={source.id} className="flex flex-wrap items-center justify-between gap-x-4">
-                <a href={source.url} className={linkClass}>{source.name}</a>
-                <a href={source.licenceUrl} className="link inline-flex min-h-11 items-center text-sm text-ink-soft">{source.licence}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="eyebrow">Explore</h2>
-          <ul className="mt-4 border-t border-rule">
+          <p className="prose-measure text-sm text-muted-foreground">{site.tagline}</p>
+          <p className="prose-measure text-sm font-medium">{site.disclaimer}</p>
+          <h2 className="pt-2 text-sm font-semibold">Explore</h2>
+          <ul className="-mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {explore.map((item) => (
-              <li key={item.to} className="border-b border-rule"><Link to={item.to} className={linkClass}>{item.label}</Link></li>
+              <li key={item.to}><Link to={item.to} className={linkClass}>{item.label}</Link></li>
             ))}
-            <li className="border-b border-rule"><a href={site.repoUrl} className={linkClass}>Source on GitHub</a></li>
+            <li><a href={site.repoUrl} className={linkClass}>Source on GitHub</a></li>
           </ul>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold">Data sources and licences</h2>
+          <div className="mt-3 overflow-hidden rounded-lg border border-border bg-background">
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead scope="col" className="px-3 text-muted-foreground">Source</TableHead>
+                  <TableHead scope="col" className="px-3 text-muted-foreground">Licence</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {dataSources.map((source) => (
+                  <TableRow key={source.id}>
+                    <TableCell className="px-3 py-0 whitespace-normal"><a href={source.url} className={linkClass}>{source.name}</a></TableCell>
+                    <TableCell className="px-3 py-0 whitespace-normal"><a href={source.licenceUrl} className="link inline-flex min-h-11 items-center text-sm">{source.licence}</a></TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </div>
       </div>
-      <div className="border-t border-rule">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-sm text-ink-soft sm:flex-row sm:justify-between sm:px-6">
-          <p className="flex flex-wrap items-center gap-x-2">
-            {site.relateNote}
-            <a href="https://relatedb.ai" className={linkClass}>relatedb.ai</a>
-          </p>
-          <p className="flex items-center">{site.hackathon}. {site.licence} licence.</p>
-        </div>
+      <Separator />
+      <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
+        <p className="flex flex-wrap items-center gap-x-2">
+          {site.relateNote}
+          <a href="https://relatedb.ai" className={linkClass}>relatedb.ai</a>
+        </p>
+        <p className="flex items-center">{site.hackathon}. {site.licence} licence.</p>
       </div>
     </footer>
   );

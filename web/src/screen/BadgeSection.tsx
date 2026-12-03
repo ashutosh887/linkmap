@@ -61,13 +61,13 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
         GitHub strips inline data images from README files: download the SVG and commit it there. The HTML snippet works wherever inline images are allowed.
       </>}
     >
-      <p><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
+      <p className="inline-block rounded-lg bg-muted px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('HTML snippet', snippets.html)}><CopyIcon />Copy HTML</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('Markdown snippet', snippets.markdown)}><CopyIcon />Copy Markdown</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={download}><DownloadIcon />Download SVG</Button>
       </div>
-      <p role="status" className="mt-2 text-sm text-teal">{status}</p>
+      <p role="status" className="mt-2 min-h-5 text-sm text-primary">{status}</p>
     </MemoSection>
   );
 }

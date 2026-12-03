@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
+import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 export type StampTone = 'blocked' | 'possible' | 'clear' | 'neutral';
 
 const TONES: Record<StampTone, string> = {
-  blocked: 'text-stamp border-stamp bg-stamp-tint',
-  possible: 'text-review border-review bg-review-tint',
-  clear: 'text-clear border-clear bg-clear-tint',
-  neutral: 'text-ink-soft border-ink-soft bg-muted',
+  blocked: 'border-danger/30 bg-danger-soft text-danger',
+  possible: 'border-caution/30 bg-caution-soft text-caution',
+  clear: 'border-success/30 bg-success-soft text-success',
+  neutral: 'border-border bg-muted text-muted-foreground',
 };
 
 interface StampProps {
@@ -20,17 +21,18 @@ interface StampProps {
 
 export function Stamp({ tone, children, size = 'md', animate = false, className }: StampProps) {
   return (
-    <span
+    <Badge
       data-tone={tone}
+      variant="outline"
       className={cn(
-        'inline-flex items-center rounded-md border font-sans font-semibold leading-none',
-        size === 'lg' ? 'px-3 py-2 text-lg' : 'px-2 py-1 text-sm',
+        'font-semibold',
+        size === 'lg' ? 'h-9 rounded-lg px-3 text-base' : 'h-7 px-2.5 text-sm',
         animate && 'motion-safe:animate-[ink-down_240ms_ease-out_both]',
         TONES[tone],
         className,
       )}
     >
       {children}
-    </span>
+    </Badge>
   );
 }

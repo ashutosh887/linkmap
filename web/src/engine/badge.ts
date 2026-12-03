@@ -5,7 +5,7 @@ export interface BadgeSegment {
   tone: BadgeTone | 'label';
 }
 
-const FILL: Record<BadgeSegment['tone'], string> = { label: '#0b2d30', blocked: '#a3261c', possible: '#865000', clear: '#2a6844' };
+const FILL: Record<BadgeSegment['tone'], string> = { label: '#15143a', blocked: '#c42b1c', possible: '#8a4b00', clear: '#17683f' };
 const CHAR_WIDTH = 6.6;
 const PAD = 16;
 const HEIGHT = 24;

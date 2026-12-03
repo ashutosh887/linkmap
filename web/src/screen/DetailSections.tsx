@@ -1,6 +1,10 @@
 import type { Memo } from '@/engine/types';
 import { designationView, flagLine, flagValues } from '@/engine/verdicts';
 import { band, keepDate } from '@/lib/format';
+import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { StakeBar } from '@/components/StakeBar';
 import { cn } from '@/lib/utils';
 import { MemoSection } from './MemoSection';
 
@@ -15,11 +19,10 @@ export function DesignationSection({ memo }: { memo: Memo }) {
         For each UK-designated party in the ownership chain: who held a stake on the date the UK listed it. A stake that ended after that date is marked divestment to review. That is a lead about timing, not a finding of evasion.
       </>}
     >
-      <ul data-testid="designated" className="designated space-y-6">
+      <ul data-testid="designated" className="designated space-y-8">
         {parties.map((party) => (
           <li
             key={`${party.party}-${party.designatedOn}`}
-            className="border-t border-rule pt-4"
             data-values={JSON.stringify({
               party: party.party,
               designated_on: party.designatedOn,
@@ -27,26 +30,42 @@ export function DesignationSection({ memo }: { memo: Memo }) {
               owners: party.owners.map((owner) => ({ name: owner.name, lo: owner.lo, hi: owner.hi, notified_on: owner.notifiedOn, ceased_on: owner.ceasedOn })),
             })}
           >
-            <h4 className="font-heading text-xl font-medium">
+            <h4 className="font-heading text-xl font-semibold">
               {party.party}
-              <span className="block font-sans text-sm font-normal text-ink-soft">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>
+              <span className="block font-sans text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>
             </h4>
             {party.owners.length ? (
-              <ul className="holders mt-3 divide-y divide-rule text-sm">
-                {party.owners.map((owner) => (
-                  <li key={`${owner.name}-${owner.notifiedOn}`} className={cn('grid gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[1fr_auto_auto]', owner.ceasedOn && 'ended')}>
-                    <span className="font-medium">{owner.name}</span>
-                    <span className="num">{owner.lo == null || owner.hi == null ? 'share not stated' : band(owner.lo, owner.hi)}</span>
-                    <span className="text-ink-soft">
-                      notified {keepDate(owner.notifiedOn ?? 'date not stated')}{owner.ceasedOn ? `, ceased ${keepDate(owner.ceasedOn)}` : ', still held'}
-                    </span>
-                    {owner.ceasedOn ? (
-                      <span className="tag-review font-medium text-review sm:col-span-3">divestment to review</span>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="mt-2 text-sm text-ink-soft">No owner on record on that date.</p>}
+              <Card className="holders mt-3 gap-0 overflow-hidden py-0 shadow-none">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="hover:bg-transparent">
+                      <TableHead className="pl-4 text-muted-foreground">Holder</TableHead>
+                      <TableHead className="text-muted-foreground">Stake</TableHead>
+                      <TableHead className="text-muted-foreground">Held</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {party.owners.map((owner) => (
+                      <TableRow key={`${owner.name}-${owner.notifiedOn}`} className={cn(owner.ceasedOn && 'ended')}>
+                        <TableCell className="pl-4 font-medium whitespace-normal">{owner.name}</TableCell>
+                        <TableCell className="min-w-36">
+                          {owner.lo == null || owner.hi == null ? <span className="num">share not stated</span> : (
+                            <>
+                              <span className="num block">{band(owner.lo, owner.hi)}</span>
+                              <StakeBar low={owner.lo} high={owner.hi} size="sm" className="mt-1.5 max-w-48" />
+                            </>
+                          )}
+                        </TableCell>
+                        <TableCell className="whitespace-normal text-muted-foreground">
+                          notified {keepDate(owner.notifiedOn ?? 'date not stated')}{owner.ceasedOn ? `, ceased ${keepDate(owner.ceasedOn)}` : ', still held'}
+                          {owner.ceasedOn ? <Badge variant="outline" className="tag-review mt-1 flex border-caution/30 bg-caution-soft text-caution">divestment to review</Badge> : null}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </Card>
+            ) : <p className="mt-2 text-sm text-muted-foreground">No owner on record on that date.</p>}
           </li>
         ))}
       </ul>
@@ -58,9 +77,9 @@ export function FlagsSection({ memo }: { memo: Memo }) {
   return (
     <MemoSection id="flags" title="Register flags" lede="Current PSC statements, super-secure records and exemptions on the register for this company.">
       {memo.flags.length ? (
-        <ul data-testid="flags" className="flags divide-y divide-rule border-y border-rule">
+        <ul data-testid="flags" className="flags divide-y divide-border overflow-hidden rounded-xl ring-1 ring-foreground/10">
           {memo.flags.map((flag) => (
-            <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="py-3 text-sm">
+            <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="bg-card px-4 py-3 text-sm">
               {flagLine(flag)}
             </li>
           ))}
@@ -74,14 +93,14 @@ export function ControlsSection({ memo }: { memo: Memo }) {
   return (
     <MemoSection id="control" title="Control without ownership">
       {memo.controls.length ? (
-        <ul data-testid="controls" className="controls divide-y divide-rule border-y border-rule text-sm">
+        <ul data-testid="controls" className="controls divide-y divide-border overflow-hidden rounded-xl text-sm ring-1 ring-foreground/10">
           {memo.controls.map((control) => {
             const flags: string[] = [];
             if (control.appoints) flags.push('appoints directors');
             if (control.influence) flags.push('significant influence');
             if (control.voting_lo != null && control.voting_hi != null) flags.push(`voting ${band(control.voting_lo, control.voting_hi)}`);
             return (
-              <li key={control.rel_id} className="py-3">
+              <li key={control.rel_id} className="bg-card px-4 py-3">
                 {control.controller_name ?? control.controller_id}: {flags.join(', ') || 'control'}
               </li>
             );

@@ -7,7 +7,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { SourceLine, repoFile } from '@/components/SourceLine';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ROUTES } from '@/lib/routes';
 import data from '@/data/what_if.json';
 
@@ -88,29 +89,33 @@ export default function WhatIf() {
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
         <section aria-labelledby="ranking-title">
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <div>
-              <h2 id="ranking-title" className="font-heading text-2xl font-semibold">The top {data.rows.length} parties</h2>
-              <p className="mt-1 max-w-prose text-sm text-ink-soft">Companies link to their screening memo.</p>
-              <p className="text-sm"><a href={repoFile('results/designation_impact.tsv')} className="inline-flex min-h-11 items-center font-mono text-teal underline underline-offset-2">Full ranking: results/designation_impact.tsv</a></p>
-            </div>
+         <Card>
+          <CardHeader>
+            <CardTitle><h2 id="ranking-title" className="text-xl">The top {data.rows.length} parties</h2></CardTitle>
+            <CardDescription>
+              Companies link to their screening memo.{' '}
+              <a href={repoFile('results/designation_impact.tsv')} className="inline-flex min-h-8 items-center font-mono text-primary underline underline-offset-2">Full ranking: results/designation_impact.tsv</a>
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
                 <label htmlFor="what-if-search" className="sr-only">Filter parties</label>
-                <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-soft" />
-                <Input id="what-if-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter by name or number" className="h-11 w-64 pl-9" />
+                <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input id="what-if-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter by name or number" className="w-64 pl-9" />
               </div>
-              {query ? <Button type="button" variant="ghost" className="h-11" onClick={() => setQuery('')}>Clear</Button> : null}
-              <p role="status" data-testid="what-if-count" className="num text-sm text-ink-soft">{rows.length} of {data.rows.length}</p>
+              {query ? <Button type="button" variant="ghost" onClick={() => setQuery('')}>Clear</Button> : null}
+              <p role="status" data-testid="what-if-count" className="num text-sm text-muted-foreground">{rows.length} of {data.rows.length}</p>
             </div>
           </div>
-          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-ink-soft">
-            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 bg-teal" />Confirmed: lower bound at 50% or more</span>
-            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 bg-teal/25" />Possible: upper bound only</span>
+            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 rounded-full bg-primary" />Confirmed: lower bound at 50% or more</span>
+            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 rounded-full bg-primary/25" />Possible: upper bound only</span>
           </p>
-          <div role="region" aria-label="Ranked parties table, scrolls sideways on small screens" tabIndex={0} className="mt-2 overflow-x-auto border-y border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
-            <table className="w-full min-w-[46rem] caption-bottom text-sm">
-              <TableHeader>
+          <div role="region" aria-label="Ranked parties table, scrolls sideways on small screens" tabIndex={0} className="rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&_[data-slot=table-container]]:max-h-[36rem] [&_[data-slot=table-container]]:overflow-y-auto">
+            <Table className="min-w-[46rem]">
+              <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0">
                 <TableRow className="hover:bg-transparent">
                   {COLUMNS.map((column) => {
                     const active = sort.key === column.key;
@@ -119,7 +124,7 @@ export default function WhatIf() {
                         <button
                           type="button"
                           onClick={() => toggleSort(column)}
-                          className={`flex min-h-11 w-full items-center gap-1.5 px-2 font-medium text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal ${column.numeric ? 'justify-end text-right' : 'justify-start text-left'}`}
+                          className={`flex min-h-11 w-full items-center gap-1.5 px-2 font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${column.numeric ? 'justify-end text-right' : 'justify-start text-left'}`}
                         >
                           {column.label}
                           <SortIcon active={active} direction={sort.direction} />
@@ -132,20 +137,20 @@ export default function WhatIf() {
               <TableBody>
                 {rows.map((row) => (
                   <TableRow key={row.rank} data-testid="what-if-row">
-                    <TableCell className="num w-14 text-right text-ink-soft">{row.rank}</TableCell>
+                    <TableCell className="num w-14 text-right text-muted-foreground">{row.rank}</TableCell>
                     <TableCell className="min-w-56 whitespace-normal">
-                      {row.memo ? <Link to={`/screen/${row.memo}`} className="py-1.5 font-medium text-teal underline underline-offset-2">{row.party}</Link> : <span className="font-medium">{row.party}</span>}
-                      {row.memo ? <span className="num ml-2 font-mono text-xs text-ink-soft">{row.memo}</span> : null}
+                      {row.memo ? <Link to={`/screen/${row.memo}`} className="py-1.5 font-medium text-primary underline underline-offset-2">{row.party}</Link> : <span className="font-medium">{row.party}</span>}
+                      {row.memo ? <span className="num ml-2 font-mono text-xs text-muted-foreground">{row.memo}</span> : null}
                     </TableCell>
-                    <TableCell className="w-14 text-center text-ink-soft">
+                    <TableCell className="w-14 text-center text-muted-foreground">
                       {row.kind === 'Person' ? <User aria-hidden className="mx-auto size-4" /> : <Building2 aria-hidden className="mx-auto size-4" />}
                       <span className="sr-only">{row.kind}</span>
                     </TableCell>
                     <TableCell className="w-72">
                       <div className="flex items-center justify-end gap-3">
-                        <div aria-hidden className="relative h-2 min-w-24 flex-1 bg-teal/10">
-                          <div className="absolute inset-y-0 left-0 bg-teal/25" style={{ width: `${(row.possible / maxPossible) * 100}%` }} />
-                          <div className="absolute inset-y-0 left-0 bg-teal" style={{ width: `${(row.confirmed / maxPossible) * 100}%` }} />
+                        <div aria-hidden className="relative h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted">
+                          <div className="absolute inset-y-0 left-0 bg-primary/25" style={{ width: `${(row.possible / maxPossible) * 100}%` }} />
+                          <div className="absolute inset-y-0 left-0 bg-primary" style={{ width: `${(row.confirmed / maxPossible) * 100}%` }} />
                         </div>
                         <span className="num w-12 text-right font-semibold">{format(row.confirmed)}</span>
                       </div>
@@ -154,30 +159,32 @@ export default function WhatIf() {
                     <TableCell className="num text-right">{format(row.reached)}</TableCell>
                   </TableRow>
                 ))}
-                {rows.length === 0 ? <TableRow><TableCell colSpan={6} className="py-6 text-center text-ink-soft">No party in the top {data.rows.length} matches.</TableCell></TableRow> : null}
+                {rows.length === 0 ? <TableRow><TableCell colSpan={6} className="py-6 text-center text-muted-foreground">No party in the top {data.rows.length} matches.</TableCell></TableRow> : null}
               </TableBody>
-            </table>
+            </Table>
           </div>
+          </CardContent>
+         </Card>
         </section>
 
         <section aria-labelledby="verified-title">
-          <h2 id="verified-title" className="font-heading text-2xl font-semibold">What was checked</h2>
-          <ul className="mt-3 grid divide-y divide-rule border-y border-ink md:grid-cols-3 md:divide-x md:divide-y-0">
-            <li data-testid="what-if-number" className="space-y-2 py-5 md:pr-6">
-              <p className="num font-heading text-3xl leading-none font-semibold">{transaction.agreed} of {transaction.of}</p>
+          <h2 id="verified-title" className="text-2xl font-semibold">What was checked</h2>
+          <ul className="mt-3 grid divide-y divide-border rounded-xl border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+            <li data-testid="what-if-number" className="space-y-2 p-5">
+              <p className="num text-3xl leading-none font-semibold">{transaction.agreed} of {transaction.of}</p>
               <p className="text-sm font-medium">Top parties where the transaction matches the ranking, each with a clean rollback</p>
               <SourceLine script="scripts/what_if_check.py" file="results/what_if_check.txt" />
             </li>
-            <li data-testid="what-if-number" className="space-y-2 py-5 md:px-6">
-              <p className="num font-heading text-3xl leading-none font-semibold">{handCheck.standing} of {handCheck.of}</p>
+            <li data-testid="what-if-number" className="space-y-2 p-5">
+              <p className="num text-3xl leading-none font-semibold">{handCheck.standing} of {handCheck.of}</p>
               <p className="text-sm font-medium">Reached companies still showing the designated party at its snapshot band, on every link, on the live Companies House PSC page</p>
-              <p className="text-sm text-ink-soft">3 reached companies for each of 3 top parties, seed {handCheck.seed}. {handCheck.throughIntermediate} of the {handCheck.of} go through an intermediate company. The re-run on {handCheck.date} used {handCheck.freshRequests} fresh requests (cached pages). Filing pages were not fetched.</p>
+              <p className="text-sm text-muted-foreground">3 reached companies for each of 3 top parties, seed {handCheck.seed}. {handCheck.throughIntermediate} of the {handCheck.of} go through an intermediate company. The re-run on {handCheck.date} used {handCheck.freshRequests} fresh requests (cached pages). Filing pages were not fetched.</p>
               <SourceLine script="scripts/what_if_handcheck.py" file="results/what_if_handcheck.txt" />
             </li>
-            <li data-testid="what-if-number" className="space-y-2 py-5 md:pl-6">
-              <p className="num font-heading text-3xl leading-none font-semibold">{format(stats.partiesTenOrMore)}</p>
+            <li data-testid="what-if-number" className="space-y-2 p-5">
+              <p className="num text-3xl leading-none font-semibold">{format(stats.partiesTenOrMore)}</p>
               <p className="text-sm font-medium">Parties whose designation alone would put 10 or more companies at a confirmed 50% or more</p>
-              <p className="text-sm text-ink-soft">{format(stats.partiesTwoOrMore)} parties reach 2 or more, out of {format(stats.partiesWithStake)} that own a company with a share band.</p>
+              <p className="text-sm text-muted-foreground">{format(stats.partiesTwoOrMore)} parties reach 2 or more, out of {format(stats.partiesWithStake)} that own a company with a share band.</p>
               <SourceLine script="scripts/designation_impact.py" file="results/designation_impact.txt" />
             </li>
           </ul>
@@ -185,22 +192,22 @@ export default function WhatIf() {
 
         <section aria-labelledby="method-title" className="grid gap-8 lg:grid-cols-2">
           <div>
-            <h2 id="method-title" className="font-heading text-2xl font-semibold">Method: a rolled-back transaction</h2>
-            <ol className="mt-3 divide-y divide-rule border-y border-rule">
+            <h2 id="method-title" className="text-2xl font-semibold">Method: a rolled-back transaction</h2>
+            <ol className="mt-3 divide-y divide-border rounded-xl border bg-card px-4">
               {STEPS.map((step, index) => (
-                <li key={step} className="grid grid-cols-[2.5rem_1fr] py-3">
-                  <span className="num font-mono text-sm text-ink-soft">{String(index + 1).padStart(2, '0')}</span>
+                <li key={step} className="grid grid-cols-[2rem_1fr] py-3">
+                  <span className="num font-mono text-sm text-muted-foreground">{index + 1}</span>
                   <span>{step}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-3 text-sm text-ink-soft">
-              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other blockers. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="inline-flex min-h-11 items-center font-mono text-teal underline underline-offset-2">scripts/what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="inline-flex min-h-11 items-center font-mono text-teal underline underline-offset-2">scripts/designation_impact.py</a>.
+            <p className="mt-3 text-sm text-muted-foreground">
+              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other blockers. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="inline-flex min-h-11 items-center font-mono text-primary underline underline-offset-2">scripts/what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="inline-flex min-h-11 items-center font-mono text-primary underline underline-offset-2">scripts/designation_impact.py</a>.
             </p>
           </div>
           <div id="reproduce" aria-labelledby="reproduce-title">
-            <h2 id="reproduce-title" className="font-heading text-2xl font-semibold">Reproduce it</h2>
-            <p className="mt-1 text-sm text-ink-soft">From a clone with <code className="font-mono text-[0.9em]">linkmap.rl</code> at the root.</p>
+            <h2 id="reproduce-title" className="text-2xl font-semibold">Reproduce it</h2>
+            <p className="mt-1 text-sm text-muted-foreground">From a clone with <code className="font-mono text-[0.9em]">linkmap.rl</code> at the root.</p>
             <div className="mt-3"><CodeBlock code={REPRODUCE} label="reproduce commands" /></div>
           </div>
         </section>

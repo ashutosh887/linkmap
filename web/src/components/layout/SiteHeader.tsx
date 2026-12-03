@@ -12,8 +12,9 @@ const MobileMenu = lazy(() => import('./MobileMenu'));
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium text-ink-soft transition-colors hover:text-ink',
-    isActive && 'text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-px after:bg-teal',
+    buttonVariants({ variant: 'ghost' }),
+    'min-w-11 px-3.5 text-muted-foreground',
+    isActive && 'bg-accent font-semibold text-accent-foreground hover:bg-accent',
   );
 
 function MenuButton({ onClick }: { onClick: () => void }) {
@@ -27,9 +28,9 @@ function MenuButton({ onClick }: { onClick: () => void }) {
 export function SiteHeader() {
   const [requested, setRequested] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link to="/" className="-mx-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1 text-teal-deep" aria-label="LinkMap home">
+        <Link to="/" className="-mx-1 inline-flex min-h-11 min-w-11 items-center rounded-md px-1 text-foreground" aria-label="LinkMap home">
           <Wordmark />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -38,10 +39,7 @@ export function SiteHeader() {
               {item.label}
             </NavLink>
           ))}
-          <a
-            href={site.repoUrl}
-            className={cn(buttonVariants({ variant: 'outline', size: 'default' }), 'ml-4 min-w-11 gap-2 bg-sheet px-4')}
-          >
+          <a href={site.repoUrl} className={cn(buttonVariants({ variant: 'outline' }), 'ml-3 min-w-11 gap-2 px-4')}>
             <GithubMark className="size-4" />
             GitHub
           </a>

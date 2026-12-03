@@ -129,7 +129,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
 
   return (
     <TooltipProvider>
-    <div className="relative overflow-hidden border border-rule bg-sheet" data-testid="graph">
+    <div className="relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10" data-testid="graph">
       <div
         ref={frame}
         role="group"
@@ -141,15 +141,15 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         style={{ height }}
-        className={cn('survey-grid w-full select-none touch-pan-y', dragging ? 'cursor-grabbing' : 'cursor-grab')}
+        className={cn('w-full select-none touch-pan-y', dragging ? 'cursor-grabbing' : 'cursor-grab')}
       >
         <svg width="100%" height="100%" className="block">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" className="fill-ink-soft/60" />
+              <path d="M0,0 L10,5 L0,10 z" className="fill-muted-foreground/60" />
             </marker>
             <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" className="fill-teal" />
+              <path d="M0,0 L10,5 L0,10 z" className="fill-primary" />
             </marker>
           </defs>
           <g transform={`translate(${view.x},${view.y}) scale(${view.k})`}>
@@ -166,12 +166,12 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                     data-rel-id={String(edge.rel_id)}
                     markerEnd={isHot ? 'url(#arrow-hot)' : 'url(#arrow)'}
                     fill="none"
-                    className={cn('edge', isHot ? 'hot stroke-teal' : 'stroke-ink-soft/55', faded && 'opacity-30')}
+                    className={cn('edge', isHot ? 'hot stroke-primary' : 'stroke-muted-foreground/55', faded && 'opacity-30')}
                     strokeWidth={isHot ? 3 : 1.5}
                   />
                   <g className={cn(faded && 'opacity-40')} transform={`translate(${labelX},${labelY})`}>
-                    <rect x={-(text.length * 4 + 8)} y={-11} width={text.length * 8 + 16} height={22} rx={3} className={cn('stroke-1', isHot ? 'fill-teal stroke-teal' : 'fill-sheet stroke-rule')} />
-                    <text textAnchor="middle" dy="0.34em" className={cn('num text-[13px] font-semibold', isHot ? 'fill-white' : 'fill-ink')}>
+                    <rect x={-(text.length * 4 + 8)} y={-11} width={text.length * 8 + 16} height={22} rx={3} className={cn('stroke-1', isHot ? 'fill-primary stroke-primary' : 'fill-card stroke-border')} />
+                    <text textAnchor="middle" dy="0.34em" className={cn('num text-[13px] font-semibold', isHot ? 'fill-white' : 'fill-foreground')}>
                       {text}
                     </text>
                   </g>
@@ -200,7 +200,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                   aria-label={owner ? `${node.name}, ${band(owner.lo, owner.hi)}${listed ? ` ${tags.join(' ')}, listed` : ''}` : undefined}
                   onClick={interactive ? () => onSelect(node.id) : undefined}
                   onKeyDown={interactive ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(node.id); } } : undefined}
-                  className={cn('outline-none', interactive && 'cursor-pointer', !inRelevantChain && 'opacity-45', 'focus-visible:[&>rect]:stroke-teal-mid focus-visible:[&>rect]:stroke-[3px]')}
+                  className={cn('outline-none', interactive && 'cursor-pointer', !inRelevantChain && 'opacity-45', 'focus-visible:[&>rect]:stroke-primary focus-visible:[&>rect]:stroke-[3px]')}
                 >
                   <rect
                     width={NODE_WIDTH}
@@ -208,19 +208,19 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                     rx={node.type === 'Person' ? 37 : 2}
                     strokeWidth={selected || isTarget ? 3 : listed ? 2.5 : 1.5}
                     className={cn(
-                      isTarget ? 'fill-sheet stroke-ink' : listed ? 'fill-stamp-tint stroke-stamp' : selected ? 'fill-accent stroke-teal' : 'fill-sheet stroke-ink-soft',
+                      isTarget ? 'fill-card stroke-foreground' : listed ? 'fill-danger-soft stroke-danger' : selected ? 'fill-accent stroke-primary' : 'fill-card stroke-muted-foreground',
                     )}
                   />
-                  <text className="text-[15px] font-semibold fill-ink">
+                  <text className="text-[15px] font-semibold fill-foreground">
                     {node.lines.map((line, index) => (
                       <tspan key={line} x={node.type === 'Person' ? 20 : 12} y={nameY + index * 19}>{index > 0 ? ' ' : ''}{line}</tspan>
                     ))}
                   </text>
-                  <text x={node.type === 'Person' ? 20 : 12} y={subY} className={cn('num text-[13.5px]', 'fill-ink-soft')}>
+                  <text x={node.type === 'Person' ? 20 : 12} y={subY} className={cn('num text-[13.5px]', 'fill-muted-foreground')}>
                     {' '}{sub}
                   </text>
                   {tags.map((tag, index) => (
-                    <text key={tag} x={NODE_WIDTH - (node.type === 'Person' ? 20 : 12) - index * 40} y={subY} textAnchor="end" className="fill-stamp text-[13px] font-bold">
+                    <text key={tag} x={NODE_WIDTH - (node.type === 'Person' ? 20 : 12) - index * 40} y={subY} textAnchor="end" className="fill-danger text-[13px] font-bold">
                       {' '}{tag}
                     </text>
                   ))}
@@ -237,7 +237,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
         <GraphButton label="Zoom out" onClick={() => zoomCentre(1 / 1.25)}><MinusIcon /></GraphButton>
         <GraphButton label="Fit the whole graph" onClick={() => fit(false)}><MaximizeIcon /></GraphButton>
       </div>
-      <p className="border-t border-rule px-3 py-2 text-sm text-ink-soft">
+      <p className="border-t border-border px-3 py-2 text-sm text-muted-foreground">
         Drag to pan, buttons or Ctrl and scroll to zoom. Select an owner to trace its chains.
       </p>
     </div>
@@ -249,7 +249,7 @@ function GraphButton({ label, onClick, children }: { label: string; onClick: () 
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<Button type="button" variant="outline" size="icon-sm" aria-label={label} onClick={onClick} className="bg-sheet" />}
+        render={<Button type="button" variant="outline" size="icon-sm" aria-label={label} onClick={onClick} className="bg-card" />}
       >
         {children}
       </TooltipTrigger>

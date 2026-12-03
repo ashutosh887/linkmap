@@ -19,9 +19,9 @@ export default function MobileMenu() {
           >
             <MenuIcon />
           </SheetTrigger>
-          <SheetContent side="right" className="bg-paper">
+          <SheetContent side="right" className="bg-background">
             <SheetHeader>
-              <SheetTitle className="font-heading text-xl">LinkMap</SheetTitle>
+              <SheetTitle className="font-heading text-xl font-bold">LinkMap</SheetTitle>
             </SheetHeader>
             <nav aria-label="Mobile" className="flex flex-col gap-1 px-4">
               {[{ to: '/', label: 'Home' }, ...NAV].map((item) => (
@@ -32,7 +32,7 @@ export default function MobileMenu() {
                       to={item.to}
                       end={item.to === '/'}
                       className={({ isActive }) =>
-                        cn('flex min-h-11 items-center border-b border-rule py-3 font-heading text-xl', isActive ? 'text-teal' : 'text-ink')
+                        cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'h-12 justify-start px-3 text-lg', isActive ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground')
                       }
                     />
                   }
@@ -40,7 +40,7 @@ export default function MobileMenu() {
                   {item.label}
                 </SheetClose>
               ))}
-              <a href={site.repoUrl} className="flex min-h-11 items-center gap-2 py-3 font-heading text-xl text-ink">
+              <a href={site.repoUrl} className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'mt-3 h-12 justify-start gap-2 px-3 text-lg')}>
                 <GithubMark className="size-5" />
                 GitHub
               </a>

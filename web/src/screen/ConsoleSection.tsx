@@ -34,7 +34,7 @@ export function ConsoleSection({ number }: { number: string }) {
       </Button>
       <div id="run-cypher-body" className="mt-3" hidden={!open}>
         {open ? (
-          <Suspense fallback={<p className="text-sm text-ink-soft">Loading the console.</p>}>
+          <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the console.</p>}>
             <CypherConsole number={number} />
           </Suspense>
         ) : null}

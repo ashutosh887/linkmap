@@ -114,7 +114,7 @@ export default function CypherConsole({ number }: { number: string }) {
   return (
     <div data-testid="console" className="space-y-3">
       {start.unreadable ? (
-        <p data-testid="console-link-unreadable" className="text-sm text-ink-soft">The query in this link could not be read, so the console opened on {DEFAULT_QUERY_ID}.</p>
+        <p data-testid="console-link-unreadable" className="text-sm text-muted-foreground">The query in this link could not be read, so the console opened on {DEFAULT_QUERY_ID}.</p>
       ) : null}
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">
@@ -124,7 +124,7 @@ export default function CypherConsole({ number }: { number: string }) {
             data-testid="console-select"
             value={selected}
             onChange={(event) => pick(event.target.value)}
-            className="h-11 w-full rounded-md border border-input bg-sheet px-2 font-mono text-sm"
+            className="h-11 w-full rounded-md border border-input bg-card px-2 font-mono text-sm"
           >
             {selected === CUSTOM_ID ? <option value={CUSTOM_ID}>Edited query</option> : null}
             <optgroup label="Statements the memo ran">
@@ -141,7 +141,7 @@ export default function CypherConsole({ number }: { number: string }) {
         </Button>
       </div>
       {current?.scope === 'loaded graph' ? (
-        <p data-testid="console-scope" className="text-sm text-ink-soft">This query scans the whole store on the CLI. Here it scans only the graph loaded for {number}: its owners, their owners and the listings they match.</p>
+        <p data-testid="console-scope" className="text-sm text-muted-foreground">This query scans the whole store on the CLI. Here it scans only the graph loaded for {number}: its owners, their owners and the listings they match.</p>
       ) : null}
       <label htmlFor={editorId} className="sr-only">Cypher statement</label>
       <textarea
@@ -158,7 +158,7 @@ export default function CypherConsole({ number }: { number: string }) {
           }
         }}
         rows={12}
-        className="block max-h-[28rem] min-h-48 w-full resize-y rounded-md border border-rule bg-sheet p-3 font-mono text-[0.8125rem] leading-relaxed text-ink outline-none focus-visible:ring-3 focus-visible:ring-teal-mid"
+        className="block max-h-[28rem] min-h-48 w-full resize-y rounded-md border border-border bg-card p-3 font-mono text-[0.8125rem] leading-relaxed text-foreground outline-none focus-visible:ring-3 focus-visible:ring-primary"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" data-testid="console-run" className="h-11 gap-1.5 px-4" disabled={busy || !text.trim()} onClick={() => void execute()}>
@@ -178,7 +178,7 @@ export default function CypherConsole({ number }: { number: string }) {
           {copied === 'cli' ? 'Command copied' : 'Copy as relate CLI'}
         </Button>
       </div>
-      <p id={hintId} data-testid="console-params" className="text-sm text-ink-soft">
+      <p id={hintId} data-testid="console-params" className="text-sm text-muted-foreground">
         Parameters: {paramList || 'none'}. Read-only, {CONSOLE_TIMEOUT_MS / 1000} s limit, first 200 rows. Ctrl or Cmd + Enter runs.
       </p>
       <div role="alert" aria-live="assertive">
@@ -192,7 +192,7 @@ export default function CypherConsole({ number }: { number: string }) {
       </div>
       <div aria-live="polite">
         {result ? (
-          <p data-testid="console-status" className="text-sm text-ink-soft">
+          <p data-testid="console-status" className="text-sm text-muted-foreground">
             {result.total} row{result.total === 1 ? '' : 's'} in {result.elapsedMs.toFixed(1)} ms{result.capped ? ', showing the first 200' : ''}.
           </p>
         ) : null}
@@ -203,7 +203,7 @@ export default function CypherConsole({ number }: { number: string }) {
           role="region"
           aria-label="Query results"
           tabIndex={0}
-          className="max-h-[28rem] overflow-auto border-y border-rule outline-none focus-visible:ring-3 focus-visible:ring-teal-mid"
+          className="max-h-[28rem] overflow-auto border-y border-border outline-none focus-visible:ring-3 focus-visible:ring-primary"
         >
           <Table data-testid="console-table">
             <TableHeader>

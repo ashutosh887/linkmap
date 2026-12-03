@@ -15,25 +15,25 @@ export function LoopsSection({ loops, currentNumber }: { loops: LoopRow[]; curre
       </>}
     >
       {ordered.length ? (
-        <ul data-testid="loops" className="loops divide-y divide-rule border-y border-rule">
+        <ul data-testid="loops" className="loops divide-y divide-border border-y border-border">
           {ordered.map((row) => {
             const view = loopView(row);
             return (
               <li key={view.key} data-values={JSON.stringify(loopValues(row))} className="py-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-heading text-lg font-medium">{view.size}-company loop</h4>
-                  {view.mutualMajority ? <span className="tag-review text-sm font-medium text-review">every link at 50% or more</span> : null}
+                  {view.mutualMajority ? <span className="tag-review text-sm font-medium text-caution">every link at 50% or more</span> : null}
                 </div>
                 <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
                   {view.members.map((member, index) => (
                     <li key={member.number} className="flex items-center gap-2">
                       {member.number === currentNumber ? (
-                        <span className="border-b-2 border-teal py-1 font-semibold">{member.label}</span>
+                        <span className="border-b-2 border-primary py-1 font-semibold">{member.label}</span>
                       ) : (
                         <Link to={`/screen/${member.number}`} className="link inline-flex min-h-11 items-center font-medium">{member.label}</Link>
                       )}
-                      <span className="num text-ink-soft">{view.links[index]}</span>
-                      <ArrowRightIcon aria-hidden="true" className="size-4 text-ink-soft" />
+                      <span className="num text-muted-foreground">{view.links[index]}</span>
+                      <ArrowRightIcon aria-hidden="true" className="size-4 text-muted-foreground" />
                       {index === view.members.length - 1 ? <span className="font-medium">{view.members[0]?.label}</span> : null}
                     </li>
                   ))}

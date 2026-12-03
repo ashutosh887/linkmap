@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Command, CommandItem, CommandList } from '@/components/ui/command';
-import { Input } from '@/components/ui/input';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import examples from '@/data/examples.json';
 import { useEngine } from '@/engine/store';
 import { formatCount } from '@/lib/format';
@@ -27,8 +27,8 @@ function EngineStatus() {
   const engine = useEngine();
   if (engine.kind === 'ready') {
     return (
-      <p data-testid="load-text" id="load-text" role="status" className="flex items-center gap-2 text-sm text-ink-soft">
-        <CheckCircle2Icon className="size-4 text-clear" />
+      <p data-testid="load-text" id="load-text" role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+        <CheckCircle2Icon className="size-4 text-success" />
         Ready. The engine loaded in {(engine.stats.totalMs / 1000).toFixed(1)} s. Opening a company pulls only its own ownership closure.
       </p>
     );
@@ -43,10 +43,10 @@ function EngineStatus() {
   }
   return (
     <div id="load" data-testid="load" className="space-y-2">
-      <div role="progressbar" aria-label="Loading the engine" className="relative h-1 overflow-hidden bg-rule">
-        <div className="absolute inset-y-0 left-0 w-1/3 bg-teal-mid motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
+      <div role="progressbar" aria-label="Loading the engine" className="relative h-1 overflow-hidden rounded-full bg-muted">
+        <div className="absolute inset-y-0 left-0 w-1/3 bg-primary motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
       </div>
-      <p data-testid="load-text" id="load-text" role="status" className="flex items-center gap-2 text-sm text-ink-soft">
+      <p data-testid="load-text" id="load-text" role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
         <LoaderCircleIcon className="size-4 animate-spin" />
         Loading the Relate engine (WebAssembly) into your browser. You can search while it loads.
       </p>
@@ -77,47 +77,48 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
   };
 
   return (
-    <section aria-label="Search" data-compact={compact} className={compact ? 'rounded-md border border-rule bg-sheet p-3' : 'rounded-md border border-rule bg-sheet p-4 sm:p-6'}>
+    <section aria-label="Search" data-compact={compact} className={compact ? 'rounded-xl bg-card p-3 ring-1 ring-foreground/10' : 'rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:p-6'}>
       <form onSubmit={submit} role="search" autoComplete="off">
         <label htmlFor="query" className={compact ? 'sr-only' : 'mb-1 block font-heading text-lg font-semibold'}>Company number or name</label>
-        <p id="query-hint" className={compact ? 'sr-only' : 'mb-3 text-sm text-ink-soft'}>A number such as 01544410 or SC123456, or the first words of the name.</p>
+        <p id="query-hint" className={compact ? 'sr-only' : 'mb-3 text-sm text-muted-foreground'}>A number such as 01544410 or SC123456, or the first words of the name.</p>
         <Command shouldFilter={false} className="overflow-visible rounded-none! bg-transparent p-0" loop>
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-soft" />
-              <Input
-                id="query"
-                type="search"
-                value={query}
-                onChange={(event) => onQueryChange(event.target.value)}
-                onKeyDown={keyDown}
-                placeholder="01544410, or the start of a name such as bank sad"
-                aria-describedby="query-hint"
-                className="h-11 bg-background pl-9 text-base md:text-base"
-              />
-            </div>
-            <Button id="search-button" data-testid="search-button" type="submit" size="lg" className="h-11 gap-2 px-5 text-base">
+          <InputGroup className="h-11 bg-background">
+            <InputGroupAddon>
               <SearchIcon />
-              Screen
-            </Button>
-          </div>
+            </InputGroupAddon>
+            <InputGroupInput
+              id="query"
+              type="search"
+              value={query}
+              onChange={(event) => onQueryChange(event.target.value)}
+              onKeyDown={keyDown}
+              placeholder="01544410, or the start of a name such as bank sad"
+              aria-describedby="query-hint"
+              className="h-11 text-base md:text-base"
+            />
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton id="search-button" data-testid="search-button" type="submit" variant="default" size="sm" className="h-8 px-4">
+                Screen
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
           {suggestions.kind === 'results' ? (
             <div data-testid="suggestions" id="suggestions" aria-live="polite" className="mt-3">
-              <p data-testid="suggest-head" className="suggest-head mb-1 text-sm text-ink-soft">
+              <p data-testid="suggest-head" className="suggest-head mb-1 text-sm text-muted-foreground">
                 {suggestions.rows.length} match{suggestions.rows.length === 1 ? '' : 'es'} for &quot;{suggestions.query}&quot;{suggestions.everyWord ? ', any word in the name' : ''}. Pick one to screen.
               </p>
-              <CommandList className="suggest max-h-72 rounded-md border border-rule bg-background">
+              <CommandList className="suggest max-h-72 rounded-lg bg-background ring-1 ring-foreground/10">
                 {suggestions.rows.map((row) => (
                   <CommandItem key={row.number} value={row.number} onSelect={() => onOpen(row.number)} data-testid="suggestion" className="min-h-11 gap-3 px-3">
                     <span className="suggest-name min-w-0 flex-1 truncate font-medium">{row.name ?? `Company ${row.number}`}</span>
-                    {row.has_owners ? null : <Badge variant="outline" className="shrink-0 text-ink-soft">no owners recorded</Badge>}
-                    <span data-testid="suggestion-number" className="number num shrink-0 text-sm text-ink-soft">{row.number}</span>
+                    {row.has_owners ? null : <Badge variant="outline" className="shrink-0 text-muted-foreground">no owners recorded</Badge>}
+                    <span data-testid="suggestion-number" className="number num shrink-0 text-sm text-muted-foreground">{row.number}</span>
                   </CommandItem>
                 ))}
               </CommandList>
               {suggestions.everyWord ? null : (
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                  <span className="text-ink-soft">Not the one?</span>
+                  <span className="text-muted-foreground">Not the one?</span>
                   <Button type="button" variant="outline" size="sm" data-testid="every-word-button" className="action" onClick={onEveryWord} disabled={scan != null}>
                     Search every word in the names (about 10 MB, once)
                   </Button>
@@ -127,11 +128,11 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
           ) : null}
         </Command>
       </form>
-      {suggestions.kind === 'searching' ? <p role="status" className="mt-3 text-sm text-ink-soft">Searching company names.</p> : null}
+      {suggestions.kind === 'searching' ? <p role="status" className="mt-3 text-sm text-muted-foreground">Searching company names.</p> : null}
       {suggestions.kind === 'empty' ? (
         <div data-testid="suggestions" id="suggestions" aria-live="polite" className="mt-3">
           {suggestions.tooShort ? (
-            <p className="text-sm text-ink-soft">Type at least 3 letters of the company name, or the full company number.</p>
+            <p className="text-sm text-muted-foreground">Type at least 3 letters of the company name, or the full company number.</p>
           ) : (
             <Alert>
               <AlertTitle>No match for &quot;{suggestions.query}&quot;</AlertTitle>
@@ -149,18 +150,18 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
           )}
         </div>
       ) : null}
-      {scan ? <p role="status" className="mt-2 text-sm text-ink-soft">Reading company names, {Math.round(scan.fraction * 100)}%.</p> : null}
-      {scanError ? <p role="status" className="mt-2 text-sm text-stamp">Could not read the name files: {scanError}. Try again.</p> : null}
+      {scan ? <p role="status" className="mt-2 text-sm text-muted-foreground">Reading company names, {Math.round(scan.fraction * 100)}%.</p> : null}
+      {scanError ? <p role="status" className="mt-2 text-sm text-danger">Could not read the name files: {scanError}. Try again.</p> : null}
       {compact ? (
         <details className="mt-2 text-sm">
-          <summary className="flex min-h-11 cursor-pointer items-center text-teal underline-offset-4 hover:underline">Examples and engine status</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-primary underline-offset-4 hover:underline">Examples and engine status</summary>
           <Examples activeNumber={activeNumber} onOpen={onOpen} />
           <div className="mt-3"><EngineStatus /><Notice companies={companies} /></div>
         </details>
       ) : (
         <>
           <Examples activeNumber={activeNumber} onOpen={onOpen} />
-          <div className="mt-5 border-t border-rule pt-4">
+          <div className="mt-5 border-t border-border pt-4">
             <EngineStatus />
             <Notice companies={companies} />
           </div>
@@ -182,10 +183,10 @@ function Examples({ activeNumber, onOpen }: { activeNumber: string | undefined; 
               data-testid="example-chip"
               aria-current={activeNumber === example.number ? 'true' : undefined}
               onClick={() => onOpen(example.number)}
-              className="chip group flex w-52 shrink-0 snap-start flex-col sm:w-auto items-start gap-0.5 rounded-md border border-rule bg-background px-3 py-2 text-left transition-colors hover:border-teal hover:bg-accent aria-[current=true]:border-teal aria-[current=true]:bg-accent"
+              className="chip group flex w-52 shrink-0 snap-start flex-col sm:w-auto items-start gap-0.5 rounded-lg border border-border bg-background px-3 py-2 text-left transition-colors hover:border-primary hover:bg-accent aria-[current=true]:border-primary aria-[current=true]:bg-accent"
             >
-              <span className="chip-label text-sm font-semibold text-teal">{example.label}</span>
-              <span className="chip-name text-sm text-ink-soft">{example.name}</span>
+              <span className="chip-label text-sm font-semibold text-primary">{example.label}</span>
+              <span className="chip-name text-sm text-muted-foreground">{example.name}</span>
             </button>
           ))}
         </div>
@@ -195,7 +196,7 @@ function Examples({ activeNumber, onOpen }: { activeNumber: string | undefined; 
 
 function Notice({ companies }: { companies: string | null }) {
   return (
-    <p data-testid="subset-notice" id="subset-notice" className="mt-2 text-sm text-ink-soft">
+    <p data-testid="subset-notice" id="subset-notice" className="mt-2 text-sm text-muted-foreground">
       {companies
         ? `Any of the ${companies} companies in the register opens here. Search by company number, or by the start of a company name.`
         : 'Any company in the register opens here. Search by company number, or by the start of a company name.'}

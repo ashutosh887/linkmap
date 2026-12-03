@@ -11,14 +11,14 @@ export function CodeBlock({ code, label }: { code: string; label?: string }) {
   };
   return (
     <div className="relative min-w-0 max-w-full">
-      <pre className="overflow-x-auto rounded-md border border-rule bg-sheet py-3 pr-12 pl-4 whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-[0.8125rem] leading-relaxed text-ink"><code>{code}</code></pre>
+      <pre className="overflow-x-auto rounded-lg bg-muted py-3 pr-12 pl-4 whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-[0.8125rem] leading-relaxed text-foreground"><code>{code}</code></pre>
       <Button
         type="button"
         variant="ghost"
         size="icon"
         aria-label={label ? `Copy ${label}` : 'Copy command'}
         onClick={() => void copy()}
-        className="absolute top-0 right-0 size-11 text-ink-soft hover:bg-muted hover:text-ink"
+        className="absolute top-0 right-0 size-11 text-muted-foreground hover:bg-muted hover:text-foreground"
       >
         {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>

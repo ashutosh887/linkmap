@@ -27,7 +27,7 @@ export function Layout() {
   }, [pathname, hash]);
   return (
     <>
-      <a href="#main" className="fixed top-2 left-2 z-50 inline-flex min-h-11 -translate-y-20 items-center bg-ink px-4 text-paper transition-none focus:translate-y-0">
+      <a href="#main" className="fixed top-2 left-2 z-50 inline-flex min-h-11 -translate-y-20 items-center rounded-md bg-primary px-4 text-primary-foreground transition-none focus:translate-y-0">
         Skip to the content
       </a>
       <SiteHeader />

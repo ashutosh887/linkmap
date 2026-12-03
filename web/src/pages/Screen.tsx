@@ -16,19 +16,19 @@ import { normaliseNumber, search } from '@/engine/memo';
 function MemoSkeleton({ text }: { text: string }) {
   return (
     <div role="status" data-testid="pending" className="pending space-y-4">
-      <div className="relative h-1 overflow-hidden bg-rule" aria-hidden="true">
-        <div className="absolute inset-y-0 left-0 w-1/3 bg-teal-mid motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
+      <div className="relative h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+        <div className="absolute inset-y-0 left-0 w-1/3 bg-primary motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
       </div>
-      <p className="text-sm text-ink-soft">{text}</p>
-      <div className="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <Skeleton className="h-96 rounded-md" />
+      <p className="text-sm text-muted-foreground">{text}</p>
+      <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <Skeleton className="h-96 rounded-xl" />
         <div className="space-y-4">
-          <Skeleton className="h-10 w-2/3 rounded-md" />
+          <Skeleton className="h-10 w-2/3 rounded-xl" />
           <div className="grid gap-4 md:grid-cols-2">
-            <Skeleton className="h-56 rounded-md" />
-            <Skeleton className="h-56 rounded-md" />
+            <Skeleton className="h-56 rounded-xl" />
+            <Skeleton className="h-56 rounded-xl" />
           </div>
-          <Skeleton className="h-72 rounded-md" />
+          <Skeleton className="h-72 rounded-xl" />
         </div>
       </div>
     </div>
@@ -114,10 +114,10 @@ export default function Screen() {
   return (
     <div className={`mx-auto max-w-6xl px-4 pb-4 sm:px-6 ${number ? 'pt-4' : 'pt-10'}`}>
       <Seo route={number ? companyMeta(number, state.kind === 'ready' ? state.memo.company?.name : undefined) : ROUTES.screen} />
-      {number ? <a href="#memo" className="sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-2 focus:z-50 focus:bg-teal-deep focus:px-3 focus:py-2 focus:text-white">Skip to the memo</a> : null}
+      {number ? <a href="#memo" className="sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-2 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background">Skip to the memo</a> : null}
       <header className={number ? 'sr-only' : 'mb-6 max-w-3xl'}>
-        <h1 className="font-heading text-4xl leading-[1.08] font-semibold sm:text-5xl">Screen a company</h1>
-        <p className="mt-3 text-lg leading-relaxed text-ink-soft">
+        <h1 className="font-heading text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">Screen a company</h1>
+        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
           Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC and UK tests.
         </p>
       </header>

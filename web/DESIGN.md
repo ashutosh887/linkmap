@@ -1,55 +1,45 @@
 # LinkMap design tokens
 
-The site is a compliance analyst's case file, not a SaaS dashboard. The look borrows from a registry search room: cool paper, deep ledger teal, and a rubber stamp for the ruling. One element is loud, the verdict stamp. Everything around it is quiet.
+A screening memo for a compliance analyst: a cool light canvas, dark ink, one ultramarine primary and a yellow marker. Colour carries meaning. Ultramarine is the action, yellow marks the 25% to 50% zone, and red, amber and green are reserved for verdicts.
+
+The theme is shadcn base-nova. Components use the semantic tokens (`background`, `foreground`, `primary`, `muted`, `border`, `ring`, `destructive`) and never raw hex values.
 
 ## Colour
 
 | Token | Hex | Use |
 |---|---|---|
-| `paper` | `#eef1ee` | Page background, a cool grey-green paper |
-| `sheet` | `#fafbfa` | Cards, tables, the memo sheet |
-| `ink` | `#14262a` | Body text |
-| `ink-soft` | `#3d5256` | Secondary text, 7.6:1 on `sheet` |
-| `rule` | `#c3cec8` | Hairlines and borders |
-| `teal` (primary) | `#0e5a5a` | Buttons, links, highlighted ownership chains |
-| `teal-mid` | `#2f8a85` | Focus ring, active nav underline |
-| `teal-deep` | `#0b2d30` | Footer, code blocks, the screened company node |
-| `stamp` / `stamp-tint` | `#a3261c` / `#f7e4e0` | Blocked, owned or controlled, listed parties |
-| `review` / `review-tint` | `#865000` / `#f5e9cf` | Possible, divestment to review, register flags |
-| `clear` / `clear-tint` | `#2a6844` / `#dfeee4` | Not blocked, not owned or controlled |
+| `background` | `#f5f6fa` | Cool light canvas |
+| `foreground` (ink) | `#15143a` | Body text and headings |
+| `primary` | `#3a2fd6` | Buttons, links, focus ring, the screened company |
+| `marker` | `#ffe14a` | The 25% to 50% threshold zone on the interval bar (`StakeBar`) |
+| `danger` | `#c42b1c` | Blocked, owned or controlled, listed parties |
+| `caution` | `#8a4b00` | Possible, divestment to review, register flags |
+| `success` | `#17683f` | Not blocked, not owned or controlled |
 
-Red, amber and green are reserved for rulings. Nothing decorative uses them.
+Danger, caution and success are reserved for verdicts. Nothing decorative uses them.
 
-Owner verdicts at the 25% threshold are not rulings. `confirmed` uses `teal` on `accent`; `possible` uses `review` on `review-tint`; `below 25%` is neutral. Red means a sanctions block or a listed party, and nothing else.
+Owner bands at the 25% threshold are not verdicts. A stake band that crosses 25% sits in the marker zone of `StakeBar`; red means a sanctions block or a listed party, and nothing else.
 
 ## Type
 
-- Headings and figures: Source Serif 4 (variable, optical size). A records-office serif, set at 600.
-- Body and interface: Public Sans (variable). The US government's own typeface, plain and legible at small sizes.
-- Code and Cypher: the system monospace, only inside code blocks.
-- Figures use tabular lining numerals (`.num`) so stake bands line up in tables.
-- Scale: 14 / 16 / 18 / 20 / 24 / 30 / 36 / 48 px. Body line height 1.55. Measure under 70 characters (`.prose-measure`).
-- Sentence case everywhere. No all-caps labels, no eyebrow text above headings.
+- One family: Bricolage Grotesque (variable) for headings, body, interface and figures.
+- JetBrains Mono (variable) for Cypher, code blocks and company numbers.
+- Figures use tabular numerals so stake bands line up in tables.
+- Sentence case. No all-caps labels and no eyebrow text above headings.
 
-## Shape and texture
+## Shape
 
-- Radii are small and vary by role: 2 px on chips and stamps, 4 px on cards, 29 px (a pill) only for person nodes in the graph, so people and companies read apart at a glance.
-- The survey grid (`.survey-grid`, 40 px teal lines at 9%) appears behind the hero, page headers and the ownership graph: the graph sits on the grid it was drawn on.
-- No gradients and no soft drop shadows. The hero memo has one hard offset shadow, like a sheet on a desk.
-
-## The stamp
-
-`Stamp` renders a ruling as an inked stamp: a 2 px border, an inner hairline, a 1.5 degree tilt and the ruling colour. It lands with one 380 ms scale-down when a memo opens. That is the only motion that is not a response to the user, and it is off under `prefers-reduced-motion`.
+- One radius, `0.625rem` (`--radius`), scaled by the shadcn radius tokens.
+- No gradients. Elevation comes from borders, not shadows.
 
 ## Layout
 
-- Max width 72 rem. Content is left-aligned.
-- Landing: hero question and search on the left, a real mini-memo (Robinbest Limited, 02873779, rendered from `content/hero-case.ts`) on the right, linking to its full memo; then the problem with its measured numbers, what the memo tells you, six real companies, try it three ways, where the database is.
-- Memo (dossier): a sticky summary column on the left on desktop (company, both stamps, key numbers, download, section index) and the detail on the right. On mobile the summary stacks above the detail.
-- How it works and Results use a page header on the survey grid, then a sticky section index on desktop.
+- Landing: hero question and search, a real mini-memo (Robinbest Limited, 02873779), the problem with measured numbers, six real companies, try it three ways.
+- Memo (`/screen/:number`): summary column with both verdicts and key numbers, then the detail: owners, ownership graph, designation date, flags, control paths, Cypher.
+- `/portfolio`, `/what-if`, `/how-it-works` and `/results` share one page header and a section index on desktop.
 
 ## Accessibility
 
-- Visible 2 px `teal-mid` focus ring on every control.
-- Graph: owners are buttons with labels that read the share and any listing; the canvas pans with arrow keys and zooms with plus, minus and zero.
-- Rulings never rely on colour alone: each carries its word.
+- Visible `ring` focus on every control.
+- Graph owners are buttons whose labels read the share and any listing. The canvas pans with the arrow keys and zooms with plus, minus and zero.
+- Verdicts never rely on colour alone: each carries its word.
