@@ -1,0 +1,56 @@
+command: python3 scripts/agent_ab_stats.py
+input: the score event at the end of every transcript in results/agent_ab/<model>/<arm>/<id>.jsonl; no model is called
+interval: Wilson score, 95% (z = 1.959964)
+pairing: both arms answered the same 60 question ids, so each model is a paired design; the test is the exact two-sided McNemar test on the discordant pairs (binomial, p = 0.5)
+
+model DeepSeek V3.2 (deepseek.v3.2), 60 paired questions
+  All 60 questions (60)
+    with the graph 59 of 60 (98.3%), 95% CI 91.1% to 99.7%
+    without it     42 of 60 (70.0%), 95% CI 57.5% to 80.1%
+    paired: graph only 17, flat only 0, exact McNemar p = 0.000015
+  Sanctions verdicts two or more hops from a listed party (6)
+    with the graph 6 of 6 (100.0%), 95% CI 61.0% to 100.0%
+    without it     2 of 6 (33.3%), 95% CI 9.7% to 70.0%
+    paired: graph only 4, flat only 0, exact McNemar p = 0.12
+  What one designation would reach (7)
+    with the graph 6 of 7 (85.7%), 95% CI 48.7% to 97.4%
+    without it     2 of 7 (28.6%), 95% CI 8.2% to 64.1%
+    paired: graph only 4, flat only 0, exact McNemar p = 0.12
+  Declared parents from GLEIF (7)
+    with the graph 7 of 7 (100.0%), 95% CI 64.6% to 100.0%
+    without it     2 of 7 (28.6%), 95% CI 8.2% to 64.1%
+    paired: graph only 5, flat only 0, exact McNemar p = 0.062
+  Questions with no positive answer (18)
+    with the graph 18 of 18 (100.0%), 95% CI 82.4% to 100.0%
+    without it     18 of 18 (100.0%), 95% CI 82.4% to 100.0%
+    paired: graph only 0, flat only 0, exact McNemar p = 1
+  Answers citing a source (60)
+    with the graph 60 of 60 (100.0%), 95% CI 94.0% to 100.0%
+    without it     52 of 60 (86.7%), 95% CI 75.8% to 93.1%
+    paired: graph only 8, flat only 0, exact McNemar p = 0.0078
+
+model GLM-5 (zai.glm-5), 60 paired questions
+  All 60 questions (60)
+    with the graph 58 of 60 (96.7%), 95% CI 88.6% to 99.1%
+    without it     42 of 60 (70.0%), 95% CI 57.5% to 80.1%
+    paired: graph only 16, flat only 0, exact McNemar p = 0.000031
+  Sanctions verdicts two or more hops from a listed party (6)
+    with the graph 6 of 6 (100.0%), 95% CI 61.0% to 100.0%
+    without it     4 of 6 (66.7%), 95% CI 30.0% to 90.3%
+    paired: graph only 2, flat only 0, exact McNemar p = 0.50
+  What one designation would reach (7)
+    with the graph 5 of 7 (71.4%), 95% CI 35.9% to 91.8%
+    without it     2 of 7 (28.6%), 95% CI 8.2% to 64.1%
+    paired: graph only 3, flat only 0, exact McNemar p = 0.25
+  Declared parents from GLEIF (7)
+    with the graph 7 of 7 (100.0%), 95% CI 64.6% to 100.0%
+    without it     2 of 7 (28.6%), 95% CI 8.2% to 64.1%
+    paired: graph only 5, flat only 0, exact McNemar p = 0.062
+  Questions with no positive answer (18)
+    with the graph 18 of 18 (100.0%), 95% CI 82.4% to 100.0%
+    without it     17 of 18 (94.4%), 95% CI 74.2% to 99.0%
+    paired: graph only 1, flat only 0, exact McNemar p = 1
+  Answers citing a source (60)
+    with the graph 57 of 60 (95.0%), 95% CI 86.3% to 98.3%
+    without it     51 of 60 (85.0%), 95% CI 73.9% to 91.9%
+    paired: graph only 8, flat only 2, exact McNemar p = 0.11

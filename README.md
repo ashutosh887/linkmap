@@ -4,16 +4,23 @@ LinkMap tells you who owns a UK company, through chains of other companies, and 
 
 **Measured headline.** 25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`). The listed party behind those 9 sits further up the chain: a listed company, or a person whose name and birth month and year match a list entry.
 
+**The three regimes give different answers for the same company.** 51 UK companies have a verdict under the OFAC, UK or EU rule, and the regimes disagree on 42 of them: 15 are blocked under OFAC only, 10 under OFAC and the UK test, 5 under the UK test only, 12 under the EU test only, and none under all three (`results/four_regime_counts.txt`).
+
 **An agent gets it right with the graph and wrong without it.** On 60 frozen questions, two models on Amazon Bedrock answered 59 and 58 right with LinkMap's eight graph tools. With a sanctions list search and the raw register rows, both answered 42. The answer key comes from the raw register files, not from the graph (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`, every transcript in `results/agent_ab/`). [The A/B](#the-ab-one-model-with-and-without-the-graph) has the method.
 
 | On Amazon Bedrock, 60 questions | DeepSeek V3.2, with the graph | DeepSeek V3.2, without it | GLM-5, with the graph | GLM-5, without it |
 |---|---|---|---|---|
 | All 60 questions | **59** | 42 | **58** | 42 |
+| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 57.5% to 80.1% | 88.6% to 99.1% | 57.5% to 80.1% |
 | Sanctions verdicts two or more hops from a listed party (6) | 6 | 2 | 6 | 4 |
 | What one designation would reach (7) | 6 | 2 | 5 | 2 |
 | Declared parents from GLEIF (7) | 7 | 2 | 7 | 2 |
 | Questions with no positive answer (18) | 18 | 18 | 18 | 17 |
 | Answers citing a source | 60 | 52 | 57 | 51 |
+
+The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 17 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.000015); GLM-5 got 16 and none (p = 0.000031). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table).
+
+**The unedited MCP session:** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) is an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, plus the write and the unbounded read that Relate refused.
 
 Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-based percentages, and any company with an LEI through GLEIF. Not legal advice: every line is a lead for an analyst to check.
 
@@ -103,6 +110,8 @@ Every Relate feature LinkMap uses, on Relate v1.5.0. Each result file starts wit
 | Markdown codec (directory store) | A case file per company, one note per node, that opens in Obsidian and diffs in git | `cases/02873779/`, `scripts/case_vault.py` | `results/case_vault.txt` |
 | Agent skill (`relate skill`) | Recipes an agent runs as written | `agent/SKILL.md` | `results/agent_pack_check.txt` |
 | Graph algorithms over the store, checked in Neo4j GDS | Ownership groups, loops of any length, PageRank | `scripts/graph_algorithms.py`, `scripts/bolt/neo4j_gds.py` | `results/graph_algorithms.txt`, `results/neo4j_gds.txt` |
+
+**Not used:** constraints (`scripts/relate_fixture.py` stops if a store has one), point indexes, the native Node client `@relate/relate` (the browser uses `@relate/relate-wasm`), `shortestPath` and `SHORTEST` in the screening statements (they appear only in the cross-engine tests under `scripts/diff_*.py`), and directory mode for the main store (directory stores serve only the live-follow check and the case vault).
 
 ### What the graph models
 
@@ -376,7 +385,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 | Console checks | every check passes, 0 failed | `results/console_check.txt` |
 | Linked repo paths and routes that exist | 73 of 73 | `results/web_link_check.txt` |
 | Extension store against the reference build | verdict MATCH | `results/extension_counts.txt` |
-| Browser interaction check on the live site, at 390 and 1280 px | 741 of 741 passed | `results/web_interaction_check_live.txt` |
+| Browser interaction check on the live site, at 390 and 1280 px | 743 of 743 passed | `results/web_interaction_check_live.txt` |
 | Lighthouse on `/` (performance, accessibility, best practices, SEO) | 100, 100, 100, 100 | `results/lighthouse.txt` |
 
 A list lookup finds 16 of the 25 because those 16 are listed themselves. The other 9 are blocked and on no list. The 158 of 500 comes from the same register as the declarations, so it is a hold-out test, not accuracy against an outside source (see [Limits](#limits)).
@@ -400,7 +409,7 @@ A list lookup finds 16 of the 25 because those 16 are listed themselves. The oth
 - **SDN numbers.** 46 of 91 UK company numbers in SDN entries exist in Companies House and are joined by exact number; the other 45 are counted, not joined. 5 of 16 UK list numbers do not exist either (`results/sanctions_join_counts.txt`).
 - **Web parity.** Page memos match `scripts/memo.py` for 200 of 200 random companies, 51 of 51 with a verdict and 759 of 759 in an ownership loop, comparing screening values, not sentences: owners with bands, verdicts, chains, witness counts, the OFAC, UK and EU rows, GLEIF declared parents, flags and control paths. Script `scripts/web_api_parity.py`, on the live site (`results/web_api_parity.txt`) and locally (`results/web_api_parity_local.txt`).
 - **Name search.** Browser search reaches recall@1 of 99.5% against 21.0% for prefix only on 200 queries, and 99.0% against 21.5% on a held-out seed (`scripts/name_search_eval.mjs`, `results/name_search_eval.txt`). CLI search for "selvic shipping" takes a median 3,235 ms of query time and 14,724 ms wall (`scripts/time_search.py`, `results/search_timing.txt`).
-- **Site.** Lighthouse mobile emulation gives `/` and `/screen/06296371` 100 on all four categories (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The interaction check passes 741 of 741 checks on the live site at 390 and 1280 px (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`). Every console check passes (`web/scripts/console_check.mjs`, `results/console_check.txt`), and 73 of 73 repo paths and routes linked from the site exist (`web/scripts/link_check.mjs`, `results/web_link_check.txt`).
+- **Site.** Lighthouse mobile emulation gives `/` and `/screen/06296371` 100 on all four categories (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The interaction check passes 743 of 743 checks on the live site at 390 and 1280 px (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`). Every console check passes (`web/scripts/console_check.mjs`, `results/console_check.txt`), and 73 of 73 repo paths and routes linked from the site exist (`web/scripts/link_check.mjs`, `results/web_link_check.txt`).
 - **Agent pack.** 51 of 51 statements and recipes pass the Cypher gate, and it rejects 3 of 3 negative controls (`scripts/cypher_gate.py`, `results/cypher_gate.txt`). 10 of 10 recipes in `agent/SKILL.md` return the row counts they state (`scripts/agent_pack_check.py`, `results/agent_pack_check.txt`).
 - **Agent A/B in detail.** DeepSeek with the graph: 41 of 42 positives, 18 of 18 negatives, 6 of 6 sanctions verdicts two or more hops from a listed party, 60 of 60 answers cited. Without it: 24 of 42 positives, 18 of 18 negatives, 2 of 6 at two or more hops. Transcripts in `results/agent_ab/deepseek.v3.2/`.
 - **Evaluation budget.** `scripts/budget_sweep.py` ran all 20 memo statements on the 6,313 hardest companies of `linkmap.rl` as built before the 4 Dec rebuild (most owners, longest chains, all 78 with a verdict on that build) and the one-designation-away statement on every one of 171,791 Latvian companies. Before the rewrite of `queries/one_designation_away.cypher`, two Latvian companies hit Relate's evaluation budget; after it none do, and every row is identical where the old statement finished (`results/budget_sweep.txt`).
@@ -867,7 +876,7 @@ Nothing here has touched Aura. `scripts/bolt/aura_push.py` and `scripts/bolt/aur
 
 - [relatedb/relate#1271](https://github.com/relatedb/relate/issues/1271): full-text `SEARCH` takes time in proportion to the index size, even for a term no node holds. A maintainer opened a first step the same day, an inverted full-text index with posting lists ([relatedb/relate#1286](https://github.com/relatedb/relate/pull/1286), open). Rebuilding the index for each statement is the part its design note leaves for a later change, so an absent term still costs time in proportion to the index. We tested it in release builds and posted the numbers on the pull request: 185 ms down to 149 ms for an absent term at 300,000 nodes, with identical results on 164 statements ([comment](https://github.com/relatedb/relate/pull/1286#issuecomment-7410686654)).
 - [relatedb/relate-web#95](https://github.com/relatedb/relate-web/issues/95): the search reference says `+`, `-` and `!` change no result, but 1.5.0 refuses them. We posted the docs fix as a diff in the issue, the route Relate's CONTRIBUTING.md names for outside changes.
-- [relatedb/relate#1276](https://github.com/relatedb/relate/issues/1276): the 8 MiB `LOAD CSV` cap can be raised from Rust but not from the CLI, and the error does not name it. The fix adds `--load-csv-max-bytes` and names the cap in the error ([relatedb/relate#1288](https://github.com/relatedb/relate/pull/1288), open). We tested it on 20 cases and reported two small gaps on the pull request ([comment](https://github.com/relatedb/relate/pull/1288#issuecomment-7410687296)).
+- [relatedb/relate#1276](https://github.com/relatedb/relate/issues/1276): the 8 MiB `LOAD CSV` cap can be raised from Rust but not from the CLI, and the error does not name it. The fix adds `--load-csv-max-bytes` and names the cap in the error ([relatedb/relate#1288](https://github.com/relatedb/relate/pull/1288), open). We tested it on 20 cases and reported two small gaps on the pull request ([comment](https://github.com/relatedb/relate/pull/1288#issuecomment-7410687296)); the maintainer filed both, and our `IN TRANSACTIONS` measurement for the import guide, as follow-ups ([reply](https://github.com/relatedb/relate/pull/1288#issuecomment-7411969303)).
 - [relatedb/relate#1289](https://github.com/relatedb/relate/issues/1289): opening a folder that is not a store says "ambiguous legacy storage role … explicit offline migration required". We posted a fix as a diff in the issue, with a unit test; `cargo test -p relate-storage` passes 613 of 613 with it.
 
 **EXPLAIN gate.** `scripts/explain_gate.py` plans every statement in `queries/` with `EXPLAIN` on a read-only server. A statement fails on an unknown label, an unknown relationship type, a missing search index or any write operator, and six negative controls must fail. `scripts/relate_fixture.py` writes a tiny store with each committed store's exact schema, so the gate runs without the store file (101,961,728 bytes, `results/store_info.json`) and gives the same verdict on every statement as the real stores (`results/explain_gate.txt`, `results/relate_explain_fixture.txt`).

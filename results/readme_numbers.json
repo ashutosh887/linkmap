@@ -1,0 +1,787 @@
+{
+  "checks": 41,
+  "claims": 58,
+  "disagreements": [],
+  "numbers": [
+    {
+      "name": "OFAC 50% rule: blocked, on no list, found by a list lookup",
+      "sources": [
+        "results/ofac50_counts.txt"
+      ],
+      "values": {
+        "blocked": "25",
+        "listed": "16",
+        "no_list": "9",
+        "company_blocked": "9",
+        "company_listed": "5"
+      },
+      "claims": [
+        {
+          "readme_text": "25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`)",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| UK companies blocked under the OFAC 50% rule | 25, of which a list lookup finds 16 (through listed companies only: 9, of which 5) |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "A list lookup finds 16 of the 25 because those 16 are listed themselves. The other 9 are blocked and on no list.",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Agent A/B, DeepSeek V3.2",
+      "sources": [
+        "results/agent_ab_summary_deepseek-v3.2.txt"
+      ],
+      "values": {
+        "graph": "59",
+        "flat": "42",
+        "graph_cited": "60",
+        "flat_cited": "52"
+      },
+      "claims": [
+        {
+          "readme_text": "| All 60 questions | **59** | 42 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| Answers citing a source | 60 | 52 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock) | 59 against 42 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Agent A/B, GLM-5",
+      "sources": [
+        "results/agent_ab_summary_glm-5.txt"
+      ],
+      "values": {
+        "graph": "58",
+        "flat": "42",
+        "graph_cited": "57",
+        "flat_cited": "51"
+      },
+      "claims": [
+        {
+          "readme_text": "| **58** | 42 |\n",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| 57 | 51 |\n",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| The same with GLM-5 on Amazon Bedrock | 58 against 42 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Agent A/B headline sentence",
+      "sources": [
+        "results/agent_ab_summary_deepseek-v3.2.txt",
+        "results/agent_ab_summary_glm-5.txt"
+      ],
+      "values": {
+        "deepseek": "59",
+        "deepseek_flat": "42",
+        "glm": "58",
+        "glm_flat": "42"
+      },
+      "claims": [
+        {
+          "readme_text": "answered 59 and 58 right with LinkMap's eight graph tools",
+          "in_readme": true
+        },
+        {
+          "readme_text": "both answered 42.",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Agent A/B intervals and paired tests",
+      "sources": [
+        "results/agent_ab_stats.txt"
+      ],
+      "values": {
+        "ds_g_lo": "91.1%",
+        "ds_g_hi": "99.7%",
+        "ds_f_lo": "57.5%",
+        "ds_f_hi": "80.1%",
+        "ds_b": "17",
+        "ds_c": "0",
+        "ds_p": "0.000015",
+        "glm_g_lo": "88.6%",
+        "glm_g_hi": "99.1%",
+        "glm_f_lo": "57.5%",
+        "glm_f_hi": "80.1%",
+        "glm_b": "16",
+        "glm_p": "0.000031"
+      },
+      "claims": [
+        {
+          "readme_text": "| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 57.5% to 80.1% | 88.6% to 99.1% | 57.5% to 80.1% |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "DeepSeek V3.2 got 17 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.000015); GLM-5 got 16 and none (p = 0.000031)",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "OFAC and UK tests disagree",
+      "sources": [
+        "results/sanctions_verdict_counts.txt"
+      ],
+      "values": {
+        "verdicts": "37",
+        "ofac_not_uk": "15",
+        "both": "10",
+        "uk_only": "5",
+        "company_ofac_not_uk": "5"
+      },
+      "claims": [
+        {
+          "readme_text": "| 15 of 37 (5 of 15 counting listed companies only) |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "37 companies have a verdict under OFAC or the UK test: 15 OFAC blocked and not owned or controlled under the UK test, 10 both, 5 UK only",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Three regimes",
+      "sources": [
+        "results/four_regime_counts.txt"
+      ],
+      "values": {
+        "any": "51",
+        "ofac": "25",
+        "uk": "15",
+        "eu": "12",
+        "eu_only": "12",
+        "disagree": "0",
+        "disagree_2": "42",
+        "ofac_only": "15",
+        "ofac_uk": "10",
+        "uk_only": "5",
+        "eu_pattern": "12"
+      },
+      "claims": [
+        {
+          "readme_text": "| UK companies owned or controlled under the EU test with no OFAC or UK verdict | 12 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "51 companies have a verdict under at least one of OFAC, UK and EU, with every person lead counted: 25 OFAC blocked, 15 UK owned or controlled, 12 EU owned or controlled.",
+          "in_readme": true
+        },
+        {
+          "readme_text": "51 UK companies have a verdict under the OFAC, UK or EU rule, and the regimes disagree on 42 of them: 15 are blocked under OFAC only, 10 under OFAC and the UK test, 5 under the UK test only, 12 under the EU test only, and none under all three (`results/four_regime_counts.txt`)",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "UK companies in the store",
+      "sources": [
+        "results/graph_counts.txt"
+      ],
+      "values": {
+        "companies": "1013613",
+        "external": "290691"
+      },
+      "claims": [
+        {
+          "readme_text": "Search any of the 1,013,613 UK companies from the home page",
+          "in_readme": true
+        },
+        {
+          "readme_text": "The whole UK graph (1,013,613 companies)",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| Company | 1,013,613 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "Of the 1,013,613 Company nodes, 290,691 are foreign or unresolved owners",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "LEI entities with a listed parent",
+      "sources": [
+        "results/global_listed_parent_counts.txt"
+      ],
+      "values": {
+        "entities": "101",
+        "entities_2": "100"
+      },
+      "claims": [
+        {
+          "readme_text": "| 101, 100 of them outside the UK |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Hold-out on 500 declarations",
+      "sources": [
+        "results/eval_results.txt"
+      ],
+      "values": {
+        "confirmed": "158",
+        "confirmed_2": "31.6",
+        "overlap": "462",
+        "overlap_2": "92.4"
+      },
+      "claims": [
+        {
+          "readme_text": "| 158 of 500 (31.6%) |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| 462 of 500 (92.4%) |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Usefulness",
+      "sources": [
+        "results/usefulness.txt"
+      ],
+      "values": {
+        "population": "460100",
+        "confirmed": "124085",
+        "confirmed_2": "26.97"
+      },
+      "claims": [
+        {
+          "readme_text": "| 124,085 of 460,100 (26.97%) |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Memo timing",
+      "sources": [
+        "results/memo_timing.txt"
+      ],
+      "values": {
+        "median": "15.1"
+      },
+      "claims": [
+        {
+          "readme_text": "| 15.1 ms |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Store size",
+      "sources": [
+        "results/store_info.json"
+      ],
+      "values": {
+        "bytes": "101961728"
+      },
+      "claims": [
+        {
+          "readme_text": "| Store size | 101,961,728 bytes |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "GLEIF parents missing from the PSC chain",
+      "sources": [
+        "results/gleif_layer_counts.txt"
+      ],
+      "values": {
+        "absent": "3101"
+      },
+      "claims": [
+        {
+          "readme_text": "that their PSC chain does not show | 3,101 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Rule fixtures",
+      "sources": [
+        "results/ofac_faq401_check.txt"
+      ],
+      "values": {
+        "cases": "18",
+        "cases_2": "123",
+        "python_wrong": "0",
+        "cypher_wrong": "0"
+      },
+      "claims": [
+        {
+          "readme_text": "18 hand-made trees from OFAC, OFSI and EU guidance, Python and Cypher | 123 of 123 expected verdicts |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "OFAC FAQ 401 worked examples",
+      "sources": [
+        "results/ofac_faq401_text_check.txt"
+      ],
+      "values": {
+        "examples": "5",
+        "mismatches": "0"
+      },
+      "claims": [
+        {
+          "readme_text": "stakes and verdicts | 5 of 5 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Independent walk",
+      "sources": [
+        "results/independent_walk.txt"
+      ],
+      "values": {
+        "agree": "337",
+        "agree_2": "337"
+      },
+      "claims": [
+        {
+          "readme_text": "| Independent plain-Python walk agrees with the store | 337 of 337 companies |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Web parity, UK",
+      "sources": [
+        "results/web_api_parity.txt"
+      ],
+      "values": {
+        "random": "200",
+        "random_2": "200",
+        "verdict": "51",
+        "verdict_2": "51",
+        "loops": "759",
+        "loops_2": "759"
+      },
+      "claims": [
+        {
+          "readme_text": "| 200 of 200 random, 51 of 51 with a verdict, 759 of 759 in an ownership loop |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Live Companies House hand-check",
+      "sources": [
+        "results/handcheck_live.txt"
+      ],
+      "values": {
+        "standing": "20",
+        "standing_2": "20"
+      },
+      "claims": [
+        {
+          "readme_text": "| Chains still standing on the live Companies House pages | 20 of 20 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Latvian, Estonian and Slovak page memos",
+      "sources": [
+        "results/lv_web_parity.txt",
+        "results/ee_web_parity.txt",
+        "results/sk_web_parity.txt"
+      ],
+      "values": {
+        "lv": "50",
+        "lv_2": "50",
+        "lv_verdict": "26",
+        "lv_verdict_2": "26",
+        "ee": "50",
+        "ee_2": "50",
+        "ee_verdict": "54",
+        "ee_verdict_2": "54",
+        "sk": "50",
+        "sk_2": "50",
+        "sk_verdict": "52",
+        "sk_verdict_2": "52"
+      },
+      "claims": [
+        {
+          "readme_text": "| 50 and 26, 50 and 54, 50 and 52, all equal |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Browser LEI memo parity",
+      "sources": [
+        "results/global_parity.txt"
+      ],
+      "values": {
+        "all": "135",
+        "all_2": "135",
+        "all_3": "0"
+      },
+      "claims": [
+        {
+          "readme_text": "| Browser LEI memo against the CLI | 135 of 135 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Cross-border links",
+      "sources": [
+        "results/crossborder_chains.txt"
+      ],
+      "values": {
+        "links": "1339",
+        "held": "1529",
+        "two": "52"
+      },
+      "claims": [
+        {
+          "readme_text": "| 1,339; 1,529 companies held through one; 52 chains cross two borders |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Public contracts",
+      "sources": [
+        "results/contracts_counts.txt"
+      ],
+      "values": {
+        "awards": "702373",
+        "verdict_awards": "0",
+        "outside": "18990",
+        "outside_2": "2280"
+      },
+      "claims": [
+        {
+          "readme_text": "| 0 of 702,373 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| 18,990 awards to 2,280 companies |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "INCOMPLETE",
+      "sources": [
+        "results/incomplete_counts.txt"
+      ],
+      "values": {
+        "incomplete": "434278",
+        "incomplete_2": "42.84"
+      },
+      "claims": [
+        {
+          "readme_text": "| Companies labelled INCOMPLETE | 434,278 (42.84%) |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "INCOMPLETE parity",
+      "sources": [
+        "results/incomplete_parity.txt"
+      ],
+      "values": {
+        "agree": "337",
+        "agree_2": "337"
+      },
+      "claims": [
+        {
+          "readme_text": "CLI and page identical | 337 of 337 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "One designation away",
+      "sources": [
+        "results/one_away_counts.txt"
+      ],
+      "values": {
+        "shown": "732893",
+        "shown_2": "72.31"
+      },
+      "claims": [
+        {
+          "readme_text": "| Companies with a One designation away section | 732,893 (72.31%) |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Ownership loops",
+      "sources": [
+        "results/ownership_rings.txt"
+      ],
+      "values": {
+        "loops": "389",
+        "loops_2": "759"
+      },
+      "claims": [
+        {
+          "readme_text": "| Ownership loops to review | 389 on 759 companies |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Designation what-if",
+      "sources": [
+        "results/what_if_check.txt"
+      ],
+      "values": {
+        "agree": "8",
+        "agree_2": "8"
+      },
+      "claims": [
+        {
+          "readme_text": "clean rollback | 8 of 8 top parties |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Portfolio screening",
+      "sources": [
+        "results/portfolio_check.txt"
+      ],
+      "values": {
+        "equal": "100",
+        "equal_2": "100"
+      },
+      "claims": [
+        {
+          "readme_text": "| Portfolio screening, page against CLI | 100 of 100 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Cypher gate",
+      "sources": [
+        "results/cypher_gate.txt"
+      ],
+      "values": {
+        "passed": "51",
+        "passed_2": "51"
+      },
+      "claims": [
+        {
+          "readme_text": "| Cypher gate, statements and recipes | 51 of 51 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Agent pack recipes",
+      "sources": [
+        "results/agent_pack_check.txt"
+      ],
+      "values": {
+        "passed": "10",
+        "passed_2": "10"
+      },
+      "claims": [
+        {
+          "readme_text": "| Agent pack recipes | 10 of 10 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Saved Neo4j Browser queries",
+      "sources": [
+        "results/saved_queries_check.txt"
+      ],
+      "values": {
+        "passed": "17",
+        "passed_2": "17"
+      },
+      "claims": [
+        {
+          "readme_text": "| 17 of 17 runnable |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Differential statements",
+      "sources": [
+        "results/diff_summary.txt"
+      ],
+      "values": {
+        "statements": "657"
+      },
+      "claims": [
+        {
+          "readme_text": "| 657, finding 13 undocumented Relate 1.5.0 issues |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Hybrid name search",
+      "sources": [
+        "results/hybrid_search_eval.txt"
+      ],
+      "values": {
+        "full_text": "88.0",
+        "hybrid": "96.0"
+      },
+      "claims": [
+        {
+          "readme_text": "| 96.0% against 88.0% |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Browser name search",
+      "sources": [
+        "results/name_search_eval.txt"
+      ],
+      "values": {
+        "prefix": "21.0",
+        "hybrid": "99.5"
+      },
+      "claims": [
+        {
+          "readme_text": "| 99.5% against 21.0% |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Live site timing",
+      "sources": [
+        "results/web_api_timing.txt"
+      ],
+      "values": {
+        "cold": "1582",
+        "engine": "258",
+        "wasm": "12.9"
+      },
+      "claims": [
+        {
+          "readme_text": "| 1,582 ms (engine load 258 ms) |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "| Memo statements in the browser's WASM engine, median | 12.9 ms |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Console checks",
+      "sources": [
+        "results/console_check.txt"
+      ],
+      "values": {
+        "failed": "0"
+      },
+      "claims": [
+        {
+          "readme_text": "| Console checks | every check passes, 0 failed |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Link check",
+      "sources": [
+        "results/web_link_check.txt"
+      ],
+      "values": {
+        "links": "73",
+        "links_2": "73"
+      },
+      "claims": [
+        {
+          "readme_text": "| Linked repo paths and routes that exist | 73 of 73 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Extension store",
+      "sources": [
+        "results/extension_counts.txt"
+      ],
+      "values": {
+        "verdict": "MATCH"
+      },
+      "claims": [
+        {
+          "readme_text": "| Extension store against the reference build | verdict MATCH |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Live interaction check",
+      "sources": [
+        "results/web_interaction_check_live.txt"
+      ],
+      "values": {
+        "passed": "743",
+        "passed_2": "743",
+        "failed": "0"
+      },
+      "claims": [
+        {
+          "readme_text": "at 390 and 1280 px | 743 of 743 passed |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Lighthouse on /",
+      "sources": [
+        "results/lighthouse.txt"
+      ],
+      "values": {
+        "performance": "100",
+        "accessibility": "100",
+        "best_practices": "100",
+        "seo": "100"
+      },
+      "claims": [
+        {
+          "readme_text": "(performance, accessibility, best practices, SEO) | 100, 100, 100, 100 |",
+          "in_readme": true
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,21 @@ jobs:
       - run: npm ci
       - run: npx tsc -b --noEmit
 
+  readme-numbers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: README numbers against results/
+        run: python scripts/readme_numbers.py --output "$RUNNER_TEMP/readme_numbers.json"
+      - name: A/B intervals and paired tests from the committed transcripts
+        run: |
+          python scripts/agent_ab_stats.py --output "$RUNNER_TEMP/agent_ab_stats.txt"
+          diff results/agent_ab_stats.txt "$RUNNER_TEMP/agent_ab_stats.txt"
+
   explain-gate:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

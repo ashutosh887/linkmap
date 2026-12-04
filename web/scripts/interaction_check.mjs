@@ -291,6 +291,12 @@ for (const width of [390, 1280]) {
     await page.locator('[data-testid="export-link"]').click();
     const link = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} memo permalink copied`, link === 'https://trylinkmap.vercel.app/screen/07387595', link);
+    await page.locator('[data-testid="export-filing-note"]').click();
+    await page.waitForFunction(() => window.__linkmap?.lastFilingNote, null, { timeout: 15000 });
+    const note = await page.evaluate(() => navigator.clipboard.readText());
+    const noteParts = ['LinkMap filing note', '(07387595)', 'OFAC 50% rule:', 'UK owned or controlled:', 'EU owned or controlled:', 'Ownership chain', 'https://find-and-update.company-information.service.gov.uk/company/07387595/persons-with-significant-control', 'ofac_50 (queries/ofac_50.cypher)', 'https://trylinkmap.vercel.app/screen/07387595'];
+    const missing = noteParts.filter((part) => !note.includes(part));
+    check(`${tag} filing note copied as plain text with verdicts, chain, register pages and statements`, missing.length === 0 && !/<[a-z]/i.test(note), missing.length ? `missing ${missing.join(', ')}` : `${note.split('\n').length} lines`);
     await page.emulateMedia({ media: 'print' });
     const hidden = await page.evaluate(() => ['header', '#run-cypher', '[data-testid="download-memo"]'].map((selector) => { const node = document.querySelector(selector); return !node || getComputedStyle(node).display === 'none' || node.closest('[data-print="hide"]') !== null && getComputedStyle(node.closest('[data-print="hide"]')).display === 'none'; }));
     const footer = await page.locator('[data-testid="print-footer"]').evaluate((node) => getComputedStyle(node).display !== 'none' && node.textContent.includes('/screen/07387595'));

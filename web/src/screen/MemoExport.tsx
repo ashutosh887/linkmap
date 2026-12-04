@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { DownloadIcon } from 'lucide-react';
+import { ClipboardCopyIcon, DownloadIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { buildMarkdown, loadStoreInfo } from '@/engine/markdown';
 import type { Memo } from '@/engine/types';
 import { site } from '@/content';
+import { buildFilingNote } from './filingNote';
 import { buildMemoJson } from './memoJson';
 import type { Rulings } from './rulingModel';
 import './memoPrint.css';
@@ -46,6 +47,13 @@ export function MemoExport({ memo, rulings }: { memo: Memo; rulings: Rulings }) 
     return `Saved linkmap-memo-${number}.json`;
   });
 
+  const filingNote = () => attempt(async () => {
+    const text = buildFilingNote(memo, rulings, await loadStoreInfo(), memoPermalink(number));
+    window.__linkmap.lastFilingNote = text;
+    await navigator.clipboard.writeText(text);
+    return 'Filing note copied as plain text';
+  });
+
   const copyLink = () => attempt(async () => {
     await navigator.clipboard.writeText(memoPermalink(number));
     setCopied(true);
@@ -72,8 +80,12 @@ export function MemoExport({ memo, rulings }: { memo: Memo; rulings: Rulings }) 
           {copied ? 'Copied' : 'Link'}
         </Button>
       </div>
+      <Button type="button" variant="outline" data-testid="export-filing-note" className="mt-2 h-11 w-full gap-2" onClick={() => void filingNote()}>
+        <ClipboardCopyIcon />
+        Copy as filing note
+      </Button>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        The Markdown and JSON files carry every statement, the store sha256 and the command that reruns the memo.
+        The filing note is plain text: verdicts per regime, the ownership chain, register pages and the Cypher statements cited. The Markdown and JSON files carry every statement, the store sha256 and the command that reruns the memo.
       </p>
       <p role="status" data-testid="export-status" className="mt-1 min-h-5 text-sm">{status}</p>
     </div>

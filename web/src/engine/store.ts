@@ -22,6 +22,7 @@ export interface Diagnostics {
   lastMarkdown?: string;
   lastWhatIf?: unknown;
   lastJson?: string;
+  lastFilingNote?: string;
   lastError?: string;
   lastPulled?: PullStats;
   firstMemoMs?: number;

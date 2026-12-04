@@ -332,7 +332,7 @@ PASS 390: graph view fits every node on screen
 PASS 390: graph owner toggles by keyboard
 PASS 390: suggestions list only screenable company numbers 01126618
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://127.0.0.1:55834/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:49414/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -340,17 +340,18 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 5.9 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 6.4 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 1.6 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.5 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
 PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 390: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 390: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
+PASS 390: filing note copied as plain text with verdicts, chain, register pages and statements 40 lines
 PASS 390: print view hides controls and shows the permalink [true,true,true]
-PASS 390: memo prints to PDF 265001 bytes
+PASS 390: memo prints to PDF 264985 bytes
 PASS 390: what-if lists the owners 1
 PASS 390: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 390: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -701,7 +702,7 @@ PASS 1280: graph text is legible 17.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: suggestions list only screenable company numbers 01126618
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://127.0.0.1:55834/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:49414/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -709,17 +710,18 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 6.2 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 6.0 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 1.2 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 1.4 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
 PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 1280: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 1280: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
+PASS 1280: filing note copied as plain text with verdicts, chain, register pages and statements 40 lines
 PASS 1280: print view hides controls and shows the permalink [true,true,true]
-PASS 1280: memo prints to PDF 242376 bytes
+PASS 1280: memo prints to PDF 242379 bytes
 PASS 1280: what-if lists the owners 1
 PASS 1280: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 1280: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -739,4 +741,5 @@ PASS 1280: /what-if returns 200 200
 PASS 1280: /what-if renders a heading
 PASS 1280: /what-if has no console errors
 PASS 1280: no page errors
+743 of 743 passed
 0 failed
