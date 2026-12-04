@@ -69,6 +69,7 @@ def listed_company_numbers():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--remote", required=True)
+    parser.add_argument("--reuse", action="store_true", help="reuse the CLI memos cached in the temp directory")
     args = parser.parse_args()
     found = classify()
     companies = found["companies"]
@@ -88,7 +89,7 @@ def main():
     chosen = list(dict.fromkeys(chosen))
     listed = set(listed_numbers) & set(chosen)
     cache = Path(tempfile.gettempdir()) / f"incomplete_parity_cli_v3_{SEED}.json"
-    if cache.exists():
+    if args.reuse and cache.exists():
         expected = json.loads(cache.read_text())
     else:
         with Pool(WORKERS) as pool:

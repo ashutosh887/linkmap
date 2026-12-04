@@ -199,7 +199,7 @@ def main():
         item["controlling_foreign"] = [b for b in item["controlling"] if kind(b["owner_id"]) == "outside_uk"]
         item["controlling_uk_off_register"] = [b for b in item["controlling"] if kind(b["owner_id"]) == "uk"]
     lines.append("INCOMPLETE owners: a Company owner off the Companies House register (external) with no incoming OWNS edge, so no PSC data above it. "
-                 "'real number' leaves out owners whose registration number is a placeholder (N/A, 00000000, NONE ...), which the current store merges into one node per placeholder (results/placeholder_owners.txt). "
+                 "'real number' leaves out owners whose registration number is a placeholder (N/A, 00000000, NONE ...), which the store keys on number, name and country of registration, so no two owners merge (results/placeholder_owners.txt). "
                  "'registered outside the UK' reads country_registered (else place_registered, else legal_authority) from the PSC records naming that registration number (scripts/contracts_owner_countries.py)")
     for key, label in (("external", "INCOMPLETE, a branch within 6 hops ends at an external company"),
                        ("external_real", "INCOMPLETE, a branch within 6 hops ends at an external company with a real registration number"),

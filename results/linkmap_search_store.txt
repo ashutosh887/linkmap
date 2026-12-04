@@ -1,0 +1,5 @@
+command: relate clone data/work/hybrid.rl data/work/linkmap-search.rl, then stat and shasum; built 2026-12-04 from linkmap.rl sha 7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9
+file: data/work/linkmap-search.rl
+bytes: 226,934,784
+sha256: 7156a19d5f4bfa5bc288a1ea5644cdd0f8888d31189c27b61671e0fee912d0ea
+companies with name_vec: 811,667

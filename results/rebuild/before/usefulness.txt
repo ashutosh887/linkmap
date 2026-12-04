@@ -1,0 +1,34 @@
+LinkMap usefulness: who a corporate-only register page leaves unnamed
+
+Method
+- Store: linkmap.rl, opened with --read-only. Nothing is written.
+- Population: Company nodes that are register filers (external = false) with at least one corporate PSC edge (OWNS or CONTROLS from a Company) and no person PSC edge (no OWNS or CONTROLS from a Person). This is a page that shows only corporate PSCs.
+- Question per company: does the effective_ownership chain computation, with the same OWNS chains of 1 to 4 hops as results/eval_results.txt, return a natural person (a Person node) as an ultimate owner?
+- Confirmed: at least one Person with eff_lo >= 25. Possible only: no confirmed Person, at least one Person with eff_hi >= 25. Neither: no Person reaches 25 even at the upper bound, or the chain ends at a company.
+- eff_lo and eff_hi are chain products of the register's published bands, summed over chains per owner and capped at 100.
+- Chain depth cap 4. Chains cannot revisit a node.
+- The batched statement in scripts/usefulness.py is a copy of queries/effective_ownership.cypher run for many companies at once. The script checks it against the unmodified queries/effective_ownership.cypher on a seeded sample of 300 companies; mismatches: 0.
+
+Population
+- Companies with a corporate-only PSC page: 460100
+- Of these with at least one corporate OWNS edge (a stake band): 423895
+- Measured: the full population, 460100 companies
+- Population sha256 (same format): ec9a052990ed724d4f1883b487e0dca1ed6ca332946d4a4edd9059d9e6168534
+
+Results (N = 460100)
+Named natural person, confirmed (eff_lo >= 25): 124042 (26.96%)
+Possible only (eff_hi >= 25, no confirmed person): 115070 (25.01%)
+Confirmed or possible: 239112 (51.97%)
+No person found: 220988 (48.03%)
+  of which at least one chain exists but no Person reaches 25 at the upper bound (the chain ends at a company, or the person stake is below 25): 154565
+  of which no complete OWNS chain within 4 hops (control-only corporate PSC, a cycle, or a chain longer than 4): 66423
+
+What Companies House shows on these pages: 0 natural persons by construction of the population.
+
+Limits
+- The store is a snapshot of the UK PSC register. A corporate PSC that is a foreign entity has no register entry above it, so the chain stops there.
+- Person identity is a normalised name plus birth year and month. Two people sharing both collapse into one node.
+- Bands, not exact stakes. Confirmed uses the lower bounds, so it is conservative.
+- This counts names LinkMap returns. It does not check them against an independent source; the live Companies House hand-check is a separate script.
+
+Runtime: 2907.9 s total, 2717.6 s for the measurement over 460100 companies.

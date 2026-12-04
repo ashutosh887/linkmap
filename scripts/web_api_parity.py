@@ -168,7 +168,11 @@ def main():
     parser.add_argument("--remote")
     parser.add_argument("--label", default="local build served from web/dist")
     parser.add_argument("--suffix", default="")
+    parser.add_argument("--reuse", action="store_true", help="reuse the browser and CLI runs cached in the temp directory")
     args = parser.parse_args()
+    if not args.reuse:
+        for name in ("web_api_run", "web_api_cli_random", "web_api_cli_screened", "web_api_cli_loops"):
+            (Path(tempfile.gettempdir()) / f"{name}{args.suffix}.json").unlink(missing_ok=True)
     numbers = all_numbers()
     chosen = random.Random(SEED).sample(numbers, SAMPLE)
     screened = screened_numbers(set(numbers))

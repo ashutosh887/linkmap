@@ -1,20 +1,20 @@
 live https://trylinkmap.vercel.app
 base: https://trylinkmap.vercel.app/
 page errors: 0
-engine load (wasm instantiate), ms: 476
-cold: navigation to first memo on screen, ms: 2653 (page script clock 2625)
+engine load (wasm instantiate), ms: 258
+cold: navigation to first memo on screen, ms: 1582 (page script clock 1526)
 cold: first shard, wire bytes 398698, json bytes 1559014
 memos opened: 251 (236 needed a shard fetch, 15 reused a cached shard)
-shard fetch ms over uncached opens: median 353, p95 892, max 1229
+shard fetch ms over uncached opens: median 322, p95 848, max 1261
 warm: pull a closure from a cached shard (extract + import), ms: median 1.6
-memo query time in WASM, ms: median 16.2, p95 22.7, max 34.9
-open to memo data (pull, import and all queries), ms wall: median 379, p95 814, max 1274
+memo query time in WASM, ms: median 12.9, p95 21.3, max 22.7
+open to memo data (pull, import and all queries), ms wall: median 350, p95 873, max 1292
 shard wire bytes: min 87348, median 408375, max 448673
 nodes pulled per memo: min 1, median 4, max 13
-search 'bank saderat': 2 hits of 2, 1 name chunk(s), 787 ms
-search 'tesco': 25 hits of 98, 1 name chunk(s), 374 ms
-search 'willett hotel': 1 hits of 1, None name chunk(s), 6408 ms
-search 'saderat': 0 hits of 0, 1 name chunk(s), 15 ms
-search 'bank saderat': 2 hits of 2, 1 name chunk(s), 0 ms
-search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 9 ms
-search 'ab': 0 hits of None, None name chunk(s), 0 ms
+search 'bank saderat': 2 hits of 2, 1 name chunk(s), 158 ms
+search 'tesco': 25 hits of 98, 1 name chunk(s), 489 ms
+search 'willett hotel': 1 hits of 1, None name chunk(s), 6056 ms
+search 'saderat': 0 hits of 0, 1 name chunk(s), 10 ms
+search 'bank saderat': 2 hits of 2, 1 name chunk(s), 1 ms
+search 'xyzzyq': 0 hits of 0, 1 name chunk(s), 8 ms
+search 'ab': 0 hits of None, None name chunk(s), 1 ms

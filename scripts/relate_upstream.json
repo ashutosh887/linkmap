@@ -1,0 +1,26 @@
+[
+  {
+    "id": "A",
+    "repo": "relatedb/relate",
+    "number": 1271,
+    "test_report": 7410686654
+  },
+  {
+    "id": "B",
+    "repo": "relatedb/relate-web",
+    "number": 95,
+    "fix_comment": 7409907383
+  },
+  {
+    "id": "C",
+    "repo": "relatedb/relate",
+    "number": 1276,
+    "test_report": 7410687296
+  },
+  {
+    "id": "D",
+    "repo": "relatedb/relate",
+    "number": 1289,
+    "diff_in_issue": true
+  }
+]
