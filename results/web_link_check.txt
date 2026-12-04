@@ -31,6 +31,7 @@ PASS results/relate_http_check.txt
 PASS results/rings_handcheck_live.txt
 PASS results/sanctions_join_counts.txt
 PASS results/sanctions_verdict_counts.txt
+PASS results/sanctions_verdicts.tsv
 PASS results/saved_queries_check.txt
 PASS results/search_timing.txt
 PASS results/shard_stats.txt
@@ -70,4 +71,4 @@ PASS scripts/what_if_check.py
 PASS scripts/what_if_handcheck.py
 PASS web/scripts/badge_check.mjs
 PASS web/scripts/portfolio_check.mjs
-72 of 72 linked repo paths and routes exist
+73 of 73 linked repo paths and routes exist

@@ -158,7 +158,7 @@ export default function CypherConsole({ number }: { number: string }) {
           }
         }}
         rows={12}
-        className="block max-h-[28rem] min-h-48 w-full resize-y rounded-md border border-border bg-card p-3 font-mono text-[0.8125rem] leading-relaxed text-foreground outline-none focus-visible:ring-3 focus-visible:ring-primary"
+        className="block max-h-[28rem] min-h-48 w-full resize-y rounded-md border border-border bg-card p-3 font-mono text-sm leading-relaxed text-foreground outline-none focus-visible:ring-3 focus-visible:ring-primary"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" data-testid="console-run" className="h-11 gap-1.5 px-4" disabled={busy || !text.trim()} onClick={() => void execute()}>
@@ -183,7 +183,7 @@ export default function CypherConsole({ number }: { number: string }) {
       </p>
       <div role="alert" aria-live="assertive">
         {error ? (
-          <Callout tone="danger" role="alert" data-testid="console-error" title="The query did not run"><p className="font-mono text-xs">{error}</p></Callout>
+          <Callout tone="danger" role="alert" data-testid="console-error" title="The query did not run"><p className="font-mono text-sm">{error}</p></Callout>
         ) : null}
       </div>
       <div aria-live="polite">
@@ -199,16 +199,16 @@ export default function CypherConsole({ number }: { number: string }) {
           role="region"
           aria-label="Query results"
           tabIndex={0}
-          className="max-h-[28rem] overflow-auto border-y border-border outline-none focus-visible:ring-3 focus-visible:ring-primary"
+          className="max-h-[28rem] overflow-auto rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-primary"
         >
           <Table data-testid="console-table">
             <TableHeader>
-              <TableRow>{columns.map((column) => <TableHead key={column} className="font-mono text-xs">{column}</TableHead>)}</TableRow>
+              <TableRow>{columns.map((column) => <TableHead key={column} className="font-mono text-sm">{column}</TableHead>)}</TableRow>
             </TableHeader>
             <TableBody>
               {result.rows.map((row, index) => (
                 <TableRow key={index}>
-                  {columns.map((column) => <TableCell key={column} className="max-w-md align-top font-mono text-xs whitespace-pre-wrap [overflow-wrap:anywhere]">{cellText(row[column])}</TableCell>)}
+                  {columns.map((column) => <TableCell key={column} className="max-w-md min-w-40 align-top font-mono text-sm whitespace-pre-wrap [overflow-wrap:anywhere]">{cellText(row[column])}</TableCell>)}
                 </TableRow>
               ))}
             </TableBody>

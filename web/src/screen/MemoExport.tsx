@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BracesIcon, CheckIcon, DownloadIcon, LinkIcon, PrinterIcon } from 'lucide-react';
+import { DownloadIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { buildMarkdown, loadStoreInfo } from '@/engine/markdown';
 import type { Memo } from '@/engine/types';
@@ -63,22 +63,19 @@ export function MemoExport({ memo, rulings }: { memo: Memo; rulings: Rulings }) 
       </Button>
       <div className="mt-2 grid grid-cols-3 gap-2">
         <Button type="button" variant="outline" data-testid="export-json" className="h-11 gap-1.5 px-2" onClick={() => void json()}>
-          <BracesIcon />
           JSON
         </Button>
         <Button type="button" variant="outline" data-testid="export-print" className="h-11 gap-1.5 px-2" onClick={() => window.print()}>
-          <PrinterIcon />
           PDF
         </Button>
         <Button type="button" variant="outline" data-testid="export-link" className="h-11 gap-1.5 px-2" onClick={() => void copyLink()}>
-          {copied ? <CheckIcon /> : <LinkIcon />}
-          Link
+          {copied ? 'Copied' : 'Link'}
         </Button>
       </div>
-      <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground lg:block">
-        Markdown or JSON with every statement and parameter, the store sha256, the snapshot date and the one command that reruns it. PDF prints the memo without the page controls.
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        The Markdown and JSON files carry every statement, the store sha256 and the command that reruns the memo.
       </p>
-      <p role="status" data-testid="export-status" className="mt-1 text-sm text-primary">{status}</p>
+      <p role="status" data-testid="export-status" className="mt-1 min-h-5 text-sm">{status}</p>
     </div>
     </>
   );

@@ -13,7 +13,7 @@ export const problems = [
   {
     title: `A list lookup finds ${ofac50.listed} of ${ofac50.confirmed} blocked companies. LinkMap finds all ${ofac50.confirmed}.`,
     body: 'The OFAC 50% rule blocks a company that listed parties own 50% or more of in aggregate, whether or not a list names the company. A search of the lists for the company\'s own name misses those companies.',
-    number: { value: `${ofac50.listed} of ${ofac50.confirmed}`, label: `UK companies blocked through listed companies that a list lookup finds. LinkMap finds all ${ofac50.confirmed} and shows the chain behind each` },
+    number: { value: `${ofac50.listed} of ${ofac50.confirmed}`, label: `UK companies blocked through listed owners that a list lookup finds. LinkMap finds all ${ofac50.confirmed} and shows the chain behind each` },
     source: { script: 'scripts/ofac50.py', file: 'results/ofac50_counts.txt' },
   },
   {

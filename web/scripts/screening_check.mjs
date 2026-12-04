@@ -18,13 +18,14 @@ const record = (name, ok, detail = '') => {
 };
 
 const two = (value) => Number(value).toFixed(2);
-const BASIS = '(registration number|name \\+ DOB month/year match, to review|name lead|name match)';
+const BASIS = '(registration number|name \\+ DOB month/year match, to review|name lead|name match|not listed, itself owned or controlled by listed parties)';
 const BLOCKER = new RegExp(`^(.*) \\[(\\w+|\\?), ${BASIS}\\]: (.*)$`);
 const DEBUG_TEXT = /[:=(,] ?(True|False|None)\b|\b(undefined|null|NaN)\b|chain\(s\)|\[(Company|Person)|rl-id|\d\.\d\d% to \d/;
 
 const parseRegime = (lines, regime) => {
   const result = { verdict: null, blockers: [] };
   for (const line of lines) {
+    if (/^(EU|UN): /.test(line)) break;
     if (line.startsWith(`${regime}: `)) {
       const ofac = line.match(/^OFAC: (blocked|possibly blocked), aggregate ([\d.]+)% to ([\d.]+)% .*directly listed: (True|False)$/);
       const uk = line.match(/^UK: (owned or controlled|possibly owned) \(.*directly designated: (True|False)$/);
@@ -35,7 +36,7 @@ const parseRegime = (lines, regime) => {
     }
     const blocker = line.match(BLOCKER);
     if (blocker) {
-      const entry = { name: blocker[1], kind: blocker[2], basis: blocker[3], paths: [] };
+      const entry = { name: blocker[1], kind: blocker[2], basis: blocker[3].startsWith('not listed, itself') ? 'owned by listed parties' : blocker[3], paths: [] };
       if (regime === 'OFAC') {
         const share = blocker[4].match(/^([\d.]+)% to ([\d.]+)% over (\d+) chain\(s\)$/);
         Object.assign(entry, { lo: two(share[1]), hi: two(share[2]), chains: Number(share[3]) });
@@ -158,7 +159,7 @@ for (const width of [390, 1280]) {
   record(`${width}: no raw loader text`, !/owns_company|\d+\/\d+/.test(await page.locator('#load-text').innerText()));
   record(`${width}: input usable while loading`, await page.evaluate(() => !document.getElementById('query').disabled));
   record(`${width}: any-company notice`, (await page.locator('#subset-notice').textContent()).includes(`Any of the ${companyCount} companies`), await page.locator('#subset-notice').textContent());
-  record(`${width}: not-legal-advice line`, (await page.locator('footer').innerText()).includes('Not legal advice. A lead list for a compliance analyst, every line re-runnable.'));
+  record(`${width}: not-legal-advice line`, (await page.locator('footer').innerText()).includes('Not legal advice. LinkMap gives a compliance analyst leads to review, and you can re-run every line.'));
   record(`${width}: every example chip shown`, (await page.locator('.chip').count()) === examples.length);
   for (const [index, entry] of examples.entries()) {
     await page.evaluate(() => document.querySelectorAll('details').forEach((item) => { item.open = true; }));
@@ -198,15 +199,16 @@ for (const width of [390, 1280]) {
   const unnamedValues = await pageValues(page);
   record(`${width}: 03356589 screening values match memo.py`, canonical(withoutPageOnly(unnamedValues.screening)) === canonical(expected['03356589'].screening));
   record(`${width}: memo says how many nodes were pulled`, /Pulled \d+ nodes? for this memo/.test(await page.locator('.pulled').innerText()), await page.locator('.pulled').innerText());
-  await page.fill('#query', '00000006');
+  await page.fill('#query', '00000086');
   await page.click('#search-button');
-  await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '00000006', null, { timeout: 60000 });
+  await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '00000086', null, { timeout: 60000 });
   record(`${width}: a company outside the old 159k subset opens`, true);
   await page.fill('#query', 'SC999999');
   await page.click('#search-button');
-  await page.waitForFunction(() => /No match/.test((document.getElementById('suggestions')?.innerText ?? '')));
-  record(`${width}: unknown number says no match`, true);
-  await page.locator('.chip').nth(3).click();
+  await page.waitForFunction(() => /No company numbered SC999999/.test(document.querySelector('[data-testid=notfound]')?.textContent ?? ''));
+  record(`${width}: unknown number says no company has it`, true);
+  await page.fill('#query', '01126618');
+  await page.click('#search-button');
   await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '01126618');
   const saderat = await page.locator('#memo').innerText();
   record(`${width}: directly listed company does not claim "no stake held"`, saderat.includes('Listed directly') && !saderat.includes('no stake held by a listed party'));
@@ -253,7 +255,7 @@ for (const width of [390, 1280]) {
   record(`${width}: unknown company number shows its own state`, true);
   await page.screenshot({ path: join(shots, `web_${width}_unknown.png`), fullPage: false });
   await page.context().route(/\/shards\/\d{4}\.json\.gz/, (route) => route.abort());
-  await page.fill('#query', '00000006');
+  await page.fill('#query', '00000086');
   await page.click('#search-button');
   await page.waitForFunction(() => /Could not reach the register data/.test((document.getElementById('memo')?.innerText ?? '')), null, { timeout: 90000 });
   record(`${width}: network failure shows an error with Try again`, (await page.locator('#memo .action').innerText()) === 'Try again');

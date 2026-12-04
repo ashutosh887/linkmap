@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { crossborder, estonia, formatInteger, globalStore, latvia, schemaCountsMeasured, slovakia } from '@/content/measured';
 import { Cite } from '@/components/SourceLine';
 import { cn } from '@/lib/utils';
+import { ArrowRightIcon } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface CoverageRow {
   id: string;
@@ -70,40 +73,47 @@ export const COVERAGE_ROWS: CoverageRow[] = [
   },
 ];
 
-export function Coverage({ className }: { className?: string }) {
+export function Coverage({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <div data-testid="coverage" className={cn('min-w-0', className)}>
-      <table className="w-full border-collapse text-left text-sm max-md:border-t max-md:border-foreground">
-        <caption className="sr-only">Registers LinkMap screens, with counts from the results files</caption>
-        <thead className="max-md:sr-only">
-          <tr className="border-b border-foreground">
-            <th scope="col" className="py-2 pr-4 font-semibold">Register</th>
-            <th scope="col" className="py-2 pr-4 text-right font-semibold">Entities</th>
-            <th scope="col" className="py-2 pr-4 text-right font-semibold">Links</th>
-            <th scope="col" className="py-2 pr-4 text-right font-semibold">Verdicts</th>
-            <th scope="col" className="py-2 font-semibold"><span className="sr-only">Open</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          {COVERAGE_ROWS.map((row) => (
-            <tr key={row.id} data-testid={`coverage-${row.id}`} className="grid grid-cols-2 gap-x-4 border-b border-border py-3 md:table-row md:py-0">
-              <th scope="row" className="col-span-2 py-0 pr-4 align-top font-normal md:py-3">
-                <span className="block font-semibold">{row.name}</span>
-                <span className="block text-muted-foreground">{row.scope}. <Cite file={row.file} className="text-xs" /></span>
-              </th>
-              <td className="num pr-4 align-top md:py-3 md:text-right md:whitespace-nowrap">{row.entities}</td>
-              <td className="num pr-4 align-top md:py-3 md:text-right md:whitespace-nowrap">{row.links}</td>
-              <td className="num pr-4 align-top md:py-3 md:text-right">{row.verdicts}</td>
-              <td className="align-top md:py-2 md:text-right">
-                <Link to={row.action.to} className="link inline-flex min-h-11 items-center whitespace-nowrap">{row.action.label}</Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-4 max-w-[68ch] text-sm text-muted-foreground">
-        <span className="num">{formatInteger(crossborder.links)}</span> ownership links cross a border between the UK, Latvia, Estonia and Slovakia; <span className="num">{formatInteger(crossborder.companies)}</span> companies are held through one, and <span className="num">{formatInteger(crossborder.twoBorders)}</span> chains cross two borders. <Cite file="results/crossborder_chains.txt" />
-      </p>
+      <div className="overflow-hidden rounded-xl border">
+        <Table>
+          <caption className="sr-only">Registers LinkMap screens, with counts from the results files</caption>
+          <TableHeader className="bg-muted/50">
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="pl-4">Register</TableHead>
+              <TableHead className="text-right">Entities</TableHead>
+              <TableHead className="hidden text-right sm:table-cell">Links</TableHead>
+              <TableHead className="hidden text-right md:table-cell">Verdicts</TableHead>
+              <TableHead className="pr-4 text-right"><span className="sr-only">Open</span></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {COVERAGE_ROWS.map((row) => (
+              <TableRow key={row.id} data-testid={`coverage-${row.id}`}>
+                <TableHead scope="row" className="h-auto py-3 pl-4 font-normal whitespace-normal">
+                  <span className="block font-medium">{row.name}</span>
+                  {compact ? null : <span className="mt-0.5 block max-w-[48ch] text-muted-foreground">{row.scope}. <Cite file={row.file} className="text-xs" /></span>}
+                </TableHead>
+                <TableCell className="num text-right">{row.entities}</TableCell>
+                <TableCell className="num hidden text-right text-muted-foreground sm:table-cell">{row.links}</TableCell>
+                <TableCell className="num hidden text-right text-muted-foreground md:table-cell">{row.verdicts}</TableCell>
+                <TableCell className="pr-2 text-right">
+                  <Link to={row.action.to} aria-label={row.action.label} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'min-h-11 min-w-11 gap-1 text-sm')}>
+                    <span className="max-sm:sr-only">Open</span>
+                    <ArrowRightIcon aria-hidden="true" />
+                  </Link>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      {compact ? null : (
+        <p className="mt-4 max-w-[68ch] text-sm text-muted-foreground">
+          <span className="num">{formatInteger(crossborder.links)}</span> ownership links cross a border between the UK, Latvia, Estonia and Slovakia; <span className="num">{formatInteger(crossborder.companies)}</span> companies are held through one, and <span className="num">{formatInteger(crossborder.twoBorders)}</span> chains cross two borders. <Cite file="results/crossborder_chains.txt" />
+        </p>
+      )}
     </div>
   );
 }

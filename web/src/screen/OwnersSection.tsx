@@ -1,11 +1,10 @@
 import { Fragment, lazy, Suspense, useState } from 'react';
 import { ArrowRightIcon } from 'lucide-react';
-import { Pill, Stamp } from '@/components/Pill';
+import { Button } from '@/components/ui/button';
 import { formatCompanyName } from '@/lib/companyName';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Callout } from '@/components/Callout';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StakeBar } from '@/components/StakeBar';
 import type { ChainRow, Memo, Owner } from '@/engine/types';
 import { BASIS_BADGES } from '@/engine/verdicts';
@@ -22,21 +21,19 @@ const initialView = (): GraphView => (typeof window !== 'undefined' && window.ma
 
 function ViewSwitch({ view, onChange }: { view: GraphView; onChange: (view: GraphView) => void }) {
   return (
-    <div role="group" aria-label="Show the owners as" className="inline-flex rounded-md border border-foreground p-[2px]">
+    <div role="group" aria-label="Show the owners as" className="inline-flex gap-1 rounded-lg bg-muted p-1">
       {(['list', 'graph'] as const).map((option) => (
-        <button
+        <Button
           key={option}
           type="button"
+          variant="ghost"
           aria-pressed={view === option}
           data-testid={`view-${option}`}
           onClick={() => onChange(option)}
-          className={cn(
-            'inline-flex min-h-10 items-center rounded-[3px] px-4 text-sm font-medium transition-colors',
-            view === option ? 'bg-foreground font-semibold text-background' : 'text-muted-foreground hover:text-foreground',
-          )}
+          className={cn('min-h-11 px-4', view === option ? 'bg-background shadow-sm hover:bg-background' : 'text-muted-foreground')}
         >
           {option === 'list' ? 'Chains' : 'Graph'}
-        </button>
+        </Button>
       ))}
     </div>
   );
@@ -46,9 +43,9 @@ const chainText = (chain: ChainRow) => chain.path.join(' \u2192 ');
 const chainStakes = (chain: ChainRow) => chain.lo_stakes.map((lo, index) => band(lo, chain.hi_stakes[index] ?? lo)).join(' \u00d7 ');
 
 const VERDICT_STYLE: Record<Owner['verdict'], string> = {
-  confirmed: 'border-foreground font-semibold text-foreground',
-  possible: 'border-caution text-caution',
-  'below 25%': 'border-border text-muted-foreground',
+  confirmed: 'font-semibold text-foreground',
+  possible: 'text-foreground',
+  'below 25%': 'text-muted-foreground',
 };
 
 function OwnerDetail({ owner }: { owner: Owner | undefined }) {
@@ -59,24 +56,24 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
   const rawHi = owner.chains.reduce((sum, chain) => sum + chain.chain_hi, 0);
   const capped = rawLo > 100 || rawHi > 100;
   return (
-    <Card data-testid="owner-detail" className="gap-4">
-      <CardHeader>
-        <CardTitle className="text-lg">
+    <div data-testid="owner-detail" className="border-t pt-6">
+      <div>
+        <h3 className="text-base font-semibold">
           {formatCompanyName(owner.name)}: <span className="num">{band(owner.lo, owner.hi)}</span>
-        </CardTitle>
-        <CardDescription className="max-w-prose leading-relaxed">
+        </h3>
+        <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
           Each chain multiplies the stakes along it; the chains add up{capped ? ' and are capped at 100%' : ''}. The answer rests on {owner.witnessK} of the {formatCount(owner.witnessN)} ownership links in this store; the witness statement under Cypher returns their ids.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </p>
+      </div>
+      <div className="mt-4">
         <ol className="chains space-y-3">
           {owner.chains.map((chain) => (
-            <li key={chain.rel_ids.join()} className="space-y-1.5 border-l-[3px] border-border py-1 pl-3 text-sm">
+            <li key={chain.rel_ids.join()} className="space-y-1.5 rounded-lg border bg-muted/30 px-4 py-3 text-sm">
               <div aria-label={chainText(chain)} className="flex flex-wrap items-center gap-1.5">
                 {chain.path.map((name, index) => (
                   <Fragment key={`${name}-${index}`}>
                     {index > 0 ? <ArrowRightIcon aria-hidden="true" className="size-3.5 text-muted-foreground" /> : null}
-                    <span className="rounded-md border border-border bg-background px-2 py-0.5 font-medium">{formatCompanyName(name)}</span>
+                    <span className="font-medium">{formatCompanyName(name)}</span>
                   </Fragment>
                 ))}
               </div>
@@ -84,11 +81,11 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 border-t border-border pt-3 text-sm font-bold num">Sum{capped ? ' (capped)' : ''}: {band(owner.lo, owner.hi)}</p>
+        <p className="mt-4 border-t pt-3 text-sm font-semibold num">Sum{capped ? ' (capped)' : ''}: {band(owner.lo, owner.hi)}</p>
         {owner.listings.length ? <p className="mt-2 text-sm text-muted-foreground">On the OFAC SDN list: {owner.listings.map(listingText).join('; ')}.</p> : null}
         {owner.ukListings.length ? <p className="mt-2 text-sm text-muted-foreground">On the UK sanctions list: {owner.ukListings.map(listingText).join('; ')}.</p> : null}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
@@ -105,7 +102,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
   const marks = graphMarks(memo);
   return (
     <>
-      <MemoSection id="graph" title="Ownership graph" lede="Each owner with the chain of stakes that reaches this company. The 25% and 50% lines on each bar are the tests' thresholds.">
+      <MemoSection id="graph" title="Who owns it" lede="Every chain of stakes from an owner down to this company, with any chain that blocks it marked.">
         <div className="space-y-6">
           {memo.edges.length ? (
             <>
@@ -122,16 +119,16 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
           {view === 'graph' || !memo.edges.length ? <OwnerDetail owner={selected} /> : null}
         </div>
       </MemoSection>
-      <MemoSection id="owners" title="Owners now, at the 25% threshold" lede="Each bar runs from 0 to 100% of the company. The shaded zone marks 50% or more.">
+      <MemoSection id="owners" title="Owners and their stakes" lede="Each owner's effective stake, with the chains multiplied and added. Each bar runs from 0 to 100% of the company; the shaded zone is 50% or more.">
         {memo.owners.length ? (
-          <Card variant="ruled" className="gap-0 overflow-hidden py-0">
+          <div>
             <Table data-testid="owners-table">
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="pl-4 text-muted-foreground">Owner</TableHead>
                   <TableHead className="hidden text-muted-foreground sm:table-cell">Type</TableHead>
                   <TableHead className="text-muted-foreground">Effective stake</TableHead>
-                  <TableHead className="text-muted-foreground">25% verdict</TableHead>
+                  <TableHead className="text-muted-foreground">At 25%</TableHead>
                   <TableHead className="hidden text-right text-muted-foreground md:table-cell">Chains</TableHead>
                   <TableHead className="hidden text-right text-muted-foreground md:table-cell">Witness count</TableHead>
                 </TableRow>
@@ -151,27 +148,25 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                           toggle(owner.ownerId);
                         }
                       }}
-                      className={cn('cursor-pointer', isSelected && 'selected bg-muted hover:bg-muted shadow-[inset_2px_0_0_var(--color-foreground)]')}
+                      className={cn('cursor-pointer', isSelected && 'selected bg-muted hover:bg-muted shadow-[inset_2px_0_0_var(--color-primary)]')}
                     >
                       <TableCell className="whitespace-normal pl-4">
                         <span className="font-medium" title={owner.name}>{formatCompanyName(owner.name)}</span>
                         {owner.listings.length || owner.ukListings.length ? (
-                          <Stamp tone="blocked" className="mt-1.5 flex h-auto min-h-0 w-fit max-w-full py-0.5 text-xs leading-snug whitespace-normal">
-                            <span>
-                              {owner.listings.length ? `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}` : ''}
-                              {owner.listings.length && owner.ukListings.length ? ', ' : ''}
-                              {owner.ukListings.length ? `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}` : ''}
-                            </span>
-                          </Stamp>
+                          <span className="mt-1 block text-sm font-medium text-danger">
+                            {owner.listings.length ? `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}` : ''}
+                            {owner.listings.length && owner.ukListings.length ? '; ' : ''}
+                            {owner.ukListings.length ? `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}` : ''}
+                          </span>
                         ) : null}
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{owner.type}</TableCell>
                       <TableCell className="min-w-24 sm:min-w-36">
-                        <span className="num block text-sm">{band(owner.lo, owner.hi)}</span>
+                        <span className="num block text-sm whitespace-nowrap">{band(owner.lo, owner.hi)}</span>
                         <StakeBar low={owner.lo} high={owner.hi} size="md" className="mt-2 max-w-56" />
                       </TableCell>
                       <TableCell>
-                        <Pill size="sm" className={cn('pill', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</Pill>
+                        <span className={cn('pill text-sm', VERDICT_STYLE[owner.verdict])}>{owner.verdict}</span>
                       </TableCell>
                       <TableCell className="num hidden text-right md:table-cell">{owner.chainCount}</TableCell>
                       <TableCell className="num hidden text-right md:table-cell">{owner.witnessK} of {formatCount(owner.witnessN)}</TableCell>
@@ -180,7 +175,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                 })}
               </TableBody>
             </Table>
-          </Card>
+          </div>
         ) : (
           <Callout title="No owners recorded">
             The register lists no person or company with significant control for this company. That is not proof that nobody owns it: it may be exempt, may state it has no registrable person, or may not have filed. Check Register flags below.

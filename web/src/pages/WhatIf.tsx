@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom';
 import { CodeBlock } from '@/components/CodeBlock';
 import { Seo } from '@/components/Seo';
 import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
 import { SourceLine, repoFile } from '@/components/SourceLine';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ROUTES } from '@/lib/routes';
 import data from '@/data/what_if.json';
@@ -37,9 +37,9 @@ type Sort = { key: SortKey; direction: Direction };
 
 const COLUMNS: { key: SortKey; label: string; numeric: boolean; first: Direction }[] = [
   { key: 'rank', label: 'Rank', numeric: true, first: 'ascending' },
-  { key: 'party', label: 'Party', numeric: false, first: 'ascending' },
+  { key: 'party', label: 'Owner', numeric: false, first: 'ascending' },
   { key: 'kind', label: 'Kind', numeric: false, first: 'ascending' },
-  { key: 'confirmed', label: 'Confirmed at 50%+', numeric: true, first: 'descending' },
+  { key: 'confirmed', label: 'Confirmed', numeric: true, first: 'descending' },
   { key: 'possible', label: 'Possible', numeric: true, first: 'descending' },
   { key: 'reached', label: 'Reached', numeric: true, first: 'descending' },
 ];
@@ -65,7 +65,7 @@ const sortRows = (rows: Row[], { key, direction }: Sort): Row[] => {
 };
 
 const SortIcon = ({ active, direction }: { active: boolean; direction: Direction }) => {
-  if (!active) return <ArrowUpDown aria-hidden className="size-4 shrink-0 opacity-50" />;
+  if (!active) return <ArrowUpDown aria-hidden className="size-4 shrink-0 opacity-50 max-md:hidden" />;
   return direction === 'ascending' ? <ArrowUp aria-hidden className="size-4 shrink-0" /> : <ArrowDown aria-hidden className="size-4 shrink-0" />;
 };
 
@@ -82,50 +82,43 @@ export default function WhatIf() {
   const { stats, transaction, handCheck } = data;
 
   return (
-    <>
+    <div className="pb-8">
       <Seo route={ROUTES.whatIf} />
-      <PageHeader title="What if one party were designated?">
-        <p>For each owner in the register, the companies the OFAC 50 Percent Rule would newly block if that one party alone were designated.</p>
+      <PageHeader title="What if one owner were designated?">
+        Owners ranked by how many UK companies would become blocked under the OFAC 50% rule if that owner alone were sanctioned.
       </PageHeader>
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
 
-        <section aria-labelledby="ranking-title">
-         <Card variant="ruled" className="border-t-0 pt-0">
-          <CardHeader>
-            <CardTitle><h2 id="ranking-title" className="text-xl">The top {data.rows.length} parties</h2></CardTitle>
-            <CardDescription>
-              It measures how much a party holds, not how likely a designation is. No real party is accused. Companies link to their screening memo.{' '}
-              <a href={repoFile('results/designation_impact.tsv')} className="link inline-flex min-h-11 items-center [overflow-wrap:anywhere]">Download the full ranking</a>
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative">
-                <label htmlFor="what-if-search" className="sr-only">Filter parties</label>
-                <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="what-if-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter by name or number" className="w-64 pl-9" />
-              </div>
-              {query ? <Button type="button" variant="ghost" onClick={() => setQuery('')}>Clear</Button> : null}
-              <p role="status" data-testid="what-if-count" className="num text-sm text-muted-foreground">{rows.length} of {data.rows.length}</p>
+      <Section
+        id="ranking"
+        title={`The top ${data.rows.length} owners`}
+        lede={<>It measures how much an owner holds, not how likely a designation is, and accuses no one. A linked name opens that company's memo. <a href={repoFile('results/designation_impact.tsv')} className="link">Download the full ranking</a>.</>}
+      >
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative w-full sm:w-72">
+              <label htmlFor="what-if-search" className="sr-only">Filter owners</label>
+              <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input id="what-if-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter by name or number" className="h-11 pl-9 text-base" />
             </div>
+            {query ? <Button type="button" variant="ghost" className="min-h-11" onClick={() => setQuery('')}>Clear</Button> : null}
+            <p role="status" data-testid="what-if-count" className="num text-sm text-muted-foreground">{rows.length} of {data.rows.length}</p>
           </div>
-            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted-foreground">
+          <p className="hidden flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted-foreground md:flex">
             <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 rounded-full bg-primary" />Confirmed: lower bound at 50% or more</span>
             <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2 w-6 rounded-full bg-primary/25" />Possible: upper bound only</span>
           </p>
-          <div role="region" aria-label="Ranked parties table, scrolls sideways on small screens" tabIndex={0} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&_[data-slot=table-container]]:max-h-[70vh] [&_[data-slot=table-container]]:overflow-y-auto">
-            <Table className="md:min-w-[46rem]">
-              <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0">
+          <div role="region" aria-label="Ranked owners" tabIndex={0} className="overflow-hidden rounded-xl border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_[data-slot=table-container]]:max-h-[70vh] [&_[data-slot=table-container]]:overflow-y-auto">
+            <Table>
+              <TableHeader className="sticky top-0 z-10 bg-muted shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0">
                 <TableRow className="hover:bg-transparent">
                   {COLUMNS.map((column) => {
                     const active = sort.key === column.key;
                     return (
-                      <TableHead key={column.key} aria-sort={active ? sort.direction : 'none'} className={`h-auto p-0 ${column.key === 'kind' ? 'max-md:hidden' : ''}`}>
+                      <TableHead key={column.key} aria-sort={active ? sort.direction : 'none'} className={`h-auto p-0 align-bottom ${column.key === 'kind' || column.key === 'reached' || column.key === 'possible' ? 'max-md:hidden' : ''}`}>
                         <button
                           type="button"
                           onClick={() => toggleSort(column)}
-                          className={`flex min-h-11 w-full items-center gap-1.5 px-2 font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${column.numeric ? 'justify-end text-right' : 'justify-start text-left'}`}
+                          className={`flex min-h-11 w-full items-center gap-1 px-1 font-medium md:px-2 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground ${column.numeric ? 'justify-end text-right' : 'justify-start text-left'}`}
                         >
                           {column.label}
                           <SortIcon active={active} direction={sort.direction} />
@@ -138,98 +131,85 @@ export default function WhatIf() {
               <TableBody>
                 {rows.map((row) => (
                   <TableRow key={row.rank} data-testid="what-if-row">
-                    <TableCell className="num w-14 text-right text-muted-foreground">{row.rank}</TableCell>
-                    <TableCell className="min-w-56 whitespace-normal">
-                      {row.memo ? <Link to={`/screen/${row.memo}`} className="inline-flex min-h-11 min-w-11 items-center py-1.5 font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-primary">{row.party}</Link> : <span className="inline-flex min-h-11 items-center py-1.5 font-medium">{row.party}</span>}
-                      {row.memo ? <span className="num ml-2 text-xs text-muted-foreground">{row.memo}</span> : null}
+                    <TableCell className="num w-10 pl-4 text-right text-muted-foreground">{row.rank}</TableCell>
+                    <TableCell className="whitespace-normal md:min-w-56">
+                      {row.memo ? <Link to={`/screen/${row.memo}`} className="inline-flex min-h-11 min-w-11 items-center py-1.5 font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">{row.party}</Link> : <span className="inline-flex min-h-11 items-center py-1.5 font-medium">{row.party}</span>}
+                      {row.memo ? <span className="num ml-2 text-sm text-muted-foreground max-md:block max-md:ml-0">{row.memo}</span> : null}
                     </TableCell>
                     <TableCell className="w-24 text-muted-foreground max-md:hidden">{row.kind === 'Person' ? 'Person' : 'Company'}</TableCell>
                     <TableCell className="md:w-72">
                       <div className="flex items-center justify-end gap-3">
-                        <div aria-hidden className="relative hidden h-2 min-w-24 flex-1 overflow-hidden rounded-[2px] bg-muted md:block">
+                        <div aria-hidden className="relative hidden h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted md:block">
                           <div className="absolute inset-y-0 left-0 bg-primary/25" style={{ width: `${(row.possible / maxPossible) * 100}%` }} />
                           <div className="absolute inset-y-0 left-0 bg-primary" style={{ width: `${(row.confirmed / maxPossible) * 100}%` }} />
                         </div>
-                        <span className="num w-12 text-right font-semibold whitespace-nowrap">{format(row.confirmed)}</span>
+                        <span className="num text-right font-semibold whitespace-nowrap md:w-12">{format(row.confirmed)}</span>
                       </div>
                     </TableCell>
-                    <TableCell className="num text-right">{format(row.possible)}</TableCell>
-                    <TableCell className="num text-right">{format(row.reached)}</TableCell>
+                    <TableCell className="num text-right max-md:hidden">{format(row.possible)}</TableCell>
+                    <TableCell className="num text-right max-md:hidden">{format(row.reached)}</TableCell>
                   </TableRow>
                 ))}
-                {rows.length === 0 ? <TableRow><TableCell colSpan={6} className="py-6 text-center text-muted-foreground">No party in the top {data.rows.length} matches.</TableCell></TableRow> : null}
+                {rows.length === 0 ? <TableRow><TableCell colSpan={6} className="py-6 text-muted-foreground">No owner in the top {data.rows.length} matches.</TableCell></TableRow> : null}
               </TableBody>
             </Table>
           </div>
-          </CardContent>
-         </Card>
-        </section>
+        </div>
+      </Section>
 
-        <section aria-labelledby="verified-title">
-          <h2 id="verified-title" className="text-2xl font-bold tracking-[-0.018em]">What was checked</h2>
-          <Card variant="ruled" className="mt-3 py-0">
-            <Table className="lg:table-fixed">
-              <TableHeader>
-                <TableRow className="hover:bg-transparent">
-                  <TableHead scope="col" className="w-40 px-3">Result</TableHead>
-                  <TableHead scope="col" className="px-3">Claim</TableHead>
-                  <TableHead scope="col" className="px-3 max-lg:hidden lg:w-[18rem]">Script and output</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow data-testid="what-if-number" className="align-top">
-                  <TableCell className="num px-3 py-4 align-top text-xl font-bold whitespace-nowrap text-foreground">{transaction.agreed} of {transaction.of}</TableCell>
-                  <TableCell className="px-3 py-4 align-top whitespace-normal">
-                    <p className="font-medium">Top parties where the transaction matches the ranking, each with a clean rollback</p>
-                    <div className="mt-2 lg:hidden"><SourceLine script="scripts/what_if_check.py" file="results/what_if_check.txt" /></div>
-                  </TableCell>
-                  <TableCell className="px-3 py-3 align-top whitespace-normal max-lg:hidden"><SourceLine script="scripts/what_if_check.py" file="results/what_if_check.txt" /></TableCell>
-                </TableRow>
-                <TableRow data-testid="what-if-number" className="align-top">
-                  <TableCell className="num px-3 py-4 align-top text-xl font-bold whitespace-nowrap text-foreground">{handCheck.standing} of {handCheck.of}</TableCell>
-                  <TableCell className="px-3 py-4 align-top whitespace-normal">
-                    <p className="font-medium">Reached companies still showing the designated party at its snapshot band, on every link, on the live Companies House PSC page</p>
-                    <p className="mt-1 max-w-prose text-sm text-muted-foreground">3 reached companies for each of 3 top parties, seed {handCheck.seed}. {handCheck.throughIntermediate} of the {handCheck.of} go through an intermediate company. The re-run on {handCheck.date} used {handCheck.freshRequests} fresh requests (cached pages). Filing pages were not fetched.</p>
-                    <div className="mt-2 lg:hidden"><SourceLine script="scripts/what_if_handcheck.py" file="results/what_if_handcheck.txt" /></div>
-                  </TableCell>
-                  <TableCell className="px-3 py-3 align-top whitespace-normal max-lg:hidden"><SourceLine script="scripts/what_if_handcheck.py" file="results/what_if_handcheck.txt" /></TableCell>
-                </TableRow>
-                <TableRow data-testid="what-if-number" className="align-top">
-                  <TableCell className="num px-3 py-4 align-top text-xl font-bold whitespace-nowrap text-foreground">{format(stats.partiesTenOrMore)}</TableCell>
-                  <TableCell className="px-3 py-4 align-top whitespace-normal">
-                    <p className="font-medium">Parties whose designation alone would put 10 or more companies at a confirmed 50% or more</p>
-                    <p className="mt-1 max-w-prose text-sm text-muted-foreground">{format(stats.partiesTwoOrMore)} parties reach 2 or more, out of {format(stats.partiesWithStake)} that own a company with a share band.</p>
-                    <div className="mt-2 lg:hidden"><SourceLine script="scripts/designation_impact.py" file="results/designation_impact.txt" /></div>
-                  </TableCell>
-                  <TableCell className="px-3 py-3 align-top whitespace-normal max-lg:hidden"><SourceLine script="scripts/designation_impact.py" file="results/designation_impact.txt" /></TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Card>
-        </section>
+      <Section id="verified" title="What was checked">
+        <div className="overflow-hidden rounded-xl border">
+        <Table className="lg:table-fixed">
+          <TableHeader className="bg-muted/50">
+            <TableRow className="hover:bg-transparent">
+              <TableHead scope="col" className="w-28 pl-4 sm:w-36">Result</TableHead>
+              <TableHead scope="col">Claim</TableHead>
+              <TableHead scope="col" className="max-lg:hidden lg:w-[18rem]">Script and output</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+                {[
+                  { value: `${transaction.agreed} of ${transaction.of}`, claim: 'Top parties where the transaction matches the ranking, each with a clean rollback', detail: null, script: 'scripts/what_if_check.py', file: 'results/what_if_check.txt' },
+                  { value: `${handCheck.standing} of ${handCheck.of}`, claim: 'Reached companies still showing the designated party at its snapshot band, on every link, on the live Companies House PSC page', detail: `3 reached companies for each of 3 top parties, seed ${handCheck.seed}. ${handCheck.throughIntermediate} of the ${handCheck.of} go through an intermediate company. The re-run on ${handCheck.date} used ${handCheck.freshRequests} fresh requests (cached pages). Filing pages were not fetched.`, script: 'scripts/what_if_handcheck.py', file: 'results/what_if_handcheck.txt' },
+                  { value: format(stats.partiesTenOrMore), claim: 'Parties whose designation alone would put 10 or more companies at a confirmed 50% or more', detail: `${format(stats.partiesTwoOrMore)} parties reach 2 or more, out of ${format(stats.partiesWithStake)} that own a company with a share band.`, script: 'scripts/designation_impact.py', file: 'results/designation_impact.txt' },
+                ].map((row) => (
+                  <TableRow key={row.file} data-testid="what-if-number" className="align-top hover:bg-transparent">
+                    <TableCell className="num py-4 pl-4 align-top text-xl font-semibold tracking-tight whitespace-nowrap">{row.value}</TableCell>
+                    <TableCell className="py-4 align-top whitespace-normal">
+                      <p className="font-medium">{row.claim}</p>
+                      {row.detail ? <p className="mt-1 max-w-prose text-sm text-muted-foreground">{row.detail}</p> : null}
+                      <div className="mt-2 lg:hidden"><SourceLine script={row.script} file={row.file} /></div>
+                    </TableCell>
+                    <TableCell className="py-3 align-top whitespace-normal max-lg:hidden"><SourceLine script={row.script} file={row.file} /></TableCell>
+                  </TableRow>
+                ))}
+          </TableBody>
+        </Table>
+        </div>
+      </Section>
 
-        <section aria-labelledby="method-title" className="grid gap-8 lg:grid-cols-2">
+      <Section id="method" title="How it is computed" lede="Each top owner is tested in a transaction that is rolled back, so the store never changes.">
+        <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 id="method-title" className="text-2xl font-bold tracking-[-0.018em]">Method: a rolled-back transaction</h2>
-            <ol className="mt-3 divide-y divide-border border-t border-foreground">
+            <ol className="divide-y rounded-xl border *:px-4 sm:*:px-5">
               {STEPS.map((step, index) => (
-                <li key={step} className="grid grid-cols-[2rem_1fr] py-3">
-                  <span className="num text-sm font-bold">{index + 1}</span>
+                <li key={step} className="grid grid-cols-[2.25rem_1fr] items-start py-3">
+                  <span className="num flex size-6 items-center justify-center rounded-full border bg-muted/50 text-xs font-medium">{index + 1}</span>
                   <span>{step}</span>
                 </li>
               ))}
             </ol>
             <p className="mt-3 text-sm text-muted-foreground">
-              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other listed parties. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="link inline-flex min-h-11 items-center">what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="link inline-flex min-h-11 items-center">designation_impact.py</a>.
+              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other listed parties. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="link">what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="link">designation_impact.py</a>.
             </p>
           </div>
-          <div id="reproduce" aria-labelledby="reproduce-title">
-            <h2 id="reproduce-title" className="text-2xl font-bold tracking-[-0.018em]">Reproduce it</h2>
+          <div id="reproduce">
+            <h3 className="font-semibold">Reproduce it</h3>
             <p className="mt-1 text-sm text-muted-foreground">From a clone with <code>linkmap.rl</code> at the root.</p>
             <div className="mt-3"><CodeBlock code={REPRODUCE} label="reproduce commands" /></div>
           </div>
-        </section>
-      </div>
-    </>
+        </div>
+      </Section>
+    </div>
   );
 }

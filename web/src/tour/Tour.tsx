@@ -12,14 +12,34 @@ interface Box {
 }
 
 const PAD = 6;
+const GAP = 12;
 const CARD_WIDTH = 340;
 
 const presentSteps = () => TOUR_STEPS.filter((step) => document.querySelector(step.target));
+
+const stickyOffset = () => {
+  let offset = 0;
+  for (const element of document.querySelectorAll<HTMLElement>('header, nav')) {
+    const style = window.getComputedStyle(element);
+    if (style.position !== 'sticky' && style.position !== 'fixed') continue;
+    const top = Number.parseFloat(style.top);
+    if (Number.isNaN(top) || top > 200) continue;
+    offset = Math.max(offset, top + element.offsetHeight);
+  }
+  return offset;
+};
+
+const isNarrow = () => window.innerWidth < 640;
+
+const roomBeside = (rect: DOMRect) => rect.right + GAP + CARD_WIDTH <= window.innerWidth - GAP || rect.left - GAP - CARD_WIDTH >= GAP;
+
+const reserveBelow = (rect: DOMRect, cardHeight: number) => (isNarrow() || !roomBeside(rect) ? cardHeight + 2 * GAP + PAD : PAD);
 
 export default function Tour({ onClose }: { onClose: () => void }) {
   const [steps] = useState(presentSteps);
   const [index, setIndex] = useState(0);
   const [box, setBox] = useState<Box | null>(null);
+  const [cardHeight, setCardHeight] = useState(240);
   const card = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const opener = useRef<Element | null>(document.activeElement);
@@ -35,18 +55,29 @@ export default function Tour({ onClose }: { onClose: () => void }) {
     const element = step ? document.querySelector(step.target) : null;
     if (!element) return setBox(null);
     const rect = element.getBoundingClientRect();
-    const height = Math.min(rect.height, window.innerHeight - 2 * PAD);
-    setBox({ top: rect.top - PAD, left: rect.left - PAD, width: rect.width + 2 * PAD, height: height + 2 * PAD });
+    const top = Math.max(rect.top, stickyOffset());
+    const floor = window.innerHeight - reserveBelow(rect, card.current?.offsetHeight ?? 240);
+    const bottom = Math.min(rect.bottom, floor);
+    if (bottom <= top) return setBox(null);
+    setBox({ top: top - PAD, left: rect.left - PAD, width: rect.width + 2 * PAD, height: bottom - top + 2 * PAD });
+    if (card.current) setCardHeight(card.current.offsetHeight);
   }, [step]);
 
   useLayoutEffect(() => {
     const element = step ? document.querySelector(step.target) : null;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    element?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (element) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rect = element.getBoundingClientRect();
+      const offset = stickyOffset();
+      const reserve = reserveBelow(rect, card.current?.offsetHeight ?? 240);
+      const room = window.innerHeight - offset - reserve;
+      const lift = rect.height < room ? (room - rect.height) / 2 : GAP;
+      window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - offset - lift), behavior: reduce ? 'auto' : 'smooth' });
+    }
     measure();
-    const timer = window.setTimeout(measure, 450);
+    const timers = [150, 450, 900].map((delay) => window.setTimeout(measure, delay));
     next.current?.focus({ preventScroll: true });
-    return () => window.clearTimeout(timer);
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [step, measure]);
 
   useEffect(() => {
@@ -92,16 +123,20 @@ export default function Tour({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const narrow = window.innerWidth < 640;
-  const below = box ? box.top + box.height + 12 : 80;
-  const fitsBelow = box ? below + 220 < window.innerHeight : true;
-  const cardStyle: React.CSSProperties = narrow
-    ? { left: 12, right: 12, bottom: 12 }
-    : {
-      left: Math.max(12, Math.min((box?.left ?? 12), window.innerWidth - CARD_WIDTH - 12)),
-      top: fitsBelow ? Math.max(72, below) : Math.max(72, (box?.top ?? 80) - 232),
-      width: CARD_WIDTH,
-    };
+  const placeCard = (): React.CSSProperties => {
+    if (isNarrow()) return { left: GAP, right: GAP, bottom: GAP };
+    const corner = { right: 2 * GAP, bottom: 2 * GAP, width: CARD_WIDTH };
+    if (!box) return corner;
+    const offset = stickyOffset();
+    const fitTop = Math.min(Math.max(box.top, offset + GAP), window.innerHeight - cardHeight - GAP);
+    const fitLeft = Math.min(Math.max(box.left, GAP), window.innerWidth - CARD_WIDTH - GAP);
+    if (box.left + box.width + GAP + CARD_WIDTH <= window.innerWidth - GAP) return { left: box.left + box.width + GAP, top: fitTop, width: CARD_WIDTH };
+    if (box.left - GAP - CARD_WIDTH >= GAP) return { left: box.left - GAP - CARD_WIDTH, top: fitTop, width: CARD_WIDTH };
+    if (box.top + box.height + GAP + cardHeight <= window.innerHeight - GAP) return { left: fitLeft, top: box.top + box.height + GAP, width: CARD_WIDTH };
+    if (box.top - GAP - cardHeight >= offset + GAP) return { left: fitLeft, top: box.top - GAP - cardHeight, width: CARD_WIDTH };
+    return corner;
+  };
+  const cardStyle = placeCard();
 
   return (
     <div data-testid="tour" className="fixed inset-0 z-[60]" onKeyDown={onKeyDown}>
@@ -110,7 +145,7 @@ export default function Tour({ onClose }: { onClose: () => void }) {
         <div
           aria-hidden="true"
           data-testid="tour-highlight"
-          className="pointer-events-none absolute rounded-lg ring-2 ring-primary shadow-[0_0_0_9999px] shadow-foreground/55 motion-safe:transition-all motion-safe:duration-300"
+          className="pointer-events-none absolute rounded-[4px] ring-2 ring-background shadow-[0_0_0_9999px] shadow-foreground/55"
           style={box}
         />
       ) : (
@@ -122,11 +157,11 @@ export default function Tour({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="tour-title"
         aria-describedby="tour-body"
-        className="absolute shadow-lg"
+        className="absolute"
         style={cardStyle}
       >
         <CardHeader>
-          <p className="text-sm font-medium text-primary" aria-live="polite">Step {index + 1} of {steps.length}</p>
+          <p className="text-sm text-muted-foreground" aria-live="polite">Step {index + 1} of {steps.length}</p>
           <CardTitle><h2 id="tour-title" className="text-xl">{step.title}</h2></CardTitle>
           <Button type="button" variant="ghost" size="icon-sm" aria-label="Close the tour" onClick={close} className="absolute top-3 right-3">
             <XIcon />

@@ -1,68 +1,52 @@
-import { Pill } from '@/components/Pill';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Stamp } from '@/components/Pill';
 import type { Listing, Memo } from '@/engine/types';
-import { EU_RULE, EU_RULE_URL, OFAC_RULE, OFAC_RULE_URL, UK_RULE, UK_RULE_URL, UN_RULE, UN_RULE_URL } from '@/engine/verdicts';
-import { cn } from '@/lib/utils';
+import { EU_RULE_URL, OFAC_RULE_URL, UK_RULE_URL, UN_RULE_URL } from '@/engine/verdicts';
 import { IncompleteNotice } from './IncompleteNotice';
 import { MemoSection } from './MemoSection';
 import { leadNotes, listingText } from './helpers';
-import { type Ruling, type Rulings } from './rulingModel';
+import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
-const STAMP = {
-  blocked: 'border-danger text-danger',
-  possible: 'border-caution text-caution',
-  ok: 'border-success text-success',
-} as const;
-
-interface CellProps {
+interface RowProps {
   regime: 'ofac' | 'uk' | 'eu' | 'un';
   title: string;
   subtitle: string;
   ruling: Ruling;
-  rule: string;
   ruleUrl: string;
   directNote: string | null;
 }
 
-function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote }: CellProps) {
+function RegimeRow({ regime, title, subtitle, ruling, ruleUrl, directNote }: RowProps) {
   const { description, word } = ruling;
   const unfinished = ruling.caveat !== null;
+  const tone = !ruling.loaded ? 'neutral' : unfinished ? 'possible' : toneOf(description.status);
   return (
-    <div
+    <li
       data-verdict={!ruling.loaded ? 'not-loaded' : unfinished ? 'incomplete' : description.status}
-      className="flex h-full flex-col gap-3 border-t border-foreground pt-4"
+      className="grid gap-x-10 gap-y-3 py-6 first:pt-0 last:pb-0 md:grid-cols-[12rem_minmax(0,1fr)]"
     >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h4 className="text-base font-bold">{title}</h4>
-          <p className="text-sm text-muted-foreground">{subtitle}</p>
-        </div>
-        {unfinished ? <Pill size="sm" tone="possible">INCOMPLETE</Pill> : !ruling.loaded ? <Pill size="sm">Not loaded</Pill> : null}
+      <div>
+        <h3 className="text-base font-semibold">{title}</h3>
+        <a href={ruleUrl} className="link inline-flex min-h-11 items-center text-sm text-muted-foreground md:min-h-0">{subtitle}</a>
       </div>
       <div
         data-testid={`regime-${regime}`}
         data-values={JSON.stringify(description.values)}
-        className="flex flex-1 flex-col gap-3"
+        className="min-w-0 space-y-3"
       >
-        <p
-          data-testid={`ruling-${regime}`}
-          className={cn(
-            'ruling-word w-fit max-w-full rounded-[3px] border-2 px-2.5 py-1 text-xl leading-tight font-bold tracking-[-0.01em] text-balance sm:text-2xl',
-            !ruling.loaded ? 'border-border-strong text-muted-foreground' : unfinished ? 'border-caution text-foreground' : STAMP[description.status],
-          )}
-        >
-          {word}
+        <p data-testid={`ruling-${regime}`} className="ruling-word">
+          <Stamp tone={tone} size="lg">{word}</Stamp>
+          {unfinished ? <Stamp tone="possible" size="lg" className="ml-2 align-middle">INCOMPLETE</Stamp> : null}
         </p>
-        <p className="text-base leading-relaxed">{description.headline}</p>
+        <p className="max-w-[64ch] leading-relaxed">{description.headline}</p>
         {ruling.caveat ? <p className="text-sm font-semibold">{ruling.caveat}</p> : null}
         {directNote ? <p className="text-sm text-muted-foreground">{directNote}</p> : null}
         {description.blockers.length ? (
-          <ul data-testid="blockers" className="blockers space-y-3 border-t border-border pt-3 text-sm">
+          <ul data-testid="blockers" className="blockers max-w-[72ch] space-y-3 text-sm">
             {description.blockers.map((blocker) => (
               <li key={blocker.line} data-values={JSON.stringify(blocker.values)}>
                 {blocker.line}
                 {blocker.paths.length ? (
-                  <ul data-testid="paths" className="paths mt-1.5 space-y-1 border-l-[3px] border-marker pl-3 text-sm text-muted-foreground">
+                  <ul data-testid="paths" className="paths mt-1.5 space-y-1 border-l-2 border-danger/40 pl-3 text-muted-foreground">
                     {blocker.paths.map((path) => <li key={path}>{path}</li>)}
                   </ul>
                 ) : null}
@@ -70,20 +54,8 @@ function RegimeCell({ regime, title, subtitle, ruling, rule, ruleUrl, directNote
             ))}
           </ul>
         ) : null}
-        {ruling.loaded ? (
-          <a href="#cypher" className="link mt-auto inline-flex min-h-11 items-center pt-1 text-sm">Show the query</a>
-        ) : null}
       </div>
-      <Accordion>
-        <AccordionItem value="rule" className="border-0 border-t border-border">
-          <AccordionTrigger className="py-3 font-sans text-sm">The rule</AccordionTrigger>
-          <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-            <p>{rule}</p>
-            <a href={ruleUrl} className="link mt-2 inline-flex min-h-11 items-center">Read the official text</a>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </div>
+    </li>
   );
 }
 
@@ -93,21 +65,17 @@ const directNote = (listings: Listing[], prefix: string) =>
 export function RulingSection({ memo, rulings }: { memo: Memo; rulings: Rulings }) {
   const notes = leadNotes(memo);
   return (
-    <MemoSection id="ruling" title="Ruling" divider={false}>
-      <p className="max-w-[64ch] text-lg leading-snug font-semibold">{rulings.summary}</p>
-      <p className="mt-2 max-w-[64ch] text-sm text-muted-foreground">
-        The same ownership graph under the US, UK and EU tests. They can disagree, and each ruling lists its own paths.
-      </p>
-      <div className="mt-6 grid items-stretch gap-x-8 gap-y-8 md:grid-cols-2">
-        <RegimeCell regime="ofac" title="OFAC" subtitle="United States, 50 Percent Rule" ruling={rulings.ofac} rule={OFAC_RULE} ruleUrl={OFAC_RULE_URL} directNote={directNote(memo.directListings, 'Listed directly')} />
-        <RegimeCell regime="uk" title="UK" subtitle="OFSI, owned or controlled" ruling={rulings.uk} rule={UK_RULE} ruleUrl={UK_RULE_URL} directNote={directNote(memo.directUkListings, 'Designated directly')} />
-        <RegimeCell regime="eu" title="EU" subtitle="Council, owned or controlled" ruling={rulings.eu} rule={EU_RULE} ruleUrl={EU_RULE_URL} directNote={null} />
-        <RegimeCell regime="un" title="UN" subtitle="Security Council list" ruling={rulings.un} rule={UN_RULE} ruleUrl={UN_RULE_URL} directNote={null} />
-      </div>
-      <div className="mt-6">
+    <MemoSection id="ruling" title="Ruling" lede="The same ownership graph under the US, UK and EU tests, each with the paths that decide it. Each rule name links to its official text.">
+      <ul className="divide-y divide-border">
+        <RegimeRow regime="ofac" title="OFAC" subtitle="United States, 50 Percent Rule" ruling={rulings.ofac} ruleUrl={OFAC_RULE_URL} directNote={directNote(memo.directListings, 'Listed directly')} />
+        <RegimeRow regime="uk" title="UK" subtitle="OFSI, owned or controlled" ruling={rulings.uk} ruleUrl={UK_RULE_URL} directNote={directNote(memo.directUkListings, 'Designated directly')} />
+        <RegimeRow regime="eu" title="EU" subtitle="Council, owned or controlled" ruling={rulings.eu} ruleUrl={EU_RULE_URL} directNote={null} />
+        <RegimeRow regime="un" title="UN" subtitle="Security Council list" ruling={rulings.un} ruleUrl={UN_RULE_URL} directNote={null} />
+      </ul>
+      <div className="mt-6 max-w-[72ch] space-y-3">
         <IncompleteNotice incomplete={memo.incomplete} />
+        {notes.length ? <p className="text-sm text-muted-foreground">{notes.join(' ')}</p> : null}
       </div>
-      {notes.length ? <p className="mt-3 text-sm text-muted-foreground">{notes.join(' ')}</p> : null}
     </MemoSection>
   );
 }

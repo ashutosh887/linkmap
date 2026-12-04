@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ChevronDownIcon, TerminalIcon } from 'lucide-react';
+import { ChevronDownIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MemoSection } from './MemoSection';
 import { readPermalink } from './consolePermalink';
@@ -17,7 +17,7 @@ export function ConsoleSection({ number }: { number: string }) {
     <MemoSection
       id="run-cypher"
       title="Run the Cypher"
-      lede={<>Pick a query from the repo, edit it and run it against the graph loaded in this tab for {number}. Nothing leaves the browser. Copy a link to share the query, or copy the command that runs it on linkmap.rl.</>}
+      lede={<>Edit any query from the repository and run it on the graph loaded in this tab for {number}. Nothing leaves the browser.</>}
     >
       <Button
         type="button"
@@ -28,7 +28,6 @@ export function ConsoleSection({ number }: { number: string }) {
         className="h-11 gap-2"
         onClick={() => setOpen((value) => !value)}
       >
-        <TerminalIcon />
         {open ? 'Hide the console' : 'Open the console'}
         <ChevronDownIcon className={open ? 'rotate-180 transition-transform' : 'transition-transform'} />
       </Button>

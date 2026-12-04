@@ -2,40 +2,20 @@ import { DEPTH } from '@/engine/memo';
 import { MemoExport } from './MemoExport';
 import type { Memo } from '@/engine/types';
 import { incompleteCount } from '@/engine/incomplete';
-import { formatCount } from '@/lib/format';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { formatCompanyName } from '@/lib/companyName';
 import { Stamp } from '@/components/Pill';
 import { Callout } from '@/components/Callout';
+import { CONTAINER } from '@/components/Section';
+import { cn } from '@/lib/utils';
 import { toneOf, type Ruling, type Rulings } from './rulingModel';
 
 const REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/';
 
-function Figure({ label, value }: { label: string; value: string | number }) {
+function Verdict({ label, ruling }: { label: string; ruling: Ruling }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 py-1.5">
-      <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="num text-lg font-bold">{value}</dd>
-    </div>
-  );
-}
-
-const SOURCE: Record<string, string> = {
-  OFAC: 'US Treasury SDN list',
-  UK: 'UK sanctions list',
-  EU: 'EU consolidated list',
-  UN: 'UN Security Council list',
-};
-
-function StatusLine({ label, ruling }: { label: string; ruling: Ruling }) {
-  return (
-    <div className="py-3" data-tone={ruling.description.status}>
-      <dt className="min-w-0 text-sm">
-        <span className="font-bold">{label}</span>{' '}
-        <span className="text-muted-foreground">{ruling.loaded ? SOURCE[label] : 'Not in the published store'}</span>
-      </dt>
-      <dd className="mt-1.5"><Stamp tone={ruling.caveat || !ruling.loaded ? 'neutral' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
+    <div className="flex min-w-0 flex-col items-start gap-2 rounded-lg border bg-card p-3" data-tone={ruling.description.status}>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+      <dd className="min-w-0"><Stamp tone={!ruling.loaded ? 'neutral' : ruling.caveat ? 'possible' : toneOf(ruling.description.status)}>{ruling.caveat ? 'Incomplete' : ruling.short}</Stamp></dd>
     </div>
   );
 }
@@ -45,59 +25,46 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
   const title = memo.company?.name ?? `Company ${memo.number}`;
   const confirmed = memo.owners.filter((owner) => owner.verdict === 'confirmed').length;
   const possible = memo.owners.filter((owner) => owner.verdict === 'possible').length;
-  const listedOwners = memo.owners.filter((owner) => owner.listings.length || owner.ukListings.length).length;
   const companyStatus = memo.company?.status ? `${memo.company.status}. ` : '';
   const gaps = incompleteCount(memo.incomplete);
   return (
-    <aside aria-label="Memo summary">
-    <Card variant="ruled" className="gap-5">
-      <CardHeader>
-        <CardTitle>
-          <h2 data-testid="company-name" className="company text-2xl leading-tight font-extrabold tracking-[-0.015em] [overflow-wrap:anywhere]">
+    <aside aria-label="Memo summary" className={cn(CONTAINER, 'pt-8 pb-6 sm:pt-10')}>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
+        <div className="min-w-0">
+          <h2 data-testid="company-name" className="company display text-3xl [overflow-wrap:anywhere] sm:text-5xl">
             <span title={title}>{formatCompanyName(title)}</span>
-            <span data-testid="company-number" className="number num mt-2 block text-sm font-normal text-muted-foreground">{memo.number}</span>
+            <span data-testid="company-number" className="number num mt-3 block font-mono text-sm font-normal tracking-normal text-muted-foreground">{memo.number}</span>
           </h2>
-        </CardTitle>
-        {named ? null : (
-          <CardDescription className="unnamed">
-            Name not in the 1 Dec snapshot; <a href={`${REGISTER}${encodeURIComponent(memo.number)}`} className="link">see Companies House</a>.
-          </CardDescription>
-        )}
-        <CardDescription className="status-line mt-1 leading-relaxed">
-          Screening memo. {companyStatus}{confirmed} owner{confirmed === 1 ? '' : 's'} confirmed at 25% or more, {possible} possible. Computed in {memo.totalMs.toFixed(0)} ms, depth cap {DEPTH} hops.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <dl className="divide-y divide-border border-y border-border">
-          <StatusLine label="OFAC" ruling={rulings.ofac} />
-          <StatusLine label="UK" ruling={rulings.uk} />
-          <StatusLine label="EU" ruling={rulings.eu} />
-          <StatusLine label="UN" ruling={rulings.un} />
-        </dl>
-        {rulings.finding.length ? (
-          <Callout tone="caution" data-testid="designation-finding" className="mt-3">
-            {rulings.finding.map((line) => <p key={line}>{line}</p>)}
-          </Callout>
-        ) : null}
-        {gaps ? (
-          <p data-testid="incomplete-summary" className="mt-3 text-sm font-medium">
-            INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling section.
+          {named ? null : (
+            <p className="unnamed mt-2 text-sm text-muted-foreground">
+              Name not in the 1 Dec snapshot; <a href={`${REGISTER}${encodeURIComponent(memo.number)}`} className="link">see Companies House</a>.
+            </p>
+          )}
+          <p className="status-line mt-3 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">
+            Screening memo. {companyStatus}{confirmed} owner{confirmed === 1 ? '' : 's'} confirmed at 25% or more, {possible} possible. Computed in {memo.totalMs.toFixed(0)} ms, depth cap {DEPTH} hops.
           </p>
-        ) : null}
-      </CardContent>
-      <CardContent>
-        <Separator />
-        <dl className="mt-2">
-          <Figure label="Owners at 25% or more" value={confirmed} />
-          <Figure label="Possible owners" value={possible} />
-          <Figure label="Owners on a list" value={listedOwners} />
-          <Figure label="Links in this store" value={formatCount(memo.owners[0]?.witnessN ?? 0)} />
-        </dl>
-      </CardContent>
-      <CardContent>
-        <MemoExport memo={memo} rulings={rulings} />
-      </CardContent>
-    </Card>
+          <p className="mt-8 text-lg font-semibold">{rulings.summary}.</p>
+          <dl className="mt-4 grid max-w-3xl grid-cols-2 gap-3 md:grid-cols-4">
+            <Verdict label="OFAC" ruling={rulings.ofac} />
+            <Verdict label="UK" ruling={rulings.uk} />
+            <Verdict label="EU" ruling={rulings.eu} />
+            <Verdict label="UN" ruling={rulings.un} />
+          </dl>
+          {rulings.finding.length ? (
+            <Callout data-testid="designation-finding" className="mt-4 max-w-[64ch]">
+              {rulings.finding.map((line) => <p key={line}>{line}</p>)}
+            </Callout>
+          ) : null}
+          {gaps ? (
+            <p data-testid="incomplete-summary" className="mt-4 text-sm font-medium text-caution">
+              INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling.
+            </p>
+          ) : null}
+        </div>
+        <div className="lg:pt-2">
+          <MemoExport memo={memo} rulings={rulings} />
+        </div>
+      </div>
     </aside>
   );
 }

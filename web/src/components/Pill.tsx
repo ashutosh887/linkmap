@@ -1,17 +1,17 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 export type PillTone = 'neutral' | 'blocked' | 'possible' | 'clear';
 export type StampTone = PillTone;
 
-const TONE: Record<PillTone, string> = {
-  neutral: 'border-border-strong text-foreground',
-  blocked: 'border-danger text-danger',
-  possible: 'border-caution text-caution',
-  clear: 'border-success text-success',
+export const TONE: Record<PillTone, string> = {
+  neutral: 'border-border bg-background text-foreground',
+  blocked: 'border-danger/20 bg-danger-soft text-danger',
+  possible: 'border-caution/25 bg-caution-soft text-caution',
+  clear: 'border-success/20 bg-success-soft text-success',
 };
-
-const BASE = 'inline-flex w-fit shrink-0 items-center gap-1.5 border bg-card font-semibold whitespace-nowrap';
 
 interface PillProps {
   tone?: PillTone;
@@ -22,9 +22,9 @@ interface PillProps {
 
 export function Pill({ tone = 'neutral', size = 'md', className, children }: PillProps) {
   return (
-    <span data-tone={tone} className={cn(BASE, 'rounded-sm', size === 'sm' ? 'h-6 px-1.5 text-xs' : 'h-7 px-2 text-sm', TONE[tone], className)}>
+    <Badge variant="outline" data-tone={tone} className={cn(size === 'sm' ? 'h-5 text-xs' : 'h-6 px-2.5 text-xs', TONE[tone], className)}>
       {children}
-    </span>
+    </Badge>
   );
 }
 
@@ -36,21 +36,20 @@ interface StampProps {
   children: ReactNode;
 }
 
-export function Stamp({ tone, size = 'md', animate = false, className, children }: StampProps) {
+export function Stamp({ tone, size = 'md', className, children }: StampProps) {
   return (
-    <span
+    <Badge
+      variant="outline"
       data-tone={tone}
       className={cn(
-        BASE,
-        'rounded-[3px] border-2 font-bold tracking-[0.01em]',
-        size === 'lg' ? 'min-h-11 max-w-full px-3 py-1.5 text-base leading-tight whitespace-normal sm:text-lg' : 'min-h-7 max-w-full px-2 text-sm whitespace-normal',
-        animate && 'motion-safe:animate-[ink-down_220ms_ease-out_both]',
+        'h-auto max-w-full rounded-md font-semibold whitespace-normal',
+        size === 'lg' ? 'min-h-8 px-3 py-1 text-sm' : 'min-h-6 px-2.5 py-0.5 text-xs',
         TONE[tone],
         className,
       )}
     >
       {children}
-    </span>
+    </Badge>
   );
 }
 
@@ -59,16 +58,12 @@ export function FilterPill({ active, count, className, children, ...props }: But
     <button
       type="button"
       aria-pressed={active}
-      className={cn(
-        'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-150',
-        active ? 'border-foreground bg-foreground text-background' : 'border-border bg-card text-foreground hover:border-foreground',
-        className,
-      )}
+      className={cn(buttonVariants({ variant: active ? 'secondary' : 'outline' }), 'min-h-11 gap-2 rounded-full px-4', active && 'border-foreground/15 text-foreground', className)}
       {...props}
     >
       {children}
       {count !== undefined ? (
-        <span className={cn('num min-w-5 text-center text-xs', active ? 'text-background/80' : 'text-muted-foreground')}>{count}</span>
+        <span className={cn('num min-w-5 text-center text-xs', active ? 'text-foreground' : 'text-muted-foreground')}>{count}</span>
       ) : null}
     </button>
   );

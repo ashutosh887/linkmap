@@ -8,16 +8,16 @@ const linkClass = 'link inline-flex min-h-11 items-center';
 export function OpenInBlock() {
   return (
     <section id="open-in" aria-labelledby="open-in-title" className="scroll-mt-24">
-      <h2 id="open-in-title" className="text-2xl font-bold tracking-[-0.018em] sm:text-title">Open in Neo4j, or in your agent</h2>
+      <h2 id="open-in-title" className="text-2xl font-semibold tracking-[-0.018em] sm:text-title">Open in Neo4j, or in your agent</h2>
       <p className="prose-measure mt-2 text-muted-foreground">The same linkmap.rl opens in Neo4j Browser and the official drivers over Bolt, and in any MCP client. Every step was run, and its output is in results/.</p>
 
       <div className="mt-6 space-y-12">
         <div className="space-y-8">
-          <h3 className="border-t border-foreground pt-4 text-xl font-bold">Neo4j Browser over Bolt</h3>
+          <h3 className="border-t pt-4 text-xl font-semibold">Neo4j Browser over Bolt</h3>
           <ol className="space-y-5">
             {openInNeo4j.steps.map((step, index) => (
               <li key={step.text} className="grid gap-2 sm:grid-cols-[2rem_1fr]">
-                <span className="num text-base font-bold text-foreground" aria-hidden="true">{index + 1}</span>
+                <span className="num text-base font-semibold text-foreground" aria-hidden="true">{index + 1}</span>
                 <div className="min-w-0 max-w-3xl space-y-2">
                   <p><span className="sr-only">Step {index + 1}. </span>{step.text}</p>
                   {step.command ? <CodeBlock code={step.command} label={`step ${index + 1}`} /> : null}
@@ -28,10 +28,10 @@ export function OpenInBlock() {
           <p className="text-sm text-muted-foreground">
             Saved queries: <a href={repoFile('scripts/bolt/linkmap_saved_queries.csv')} className={linkClass}>linkmap_saved_queries.csv</a>. Walk-through: <a href={repoFile('README.md#neo4j-browser')} className={linkClass}>README, Neo4j Browser</a>.
           </p>
-          <dl className="divide-y divide-border border-y border-border">
+          <dl className="divide-y rounded-xl border *:px-4 sm:*:px-5">
             {openInNeo4j.facts.map((fact) => (
               <div key={fact.value} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_12rem] sm:items-baseline">
-                <dd className="num text-xl leading-tight font-bold">{fact.value}</dd>
+                <dd className="num text-xl leading-tight font-semibold">{fact.value}</dd>
                 <dt className="text-sm">{fact.label}</dt>
                 <dd><Cite file={fact.source} /></dd>
               </div>
@@ -53,7 +53,7 @@ export function OpenInBlock() {
         </div>
 
         <div className="space-y-8">
-          <h3 className="border-t border-foreground pt-4 text-xl font-bold">MCP, read-only</h3>
+          <h3 className="border-t pt-4 text-xl font-semibold">MCP, read-only</h3>
           <div className="max-w-3xl space-y-3">
             <p className="text-muted-foreground">Point an MCP client at the store. It gets two tools, and write and schema statements are rejected.</p>
             <CodeBlock code={openInMcp.command} label="MCP server command" />
@@ -64,7 +64,7 @@ export function OpenInBlock() {
             </ul>
           </div>
           <div>
-            <h4 className="text-lg font-bold">Recorded questions and answers</h4>
+            <h4 className="text-lg font-semibold">Recorded questions and answers</h4>
             <ol className="mt-3 divide-y divide-border">
               {openInMcp.questions.map((item) => (
                 <li key={item.question} className="grid gap-1 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-8">
@@ -80,7 +80,7 @@ export function OpenInBlock() {
             <div className="mt-2"><SourceLine {...openInMcp.source} /></div>
           </div>
           <div className="max-w-3xl space-y-3">
-            <h4 className="text-lg font-bold">Install the Relate skill</h4>
+            <h4 className="text-lg font-semibold">Install the Relate skill</h4>
             <p className="text-muted-foreground">{openInMcp.skill.note}</p>
             <CodeBlock code={openInMcp.skill.command} label="skill install command" />
           </div>

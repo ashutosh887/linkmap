@@ -29,6 +29,9 @@ for (const width of [390, 1280]) {
     await page.goto(`${base}${path.replace(/^\//, '')}`);
     return page;
   };
+  const step = async (index, body) => {
+    try { await body(); } catch (error) { check(`${tag} block ${index} completes`, false, error.message.split('\n')[0]); }
+  };
 
   for (const route of routes) {
     const page = await open(route);
@@ -52,7 +55,7 @@ for (const width of [390, 1280]) {
     await page.close();
   }
 
-  {
+  await step(1, async () => {
     const page = await open('/');
     await page.waitForTimeout(600);
     if (width < 768) {
@@ -77,14 +80,14 @@ for (const width of [390, 1280]) {
       check(`${tag} wordmark returns home`, true);
     }
     await page.close();
-  }
+  });
 
-  {
-    const page = await open('/how-it-works');
+  await step(2, async () => {
+    const page = await open('/');
     await page.waitForTimeout(600);
     const tabs = page.getByRole('tab');
     const count = await tabs.count();
-    check(`${tag} three tabs`, count === 3, String(count));
+    check(`${tag} five surface tabs on the home page`, count === 5, String(count));
     const seen = new Set();
     for (let index = 0; index < count; index += 1) {
       await tabs.nth(index).click();
@@ -93,7 +96,7 @@ for (const width of [390, 1280]) {
       seen.add(panel);
       check(`${tag} tab ${index + 1} selected`, (await tabs.nth(index).getAttribute('aria-selected')) === 'true');
     }
-    check(`${tag} tabs show different panels`, seen.size === 3);
+    check(`${tag} tabs show different panels`, seen.size === count);
     await tabs.nth(0).click();
     const copy = page.getByRole('button', { name: /copy/i }).first();
     if (await copy.count()) {
@@ -113,9 +116,9 @@ for (const width of [390, 1280]) {
     });
     check(`${tag} focus ring visible on Tab`, focused);
     await page.close();
-  }
+  });
 
-  {
+  await step(3, async () => {
     const page = await open('/what-if');
     await page.waitForSelector('[data-testid="what-if-row"]');
     check(`${tag} what-if shows 200 rows`, (await page.locator('[data-testid="what-if-row"]').count()) === 200);
@@ -134,13 +137,13 @@ for (const width of [390, 1280]) {
     check(`${tag} what-if search with no match shows none`, (await page.locator('[data-testid="what-if-row"]').count()) === 0);
     check(`${tag} what-if shows the verified numbers`, (await page.locator('[data-testid="what-if-number"]').count()) === 3);
     await page.close();
-  }
+  });
 
-  {
+  await step(4, async () => {
     const page = await open('/screen/01544410');
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
-    const accordion = page.getByRole('button', { name: 'The rule' }).first();
+    const accordion = page.locator('#cypher button[aria-expanded]').first();
     await accordion.click();
     check(`${tag} accordion expands`, (await accordion.getAttribute('aria-expanded')) === 'true');
     await accordion.click();
@@ -182,9 +185,9 @@ for (const width of [390, 1280]) {
     await page.keyboard.press('Enter');
     check(`${tag} graph owner toggles by keyboard`, (await owner.getAttribute('aria-pressed')) !== null);
     await page.close();
-  }
+  });
 
-  {
+  await step(5, async () => {
     const page = await open('/screen');
     await ready(page);
     await page.fill('#query', 'bank sad');
@@ -213,9 +216,9 @@ for (const width of [390, 1280]) {
     await page.waitForFunction(() => document.querySelector('[data-testid="company-number"]')?.textContent?.includes('07387595'));
     check(`${tag} forward returns to the next company`, page.url().endsWith('/screen/07387595'));
     await page.close();
-  }
+  });
 
-  {
+  await step(6, async () => {
     const page = await open('/screen/01544410');
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
@@ -224,9 +227,9 @@ for (const width of [390, 1280]) {
     await page.waitForSelector('[data-testid="company-number"]');
     check(`${tag} direct load and refresh of /screen/01544410`, (await page.locator('[data-testid="company-number"]').innerText()).includes('01544410'));
     await page.close();
-  }
+  });
 
-  {
+  await step(7, async () => {
     const page = await open('/screen/02873779');
     const chunks = [];
     page.on('request', (request) => chunks.push(request.url()));
@@ -272,9 +275,9 @@ for (const width of [390, 1280]) {
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} console copy puts the query on the clipboard`, copied === 'MATCH (n) RETURN count(n) AS n', copied);
     await page.close();
-  }
+  });
 
-  {
+  await step(8, async () => {
     const page = await context.newPage();
     page.on('pageerror', (error) => errors.push(`/screen/07387595 ${error.message}`));
     await page.goto(`${base}screen/07387595`);
@@ -296,9 +299,9 @@ for (const width of [390, 1280]) {
     if (pdf) check(`${tag} memo prints to PDF`, pdf.length > 10000, `${pdf.length} bytes`);
     await page.emulateMedia({ media: 'screen' });
     await page.close();
-  }
+  });
 
-  {
+  await step(9, async () => {
     const page = await open('/screen/01544410');
     await ready(page);
     await page.waitForSelector('[data-testid="what-if-memo"]');
@@ -311,14 +314,14 @@ for (const width of [390, 1280]) {
     const summary = await page.locator('[data-testid="what-if-summary"]').innerText();
     check(`${tag} what-if states the outcome`, /Designating .* alone/.test(summary), summary);
     await page.close();
-  }
+  });
 
-  {
+  await step(10, async () => {
     const page = await open('/');
     await page.evaluate(() => localStorage.removeItem('linkmap.tour.dismissed'));
     await page.waitForTimeout(400);
     await page.locator('[data-testid="tour-start"]').first().click();
-    await page.waitForURL(/\/screen\/02873779/);
+    await page.waitForURL(/\/screen\/13645992/);
     await ready(page);
     const tour = page.locator('[data-testid="tour"]');
     await tour.waitFor({ timeout: 60000 });
@@ -345,7 +348,7 @@ for (const width of [390, 1280]) {
     await page.locator('[data-testid="tour-next"]').click();
     check(`${tag} tour Done closes`, (await page.locator('[data-testid="tour"]').count()) === 0);
     await page.close();
-  }
+  });
 
   for (const route of ['/portfolio', '/what-if']) {
     const page = await context.newPage();
@@ -367,5 +370,5 @@ for (const width of [390, 1280]) {
 await browser.close();
 server?.close();
 console.log(lines.join('\n'));
-writeFileSync(join(web, '..', 'results', live ? 'web_interaction_check_live.txt' : 'web_interaction_check.txt'), `${lines.join('\n')}\n${failed} failed\n`);
+writeFileSync(join(web, '..', 'results', live ? 'web_interaction_check_live.txt' : 'web_interaction_check.txt'), `${lines.join('\n')}\n${lines.length - failed} of ${lines.length} passed\n${failed} failed\n`);
 process.exit(failed ? 1 : 0);

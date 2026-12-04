@@ -14,7 +14,7 @@ export const faq = [
   },
   {
     question: 'How is this different from searching a sanctions list?',
-    answer: `A list names parties, not the companies they own. Counting listed companies only, the OFAC 50% rule blocks ${ofac50.confirmed} UK companies, and a list lookup finds ${ofac50.listed} of them. LinkMap finds all ${ofac50.confirmed} and shows the chain that blocks each one (results/ofac50_counts.txt).`,
+    answer: `A list names parties, not the companies they own. Counting every strongly listed owner, company or person, the OFAC 50% rule blocks ${ofac50.confirmed} UK companies, and a list lookup finds ${ofac50.listed} of them. LinkMap finds all ${ofac50.confirmed} and shows the chain that blocks each one (results/ofac50_counts.txt).`,
   },
   {
     question: 'Why do the US and UK tests give different answers?',

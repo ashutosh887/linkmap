@@ -58,15 +58,15 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       id="badge"
       testId="badge"
       title="Embed this verdict"
-      lede="A small badge of this memo's four regime results, drawn in your browser. It shows the snapshot date and never updates."
+      lede="A badge of this memo's four results for a README or a wiki page. It carries the snapshot date and never updates."
     >
-      <p className="inline-block border border-border px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" /></p>
+      <div tabIndex={0} role="region" aria-label="Badge preview" className="max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-foreground"><p className="inline-block border border-border px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" className="h-6 w-auto max-w-none" /></p></div>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('HTML snippet', snippets.html)}><CopyIcon />Copy HTML</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={() => void copy('Markdown snippet', snippets.markdown)}><CopyIcon />Copy Markdown</Button>
         <Button type="button" variant="outline" className="gap-2" onClick={download}><DownloadIcon />Download SVG</Button>
       </div>
-      <p role="status" className="mt-2 min-h-5 text-sm text-primary">{status}</p>
+      <p role="status" className="mt-2 min-h-5 text-sm">{status}</p>
       <Accordion className="mt-2 max-w-prose">
         <AccordionItem value="notes" className="border-0">
           <AccordionTrigger className="py-2 font-sans text-sm">Limits of the badge</AccordionTrigger>

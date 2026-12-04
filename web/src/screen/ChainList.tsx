@@ -40,7 +40,7 @@ function OwnerChains({ owner, memo, selected, onSelect, marks }: { owner: Owner;
   const listed = (marks.get(owner.name) ?? []).length > 0;
   const target = memo.company?.name ?? '';
   return (
-    <li className={cn('px-1 py-4 sm:p-5', selected && 'shadow-[inset_2px_0_0_var(--color-foreground)]')}>
+    <li className={cn('py-5 pr-1 pl-3', selected && 'shadow-[inset_2px_0_0_var(--color-primary)]')}>
       <button
         type="button"
         data-testid="graph-owner"
@@ -80,14 +80,14 @@ export function ChainList({ memo, selectedId, onSelect, marks }: Props) {
   if (!owners.length) return null;
   const shown = allOwners ? owners : owners.slice(0, OWNERS_SHOWN);
   return (
-    <div data-testid="graph" className="overflow-hidden border-y border-foreground bg-card">
+    <div data-testid="graph" className="overflow-hidden rounded-xl border">
       <ul className="divide-y divide-border">
         {shown.map((owner) => (
           <OwnerChains key={owner.ownerId} owner={owner} memo={memo} marks={marks} selected={owner.ownerId === selectedId} onSelect={() => onSelect(owner.ownerId)} />
         ))}
       </ul>
       {owners.length > OWNERS_SHOWN ? (
-        <div className="border-t border-border bg-subtle px-4 py-1">
+        <div className="border-t border-border py-1">
           <button type="button" onClick={() => setAllOwners((value) => !value)} className="link inline-flex min-h-11 items-center text-sm">
             {allOwners ? 'Show fewer owners' : `Show all ${owners.length} owners`}
           </button>

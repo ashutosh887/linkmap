@@ -1,4 +1,3 @@
-import { Pill } from '@/components/Pill';
 import { Link } from 'react-router-dom';
 import type { Memo } from '@/engine/types';
 import { oneAwayOpen } from '@/engine/oneAway';
@@ -13,11 +12,11 @@ export function OneAwaySection({ memo }: { memo: Memo }) {
   const count = `${memo.oneAway.length} ${memo.oneAway.length === 1 ? 'party' : 'parties'}`;
   return (
     <MemoSection id="one-away" testId="one-away" title="One designation away">
-      <Accordion defaultValue={open ? ['one-away'] : []} className="border-y border-border">
+      <Accordion defaultValue={open ? ["one-away"] : []} className="rounded-lg border px-4">
         <AccordionItem value="one-away" className="border-b-0">
           <AccordionTrigger data-testid="one-away-toggle" className="items-center py-3 text-sm">
             <span>
-              {memo.oneAway.length === 1 ? '1 party' : `${count}`}{memo.oneAway.length === 1 ? ' could' : ' could each'} put this company at a confirmed 50% or more with one designation. Largest lower bound {pct(top.lo_pct)}%, via {top.party_name ?? top.party_id}
+              {memo.oneAway.length === 1 ? '1 party' : `${count}`}{memo.oneAway.length === 1 ? ' could' : ' could each'} put this company at a confirmed 50% or more with one designation. Largest lower bound {pct(top.lo_pct)}%, via {(top.party_name ?? top.party_id).replace(/\.$/, '')}
               {open ? '. Open because the OFAC verdict is possibly blocked and one designation can settle it.' : '. Not decisive for the current ruling.'}
             </span>
           </AccordionTrigger>
@@ -27,12 +26,12 @@ export function OneAwaySection({ memo }: { memo: Memo }) {
               and multiplies stakes along the chain, which is not OFAC's link-by-link test. Not being listed here does not mean no single designation could reach this company. The{' '}
               <Link to="/what-if" className="link">what-if page</Link> shows how the check is run in a rolled-back transaction.
             </p>
-            <ul className="mt-4 divide-y divide-border border-y border-border text-sm">
+            <ul className="mt-4 divide-y divide-border text-sm">
               {memo.oneAway.map((party) => (
-                <li key={party.party_id} data-testid="one-away-party" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-card px-4 py-3">
+                <li key={party.party_id} data-testid="one-away-party" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                   <span>
                     <span className="font-medium">{party.party_name ?? party.party_id}</span>
-                    <Pill size="sm" className="ml-2">{party.party_kind}</Pill>
+                    <span className="ml-2 text-muted-foreground">{party.party_kind}</span>
                   </span>
                   <span className="num text-muted-foreground">
                     {pct(party.lo_pct)}% lower bound

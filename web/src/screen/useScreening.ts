@@ -5,6 +5,8 @@ import { ensureEngine } from '@/engine/store';
 import { searchNames } from '@/engine/names';
 import type { CompanyHit, Memo } from '@/engine/types';
 
+const COMPANY_NUMBER = /^([0-9]{8}|[A-Z]{2}[0-9]{6})$/;
+
 export type MemoState =
   | { kind: 'idle' }
   | { kind: 'queued'; label: string }
@@ -105,9 +107,11 @@ export function useSuggestions(onOpen: (number: string) => void) {
     if (request !== latest.current) return;
     window.__linkmap.lastSearch = { mode: found.mode, ms: found.ms, hits: found.rows.length };
     const exact = found.rows.find((row) => row.number === normaliseNumber(trimmed));
-    if (exact) {
+    const typedNumber = normaliseNumber(trimmed);
+    const opened = exact?.number ?? (COMPANY_NUMBER.test(typedNumber) ? typedNumber : null);
+    if (opened) {
       setSuggestions({ kind: 'none' });
-      onOpen(exact.number);
+      onOpen(opened);
       return;
     }
     setScan(null);

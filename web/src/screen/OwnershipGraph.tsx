@@ -158,7 +158,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
 
   return (
     <TooltipProvider>
-    <div className="relative overflow-hidden rounded-md border border-border bg-card" data-testid="graph">
+    <div className="relative overflow-hidden rounded-xl border bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px]" data-testid="graph">
       <div
         ref={frame}
         role="group"
@@ -183,7 +183,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
           </defs>
           <g transform={`translate(${view.x},${view.y}) scale(${view.k})`}>
             {edges.filter(isBlocking).map((edge) => (
-              <path key={`mark-${String(edge.rel_id)}`} d={curve(edge)} data-blocking="true" fill="none" stroke="var(--marker)" strokeWidth={14} strokeLinecap="round" />
+              <path key={`mark-${String(edge.rel_id)}`} d={curve(edge)} data-blocking="true" fill="none" stroke="var(--danger)" strokeOpacity={0.14} strokeWidth={14} strokeLinecap="round" />
             ))}
             {edges.map((edge) => {
               const isHot = hot.has(relKey(edge.rel_id));
@@ -206,8 +206,8 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
               const marked = isBlocking(edge);
               return (
                 <g key={`label-${String(edge.rel_id)}`} className={cn(dimmed && !isHot && !marked && 'opacity-40')} transform={`translate(${at.x},${at.y})`}>
-                  <rect x={-(text.length * 4 + 8)} y={-11} width={text.length * 8 + 16} height={22} rx={3} className={cn('stroke-1', marked ? 'fill-marker stroke-foreground' : isHot ? 'fill-foreground stroke-foreground' : 'fill-card stroke-border')} />
-                  <text textAnchor="middle" dy="0.34em" className={cn('num text-[13px] font-bold', isHot && !marked ? 'fill-white' : 'fill-foreground')}>
+                  <rect x={-(text.length * 4 + 8)} y={-11} width={text.length * 8 + 16} height={22} rx={6} className={cn('stroke-1', marked ? 'fill-danger-soft stroke-danger' : isHot ? 'fill-foreground stroke-foreground' : 'fill-card stroke-border')} />
+                  <text textAnchor="middle" dy="0.34em" className={cn('num text-[12.5px] font-semibold', isHot && !marked ? 'fill-white' : 'fill-foreground')}>
                     {text}
                   </text>
                 </g>
@@ -240,10 +240,10 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                   <rect
                     width={NODE_WIDTH}
                     height={NODE_HEIGHT}
-                    rx={node.type === 'Person' ? 37 : 2}
-                    strokeWidth={selected || isTarget ? 3 : listed ? 2.5 : 1.5}
+                    rx={node.type === 'Person' ? 37 : 10}
+                    strokeWidth={selected || isTarget ? 2 : 1.5}
                     className={cn(
-                      isTarget ? 'fill-card stroke-foreground' : listed ? 'fill-card stroke-danger' : selected ? 'fill-accent stroke-foreground' : 'fill-card stroke-muted-foreground',
+                      isTarget ? 'fill-card stroke-foreground' : listed ? 'fill-danger-soft stroke-danger' : selected ? 'fill-accent stroke-foreground' : 'fill-card stroke-border-strong',
                     )}
                   />
                   <text className="text-[15px] font-semibold fill-foreground">
@@ -255,7 +255,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
                     {' '}{sub}
                   </text>
                   {tags.map((tag, index) => (
-                    <text key={tag} x={NODE_WIDTH - (node.type === 'Person' ? 20 : 12) - index * 40} y={subY} textAnchor="end" className="fill-danger text-[13px] font-bold">
+                    <text key={tag} x={NODE_WIDTH - (node.type === 'Person' ? 20 : 12) - index * 40} y={subY} textAnchor="end" className="fill-danger text-[12.5px] font-semibold">
                       {' '}{tag}
                     </text>
                   ))}
@@ -267,9 +267,9 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
           </g>
         </svg>
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-border bg-card py-1.5 pr-1.5 pl-3">
+      <div className="flex items-center justify-between gap-3 border-t bg-card py-1.5 pr-1.5 pl-3">
         <p className="text-sm text-muted-foreground">
-          {blocking.size ? <><span className="marker-text font-semibold text-foreground">Marked</span>: the path that blocks the company. </> : null}
+          {blocking.size ? <><span className="font-semibold text-danger">Marked</span>: the path that blocks the company. </> : null}
           Drag to pan. Select an owner to trace its chains.
         </p>
         <div className="flex shrink-0 gap-1">

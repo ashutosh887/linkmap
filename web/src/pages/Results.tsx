@@ -2,14 +2,16 @@ import { Link } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { ROUTES } from '@/lib/routes';
 import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
 import { CheckIcon, ChevronDownIcon, CopyIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { repoFile } from '@/components/SourceLine';
-import { Button } from '@/components/ui/button';
+import { Cite, repoFile } from '@/components/SourceLine';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { limits, results, site, type Result, type ResultGroup } from '@/content';
+import { limits, results, type Result, type ResultGroup } from '@/content';
 
 const GROUPS: { id: ResultGroup; title: string }[] = [
   { id: 'headline', title: 'What it finds' },
@@ -23,7 +25,7 @@ const rerunCommand = (result: Result) => `${runnerFor(result.source.script)} ${r
 const shortPath = (path: string) => path.replace(/^(scripts|results)\//, '');
 
 const pathLink = 'link inline-flex min-h-11 items-center text-sm text-muted-foreground [overflow-wrap:anywhere] hover:text-foreground';
-const navLink = 'inline-flex min-h-11 items-center gap-2 border-b-2 border-transparent px-3 text-sm text-muted-foreground hover:text-foreground';
+const navLink = cn(buttonVariants({ variant: 'outline' }), 'gap-2 rounded-full');
 
 function RerunButton({ result }: { result: Result }) {
   const [copied, setCopied] = useState(false);
@@ -48,67 +50,65 @@ function RerunButton({ result }: { result: Result }) {
 
 function Evidence({ result }: { result: Result }) {
   return (
-    <Collapsible className="mt-1 lg:hidden">
-      <CollapsibleTrigger className="group/evidence inline-flex min-h-11 items-center gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground">
-        Evidence <ChevronDownIcon aria-hidden className="size-4 transition-transform group-data-[panel-open]/evidence:rotate-180" />
-      </CollapsibleTrigger>
-      <CollapsibleContent>
-        <div className="flex flex-col text-xs text-muted-foreground">
-          <span>Script <a href={repoFile(result.source.script)} className={pathLink}>{shortPath(result.source.script)}</a></span>
-          <span>Output <a href={repoFile(result.source.file)} className={pathLink}>{shortPath(result.source.file)}</a></span>
-          <span className="-ml-2"><RerunButton result={result} /></span>
-        </div>
-      </CollapsibleContent>
-    </Collapsible>
+    <div className="lg:hidden">
+      <Cite file={result.source.file} label="Output" />
+      <Collapsible>
+        <CollapsibleTrigger className="group/evidence inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          Detail <ChevronDownIcon aria-hidden className="size-4 transition-transform group-data-[panel-open]/evidence:rotate-180" />
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <p className="text-sm leading-relaxed text-muted-foreground">{result.detail}</p>
+          <div className="flex flex-wrap items-center gap-x-3">
+            <Cite file={result.source.script} label="Script" />
+            <RerunButton result={result} />
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    </div>
   );
 }
 
 function ResultsTable({ group, rows }: { group: (typeof GROUPS)[number]; rows: Result[] }) {
   return (
-    <section id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24">
-      <h2 id={`${group.id}-title`} className="text-2xl font-bold tracking-[-0.018em] sm:text-title">{group.title}</h2>
-      <div className="mt-4">
-        <Table className="lg:table-fixed">
-          <colgroup>
-            <col className="w-28 sm:w-48 lg:w-56" />
-            <col />
-            <col className="max-lg:hidden lg:w-[12rem]" />
-            <col className="max-lg:hidden lg:w-[12.5rem]" />
-            <col className="max-lg:hidden lg:w-16" />
-          </colgroup>
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead scope="col" className="px-3 font-semibold text-foreground">Number</TableHead>
-              <TableHead scope="col" className="px-3 font-semibold text-foreground">Claim</TableHead>
-              <TableHead scope="col" className="px-3 font-semibold text-foreground max-lg:hidden">Script</TableHead>
-              <TableHead scope="col" className="px-3 font-semibold text-foreground max-lg:hidden">Output file</TableHead>
-              <TableHead scope="col" className="px-3 font-semibold text-foreground max-lg:hidden">Re-run</TableHead>
+    <Section id={group.id} title={group.title}>
+      <div className="overflow-hidden rounded-xl border">
+      <Table className="lg:table-fixed">
+        <colgroup>
+          <col className="w-28 sm:w-44 lg:w-52" />
+          <col />
+          <col className="max-lg:hidden lg:w-[16rem]" />
+          <col className="max-lg:hidden lg:w-14" />
+        </colgroup>
+        <TableHeader className="bg-muted/50">
+          <TableRow className="hover:bg-transparent">
+            <TableHead scope="col" className="px-4">Number</TableHead>
+            <TableHead scope="col" className="px-3">Claim</TableHead>
+            <TableHead scope="col" className="px-3 max-lg:hidden">Source</TableHead>
+            <TableHead scope="col" className="px-1 max-lg:hidden"><span className="sr-only">Copy the re-run command</span></TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((result) => (
+            <TableRow key={result.id} data-testid="result" className="align-top hover:bg-transparent">
+              <TableCell className="num px-4 py-4 align-top text-base leading-tight font-semibold tracking-tight text-foreground sm:text-xl">{result.value}</TableCell>
+              <TableCell className="px-3 py-4 align-top whitespace-normal">
+                <p className="font-medium">{result.label}</p>
+                <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground max-lg:hidden">{result.detail}</p>
+                <Evidence result={result} />
+              </TableCell>
+              <TableCell className="px-3 py-3 align-top whitespace-normal max-lg:hidden">
+                <Cite file={result.source.file} label="Output" className="block" />
+                <Cite file={result.source.script} label="Script" className="block" />
+              </TableCell>
+              <TableCell className="px-1 py-1.5 align-top max-lg:hidden">
+                <RerunButton result={result} />
+              </TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((result) => (
-              <TableRow key={result.id} data-testid="result" className="align-top">
-                <TableCell className="num px-3 py-4 align-top text-base font-bold leading-tight whitespace-nowrap text-foreground sm:text-xl">{result.value}</TableCell>
-                <TableCell className="px-3 py-4 align-top whitespace-normal">
-                  <p className="font-medium">{result.label}</p>
-                  <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground max-lg:hidden">{result.detail}</p>
-                  <Evidence result={result} />
-                </TableCell>
-                <TableCell className="px-3 py-1 align-top whitespace-normal max-lg:hidden lg:pt-3">
-                  <a href={repoFile(result.source.script)} className={pathLink}>{shortPath(result.source.script)}</a>
-                </TableCell>
-                <TableCell className="px-3 py-1 align-top whitespace-normal max-lg:hidden lg:pt-3">
-                  <a href={repoFile(result.source.file)} className={pathLink}>{shortPath(result.source.file)}</a>
-                </TableCell>
-                <TableCell className="px-1 py-1 align-top whitespace-normal max-lg:hidden lg:pt-1.5">
-                  <RerunButton result={result} />
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+          ))}
+        </TableBody>
+      </Table>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -116,53 +116,49 @@ export default function Results() {
   return (
     <>
       <Seo route={ROUTES.results} />
-      <PageHeader title="Results">
-        <p>Each number is printed by a script in the repository, and its output is committed under the results folder.</p>
-      </PageHeader>
-      <div className="mx-auto max-w-6xl space-y-14 px-4 pb-10 sm:px-6">
-        <p className="max-w-prose pt-6 text-sm leading-relaxed text-muted-foreground">The copy button gives a re-run command. It runs the script, then fails if the committed output changed. Timings differ by machine.</p>
-        <nav aria-label="Result groups" className="sticky top-16 z-20 -mt-6 border-b border-border bg-background">
-          <ul className="flex gap-1 overflow-x-auto">
+      <PageHeader
+        title="Results"
+        actions={(
+          <nav aria-label="Result groups" className="flex flex-wrap gap-2 text-sm">
             {GROUPS.map((group) => (
-              <li key={group.id} className="shrink-0">
-                <a href={`#${group.id}`} className={navLink}>
-                  {group.title} <span className="num text-xs text-muted-foreground">{results.filter((result) => result.group === group.id).length}</span>
-                </a>
-              </li>
+              <a key={group.id} href={`#${group.id}`} className={navLink}>
+                {group.title} <span className="num text-muted-foreground">{results.filter((result) => result.group === group.id).length}</span>
+              </a>
             ))}
-            <li className="shrink-0"><a href="#limits" className={navLink}>Limits <span className="num text-xs text-muted-foreground">{limits.length}</span></a></li>
-          </ul>
-        </nav>
-
+            <a href="#limits" className={navLink}>Limits <span className="num text-muted-foreground">{limits.length}</span></a>
+          </nav>
+        )}
+      >
+        <p>Every number LinkMap claims, the script that prints it and the committed output file. The copy button gives a command that re-runs the script and fails if the output changed.</p>
+      </PageHeader>
+      <div className="pt-4">
         {GROUPS.map((group) => {
           const rows = results.filter((result) => result.group === group.id);
           return rows.length ? <ResultsTable key={group.id} group={group} rows={rows} /> : null;
         })}
 
-        <section id="limits" aria-labelledby="limits-title" className="scroll-mt-24">
-          <h2 id="limits-title" className="text-2xl font-bold tracking-[-0.018em] sm:text-title">Limits</h2>
-          <p className="mt-1 text-muted-foreground">What the numbers above do not show.</p>
-          <div className="mt-4">
+        <Section id="limits" title="Limits" lede="What the numbers above do not show. Timings differ by machine.">
+            <div className="overflow-hidden rounded-xl border">
             <Table className="lg:table-fixed">
               <colgroup>
                 <col className="w-40 lg:w-[16rem]" />
                 <col />
                 <col className="max-lg:hidden lg:w-[14rem]" />
               </colgroup>
-              <TableHeader>
+              <TableHeader className="bg-muted/50">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead scope="col" className="px-3 font-semibold text-foreground">Limit</TableHead>
-                  <TableHead scope="col" className="px-3 font-semibold text-foreground">What it means</TableHead>
-                  <TableHead scope="col" className="px-3 font-semibold text-foreground max-lg:hidden">Evidence</TableHead>
+                  <TableHead scope="col" className="px-4">Limit</TableHead>
+                  <TableHead scope="col" className="px-3">What it means</TableHead>
+                  <TableHead scope="col" className="px-3 max-lg:hidden">Evidence</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {limits.map((limit) => (
-                  <TableRow key={limit.title} className="align-top">
-                    <TableCell className="px-3 py-3 align-top font-medium whitespace-normal">{limit.title}</TableCell>
-                    <TableCell className="px-3 py-3 align-top text-sm leading-relaxed whitespace-normal text-muted-foreground">
+                  <TableRow key={limit.title} className="align-top hover:bg-transparent">
+                    <TableCell className="px-4 py-3 align-top font-medium whitespace-normal">{limit.title}</TableCell>
+                    <TableCell className="px-3 py-3 align-top leading-relaxed whitespace-normal text-muted-foreground">
                       {limit.body}
-                      {limit.source ? <a href={repoFile(limit.source)} className={`${pathLink} lg:hidden`}>{shortPath(limit.source)}</a> : null}
+                      {limit.source ? <Cite file={limit.source} className="block lg:hidden" /> : null}
                     </TableCell>
                     <TableCell className="px-3 py-1 align-top whitespace-normal max-lg:hidden lg:pt-2">
                       {limit.source ? <a href={repoFile(limit.source)} className={pathLink}>{shortPath(limit.source)}</a> : null}
@@ -171,12 +167,11 @@ export default function Results() {
                 ))}
               </TableBody>
             </Table>
-          </div>
-        </section>
-
-        <p className="max-w-prose text-sm text-muted-foreground">
-          {site.disclaimer} A person matched to a list is a lead or a match to review, never an identity. The method is in <Link to="/how-it-works" className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4">how it works</Link>.
-        </p>
+            </div>
+          <p className="mt-6 max-w-prose text-sm text-muted-foreground">
+            A person matched to a list is a lead or a match to review, never an identity. The method is in <Link to="/how-it-works" className="link inline-flex min-h-11 items-center">how it works</Link>.
+          </p>
+        </Section>
       </div>
     </>
   );

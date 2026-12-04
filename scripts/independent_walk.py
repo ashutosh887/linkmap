@@ -30,8 +30,8 @@ SAMPLE_SIZE = 300
 TOLERANCE = 1e-6
 SHARE_BAND = re.compile(r"^ownership-of-shares-(\d+)-to-(\d+)-percent$")
 HONORIFICS = re.compile(r"^(mr|mrs|ms|miss|dr|prof|sir|lord|lady|dame|mx|rev)\b\.?\s+")
-STRONG_FILTER = ("coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only "
-                 "AND size(split(l.normalised_name, ' ')) >= 2)")
+STRONG_FILTER = ("coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
+                 "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)")
 
 
 def relate(statement, parameters=None):

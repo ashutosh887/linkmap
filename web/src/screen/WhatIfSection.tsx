@@ -1,5 +1,4 @@
 import { useId, useState } from 'react';
-import { CheckCircle2Icon, FlaskConicalIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
@@ -76,7 +75,7 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
       id="what-if-memo"
       testId="what-if-memo"
       title="What if one owner were designated?"
-      lede={<>Pick an owner of {memo.company?.name ?? memo.number}. LinkMap lists it as an OFAC designation inside this tab's copy of the graph, reruns the OFAC 50 Percent Rule statement, then deletes the designation and checks the copy is back as it was. A thought experiment about ownership, not a prediction about any party. See the <Link to="/what-if" className="link">what-if page</Link> for the same test run as a rolled-back transaction on the full store.</>}
+      lede={<>Pick an owner. LinkMap designates it in this tab's copy of the graph, reruns the OFAC 50 Percent Rule, then removes the designation and checks the copy is unchanged. A thought experiment, not a prediction. The <Link to="/what-if" className="link">what-if page</Link> runs it on the whole register.</>}
     >
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">
@@ -86,30 +85,29 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
             data-testid="what-if-owner"
             value={ownerId}
             onChange={(event) => { setOwnerId(event.target.value); setResult(null); setError(null); }}
-            className="h-11 w-full rounded-md border border-input bg-card px-2 text-sm"
+            className="h-11 w-full rounded-[4px] border border-input bg-background px-2 text-base"
           >
             {memo.owners.map((owner) => <option key={owner.ownerId} value={owner.ownerId}>{owner.name} ({owner.type}, {band(owner.lo, owner.hi)})</option>)}
           </select>
         </div>
         <Button type="button" data-testid="what-if-run" className="h-11 gap-1.5 px-4" disabled={busy || !ownerId} onClick={() => void run()}>
-          <FlaskConicalIcon />
           {busy ? 'Running' : 'Designate and rerun'}
         </Button>
       </div>
       <div role="alert" aria-live="assertive">
         {error ? (
-          <Callout tone="danger" role="alert" className="mt-3" data-testid="what-if-error" title="The what-if did not run"><p className="font-mono text-xs">{error}</p></Callout>
+          <Callout tone="danger" role="alert" className="mt-3" data-testid="what-if-error" title="The what-if did not run"><p className="font-mono text-sm">{error}</p></Callout>
         ) : null}
       </div>
       <div aria-live="polite">
         {result ? (
           <div data-testid="what-if-result" className="mt-4 space-y-3">
-            <dl className="grid gap-px overflow-hidden border-y border-border bg-border text-sm sm:grid-cols-2">
-              <div className="bg-card p-4">
+            <dl className="grid gap-x-10 rounded-lg border px-4 text-sm sm:grid-cols-2">
+              <div className="py-4">
                 <dt className="text-muted-foreground">Now</dt>
                 <dd className="mt-2 flex flex-wrap items-center gap-2"><Stamp tone={result.before.tone}><span data-testid="what-if-before">{result.before.word}</span></Stamp><span className="num text-muted-foreground">{result.before.band}</span></dd>
               </div>
-              <div className="bg-card p-4">
+              <div className="border-t border-border py-4 sm:border-t-0">
                 <dt className="text-muted-foreground">If {result.partyName} were designated</dt>
                 <dd className="mt-2 flex flex-wrap items-center gap-2"><Stamp tone={result.after.tone}><span data-testid="what-if-after">{result.after.word}</span></Stamp><span className="num text-muted-foreground">{result.after.band}</span></dd>
               </div>
@@ -119,8 +117,7 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
                 ? `Designating ${result.partyName} alone changes this company from ${result.before.word.toLowerCase()} to ${result.after.word.toLowerCase()}.`
                 : `Designating ${result.partyName} alone does not change this company's OFAC ruling.`}
             </p>
-            <p data-testid="what-if-discard" className="flex items-start gap-2 text-sm text-muted-foreground">
-              <CheckCircle2Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
+            <p data-testid="what-if-discard" className="max-w-prose text-sm text-muted-foreground">
               <span>
                 {result.insideNodes} what-if designation existed while the statement ran; after the delete {result.leftNodes} remain, and the ruling and the node and edge counts {result.restored ? 'equal those from before' : 'DO NOT equal those from before'}.
               </span>

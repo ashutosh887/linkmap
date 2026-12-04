@@ -8,13 +8,20 @@ import { serve } from './serve.mjs';
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(web, 'public', 'og');
 mkdirSync(out, { recursive: true });
-const mark = readFileSync(join(web, 'brand', 'linkmark.svg'), 'utf8');
+const css = readFileSync(join(web, 'src', 'index.css'), 'utf8');
+const token = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))[1];
+const primary = token('primary');
+const onPrimary = token('primary-foreground');
+const glyph = readFileSync(join(web, 'brand', 'linkmark.svg'), 'utf8').trim().replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+  .replaceAll('currentColor', onPrimary).replace(/style="fill:var\(--background,#[0-9a-fA-F]{6}\)"/g, `fill="${primary}"`);
+const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${primary}"/><g transform="translate(3.2 3.2) scale(0.8)">${glyph}</g></svg>`;
+const heroTitle = readFileSync(join(web, 'src', 'content', 'hero.ts'), 'utf8').match(/title: '([^']+)'/)[1];
 const exampleNames = Object.fromEntries(
   [...readFileSync(join(web, 'src', 'content', 'examples.ts'), 'utf8').matchAll(/number: '(\d{8})', name: '([^']+)', chip: '([^']+)'/g)].map(([, number, name, chip]) => [number, { name, chip }]),
 );
 
 const cards = [
-  { file: 'home', kicker: 'Sanctions screening for UK companies', title: 'See who really owns a UK company, and whether sanctions reach it.', foot: 'trylinkmap.vercel.app' },
+  { file: 'home', kicker: 'Sanctions screening for UK companies', title: heroTitle, foot: 'trylinkmap.vercel.app' },
   { file: 'screen', kicker: 'Screen a company', title: 'Owners through chains, the OFAC 50% rule and the UK test, in one memo.', foot: 'trylinkmap.vercel.app/screen' },
   { file: 'portfolio', kicker: 'Screen a portfolio', title: 'Up to 500 UK companies at once. Nothing leaves your browser.', foot: 'trylinkmap.vercel.app/portfolio' },
   { file: 'what-if', kicker: 'What if', title: 'How many companies one designation would block, in a rolled-back transaction.', foot: 'trylinkmap.vercel.app/what-if' },
@@ -25,20 +32,20 @@ const cards = [
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const page = (card) => `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: B; src: url(/fonts/public-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
-@font-face { font-family: M; src: url(/fonts/public-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: B; src: url(/fonts/geist-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: M; src: url(/mono/geist-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: #ffffff; color: #18233b; font-family: B, sans-serif; position: relative; overflow: hidden; }
-.grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgb(20 20 43 / .07) 1px, transparent 1px), linear-gradient(to bottom, rgb(20 20 43 / .07) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 85%); }
-.wrap { position: relative; height: 100%; padding: 64px 72px; display: flex; flex-direction: column; }
-.brand { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
-.brand svg { width: 44px; height: 44px; }
-.kicker { margin-top: 64px; font-size: 26px; color: #4f586b; font-weight: 500; }
-h1 { margin-top: 16px; font-size: ${card.pill ? 76 : 62}px; line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; max-width: 980px; }
-.pill { margin-top: 28px; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; border: 1.5px solid #d6dae0; background: #fff; border-radius: 999px; padding: 10px 22px; font-size: 26px; font-weight: 500; }
-.pill i { width: 10px; height: 10px; border-radius: 99px; background: #14142b; }
-.foot { margin-top: auto; display: flex; justify-content: space-between; font-family: M, sans-serif; font-size: 22px; color: #4f586b; font-variant-numeric: tabular-nums; }
-</style></head><body><div class="grid"></div><div class="wrap">
+body { width: 1200px; height: 630px; background: #ffffff; color: #0a0a0a; font-family: B, sans-serif; position: relative; overflow: hidden; }
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: ${primary}; }
+.wrap { position: relative; height: 100%; padding: 72px 80px 64px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 600; letter-spacing: -0.025em; }
+.brand svg { width: 48px; height: 48px; }
+.kicker { margin-top: 64px; font-size: 26px; color: #525252; font-weight: 500; }
+h1 { margin-top: 18px; font-size: ${card.pill ? 76 : 64}px; line-height: 1.06; font-weight: 600; letter-spacing: -0.04em; max-width: 1000px; text-wrap: balance; }
+.pill { margin-top: 30px; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; border: 1.5px solid #e5e5e5; background: #fafafa; border-radius: 999px; padding: 10px 22px; font-size: 26px; font-weight: 500; }
+.pill i { width: 10px; height: 10px; border-radius: 99px; background: ${primary}; }
+.foot { margin-top: auto; padding-top: 24px; border-top: 1.5px solid #e5e5e5; display: flex; justify-content: space-between; font-family: M, monospace; font-size: 21px; color: #525252; font-variant-numeric: tabular-nums; }
+</style></head><body><div class="bar"></div><div class="wrap">
 <div class="brand">${mark}LinkMap</div>
 <p class="kicker">${escape(card.kicker)}</p>
 <h1>${escape(card.title)}</h1>
@@ -49,8 +56,8 @@ ${card.pill ? `<span class="pill"><i></i>${escape(card.pill)}</span>` : ''}
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
 for (const card of cards) writeFileSync(join(dir, `${card.file}.html`), page(card));
 const server = await serve([
-  ['/fonts/', join(web, 'node_modules/@fontsource-variable/public-sans/files')],
-  ['/mono/', join(web, 'node_modules/@fontsource-variable/public-sans/files')],
+  ['/fonts/', join(web, 'node_modules/@fontsource-variable/geist/files')],
+  ['/mono/', join(web, 'node_modules/@fontsource-variable/geist-mono/files')],
   ['/', dir],
 ]);
 const base = `http://127.0.0.1:${server.address().port}`;

@@ -2,16 +2,16 @@ independent walk of the raw Companies House PSC snapshot (33 zips) against linkm
 reads only data/raw/psc_snapshot_2026-12-01; the store supplies the strongly listed parties once and the comparison values
 corporate owners with a placeholder registration number (N/A, 00000000, ...) that is not a Companies House number are keyed on number + name + country of registration, as scripts/build_graph.py does
 convention (OFAC FAQ 401, as scripts/ofac50.py): a company owned 50% or more in aggregate by blocked parties is blocked and its stakes count in full; fixpoint over the raw edges with no hop limit (the store stops at 6 OWNS hops), lo over companies blocked at the lower bounds, hi at the upper bounds, each capped at 100; compared: lo, hi and the number of blocked direct owners
-strongly listed parties from the store: 72 companies, 11 persons
-companies in the independent edge set: 931604; store Company nodes: 1011235
+strongly listed parties from the store: 53 companies, 11 persons
+companies in the independent edge set: 931604; store Company nodes: 1013613
 current share-band corporate edges: 699401; person edges to strong persons: 15
-seed 20261201; sample 300 random companies plus 64 sanctions-verdict companies
+seed 20261201; sample 300 random companies plus 37 sanctions-verdict companies
 random sample agree: 300 of 300 (companies with a blocked direct owner: 0)
-verdict companies agree: 64 of 64 (companies with a blocked direct owner: 59)
-total agree: 364 of 364
-full store: companies with hi>=50, independent 59, store 59, agree 59 of 59
-independent walk: hi>=50 59, lo>=50 44; store: hi>=50 59, lo>=50 44
+verdict companies agree: 37 of 37 (companies with a blocked direct owner: 32)
+total agree: 337 of 337
+full store: companies with hi>=50, independent 32, store 32, agree 32 of 32
+independent walk: hi>=50 32, lo>=50 25; store: hi>=50 32, lo>=50 25
 single-number ofac_50.cypher spot check on 9 companies: 9 identical to the batched run
-every company with a stake held by a blocked party (any share): independent 59, store returned 59, disagreements 0
-disagreements: 0 in the 364 targets, 0 in the full store
-seconds: reading 57, total 136
+every company with a stake held by a blocked party (any share): independent 32, store returned 32, disagreements 0
+disagreements: 0 in the 337 targets, 0 in the full store
+seconds: reading 41, total 93

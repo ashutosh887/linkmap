@@ -9,18 +9,18 @@ const countOf = (name: string) => {
 type NodeProps = { x: number; y: number; w: number; h: number; name: string; tone: 'person' | 'company' | 'listed' | 'flag' | 'names' };
 
 const TONES: Record<NodeProps['tone'], { box: string; text: string; sub: string }> = {
-  person: { box: 'fill-card stroke-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
-  company: { box: 'fill-card stroke-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
-  listed: { box: 'fill-card stroke-danger', text: 'fill-danger', sub: 'fill-danger' },
-  flag: { box: 'fill-card stroke-caution', text: 'fill-caution', sub: 'fill-caution' },
-  names: { box: 'fill-card stroke-muted-foreground', text: 'fill-foreground', sub: 'fill-muted-foreground' },
+  person: { box: 'fill-card stroke-border-strong', text: 'fill-foreground', sub: 'fill-muted-foreground' },
+  company: { box: 'fill-primary/5 stroke-primary', text: 'fill-foreground', sub: 'fill-muted-foreground' },
+  listed: { box: 'fill-danger-soft stroke-danger/60', text: 'fill-danger', sub: 'fill-danger' },
+  flag: { box: 'fill-caution-soft stroke-caution/60', text: 'fill-caution', sub: 'fill-caution' },
+  names: { box: 'fill-card stroke-border-strong', text: 'fill-foreground', sub: 'fill-muted-foreground' },
 };
 
 function Node({ x, y, w, h, name, tone }: NodeProps) {
   const style = TONES[tone];
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={4} strokeWidth={1.5} strokeDasharray={tone === 'names' ? '5 4' : undefined} className={style.box} />
+      <rect x={x} y={y} width={w} height={h} rx={10} strokeWidth={1.25} strokeDasharray={tone === 'names' ? '5 4' : undefined} className={style.box} />
       <text x={x + w / 2} y={y + h / 2 - 3} textAnchor="middle" className={`${style.text} font-heading`} fontSize={17} fontWeight={600}>{name}</text>
       <text x={x + w / 2} y={y + h / 2 + 16} textAnchor="middle" className={`${style.sub} num`} fontSize={14}>{countOf(name)}</text>
     </g>
@@ -28,13 +28,13 @@ function Node({ x, y, w, h, name, tone }: NodeProps) {
 }
 
 const Label = ({ x, y, children, anchor = 'middle' }: { x: number; y: number; children: string; anchor?: 'start' | 'middle' | 'end' }) => (
-  <text x={x} y={y} textAnchor={anchor} fontSize={14} className="fill-foreground font-mono" stroke="var(--card)" strokeWidth={4} paintOrder="stroke">{children}</text>
+  <text x={x} y={y} textAnchor={anchor} fontSize={12.5} className="fill-muted-foreground font-mono" stroke="var(--card)" strokeWidth={4} paintOrder="stroke">{children}</text>
 );
 
 export function SchemaDiagram() {
   return (
     <figure className="min-w-0">
-      <div role="region" aria-label="Graph schema diagram, scrolls sideways on small screens" tabIndex={0} className="overflow-x-auto rounded-md border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <div role="region" aria-label="Graph schema diagram, scrolls sideways on small screens" tabIndex={0} className="overflow-x-auto rounded-xl border bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         <svg viewBox="0 0 760 410" role="img" aria-labelledby="schema-diagram-title schema-diagram-desc" className="mx-auto block h-auto w-full min-w-[640px] max-w-[860px] text-foreground">
           <title id="schema-diagram-title">Graph schema of the LinkMap store</title>
           <desc id="schema-diagram-desc">A Person points to a Company with OWNS, CONTROLS and OWNED relationships. A Company points to another Company with OWNS. A Company points to a Flag with HAS_FLAG, to a Sanctioned entry with LISTED_AS and to a UKDesignated entry with UK_LISTED_AS. A Person can carry the same two listing relationships. ListedName nodes hold name vectors for search and have no relationship.</desc>
@@ -43,7 +43,7 @@ export function SchemaDiagram() {
               <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
             </marker>
           </defs>
-          <g stroke="currentColor" strokeWidth={1.5} fill="none" markerEnd="url(#schema-arrow)">
+          <g stroke="currentColor" strokeWidth={1.25} fill="none" markerEnd="url(#schema-arrow)" className="text-muted-foreground">
             <line x1={130} y1={166} x2={278} y2={166} />
             <line x1={130} y1={188} x2={278} y2={188} />
             <line x1={130} y1={210} x2={278} y2={210} strokeDasharray="5 4" />

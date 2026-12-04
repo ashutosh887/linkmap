@@ -144,7 +144,7 @@ check_four_regimes() {
 }
 
 check_gleif_layer() {
-  query "MATCH (:LegalEntity)-[r:CONSOLIDATES {in_psc_chain: 'absent'}]->(e:LegalEntity)<-[:HAS_LEI]-(:Company) RETURN count(DISTINCT e) AS n" | grep -q '"n":3108'
+  query "MATCH (:LegalEntity)-[r:CONSOLIDATES {in_psc_chain: 'absent'}]->(e:LegalEntity)<-[:HAS_LEI]-(:Company) RETURN count(DISTINCT e) AS n" | grep -q '"n":3101'
 }
 
 check_independent_walk() {
@@ -236,7 +236,7 @@ else
 fi
 step "ownership_rings counts reproduce" check_ownership_rings
 step "four_regimes counts reproduce results/four_regime_counts.txt" check_four_regimes
-step "GLEIF layer: 3108 UK LEIs with a declared parent absent from the PSC chain" check_gleif_layer
+step "GLEIF layer: 3101 UK LEIs with a declared parent absent from the PSC chain" check_gleif_layer
 step "saved Neo4j Browser queries all run read-only" check_saved_queries
 step "EXPLAIN gate on schema fixtures: every statement plans read-only, negative controls rejected" check_explain_gate
 step "Latvia, Estonia and Slovakia stores open with their company counts" check_country_stores

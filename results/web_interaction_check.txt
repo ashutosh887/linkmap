@@ -5,22 +5,19 @@ PASS 390: / link /what-if 200
 PASS 390: / link /cases 200
 PASS 390: / link /how-it-works 200
 PASS 390: / link /results 200
-PASS 390: / link /screen/02873779 200
+PASS 390: / link /screen/13645992 200
 PASS 390: / link /screen/01544410 200
 PASS 390: / link /screen/07387595 200
-PASS 390: / link /screen/02873779?tour=1 200
+PASS 390: / link /screen/13645992?tour=1 200
 PASS 390: / link /lv 200
 PASS 390: / link /ee 200
 PASS 390: / link /sk 200
 PASS 390: / link /entity 200
 PASS 390: / link /llms.txt 200
-PASS 390: / link /llms-full.txt 200
-PASS 390: / link /sitemap.xml 200
-PASS 390: / link /store-info.json 200
 PASS 390: / anchor #main has a target
-PASS 390: / external links are https 19 links
+PASS 390: / external links are https 3 links
 PASS 390: / every link and button has a name 0 unnamed
-PASS 390: / one h1
+PASS 390: / one h1 Check if sanctions block a UK company through its owners.
 PASS 390: /screen link / 200
 PASS 390: /screen link /screen 200
 PASS 390: /screen link /portfolio 200
@@ -28,18 +25,11 @@ PASS 390: /screen link /what-if 200
 PASS 390: /screen link /cases 200
 PASS 390: /screen link /how-it-works 200
 PASS 390: /screen link /results 200
-PASS 390: /screen link /lv 200
-PASS 390: /screen link /ee 200
-PASS 390: /screen link /sk 200
-PASS 390: /screen link /entity 200
 PASS 390: /screen link /llms.txt 200
-PASS 390: /screen link /llms-full.txt 200
-PASS 390: /screen link /sitemap.xml 200
-PASS 390: /screen link /store-info.json 200
 PASS 390: /screen anchor #main has a target
 PASS 390: /screen external links are https 3 links
 PASS 390: /screen every link and button has a name 0 unnamed
-PASS 390: /screen one h1
+PASS 390: /screen one h1 Screen a company
 PASS 390: /screen/01544410 link / 200
 PASS 390: /screen/01544410 link /screen 200
 PASS 390: /screen/01544410 link /portfolio 200
@@ -48,29 +38,12 @@ PASS 390: /screen/01544410 link /cases 200
 PASS 390: /screen/01544410 link /how-it-works 200
 PASS 390: /screen/01544410 link /results 200
 PASS 390: /screen/01544410 link /entity?q=01544410 200
-PASS 390: /screen/01544410 link /lv 200
-PASS 390: /screen/01544410 link /ee 200
-PASS 390: /screen/01544410 link /sk 200
-PASS 390: /screen/01544410 link /entity 200
 PASS 390: /screen/01544410 link /llms.txt 200
-PASS 390: /screen/01544410 link /llms-full.txt 200
-PASS 390: /screen/01544410 link /sitemap.xml 200
-PASS 390: /screen/01544410 link /store-info.json 200
 PASS 390: /screen/01544410 anchor #main has a target
 PASS 390: /screen/01544410 anchor #memo has a target
-PASS 390: /screen/01544410 anchor #ruling has a target
-PASS 390: /screen/01544410 anchor #graph has a target
-PASS 390: /screen/01544410 anchor #owners has a target
-PASS 390: /screen/01544410 anchor #designation has a target
-PASS 390: /screen/01544410 anchor #checked has a target
-PASS 390: /screen/01544410 anchor #one-away has a target
-PASS 390: /screen/01544410 anchor #what-if-memo has a target
-PASS 390: /screen/01544410 anchor #cypher has a target
-PASS 390: /screen/01544410 anchor #run-cypher has a target
-PASS 390: /screen/01544410 anchor #badge has a target
-PASS 390: /screen/01544410 external links are https 3 links
+PASS 390: /screen/01544410 external links are https 7 links
 PASS 390: /screen/01544410 every link and button has a name 0 unnamed
-PASS 390: /screen/01544410 one h1
+PASS 390: /screen/01544410 one h1 Screen a company
 PASS 390: /portfolio link / 200
 PASS 390: /portfolio link /screen 200
 PASS 390: /portfolio link /portfolio 200
@@ -78,18 +51,11 @@ PASS 390: /portfolio link /what-if 200
 PASS 390: /portfolio link /cases 200
 PASS 390: /portfolio link /how-it-works 200
 PASS 390: /portfolio link /results 200
-PASS 390: /portfolio link /lv 200
-PASS 390: /portfolio link /ee 200
-PASS 390: /portfolio link /sk 200
-PASS 390: /portfolio link /entity 200
 PASS 390: /portfolio link /llms.txt 200
-PASS 390: /portfolio link /llms-full.txt 200
-PASS 390: /portfolio link /sitemap.xml 200
-PASS 390: /portfolio link /store-info.json 200
 PASS 390: /portfolio anchor #main has a target
 PASS 390: /portfolio external links are https 3 links
 PASS 390: /portfolio every link and button has a name 0 unnamed
-PASS 390: /portfolio one h1
+PASS 390: /portfolio one h1 Screen a portfolio
 PASS 390: /what-if link / 200
 PASS 390: /what-if link /screen 200
 PASS 390: /what-if link /portfolio 200
@@ -152,19 +118,19 @@ PASS 390: /what-if link /screen/04128687 200
 PASS 390: /what-if link /screen/00002065 200
 PASS 390: /what-if link /screen/05434226 200
 PASS 390: /what-if link /screen/03199160 200
-PASS 390: /what-if link /screen/01899316 200
 PASS 390: /what-if link /screen/02894910 200
+PASS 390: /what-if link /screen/01899316 200
 PASS 390: /what-if link /screen/04179664 200
 PASS 390: /what-if link /screen/04330127 200
 PASS 390: /what-if link /screen/02548079 200
 PASS 390: /what-if link /screen/16452561 200
+PASS 390: /what-if link /screen/09257172 200
 PASS 390: /what-if link /screen/00030397 200
 PASS 390: /what-if link /screen/00082548 200
-PASS 390: /what-if link /screen/09257172 200
 PASS 390: /what-if link /screen/03880081 200
 PASS 390: /what-if link /screen/08340090 200
-PASS 390: /what-if link /screen/04947152 200
 PASS 390: /what-if link /screen/04349697 200
+PASS 390: /what-if link /screen/04947152 200
 PASS 390: /what-if link /screen/00551412 200
 PASS 390: /what-if link /screen/03018173 200
 PASS 390: /what-if link /screen/00929027 200
@@ -181,14 +147,15 @@ PASS 390: /what-if link /screen/03368629 200
 PASS 390: /what-if link /screen/02779134 200
 PASS 390: /what-if link /screen/10275566 200
 PASS 390: /what-if link /screen/05583075 200
-PASS 390: /what-if link /screen/08613882 200
-PASS 390: /what-if link /screen/08707767 200
 PASS 390: /what-if link /screen/01380120 200
 PASS 390: /what-if link /screen/00012965 200
+PASS 390: /what-if link /screen/08613882 200
+PASS 390: /what-if link /screen/08707767 200
 PASS 390: /what-if link /screen/00445790 200
 PASS 390: /what-if link /screen/11396754 200
 PASS 390: /what-if link /screen/06251684 200
 PASS 390: /what-if link /screen/07351242 200
+PASS 390: /what-if link /screen/SC019230 200
 PASS 390: /what-if link /screen/06284582 200
 PASS 390: /what-if link /screen/10693840 200
 PASS 390: /what-if link /screen/06722283 200
@@ -206,25 +173,25 @@ PASS 390: /what-if link /screen/05043352 200
 PASS 390: /what-if link /screen/01417162 200
 PASS 390: /what-if link /screen/10402528 200
 PASS 390: /what-if link /screen/06208721 200
-PASS 390: /what-if link /screen/01837522 200
 PASS 390: /what-if link /screen/05933192 200
-PASS 390: /what-if link /screen/03033634 200
+PASS 390: /what-if link /screen/01837522 200
 PASS 390: /what-if link /screen/06578719 200
+PASS 390: /what-if link /screen/03033634 200
 PASS 390: /what-if link /screen/04100612 200
 PASS 390: /what-if link /screen/09069696 200
 PASS 390: /what-if link /screen/OC332179 200
 PASS 390: /what-if link /screen/09325602 200
 PASS 390: /what-if link /screen/01003653 200
 PASS 390: /what-if link /screen/04099208 200
-PASS 390: /what-if link /screen/02189915 200
 PASS 390: /what-if link /screen/15961172 200
+PASS 390: /what-if link /screen/02189915 200
 PASS 390: /what-if link /screen/05572093 200
 PASS 390: /what-if link /screen/09090984 200
 PASS 390: /what-if link /screen/05104525 200
 PASS 390: /what-if link /screen/00036025 200
+PASS 390: /what-if link /screen/04120344 200
 PASS 390: /what-if link /screen/15907672 200
 PASS 390: /what-if link /screen/08820870 200
-PASS 390: /what-if link /screen/04120344 200
 PASS 390: /what-if link /screen/00029423 200
 PASS 390: /what-if link /screen/08902485 200
 PASS 390: /what-if link /screen/04177804 200
@@ -274,22 +241,18 @@ PASS 390: /what-if link /screen/09452808 200
 PASS 390: /what-if link /screen/12657076 200
 PASS 390: /what-if link /screen/13834629 200
 PASS 390: /what-if link /screen/13834293 200
+PASS 390: /what-if link /screen/00617987 200
 PASS 390: /what-if link /screen/13834919 200
 PASS 390: /what-if link /screen/01833679 200
 PASS 390: /what-if link /screen/02746616 200
 PASS 390: /what-if link /screen/11354408 200
-PASS 390: /what-if link /lv 200
-PASS 390: /what-if link /ee 200
-PASS 390: /what-if link /sk 200
-PASS 390: /what-if link /entity 200
+PASS 390: /what-if link /screen/13833419 200
+PASS 390: /what-if link /screen/14475048 200
 PASS 390: /what-if link /llms.txt 200
-PASS 390: /what-if link /llms-full.txt 200
-PASS 390: /what-if link /sitemap.xml 200
-PASS 390: /what-if link /store-info.json 200
 PASS 390: /what-if anchor #main has a target
 PASS 390: /what-if external links are https 11 links
 PASS 390: /what-if every link and button has a name 0 unnamed
-PASS 390: /what-if one h1
+PASS 390: /what-if one h1 What if one owner were designated?
 PASS 390: /how-it-works link / 200
 PASS 390: /how-it-works link /screen 200
 PASS 390: /how-it-works link /portfolio 200
@@ -299,26 +262,18 @@ PASS 390: /how-it-works link /how-it-works 200
 PASS 390: /how-it-works link /results 200
 PASS 390: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
 PASS 390: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
-PASS 390: /how-it-works link /lv 200
-PASS 390: /how-it-works link /ee 200
-PASS 390: /how-it-works link /sk 200
-PASS 390: /how-it-works link /entity 200
 PASS 390: /how-it-works link /llms.txt 200
-PASS 390: /how-it-works link /llms-full.txt 200
-PASS 390: /how-it-works link /sitemap.xml 200
-PASS 390: /how-it-works link /store-info.json 200
 PASS 390: /how-it-works anchor #main has a target
-PASS 390: /how-it-works anchor #store has a target
-PASS 390: /how-it-works anchor #schema has a target
 PASS 390: /how-it-works anchor #memo has a target
+PASS 390: /how-it-works anchor #store has a target
 PASS 390: /how-it-works anchor #relate has a target
-PASS 390: /how-it-works anchor #open-in has a target
 PASS 390: /how-it-works anchor #try has a target
+PASS 390: /how-it-works anchor #open-in has a target
 PASS 390: /how-it-works anchor #sources has a target
 PASS 390: /how-it-works anchor #faq has a target
 PASS 390: /how-it-works external links are https 17 links
 PASS 390: /how-it-works every link and button has a name 0 unnamed
-PASS 390: /how-it-works one h1
+PASS 390: /how-it-works one h1 How LinkMap works
 PASS 390: /results link / 200
 PASS 390: /results link /screen 200
 PASS 390: /results link /portfolio 200
@@ -326,14 +281,7 @@ PASS 390: /results link /what-if 200
 PASS 390: /results link /cases 200
 PASS 390: /results link /how-it-works 200
 PASS 390: /results link /results 200
-PASS 390: /results link /lv 200
-PASS 390: /results link /ee 200
-PASS 390: /results link /sk 200
-PASS 390: /results link /entity 200
 PASS 390: /results link /llms.txt 200
-PASS 390: /results link /llms-full.txt 200
-PASS 390: /results link /sitemap.xml 200
-PASS 390: /results link /store-info.json 200
 PASS 390: /results anchor #main has a target
 PASS 390: /results anchor #headline has a target
 PASS 390: /results anchor #coverage has a target
@@ -342,7 +290,7 @@ PASS 390: /results anchor #parity has a target
 PASS 390: /results anchor #limits has a target
 PASS 390: /results external links are https 59 links
 PASS 390: /results every link and button has a name 0 unnamed
-PASS 390: /results one h1
+PASS 390: /results one h1 Results
 PASS 390: mobile menu has Home
 PASS 390: mobile menu has Screen
 PASS 390: mobile menu has Portfolio
@@ -351,12 +299,14 @@ PASS 390: mobile menu has How it works
 PASS 390: mobile menu has Results
 PASS 390: mobile menu has GitHub
 PASS 390: mobile menu navigates and closes
-PASS 390: three tabs 3
+PASS 390: five surface tabs on the home page 5
 PASS 390: tab 1 selected
 PASS 390: tab 2 selected
 PASS 390: tab 3 selected
+PASS 390: tab 4 selected
+PASS 390: tab 5 selected
 PASS 390: tabs show different panels
-PASS 390: copy button puts the command on the clipboard 75-100% x 50-75% = 37.5-75%
+PASS 390: copy button puts the command on the clipboard npm --prefix web run build
 PASS 390: focus ring visible on Tab
 PASS 390: what-if shows 200 rows
 PASS 390: what-if search filters the table 1
@@ -366,23 +316,23 @@ PASS 390: what-if search with no match shows none
 PASS 390: what-if shows the verified numbers
 PASS 390: accordion expands
 PASS 390: accordion collapses
-PASS 390: search is compact above an open memo 109 px
+PASS 390: search is compact above an open memo 96 px
 PASS 390: skip link lands below the sticky header memo top 160 px, header 65 px
-PASS 390: #ruling clears the sticky header 224 px
-PASS 390: #graph clears the sticky header 224 px
-PASS 390: #owners clears the sticky header 224 px
-PASS 390: #designation clears the sticky header 224 px
-PASS 390: #cypher clears the sticky header 224 px
+PASS 390: #ruling clears the sticky header 160 px
+PASS 390: #graph clears the sticky header 160 px
+PASS 390: #owners clears the sticky header 160 px
+PASS 390: #designation clears the sticky header 160 px
+PASS 390: #cypher clears the sticky header 160 px
 PASS 390: designation finding shown
-PASS 390: confirmed badge is not red rgb(24, 35, 59)
-PASS 390: graph is visible 358x237
+PASS 390: confirmed badge is not red oklch(0.145 0 0)
+PASS 390: graph is visible 318x238
 PASS 390: owners open as chains view-list
 PASS 390: graph text is legible 24.0 px
 PASS 390: graph view fits every node on screen
 PASS 390: graph owner toggles by keyboard
 PASS 390: suggestions list only screenable company numbers 01126618
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://127.0.0.1:54016/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:55834/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -390,9 +340,9 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 2.1 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 5.9 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 0.8 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.6 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
@@ -400,7 +350,7 @@ PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n)
 PASS 390: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 390: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 390: print view hides controls and shows the permalink [true,true,true]
-PASS 390: memo prints to PDF 347489 bytes
+PASS 390: memo prints to PDF 265001 bytes
 PASS 390: what-if lists the owners 1
 PASS 390: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 390: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -427,22 +377,19 @@ PASS 1280: / link /what-if 200
 PASS 1280: / link /cases 200
 PASS 1280: / link /how-it-works 200
 PASS 1280: / link /results 200
-PASS 1280: / link /screen/02873779 200
+PASS 1280: / link /screen/13645992 200
 PASS 1280: / link /screen/01544410 200
 PASS 1280: / link /screen/07387595 200
-PASS 1280: / link /screen/02873779?tour=1 200
+PASS 1280: / link /screen/13645992?tour=1 200
 PASS 1280: / link /lv 200
 PASS 1280: / link /ee 200
 PASS 1280: / link /sk 200
 PASS 1280: / link /entity 200
 PASS 1280: / link /llms.txt 200
-PASS 1280: / link /llms-full.txt 200
-PASS 1280: / link /sitemap.xml 200
-PASS 1280: / link /store-info.json 200
 PASS 1280: / anchor #main has a target
-PASS 1280: / external links are https 19 links
+PASS 1280: / external links are https 3 links
 PASS 1280: / every link and button has a name 0 unnamed
-PASS 1280: / one h1
+PASS 1280: / one h1 Check if sanctions block a UK company through its owners.
 PASS 1280: /screen link / 200
 PASS 1280: /screen link /screen 200
 PASS 1280: /screen link /portfolio 200
@@ -450,18 +397,11 @@ PASS 1280: /screen link /what-if 200
 PASS 1280: /screen link /cases 200
 PASS 1280: /screen link /how-it-works 200
 PASS 1280: /screen link /results 200
-PASS 1280: /screen link /lv 200
-PASS 1280: /screen link /ee 200
-PASS 1280: /screen link /sk 200
-PASS 1280: /screen link /entity 200
 PASS 1280: /screen link /llms.txt 200
-PASS 1280: /screen link /llms-full.txt 200
-PASS 1280: /screen link /sitemap.xml 200
-PASS 1280: /screen link /store-info.json 200
 PASS 1280: /screen anchor #main has a target
 PASS 1280: /screen external links are https 3 links
 PASS 1280: /screen every link and button has a name 0 unnamed
-PASS 1280: /screen one h1
+PASS 1280: /screen one h1 Screen a company
 PASS 1280: /screen/01544410 link / 200
 PASS 1280: /screen/01544410 link /screen 200
 PASS 1280: /screen/01544410 link /portfolio 200
@@ -470,29 +410,12 @@ PASS 1280: /screen/01544410 link /cases 200
 PASS 1280: /screen/01544410 link /how-it-works 200
 PASS 1280: /screen/01544410 link /results 200
 PASS 1280: /screen/01544410 link /entity?q=01544410 200
-PASS 1280: /screen/01544410 link /lv 200
-PASS 1280: /screen/01544410 link /ee 200
-PASS 1280: /screen/01544410 link /sk 200
-PASS 1280: /screen/01544410 link /entity 200
 PASS 1280: /screen/01544410 link /llms.txt 200
-PASS 1280: /screen/01544410 link /llms-full.txt 200
-PASS 1280: /screen/01544410 link /sitemap.xml 200
-PASS 1280: /screen/01544410 link /store-info.json 200
 PASS 1280: /screen/01544410 anchor #main has a target
 PASS 1280: /screen/01544410 anchor #memo has a target
-PASS 1280: /screen/01544410 anchor #ruling has a target
-PASS 1280: /screen/01544410 anchor #graph has a target
-PASS 1280: /screen/01544410 anchor #owners has a target
-PASS 1280: /screen/01544410 anchor #designation has a target
-PASS 1280: /screen/01544410 anchor #checked has a target
-PASS 1280: /screen/01544410 anchor #one-away has a target
-PASS 1280: /screen/01544410 anchor #what-if-memo has a target
-PASS 1280: /screen/01544410 anchor #cypher has a target
-PASS 1280: /screen/01544410 anchor #run-cypher has a target
-PASS 1280: /screen/01544410 anchor #badge has a target
-PASS 1280: /screen/01544410 external links are https 3 links
+PASS 1280: /screen/01544410 external links are https 7 links
 PASS 1280: /screen/01544410 every link and button has a name 0 unnamed
-PASS 1280: /screen/01544410 one h1
+PASS 1280: /screen/01544410 one h1 Screen a company
 PASS 1280: /portfolio link / 200
 PASS 1280: /portfolio link /screen 200
 PASS 1280: /portfolio link /portfolio 200
@@ -500,18 +423,11 @@ PASS 1280: /portfolio link /what-if 200
 PASS 1280: /portfolio link /cases 200
 PASS 1280: /portfolio link /how-it-works 200
 PASS 1280: /portfolio link /results 200
-PASS 1280: /portfolio link /lv 200
-PASS 1280: /portfolio link /ee 200
-PASS 1280: /portfolio link /sk 200
-PASS 1280: /portfolio link /entity 200
 PASS 1280: /portfolio link /llms.txt 200
-PASS 1280: /portfolio link /llms-full.txt 200
-PASS 1280: /portfolio link /sitemap.xml 200
-PASS 1280: /portfolio link /store-info.json 200
 PASS 1280: /portfolio anchor #main has a target
 PASS 1280: /portfolio external links are https 3 links
 PASS 1280: /portfolio every link and button has a name 0 unnamed
-PASS 1280: /portfolio one h1
+PASS 1280: /portfolio one h1 Screen a portfolio
 PASS 1280: /what-if link / 200
 PASS 1280: /what-if link /screen 200
 PASS 1280: /what-if link /portfolio 200
@@ -574,19 +490,19 @@ PASS 1280: /what-if link /screen/04128687 200
 PASS 1280: /what-if link /screen/00002065 200
 PASS 1280: /what-if link /screen/05434226 200
 PASS 1280: /what-if link /screen/03199160 200
-PASS 1280: /what-if link /screen/01899316 200
 PASS 1280: /what-if link /screen/02894910 200
+PASS 1280: /what-if link /screen/01899316 200
 PASS 1280: /what-if link /screen/04179664 200
 PASS 1280: /what-if link /screen/04330127 200
 PASS 1280: /what-if link /screen/02548079 200
 PASS 1280: /what-if link /screen/16452561 200
+PASS 1280: /what-if link /screen/09257172 200
 PASS 1280: /what-if link /screen/00030397 200
 PASS 1280: /what-if link /screen/00082548 200
-PASS 1280: /what-if link /screen/09257172 200
 PASS 1280: /what-if link /screen/03880081 200
 PASS 1280: /what-if link /screen/08340090 200
-PASS 1280: /what-if link /screen/04947152 200
 PASS 1280: /what-if link /screen/04349697 200
+PASS 1280: /what-if link /screen/04947152 200
 PASS 1280: /what-if link /screen/00551412 200
 PASS 1280: /what-if link /screen/03018173 200
 PASS 1280: /what-if link /screen/00929027 200
@@ -603,14 +519,15 @@ PASS 1280: /what-if link /screen/03368629 200
 PASS 1280: /what-if link /screen/02779134 200
 PASS 1280: /what-if link /screen/10275566 200
 PASS 1280: /what-if link /screen/05583075 200
-PASS 1280: /what-if link /screen/08613882 200
-PASS 1280: /what-if link /screen/08707767 200
 PASS 1280: /what-if link /screen/01380120 200
 PASS 1280: /what-if link /screen/00012965 200
+PASS 1280: /what-if link /screen/08613882 200
+PASS 1280: /what-if link /screen/08707767 200
 PASS 1280: /what-if link /screen/00445790 200
 PASS 1280: /what-if link /screen/11396754 200
 PASS 1280: /what-if link /screen/06251684 200
 PASS 1280: /what-if link /screen/07351242 200
+PASS 1280: /what-if link /screen/SC019230 200
 PASS 1280: /what-if link /screen/06284582 200
 PASS 1280: /what-if link /screen/10693840 200
 PASS 1280: /what-if link /screen/06722283 200
@@ -628,25 +545,25 @@ PASS 1280: /what-if link /screen/05043352 200
 PASS 1280: /what-if link /screen/01417162 200
 PASS 1280: /what-if link /screen/10402528 200
 PASS 1280: /what-if link /screen/06208721 200
-PASS 1280: /what-if link /screen/01837522 200
 PASS 1280: /what-if link /screen/05933192 200
-PASS 1280: /what-if link /screen/03033634 200
+PASS 1280: /what-if link /screen/01837522 200
 PASS 1280: /what-if link /screen/06578719 200
+PASS 1280: /what-if link /screen/03033634 200
 PASS 1280: /what-if link /screen/04100612 200
 PASS 1280: /what-if link /screen/09069696 200
 PASS 1280: /what-if link /screen/OC332179 200
 PASS 1280: /what-if link /screen/09325602 200
 PASS 1280: /what-if link /screen/01003653 200
 PASS 1280: /what-if link /screen/04099208 200
-PASS 1280: /what-if link /screen/02189915 200
 PASS 1280: /what-if link /screen/15961172 200
+PASS 1280: /what-if link /screen/02189915 200
 PASS 1280: /what-if link /screen/05572093 200
 PASS 1280: /what-if link /screen/09090984 200
 PASS 1280: /what-if link /screen/05104525 200
 PASS 1280: /what-if link /screen/00036025 200
+PASS 1280: /what-if link /screen/04120344 200
 PASS 1280: /what-if link /screen/15907672 200
 PASS 1280: /what-if link /screen/08820870 200
-PASS 1280: /what-if link /screen/04120344 200
 PASS 1280: /what-if link /screen/00029423 200
 PASS 1280: /what-if link /screen/08902485 200
 PASS 1280: /what-if link /screen/04177804 200
@@ -696,22 +613,18 @@ PASS 1280: /what-if link /screen/09452808 200
 PASS 1280: /what-if link /screen/12657076 200
 PASS 1280: /what-if link /screen/13834629 200
 PASS 1280: /what-if link /screen/13834293 200
+PASS 1280: /what-if link /screen/00617987 200
 PASS 1280: /what-if link /screen/13834919 200
 PASS 1280: /what-if link /screen/01833679 200
 PASS 1280: /what-if link /screen/02746616 200
 PASS 1280: /what-if link /screen/11354408 200
-PASS 1280: /what-if link /lv 200
-PASS 1280: /what-if link /ee 200
-PASS 1280: /what-if link /sk 200
-PASS 1280: /what-if link /entity 200
+PASS 1280: /what-if link /screen/13833419 200
+PASS 1280: /what-if link /screen/14475048 200
 PASS 1280: /what-if link /llms.txt 200
-PASS 1280: /what-if link /llms-full.txt 200
-PASS 1280: /what-if link /sitemap.xml 200
-PASS 1280: /what-if link /store-info.json 200
 PASS 1280: /what-if anchor #main has a target
 PASS 1280: /what-if external links are https 11 links
 PASS 1280: /what-if every link and button has a name 0 unnamed
-PASS 1280: /what-if one h1
+PASS 1280: /what-if one h1 What if one owner were designated?
 PASS 1280: /how-it-works link / 200
 PASS 1280: /how-it-works link /screen 200
 PASS 1280: /how-it-works link /portfolio 200
@@ -721,26 +634,18 @@ PASS 1280: /how-it-works link /how-it-works 200
 PASS 1280: /how-it-works link /results 200
 PASS 1280: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
 PASS 1280: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
-PASS 1280: /how-it-works link /lv 200
-PASS 1280: /how-it-works link /ee 200
-PASS 1280: /how-it-works link /sk 200
-PASS 1280: /how-it-works link /entity 200
 PASS 1280: /how-it-works link /llms.txt 200
-PASS 1280: /how-it-works link /llms-full.txt 200
-PASS 1280: /how-it-works link /sitemap.xml 200
-PASS 1280: /how-it-works link /store-info.json 200
 PASS 1280: /how-it-works anchor #main has a target
-PASS 1280: /how-it-works anchor #store has a target
-PASS 1280: /how-it-works anchor #schema has a target
 PASS 1280: /how-it-works anchor #memo has a target
+PASS 1280: /how-it-works anchor #store has a target
 PASS 1280: /how-it-works anchor #relate has a target
-PASS 1280: /how-it-works anchor #open-in has a target
 PASS 1280: /how-it-works anchor #try has a target
+PASS 1280: /how-it-works anchor #open-in has a target
 PASS 1280: /how-it-works anchor #sources has a target
 PASS 1280: /how-it-works anchor #faq has a target
 PASS 1280: /how-it-works external links are https 17 links
 PASS 1280: /how-it-works every link and button has a name 0 unnamed
-PASS 1280: /how-it-works one h1
+PASS 1280: /how-it-works one h1 How LinkMap works
 PASS 1280: /results link / 200
 PASS 1280: /results link /screen 200
 PASS 1280: /results link /portfolio 200
@@ -748,14 +653,7 @@ PASS 1280: /results link /what-if 200
 PASS 1280: /results link /cases 200
 PASS 1280: /results link /how-it-works 200
 PASS 1280: /results link /results 200
-PASS 1280: /results link /lv 200
-PASS 1280: /results link /ee 200
-PASS 1280: /results link /sk 200
-PASS 1280: /results link /entity 200
 PASS 1280: /results link /llms.txt 200
-PASS 1280: /results link /llms-full.txt 200
-PASS 1280: /results link /sitemap.xml 200
-PASS 1280: /results link /store-info.json 200
 PASS 1280: /results anchor #main has a target
 PASS 1280: /results anchor #headline has a target
 PASS 1280: /results anchor #coverage has a target
@@ -764,19 +662,21 @@ PASS 1280: /results anchor #parity has a target
 PASS 1280: /results anchor #limits has a target
 PASS 1280: /results external links are https 59 links
 PASS 1280: /results every link and button has a name 0 unnamed
-PASS 1280: /results one h1
+PASS 1280: /results one h1 Results
 PASS 1280: header nav Screen
 PASS 1280: header nav Portfolio
 PASS 1280: header nav What if
 PASS 1280: header nav How it works
 PASS 1280: header nav Results
 PASS 1280: wordmark returns home
-PASS 1280: three tabs 3
+PASS 1280: five surface tabs on the home page 5
 PASS 1280: tab 1 selected
 PASS 1280: tab 2 selected
 PASS 1280: tab 3 selected
+PASS 1280: tab 4 selected
+PASS 1280: tab 5 selected
 PASS 1280: tabs show different panels
-PASS 1280: copy button puts the command on the clipboard 75-100% x 50-75% = 37.5-75%
+PASS 1280: copy button puts the command on the clipboard npm --prefix web run build
 PASS 1280: focus ring visible on Tab
 PASS 1280: what-if shows 200 rows
 PASS 1280: what-if search filters the table 1
@@ -786,22 +686,22 @@ PASS 1280: what-if search with no match shows none
 PASS 1280: what-if shows the verified numbers
 PASS 1280: accordion expands
 PASS 1280: accordion collapses
-PASS 1280: search is compact above an open memo 109 px
+PASS 1280: search is compact above an open memo 96 px
 PASS 1280: skip link lands below the sticky header memo top 160 px, header 65 px
-PASS 1280: #ruling clears the sticky header 176 px
-PASS 1280: #graph clears the sticky header 176 px
-PASS 1280: #owners clears the sticky header 176 px
-PASS 1280: #designation clears the sticky header 176 px
-PASS 1280: #cypher clears the sticky header 176 px
+PASS 1280: #ruling clears the sticky header 160 px
+PASS 1280: #graph clears the sticky header 160 px
+PASS 1280: #owners clears the sticky header 160 px
+PASS 1280: #designation clears the sticky header 160 px
+PASS 1280: #cypher clears the sticky header 160 px
 PASS 1280: designation finding shown
-PASS 1280: confirmed badge is not red rgb(24, 35, 59)
-PASS 1280: graph is visible 776x259
+PASS 1280: confirmed badge is not red oklch(0.145 0 0)
+PASS 1280: graph is visible 1056x259
 PASS 1280: owners open as a graph view-graph
-PASS 1280: graph text is legible 15.0 px
+PASS 1280: graph text is legible 17.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: suggestions list only screenable company numbers 01126618
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://127.0.0.1:54016/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:55834/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -809,9 +709,9 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 2.6 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 6.2 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 0.9 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 1.2 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
@@ -819,7 +719,7 @@ PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n
 PASS 1280: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 1280: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 1280: print view hides controls and shows the permalink [true,true,true]
-PASS 1280: memo prints to PDF 310618 bytes
+PASS 1280: memo prints to PDF 242376 bytes
 PASS 1280: what-if lists the owners 1
 PASS 1280: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 1280: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.

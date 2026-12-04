@@ -15,13 +15,13 @@ export function LoopsSection({ loops, currentNumber }: { loops: LoopRow[]; curre
       </>}
     >
       {ordered.length ? (
-        <ul data-testid="loops" className="loops divide-y divide-border border-y border-border">
+        <ul data-testid="loops" className="loops divide-y divide-border">
           {ordered.map((row) => {
             const view = loopView(row);
             return (
               <li key={view.key} data-values={JSON.stringify(loopValues(row))} className="py-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="font-heading text-lg font-medium">{view.size}-company loop</h4>
+                  <h3 className="font-heading text-lg font-medium">{view.size}-company loop</h3>
                   {view.mutualMajority ? <span className="tag-review text-sm font-medium text-caution">every link at 50% or more</span> : null}
                 </div>
                 <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">

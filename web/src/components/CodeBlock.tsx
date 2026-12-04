@@ -30,7 +30,7 @@ export function CodeBlock({ code, label, title, className }: CodeBlockProps) {
     </Button>
   );
   return (
-    <div className={cn('relative min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-subtle', className)}>
+    <div className={cn('relative min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-muted/50', className)}>
       {title ? (
         <div className="flex items-center justify-between border-b border-border pl-4">
           <span className="truncate font-mono text-xs text-muted-foreground">{title}</span>

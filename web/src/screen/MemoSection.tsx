@@ -1,22 +1,28 @@
 import type { ReactNode } from 'react';
+import { Card, CardAction, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
+import { CONTAINER } from '@/components/Section';
+import { cn } from '@/lib/utils';
 
 interface Props {
   id: string;
   title: string;
   lede?: ReactNode;
+  action?: ReactNode;
   testId?: string;
-  divider?: boolean;
   children: ReactNode;
 }
 
-export function MemoSection({ id, title, lede, testId, divider = true, children }: Props) {
+export function MemoSection({ id, title, lede, action, testId, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} data-testid={testId} className="scroll-mt-36 lg:scroll-mt-24">
-      <div className={divider ? 'border-t border-border pt-10' : undefined}>
-        <h3 id={`${id}-title`} className="font-heading text-2xl font-semibold tracking-[-0.02em]">{title}</h3>
-        {lede ? <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">{lede}</p> : null}
-        <div className="mt-6">{children}</div>
-      </div>
+    <section id={id} data-testid={testId} aria-labelledby={`${id}-title`} className={cn(CONTAINER, 'scroll-mt-20 py-3')}>
+      <Card className="gap-6 py-6 [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]">
+        <CardHeader>
+          <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">{title}</h2>
+          {lede ? <CardDescription className="max-w-[72ch] text-sm leading-relaxed">{lede}</CardDescription> : null}
+          {action ? <CardAction>{action}</CardAction> : null}
+        </CardHeader>
+        <CardContent className="min-w-0">{children}</CardContent>
+      </Card>
     </section>
   );
 }

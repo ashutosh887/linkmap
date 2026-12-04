@@ -7,29 +7,23 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ensureEngine } from '@/engine/store';
 import { MemoView } from '@/screen/MemoView';
-import { SearchPanel } from '@/screen/SearchPanel';
+import { Examples, SearchPanel } from '@/screen/SearchPanel';
+import { PageHeader } from '@/components/PageHeader';
+import { CONTAINER, Section } from '@/components/Section';
+import { cn } from '@/lib/utils';
 import { TourLauncher } from '@/tour/TourLauncher';
 import { NETWORK_FAILURE, useCompanyMemo, useSuggestions } from '@/screen/useScreening';
 import { normaliseNumber, search } from '@/engine/memo';
 
 function MemoSkeleton({ text }: { text: string }) {
   return (
-    <div role="status" data-testid="pending" className="pending space-y-4">
-      <div className="relative h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-        <div className="absolute inset-y-0 left-0 w-1/3 bg-primary motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
+    <div role="status" data-testid="pending" className={cn(CONTAINER, 'pending min-h-[60vh] space-y-4 pt-6')}>
+      <div className="relative h-0.5 max-w-md overflow-hidden bg-muted" aria-hidden="true">
+        <div className="absolute inset-y-0 left-0 w-1/3 bg-foreground motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
       </div>
       <p className="text-sm text-muted-foreground">{text}</p>
-      <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <Skeleton className="h-96 rounded-lg" />
-        <div className="space-y-4">
-          <Skeleton className="h-10 w-2/3 rounded-lg" />
-          <div className="grid gap-4 md:grid-cols-2">
-            <Skeleton className="h-56 rounded-lg" />
-            <Skeleton className="h-56 rounded-lg" />
-          </div>
-          <Skeleton className="h-72 rounded-lg" />
-        </div>
-      </div>
+      <Skeleton className="h-8 w-2/3 max-w-md rounded-sm" />
+      <Skeleton className="h-40 w-full rounded-sm" />
     </div>
   );
 }
@@ -86,9 +80,13 @@ export default function Screen() {
 
   useEffect(() => {
     if (state.kind === 'ready' || state.kind === 'notfound' || state.kind === 'error' || failure) {
-      memoRegion.current?.focus({ preventScroll: true });
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      memoRegion.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      const region = memoRegion.current;
+      region?.focus({ preventScroll: true });
+      const top = region?.getBoundingClientRect().top ?? 0;
+      if (top < 0 || top > window.innerHeight * 0.6) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        region?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
     }
   }, [state.kind, failure]);
 
@@ -111,56 +109,65 @@ export default function Screen() {
     : state.kind === 'error' ? { message: state.message, network: state.network, retry: retryMemo } : null;
 
   return (
-    <div className={`mx-auto max-w-6xl px-4 pb-4 sm:px-6 ${number ? 'pt-4' : 'pt-10'}`}>
+    <div className="pb-16">
       <Seo route={number ? companyMeta(number, state.kind === 'ready' ? state.memo.company?.name : undefined) : ROUTES.screen} />
       {number ? <a href="#memo" className="sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-2 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background">Skip to the memo</a> : null}
-      <header className={number ? 'sr-only' : 'mb-6 max-w-3xl'}>
-        <h1 className="text-[2rem] leading-[1.05] tracking-[-0.025em] sm:text-[2.75rem]">Screen a company</h1>
-        <p className="mt-3 max-w-[62ch] text-lead text-muted-foreground">
-          Enter a UK company number or the start of its name. LinkMap pulls its ownership chains into your browser and rules on the OFAC, UK and EU tests.
-        </p>
-      </header>
-      <SearchPanel
-        query={query}
-        onQueryChange={changeQuery}
-        onSubmit={submit}
-        onOpen={open}
-        onEveryWord={() => {
-          setScanError(null);
-          everyWord(query).catch((error: unknown) => setScanError(error instanceof Error ? error.message : String(error)));
-        }}
-        suggestions={suggestions}
-        scan={scan}
-        scanError={scanError}
-        activeNumber={number}
-        compact={Boolean(number)}
-        action={state.kind === 'ready' ? <TourLauncher ready inline /> : null}
-      />
-      <div id="memo" ref={memoRegion} tabIndex={-1} className={`scroll-mt-20 outline-none ${number ? 'mt-4 min-h-[150vh]' : 'mt-10'}`}>
+      {number ? <h1 className="sr-only">Screen a company</h1> : (
+        <PageHeader title="Screen a company">
+          Type a UK company number or name to see who owns it and whether the US, UK or EU sanctions rules block it.
+        </PageHeader>
+      )}
+      <div className={cn(CONTAINER, number ? 'pt-4' : 'pt-10 pb-4')}>
+        <SearchPanel
+          query={query}
+          onQueryChange={changeQuery}
+          onSubmit={submit}
+          onOpen={open}
+          onEveryWord={() => {
+            setScanError(null);
+            everyWord(query).catch((error: unknown) => setScanError(error instanceof Error ? error.message : String(error)));
+          }}
+          suggestions={suggestions}
+          scan={scan}
+          scanError={scanError}
+          activeNumber={number}
+          compact={Boolean(number)}
+          action={state.kind === 'ready' ? <TourLauncher ready inline /> : null}
+        />
+      </div>
+      {number ? null : (
+        <Section id="examples" title="Or open an example" lede="Real UK companies, each showing a different kind of finding.">
+          <Examples activeNumber={number} onOpen={open} />
+        </Section>
+      )}
+      <div id="memo" ref={memoRegion} tabIndex={-1} className="scroll-mt-20 outline-none">
         {failure ? null : <>
         {state.kind === 'queued' ? <MemoSkeleton text={`Queued: ${state.label} will open as soon as the engine has loaded.`} /> : null}
         {state.kind === 'loading' ? <MemoSkeleton text={`Loading the ownership chains for ${state.number} from the register shards, then running the memo.`} /> : null}
         {state.kind === 'ready' ? <MemoView key={state.memo.number} memo={state.memo} /> : null}
         {state.kind === 'notfound' ? (
-          <Callout data-testid="notfound" title={`No company numbered ${state.number}`}>
+          <div className={cn(CONTAINER, 'pt-6')}>
+            <Callout data-testid="notfound" title={`No company numbered ${state.number}`}>
               Company numbers have 8 characters, such as 01126618 or SC123456. Check the number, or search by the start of the company name.
-              <Button type="button" variant="outline" size="sm" className="action mt-3" onClick={() => document.getElementById('query')?.focus()}>Edit the search</Button>
-          </Callout>
+              <div><Button type="button" variant="outline" className="action mt-3 min-h-11" onClick={() => document.getElementById('query')?.focus()}>Edit the search</Button></div>
+            </Callout>
+          </div>
         ) : null}
         </>}
         {shownError ? (
-          <Callout tone="danger" role="alert" data-testid="memo-error" title={shownError.network ? 'Could not reach the register data' : 'Could not build the memo'}>
+          <div className={cn(CONTAINER, 'pt-6')}>
+            <Callout tone="danger" role="alert" data-testid="memo-error" title={shownError.network ? 'Could not reach the register data' : 'Could not build the memo'}>
               <p>
                 {shownError.network
                   ? 'The page could not download the file it needs. Check your connection, then try again. Nothing was sent anywhere, because every lookup reads static files.'
                   : 'The Relate engine in this tab returned an error. Try again, or reload the page.'}
               </p>
-              <p className="detail-text mt-1 font-mono text-xs">{shownError.message}</p>
-              <Button type="button" variant="outline" size="sm" className="action mt-3" onClick={shownError.retry}>Try again</Button>
-          </Callout>
+              <p className="detail-text mt-1 font-mono text-sm">{shownError.message}</p>
+              <Button type="button" variant="outline" className="action mt-3 min-h-11" onClick={shownError.retry}>Try again</Button>
+            </Callout>
+          </div>
         ) : null}
       </div>
     </div>
   );
 }
-

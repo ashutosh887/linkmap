@@ -1,12 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { SearchIcon } from 'lucide-react';
+import { ArrowRightIcon, SearchIcon } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { HeroDossier } from '@/components/HeroDossier';
 import { Coverage } from '@/components/Coverage';
+import { CodeBlock } from '@/components/CodeBlock';
 import { CONTAINER, Section } from '@/components/Section';
-import { Cite } from '@/components/SourceLine';
+import { buttonVariants } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { features, hero } from '@/content';
 import { comparisons, surfaces } from '@/content/landing';
 import { heroExamples } from '@/content/examples';
@@ -15,7 +19,7 @@ import { ROUTES } from '@/lib/routes';
 import { TOUR_PATH } from '@/tour/steps';
 import { cn } from '@/lib/utils';
 
-function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size?: 'lg' | 'md' }) {
+function SearchBox({ id, label }: { id: string; label: string }) {
   const navigate = useNavigate();
   const [text, setText] = useState('');
   const submit = (event: FormEvent) => {
@@ -26,13 +30,16 @@ function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size
   return (
     <form onSubmit={submit} role="search" aria-label={label}>
       <label htmlFor={id} className="sr-only">{hero.searchLabel}</label>
-      <InputGroup className={cn('rounded-md border-foreground bg-card', size === 'lg' ? 'h-14' : 'h-12')}>
-        <InputGroupAddon>
-          <SearchIcon aria-hidden="true" className="text-foreground" />
+      <InputGroup className="h-14 rounded-lg bg-background shadow-xs">
+        <InputGroupAddon className="pl-4">
+          <SearchIcon aria-hidden="true" />
         </InputGroupAddon>
-        <InputGroupInput id={id} value={text} onChange={(event) => setText(event.target.value)} placeholder="Company name or number" autoComplete="off" className="text-base md:text-base" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton type="submit" variant="default" size="sm" className="h-11 rounded-[3px] px-3 text-sm font-semibold sm:px-4"><span className="sm:hidden">Screen</span><span className="max-sm:hidden">Screen a company</span></InputGroupButton>
+        <InputGroupInput id={id} value={text} onChange={(event) => setText(event.target.value)} placeholder={hero.searchPlaceholder} autoComplete="off" className="text-base md:text-base" />
+        <InputGroupAddon align="inline-end" className="pr-1.5">
+          <InputGroupButton type="submit" variant="default" size="sm" className="h-11 rounded-md px-4 text-sm">
+            <span className="sm:hidden">Screen</span>
+            <span className="max-sm:hidden">Screen a company</span>
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </form>
@@ -41,35 +48,30 @@ function SearchBox({ id, label, size = 'lg' }: { id: string; label: string; size
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title">
-      <div className={cn(CONTAINER, 'grid items-start gap-10 pt-8 pb-10 sm:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pt-12 lg:pb-12')}>
-        <div>
-          <h1 id="hero-title" className="display max-w-[17ch] text-[2.375rem] sm:text-5xl lg:text-[3.375rem]">
+    <section aria-labelledby="hero-title" className="border-b bg-gradient-to-b from-muted/50 to-background">
+      <div className={cn(CONTAINER, 'grid items-center gap-12 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:pt-24 lg:pb-28')}>
+        <div className="min-w-0">
+          <h1 id="hero-title" className="display max-w-[16ch] text-[2.5rem] sm:text-5xl lg:text-[3.5rem]">
             {hero.title}
           </h1>
-          <p className="mt-5 max-w-[56ch] text-lead text-muted-foreground">{hero.lede}</p>
-          <div className="mt-7 max-w-xl">
+          <p className="mt-6 max-w-[54ch] text-lg text-muted-foreground">{hero.lede}</p>
+          <div className="mt-10 max-w-xl">
             <SearchBox id="hero-query" label="Screen a company" />
-            <h2 className="mt-8 text-sm font-semibold">{hero.examplesLead}</h2>
-            <ul className="mt-2 border-t border-foreground">
-              {heroExamples.map((example) => (
-                <li key={example.number} className="border-b border-border">
-                  <Link to={`/screen/${example.number}`} className="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-3 hover:bg-subtle">
-                    <span className="font-semibold group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{example.name}</span>
-                    <span className="num text-sm text-muted-foreground">{example.number}</span>
-                    <span className="col-span-2 text-sm text-muted-foreground">{example.outcome}</span>
-                  </Link>
-                </li>
+            <p className="mt-4 text-sm text-muted-foreground">
+              {hero.examplesLead}:{' '}
+              {heroExamples.map((example, index) => (
+                <span key={example.number}>
+                  <Link to={`/screen/${example.number}`} title={example.outcome} className="py-1 font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">{example.name}</Link>
+                  {index < heroExamples.length - 2 ? ', ' : index === heroExamples.length - 2 ? ' or ' : '.'}
+                </span>
               ))}
-            </ul>
-            <p className="mt-4 flex flex-wrap gap-x-6">
-              <Link to={TOUR_PATH} data-testid="tour-start" className="link inline-flex min-h-11 items-center font-semibold">Take the tour of a real memo</Link>
-              <Link to="/how-it-works" className="link inline-flex min-h-11 items-center">How it works</Link>
-              <Link to="/results" className="link inline-flex min-h-11 items-center">Every result with its script</Link>
             </p>
-            <p className="text-sm text-muted-foreground">
-              An entry to the <a href="https://relate.devpost.com" className="link text-muted-foreground">Relate by Neo4j Hackathon</a>. Register snapshot of <span className="num">{store.snapshot}</span>.
-            </p>
+            <div className="mt-8">
+              <Link to={TOUR_PATH} data-testid="tour-start" className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>
+                Take the tour of a real memo
+                <ArrowRightIcon aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
         <HeroDossier />
@@ -78,35 +80,43 @@ function Hero() {
   );
 }
 
-const LANDING_FEATURES = ['two-laws', 'chains', 'one-away', 'incomplete', 'ownership-loops', 'badge'] as const;
+const LANDING_FEATURES = ['two-laws', 'chains', 'one-away', 'ownership-loops', 'portfolio', 'what-if'] as const;
 
-const tools = [
-  { title: 'Screen a portfolio', body: 'Paste Companies House numbers and get the OFAC 50% and UK verdicts, register flags and ownership loops for each, with CSV and Markdown downloads. Nothing leaves the browser.', to: '/portfolio', action: 'Screen a portfolio' },
-  { title: 'What if one owner were designated', body: 'Owners ranked by how many UK companies one designation would newly block under the OFAC 50% rule. Each is a rolled-back Relate transaction.', to: '/what-if', action: 'See the ranking' },
-] as const;
+const firstSentence = (text: string) => {
+  const match = text.match(/^.*?[.!?](?=\s|$)/);
+  return match ? match[0] : text;
+};
+
+const shortLabel = (label: string) => (label.split(';')[0] ?? label).replace(/\s*\([^)]*\)/g, '').trim();
 
 function Features() {
   const picked = LANDING_FEATURES.map((id) => features.find((feature) => feature.id === id)).filter((feature) => feature !== undefined);
   return (
-    <Section id="features" title="What the memo gives a compliance analyst" lede="Every company gets one memo: who owns it through every chain, what each sanctions regime decides, and where the register runs out. Each claim below is counted by a script in the repository." action={<Link to="/how-it-works" className="link inline-flex min-h-11 items-center text-sm">How it works</Link>}>
-      <ul className="grid border-t border-foreground md:grid-cols-2 md:gap-x-10">
+    <Section
+      id="features"
+      title="What it does"
+      lede="One memo per company: who owns it through every chain, what each sanctions regime decides, and where the register runs out."
+      action={<Link to="/results" className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>Every number with its script<ArrowRightIcon aria-hidden="true" /></Link>}
+    >
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {picked.map((feature) => (
-          <li key={feature.id} className="border-b border-border py-4">
-            <h3 className="text-base font-bold">{feature.to ? <Link to={feature.to} className="hover:underline hover:decoration-1 hover:underline-offset-4">{feature.title}</Link> : feature.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{feature.body}</p>
-            {feature.measured && (
-              <p className="mt-2 text-sm">
-                <span className="num font-bold">{feature.measured.value}</span> <span className="text-muted-foreground">{feature.measured.label}</span>
-              </p>
-            )}
-            {feature.source && <Cite file={feature.source.file} />}
-          </li>
-        ))}
-        {tools.map((tool) => (
-          <li key={tool.to} className="border-b border-border py-4">
-            <h3 className="text-base font-bold"><Link to={tool.to} className="hover:underline hover:decoration-1 hover:underline-offset-4">{tool.title}</Link></h3>
-            <p className="mt-1 text-sm text-muted-foreground">{tool.body}</p>
-            <Link to={tool.to} className="link mt-1 inline-flex min-h-11 items-center text-sm font-semibold">{tool.action}</Link>
+          <li key={feature.id} className="min-w-0">
+            <Link to={feature.to ?? '/results'} className="group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <Card className="h-full gap-0 py-6 transition-colors group-hover:ring-foreground/20 [--card-spacing:--spacing(6)]">
+              {feature.measured ? (
+                <CardContent className="pb-5">
+                  <p className="num text-3xl font-semibold tracking-tight">{feature.measured.value}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{shortLabel(feature.measured.label)}</p>
+                </CardContent>
+              ) : null}
+              <CardHeader className="pt-1">
+                <CardTitle className="text-base font-semibold">
+                  <span className="group-hover:underline">{feature.title}</span>
+                </CardTitle>
+                <CardDescription className="leading-relaxed">{firstSentence(feature.body)}</CardDescription>
+              </CardHeader>
+            </Card>
+            </Link>
           </li>
         ))}
       </ul>
@@ -116,58 +126,60 @@ function Features() {
 
 function Misses() {
   return (
-    <Section id="misses" title="What a list lookup misses" action={<Link to="/results" className="link inline-flex min-h-11 items-center text-sm">Every result with its script</Link>}>
-      <table className="w-full border-collapse text-left max-md:border-t max-md:border-foreground">
-        <caption className="sr-only">A sanctions list lookup compared with LinkMap, each row measured by a script in the repository</caption>
-        <thead className="max-md:sr-only">
-          <tr className="border-b border-foreground text-sm">
-            <th scope="col" className="py-2 pr-6 font-semibold">Measured</th>
-            <th scope="col" className="w-[22%] py-2 pr-6 font-semibold">List lookup</th>
-            <th scope="col" className="w-[28%] py-2 pr-6 font-semibold">LinkMap</th>
-            <th scope="col" className="w-[15rem] py-2 font-semibold max-lg:sr-only">Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          {comparisons.map((row) => (
-            <tr key={row.id} data-testid={`miss-${row.id}`} className="grid grid-cols-2 gap-x-4 gap-y-1 border-b border-border py-4 md:table-row md:py-0">
-              <th scope="row" className="col-span-2 pr-6 align-top text-base font-normal md:py-3">{row.question}</th>
-              <td className="num pr-6 align-top md:py-3">
-                <span className="block text-xs text-muted-foreground md:hidden">List lookup</span>
-                <span className="text-muted-foreground">{row.lookup}</span>
-              </td>
-              <td className="num pr-6 align-top md:py-3">
-                <span className="block text-xs text-muted-foreground md:hidden">LinkMap</span>
-                <span className={cn('font-bold', row.linkmapTone === 'incomplete' ? 'text-caution' : 'text-foreground')}>{row.linkmap}</span>
-              </td>
-              <td className="col-span-2 align-top md:py-3 lg:border-l lg:border-border lg:pl-4">
-                <Cite file={row.file} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <Section id="misses" title="What a list lookup misses" lede="The same questions, answered by a sanctions list lookup and by following the ownership graph.">
+      <div className="overflow-hidden rounded-xl border">
+        <Table>
+          <caption className="sr-only">A sanctions list lookup compared with LinkMap, each row measured by a script in the repository</caption>
+          <TableHeader className="bg-muted/50">
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="pl-4">Measured</TableHead>
+              <TableHead className="w-[24%]">List lookup</TableHead>
+              <TableHead className="w-[28%] pr-4">LinkMap</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {comparisons.map((row) => (
+              <TableRow key={row.id} data-testid={`miss-${row.id}`} className="align-top">
+                <TableHead scope="row" className="h-auto py-4 pl-4 font-normal whitespace-normal">{row.question}</TableHead>
+                <TableCell className="num py-4 whitespace-normal text-muted-foreground">{row.lookup}</TableCell>
+                <TableCell className="num py-4 pr-4 whitespace-normal">
+                  <span className={cn('font-semibold', row.linkmapTone === 'incomplete' ? 'text-caution' : 'text-foreground')}>{row.linkmap}</span>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </Section>
   );
 }
 
+const SURFACE_TABS = ['Browser', 'CLI', 'MCP', 'Neo4j Browser', 'HTTP API'] as const;
+
 function Surfaces() {
   return (
-    <Section id="every-way-in" title="One Relate file, every way in" lede={<>The store is linkmap.rl, one {store.snapshot} snapshot committed to the repository. Each surface below reads that same file.</>} action={<Link to="/how-it-works#open-in" className="link inline-flex min-h-11 items-center text-sm">Open the store in Neo4j or your agent</Link>}>
-      <ul className="border-t border-foreground">
-        {surfaces.map((surface) => (
-          <li key={surface.title} className="grid gap-x-8 gap-y-2 border-b border-border py-3 lg:grid-cols-[17rem_minmax(0,1fr)_15rem]">
-            <div>
-              <h3 className="text-base font-bold">{surface.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{surface.body}</p>
-            </div>
-            <code className="block self-start rounded-md bg-subtle px-3 py-2 text-[0.8125rem] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">{surface.command}</code>
-            <div className="text-sm lg:border-l lg:border-border lg:pl-4">
-              <p className="num font-medium">{surface.proof}</p>
-              <Cite file={surface.source} />
-            </div>
-          </li>
+    <Section
+      id="every-way-in"
+      title="Use the same file anywhere"
+      lede={<>The store is linkmap.rl, one <span className="num">{store.snapshot}</span> snapshot. Every surface below reads that same file.</>}
+      action={<Link to="/how-it-works#open-in" className={cn(buttonVariants({ variant: 'ghost' }), 'gap-2')}>Setup guide<ArrowRightIcon aria-hidden="true" /></Link>}
+    >
+      <Tabs defaultValue={SURFACE_TABS[0]} className="gap-6">
+        <TabsList className="max-w-full flex-wrap justify-start group-data-horizontal/tabs:h-auto">
+          {SURFACE_TABS.map((label) => (
+            <TabsTrigger key={label} value={label} className="min-h-11 flex-none px-4">{label}</TabsTrigger>
+          ))}
+        </TabsList>
+        {surfaces.map((surface, index) => (
+          <TabsContent key={surface.title} value={SURFACE_TABS[index] ?? surface.title} className="max-w-3xl rounded-md focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring">
+            <p className="text-base">
+              <span className="font-medium">{surface.title}.</span> <span className="text-muted-foreground">{surface.body}</span>
+            </p>
+            <CodeBlock code={surface.command} label={`${SURFACE_TABS[index]} command`} className="mt-4" />
+            <p className="num mt-3 text-sm text-muted-foreground">{surface.proof}</p>
+          </TabsContent>
         ))}
-      </ul>
+      </Tabs>
     </Section>
   );
 }
@@ -175,18 +187,26 @@ function Surfaces() {
 function CoverageSection() {
   return (
     <Section id="coverage" title="Registers it reads" lede="Each register is its own Relate store with the same OFAC, UK and EU statements.">
-      <Coverage />
+      <Coverage compact />
     </Section>
   );
 }
 
 function Closing() {
   return (
-    <Section id="closing" title="Screen a UK company" lede={<>Any of <span className="num">{formatInteger(schemaCountsMeasured.nodes.Company ?? 0)}</span> UK companies. Nothing to install, and no company name leaves your browser.</>}>
-      <div className="max-w-xl">
-        <SearchBox id="closing-query" label="Screen another company" size="md" />
-              </div>
-    </Section>
+    <section id="closing" aria-labelledby="closing-title" className={cn(CONTAINER, 'pt-4 pb-16 sm:pb-24')}>
+      <div className="rounded-2xl border bg-muted/40 px-6 py-12 sm:px-12 sm:py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 id="closing-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Screen a UK company</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Any of <span className="num">{formatInteger(schemaCountsMeasured.nodes.Company ?? 0)}</span> UK companies. Nothing to install, and no company name leaves your browser.
+          </p>
+          <div className="mx-auto mt-8 max-w-xl text-left">
+            <SearchBox id="closing-query" label="Screen another company" />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
