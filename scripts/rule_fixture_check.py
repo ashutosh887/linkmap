@@ -20,7 +20,7 @@ RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate")
 LISTINGS = {"ofac": ("LISTED_AS", "Sanctioned"), "uk": ("UK_LISTED_AS", "UKDesignated"), "eu": ("EU_LISTED_AS", "EUDesignated")}
 SINGLE = {"ofac": "ofac_50", "uk": "uk_owned_or_controlled", "eu": "eu_owned_or_controlled"}
 STORE_WIDE = {"ofac": "ofac_50_blockers_all", "uk": "uk_owned_or_controlled_all", "eu": "eu_owned_or_controlled_all"}
-PRODUCT_RULE_REVISION = "f510515"
+PRODUCT_RULE_REVISION = "c2f1f9f"
 CONTROL_FIELDS = {"appoints": {"appoints": 1}, "influence": {"influence": 1}, "voting": {"voting_lo": 75, "voting_hi": 100}}
 
 

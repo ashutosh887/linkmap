@@ -1,6 +1,6 @@
 command: python3 scripts/ee_counts.py
 store: data/work/linkmap-ee.rl
-queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 826739e
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from f87650f
 
 Store
   companies (all Company nodes): 331367

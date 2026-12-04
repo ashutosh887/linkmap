@@ -1,6 +1,6 @@
 command: python3 scripts/sk_counts.py
 store: data/work/linkmap-sk.rl
-queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 695230d
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 35c0224
 
 Store
   companies (all Company nodes): 411651

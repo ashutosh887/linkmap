@@ -1,7 +1,7 @@
 name search evaluation, seed 20261203
 data: web/public/names, 809,280 companies in 102 shards, shard rows sorted by normalised name: true
 queries: 200 (40 per kind), built from companies with an owner record and a unique normalised name; a hit means the returned row has the source company number
-before = web/src/engine/names.ts as committed at 02fc36f (whole-name prefix match, ranked has_owners then length then name; prefix evaluated over all shards, ignoring its 8-chunk cap)
+before = web/src/engine/names.ts as committed at 6867178 (whole-name prefix match, ranked has_owners then length then name; prefix evaluated over all shards, ignoring its 8-chunk cap)
 after = nameIndex.ts: 809,280 rows, 227,351 distinct words, index built in 1970 ms in node
 
 before: prefix only (typed search and Enter)

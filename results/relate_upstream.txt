@@ -1,4 +1,4 @@
-Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-04 11:53 UTC
+Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-04 13:59 UTC
 status: filed, fix posted by us (our diff in the issue, the route CONTRIBUTING.md names), fix open (a pull request names the issue), fix merged, co-authored fix merged (a merged commit credits the author), closed
 
 relatedb/relate#1271 [A] Full-text SEARCH takes time proportional to the index size, even for a term no node holds
@@ -13,14 +13,14 @@ relatedb/relate-web#95 [B] Search reference: "+, - and ! before a word change no
   our fix posted as a diff by ashutosh887 on 2026-12-04: https://github.com/relatedb/relate-web/issues/95#issuecomment-7409907383
 
 relatedb/relate#1276 [C] LOAD CSV: the 8 MiB per-file cap can be raised in the Rust API but not from the CLI, and the error does not name it
-  status: fix open
-  filed by ashutosh887 on 2026-12-04, state open, 1 comment(s)
+  status: fix merged
+  filed by ashutosh887 on 2026-12-04, state closed, 1 comment(s)
   our test report on the fix, by ashutosh887 on 2026-12-04: https://github.com/relatedb/relate/pull/1288#issuecomment-7410687296
-  fix relatedb/relate#1288 by oskarhane: open: feat(cli): expose the LOAD CSV per-file byte cap and name it in the refusal (ADR-0081, REL8-2870)
+  fix relatedb/relate#1288 by oskarhane: merged: feat(cli): expose the LOAD CSV per-file byte cap and name it in the refusal (ADR-0081, REL8-2870)
 
 relatedb/relate#1289 [D] Opening a folder that is not a store reports "ambiguous legacy storage role … explicit offline migration required"
   status: fix posted by us
   filed by ashutosh887 on 2026-12-04, state open, 0 comment(s)
   our fix posted as a diff in the issue body
 
-issues filed: 4; fix open 2, fix posted by us 2
+issues filed: 4; fix merged 1, fix open 1, fix posted by us 2

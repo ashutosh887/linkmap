@@ -140,7 +140,7 @@ const lines = [
   `name search evaluation, seed ${SEED}`,
   `data: web/public/names, ${rowCount.toLocaleString('en-GB')} companies in ${chunks.length} shards, shard rows sorted by normalised name: ${sorted}`,
   `queries: ${queries.length} (${PER_KIND} per kind), built from companies with an owner record and a unique normalised name; a hit means the returned row has the source company number`,
-  'before = web/src/engine/names.ts as committed at 02fc36f (whole-name prefix match, ranked has_owners then length then name; prefix evaluated over all shards, ignoring its 8-chunk cap)',
+  'before = web/src/engine/names.ts as committed at 6867178 (whole-name prefix match, ranked has_owners then length then name; prefix evaluated over all shards, ignoring its 8-chunk cap)',
   `after = nameIndex.ts: ${index.names.length.toLocaleString('en-GB')} rows, ${index.words.length.toLocaleString('en-GB')} distinct words, index built in ${buildMs.toFixed(0)} ms in node`,
   '',
 ];

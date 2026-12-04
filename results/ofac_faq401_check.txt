@@ -6,7 +6,7 @@ source ofsi_4_1: https://www.gov.uk/government/publications/financial-sanctions-
 source eu_best_practices_11623_24: https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf
 paths checked: scripts/ownership_rules.py (plain Python fixpoint, no Cypher); queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher per company; their store-wide forms (ofac_50_blockers_all, uk_owned_or_controlled_all, eu_owned_or_controlled_all); each Cypher row read through scripts/sanctions_verdicts.py views
 queries on disk match scripts/write_regime_queries.py: yes
-previous cypher: the same three statements at commit f510515, the chain-product convention
+previous cypher: the same three statements at commit c2f1f9f, the chain-product convention
 cases: 18; expected verdicts: 123
 
 case faq401_ex1: OFAC FAQ 401 example 1: X owns 50% of A, A owns 50% of B; B is blocked

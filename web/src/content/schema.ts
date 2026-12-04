@@ -35,7 +35,7 @@ export const storeFacts = {
   bytes: store.bytes,
   sizeLabel: store.sizeLabel,
   sha256: store.sha256,
-  committedAt: 'Repo root, commit b9c59cf',
+  committedAt: 'Repo root, commit fb9a109',
   snapshot: store.snapshot,
   relateVersion: 'Relate v1.5.0',
   note: 'Clone the repo and you have the whole graph. You need no server and no credentials, and no company name leaves your machine.',
