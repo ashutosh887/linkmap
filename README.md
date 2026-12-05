@@ -1,6 +1,6 @@
 # LinkMap
 
-LinkMap tells you who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. It reads the UK, Latvian, Estonian and Slovak company registers, each as its own Relate store, and parent companies worldwide through GLEIF's LEI records; the UK register, with 1,013,613 companies and people named at the top, is the deepest. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
+LinkMap tells you who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. It reads the UK, Latvian, Estonian and Slovak company registers, each as its own Relate store, following owners through chains to the people at the top; the UK register, with 1,013,613 companies, is the deepest. In any other country it covers only companies with an LEI, through the parent companies they declare to GLEIF, which carry no percentages, so the OFAC 50% test cannot be decided there. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
 
 **Measured headline.** 25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`). The listed party behind those 9 sits further up the chain: a listed company, or a person whose name and birth month and year match a list entry.
 
@@ -22,7 +22,7 @@ The arms answered the same 60 questions, so each model is a paired test. With th
 
 **The unedited MCP session:** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) is an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, plus the write and the unbounded read that Relate refused.
 
-Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-based percentages, and any company with an LEI through GLEIF. Not legal advice: every line is a lead for an analyst to check.
+Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-based percentages, and any company with an LEI through the parents it declares to GLEIF, without percentages. Not legal advice: every line is a lead for an analyst to check.
 
 ## Setup and run
 
@@ -423,7 +423,7 @@ A list lookup finds 16 of the 25 because those 16 are listed themselves. The oth
 |---|---|---|
 | UK register | Ownership chains from the Companies House PSC snapshot, as share bands, up to 4 hops for owners and 6 for sanctions tests | `linkmap.rl`, `/screen/<number>` |
 | Sanctions lists | OFAC SDN, UK Sanctions List and EU consolidated list in every store; the UN list is an opt-in local step | rulings per regime on every memo |
-| Worldwide, by LEI | GLEIF consolidation parents checked against the same three lists. GLEIF has no percentages, so the OFAC reading is "control indicated, percentage unknown" | `linkmap-global.rl`, `/entity/<LEI>` |
+| Other countries, by LEI | GLEIF consolidation parents checked against the same three lists. GLEIF has no percentages, so the OFAC reading is "control indicated, percentage unknown" | `linkmap-global.rl`, `/entity/<LEI>` |
 | Latvia | The Enterprise Register's shareholders, with exact percentages: 167,489 companies, 184,828 shareholding edges (`results/lv_counts.txt`) | `linkmap-lv.rl`, `/lv` |
 | Estonia | The e-Business Register's shareholders with exact percentages and declared beneficial owners: 326,185 companies, 394,034 shareholding edges, 54 with a verdict (`results/ee_counts.txt`) | `linkmap-ee.rl`, `/ee` |
 | Slovakia | The register of legal entities, with each member's deposit share standing in for its stake: 398,079 companies, 520,590 shareholding edges, 52 with a verdict (`results/sk_counts.txt`) | `linkmap-sk.rl`, `/sk` |
@@ -462,9 +462,9 @@ Open Ownership's bulk site (https://bods-data.openownership.org/) publishes only
 
 </details>
 
-### Worldwide by LEI
+### Other countries, by LEI
 
-`linkmap-global.rl` (20,492,288 bytes, `results/global_build.txt`) screens companies in any country. It takes every legal entity in the GLEIF Golden Copy (3,514,651 LEIs, 235 legal-address countries, 3,279,320 outside GB, `results/global_entities_per_country.txt`) and keeps the 186,774 that have a parent, a child or a list edge, with 261,903 `CONSOLIDATES` edges and OFAC, UK and EU list matches. Each entity in a parent chain is checked against the three lists.
+`linkmap-global.rl` (20,492,288 bytes, `results/global_build.txt`) screens companies in any country that have an LEI, through their declared parents. It takes every legal entity in the GLEIF Golden Copy (3,514,651 LEIs, 235 legal-address countries, 3,279,320 outside GB, `results/global_entities_per_country.txt`) and keeps the 186,774 that have a parent, a child or a list edge, with 261,903 `CONSOLIDATES` edges and OFAC, UK and EU list matches. Each entity in a parent chain is checked against the three lists.
 
 - **101 LEI entities have a listed parent in their GLEIF chain, 100 of them outside the UK.** The listed parents' regimes are OFAC 92, UK 17 and EU 9 (an entity can count under more than one), from 39 distinct listed parents (`results/global_listed_parent_counts.txt`). By country: RU 47, CY 8, VG 5, NL 5, SG 4, CH 4, KY 3, AE 3, LU 3, then 16 more (`results/global_top_countries.txt`). The parents with the most entities below them are PJSC Lukoil (17), VTB Bank (14), AFK Sistema (9), Swiru Holding AG (8) and Gazprombank (6).
 - Examples on `/entity`: LUKOIL INTERNATIONAL GmbH (Austria, `5299007PQV6X4DPL9Y20`), where the SDN entry for Lukoil quotes Lukoil's LEI; NAYARA ENERGY SINGAPORE PTE. LIMITED (`2549002AK79F82L58C28`), whose Indian parent is on the UK and EU lists and not on OFAC; Banco VTB Africa S.A. (Angola, `254900F23AOTVJF93825`), listed by OFAC itself with a listed parent; GPB (Schweiz) AG (`52990002BY85ORK97W78`), consolidated by Gazprombank.

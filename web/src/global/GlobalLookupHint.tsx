@@ -17,7 +17,7 @@ export function GlobalLookupHint({ query }: { query: string }) {
   return (
     <p data-testid="global-hint" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
       <GlobeIcon className="size-4" />
-      <span>Not a UK company? <Link to={`/entity?q=${encodeURIComponent(text)}`} className="text-primary underline underline-offset-2">Screen &quot;{text}&quot; worldwide by LEI</Link></span>
+      <span>Not a UK company? <Link to={`/entity?q=${encodeURIComponent(text)}`} className="text-primary underline underline-offset-2">Check &quot;{text}&quot; by LEI, declared parents only</Link></span>
     </p>
   );
 }

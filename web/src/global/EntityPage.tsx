@@ -285,7 +285,7 @@ export default function EntityPage() {
   useEffect(() => {
     applyHead({
       path: lei ? `/entity/${lei}` : '/entity',
-      title: lei ? `LEI ${lei}: global sanctions screening memo | LinkMap` : 'Screen any company worldwide by LEI | LinkMap',
+      title: lei ? `LEI ${lei}: parent chain sanctions memo | LinkMap` : 'Check an LEI\'s declared parents | LinkMap',
       description: 'For compliance analysts: any of 3.5 million LEI entities, its GLEIF parent chain to the ultimate parent, and OFAC, UK and EU listings anywhere in that chain.',
     });
   }, [lei]);

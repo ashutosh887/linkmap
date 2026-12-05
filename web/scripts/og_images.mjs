@@ -21,7 +21,7 @@ const exampleNames = Object.fromEntries(
 );
 
 const cards = [
-  { file: 'home', kicker: 'Sanctions screening: UK, Latvia, Estonia, Slovakia, worldwide', title: heroTitle, foot: 'trylinkmap.vercel.app' },
+  { file: 'home', kicker: 'Sanctions screening: UK, Latvia, Estonia, Slovakia, plus LEI parents', title: heroTitle, foot: 'trylinkmap.vercel.app' },
   { file: 'screen', kicker: 'Screen a company', title: 'Owners through chains, the OFAC 50% rule and the UK test, in one memo.', foot: 'trylinkmap.vercel.app/screen' },
   { file: 'portfolio', kicker: 'Screen a portfolio', title: 'Up to 500 UK companies at once. Nothing leaves your browser.', foot: 'trylinkmap.vercel.app/portfolio' },
   { file: 'what-if', kicker: 'What if', title: 'How many companies one designation would block, in a rolled-back transaction.', foot: 'trylinkmap.vercel.app/what-if' },

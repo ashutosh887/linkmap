@@ -63,7 +63,7 @@ export const COVERAGE_ROWS: CoverageRow[] = [
   },
   {
     id: 'global',
-    name: 'Worldwide, by LEI',
+    name: 'Other countries, by LEI',
     scope: 'GLEIF Golden Copy, 2 Dec 2026, CC0. Consolidation parents, no percentages',
     entities: `${formatInteger(globalStore.entities)} entities`,
     links: `${formatInteger(globalStore.parents)} declared parents`,

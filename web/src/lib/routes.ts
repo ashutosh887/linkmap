@@ -14,7 +14,7 @@ export const ROUTES = {
   home: {
     path: '/',
     title: 'LinkMap: who owns a company, and do sanctions reach it',
-    description: 'For compliance analysts: owners through chains on the UK, Latvia, Estonia and Slovakia registers and GLEIF worldwide, with OFAC 50% rule, UK and EU verdicts.',
+    description: 'Owners through chains on the UK, Latvia, Estonia and Slovakia registers, with OFAC 50%, UK and EU verdicts. Elsewhere: an LEI\'s declared parents only.',
     image: '/og/home.png',
     crumb: 'Home',
   },
