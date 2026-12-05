@@ -1,6 +1,6 @@
 # LinkMap
 
-LinkMap tells you who owns a UK company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
+LinkMap tells you who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. It reads the UK, Latvian, Estonian and Slovak company registers, each as its own Relate store, and parent companies worldwide through GLEIF's LEI records; the UK register, with 1,013,613 companies and people named at the top, is the deepest. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
 
 **Measured headline.** 25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`). The listed party behind those 9 sits further up the chain: a listed company, or a person whose name and birth month and year match a list entry.
 

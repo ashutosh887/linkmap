@@ -1,8 +1,8 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-03T19:53:29.057Z
+LinkMap SEO and AEO check, web/dist, 2026-12-05T18:20:10.091Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 19 routes.
 
-PASS / title under 60 chars | 57: LinkMap: who owns a UK company, and do sanctions reach it
-PASS / description under 160 chars | 142
+PASS / title under 60 chars | 54: LinkMap: who owns a company, and do sanctions reach it
+PASS / description under 160 chars | 157
 PASS / canonical | https://trylinkmap.vercel.app/
 PASS / og:title
 PASS / og:description
@@ -52,7 +52,7 @@ PASS /screen one h1 | 1
 PASS /screen descriptive h2 headings | 2
 PASS /screen internal links | 16
 PASS /screen lang en-GB
-PASS /screen/13645992 title under 60 chars | 49: Zhong Yun Ltd (13645992) screening memo | LinkMap
+PASS /screen/13645992 title under 60 chars | 49: Zhong Yun LTD (13645992) screening memo | LinkMap
 PASS /screen/13645992 description under 160 chars | 155
 PASS /screen/13645992 canonical | https://trylinkmap.vercel.app/screen/13645992
 PASS /screen/13645992 og:title
@@ -242,7 +242,7 @@ PASS /what-if JSON-LD BreadcrumbList | Dataset,BreadcrumbList
 PASS /what-if breadcrumb ends at this page
 PASS /what-if one h1 | 1
 PASS /what-if descriptive h2 headings | 2
-PASS /what-if internal links | 192
+PASS /what-if internal links | 196
 PASS /what-if lang en-GB
 PASS /how-it-works title under 60 chars | 52: How LinkMap screens ownership with Relate and Cypher
 PASS /how-it-works description under 160 chars | 156
@@ -464,9 +464,9 @@ PASS /cases/what-one-designation-would-block one h1 | 1
 PASS /cases/what-one-designation-would-block descriptive h2 headings | 1
 PASS /cases/what-one-designation-would-block internal links | 11
 PASS /cases/what-one-designation-would-block lang en-GB
-PASS unique title "LinkMap: who owns a UK company, and do s" | /
+PASS unique title "LinkMap: who owns a company, and do sanc" | /
 PASS unique title "Screen a UK company for OFAC, UK and EU " | /screen
-PASS unique title "Zhong Yun Ltd (13645992) screening memo " | /screen/13645992
+PASS unique title "Zhong Yun LTD (13645992) screening memo " | /screen/13645992
 PASS unique title "CEVA Ground Logistics UK (01544410) scre" | /screen/01544410
 PASS unique title "32 Dental Care (07387595) screening memo" | /screen/07387595
 PASS unique title "Atlas UK Investments (16268871) screenin" | /screen/16268871
@@ -483,7 +483,7 @@ PASS unique title "Owned or controlled under EU rules, and " | /cases/owned-unde
 PASS unique title "A Latvian company owned outright by a li" | /cases/latvian-company-with-a-listed-owner
 PASS unique title "A parent that GLEIF declares and the reg" | /cases/parent-missing-from-the-register
 PASS unique title "What one designation would block | LinkM" | /cases/what-one-designation-would-block
-PASS unique description "For compliance analysts: who owns any of" | /
+PASS unique description "For compliance analysts: owners through " | /
 PASS unique description "For compliance analysts: enter a Compani" | /screen
 PASS unique description "Blocked, on no list. HENG YU ZHU GROUP C" | /screen/13645992
 PASS unique description "Stake sold after designation. JSC Russia" | /screen/01544410
@@ -502,25 +502,25 @@ PASS unique description "Aricom Treasury UK Limited gets no OFAC " | /cases/owne
 PASS unique description "SIA "SAHIN" is on no list. Its sole owne" | /cases/latvian-company-with-a-listed-owner
 PASS unique description "The PSC register stops below Loews Corpo" | /cases/parent-missing-from-the-register
 PASS unique description "If CSC Financial Services Holdings Limit" | /cases/what-one-designation-would-block
-PASS sitemap lists / with lastmod | 2026-12-03
-PASS sitemap lists /screen with lastmod | 2026-12-03
-PASS sitemap lists /screen/13645992 with lastmod | 2026-12-03
-PASS sitemap lists /screen/01544410 with lastmod | 2026-12-03
-PASS sitemap lists /screen/07387595 with lastmod | 2026-12-03
-PASS sitemap lists /screen/16268871 with lastmod | 2026-12-03
-PASS sitemap lists /screen/01126618 with lastmod | 2026-12-03
-PASS sitemap lists /screen/08539171 with lastmod | 2026-12-03
-PASS sitemap lists /portfolio with lastmod | 2026-12-03
-PASS sitemap lists /what-if with lastmod | 2026-12-03
-PASS sitemap lists /how-it-works with lastmod | 2026-12-03
-PASS sitemap lists /results with lastmod | 2026-12-03
-PASS sitemap lists /cases with lastmod | 2026-12-03
-PASS sitemap lists /cases/blocked-but-on-no-list with lastmod | 2026-12-03
-PASS sitemap lists /cases/ownership-loop with lastmod | 2026-12-03
-PASS sitemap lists /cases/owned-under-eu-rules-only with lastmod | 2026-12-03
-PASS sitemap lists /cases/latvian-company-with-a-listed-owner with lastmod | 2026-12-03
-PASS sitemap lists /cases/parent-missing-from-the-register with lastmod | 2026-12-03
-PASS sitemap lists /cases/what-one-designation-would-block with lastmod | 2026-12-03
+PASS sitemap lists / with lastmod | 2026-12-05
+PASS sitemap lists /screen with lastmod | 2026-12-05
+PASS sitemap lists /screen/13645992 with lastmod | 2026-12-05
+PASS sitemap lists /screen/01544410 with lastmod | 2026-12-05
+PASS sitemap lists /screen/07387595 with lastmod | 2026-12-05
+PASS sitemap lists /screen/16268871 with lastmod | 2026-12-05
+PASS sitemap lists /screen/01126618 with lastmod | 2026-12-05
+PASS sitemap lists /screen/08539171 with lastmod | 2026-12-05
+PASS sitemap lists /portfolio with lastmod | 2026-12-05
+PASS sitemap lists /what-if with lastmod | 2026-12-05
+PASS sitemap lists /how-it-works with lastmod | 2026-12-05
+PASS sitemap lists /results with lastmod | 2026-12-05
+PASS sitemap lists /cases with lastmod | 2026-12-05
+PASS sitemap lists /cases/blocked-but-on-no-list with lastmod | 2026-12-05
+PASS sitemap lists /cases/ownership-loop with lastmod | 2026-12-05
+PASS sitemap lists /cases/owned-under-eu-rules-only with lastmod | 2026-12-05
+PASS sitemap lists /cases/latvian-company-with-a-listed-owner with lastmod | 2026-12-05
+PASS sitemap lists /cases/parent-missing-from-the-register with lastmod | 2026-12-05
+PASS sitemap lists /cases/what-one-designation-would-block with lastmod | 2026-12-05
 PASS robots.txt allows *
 PASS robots.txt allows GPTBot
 PASS robots.txt allows ClaudeBot
@@ -539,7 +539,7 @@ PASS llms-full.txt has "## The Cypher behind the memo"
 PASS llms-full.txt has "## Limits"
 PASS llms-full.txt has "## Questions"
 PASS llms-full.txt says not legal advice
-PASS / rendered title equals prerendered | LinkMap: who owns a UK company, and do sanctions reach it
+PASS / rendered title equals prerendered | LinkMap: who owns a company, and do sanctions reach it
 PASS / rendered page has one h1 | 1
 PASS / rendered canonical | https://trylinkmap.vercel.app/
 PASS / rendered og:image is per route | https://trylinkmap.vercel.app/og/home.png
@@ -547,7 +547,7 @@ PASS /screen rendered title equals prerendered | Screen a UK company for OFAC, U
 PASS /screen rendered page has one h1 | 1
 PASS /screen rendered canonical | https://trylinkmap.vercel.app/screen
 PASS /screen rendered og:image is per route | https://trylinkmap.vercel.app/og/screen.png
-PASS /screen/13645992 rendered title equals prerendered | Zhong Yun Ltd (13645992) screening memo | LinkMap
+PASS /screen/13645992 rendered title equals prerendered | Zhong Yun LTD (13645992) screening memo | LinkMap
 PASS /screen/13645992 rendered page has one h1 | 1
 PASS /screen/13645992 rendered canonical | https://trylinkmap.vercel.app/screen/13645992
 PASS /screen/13645992 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-13645992.png

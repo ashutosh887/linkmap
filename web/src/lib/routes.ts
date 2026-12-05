@@ -1,5 +1,4 @@
 import { examples as examplesContent } from '../content/examples';
-import { formatInteger, schemaCountsMeasured } from '../content/measured';
 
 export const ORIGIN = 'https://trylinkmap.vercel.app';
 
@@ -14,8 +13,8 @@ export interface RouteMeta {
 export const ROUTES = {
   home: {
     path: '/',
-    title: 'LinkMap: who owns a UK company, and do sanctions reach it',
-    description: `For compliance analysts: who owns any of ${formatInteger(schemaCountsMeasured.nodes.Company ?? 0)} UK companies through chains, and whether the OFAC 50% rule or the UK and EU tests reach it.`,
+    title: 'LinkMap: who owns a company, and do sanctions reach it',
+    description: 'For compliance analysts: owners through chains on the UK, Latvia, Estonia and Slovakia registers and GLEIF worldwide, with OFAC 50% rule, UK and EU verdicts.',
     image: '/og/home.png',
     crumb: 'Home',
   },
