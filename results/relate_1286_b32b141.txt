@@ -1,0 +1,331 @@
+relatedb/relate#1286 at b32b141ec2bad8ef16740cecf049b1f45543d5c4 ("perf(executor): inverted fulltext corpus, posting-list scans (REL8-2851, ADR-0778)")
+Measured 5 Dec 2026, 15:16-15:22 IST. Nothing posted.
+
+Environment: macOS 26.6.2 (25G83), arm64, Apple M5, 10 cores, 16 GB. rustc 1.99.1 (58cf8f9c3 2026-10-13), pinned by the repo's rust-toolchain.toml.
+Build: shallow fetch of refs/pull/1286/head, `cargo build --release -p relate-cli --bin relate`, 2m 05s, reports `Relate v1.5.1`.
+Binaries (all three run side by side, interleaved, in the same runs below):
+  v150           = installed `relate`, Relate v1.5.0 (release binary)
+  pr1286_41b83e5 = the earlier #1286 head, built 4 Dec the same way (Relate v1.5.1)
+  b32b141        = today's #1286 head (Relate v1.5.1)
+Scripts (the 4 Dec #1271 scripts, run unchanged; sha256):
+  f8fdca435b5b48b153ead7f07d5da1010d18b3e73adae5cdeccd6ac735c21ba6  ft_bench.py  (store: N x (:T {name: 'company <i> holdings limited'}), one FULLTEXT INDEX t_name; execute_ms from --mode json, one process per run, 9 runs per cell, interleaved)
+  7cef2c9d1b6f41fdbde39616caa46d60e2aafe61fb01a6742833f4a17418d567  ft_diff.py   (164 statements: 3 analyzers, boolean, fuzzy, wildcard, folding, CJK, pagination, inner WHERE, plus a create/rename/delete session)
+  3979e0ca7220b89433e95005aaaadce2b233402c6b3390d373e50b801eb23d78  ft_extra.py  (new today, additive: at 300k, the absent term 5 times in one `relate query` session x3, count + top-10 names and scores for 8 queries through both db.index.fulltext.queryNodes and SEARCH, and a create/rename/delete session between searches)
+Background: a macOS Virtualization VM was running at about 50% of one core throughout. Run 1 started while load was still 6.3 from the build; run 2 started at load 2.8. Run 2 is the one quoted.
+
+==== RUN 2 (quoted) ====
+execute_ms, median of 9 (min-max), hits
+| nodes | statement | v150 | pr1286_41b83e5 | b32b141 |
+| 10,000 | absent 'zzqxv' | 6.0 (5.7-7.5) hits=0 | 4.8 (4.6-5.5) hits=0 | 3.0 (2.9-3.3) hits=0 |
+| 10,000 | df=1 '777' | 5.9 (5.8-8.2) hits=1 | 4.7 (4.6-5.0) hits=1 | 3.0 (3.0-3.3) hits=1 |
+| 10,000 | every node 'holdings' | 6.1 (6.0-6.4) hits=10 | 4.9 (4.8-5.5) hits=10 | 3.2 (3.1-3.5) hits=10 |
+| 10,000 | 'holdings AND 777' | 6.5 (6.1-6.8) hits=1 | 4.8 (4.8-5.4) hits=1 | 3.3 (3.1-3.4) hits=1 |
+| 10,000 | 'zzqxv OR 777' | 6.1 (5.9-6.2) hits=1 | 4.8 (4.7-5.3) hits=1 | 3.0 (3.0-3.2) hits=1 |
+| 10,000 | label scan | 0.8 (0.8-0.9) hits=0 | 0.8 (0.8-4.8) hits=0 | 0.8 (0.8-1.1) hits=0 |
+| 10,000 | UNWIND 1 row | 6.0 (5.8-6.2) hits=1 | 4.9 (4.8-5.1) hits=1 | 3.0 (3.0-3.6) hits=1 |
+| 10,000 | UNWIND 21 rows | 9.7 (9.4-10.4) hits=21 | 4.9 (4.8-5.4) hits=21 | 3.1 (3.0-3.2) hits=21 |
+| 100,000 | absent 'zzqxv' | 59.6 (58.7-64.8) hits=0 | 46.6 (46.1-51.6) hits=0 | 29.1 (28.3-31.7) hits=0 |
+| 100,000 | df=1 '777' | 59.6 (58.9-63.8) hits=1 | 46.7 (45.6-47.7) hits=1 | 28.9 (28.3-29.8) hits=1 |
+| 100,000 | every node 'holdings' | 61.1 (60.3-66.6) hits=10 | 48.9 (47.1-71.2) hits=10 | 30.7 (29.9-42.0) hits=10 |
+| 100,000 | 'holdings AND 777' | 62.1 (60.9-64.2) hits=1 | 47.8 (46.9-48.2) hits=1 | 29.3 (28.8-30.0) hits=1 |
+| 100,000 | 'zzqxv OR 777' | 61.9 (60.0-65.7) hits=1 | 46.3 (45.5-46.8) hits=1 | 28.2 (27.7-30.1) hits=1 |
+| 100,000 | label scan | 9.9 (9.7-11.6) hits=0 | 10.4 (9.7-11.2) hits=0 | 10.1 (9.7-13.0) hits=0 |
+| 100,000 | UNWIND 1 row | 61.8 (58.1-64.5) hits=1 | 46.8 (45.7-49.1) hits=1 | 28.7 (28.0-32.3) hits=1 |
+| 100,000 | UNWIND 21 rows | 100.0 (87.6-101.9) hits=21 | 46.6 (46.2-62.8) hits=21 | 28.5 (28.2-29.3) hits=21 |
+| 300,000 | absent 'zzqxv' | 190.2 (183.5-192.4) hits=0 | 151.3 (149.9-158.0) hits=0 | 94.5 (93.6-97.3) hits=0 |
+| 300,000 | df=1 '777' | 195.4 (187.6-197.5) hits=1 | 153.7 (152.0-158.3) hits=1 | 94.6 (93.3-99.5) hits=1 |
+| 300,000 | every node 'holdings' | 198.2 (192.6-209.2) hits=10 | 159.0 (152.7-161.8) hits=10 | 100.2 (98.8-104.3) hits=10 |
+| 300,000 | 'holdings AND 777' | 198.9 (193.3-214.5) hits=1 | 152.5 (148.3-158.8) hits=1 | 96.0 (94.6-97.0) hits=1 |
+| 300,000 | 'zzqxv OR 777' | 195.4 (188.9-207.1) hits=1 | 153.0 (148.5-163.2) hits=1 | 94.9 (93.4-99.0) hits=1 |
+| 300,000 | label scan | 41.3 (40.2-45.9) hits=0 | 42.6 (41.8-46.5) hits=0 | 41.5 (40.3-46.1) hits=0 |
+| 300,000 | UNWIND 1 row | 196.7 (183.2-203.2) hits=1 | 152.8 (148.0-158.0) hits=1 | 95.6 (94.0-101.2) hits=1 |
+| 300,000 | UNWIND 21 rows | 349.7 (339.9-364.0) hits=21 | 152.4 (147.1-162.4) hits=21 | 94.5 (94.1-98.5) hits=21 |
+
+growth, absent term: ms at 300k / ms at 10k, and microseconds per indexed node between 100k and 300k
+v150: 10k 6.0, 100k 59.6, 300k 190.2; ratio 300k/10k 32.0; slope 0.653 us/node
+pr1286_41b83e5: 10k 4.8, 100k 46.6, 300k 151.3; ratio 300k/10k 31.2; slope 0.523 us/node
+b32b141: 10k 3.0, 100k 29.1, 300k 94.5; ratio 300k/10k 31.3; slope 0.327 us/node
+
+wall_ms median at 300k, absent term: {'v150': 351, 'pr1286_41b83e5': 311, 'b32b141': 256}
+
+==== RUN 1 ====
+execute_ms, median of 9 (min-max), hits
+| nodes | statement | v150 | pr1286_41b83e5 | b32b141 |
+| 10,000 | absent 'zzqxv' | 9.2 (6.2-11.1) hits=0 | 6.0 (4.9-10.5) hits=0 | 3.8 (3.2-6.4) hits=0 |
+| 10,000 | df=1 '777' | 6.0 (5.8-8.3) hits=1 | 4.8 (4.7-5.2) hits=1 | 3.1 (3.0-3.2) hits=1 |
+| 10,000 | every node 'holdings' | 6.2 (6.0-6.4) hits=10 | 4.9 (4.9-5.7) hits=10 | 3.3 (3.2-8.4) hits=10 |
+| 10,000 | 'holdings AND 777' | 6.7 (6.4-15.5) hits=1 | 5.1 (4.9-6.2) hits=1 | 3.3 (3.1-5.2) hits=1 |
+| 10,000 | 'zzqxv OR 777' | 6.6 (6.2-7.9) hits=1 | 5.1 (4.7-13.1) hits=1 | 3.2 (3.1-3.3) hits=1 |
+| 10,000 | label scan | 1.1 (0.8-2.8) hits=0 | 1.0 (0.9-2.6) hits=0 | 0.9 (0.9-2.2) hits=0 |
+| 10,000 | UNWIND 1 row | 6.1 (6.0-7.2) hits=1 | 5.0 (4.9-5.4) hits=1 | 3.2 (3.1-3.2) hits=1 |
+| 10,000 | UNWIND 21 rows | 10.2 (9.8-12.2) hits=21 | 5.1 (5.0-6.0) hits=21 | 3.2 (3.2-3.6) hits=21 |
+| 100,000 | absent 'zzqxv' | 68.4 (63.8-72.4) hits=0 | 55.1 (49.3-89.0) hits=0 | 33.3 (31.7-36.4) hits=0 |
+| 100,000 | df=1 '777' | 67.3 (65.1-73.9) hits=1 | 52.5 (50.7-57.7) hits=1 | 32.3 (31.1-33.8) hits=1 |
+| 100,000 | every node 'holdings' | 66.4 (64.4-69.1) hits=10 | 52.5 (51.3-55.3) hits=10 | 33.7 (33.1-35.0) hits=10 |
+| 100,000 | 'holdings AND 777' | 65.4 (61.5-71.3) hits=1 | 52.0 (47.1-55.8) hits=1 | 31.8 (29.1-35.4) hits=1 |
+| 100,000 | 'zzqxv OR 777' | 60.3 (59.5-63.2) hits=1 | 47.0 (45.3-49.8) hits=1 | 28.5 (28.0-29.6) hits=1 |
+| 100,000 | label scan | 10.3 (9.8-12.8) hits=0 | 10.5 (10.1-13.2) hits=0 | 9.9 (9.7-14.9) hits=0 |
+| 100,000 | UNWIND 1 row | 58.9 (57.5-60.5) hits=1 | 46.1 (45.6-52.1) hits=1 | 28.5 (28.0-31.0) hits=1 |
+| 100,000 | UNWIND 21 rows | 98.7 (89.8-103.7) hits=21 | 46.6 (45.4-47.4) hits=21 | 28.8 (27.9-30.4) hits=21 |
+| 300,000 | absent 'zzqxv' | 187.5 (183.9-190.7) hits=0 | 153.4 (148.3-161.1) hits=0 | 94.8 (92.8-102.9) hits=0 |
+| 300,000 | df=1 '777' | 188.8 (182.3-199.2) hits=1 | 152.2 (147.2-162.2) hits=1 | 94.4 (93.7-99.7) hits=1 |
+| 300,000 | every node 'holdings' | 193.2 (190.4-216.4) hits=10 | 156.1 (152.0-160.0) hits=10 | 99.1 (98.5-100.6) hits=10 |
+| 300,000 | 'holdings AND 777' | 196.1 (192.2-202.9) hits=1 | 153.2 (149.3-156.9) hits=1 | 95.0 (94.2-108.3) hits=1 |
+| 300,000 | 'zzqxv OR 777' | 192.0 (190.1-196.6) hits=1 | 152.1 (146.2-158.6) hits=1 | 94.4 (93.3-95.1) hits=1 |
+| 300,000 | label scan | 41.1 (40.3-49.2) hits=0 | 43.1 (40.1-45.2) hits=0 | 40.7 (40.2-46.2) hits=0 |
+| 300,000 | UNWIND 1 row | 191.4 (187.0-202.8) hits=1 | 152.7 (148.2-156.9) hits=1 | 94.8 (93.8-101.4) hits=1 |
+| 300,000 | UNWIND 21 rows | 342.0 (280.2-361.6) hits=21 | 152.2 (149.3-153.7) hits=21 | 94.9 (93.6-95.6) hits=21 |
+
+growth, absent term: ms at 300k / ms at 10k, and microseconds per indexed node between 100k and 300k
+v150: 10k 9.2, 100k 68.4, 300k 187.5; ratio 300k/10k 20.4; slope 0.595 us/node
+pr1286_41b83e5: 10k 6.0, 100k 55.1, 300k 153.4; ratio 300k/10k 25.6; slope 0.492 us/node
+b32b141: 10k 3.8, 100k 33.3, 300k 94.8; ratio 300k/10k 24.7; slope 0.307 us/node
+
+wall_ms median at 300k, absent term: {'v150': 346, 'pr1286_41b83e5': 311, 'b32b141': 253}
+
+==== 4 Dec run on this machine (ft_bench2.json, for comparison; main = 49b01be, pr1286 = 41b83e5) ====
+growth, absent term: ms at 300k / ms at 10k, and microseconds per indexed node between 100k and 300k
+v150: 10k 6.3, 100k 59.6, 300k 184.9; ratio 300k/10k 29.4; slope 0.626 us/node
+main: 10k 6.0, 100k 59.6, 300k 186.2; ratio 300k/10k 31.2; slope 0.633 us/node
+pr1286: 10k 5.2, 100k 46.5, 300k 148.7; ratio 300k/10k 28.7; slope 0.511 us/node
+
+wall_ms median at 300k, absent term: {'v150': 342, 'main': 343, 'pr1286': 307}
+
+==== Peak RSS, absent term at 300k, /usr/bin/time -l, 3 runs each ====
+v150 284, 277, 278 MB; pr1286_41b83e5 218, 217, 217 MB; b32b141 169, 168, 169 MB
+
+==== PROFILE on b32b141, absent term at 300k ====
+EagerAggregation 0.021 ms; NodeByLabelScan (t:T), SEARCH, strategy: Walker [kernel walker], 300000 estimated rows, 0 rows, 95.066 ms (all of the 95.087 ms total)
+
+==== ft_diff.py + ft_extra.py, and raw run log (run 1) ====
+== versions
+Relate v1.5.0
+Relate v1.5.1
+Relate v1.5.1
+== uptime before
+15:16  up 12 days, 15:15, 4 users, load averages: 6.49 4.57 2.64
+== ft_diff.py (the 4 Dec script, run unchanged), 164 statements
+164 statements, 0 differ from v150
+== uptime before bench
+15:16  up 12 days, 15:15, 4 users, load averages: 6.29 4.56 2.65
+== ft_bench.py (the 4 Dec script, run unchanged), 9 runs, interleaved
+built v150 10000 in 64 ms (1,331,200 bytes)
+built pr1286_41b83e5 10000 in 87 ms (1,331,200 bytes)
+built b32b141 10000 in 73 ms (1,331,200 bytes)
+{"size": 10000, "statement": "absent 'zzqxv'", "binary": "v150", "execute_median": 9.196292, "execute_all": [11.13, 9.2, 10.88, 9.14, 9.21, 10.74, 8.31, 6.47, 6.25], "wall_median": 28.975375000000025, "hits": ["0"]}
+{"size": 10000, "statement": "absent 'zzqxv'", "binary": "pr1286_41b83e5", "execute_median": 5.989375, "execute_all": [9.0, 7.24, 5.99, 7.25, 10.51, 5.77, 5.3, 5.15, 4.88], "wall_median": 26.53729199999999, "hits": ["0"]}
+{"size": 10000, "statement": "absent 'zzqxv'", "binary": "b32b141", "execute_median": 3.83025, "execute_all": [5.42, 4.53, 3.62, 3.83, 6.43, 5.85, 3.26, 3.18, 3.24], "wall_median": 24.945875000000008, "hits": ["0"]}
+{"size": 10000, "statement": "df=1 '777'", "binary": "v150", "execute_median": 6.0165, "execute_all": [6.02, 8.32, 6.37, 5.92, 6.53, 5.82, 6.56, 5.99, 5.9], "wall_median": 19.49804200000016, "hits": ["1"]}
+{"size": 10000, "statement": "df=1 '777'", "binary": "pr1286_41b83e5", "execute_median": 4.831083, "execute_all": [4.83, 5.25, 4.73, 5.24, 4.83, 5.23, 4.74, 4.74, 4.72], "wall_median": 17.944416000000185, "hits": ["1"]}
+{"size": 10000, "statement": "df=1 '777'", "binary": "b32b141", "execute_median": 3.058458, "execute_all": [3.05, 3.06, 3.04, 3.06, 3.01, 3.24, 3.22, 3.06, 3.0], "wall_median": 16.04212500000002, "hits": ["1"]}
+{"size": 10000, "statement": "every node 'holdings'", "binary": "v150", "execute_median": 6.227708, "execute_all": [5.98, 6.08, 6.03, 6.06, 6.28, 6.25, 6.23, 6.38, 6.33], "wall_median": 19.28112500000001, "hits": ["10"]}
+{"size": 10000, "statement": "every node 'holdings'", "binary": "pr1286_41b83e5", "execute_median": 4.90275, "execute_all": [4.9, 4.88, 4.94, 4.88, 4.86, 4.9, 4.9, 5.59, 5.68], "wall_median": 17.99050000000002, "hits": ["10"]}
+{"size": 10000, "statement": "every node 'holdings'", "binary": "b32b141", "execute_median": 3.2967920000000004, "execute_all": [3.18, 3.23, 3.18, 8.37, 3.44, 3.39, 3.21, 3.35, 3.3], "wall_median": 16.641999999999825, "hits": ["10"]}
+{"size": 10000, "statement": "'holdings AND 777'", "binary": "v150", "execute_median": 6.7065, "execute_all": [6.46, 15.47, 6.71, 12.14, 6.43, 10.09, 7.76, 6.38, 6.63], "wall_median": 21.843291999999792, "hits": ["1"]}
+{"size": 10000, "statement": "'holdings AND 777'", "binary": "pr1286_41b83e5", "execute_median": 5.094583, "execute_all": [5.09, 6.18, 5.16, 5.06, 4.89, 5.62, 5.01, 5.82, 4.95], "wall_median": 19.343083999999955, "hits": ["1"]}
+{"size": 10000, "statement": "'holdings AND 777'", "binary": "b32b141", "execute_median": 3.28925, "execute_all": [4.12, 3.34, 3.29, 5.16, 3.23, 3.36, 3.22, 3.12, 3.27], "wall_median": 17.442833000000046, "hits": ["1"]}
+{"size": 10000, "statement": "'zzqxv OR 777'", "binary": "v150", "execute_median": 6.616083, "execute_all": [7.17, 6.3, 6.62, 6.21, 6.9, 6.83, 6.61, 7.94, 6.38], "wall_median": 21.283708000000345, "hits": ["1"]}
+{"size": 10000, "statement": "'zzqxv OR 777'", "binary": "pr1286_41b83e5", "execute_median": 5.054541, "execute_all": [5.02, 5.11, 5.05, 4.88, 4.69, 5.32, 13.1, 5.82, 4.96], "wall_median": 19.078292000000108, "hits": ["1"]}
+{"size": 10000, "statement": "'zzqxv OR 777'", "binary": "b32b141", "execute_median": 3.187667, "execute_all": [3.15, 3.15, 3.1, 3.29, 3.2, 3.12, 3.25, 3.25, 3.19], "wall_median": 17.40170799999996, "hits": ["1"]}
+{"size": 10000, "statement": "label scan", "binary": "v150", "execute_median": 1.07, "execute_all": [1.27, 2.81, 1.07, 1.29, 0.91, 0.97, 0.88, 1.5, 0.85], "wall_median": 16.49270799999991, "hits": ["0"]}
+{"size": 10000, "statement": "label scan", "binary": "pr1286_41b83e5", "execute_median": 0.988042, "execute_all": [1.57, 2.61, 1.55, 0.99, 0.86, 0.92, 0.92, 1.11, 0.9], "wall_median": 16.134082999999855, "hits": ["0"]}
+{"size": 10000, "statement": "label scan", "binary": "b32b141", "execute_median": 0.923666, "execute_all": [0.91, 1.02, 2.22, 0.91, 0.86, 0.88, 0.96, 0.92, 0.96], "wall_median": 15.196959000000287, "hits": ["0"]}
+{"size": 10000, "statement": "UNWIND 1 row", "binary": "v150", "execute_median": 6.140833, "execute_all": [6.14, 6.17, 6.42, 5.98, 7.16, 6.13, 6.27, 6.14, 6.01], "wall_median": 19.726791999999715, "hits": ["1"]}
+{"size": 10000, "statement": "UNWIND 1 row", "binary": "pr1286_41b83e5", "execute_median": 4.957541, "execute_all": [5.38, 4.89, 5.01, 4.99, 4.89, 4.96, 5.11, 4.91, 4.86], "wall_median": 19.15295899999947, "hits": ["1"]}
+{"size": 10000, "statement": "UNWIND 1 row", "binary": "b32b141", "execute_median": 3.194417, "execute_all": [3.23, 3.21, 3.19, 3.25, 3.1, 3.15, 3.14, 3.24, 3.14], "wall_median": 16.808958000000374, "hits": ["1"]}
+{"size": 10000, "statement": "UNWIND 21 rows", "binary": "v150", "execute_median": 10.176083, "execute_all": [10.23, 10.18, 10.14, 10.2, 9.81, 10.09, 10.08, 12.21, 10.47], "wall_median": 24.126082999999632, "hits": ["21"]}
+{"size": 10000, "statement": "UNWIND 21 rows", "binary": "pr1286_41b83e5", "execute_median": 5.101959, "execute_all": [5.95, 5.1, 4.98, 5.03, 5.13, 5.19, 5.03, 5.15, 5.08], "wall_median": 18.87337500000008, "hits": ["21"]}
+{"size": 10000, "statement": "UNWIND 21 rows", "binary": "b32b141", "execute_median": 3.2236249999999997, "execute_all": [3.36, 3.22, 3.17, 3.18, 3.22, 3.17, 3.24, 3.53, 3.63], "wall_median": 17.56120800000005, "hits": ["21"]}
+built v150 100000 in 392 ms (13,230,080 bytes)
+built pr1286_41b83e5 100000 in 386 ms (13,230,080 bytes)
+built b32b141 100000 in 384 ms (13,230,080 bytes)
+{"size": 100000, "statement": "absent 'zzqxv'", "binary": "v150", "execute_median": 68.430667, "execute_all": [63.77, 64.45, 68.43, 68.94, 68.19, 67.88, 72.4, 71.12, 68.47], "wall_median": 136.27504100000021, "hits": ["0"]}
+{"size": 100000, "statement": "absent 'zzqxv'", "binary": "pr1286_41b83e5", "execute_median": 55.094542000000004, "execute_all": [49.26, 88.97, 55.09, 57.57, 53.66, 49.96, 56.03, 55.5, 52.26], "wall_median": 117.1909590000002, "hits": ["0"]}
+{"size": 100000, "statement": "absent 'zzqxv'", "binary": "b32b141", "execute_median": 33.34325, "execute_all": [31.7, 33.77, 32.77, 32.76, 32.33, 33.58, 36.36, 33.34, 33.44], "wall_median": 99.03637499999985, "hits": ["0"]}
+{"size": 100000, "statement": "df=1 '777'", "binary": "v150", "execute_median": 67.313166, "execute_all": [73.89, 67.31, 71.14, 73.28, 66.49, 69.54, 65.59, 66.86, 65.13], "wall_median": 135.74141600000013, "hits": ["1"]}
+{"size": 100000, "statement": "df=1 '777'", "binary": "pr1286_41b83e5", "execute_median": 52.495374999999996, "execute_all": [57.68, 51.62, 52.5, 54.15, 54.78, 50.67, 54.98, 51.36, 50.77], "wall_median": 116.63783299999864, "hits": ["1"]}
+{"size": 100000, "statement": "df=1 '777'", "binary": "b32b141", "execute_median": 32.258084, "execute_all": [33.08, 33.79, 33.07, 32.26, 31.8, 32.32, 32.01, 31.06, 31.77], "wall_median": 96.45320799999979, "hits": ["1"]}
+{"size": 100000, "statement": "every node 'holdings'", "binary": "v150", "execute_median": 66.448791, "execute_all": [69.09, 67.82, 66.45, 65.89, 67.53, 64.42, 68.8, 65.69, 65.1], "wall_median": 133.3494160000015, "hits": ["10"]}
+{"size": 100000, "statement": "every node 'holdings'", "binary": "pr1286_41b83e5", "execute_median": 52.538834, "execute_all": [54.3, 55.23, 51.88, 52.7, 55.27, 51.93, 52.43, 51.29, 52.54], "wall_median": 114.17133400000168, "hits": ["10"]}
+{"size": 100000, "statement": "every node 'holdings'", "binary": "b32b141", "execute_median": 33.652458, "execute_all": [33.73, 35.03, 33.65, 34.35, 33.36, 34.91, 33.49, 33.14, 33.08], "wall_median": 99.68420899999941, "hits": ["10"]}
+{"size": 100000, "statement": "'holdings AND 777'", "binary": "v150", "execute_median": 65.373542, "execute_all": [68.88, 69.78, 64.36, 65.37, 61.45, 62.63, 63.21, 65.61, 71.34], "wall_median": 128.30104100000028, "hits": ["1"]}
+{"size": 100000, "statement": "'holdings AND 777'", "binary": "pr1286_41b83e5", "execute_median": 51.999125, "execute_all": [51.62, 55.8, 52.76, 52.0, 47.11, 52.86, 52.43, 49.9, 50.2], "wall_median": 113.40454199999783, "hits": ["1"]}
+{"size": 100000, "statement": "'holdings AND 777'", "binary": "b32b141", "execute_median": 31.781875, "execute_all": [33.59, 31.78, 34.51, 29.09, 29.54, 30.2, 35.35, 34.72, 29.43], "wall_median": 94.57687499999778, "hits": ["1"]}
+{"size": 100000, "statement": "'zzqxv OR 777'", "binary": "v150", "execute_median": 60.314834, "execute_all": [63.17, 59.68, 59.77, 60.75, 60.31, 59.51, 60.45, 60.73, 60.27], "wall_median": 117.80633300000076, "hits": ["1"]}
+{"size": 100000, "statement": "'zzqxv OR 777'", "binary": "pr1286_41b83e5", "execute_median": 47.027042, "execute_all": [49.75, 47.44, 46.0, 47.88, 45.26, 47.03, 46.54, 45.52, 49.22], "wall_median": 104.38645899999699, "hits": ["1"]}
+{"size": 100000, "statement": "'zzqxv OR 777'", "binary": "b32b141", "execute_median": 28.497459, "execute_all": [28.2, 28.7, 28.0, 29.14, 28.25, 28.43, 28.5, 28.62, 29.64], "wall_median": 88.4210000000003, "hits": ["1"]}
+{"size": 100000, "statement": "label scan", "binary": "v150", "execute_median": 10.269167, "execute_all": [12.75, 12.34, 9.75, 9.82, 11.2, 10.27, 9.79, 9.97, 10.66], "wall_median": 80.67733300000057, "hits": ["0"]}
+{"size": 100000, "statement": "label scan", "binary": "pr1286_41b83e5", "execute_median": 10.488791, "execute_all": [12.49, 10.98, 10.31, 10.49, 13.24, 10.31, 10.31, 10.11, 10.84], "wall_median": 81.15291700000071, "hits": ["0"]}
+{"size": 100000, "statement": "label scan", "binary": "b32b141", "execute_median": 9.941125, "execute_all": [14.91, 10.09, 9.84, 9.78, 9.94, 9.94, 9.73, 10.46, 10.09], "wall_median": 81.2379589999992, "hits": ["0"]}
+{"size": 100000, "statement": "UNWIND 1 row", "binary": "v150", "execute_median": 58.860834000000004, "execute_all": [57.46, 58.66, 59.49, 59.49, 58.59, 60.52, 58.06, 59.22, 58.86], "wall_median": 115.84124999999901, "hits": ["1"]}
+{"size": 100000, "statement": "UNWIND 1 row", "binary": "pr1286_41b83e5", "execute_median": 46.119, "execute_all": [47.8, 45.97, 45.64, 45.79, 46.12, 46.02, 46.56, 52.11, 50.75], "wall_median": 105.45579200000077, "hits": ["1"]}
+{"size": 100000, "statement": "UNWIND 1 row", "binary": "b32b141", "execute_median": 28.494708, "execute_all": [30.98, 28.43, 28.04, 29.22, 28.17, 28.43, 30.04, 28.49, 28.57], "wall_median": 87.12541699999932, "hits": ["1"]}
+{"size": 100000, "statement": "UNWIND 21 rows", "binary": "v150", "execute_median": 98.708375, "execute_all": [100.52, 98.75, 98.16, 97.68, 100.36, 103.66, 98.64, 89.77, 98.71], "wall_median": 155.70233299999714, "hits": ["21"]}
+{"size": 100000, "statement": "UNWIND 21 rows", "binary": "pr1286_41b83e5", "execute_median": 46.609875, "execute_all": [46.27, 47.44, 47.27, 46.34, 45.42, 47.21, 46.61, 45.54, 47.06], "wall_median": 104.99004100000064, "hits": ["21"]}
+{"size": 100000, "statement": "UNWIND 21 rows", "binary": "b32b141", "execute_median": 28.768833, "execute_all": [30.35, 28.77, 29.1, 28.49, 27.88, 28.88, 29.99, 28.43, 28.23], "wall_median": 87.30549999999937, "hits": ["21"]}
+built v150 300000 in 1046 ms (40,062,976 bytes)
+built pr1286_41b83e5 300000 in 1060 ms (40,062,976 bytes)
+built b32b141 300000 in 1114 ms (40,062,976 bytes)
+{"size": 300000, "statement": "absent 'zzqxv'", "binary": "v150", "execute_median": 187.501417, "execute_all": [187.47, 187.72, 189.43, 187.47, 186.51, 187.5, 188.86, 190.74, 183.92], "wall_median": 346.3773330000066, "hits": ["0"]}
+{"size": 300000, "statement": "absent 'zzqxv'", "binary": "pr1286_41b83e5", "execute_median": 153.408583, "execute_all": [153.95, 154.43, 148.27, 161.12, 152.38, 150.98, 154.36, 153.41, 151.35], "wall_median": 311.36150000000384, "hits": ["0"]}
+{"size": 300000, "statement": "absent 'zzqxv'", "binary": "b32b141", "execute_median": 94.790708, "execute_all": [102.92, 94.79, 95.06, 96.89, 93.01, 94.01, 92.84, 95.33, 93.49], "wall_median": 253.17941600000182, "hits": ["0"]}
+{"size": 300000, "statement": "df=1 '777'", "binary": "v150", "execute_median": 188.793458, "execute_all": [199.23, 189.89, 188.79, 187.25, 182.31, 188.77, 186.13, 190.71, 191.45], "wall_median": 347.39429199999705, "hits": ["1"]}
+{"size": 300000, "statement": "df=1 '777'", "binary": "pr1286_41b83e5", "execute_median": 152.15875, "execute_all": [155.78, 152.47, 147.92, 153.29, 152.09, 147.24, 152.16, 162.2, 151.3], "wall_median": 317.7745420000022, "hits": ["1"]}
+{"size": 300000, "statement": "df=1 '777'", "binary": "b32b141", "execute_median": 94.4135, "execute_all": [94.26, 96.65, 93.97, 94.73, 93.97, 94.41, 94.52, 99.71, 93.73], "wall_median": 254.51720800000288, "hits": ["1"]}
+{"size": 300000, "statement": "every node 'holdings'", "binary": "v150", "execute_median": 193.15075000000002, "execute_all": [193.15, 192.62, 193.79, 190.42, 190.84, 190.73, 216.36, 215.85, 197.8], "wall_median": 352.63708299999763, "hits": ["10"]}
+{"size": 300000, "statement": "every node 'holdings'", "binary": "pr1286_41b83e5", "execute_median": 156.11654099999998, "execute_all": [154.33, 154.05, 156.97, 156.12, 155.03, 151.96, 158.8, 159.96, 157.35], "wall_median": 318.4284169999998, "hits": ["10"]}
+{"size": 300000, "statement": "every node 'holdings'", "binary": "b32b141", "execute_median": 99.095834, "execute_all": [99.77, 98.5, 99.53, 99.1, 98.71, 100.62, 99.85, 98.79, 98.9], "wall_median": 261.5812909999988, "hits": ["10"]}
+{"size": 300000, "statement": "'holdings AND 777'", "binary": "v150", "execute_median": 196.107125, "execute_all": [194.74, 202.93, 192.17, 194.69, 199.95, 201.05, 196.11, 196.59, 195.25], "wall_median": 354.7002080000041, "hits": ["1"]}
+{"size": 300000, "statement": "'holdings AND 777'", "binary": "pr1286_41b83e5", "execute_median": 153.21870900000002, "execute_all": [156.41, 152.2, 155.05, 152.29, 149.26, 153.22, 156.93, 155.3, 153.17], "wall_median": 312.7982090000003, "hits": ["1"]}
+{"size": 300000, "statement": "'holdings AND 777'", "binary": "b32b141", "execute_median": 95.040083, "execute_all": [97.64, 95.74, 94.7, 94.17, 108.34, 95.95, 94.55, 94.55, 95.04], "wall_median": 258.52620800000636, "hits": ["1"]}
+{"size": 300000, "statement": "'zzqxv OR 777'", "binary": "v150", "execute_median": 191.97475, "execute_all": [194.33, 190.05, 191.97, 194.31, 196.59, 190.1, 193.7, 191.62, 190.09], "wall_median": 351.8931249999895, "hits": ["1"]}
+{"size": 300000, "statement": "'zzqxv OR 777'", "binary": "pr1286_41b83e5", "execute_median": 152.087709, "execute_all": [152.54, 148.42, 156.71, 158.57, 146.23, 147.4, 152.09, 151.99, 154.02], "wall_median": 310.85741699999403, "hits": ["1"]}
+{"size": 300000, "statement": "'zzqxv OR 777'", "binary": "b32b141", "execute_median": 94.366292, "execute_all": [94.37, 94.63, 94.54, 94.29, 93.34, 93.84, 94.04, 94.68, 95.11], "wall_median": 258.3047910000005, "hits": ["1"]}
+{"size": 300000, "statement": "label scan", "binary": "v150", "execute_median": 41.108459, "execute_all": [41.1, 41.11, 40.34, 41.31, 40.92, 49.16, 40.94, 41.51, 41.39], "wall_median": 264.66874999999845, "hits": ["0"]}
+{"size": 300000, "statement": "label scan", "binary": "pr1286_41b83e5", "execute_median": 43.083875, "execute_all": [42.88, 40.15, 43.52, 43.08, 42.87, 41.81, 45.17, 45.25, 43.26], "wall_median": 268.7811670000002, "hits": ["0"]}
+{"size": 300000, "statement": "label scan", "binary": "b32b141", "execute_median": 40.675000000000004, "execute_all": [43.04, 40.68, 40.74, 40.5, 46.25, 40.57, 43.23, 40.25, 40.29], "wall_median": 269.5768330000021, "hits": ["0"]}
+{"size": 300000, "statement": "UNWIND 1 row", "binary": "v150", "execute_median": 191.439083, "execute_all": [202.79, 189.57, 189.29, 186.96, 191.44, 191.99, 198.57, 187.25, 192.41], "wall_median": 349.581165999993, "hits": ["1"]}
+{"size": 300000, "statement": "UNWIND 1 row", "binary": "pr1286_41b83e5", "execute_median": 152.694084, "execute_all": [153.11, 152.69, 148.15, 149.97, 153.83, 152.69, 156.87, 155.32, 151.87], "wall_median": 310.8772920000007, "hits": ["1"]}
+{"size": 300000, "statement": "UNWIND 1 row", "binary": "b32b141", "execute_median": 94.76245899999999, "execute_all": [101.44, 94.76, 93.75, 94.26, 95.2, 94.49, 94.23, 95.01, 96.18], "wall_median": 252.7594160000035, "hits": ["1"]}
+{"size": 300000, "statement": "UNWIND 21 rows", "binary": "v150", "execute_median": 342.0095, "execute_all": [280.23, 341.02, 361.57, 344.15, 341.25, 342.01, 329.5, 344.16, 342.98], "wall_median": 499.8144579999888, "hits": ["21"]}
+{"size": 300000, "statement": "UNWIND 21 rows", "binary": "pr1286_41b83e5", "execute_median": 152.17083300000002, "execute_all": [151.52, 149.4, 149.51, 152.27, 153.33, 153.53, 153.72, 152.17, 149.34], "wall_median": 314.2792080000021, "hits": ["21"]}
+{"size": 300000, "statement": "UNWIND 21 rows", "binary": "b32b141", "execute_median": 94.946083, "execute_all": [95.54, 95.43, 93.6, 94.52, 95.2, 95.57, 94.01, 94.95, 94.86], "wall_median": 261.87883299999726, "hits": ["21"]}
+== uptime after bench
+15:18  up 12 days, 15:17, 4 users, load averages: 3.63 4.26 2.75
+== ft_extra.py at 300k: five-statement session, top-10 spot check, write session
+v150 session {"code": 0, "execute_ms": [190.6, 182.1, 177.7, 172.4, 171.1], "hits": [0, 0, 0, 0, 0], "wall_ms": 1055, "err": ""}
+v150 session {"code": 0, "execute_ms": [187.5, 190.4, 193.1, 175.8, 173.5], "hits": [0, 0, 0, 0, 0], "wall_ms": 1075, "err": ""}
+v150 session {"code": 0, "execute_ms": [188.2, 184.5, 179.1, 173.9, 173.3], "hits": [0, 0, 0, 0, 0], "wall_ms": 1059, "err": ""}
+v150 spot done
+v150 write {"code": 0, "err": "", "steps": [{"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 187.9}, {"statement": "CREATE (:T {name: 'quokka holdings limited'})", "rows": [], "execute_ms": 2.8}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 1}], "execute_ms": 184.7}, {"statement": "MATCH (t:T {name: 'quokka holdings limited'}) SET t.name = 'wombat holdings limited'", "rows": [], "execute_ms": 44.7}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 177.4}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 1}], "execute_ms": 173.5}, {"statement": "MATCH (t:T {name: 'wombat holdings limited'}) DETACH DELETE t", "rows": [], "execute_ms": 3.0}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 182.2}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka OR wombat' LIMIT 10) SCORE AS s", "rows": [{"hits": 0}], "execute_ms": 176.5}]}
+pr1286_41b83e5 session {"code": 0, "execute_ms": [150.3, 143.7, 139.2, 139.6, 139.8], "hits": [0, 0, 0, 0, 0], "wall_ms": 882, "err": ""}
+pr1286_41b83e5 session {"code": 0, "execute_ms": [151.9, 145.7, 143.0, 141.0, 146.6], "hits": [0, 0, 0, 0, 0], "wall_ms": 885, "err": ""}
+pr1286_41b83e5 session {"code": 0, "execute_ms": [150.4, 144.1, 142.3, 140.8, 137.4], "hits": [0, 0, 0, 0, 0], "wall_ms": 871, "err": ""}
+pr1286_41b83e5 spot done
+pr1286_41b83e5 write {"code": 0, "err": "", "steps": [{"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 155.3}, {"statement": "CREATE (:T {name: 'quokka holdings limited'})", "rows": [], "execute_ms": 1.0}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 1}], "execute_ms": 148.5}, {"statement": "MATCH (t:T {name: 'quokka holdings limited'}) SET t.name = 'wombat holdings limited'", "rows": [], "execute_ms": 45.2}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 143.0}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 1}], "execute_ms": 145.0}, {"statement": "MATCH (t:T {name: 'wombat holdings limited'}) DETACH DELETE t", "rows": [], "execute_ms": 2.2}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 150.2}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka OR wombat' LIMIT 10) SCORE AS s", "rows": [{"hits": 0}], "execute_ms": 142.1}]}
+b32b141 session {"code": 0, "execute_ms": [97.3, 92.6, 90.8, 91.2, 90.9], "hits": [0, 0, 0, 0, 0], "wall_ms": 632, "err": ""}
+b32b141 session {"code": 0, "execute_ms": [96.0, 93.5, 90.7, 90.0, 91.5], "hits": [0, 0, 0, 0, 0], "wall_ms": 623, "err": ""}
+b32b141 session {"code": 0, "execute_ms": [94.2, 90.4, 91.8, 92.1, 91.0], "hits": [0, 0, 0, 0, 0], "wall_ms": 619, "err": ""}
+b32b141 spot done
+b32b141 write {"code": 0, "err": "", "steps": [{"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 94.5}, {"statement": "CREATE (:T {name: 'quokka holdings limited'})", "rows": [], "execute_ms": 1.9}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 1}], "execute_ms": 91.5}, {"statement": "MATCH (t:T {name: 'quokka holdings limited'}) SET t.name = 'wombat holdings limited'", "rows": [], "execute_ms": 44.6}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 90.5}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 1}], "execute_ms": 92.3}, {"statement": "MATCH (t:T {name: 'wombat holdings limited'}) DETACH DELETE t", "rows": [], "execute_ms": 1.5}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co", "rows": [{"hits": 0}], "execute_ms": 91.0}, {"statement": "MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka OR wombat' LIMIT 10) SCORE AS s", "rows": [{"hits": 0}], "execute_ms": 90.6}]}
+spot: 8 terms, 0 differ; write session: 0 steps differ
+== uptime end
+15:18  up 12 days, 15:18, 4 users, load averages: 3.24 4.07 2.76
+
+==== ft_extra.py detail ====
+session v150 [[190.6, 182.1, 177.7, 172.4, 171.1], [187.5, 190.4, 193.1, 175.8, 173.5], [188.2, 184.5, 179.1, 173.9, 173.3]]
+session pr1286_41b83e5 [[150.3, 143.7, 139.2, 139.6, 139.8], [151.9, 145.7, 143.0, 141.0, 146.6], [150.4, 144.1, 142.3, 140.8, 137.4]]
+session b32b141 [[97.3, 92.6, 90.8, 91.2, 90.9], [96.0, 93.5, 90.7, 90.0, 91.5], [94.2, 90.4, 91.8, 92.1, 91.0]]
+write session v150 exit 0
+    187.9 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    2.8 ms [] | CREATE (:T {name: 'quokka holdings limited'})
+    184.7 ms [{"hits": 1}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    44.7 ms [] | MATCH (t:T {name: 'quokka holdings limited'}) SET t.name = 'wombat holdings limited'
+    177.4 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    173.5 ms [{"hits": 1}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co
+    3.0 ms [] | MATCH (t:T {name: 'wombat holdings limited'}) DETACH DELETE t
+    182.2 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co
+    176.5 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka OR wombat' LIMIT 10) SCORE AS s
+write session pr1286_41b83e5 exit 0
+    155.3 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    1.0 ms [] | CREATE (:T {name: 'quokka holdings limited'})
+    148.5 ms [{"hits": 1}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    45.2 ms [] | MATCH (t:T {name: 'quokka holdings limited'}) SET t.name = 'wombat holdings limited'
+    143.0 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    145.0 ms [{"hits": 1}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co
+    2.2 ms [] | MATCH (t:T {name: 'wombat holdings limited'}) DETACH DELETE t
+    150.2 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co
+    142.1 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka OR wombat' LIMIT 10) SCORE AS s
+write session b32b141 exit 0
+    94.5 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    1.9 ms [] | CREATE (:T {name: 'quokka holdings limited'})
+    91.5 ms [{"hits": 1}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    44.6 ms [] | MATCH (t:T {name: 'quokka holdings limited'}) SET t.name = 'wombat holdings limited'
+    90.5 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka' LIMIT 10) SCORE AS s RETURN co
+    92.3 ms [{"hits": 1}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co
+    1.5 ms [] | MATCH (t:T {name: 'wombat holdings limited'}) DETACH DELETE t
+    91.0 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'wombat' LIMIT 10) SCORE AS s RETURN co
+    90.6 ms [{"hits": 0}] | MATCH (t:T) SEARCH t IN (FULLTEXT INDEX t_name FOR 'quokka OR wombat' LIMIT 10) SCORE AS s
+spot check: terms that differ from v150: none
+   'zzqxv' count 0 | top10 proc [] | top10 SEARCH []
+   '777' count 1 | top10 proc [{"n": "company 777 holdings limited", "score": 5.548216354026341}] | top10 SEARCH [{"n": "company 777 holdings limited", "s": 5.548216354026341}]
+   'holdings' count 300000 | top10 proc [{"n": "company 1 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 10 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 1000 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 10000 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100000 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100001 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100002 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100003 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100004 holdings limited", "score": 7.57573863644028e-07}] | top10 SEARCH [{"n": "company 1 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 10 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 2 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 3 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 4 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 5 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 6 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 7 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 8 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 9 holdings limited", "s": 7.57573863644028e-07}]
+   'holdings AND 777' count 1 | top10 proc [{"n": "company 777 holdings limited", "score": 5.548217111600205}] | top10 SEARCH [{"n": "company 777 holdings limited", "s": 5.548217111600205}]
+   'zzqxv OR 777' count 1 | top10 proc [{"n": "company 777 holdings limited", "score": 5.548216354026341}] | top10 SEARCH [{"n": "company 777 holdings limited", "s": 5.548216354026341}]
+   'company 12*' count 300000 | top10 proc [{"n": "company 12 holdings limited", "score": 1.0000007575738636}, {"n": "company 120 holdings limited", "score": 1.0000007575738636}, {"n": "company 1200 holdings limited", "score": 1.0000007575738636}, {"n": "company 12000 holdings limited", "score": 1.0000007575738636}, {"n": "company 120000 holdings limited", "score": 1.0000007575738636}, {"n": "company 120001 holdings limited", "score": 1.0000007575738636}, {"n": "company 120002 holdings limited", "score": 1.0000007575738636}, {"n": "company 120003 holdings limited", "score": 1.0000007575738636}, {"n": "company 120004 holdings limited", "score": 1.0000007575738636}, {"n": "company 120005 holdings limited", "score": 1.0000007575738636}] | top10 SEARCH [{"n": "company 12 holdings limited", "s": 1.0000007575738636}, {"n": "company 120 holdings limited", "s": 1.0000007575738636}, {"n": "company 121 holdings limited", "s": 1.0000007575738636}, {"n": "company 122 holdings limited", "s": 1.0000007575738636}, {"n": "company 123 holdings limited", "s": 1.0000007575738636}, {"n": "company 124 holdings limited", "s": 1.0000007575738636}, {"n": "company 125 holdings limited", "s": 1.0000007575738636}, {"n": "company 126 holdings limited", "s": 1.0000007575738636}, {"n": "company 127 holdings limited", "s": 1.0000007575738636}, {"n": "company 128 holdings limited", "s": 1.0000007575738636}]
+   'holdngs~1' count 300000 | top10 proc [{"n": "company 1 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 10 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 100 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 1000 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 10000 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 100000 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 100001 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 100002 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 100003 holdings limited", "score": 6.493490259805955e-07}, {"n": "company 100004 holdings limited", "score": 6.493490259805955e-07}] | top10 SEARCH [{"n": "company 1 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 10 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 2 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 3 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 4 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 5 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 6 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 7 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 8 holdings limited", "s": 6.493490259805955e-07}, {"n": "company 9 holdings limited", "s": 6.493490259805955e-07}]
+   'limited AND NOT 5' count 299999 | top10 proc [{"n": "company 1 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 10 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 1000 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 10000 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100000 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100001 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100002 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100003 holdings limited", "score": 7.57573863644028e-07}, {"n": "company 100004 holdings limited", "score": 7.57573863644028e-07}] | top10 SEARCH [{"n": "company 1 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 10 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 11 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 2 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 3 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 4 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 6 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 7 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 8 holdings limited", "s": 7.57573863644028e-07}, {"n": "company 9 holdings limited", "s": 7.57573863644028e-07}]
+
+==== RUN 2 raw rows ====
+{"size": 10000, "statement": "absent 'zzqxv'", "binary": "v150", "execute_median": 5.9505, "execute_all": [7.52, 6.14, 6.06, 5.93, 6.2, 5.95, 5.87, 5.72, 5.84], "wall_median": 18.98433300000002, "hits": ["0"]}
+{"size": 10000, "statement": "absent 'zzqxv'", "binary": "pr1286_41b83e5", "execute_median": 4.846792, "execute_all": [5.48, 4.85, 4.81, 4.85, 4.99, 4.89, 4.63, 4.93, 4.63], "wall_median": 17.519874999999963, "hits": ["0"]}
+{"size": 10000, "statement": "absent 'zzqxv'", "binary": "b32b141", "execute_median": 3.016042, "execute_all": [3.21, 3.02, 2.94, 2.97, 2.92, 3.29, 2.96, 3.04, 3.07], "wall_median": 15.657666999999986, "hits": ["0"]}
+{"size": 10000, "statement": "df=1 '777'", "binary": "v150", "execute_median": 5.884416, "execute_all": [8.25, 6.02, 5.79, 6.31, 5.88, 5.85, 5.84, 5.87, 6.03], "wall_median": 18.945875, "hits": ["1"]}
+{"size": 10000, "statement": "df=1 '777'", "binary": "pr1286_41b83e5", "execute_median": 4.70825, "execute_all": [5.04, 4.64, 4.75, 4.74, 4.63, 4.75, 4.71, 4.66, 4.69], "wall_median": 17.417125000000034, "hits": ["1"]}
+{"size": 10000, "statement": "df=1 '777'", "binary": "b32b141", "execute_median": 2.9970830000000004, "execute_all": [3.0, 2.97, 3.31, 3.05, 2.98, 3.0, 2.98, 3.01, 2.96], "wall_median": 15.513582999999942, "hits": ["1"]}
+{"size": 10000, "statement": "every node 'holdings'", "binary": "v150", "execute_median": 6.14325, "execute_all": [6.11, 6.04, 6.24, 6.14, 6.08, 6.24, 6.17, 6.1, 6.38], "wall_median": 18.769374999999975, "hits": ["10"]}
+{"size": 10000, "statement": "every node 'holdings'", "binary": "pr1286_41b83e5", "execute_median": 4.881500000000001, "execute_all": [4.81, 4.8, 4.88, 5.0, 4.81, 4.93, 5.51, 4.87, 5.06], "wall_median": 17.57712500000008, "hits": ["10"]}
+{"size": 10000, "statement": "every node 'holdings'", "binary": "b32b141", "execute_median": 3.2065829999999997, "execute_all": [3.17, 3.39, 3.1, 3.21, 3.42, 3.19, 3.49, 3.44, 3.17], "wall_median": 15.954625, "hits": ["10"]}
+{"size": 10000, "statement": "'holdings AND 777'", "binary": "v150", "execute_median": 6.526332999999999, "execute_all": [6.33, 6.84, 6.07, 6.53, 6.67, 6.6, 6.14, 6.74, 6.14], "wall_median": 19.405749999999998, "hits": ["1"]}
+{"size": 10000, "statement": "'holdings AND 777'", "binary": "pr1286_41b83e5", "execute_median": 4.812, "execute_all": [4.79, 4.81, 4.78, 4.78, 4.88, 4.81, 5.27, 4.76, 5.42], "wall_median": 17.775917000000028, "hits": ["1"]}
+{"size": 10000, "statement": "'holdings AND 777'", "binary": "b32b141", "execute_median": 3.2544589999999998, "execute_all": [3.3, 3.29, 3.39, 3.37, 3.18, 3.08, 3.25, 3.24, 3.24], "wall_median": 16.078708, "hits": ["1"]}
+{"size": 10000, "statement": "'zzqxv OR 777'", "binary": "v150", "execute_median": 6.050542, "execute_all": [6.07, 6.04, 6.05, 6.23, 6.06, 6.0, 6.08, 6.04, 5.94], "wall_median": 18.938958000000117, "hits": ["1"]}
+{"size": 10000, "statement": "'zzqxv OR 777'", "binary": "pr1286_41b83e5", "execute_median": 4.801416000000001, "execute_all": [5.29, 4.71, 4.71, 4.92, 4.75, 4.87, 4.74, 4.83, 4.8], "wall_median": 17.50883400000003, "hits": ["1"]}
+{"size": 10000, "statement": "'zzqxv OR 777'", "binary": "b32b141", "execute_median": 2.9893340000000004, "execute_all": [3.0, 2.97, 3.16, 3.04, 2.99, 2.97, 2.99, 3.22, 2.97], "wall_median": 15.70399999999994, "hits": ["1"]}
+{"size": 10000, "statement": "label scan", "binary": "v150", "execute_median": 0.814958, "execute_all": [0.89, 0.82, 0.83, 0.81, 0.81, 0.8, 0.81, 0.78, 0.84], "wall_median": 13.859957999999839, "hits": ["0"]}
+{"size": 10000, "statement": "label scan", "binary": "pr1286_41b83e5", "execute_median": 0.826791, "execute_all": [4.84, 0.83, 0.82, 0.82, 0.81, 0.83, 0.83, 0.88, 0.79], "wall_median": 13.933542000000187, "hits": ["0"]}
+{"size": 10000, "statement": "label scan", "binary": "b32b141", "execute_median": 0.830292, "execute_all": [1.15, 0.83, 0.81, 0.85, 0.81, 0.84, 0.8, 0.87, 0.8], "wall_median": 13.742584000000058, "hits": ["0"]}
+{"size": 10000, "statement": "UNWIND 1 row", "binary": "v150", "execute_median": 5.9505419999999996, "execute_all": [6.02, 6.19, 5.82, 5.88, 5.95, 5.92, 5.98, 5.89, 6.05], "wall_median": 18.360208000000267, "hits": ["1"]}
+{"size": 10000, "statement": "UNWIND 1 row", "binary": "pr1286_41b83e5", "execute_median": 4.8925, "execute_all": [5.09, 4.86, 4.86, 4.95, 5.02, 4.77, 4.87, 4.89, 4.91], "wall_median": 17.27841699999999, "hits": ["1"]}
+{"size": 10000, "statement": "UNWIND 1 row", "binary": "b32b141", "execute_median": 3.042834, "execute_all": [3.63, 3.03, 2.97, 3.42, 3.01, 3.21, 3.04, 2.99, 3.17], "wall_median": 15.847708999999988, "hits": ["1"]}
+{"size": 10000, "statement": "UNWIND 21 rows", "binary": "v150", "execute_median": 9.661665999999999, "execute_all": [10.02, 9.44, 9.66, 10.38, 9.55, 10.02, 9.95, 9.56, 9.66], "wall_median": 22.74433300000034, "hits": ["21"]}
+{"size": 10000, "statement": "UNWIND 21 rows", "binary": "pr1286_41b83e5", "execute_median": 4.869375, "execute_all": [4.93, 4.87, 4.81, 5.37, 4.76, 4.86, 4.87, 4.87, 5.04], "wall_median": 17.81579199999994, "hits": ["21"]}
+{"size": 10000, "statement": "UNWIND 21 rows", "binary": "b32b141", "execute_median": 3.12375, "execute_all": [3.04, 3.1, 3.1, 3.23, 3.12, 3.15, 3.1, 3.14, 3.25], "wall_median": 15.683000000000114, "hits": ["21"]}
+{"size": 100000, "statement": "absent 'zzqxv'", "binary": "v150", "execute_median": 59.603207999999995, "execute_all": [63.08, 60.29, 59.97, 59.6, 59.0, 59.09, 59.34, 58.71, 64.85], "wall_median": 117.34354099999945, "hits": ["0"]}
+{"size": 100000, "statement": "absent 'zzqxv'", "binary": "pr1286_41b83e5", "execute_median": 46.602334, "execute_all": [51.63, 46.44, 46.82, 46.41, 46.11, 47.84, 47.42, 46.6, 46.42], "wall_median": 104.31291600000048, "hits": ["0"]}
+{"size": 100000, "statement": "absent 'zzqxv'", "binary": "b32b141", "execute_median": 29.114584, "execute_all": [31.68, 29.11, 28.39, 28.31, 29.24, 29.51, 28.37, 31.33, 28.5], "wall_median": 87.39399999999975, "hits": ["0"]}
+{"size": 100000, "statement": "df=1 '777'", "binary": "v150", "execute_median": 59.638084, "execute_all": [59.13, 58.89, 63.8, 60.22, 59.16, 59.74, 59.03, 59.9, 59.64], "wall_median": 117.4586669999993, "hits": ["1"]}
+{"size": 100000, "statement": "df=1 '777'", "binary": "pr1286_41b83e5", "execute_median": 46.653042, "execute_all": [46.96, 47.43, 46.15, 45.59, 46.3, 45.81, 47.7, 46.65, 46.77], "wall_median": 104.09820799999991, "hits": ["1"]}
+{"size": 100000, "statement": "df=1 '777'", "binary": "b32b141", "execute_median": 28.881625, "execute_all": [28.55, 29.81, 28.88, 28.34, 28.73, 28.75, 29.4, 29.64, 28.95], "wall_median": 89.65075000000056, "hits": ["1"]}
+{"size": 100000, "statement": "every node 'holdings'", "binary": "v150", "execute_median": 61.0735, "execute_all": [60.41, 60.35, 60.78, 65.6, 65.56, 66.6, 61.23, 60.32, 61.07], "wall_median": 120.38179199999988, "hits": ["10"]}
+{"size": 100000, "statement": "every node 'holdings'", "binary": "pr1286_41b83e5", "execute_median": 48.893291999999995, "execute_all": [47.12, 47.98, 48.89, 71.16, 53.34, 57.35, 49.08, 48.87, 48.09], "wall_median": 107.6179169999989, "hits": ["10"]}
+{"size": 100000, "statement": "every node 'holdings'", "binary": "b32b141", "execute_median": 30.667167, "execute_all": [29.89, 30.35, 30.67, 42.01, 35.32, 32.0, 30.68, 29.88, 30.04], "wall_median": 91.30908299999874, "hits": ["10"]}
+{"size": 100000, "statement": "'holdings AND 777'", "binary": "v150", "execute_median": 62.108916, "execute_all": [62.02, 62.11, 61.65, 64.2, 62.59, 61.71, 62.37, 60.89, 63.13], "wall_median": 121.39654199999939, "hits": ["1"]}
+{"size": 100000, "statement": "'holdings AND 777'", "binary": "pr1286_41b83e5", "execute_median": 47.785541, "execute_all": [46.96, 47.79, 47.9, 48.01, 48.11, 48.18, 47.24, 47.29, 46.91], "wall_median": 105.44024999999912, "hits": ["1"]}
+{"size": 100000, "statement": "'holdings AND 777'", "binary": "b32b141", "execute_median": 29.25625, "execute_all": [29.37, 30.02, 28.88, 29.81, 29.03, 29.26, 29.37, 28.96, 28.83], "wall_median": 86.98845800000043, "hits": ["1"]}
+{"size": 100000, "statement": "'zzqxv OR 777'", "binary": "v150", "execute_median": 61.886792, "execute_all": [61.89, 61.04, 60.25, 60.04, 60.37, 65.68, 63.84, 62.86, 62.26], "wall_median": 120.8582920000012, "hits": ["1"]}
+{"size": 100000, "statement": "'zzqxv OR 777'", "binary": "pr1286_41b83e5", "execute_median": 46.309958, "execute_all": [46.49, 45.67, 45.5, 45.9, 46.31, 46.56, 46.16, 46.49, 46.82], "wall_median": 104.06508299999828, "hits": ["1"]}
+{"size": 100000, "statement": "'zzqxv OR 777'", "binary": "b32b141", "execute_median": 28.198084, "execute_all": [29.08, 27.72, 28.66, 27.88, 28.22, 30.13, 28.11, 28.19, 28.2], "wall_median": 87.23054200000036, "hits": ["1"]}
+{"size": 100000, "statement": "label scan", "binary": "v150", "execute_median": 9.911290999999999, "execute_all": [11.55, 9.66, 9.96, 10.17, 9.71, 10.35, 9.7, 9.83, 9.91], "wall_median": 78.14545800000161, "hits": ["0"]}
+{"size": 100000, "statement": "label scan", "binary": "pr1286_41b83e5", "execute_median": 10.358417, "execute_all": [10.55, 9.87, 10.52, 10.27, 10.37, 10.36, 10.1, 11.23, 9.65], "wall_median": 78.81879199999986, "hits": ["0"]}
+{"size": 100000, "statement": "label scan", "binary": "b32b141", "execute_median": 10.112542000000001, "execute_all": [13.02, 9.69, 10.23, 9.78, 10.97, 10.11, 10.08, 10.16, 9.97], "wall_median": 78.93887499999863, "hits": ["0"]}
+{"size": 100000, "statement": "UNWIND 1 row", "binary": "v150", "execute_median": 61.769083, "execute_all": [64.54, 62.34, 62.29, 60.31, 59.16, 59.79, 62.51, 58.14, 61.77], "wall_median": 120.3992910000018, "hits": ["1"]}
+{"size": 100000, "statement": "UNWIND 1 row", "binary": "pr1286_41b83e5", "execute_median": 46.767125, "execute_all": [49.13, 46.09, 46.71, 46.77, 47.21, 45.74, 47.27, 47.84, 45.67], "wall_median": 104.90008300000042, "hits": ["1"]}
+{"size": 100000, "statement": "UNWIND 1 row", "binary": "b32b141", "execute_median": 28.738417, "execute_all": [32.27, 29.52, 29.77, 28.74, 29.11, 27.97, 28.08, 28.6, 28.35], "wall_median": 87.86641700000075, "hits": ["1"]}
+{"size": 100000, "statement": "UNWIND 21 rows", "binary": "v150", "execute_median": 100.01287500000001, "execute_all": [97.32, 87.6, 101.54, 99.29, 101.9, 101.13, 101.35, 100.01, 98.78], "wall_median": 158.5122080000012, "hits": ["21"]}
+{"size": 100000, "statement": "UNWIND 21 rows", "binary": "pr1286_41b83e5", "execute_median": 46.584542, "execute_all": [47.13, 46.24, 46.93, 62.81, 46.58, 46.65, 46.58, 46.43, 46.5], "wall_median": 104.36074999999789, "hits": ["21"]}
+{"size": 100000, "statement": "UNWIND 21 rows", "binary": "b32b141", "execute_median": 28.49875, "execute_all": [28.4, 29.33, 28.56, 28.26, 28.29, 29.11, 29.12, 28.5, 28.24], "wall_median": 86.4050419999991, "hits": ["21"]}
+{"size": 300000, "statement": "absent 'zzqxv'", "binary": "v150", "execute_median": 190.172709, "execute_all": [190.98, 187.56, 190.17, 191.99, 183.54, 189.85, 192.45, 189.62, 191.31], "wall_median": 350.6131250000024, "hits": ["0"]}
+{"size": 300000, "statement": "absent 'zzqxv'", "binary": "pr1286_41b83e5", "execute_median": 151.254, "execute_all": [150.83, 156.32, 152.02, 154.55, 149.93, 151.05, 151.13, 158.01, 151.25], "wall_median": 310.60391699999457, "hits": ["0"]}
+{"size": 300000, "statement": "absent 'zzqxv'", "binary": "b32b141", "execute_median": 94.522459, "execute_all": [93.87, 94.14, 94.2, 93.62, 94.69, 94.52, 97.34, 96.35, 95.92], "wall_median": 255.5118329999999, "hits": ["0"]}
+{"size": 300000, "statement": "df=1 '777'", "binary": "v150", "execute_median": 195.443416, "execute_all": [187.61, 187.93, 196.34, 195.68, 197.52, 193.06, 195.44, 190.63, 195.6], "wall_median": 357.8338749999972, "hits": ["1"]}
+{"size": 300000, "statement": "df=1 '777'", "binary": "pr1286_41b83e5", "execute_median": 153.746583, "execute_all": [154.41, 153.75, 153.17, 154.01, 152.78, 154.35, 151.97, 158.35, 152.76], "wall_median": 317.8799999999953, "hits": ["1"]}
+{"size": 300000, "statement": "df=1 '777'", "binary": "b32b141", "execute_median": 94.631083, "execute_all": [93.29, 99.49, 99.2, 94.63, 93.68, 95.38, 95.11, 94.51, 93.84], "wall_median": 254.3231249999991, "hits": ["1"]}
+{"size": 300000, "statement": "every node 'holdings'", "binary": "v150", "execute_median": 198.16329199999998, "execute_all": [199.11, 197.26, 198.74, 192.63, 197.61, 202.52, 198.16, 194.58, 209.21], "wall_median": 358.82112499999863, "hits": ["10"]}
+{"size": 300000, "statement": "every node 'holdings'", "binary": "pr1286_41b83e5", "execute_median": 159.030042, "execute_all": [153.38, 160.9, 152.68, 161.14, 161.81, 160.15, 157.16, 159.03, 158.25], "wall_median": 323.9547499999986, "hits": ["10"]}
+{"size": 300000, "statement": "every node 'holdings'", "binary": "b32b141", "execute_median": 100.20204100000001, "execute_all": [98.86, 99.67, 99.59, 101.4, 101.57, 100.68, 98.81, 100.2, 104.3], "wall_median": 262.0357910000024, "hits": ["10"]}
+{"size": 300000, "statement": "'holdings AND 777'", "binary": "v150", "execute_median": 198.87675, "execute_all": [200.26, 195.75, 193.35, 197.18, 199.11, 200.46, 214.53, 198.88, 194.19], "wall_median": 362.02008400000096, "hits": ["1"]}
+{"size": 300000, "statement": "'holdings AND 777'", "binary": "pr1286_41b83e5", "execute_median": 152.509792, "execute_all": [158.85, 150.65, 148.34, 149.1, 152.15, 155.61, 153.72, 153.39, 152.51], "wall_median": 313.1212500000018, "hits": ["1"]}
+{"size": 300000, "statement": "'holdings AND 777'", "binary": "b32b141", "execute_median": 95.998583, "execute_all": [95.46, 96.32, 97.0, 96.83, 96.34, 95.46, 96.0, 94.64, 95.59], "wall_median": 261.8437919999934, "hits": ["1"]}
+{"size": 300000, "statement": "'zzqxv OR 777'", "binary": "v150", "execute_median": 195.368666, "execute_all": [189.2, 188.92, 196.5, 195.37, 191.47, 195.29, 205.79, 207.07, 200.84], "wall_median": 354.1609170000015, "hits": ["1"]}
+{"size": 300000, "statement": "'zzqxv OR 777'", "binary": "pr1286_41b83e5", "execute_median": 152.976584, "execute_all": [151.33, 152.98, 150.88, 152.07, 156.69, 148.54, 163.2, 154.68, 158.05], "wall_median": 316.3633329999982, "hits": ["1"]}
+{"size": 300000, "statement": "'zzqxv OR 777'", "binary": "b32b141", "execute_median": 94.908083, "execute_all": [93.37, 94.98, 95.67, 93.79, 94.91, 94.84, 95.58, 93.59, 98.95], "wall_median": 257.0364160000054, "hits": ["1"]}
+{"size": 300000, "statement": "label scan", "binary": "v150", "execute_median": 41.2705, "execute_all": [42.32, 40.5, 41.26, 41.27, 40.16, 42.81, 40.78, 44.76, 45.92], "wall_median": 263.4261249999952, "hits": ["0"]}
+{"size": 300000, "statement": "label scan", "binary": "pr1286_41b83e5", "execute_median": 42.642582999999995, "execute_all": [41.95, 42.87, 42.38, 42.64, 41.97, 45.48, 41.79, 46.51, 43.1], "wall_median": 267.63462499999946, "hits": ["0"]}
+{"size": 300000, "statement": "label scan", "binary": "b32b141", "execute_median": 41.523292000000005, "execute_all": [41.97, 40.38, 41.52, 40.32, 40.57, 41.15, 46.07, 45.14, 42.56], "wall_median": 268.97279099999594, "hits": ["0"]}
+{"size": 300000, "statement": "UNWIND 1 row", "binary": "v150", "execute_median": 196.73291600000002, "execute_all": [196.73, 193.49, 198.54, 196.83, 203.24, 189.7, 200.06, 191.91, 183.25], "wall_median": 355.74233399999855, "hits": ["1"]}
+{"size": 300000, "statement": "UNWIND 1 row", "binary": "pr1286_41b83e5", "execute_median": 152.779125, "execute_all": [152.78, 154.03, 158.01, 153.15, 151.37, 151.61, 151.07, 148.04, 156.41], "wall_median": 315.4253330000074, "hits": ["1"]}
+{"size": 300000, "statement": "UNWIND 1 row", "binary": "b32b141", "execute_median": 95.598541, "execute_all": [101.2, 95.99, 97.43, 97.1, 94.94, 95.6, 95.12, 94.02, 94.39], "wall_median": 254.93679099999156, "hits": ["1"]}
+{"size": 300000, "statement": "UNWIND 21 rows", "binary": "v150", "execute_median": 349.699667, "execute_all": [339.91, 343.1, 346.91, 356.27, 348.89, 351.62, 350.77, 364.0, 349.7], "wall_median": 510.64470800000095, "hits": ["21"]}
+{"size": 300000, "statement": "UNWIND 21 rows", "binary": "pr1286_41b83e5", "execute_median": 152.44975, "execute_all": [152.82, 148.74, 152.35, 154.58, 147.12, 162.36, 155.93, 149.26, 152.45], "wall_median": 310.68725000000086, "hits": ["21"]}
+{"size": 300000, "statement": "UNWIND 21 rows", "binary": "b32b141", "execute_median": 94.48287499999999, "execute_all": [94.95, 94.88, 94.12, 94.57, 94.48, 94.48, 94.06, 94.12, 98.47], "wall_median": 260.556667000003, "hits": ["21"]}
