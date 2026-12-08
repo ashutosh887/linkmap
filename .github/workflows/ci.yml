@@ -42,17 +42,33 @@ jobs:
           diff results/agent_ab_stats.txt "$RUNNER_TEMP/agent_ab_stats.txt"
 
   explain-gate:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     defaults:
       run:
         shell: bash
     steps:
+      - if: runner.os == 'Windows'
+        name: Check out with LF line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
-      - name: Install relate with the official script
+      - if: runner.os != 'Windows'
+        name: Install relate with the official script
         run: |
           curl -sSfL https://relatedb.ai/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - if: runner.os == 'Windows'
+        name: Install relate with the official PowerShell script
+        shell: pwsh
+        run: |
+          irm https://relatedb.ai/install.ps1 | iex
+          "$env:LOCALAPPDATA\Programs\relate" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "PYTHONUTF8=1" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - run: relate --version
       - uses: actions/setup-python@v5
         with:
@@ -64,17 +80,25 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: explain-gate
+          name: ${{ runner.os == 'Linux' && 'explain-gate' || format('explain-gate-{0}', runner.os) }}
           path: ${{ runner.temp }}/explain_gate.txt
           if-no-files-found: ignore
 
   store-smoke:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
         shell: bash
     steps:
+      - if: runner.os == 'Windows'
+        name: Check out with LF line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - id: store
         name: Check that the committed store is in the checkout
@@ -86,11 +110,18 @@ jobs:
             echo "present=no" >> "$GITHUB_OUTPUT"
             echo "::notice::linkmap.rl is not in this checkout, store checks skipped"
           fi
-      - if: steps.store.outputs.present == 'yes'
+      - if: steps.store.outputs.present == 'yes' && runner.os != 'Windows'
         name: Install relate with the official script
         run: |
           curl -sSfL https://relatedb.ai/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - if: steps.store.outputs.present == 'yes' && runner.os == 'Windows'
+        name: Install relate with the official PowerShell script
+        shell: pwsh
+        run: |
+          irm https://relatedb.ai/install.ps1 | iex
+          "$env:LOCALAPPDATA\Programs\relate" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "PYTHONUTF8=1" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - if: steps.store.outputs.present == 'yes'
         run: relate --version
       - if: steps.store.outputs.present == 'yes'
@@ -102,7 +133,7 @@ jobs:
       - if: steps.store.outputs.present == 'yes'
         name: EXPLAIN every statement in queries/ on the committed stores
         run: python scripts/explain_gate.py --output "$RUNNER_TEMP/explain_gate_store.txt"
-      - if: steps.store.outputs.present == 'yes'
+      - if: steps.store.outputs.present == 'yes' && runner.os != 'Windows'
         name: Cypher gate over queries and agent recipes
         run: |
           python scripts/cypher_gate.py
