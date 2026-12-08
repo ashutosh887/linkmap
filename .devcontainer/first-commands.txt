@@ -1,0 +1,18 @@
+LinkMap is ready: Relate is installed and the 1,013,613-company UK store opened.
+
+A blocked company's memo, every rule with its paths:
+  python3 scripts/memo.py 13645992
+
+Any company by number:
+  python3 scripts/memo.py 00186222
+
+Your own question, in Cypher, read-only:
+  relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"
+
+The other registers: linkmap-lv.rl (Latvia), linkmap-ee.rl (Estonia), linkmap-sk.rl (Slovakia), linkmap-global.rl (companies with an LEI).
+
+An agent on the store over MCP:
+  relate serve --mcp stdio --database ./linkmap.rl --read-only --safe
+
+Every cheap check, about five minutes:
+  PYTHON=python3 scripts/verify_all.sh

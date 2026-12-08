@@ -1,0 +1,34 @@
+{
+  "name": "LinkMap on Relate",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "os-provided",
+      "installTools": false
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
+  "containerEnv": {
+    "DO_NOT_TRACK": "1",
+    "RELATE_MAX_ROWS": "0"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postAttachCommand": "cat .devcontainer/first-commands.txt",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        ".devcontainer/first-commands.txt",
+        "README.md"
+      ]
+    }
+  }
+}

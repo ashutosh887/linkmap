@@ -7,7 +7,7 @@ LinkMap tells you who owns a company, through chains of other companies, and whe
 | Criterion | Where to look | One thing to run |
 |---|---|---|
 | Relate and connected context | [How it uses Relate](#how-it-uses-relate): 30 of 31 Relate feature families used, each with the file and line (`results/relate_footprint.txt`). [Testing Relate itself](#testing-relate-itself): 5 issues filed upstream, 3 fixed on main by the maintainers, 2 with our fix as a tested diff | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
-| Functionality | The live page, no install: [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). The same memo from the CLI | `./setup.sh 13645992` |
+| Functionality | The live page, no install: [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). The same memo from the CLI, or in a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1) with nothing installed | `./setup.sh 13645992` |
 | Usefulness | The headline below: companies blocked through a chain that a list lookup misses. [The A/B](#the-ab-one-model-with-and-without-the-graph): an agent with and without the graph | `python3 scripts/agent_ab_stats.py` |
 | Documentation and reproducibility | [Reproduce](#reproduce). Every README number is read against `results/` in CI | `python3 scripts/readme_numbers.py` |
 | Creativity | [The three regimes](#the-three-regimes) disagree on the same company. [The designation what-if](#the-designation-what-if) asks what one new listing would reach | [trylinkmap.vercel.app/what-if](https://trylinkmap.vercel.app/what-if) |
@@ -37,6 +37,8 @@ Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-
 ## Setup and run
 
 **In the browser, nothing to install:** open [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). Zhong Yun Ltd is on no list, and neither is the company that owns it. Mr Zhongbiao Zhu holds 75-100% of that company, and his name and birth month and year match an OFAC entry, so the 50% rule blocks both. A person match is a match to review, never an identity. Search any of the 1,013,613 UK companies from the home page, or paste an LEI for a company elsewhere.
+
+**In a cloud terminal, nothing to install:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ashutosh887/linkmap?quickstart=1). The container (`.devcontainer/`) installs Relate with the official script, opens the store and prints Zhong Yun Ltd's memo before the terminal appears, then lists the next commands, the MCP entry included. Ubuntu 24.04, because the Relate v1.5.0 Linux binary needs glibc 2.39; on Debian 12 it installs but does not start. GitHub bills a codespace to the account that opens it.
 
 **On your machine, one command after the clone:**
 
