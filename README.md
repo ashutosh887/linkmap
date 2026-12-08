@@ -2,6 +2,16 @@
 
 LinkMap tells you who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. It reads the UK, Latvian, Estonian and Slovak company registers, each as its own Relate store, following owners through chains to the people at the top; the UK register, with 1,013,613 companies, is the deepest. In any other country it covers only companies with an LEI, through the parent companies they declare to GLEIF, which carry no percentages, so the OFAC 50% test cannot be decided there. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
 
+**For judges: where each criterion is answered**
+
+| Criterion | Where to look | One thing to run |
+|---|---|---|
+| Relate and connected context | [How it uses Relate](#how-it-uses-relate): every Relate feature used, with the file and the result. [Testing Relate itself](#testing-relate-itself): 4 issues filed upstream, 3 fixed on main by the maintainers | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
+| Functionality | The live page, no install: [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). The same memo from the CLI | `./setup.sh 13645992` |
+| Usefulness | The headline below: companies blocked through a chain that a list lookup misses. [The A/B](#the-ab-one-model-with-and-without-the-graph): an agent with and without the graph | `python3 scripts/agent_ab_stats.py` |
+| Documentation and reproducibility | [Reproduce](#reproduce). Every README number is read against `results/` in CI | `python3 scripts/readme_numbers.py` |
+| Creativity | [The three regimes](#the-three-regimes) disagree on the same company. [The designation what-if](#the-designation-what-if) asks what one new listing would reach | [trylinkmap.vercel.app/what-if](https://trylinkmap.vercel.app/what-if) |
+
 **Measured headline.** 25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`). The listed party behind those 9 sits further up the chain: a listed company, or a person whose name and birth month and year match a list entry.
 
 **The three regimes give different answers for the same company.** 51 UK companies have a verdict under the OFAC, UK or EU rule, and the regimes disagree on 42 of them: 15 are blocked under OFAC only, 10 under OFAC and the UK test, 5 under the UK test only, 12 under the EU test only, and none under all three (`results/four_regime_counts.txt`).
