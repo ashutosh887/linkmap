@@ -2,12 +2,12 @@
 
 LinkMap tells you who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it. It reads the UK, Latvian, Estonian and Slovak company registers, each as its own Relate store, following owners through chains to the people at the top; the UK register, with 1,013,613 companies, is the deepest. In any other country it covers only companies with an LEI, through the parent companies they declare to GLEIF, which carry no percentages, so the OFAC 50% test cannot be decided there. The answer is a screening memo. Every line is a Cypher statement over one Relate store in this repo, so you can re-run it.
 
-**For judges: where each criterion is answered**
+**For judges: where each criterion is answered** (the same table with a 60-second walkthrough: [trylinkmap.vercel.app/judges](https://trylinkmap.vercel.app/judges))
 
 | Criterion | Where to look | One thing to run |
 |---|---|---|
-| Relate and connected context | [How it uses Relate](#how-it-uses-relate): 30 of 31 Relate feature families used, each with the file and line (`results/relate_footprint.txt`). [Testing Relate itself](#testing-relate-itself): 5 issues filed upstream, 3 fixed on main by the maintainers, 2 with our fix as a tested diff | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
-| Functionality | The live page, no install: [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). The same memo from the CLI, or in a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1) with nothing installed | `./setup.sh 13645992` |
+| Relate and connected context | [How it uses Relate](#how-it-uses-relate): 30 of 31 Relate feature families used, each with the file and line (`results/relate_footprint.txt`). [Testing Relate itself](#testing-relate-itself): 5 issues filed upstream, 3 fixed on main by the maintainers, 2 with our fix as a tested diff. Every memo's console shows Relate's own EXPLAIN and PROFILE. [Against SQL](#testing-relate-itself): the same walk in SQLite and DuckDB, and what SQL needed | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
+| Functionality | The live page, no install: [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). The same memo from the CLI, or in a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1) with nothing installed. Set any record aside and watch the verdict recompute. 15,272 mutated ownership records checked against an independent walk | `./setup.sh 13645992` |
 | Usefulness | The headline below: companies blocked through a chain that a list lookup misses. [The A/B](#the-ab-one-model-with-and-without-the-graph): an agent with and without the graph | `python3 scripts/agent_ab_stats.py` |
 | Documentation and reproducibility | [Reproduce](#reproduce). Every README number is read against `results/` in CI | `python3 scripts/readme_numbers.py` |
 | Creativity | [The three regimes](#the-three-regimes) disagree on the same company. [The designation what-if](#the-designation-what-if) asks what one new listing would reach | [trylinkmap.vercel.app/what-if](https://trylinkmap.vercel.app/what-if) |
@@ -58,7 +58,10 @@ git clone https://github.com/ashutosh887/linkmap.git && cd linkmap
 
 | Try | How |
 |---|---|
-| The owner on a UK designation day | [01544410](https://trylinkmap.vercel.app/screen/01544410) |
+| Chelsea FC: the stake Roman Abramovich's company held until after his UK designation | [Chelsea Football Club Limited](https://trylinkmap.vercel.app/screen/01965149) |
+| Dyson: three companies up to Sir James Dyson, and a Singapore parent the register does not show | [Dyson Technology Limited](https://trylinkmap.vercel.app/screen/01959090) |
+| Nord Gold: listed, and owned 50-75% by a listed person | [Nord Gold PLC](https://trylinkmap.vercel.app/screen/13287342) |
+| Jaguar Land Rover: the register stops, GLEIF names Tata Motors | [Jaguar Land Rover Limited](https://trylinkmap.vercel.app/screen/01672070) |
 | Ask what one new designation would reach | [/what-if](https://trylinkmap.vercel.app/what-if) |
 | Screen a company outside the UK | `python3 scripts/global_memo.py 5299007PQV6X4DPL9Y20`, or `/entity/<LEI>` on the site |
 | A Latvian, Estonian or Slovak company | [/lv/40103836713](https://trylinkmap.vercel.app/lv/40103836713), `/ee/<registry code>`, `/sk/<IČO>` |
@@ -345,15 +348,18 @@ Each item is a section of the memo on the site and in `scripts/memo.py`.
 
 ### In the browser
 
-https://trylinkmap.vercel.app opens any of the 1,013,613 companies with no server code. Each route is prerendered with its own title, description, canonical link and structured data, plus `/sitemap.xml`, `/robots.txt` and `/llms.txt`. `scripts/build_shards.py` cuts the store into 204 shards of 5,000 companies each (median 405,714 bytes) and 103 name files (10,428,048 bytes), 307 files and 90,695,193 bytes in all (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership (up to 7 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. On the live site, opening a company takes a median 350 ms from click to data once the engine is loaded, most of it the shard fetch (median 322 ms), the memo statements take a median 12.9 ms in WASM, and the first memo after a cold load took 1,582 ms, with 258 ms to load the engine (`results/web_api_timing.txt`, headless Chromium). Served from a local build, the same opens take a median 23 ms (`results/web_api_timing_local.txt`).
+https://trylinkmap.vercel.app opens any of the 1,013,613 companies with no server code. Each route is prerendered with its own title, description, canonical link and structured data, plus `/sitemap.xml`, `/robots.txt` and `/llms.txt`. `scripts/build_shards.py` cuts the store into 204 shards of 5,000 companies each (median 405,714 bytes) and 103 name files (10,428,048 bytes), 307 files and 90,704,564 bytes in all (`results/shard_stats.txt`). To open a company the page fetches one shard, cuts out the company's upstream ownership (up to 7 hops), loads it into a fresh `@relate/relate-wasm` store in the tab and runs the memo Cypher there. On the live site, opening a company takes a median 350 ms from click to data once the engine is loaded, most of it the shard fetch (median 322 ms), the memo statements take a median 12.9 ms in WASM, and the first memo after a cold load took 1,582 ms, with 258 ms to load the engine (`results/web_api_timing.txt`, headless Chromium). Served from a local build, the same opens take a median 23 ms (`results/web_api_timing_local.txt`).
 
 The first design ran `relate` and `linkmap.rl` in a Vercel Python function. Vercel killed it for running out of memory on 3 of 3 requests (14.8 to 16.7 s each), because the store loads fully into RAM, 2.6 GB at peak, and the Hobby plan gives 2 GB. Static shards need no memory beyond the browser's.
 
 - **Portfolio.** `/portfolio` screens up to 500 Companies House numbers: paste them, drop a CSV with a `number` or `company_number` column, or press "Load 25 sample companies". Each company gets the OFAC and UK rulings, register flags and ownership loops, a link to its memo, and a Markdown or CSV report. The page keeps the previous run in the browser and shows what changed; the list never leaves the browser. `node web/scripts/portfolio_check.mjs` (seed 887) screened 100 companies in the page, and all 100 got the same verdict as the CLI memo, with no page error, in 2.5 s, a median 25.3 ms per company, with 72 shard fetches (`results/portfolio_check.txt`).
 - **Console.** Every memo ends with a console (button "Open the console", anchor `#run-cypher`) holding the exact statements behind the memo, editable, with `$number` and `$total` as parameters. It is read-only, stops at 5 s and shows the first 200 rows. Ctrl or Cmd + Enter runs the statement against the graph loaded in the tab.
-- **Tour.** `/screen/01544410?tour=1`, or "Take the tour" on the landing page, walks through the memo in six steps: the verdict, the ownership chain, the two laws, register flags, ownership loops and the console.
+- **Tour.** `/screen/13645992?tour=1`, or "Take the tour" on the landing page, walks through the memo in six steps: the verdict, the ownership chain, the two laws, register flags, ownership loops and the console.
 - **Badge.** Each memo builds an SVG badge in the tab with the company number, the OFAC ruling, the UK ruling, and INCOMPLETE when it applies, with Copy HTML, Copy Markdown and Download SVG buttons. The snippets carry the badge as a data URL, so it needs no server; GitHub strips inline data images from READMEs, so on GitHub download the SVG and commit it. 5 of 5 example memos pass `web/scripts/badge_check.mjs` (`results/badge_check.txt`).
 - **Open in.** `/how-it-works#open-in` has the Bolt and MCP steps from this README.
+- **Relate's own plan.** The console has Explain and Profile beside Run. Each run shows Relate's plan tree with rows, time and DB hits per operator, the parse, plan and execute times, and Relate's notices with their remedies. "Profile every memo statement" runs PROFILE on all 15 statements the memo ran. `scripts/memo_plans.mjs` runs the page's worker in Node: 45 of 45 statements on three companies return a plan and a profile (`results/memo_plans.txt`).
+- **Set a record aside.** On a blocked or possibly blocked memo, each ownership record and list match on a chain from a listed party can be set aside, alone or several at once. The tab rebuilds the graph without them in a scratch Relate database, reruns `queries/ofac_50.cypher` and shows the verdict before and after; the loaded graph never changes. For each of the 25 blocked companies, the records that unblock it alone are exactly those `results/support_set.txt` lists (25 of 25, `scripts/setaside_check.mjs`, `results/setaside_check.txt`).
+- **Ended stakes.** A shard follows owners through ended stakes too, as the CLI's `OWNS|OWNED` walk does, so a memo shows a listed person behind a former owner (Chelsea Football Club Limited: FORDSTAM LIMITED, owned by Roman Abramovich, held 75-100% until 81 days after the UK designated him). For every one of the 569 companies whose chain crosses an ended stake, the page and the CLI give the same owners on the designation date: 569 of 569 (`scripts/ceased_chain_parity.mjs`, `results/ceased_chain_parity.txt`). The shards built before 8 Dec disagreed on 46 of them.
 
 ## Results
 
@@ -361,7 +367,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 
 | Result | Number | Output |
 |---|---|---|
-| Agent answers on 60 frozen questions, with the graph tools and without (DeepSeek V3.2 on Amazon Bedrock) | 59 against 42 | `results/agent_ab_summary_deepseek-v3.2.txt` |
+| Agent answers on 60 frozen questions, with the graph tools and without (DeepSeek V3.2 on Amazon Bedrock; run on the 3 Dec store, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 42 | `results/agent_ab_summary_deepseek-v3.2.txt` |
 | The same with GLM-5 on Amazon Bedrock | 58 against 42 | `results/agent_ab_summary_glm-5.txt` |
 | UK companies blocked under the OFAC 50% rule | 25, of which a list lookup finds 16 (through listed companies only: 9, of which 5) | `results/ofac50_counts.txt` |
 | UK companies OFAC blocked and not owned or controlled under the UK test | 15 of 37 (5 of 15 counting listed companies only) | `results/sanctions_verdict_counts.txt` |
@@ -385,6 +391,11 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 | UK public contract awards to a company with an OFAC, UK or EU verdict | 0 of 702,373 | `results/contracts_counts.txt` |
 | Awards to companies whose controlling chain ends outside the UK | 18,990 awards to 2,280 companies | `results/contracts_counts.txt` |
 | INCOMPLETE label and One designation away, CLI and page identical | 337 of 337 | `results/incomplete_parity.txt` |
+| Owners on the designation date, page against CLI, every company whose chain crosses an ended stake | 569 of 569 | `results/ceased_chain_parity.txt` |
+| "Set this record aside" in the page, against the support set | 25 of 25 blocked companies | `results/setaside_check.txt` |
+| Relate's own EXPLAIN and PROFILE for each memo statement, run in the page | 45 of 45 | `results/memo_plans.txt` |
+| The same OFAC 50% walk as recursive SQL in SQLite and DuckDB | 25 blocked in every SQL form, the same companies as Relate | `results/sql_baseline.txt` |
+| Mutated ownership records, Relate against the independent walk | 15,241 of 15,272; the other 31 sit deeper than the statement's 6 hops | `results/mutation_check.txt` |
 | Companies labelled INCOMPLETE | 434,278 (42.84%) | `results/incomplete_counts.txt` |
 | Companies with a One designation away section | 732,893 (72.31%) | `results/one_away_counts.txt` |
 | Ownership loops to review | 389 on 759 companies | `results/ownership_rings.txt` |
@@ -697,6 +708,10 @@ The answer key never comes from the graph tools. `scripts/agent_ab_build_set.py`
 
 Both arms say "not blocked" correctly when nothing is there. The flat arm fails where the answer sits above the first owner: it said "not blocked" for q10, which is blocked through a chain. The graph misses are what-if questions where the agent named too few companies, or none. The two runs cost $0.84 and $0.88 on AWS credits.
 
+**Which store the A/B ran on.** The transcripts were recorded on 3 Dec, against the store before the 4 Dec rebuild that added the country guard ([Results](#results)), and the answer key was built with the listed parties of that day. Under today's rules, 6 of the 30 verdict questions have a different answer: q04, q11, q23, q28 and q37 were blocked and q15 possibly blocked, and today none of the six is blocked (`results/four_regime_verdicts.tsv`). So the A/B measures whether an agent reads the graph it is given; it is not a check of today's verdicts. Every record the answers cite still exists in today's store.
+
+**Citation check.** `scripts/citecheck.py` reads the 240 final answers and, with no model calls, resolves every record each one cites (PSC rows, company numbers, list entries, LEIs, GLEIF relationships, answer companies, percentages and share bands stated in the text) and checks that the record says what the answer claims. With LinkMap, both models cited 500 records: 500 resolve and 494 say what was claimed (98.8%). Without it, 317: 315 resolve and 307 say what was claimed (96.8%). 12 of the 16 that do not are a list entry from the wrong regime, such as a UK listing cited for an OFAC question, and the graph tool invites that by returning all three regimes' ids. 2 are ids no record has, both from GLM-5 without the graph (`results/citecheck.txt`).
+
 <details>
 <summary>Run the A/B yourself: dry run, cost estimate, your own key</summary>
 
@@ -910,6 +925,10 @@ Nothing here has touched Aura. `scripts/bolt/aura_push.py` and `scripts/bolt/aur
 - [relatedb/relate#1289](https://github.com/relatedb/relate/issues/1289): opening a folder that is not a store says "ambiguous legacy storage role … explicit offline migration required". We posted a fix as a diff in the issue, with a unit test; `cargo test -p relate-storage` passes 613 of 613 with it. A maintainer confirmed both cases on main, took our patch as the starting point and merged the fix on 8 Dec ([relatedb/relate#1426](https://github.com/relatedb/relate/pull/1426), which closed the issue): the error now says the folder "holds files but is not a relate store" and names the markdown snapshot format or an empty directory as the way forward ([comment](https://github.com/relatedb/relate/issues/1289#issuecomment-7498232158)).
 - [relatedb/relate#1453](https://github.com/relatedb/relate/issues/1453): `datetime.truncate` keeps the input's UTC offset when the truncated time falls across a DST change, so `datetime.truncate('day', datetime('2024-03-10T12:00:00[America/New_York]'))` lands 3,600 s away from the same midnight typed directly. Found by our differential tests against Neo4j 2026.10.2, which gives `-05:00`. We posted the cause and a fix as a diff in the issue: the zone is re-read at the truncated wall clock, the rule Relate's own date arithmetic uses; `cargo test -p relate-core` passes 524 of 524 with it and clippy is clean.
 
+**Against SQL.** `scripts/sql_baseline.py` runs the same OFAC 50% walk, over the same 1,028,623 ownership edges and 64 listed parties exported from the store, as recursive SQL. SQLite and DuckDB find the same 25 blocked companies and the same 32 at an upper bound of 50% or more as Relate, in every form, and once the edges are loaded SQL is faster: 1.7 ms in SQLite against 16.8 ms for Relate's statement. What SQL needed: SQLite rejects an aggregate inside a recursive CTE, so the fixpoint has to be unrolled into fixed rounds or driven from Python; DuckDB accepts `GROUP BY` in a plain recursive step but sums only the owners blocked in the same round, so on a 4-company fixture it finds 2 blocked parties where there are 4, with no error; its correct form needs `USING KEY` (DuckDB 1.3 and later) and a cycle guard; and an unbounded `UNION ALL` from a member of the John Lewis ownership loop was still producing rows after 5,000,000. Relate's cost is opening the store, 6.8 s of a 6.9 s process, which is why the page and `relate serve` keep it open (`results/sql_baseline.txt`).
+
+**Mutation test.** `scripts/mutation_check.py` perturbs the ownership records around the 25 blocked companies, the 7 possibly blocked and 300 random ones: it drops an edge, moves a share band, adds a cycle, splits a stake, inserts a holding company, duplicates an owner under another name form or repoints a stake to a listed party, alone and in combination. Each mutant is screened by Relate in a temporary store and by the independent walk. They agree on 15,241 of 15,272 controls and mutants. All 31 others are companies more than 6 OWNS hops below a listed party: the walk has no hop limit and the statement stops at 6 hops and 8 rounds, and cut to the same bound the walk agrees on all 31 (`results/mutation_check.txt`). The committed stores are unchanged before and after.
+
 **EXPLAIN gate.** `scripts/explain_gate.py` plans every statement in `queries/` with `EXPLAIN` on a read-only server. A statement fails on an unknown label, an unknown relationship type, a missing search index or any write operator, and six negative controls must fail. `scripts/relate_fixture.py` writes a tiny store with each committed store's exact schema, so the gate runs without the store file (101,961,728 bytes, `results/store_info.json`) and gives the same verdict on every statement as the real stores (`results/explain_gate.txt`, `results/relate_explain_fixture.txt`).
 
 **Cypher gate.** `scripts/cypher_gate.py` starts two read-only `relate serve --http` processes, one with `--safe`, and sends every statement and recipe with `EXPLAIN` in front, so nothing executes. A statement fails if it does not parse, if its plan holds a write operator (`Create`, `Merge`, `Delete`, `DetachDelete`, `SetProperty`, `RemoveProperty`, `Foreach`, `CreateIndex` and the like) or its text holds a write keyword outside a string, or if a recipe is unbounded: no `LIMIT`, no company number in a node pattern and no `--timeout`. A recipe must also pass `--read-only` and `--mode envelope`, and its recorded row count may not exceed its own `LIMIT`. Three negative controls must be rejected (`results/cypher_gate.txt`).
@@ -981,7 +1000,7 @@ npm ci
 node scripts/dev_raw_gz.mjs 5311
 ```
 
-Open http://127.0.0.1:5311/ and try company `01544410`. `npm run build` writes `dist/`, with one prerendered `index.html` per route, `sitemap.xml`, `robots.txt` and `llms.txt`. The shards in `web/public/shards` and `web/public/names` come from `python3 scripts/build_shards.py`.
+Open http://127.0.0.1:5311/ and try company `01965149` (Chelsea Football Club Limited). `npm run build` writes `dist/`, with one prerendered `index.html` per route, `sitemap.xml`, `robots.txt` and `llms.txt`. The shards in `web/public/shards` and `web/public/names` come from `python3 scripts/build_shards.py`.
 
 **Deploy.** The shards are git-ignored, so build them before any deploy. The upload set is over the 104,857,600-byte limit Vercel sets on source files for a CLI deploy, so build locally and upload the output:
 
@@ -1046,6 +1065,7 @@ Design rules (`web/src/index.css`): a white page set like an analyst's marked-up
 - **Browsers.** We tested the site in headless Chromium only. The interaction check ran against the live URL on 4 Dec, and Lighthouse is one mobile-emulation run on each of two pages.
 - **The extension store is uncompacted.** 344.7 MB against 92.7 MB (`results/extension_counts.txt`).
 - **Neo4j push is tested on one case.** The round trip covers the 02873779 closure on Neo4j Community in Docker. Whole-store push, Aura and vector properties are untested.
+- **Six hops.** The OFAC 50% statement walks at most 6 OWNS hops and 8 rounds. In the mutation test, a listed party placed at the top of a real deep group (WPP, Dignity, OCS, McLaren) blocks companies further down that the statement misses and the unbounded walk finds: 31 of 15,272 mutants (`results/mutation_check.txt`). On the real register the bound changes nothing: the unbounded walk and the SQL fixpoint find the same 25.
 - **No Neo4j endorsement.** Neo4j has not reviewed or endorsed LinkMap.
 - **Not legal advice.** A memo is a lead list for a compliance analyst, not a sanctions determination.
 

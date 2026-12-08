@@ -41,7 +41,7 @@ CHECKS = [
         "claims": [
             "| All 60 questions | **{graph}** | {flat} |",
             "| Answers citing a source | {graph_cited} | {flat_cited} |",
-            "(DeepSeek V3.2 on Amazon Bedrock) | {graph} against {flat} |",
+            "(DeepSeek V3.2 on Amazon Bedrock; run on the 3 Dec store, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | {graph} against {flat} |",
         ],
     },
     {
@@ -421,6 +421,71 @@ CHECKS = [
             "seo": r"^/ \{.*'seo': (\d+)",
         },
         "claims": ["(performance, accessibility, best practices, SEO) | {performance}, {accessibility}, {best_practices}, {seo} |"],
+    },
+    {
+        "name": "Ended-stake parity",
+        "source": "ceased_chain_parity.txt",
+        "values": {"agree": r"^agreeing: (\d+) of (\d+)$"},
+        "claims": [
+            "| Owners on the designation date, page against CLI, every company whose chain crosses an ended stake | {agree} of {agree_2} |",
+            "For every one of the {agree_2} companies whose chain crosses an ended stake, the page and the CLI give the same owners on the designation date: {agree} of {agree_2}",
+        ],
+    },
+    {
+        "name": "Set a record aside",
+        "source": "setaside_check.txt",
+        "values": {"agree": r"^agreeing: (\d+) of (\d+)$"},
+        "claims": ["against the support set | {agree} of {agree_2} blocked companies |", "(25 of 25, `scripts/setaside_check.mjs`"],
+    },
+    {
+        "name": "Memo plans",
+        "source": "memo_plans.txt",
+        "values": {"explain": r"EXPLAIN returned a plan: (\d+) of (\d+);", "profile": r"PROFILE returned a profiled plan: (\d+) of (\d+)$"},
+        "claims": ["run in the page | {profile} of {profile_2} |", "{explain} of {explain_2} statements on three companies return a plan and a profile"],
+        "equal": [("explain", "profile")],
+    },
+    {
+        "name": "SQL baseline",
+        "source": "sql_baseline.txt",
+        "values": {
+            "relate": r"^relate: blocked \(lo >= 50\) (\d+), hi >= 50 (\d+);",
+            "sqlite_unrolled": r"^sqlite unrolled .*: blocked (\d+), hi >= 50 (\d+), same ids as relate: True$",
+            "sqlite_fixpoint": r"^sqlite fixpoint .*: blocked (\d+), hi >= 50 (\d+), same ids as relate: True$",
+            "duckdb_unrolled": r"^duckdb unrolled .*: blocked (\d+), hi >= 50 (\d+), same ids as relate: True$",
+            "duckdb_key": r"^duckdb USING KEY .*: blocked (\d+), hi >= 50 (\d+), same ids as relate: True$",
+        },
+        "claims": [
+            "| {relate} blocked in every SQL form, the same companies as Relate |",
+            "SQLite and DuckDB find the same {relate} blocked companies and the same {relate_2} at an upper bound of 50% or more as Relate",
+        ],
+        "equal": [("relate", "sqlite_unrolled"), ("relate", "sqlite_fixpoint"), ("relate", "duckdb_unrolled"), ("relate", "duckdb_key")],
+    },
+    {
+        "name": "Mutation test",
+        "source": "mutation_check.txt",
+        "values": {
+            "agree": r"^Relate and the independent walk agree on (\d+) of (\d+) controls and mutants",
+            "bound": r"^of the (\d+) that disagree, (\d+) match exactly when the walk is cut",
+            "unexplained": r"unexplained: (\d+)$",
+        },
+        "claims": [
+            "| {agree} of {agree_2}; the other {bound} sit deeper than the statement's 6 hops |",
+            "They agree on {agree} of {agree_2} controls and mutants. All {bound} others",
+            "and cut to the same bound the walk agrees on all {bound_2} (`results/mutation_check.txt`)",
+        ],
+        "zero": ["unexplained"],
+        "equal": [("bound", "bound_2")],
+    },
+    {
+        "name": "Citation check",
+        "source": "citecheck.txt",
+        "values": {
+            "graph": r"^  with LinkMap \(graph\), both models: cited (\d+), resolves (\d+), says what was claimed (\d+) \(([\d.]+)%\)",
+            "flat": r"^  without LinkMap \(flat\), both models: cited (\d+), resolves (\d+), says what was claimed (\d+) \(([\d.]+)%\)",
+        },
+        "claims": [
+            "With LinkMap, both models cited {graph} records: {graph_2} resolve and {graph_3} say what was claimed ({graph_4}%). Without it, {flat}: {flat_2} resolve and {flat_3} say what was claimed ({flat_4}%).",
+        ],
     },
 ]
 
