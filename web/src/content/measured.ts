@@ -7,6 +7,7 @@ import fourRegimeText from '../../../results/four_regime_counts.txt?raw';
 import gleifText from '../../../results/gleif_layer_counts.txt?raw';
 import timingText from '../../../results/web_api_timing.txt?raw';
 import ofac50Text from '../../../results/ofac50_counts.txt?raw';
+import fourRegisterText from '../../../results/four_register_headline.txt?raw';
 import verdictText from '../../../results/sanctions_verdict_counts.txt?raw';
 import usefulnessText from '../../../results/usefulness.txt?raw';
 import walkText from '../../../results/independent_walk.txt?raw';
@@ -128,6 +129,12 @@ export const liveTiming = { openMedian, queryMedian, coldMs, opened };
 const OFAC50 = 'results/ofac50_counts.txt';
 const ofacScope = (scope: string, label: string): number =>
   captured(ofac50Text, OFAC50, new RegExp(`^${scope} ${label.replace(/[()>=<]/g, '\\$&')}: (\\d+)$`, 'm'));
+
+const FOUR_REGISTERS = 'results/four_register_headline.txt';
+const fourRegisterLine = capturedText(fourRegisterText, FOUR_REGISTERS, /^(four registers: .+)$/m);
+export const fourRegisters = {
+  confirmed: captured(fourRegisterLine, FOUR_REGISTERS, /confirmed blocked (\d+);/),
+};
 
 export const ofac50 = {
   confirmed: ofacScope('company-and-dob-matched-person-blockers', 'confirmed (lo>=50)'),

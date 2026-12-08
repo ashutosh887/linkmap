@@ -6,7 +6,7 @@ LinkMap tells you who owns a company, through chains of other companies, and whe
 
 | Criterion | Where to look | One thing to run |
 |---|---|---|
-| Relate and connected context | [How it uses Relate](#how-it-uses-relate): every Relate feature used, with the file and the result. [Testing Relate itself](#testing-relate-itself): 4 issues filed upstream, 3 fixed on main by the maintainers | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
+| Relate and connected context | [How it uses Relate](#how-it-uses-relate): 30 of 31 Relate feature families used, each with the file and line (`results/relate_footprint.txt`). [Testing Relate itself](#testing-relate-itself): 4 issues filed upstream, 3 fixed on main by the maintainers | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
 | Functionality | The live page, no install: [trylinkmap.vercel.app/screen/13645992](https://trylinkmap.vercel.app/screen/13645992). The same memo from the CLI | `./setup.sh 13645992` |
 | Usefulness | The headline below: companies blocked through a chain that a list lookup misses. [The A/B](#the-ab-one-model-with-and-without-the-graph): an agent with and without the graph | `python3 scripts/agent_ab_stats.py` |
 | Documentation and reproducibility | [Reproduce](#reproduce). Every README number is read against `results/` in CI | `python3 scripts/readme_numbers.py` |
@@ -81,6 +81,8 @@ The idea comes from judge Michael Hunger's [relate-ideas](https://github.com/jex
 **Contest period and reuse.** Built for the Relate by Neo4j Hackathon. The first commit is dated 2026-12-01, after the 11 Nov start (`git log --reverse`). Everything in `scripts/`, `queries/`, `agent/`, `web/src/` and `extension/` was written for this entry during the contest period. Reused material is third-party only: Relate, `relate-db`, networkx, `neo4j-viz`, the packages in `web/package.json`, and the open data under [Data sources and licences](#data-sources-and-licences).
 
 ## How it uses Relate
+
+**Footprint, checked in code.** `scripts/relate_footprint.py` searches LinkMap's tracked source, not this README or the page copy, for 31 Relate feature families and prints the file and line of the first use of each: 30 of 31 are used. The one not used is the Node client `@relate/relate`, because the browser runs the WASM build and the scripts use Python (`results/relate_footprint.txt`).
 
 **Mode.** Single file. The store `linkmap.rl` sits at the repo root, 101,961,728 bytes (`results/store_info.json`), and every command opens it with `--read-only`. The other registers ship the same way: `linkmap-global.rl`, `linkmap-lv.rl`, `linkmap-ee.rl` and `linkmap-sk.rl`.
 

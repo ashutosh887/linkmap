@@ -31,6 +31,7 @@ web/public/linkmap-web.json.gz
 !results/memo_timing.txt
 !results/neo4j_roundtrip.txt
 !results/ofac50_counts.txt
+!results/four_register_headline.txt
 !results/one_away_counts.txt
 !results/ownership_rings.txt
 !results/person_matching.txt

@@ -1,0 +1,36 @@
+Relate capability families and where LinkMap's tracked source uses each (first match per file, product code first; README, docs, page copy in web/src/content/, results/ and built archives are not scanned)
+scanned: 337 tracked files under scripts/, queries/, web/src/, web/build/, web/package.json, agent/, extension/, notebooks/, setup.sh, .github/
+
+used      Store   single-file .rl store: web/src/country/countries.ts:55 (+93 more files)
+used      Store   directory store or snapshot format: scripts/case_vault.py:67 (+1 more files)
+used      CLI     relate query (one-shot or script): web/src/engine/markdown.ts:16 (+50 more files)
+used      CLI     relate import: scripts/build_global.py:264 (+5 more files)
+used      CLI     relate clone: scripts/build_global.py:277 (+7 more files)
+used      CLI     relate info: scripts/relate_issue_repros.py:107
+used      CLI     relate pull: scripts/bolt/neo4j_roundtrip.py:112
+used      CLI     relate push: scripts/bolt/aura_push.py:132 (+4 more files)
+used      CLI     relate serve over HTTP: scripts/cypher_gate.py:57 (+6 more files)
+used      CLI     relate serve over Bolt: scripts/bolt/bolt_check.mjs:17 (+6 more files)
+used      CLI     relate serve --mcp: scripts/lv_parity.py:69 (+5 more files)
+used      CLI     extension (relate extension / relate run): extension/linkmap/extension.json:2
+used      Safety  --read-only: web/src/engine/markdown.ts:16 (+56 more files)
+used      Safety  --safe: scripts/cypher_gate.py:59 (+8 more files)
+used      Safety  --timeout: scripts/bolt/saved_queries_check.py:26 (+20 more files)
+used      Client  Python relate-db: agent/server/linkmap_tools.py:53 (+17 more files)
+not used  Client  Node @relate/relate
+used      Client  WASM @relate/relate-wasm: web/src/engine/engine.worker.js:59 (+3 more files)
+used      Cypher  full-text index and SEARCH: queries/search_company.cypher:2 (+11 more files)
+used      Cypher  vector index and SEARCH: scripts/diff_statements.py:269 (+8 more files)
+used      Cypher  hybrid search fused with WRRF: scripts/hybrid_search_eval.py:38 (+2 more files)
+used      Cypher  range or point index: web/src/global/global.worker.js:148 (+17 more files)
+used      Cypher  constraints: scripts/bolt/aura_push.py:190 (+2 more files)
+used      Cypher  explicit transactions and rollback: agent/server/linkmap_tools.py:220 (+2 more files)
+used      Cypher  EXPLAIN or PROFILE: scripts/cypher_gate.py:74 (+5 more files)
+used      Cypher  variable-length or quantified paths: queries/contracts_awards_downstream.cypher:1 (+39 more files)
+used      Cypher  shortest path: scripts/diff_statements.py:76 (+2 more files)
+used      Cypher  CALL subqueries: queries/ownership_rings.cypher:1 (+6 more files)
+used      Cypher  LOAD CSV: scripts/hybrid_search_build.py:86 (+4 more files)
+used      Cypher  UNWIND batch writes: web/src/engine/engine.worker.js:15 (+7 more files)
+used      Cypher  parameters: web/src/engine/engine.worker.js:15 (+98 more files)
+
+used: 30 of 31 families
