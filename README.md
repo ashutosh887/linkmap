@@ -32,6 +32,8 @@ The arms answered the same 60 questions, so each model is a paired test. With th
 
 **The unedited MCP session:** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) is an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, plus the write and the unbounded read that Relate refused.
 
+**A forecast, timestamped before judging.** On 8 Dec LinkMap froze the 110 companies it finds blocked, or owned or controlled, through their ownership while no OFAC, UK or EU list names them: 20 in the UK, 3 in Latvia, 8 in Slovakia and 79 companies with an LEI under a listed GLEIF parent (`forecast/2026-12-08/forecast.tsv`). The file, the list entries it was checked against and the manifest are timestamped in Bitcoin with OpenTimestamps (`.ots` files beside them), so nobody, us included, can change them after the fact. `python3 scripts/forecast_score.py` downloads today's lists and counts how many of the 110 a list has named since: 0 so far, on the day it was frozen (`results/forecast_score.txt`).
+
 Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-based percentages, and any company with an LEI through the parents it declares to GLEIF, without percentages. Across the four registers, 1,905,366 companies, the same rule finds 31 companies blocked: 25 in the UK, 2 in Latvia, 0 in Estonia and 4 in Slovakia. 73 more in Latvia, Estonia and Slovakia are blocked if a person matched by name alone is the listed person: the Estonian and Slovak data give no birth date for a person, and Latvia's only for old-format personal codes, so each is a lead to check (`scripts/four_register_headline.py`, `results/four_register_headline.txt`). Not legal advice: every line is a lead for an analyst to check.
 
 ## Setup and run
@@ -370,6 +372,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 | Companies with only corporate owners on the register where LinkMap names a person at 25% or more, confirmed | 124,085 of 460,100 (26.97%) | `results/usefulness.txt` |
 | Full CLI memo, 15 statements (6 ownership, 9 screening; loops not timed), median | 15.1 ms | `results/memo_timing.txt` |
 | Store size | 101,961,728 bytes | `results/store_info.json` |
+| Companies blocked, or owned or controlled, through ownership and named by no list, frozen and timestamped on 8 Dec; named by a list since | 110; 0 | `results/forecast_score.txt` |
 | UK companies with a GLEIF declared parent that their PSC chain does not show | 3,101 | `results/gleif_layer_counts.txt` |
 | Rule code against 18 hand-made trees from OFAC, OFSI and EU guidance, Python and Cypher | 123 of 123 expected verdicts | `results/ofac_faq401_check.txt` |
 | `scripts/ofac50.py` against the five worked examples on OFAC FAQ 401, stakes and verdicts | 5 of 5 | `results/ofac_faq401_text_check.txt` |
@@ -430,6 +433,19 @@ A list lookup finds 16 of the 25 because those 16 are listed themselves. The oth
 - **Rebuild diff.** `scripts/rebuild_diff.py` compares every number before and after the rebuild with person matching and ended stakes (`results/rebuild_diff.txt`). Before the date-of-birth step dropped name-only leads, 187 companies had a verdict and 91 were blocked.
 
 </details>
+
+### The forecast
+
+`scripts/forecast_freeze.py` takes every company in the four registers with a confirmed verdict (listed companies, and listed persons whose name and birth month and year match the register) under a regime whose own list does not name it, plus every LEI entity under a listed GLEIF parent that no list names. It downloads the OFAC SDN and alias files, the UK Sanctions List and the EU consolidated list that day, drops any company those lists already name (3 on 8 Dec: Bank Saderat PLC, Eiger Shipping SA and VTB Capital PLC), and writes `forecast.tsv`, every list entry id (`list_baseline.json`) and `manifest.json` with each file's and each store's sha256.
+
+`scripts/forecast_score.py` checks both files against the manifest, downloads the lists again and finds the entries added since the freeze. A hit is a forecast company that a new entry names: by exact normalised entity name of 2 or more tokens, by a UK company number in the entry, or by an LEI an OFAC entry quotes. The score is reported whatever it is, 0 included.
+
+```
+ots verify forecast/2026-12-08/manifest.json.ots
+python3 scripts/forecast_score.py
+```
+
+`ots` is the OpenTimestamps client (`pip install opentimestamps-client`). A proof becomes verifiable against a Bitcoin block a few hours after the stamp; until then `ots verify` reports it as pending.
 
 ## Registers and coverage
 
@@ -988,6 +1004,8 @@ vercel deploy --prebuilt --prod
 | `results/` | Every number, each file starting with the command that wrote it |
 | `agent/` | `SKILL.md` (the agent skill), `mcp.json` (raw MCP entry) and `server/` (the Investigator) |
 | `evals/` | Frozen sets with their checksums: hold-out, live checks, person matches, the A/B questions |
+| `forecast/` | The dated forecast: `forecast.tsv`, the list entries it was checked against, the manifest, and an OpenTimestamps proof for each |
+| `.devcontainer/` | The Codespace: Relate installed, the store opened and a first memo printed |
 | `tests/ofac_faq401_fixture/` | 18 hand-made ownership trees from OFAC, OFSI and EU guidance |
 | `cases/` | Markdown-codec case stores, one note per node |
 | `extension/` | The `linkmap` importer for `relate run` |

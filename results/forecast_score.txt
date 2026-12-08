@@ -1,0 +1,13 @@
+forecast: forecast/2026-12-08, frozen 2026-12-08 07:14:21 UTC, 110 companies
+files intact (sha256 against manifest.json): yes
+scored: 2026-12-08 07:14:26 UTC; lists now: UK generated 07/12/2026, EU generated 2026-12-07T15:34:39.034+01:00
+claim: Each company in forecast.tsv is blocked, or owned or controlled, under the named regimes through its ownership, and no OFAC, UK or EU list names it on the date below. Forecast: lists will go on to name some of them. scripts/forecast_score.py scores it: a hit is a company here that a list names after this date.
+
+OFAC SDN: 0 entries added since the freeze, 0 removed
+UK Sanctions List: 0 entries added since the freeze, 0 removed
+EU consolidated list: 0 entries added since the freeze, 0 removed
+
+hits: 0 of 110 forecast companies named by a list entry added after the freeze
+
+by register (forecast, hits): LEI 79, 0, Latvia 3, 0, Slovakia 8, 0, UK 20, 0
+a hit is a match on a list entry added after the freeze: exact normalised entity name (2 or more tokens), a UK company number in the entry, or an LEI quoted in an OFAC entry

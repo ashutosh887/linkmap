@@ -1,0 +1,79 @@
+{
+  "claim": "Each company in forecast.tsv is blocked, or owned or controlled, under the named regimes through its ownership, and no OFAC, UK or EU list names it on the date below. Forecast: lists will go on to name some of them. scripts/forecast_score.py scores it: a hit is a company here that a list names after this date.",
+  "frozen_at_utc": "2026-12-08 07:14:21",
+  "lists": {
+    "ofac_sdn": {
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.csv",
+      "sha256": "af7b4957396562f575d5ad657b6260cc8bae13e1723a0239e93ccd020534f2b6",
+      "downloaded": "2026-12-08"
+    },
+    "ofac_alt": {
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/alt.csv",
+      "sha256": "67f88c7d77a0213ed895175d01a887a33cd1fbf470e696ff6d4eadf12096c16c",
+      "downloaded": "2026-12-08"
+    },
+    "uk": {
+      "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+      "sha256": "0c3100f3cba8b86f56d87217a606606681b1b2ae78f2260d8d9e0bfa357f71ab",
+      "downloaded": "2026-12-08",
+      "date_generated": "07/12/2026"
+    },
+    "eu": {
+      "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+      "sha256": "a505edfa6c5b516bcfee4ce7047ac44744085e74300e80cd93155eafd7e343ba",
+      "downloaded": "2026-12-08",
+      "generation_date": "2026-12-07T15:34:39.034+01:00"
+    },
+    "entries": {
+      "ofac": 19567,
+      "uk": 6475,
+      "eu": 6447
+    }
+  },
+  "forecast_tsv_sha256": "ccc01a67023b879cfdef3e6784f943173bab0aeabacecbeeddfb42db8c1dce83",
+  "list_baseline_sha256": "c2cf1ff2562dedebad99c08d034af54d73427739b5850e83508ed99d0f884f95",
+  "stores": {
+    "linkmap-global.rl": "51cf18f834d05e7981b89cdb7c26647f74ab9ade098066b4e092d9dae6b30784",
+    "linkmap-lv.rl": "69c68f463c545d0ec7374974eebfb03fa1bc681a375622f6562857320691e844",
+    "linkmap-sk.rl": "373507c273119719b3cc110b9c8191fe6bdc6c154e4d30479b2a59f12734dfe6",
+    "linkmap.rl": "7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9"
+  },
+  "counts": {
+    "forecast": 110,
+    "excluded_already_named": 3,
+    "by_register": {
+      "UK": 20,
+      "Latvia": 3,
+      "Estonia": 0,
+      "Slovakia": 8,
+      "LEI": 79
+    }
+  },
+  "excluded_already_named": [
+    {
+      "register": "UK",
+      "id": "01126618",
+      "name": "BANK SADERAT PLC",
+      "named_by": [
+        "eu:EU.13731.64",
+        "ofac:4642"
+      ]
+    },
+    {
+      "register": "LEI",
+      "id": "5493008CGNE47EJ89474",
+      "name": "EIGER SHIPPING SA",
+      "named_by": [
+        "uk:RUS2638"
+      ]
+    },
+    {
+      "register": "LEI",
+      "id": "74OG4PIVJ3TT4O5NSN12",
+      "name": "VTB CAPITAL PLC",
+      "named_by": [
+        "ofac:18729"
+      ]
+    }
+  ]
+}
