@@ -9,6 +9,7 @@ import { MemoPlans } from './MemoPlans';
 import { PlanView, TimingLine } from './PlanView';
 import { permalinkUrl, readPermalink, writePermalink } from './consolePermalink';
 import { relateCommand } from './relateCli';
+import type { ConsoleRequest } from './consoleRequest';
 
 const CUSTOM_ID = 'custom';
 
@@ -35,7 +36,7 @@ const startingState = () => {
   return { text: defaultQuery().statement, id: DEFAULT_QUERY_ID, unreadable: permalink.kind === 'unreadable' };
 };
 
-export default function CypherConsole({ number }: { number: string }) {
+export default function CypherConsole({ number, request = null }: { number: string; request?: ConsoleRequest | null }) {
   const selectId = useId();
   const editorId = useId();
   const hintId = useId();
@@ -92,13 +93,22 @@ export default function CypherConsole({ number }: { number: string }) {
     }
   };
 
-  const showPlan = (id: string) => {
+  const openStatement = (id: string, mode: ConsoleMode) => {
     const query = libraryQuery(id);
     if (!query) return;
     pick(id);
     consoleTop.current?.scrollIntoView({ block: 'start' });
-    void execute('profile', query.statement, paramsFor(query.statement, id, number));
+    void execute(mode, query.statement, paramsFor(query.statement, id, number));
   };
+
+  const showPlan = (id: string) => openStatement(id, 'profile');
+
+  const handled = useRef<number | null>(null);
+  useEffect(() => {
+    if (!request || handled.current === request.key) return;
+    handled.current = request.key;
+    if (request.kind === 'statement') openStatement(request.id, request.mode);
+  });
 
   const copy = async (kind: Exclude<Copied, null>, value: string) => {
     await navigator.clipboard.writeText(value);
@@ -224,7 +234,7 @@ export default function CypherConsole({ number }: { number: string }) {
         </div>
       ) : null}
       {result ? <PlanView result={result} /> : null}
-      <MemoPlans number={number} busy={busy !== null} onShow={showPlan} />
+      <MemoPlans number={number} busy={busy !== null} onShow={showPlan} startKey={request?.kind === 'profile-all' ? request.key : null} />
     </div>
   );
 }

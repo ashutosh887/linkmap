@@ -12,7 +12,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { features, hero } from '@/content';
-import { comparisons, surfaces } from '@/content/landing';
+import { comparisons, LANDING_FEATURES, surfaces } from '@/content/landing';
 import { heroExamples } from '@/content/examples';
 import { formatInteger, schemaCountsMeasured, store } from '@/content/measured';
 import { ROUTES } from '@/lib/routes';
@@ -80,8 +80,6 @@ function Hero() {
   );
 }
 
-const LANDING_FEATURES = ['two-laws', 'chains', 'one-away', 'ownership-loops', 'portfolio', 'what-if'] as const;
-
 const firstSentence = (text: string) => {
   const match = text.match(/^.*?[.!?](?=\s|$)/);
   return match ? match[0] : text;
@@ -95,7 +93,7 @@ function Features() {
     <Section
       id="features"
       title="What it does"
-      lede="One memo per company: who owns it through every chain, what each sanctions regime decides, and where the register runs out."
+      lede="One memo per company: who owns it through every chain and what each sanctions regime decides. Then ways to check it: set a record aside, read Relate's own plan, or run the same walk in SQL."
       action={<Link to="/results" className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>Every number with its script<ArrowRightIcon aria-hidden="true" /></Link>}
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -12,11 +12,13 @@ import { SourceLine, Cite, repoFile } from '@/components/SourceLine';
 import { dataSources, faq, howItWorks, relateUsage, schemaCounts, storeFacts } from '@/content';
 import { openInMcp, openInNeo4j } from '@/content/open-in';
 import { tryItThreeWays } from '@/content/try-it';
+import { howItWorksChecks } from '@/content/how-it-works';
 import { formatCount } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const JUMPS = [
   { id: 'memo', title: 'Steps' },
+  { id: 'checks', title: 'Checks' },
   { id: 'store', title: 'The store' },
   { id: 'relate', title: 'Relate' },
   { id: 'try', title: 'Run it' },
@@ -84,6 +86,22 @@ export default function HowItWorks() {
             </>
           )}
         />
+      </Section>
+
+      <Section id="checks" title="How the answer is checked" lede="Beyond the browser and CLI parity checks: the same rule in SQL, a mutation test against a second implementation, and a gate for a CI pipeline.">
+        <div className="divide-y rounded-xl border">
+          {howItWorksChecks.map((section) => (
+            <div key={section.id} className="max-w-3xl space-y-3 px-4 py-5 sm:px-5">
+              <h3 id={section.id} className="scroll-mt-24 text-lg font-semibold tracking-tight">{section.title}</h3>
+              {section.paragraphs.map((paragraph) => <p key={paragraph} className="leading-relaxed">{paragraph}</p>)}
+              {section.bullets ? (
+                <ul className="list-disc space-y-1 pl-5">
+                  {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
+              ) : null}
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section id="store" title="The store: one file in the repository" lede={storeFacts.note}>

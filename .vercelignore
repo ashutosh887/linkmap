@@ -65,3 +65,10 @@ web/public/linkmap-web.json.gz
 !results/web_interaction_check_live.txt
 !results/live_source_check.txt
 !results/readme_numbers.json
+!results/memo_plans.txt
+!results/setaside_check.txt
+!results/ceased_chain_parity.txt
+!results/sql_baseline.txt
+!results/mutation_check.txt
+!results/citecheck.txt
+!results/ci_gate_example.txt

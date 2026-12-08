@@ -69,3 +69,5 @@ export const steps = [
     code: 'sum(path_lo) * 100 AS lo_pct, lo_pct >= 50 AS confirmed',
   },
 ] as const;
+
+export const LANDING_FEATURES = ['two-laws', 'chains', 'set-aside', 'relate-plan', 'ci-gate', 'sql-baseline', 'mutation-test', 'portfolio', 'what-if'] as const;

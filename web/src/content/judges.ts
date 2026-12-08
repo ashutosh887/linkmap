@@ -1,5 +1,8 @@
 import { caseStudies } from './cases';
-import { agentAb, footprint, forecast, interactionLive, liveParity, liveSource, liveTiming, mcpQuestions, ofac50, readmeCheck, regimes, upstream, whatIf } from './measured';
+import {
+  agentAb, agentAbStore, ceasedParity, ciGate, citecheck, footprint, forecast, interactionLive, liveParity, liveSource, liveTiming, mcpQuestions, memoPlans,
+  mutation, of, ofac50, readmeCheck, receipts, regimes, setAside, sqlBaseline, upstream, whatIf,
+} from './measured';
 
 const coldSeconds = (liveTiming.coldMs / 1000).toFixed(1);
 
@@ -41,6 +44,7 @@ export const rubric: RubricLine[] = [
       { text: `${footprint.used} of ${footprint.total} Relate feature families used, each with the file and line that uses it.`, evidence: { kind: 'file', file: 'results/relate_footprint.txt' } },
       { text: `${upstream.filed} issues filed against Relate itself: ${upstream.merged} fixed on main by the maintainers, ${upstream.posted} with our fix as a tested diff.`, evidence: { kind: 'file', file: 'results/relate_upstream.txt' } },
       { text: `An agent on relate serve --mcp --read-only --safe answers ${mcpQuestions} analyst questions in its own Cypher, and Relate refuses its write and its unbounded read.`, evidence: { kind: 'file', file: 'results/mcp_transcript.txt' } },
+      { text: `Relate's own EXPLAIN and PROFILE for every memo statement, live in the page: Profile every memo statement shows rows, engine time, DB hits and Relate's notices. A check returned a plan for ${memoPlans.explained} of ${memoPlans.statements}.`, evidence: { kind: 'page', to: `${memo}#cypher`, label: 'The queries behind a memo' } },
       { text: 'Each Relate surface the memo uses, with the Cypher behind it and how to open the store in Neo4j or an agent.', evidence: { kind: 'page', to: '/how-it-works', label: 'How it works' } },
     ],
     run: 'relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"',
@@ -53,6 +57,8 @@ export const rubric: RubricLine[] = [
       { text: 'A screening memo in the browser with nothing to install: owners through chains and the OFAC, UK and EU verdicts.', evidence: { kind: 'page', to: memo, label: `Memo ${DEMO_COMPANY}` } },
       { text: `The page and the command line give identical memos for ${liveParity.random.matched} of ${liveParity.random.total} randomly sampled companies.`, evidence: { kind: 'file', file: 'results/web_api_parity.txt' } },
       { text: `${interactionLive.passed} of ${interactionLive.total} browser checks pass on the live site, at 390 and 1280 pixels wide.`, evidence: { kind: 'file', file: 'results/web_interaction_check_live.txt' } },
+      { text: `Set any record behind a block aside and the verdict is recomputed in the tab. For ${setAside.agree} of ${setAside.total} blocked companies the records that unblock it match the support set.`, evidence: { kind: 'page', to: `${memo}#set-aside`, label: 'Set a record aside' } },
+      { text: `Owners on the designation date: page equals CLI for ${of({ matched: ceasedParity.agree, total: ceasedParity.total })} companies whose chain crosses an ended stake.`, evidence: { kind: 'file', file: 'results/ceased_chain_parity.txt' } },
       { text: 'A list of company numbers screened at once, with nothing uploaded.', evidence: { kind: 'page', to: '/portfolio', label: 'Portfolio' } },
     ],
     run: `./setup.sh ${DEMO_COMPANY}`,
@@ -63,7 +69,9 @@ export const rubric: RubricLine[] = [
     points: 20,
     claims: [
       { text: `${ofac50.confirmed} UK companies are blocked under the OFAC 50% rule. ${ofac50.unlisted} of them are on no list, so a list lookup finds ${ofac50.listed}.`, evidence: { kind: 'file', file: 'results/ofac50_counts.txt' } },
-      { text: `On ${agentAb.questions} frozen questions, DeepSeek V3.2 answered ${agentAb.graph} right with LinkMap's graph tools and ${agentAb.flat} without them, in a paired test.`, evidence: { kind: 'file', file: 'results/agent_ab_stats.txt' } },
+      { text: `On ${agentAb.questions} frozen questions, DeepSeek V3.2 answered ${agentAb.graph} right with LinkMap's graph tools and ${agentAb.flat} without them, in a paired test. The transcripts are from the 3 Dec store: ${agentAbStore.changed.length} of its ${agentAbStore.verdictQuestions} verdict questions have a different answer today.`, evidence: { kind: 'file', file: 'results/agent_ab_stats.txt' } },
+      { text: `With no model call, ${citecheck.graph.says} of the ${citecheck.graph.cited} records the graph-arm answers cite say what the answer claims (${citecheck.graph.pct}); ${citecheck.flat.says} of ${citecheck.flat.cited} without LinkMap.`, evidence: { kind: 'file', file: 'results/citecheck.txt' } },
+      { text: `A CI gate: scripts/ci_gate.py exits ${ciGate.blockedExit} when a company on a counterparty list is blocked, and examples/ci-gate.yml fails the pull request.`, evidence: { kind: 'file', file: 'examples/ci-gate.yml' } },
       { text: `${caseStudies.length} real companies where a list lookup or a register page gives the wrong answer, each with its memo.`, evidence: { kind: 'page', to: '/cases', label: 'Cases' } },
     ],
     run: 'python3 scripts/agent_ab_stats.py',
@@ -76,7 +84,9 @@ export const rubric: RubricLine[] = [
       { text: `CI reads ${readmeCheck.claims} README claims against results/ on every push: ${readmeCheck.disagreements} disagreements.`, evidence: { kind: 'file', file: 'results/readme_numbers.json' } },
       { text: 'Every number on the site with the script that prints it and its committed output.', evidence: { kind: 'page', to: '/results', label: 'Results' } },
       { text: 'A fresh clone prints a memo with one command.', evidence: { kind: 'file', file: 'results/fresh_clone.txt' } },
-      { text: `On ${liveSource.checked}, ${liveSource.matching} of ${liveSource.hops} ownership hops behind the ${liveSource.companies} OFAC-blocked companies still matched the live Companies House register, and ${liveSource.intact} of ${liveSource.companies} chains were intact.`, evidence: { kind: 'file', file: 'results/live_source_check.txt' } },
+      { text: `On ${liveSource.checked}, ${liveSource.matching} of ${liveSource.hops} ownership hops behind the ${liveSource.companies} OFAC-blocked companies still matched the live Companies House register, and ${liveSource.intact} of ${liveSource.companies} chains were intact. The ${receipts.files} pages and list rows compared are committed as receipts.`, evidence: { kind: 'file', file: receipts.manifest } },
+      { text: `A mutation test: Relate and a plain Python walk agree on ${of({ matched: mutation.agree, total: mutation.total })} altered sets of ownership records, and every other one is deeper than the statement's ${mutation.hops} hops.`, evidence: { kind: 'file', file: 'results/mutation_check.txt' } },
+      { text: `The same OFAC 50% walk in SQLite and DuckDB finds the same ${sqlBaseline.blocked} blocked companies; SQLite is faster once loaded (${sqlBaseline.sqliteMs} ms against ${sqlBaseline.relateMs} ms), and the file lists where SQL needs help.`, evidence: { kind: 'file', file: 'results/sql_baseline.txt' } },
     ],
     run: 'python3 scripts/readme_numbers.py',
   },
@@ -112,14 +122,14 @@ export const walkthrough: WalkStep[] = [
     start: '0:25',
     seconds: 10,
     title: 'See what the block rests on',
-    body: 'Under the verdict: how many register records the block rests on, which of them would unblock it if removed alone, and the date its chain was checked against the live register.',
-    evidence: { kind: 'file', file: 'results/support_set.txt' },
+    body: 'Under the verdict: how many register records the block rests on, which of them would unblock it if removed alone, and the date its chain was checked against the live register. Further down, set any one aside and watch the verdict recomputed.',
+    evidence: { kind: 'page', to: `${memo}#set-aside`, label: 'Set a record aside' },
   },
   {
     start: '0:35',
     seconds: 15,
     title: 'Run its Cypher in the page console',
-    body: 'Open the console, keep ofac_50 selected and press Run. The statement runs read-only on the graph loaded in your tab, and the rows match the verdict above.',
+    body: "Open the console, keep ofac_50 selected and press Run. The statement runs read-only on the graph loaded in your tab, and the rows match the verdict above. Profile shows Relate's own plan for it.",
     evidence: { kind: 'page', to: `${memo}#run-cypher`, label: 'The console' },
   },
   {

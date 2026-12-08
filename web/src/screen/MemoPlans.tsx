@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GaugeIcon } from 'lucide-react';
 import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,7 @@ const operatorCount = (node: PlanNode): number => 1 + (node.children ?? []).redu
 
 const MEMO_QUERIES = LIBRARY.filter((query) => query.group === 'memo');
 
-export function MemoPlans({ number, busy, onShow }: { number: string; busy: boolean; onShow: (id: string) => void }) {
+export function MemoPlans({ number, busy, onShow, startKey = null }: { number: string; busy: boolean; onShow: (id: string) => void; startKey?: number | null }) {
   const [running, setRunning] = useState(false);
   const [rows, setRows] = useState<Profiled[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -40,11 +40,20 @@ export function MemoPlans({ number, busy, onShow }: { number: string; busy: bool
     }
   };
 
+  const top = useRef<HTMLDivElement>(null);
+  const started = useRef<number | null>(null);
+  useEffect(() => {
+    if (startKey === null || started.current === startKey || running) return;
+    started.current = startKey;
+    top.current?.scrollIntoView({ block: 'start' });
+    void profileAll();
+  });
+
   const total = rows.reduce((sum, row) => sum + row.result.elapsedMs, 0);
   const noticed = rows.filter((row) => uniqueNotices(row.result.notifications).length > 0).length;
 
   return (
-    <div data-testid="memo-plans" className="space-y-3 border-t pt-4">
+    <div ref={top} data-testid="memo-plans" className="scroll-mt-20 space-y-3 border-t pt-4">
       <div className="space-y-1">
         <h3 className="text-base font-semibold">Relate's plan for every memo statement</h3>
         <p className="max-w-prose text-sm text-muted-foreground">

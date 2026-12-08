@@ -1,0 +1,51 @@
+{
+ "sources": [
+  "results/agent_ab_build_set.txt",
+  "results/four_regime_verdicts.tsv"
+ ],
+ "verdictQuestions": 30,
+ "changed": [
+  {
+   "id": "q04",
+   "regime": "ofac",
+   "number": "17259870",
+   "answer": "blocked",
+   "today": "not blocked"
+  },
+  {
+   "id": "q11",
+   "regime": "ofac",
+   "number": "17337405",
+   "answer": "blocked",
+   "today": "not blocked"
+  },
+  {
+   "id": "q15",
+   "regime": "ofac",
+   "number": "12116526",
+   "answer": "possibly blocked",
+   "today": "not blocked"
+  },
+  {
+   "id": "q23",
+   "regime": "ofac",
+   "number": "09979110",
+   "answer": "blocked",
+   "today": "not blocked"
+  },
+  {
+   "id": "q28",
+   "regime": "ofac",
+   "number": "15797443",
+   "answer": "blocked",
+   "today": "not blocked"
+  },
+  {
+   "id": "q37",
+   "regime": "ofac",
+   "number": "03690496",
+   "answer": "blocked",
+   "today": "not blocked"
+  }
+ ]
+}

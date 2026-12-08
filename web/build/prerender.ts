@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
 import { openInMcp, openInNeo4j } from '../src/content/open-in';
-import { comparisons, steps, surfaces } from '../src/content/landing';
+import { comparisons, LANDING_FEATURES, steps, surfaces } from '../src/content/landing';
+import { howItWorksChecks } from '../src/content/how-it-works';
 import { heroExamples } from '../src/content/examples';
 import { ESTONIA, LATVIA, SLOVAKIA } from '../src/country/countries';
 import whatIf from '../src/data/what_if.json';
@@ -22,7 +23,7 @@ const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>${escape(con
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
-const LANDING_FAQ = ['What is LinkMap?', 'Is this legal advice?', 'How is this different from searching a sanctions list?', 'Why do the US and UK tests give different answers?', 'Does the browser send company names to a server?', 'How are people matched to sanctions lists?'];
+const LANDING_FAQ = ['What is LinkMap?', 'Is this legal advice?', 'How is this different from searching a sanctions list?', 'Why do the US and UK tests give different answers?', 'Does the browser send company names to a server?', 'How does LinkMap match people to sanctions lists?', 'Would SQL do the same?', 'What happens if one record is wrong?'];
 const landingFaq = LANDING_FAQ.map((question) => content.faq.find((item) => item.question === question)).filter((item) => item !== undefined);
 
 const faqLdOf = (items: typeof content.faq) => ({
@@ -112,6 +113,12 @@ const companyLd = (number: string, route: RouteMeta, name: string) => ({
   isBasedOn: { '@type': 'Dataset', name: datasetLd.name, identifier: datasetLd.identifier },
 });
 
+const landingFeatures = LANDING_FEATURES.map((id) => content.features.find((feature) => feature.id === id)).filter((feature) => feature !== undefined);
+const featureLine = (feature: (typeof content.features)[number]) => `${feature.measured ? `${feature.measured.value}: ${feature.measured.label}. ` : ''}${feature.body}`;
+const featureHtml = (feature: (typeof content.features)[number]) => `<strong>${feature.to ? `<a href="${feature.to}">${escape(feature.title)}</a>` : escape(feature.title)}</strong>. ${escape(featureLine(feature))}${feature.source ? ` (<a href="${repoFile(feature.source.file)}">${escape(feature.source.file)}</a>)` : ''}`;
+const featureMarkdown = (feature: (typeof content.features)[number]) => `- ${feature.to ? `[${feature.title}](${ORIGIN}${feature.to})` : feature.title}: ${featureLine(feature)}${feature.source ? ` (script ${feature.source.script}, output ${feature.source.file})` : ''}`;
+const sectionHtml = (section: (typeof howItWorksChecks)[number]) => `<h3>${escape(section.title)}</h3>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}${section.bullets ? list(section.bullets.map(escape)) : ''}`;
+
 const evidenceHtml = (evidence: Evidence) =>
   evidence.kind === 'file' ? `<a href="${repoFile(evidence.file)}">${escape(evidence.file)}</a>`
     : evidence.kind === 'page' ? `<a href="${evidence.to}">${escape(evidence.label)}</a>`
@@ -119,6 +126,7 @@ const evidenceHtml = (evidence: Evidence) =>
 
 const bodies: Record<keyof typeof ROUTES, () => string> = {
   home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p><p>${escape(content.site.disclaimer)}</p>
+<h2>What it does</h2>${list(landingFeatures.map(featureHtml))}
 <h2>Try a real company</h2>${list(heroExamples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.outcome)}`))}
 <h2>What a list lookup misses</h2>${list(comparisons.map((row) => `<strong>${escape(row.question)}</strong>: list lookup ${escape(row.lookup)}; LinkMap ${escape(row.linkmap)}. Source: <a href="${repoFile(row.file)}">${escape(row.file)}</a>`))}
 <h2>Open a memo for a real company</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}. ${escape(example.story)}`))}
@@ -127,7 +135,7 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <h2>Questions a compliance analyst asks</h2>${landingFaq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
   screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap loads its ownership chains into your browser and gives the OFAC, UK and EU verdicts. The page needs JavaScript and WebAssembly.</p>
 <h2>Example companies to screen</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}
-<h2>What the memo contains</h2>${list(content.features.map((feature) => `<strong>${escape(feature.title)}</strong>. ${escape(feature.body)}`))}`,
+<h2>What the memo contains</h2>${list(content.features.map(featureHtml))}`,
   portfolio: () => `<h1>Screen a portfolio</h1><p>Paste or drop a list of UK company numbers, one per line or as a CSV with a number or company_number column. Each company gets the OFAC 50% rule and UK owned or controlled verdicts, register flags and ownership loops, with a link to its memo and a Markdown and CSV download. Nothing is uploaded. The list stays in the browser and every Cypher statement runs in Relate compiled to WebAssembly. The page needs JavaScript and WebAssembly.</p>
 <h2>How the list is screened</h2><p>Each number runs the same Cypher as its memo. In a check the verdicts equalled the command-line memo on every company tested (<a href="${repoFile('results/portfolio_check.txt')}">results/portfolio_check.txt</a>).</p>
 <h2>Try a single company first</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}`,
@@ -135,7 +143,8 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <p>Checks: the transaction matches the ranking for ${whatIf.transaction.agreed} of ${whatIf.transaction.of} top parties with a clean rollback, and ${whatIf.handCheck.standing} of ${whatIf.handCheck.of} sampled reached companies still show the designated party at its snapshot band on the live Companies House page.</p>
 <h2>Top ${whatIf.rows.length} parties</h2>${list(whatIf.rows.map((row) => `${row.rank}. ${row.memo ? `<a href="/screen/${row.memo}">${escape(row.party)} (${row.memo})</a>` : escape(row.party)}: ${row.confirmed.toLocaleString('en-GB')} companies at a confirmed 50% or more`))}
 <h2>Reproduce</h2><p><code>python scripts/designation_impact.py</code> then <code>python scripts/what_if.py 07343707</code></p>`,
-  howItWorks: () => `<h1>How LinkMap works</h1>${content.howItWorks.map((section) => `<h2>${escape(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}`).join('')}
+  howItWorks: () => `<h1>How LinkMap works</h1>${content.howItWorks.map((section) => `<h2>${escape(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}${section.bullets ? list(section.bullets.map(escape)) : ''}`).join('')}
+<h2>How the answer is checked</h2>${howItWorksChecks.map(sectionHtml).join('')}
 <h2>How it uses Relate</h2>${list(content.relateUsage.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.why)} <code>${escape(surface.code)}</code>`))}
 <h2>Open in Neo4j, or in your agent</h2>${list(openInNeo4j.steps.map((step) => `${escape(step.text)}${step.command ? ` <code>${escape(step.command)}</code>` : ''}`))}${list(openInNeo4j.facts.map((fact) => `<strong>${escape(fact.value)}</strong> ${escape(fact.label)} (${escape(fact.source)})`))}
 <h3>MCP, read-only</h3><p><code>${escape(openInMcp.command)}</code></p>${list(openInMcp.questions.map((item) => `<strong>${escape(item.question)}</strong> ${escape(item.answer)}`))}<p>${escape(openInMcp.skill.note)} <code>${escape(openInMcp.skill.command)}</code></p>
@@ -240,6 +249,12 @@ function llmsText(): string {
     '## Cases',
     ...caseStudies.map((study) => `- [${study.title}](${ORIGIN}/cases/${study.slug}): ${study.summary}`),
     '',
+    '## What it does',
+    ...content.features.map(featureMarkdown),
+    '',
+    '## How the answer is checked',
+    ...howItWorksChecks.map((section) => `- ${section.title}: ${[...section.paragraphs, ...(section.bullets ?? [])].join(' ')}`),
+    '',
     '## Measured results',
     ...content.results.map((result) => `- ${result.value}: ${result.label}. ${result.detail} (script ${result.source.script}, output ${result.source.file})`),
     '',
@@ -300,7 +315,14 @@ function llmsFullText(): string {
     '',
     '## How it works',
     '',
-    ...content.howItWorks.flatMap((section) => [`### ${section.title}`, '', ...section.paragraphs.flatMap((paragraph) => [paragraph, ''])]),
+    ...content.howItWorks.flatMap((section) => [`### ${section.title}`, '', ...section.paragraphs.flatMap((paragraph) => [paragraph, '']), ...(section.bullets ? [...section.bullets.map((bullet) => `- ${bullet}`), ''] : [])]),
+    '## How the answer is checked',
+    '',
+    ...howItWorksChecks.flatMap((section) => [`### ${section.title}`, '', ...section.paragraphs.flatMap((paragraph) => [paragraph, '']), ...(section.bullets ? [...section.bullets.map((bullet) => `- ${bullet}`), ''] : [])]),
+    '## Features, each with its measured result',
+    '',
+    ...content.features.map(featureMarkdown),
+    '',
     '## The data',
     '',
     ...content.dataSources.map((source) => `- [${source.name}](${source.url}), ${source.publisher}, ${source.snapshot}, ${source.licence}. Used for: ${source.usedFor}`),

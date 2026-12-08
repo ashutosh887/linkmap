@@ -3,15 +3,19 @@ import { ChevronDownIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MemoSection } from './MemoSection';
 import { readPermalink } from './consolePermalink';
+import type { ConsoleRequest } from './consoleRequest';
 
 const CypherConsole = lazy(() => import('./CypherConsole'));
 
-export function ConsoleSection({ number }: { number: string }) {
+export function ConsoleSection({ number, request }: { number: string; request: ConsoleRequest | null }) {
   const [open, setOpen] = useState(() => readPermalink().kind !== 'none');
   const section = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (readPermalink().kind !== 'none') section.current?.scrollIntoView({ block: 'start' });
   }, []);
+  useEffect(() => {
+    if (request) setOpen(true);
+  }, [request]);
   return (
     <div ref={section} data-console-open={open}>
     <MemoSection
@@ -34,7 +38,7 @@ export function ConsoleSection({ number }: { number: string }) {
       <div id="run-cypher-body" className="mt-3" hidden={!open}>
         {open ? (
           <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the console.</p>}>
-            <CypherConsole number={number} />
+            <CypherConsole number={number} request={request} />
           </Suspense>
         ) : null}
       </div>

@@ -52,6 +52,14 @@ import footprintText from '../../../results/relate_footprint.txt?raw';
 import interactionLiveText from '../../../results/web_interaction_check_live.txt?raw';
 import liveSourceText from '../../../results/live_source_check.txt?raw';
 import readmeNumbersFile from '../../../results/readme_numbers.json';
+import memoPlansText from '../../../results/memo_plans.txt?raw';
+import setAsideText from '../../../results/setaside_check.txt?raw';
+import ceasedParityText from '../../../results/ceased_chain_parity.txt?raw';
+import sqlBaselineText from '../../../results/sql_baseline.txt?raw';
+import mutationText from '../../../results/mutation_check.txt?raw';
+import citecheckText from '../../../results/citecheck.txt?raw';
+import ciGateText from '../../../results/ci_gate_example.txt?raw';
+import abStoreFile from '../data/ab_store.json';
 import { formatInteger } from './numberFormat';
 
 export { formatInteger, of } from './numberFormat';
@@ -500,3 +508,105 @@ export const liveSource = {
 const README_NUMBERS = 'results/readme_numbers.json';
 if (typeof readmeNumbersFile.claims !== 'number' || !Array.isArray(readmeNumbersFile.disagreements)) throw new Error(`${README_NUMBERS} has no claims count or disagreements list`);
 export const readmeCheck = { claims: readmeNumbersFile.claims, disagreements: readmeNumbersFile.disagreements.length };
+
+const MEMO_PLANS = 'results/memo_plans.txt';
+const [plansExplained, plansStatements] = capturedPair(memoPlansText, MEMO_PLANS, /EXPLAIN returned a plan: (\d+) of (\d+)/);
+const [plansProfiled, plansProfileTotal] = capturedPair(memoPlansText, MEMO_PLANS, /PROFILE returned a profiled plan: (\d+) of (\d+)/);
+const planCompanies = capturedText(memoPlansText, MEMO_PLANS, /^companies: (.+)$/m).split(', ');
+export const memoPlans = {
+  statements: plansStatements,
+  explained: plansExplained,
+  profiled: plansProfiled,
+  profileTotal: plansProfileTotal,
+  companies: planCompanies,
+  perCompany: plansStatements / planCompanies.length,
+  missingIndex: captured(memoPlansText, MEMO_PLANS, /^notices raised by PROFILE: Missing index (\d+)/m),
+};
+
+const SET_ASIDE = 'results/setaside_check.txt';
+const [setAsideAgree, setAsideTotal] = capturedPair(setAsideText, SET_ASIDE, /^agreeing: (\d+) of (\d+)$/m);
+const [setAsideOffered, setAsideUnblocking] = capturedPair(setAsideText, SET_ASIDE, /^records offered across them: (\d+); records that unblock a company alone: (\d+)$/m);
+export const setAside = {
+  agree: setAsideAgree,
+  total: setAsideTotal,
+  offered: setAsideOffered,
+  unblocking: setAsideUnblocking,
+  untouched: capturedText(setAsideText, SET_ASIDE, /^loaded copy unchanged after every set-aside: (\w+)$/m) === 'true',
+};
+
+const CEASED_PARITY = 'results/ceased_chain_parity.txt';
+const [ceasedAgree, ceasedTotal] = capturedPair(ceasedParityText, CEASED_PARITY, /^agreeing: (\d+) of (\d+)$/m);
+export const ceasedParity = {
+  agree: ceasedAgree,
+  total: ceasedTotal,
+  designated: captured(ceasedParityText, CEASED_PARITY, /^companies with at least one designated party on the CLI: (\d+)$/m),
+  hops: captured(ceasedParityText, CEASED_PARITY, /^population: companies within (\d+) hops below/m),
+};
+
+const SQL = 'results/sql_baseline.txt';
+const [sqlRelateBlocked, sqlRelatePossible] = capturedPair(sqlBaselineText, SQL, /^relate: blocked \(lo >= 50\) (\d+), hi >= 50 (\d+);/m);
+const [sqlFixtureWrong, sqlFixtureRight] = capturedPair(sqlBaselineText, SQL, /it finds (\d+) blocked parties where the fixpoint finds (\d+)/);
+export const sqlBaseline = {
+  blocked: sqlRelateBlocked,
+  upperBound50: sqlRelatePossible,
+  sqlVariants: countedLines(sqlBaselineText, SQL, /^(sqlite|duckdb) .*: blocked \d+, hi >= 50 \d+, same ids as relate: True$/),
+  edges: captured(sqlBaselineText, SQL, /^OWNS edges with a share band: (\d+) /m),
+  relateMs: captured(sqlBaselineText, SQL, /^engine time alone: relate ([\d.]+) ms;/m),
+  sqliteMs: captured(sqlBaselineText, SQL, /^engine time alone: .*; sqlite unrolled ([\d.]+) ms;/m),
+  duckdbMs: captured(sqlBaselineText, SQL, /^engine time alone: .*; duckdb unrolled ([\d.]+) ms$/m),
+  relateOpenSeconds: captured(sqlBaselineText, SQL, /^from files to answer, one process: relate open \+ statement ([\d.]+) s;/m),
+  sqliteLoadSeconds: captured(sqlBaselineText, SQL, /; sqlite load \+ unrolled statement ([\d.]+) s;/),
+  duckdbLoadSeconds: captured(sqlBaselineText, SQL, /; duckdb load \+ unrolled statement ([\d.]+) s /),
+  rounds: captured(sqlBaselineText, SQL, /unroll a fixed number of rounds into chained CTEs \((\d+) here/),
+  fixtureWrong: sqlFixtureWrong,
+  fixtureRight: sqlFixtureRight,
+  cycleRows: captured(sqlBaselineText, SQL, /was still producing rows when stopped: (\d+) rows/),
+};
+
+const MUTATION = 'results/mutation_check.txt';
+const [mutationAgree, mutationTotal] = capturedPair(mutationText, MUTATION, /^Relate and the independent walk agree on (\d+) of (\d+) controls and mutants/m);
+const [mutationDisagree, mutationExplained] = capturedPair(mutationText, MUTATION, /^of the (\d+) that disagree, (\d+) match exactly when the walk is cut/m);
+export const mutation = {
+  agree: mutationAgree,
+  total: mutationTotal,
+  disagree: mutationDisagree,
+  explained: mutationExplained,
+  unexplained: captured(mutationText, MUTATION, /; unexplained: (\d+)$/m),
+  hops: captured(mutationText, MUTATION, /cut to the statement's (\d+) OWNS hops/),
+  kinds: captured(mutationText, MUTATION, /5 mutants of each of (\d+) kinds/),
+  storesUnchanged: capturedText(mutationText, MUTATION, /^committed stores unchanged [^:]*: (\w+)$/m) === 'True',
+};
+
+const CITECHECK = 'results/citecheck.txt';
+const citeArm = (arm: string) => {
+  const match = citecheckText.match(new RegExp(`^ {2}${arm}, both models: cited (\\d+), resolves (\\d+), says what was claimed (\\d+) \\(([\\d.]+)%\\)`, 'm'));
+  if (!match?.[4]) throw new Error(`${CITECHECK} has no headline line for ${arm}`);
+  return { cited: Number(match[1]), resolves: Number(match[2]), says: Number(match[3]), pct: `${match[4]}%` };
+};
+export const citecheck = {
+  transcripts: captured(citecheckText, CITECHECK, /the final answer of each of the (\d+) transcripts/),
+  graph: citeArm('with LinkMap \\(graph\\)'),
+  flat: citeArm('without LinkMap \\(flat\\)'),
+};
+
+const CI_GATE = 'results/ci_gate_example.txt';
+const [ciBlocked, ciBlockedExit] = capturedPair(ciGateText, CI_GATE, /^summary: blocked or listed ([1-9]\d*),.*; exit (\d+)$/m);
+export const ciGate = {
+  companies: captured(ciGateText, CI_GATE, /^LinkMap sanctions gate: (\d+) companies from examples\/ci_gate_companies\.csv/m),
+  blocked: ciBlocked,
+  blockedExit: ciBlockedExit,
+  clearExit: captured(ciGateText, CI_GATE, /^summary: blocked or listed 0,.*; exit (\d+)$/m),
+};
+
+const RECEIPTS = /^receipts: (results\/receipts\/\S+\/manifest\.json), sha256 \w+; (\d+) files, (\d+) KB/m;
+const receiptsMatch = liveSourceText.match(RECEIPTS);
+if (!receiptsMatch?.[1] || !receiptsMatch[2] || !receiptsMatch[3]) throw new Error(`${LIVE_SOURCE} has no receipts line`);
+export const receipts = { manifest: receiptsMatch[1], files: Number(receiptsMatch[2]), kb: Number(receiptsMatch[3]) };
+
+if (typeof abStoreFile.verdictQuestions !== 'number' || abStoreFile.verdictQuestions === 0) throw new Error('src/data/ab_store.json has no verdict questions; run web/scripts/build_ab_store_data.mjs');
+export const agentAbStore = {
+  verdictQuestions: abStoreFile.verdictQuestions,
+  changed: abStoreFile.changed.map((question) => question.id),
+  blockedBefore: abStoreFile.changed.filter((question) => question.answer === 'blocked').map((question) => question.id),
+  possibleBefore: abStoreFile.changed.filter((question) => question.answer === 'possibly blocked').map((question) => question.id),
+};

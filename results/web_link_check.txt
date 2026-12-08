@@ -1,11 +1,15 @@
 PASS README.md
+PASS examples/ci-gate.yml
 PASS linkmap.rl
 PASS results/agent_ab_stats.txt
 PASS results/agent_ab_summary_deepseek-v3.2.txt
 PASS results/badge_check.txt
 PASS results/bolt_check.txt
 PASS results/cases.txt
+PASS results/ceased_chain_parity.txt
 PASS results/ceased_edges_counts.txt
+PASS results/ci_gate_example.txt
+PASS results/citecheck.txt
 PASS results/contracts_counts.txt
 PASS results/designation_impact.txt
 PASS results/eval_results.txt
@@ -22,7 +26,9 @@ PASS results/live_source_check.txt
 PASS results/lv_counts.txt
 PASS results/lv_four_regime_counts.txt
 PASS results/mcp_transcript.txt
+PASS results/memo_plans.txt
 PASS results/memo_timing.txt
+PASS results/mutation_check.txt
 PASS results/neo4j_roundtrip.txt
 PASS results/ofac50_counts.txt
 PASS results/one_away_counts.txt
@@ -41,9 +47,10 @@ PASS results/sanctions_verdict_counts.txt
 PASS results/sanctions_verdicts.tsv
 PASS results/saved_queries_check.txt
 PASS results/search_timing.txt
+PASS results/setaside_check.txt
 PASS results/shard_stats.txt
+PASS results/sql_baseline.txt
 PASS results/store_info.json
-PASS results/support_set.txt
 PASS results/usefulness.txt
 PASS results/web_api_parity.txt
 PASS results/web_api_parity_local.txt
@@ -51,10 +58,14 @@ PASS results/web_api_timing.txt
 PASS results/web_interaction_check_live.txt
 PASS results/what_if_check.txt
 PASS results/what_if_handcheck.txt
+PASS scripts/agent_ab_run.py
 PASS scripts/bolt/bolt_check.mjs
 PASS scripts/bolt/neo4j_roundtrip.py
 PASS scripts/build_graph.py
 PASS scripts/build_shards.py
+PASS scripts/ceased_chain_parity.mjs
+PASS scripts/ci_gate_example.sh
+PASS scripts/citecheck.py
 PASS scripts/eval_run.py
 PASS scripts/extension_counts.py
 PASS scripts/forecast_score.py
@@ -63,7 +74,10 @@ PASS scripts/gleif_join.py
 PASS scripts/handcheck_live_check.py
 PASS scripts/incomplete_counts.py
 PASS scripts/independent_walk.py
+PASS scripts/live_source_check.py
 PASS scripts/mcp_transcript.py
+PASS scripts/memo_plans.mjs
+PASS scripts/mutation_check.py
 PASS scripts/ofac50.py
 PASS scripts/one_away_counts.py
 PASS scripts/ownership_rings.py
@@ -72,6 +86,8 @@ PASS scripts/person_matching_report.py
 PASS scripts/relate_upstream.py
 PASS scripts/rings_handcheck_live.py
 PASS scripts/sanctions_verdicts.py
+PASS scripts/setaside_check.mjs
+PASS scripts/sql_baseline.py
 PASS scripts/store_info.py
 PASS scripts/time_memos.py
 PASS scripts/time_search.py
@@ -82,4 +98,4 @@ PASS scripts/what_if_check.py
 PASS scripts/what_if_handcheck.py
 PASS web/scripts/badge_check.mjs
 PASS web/scripts/portfolio_check.mjs
-84 of 84 linked repo paths and routes exist
+100 of 100 linked repo paths and routes exist

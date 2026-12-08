@@ -49,7 +49,7 @@ export const ROUTES = {
   results: {
     path: '/results',
     title: 'LinkMap results: each number with its script',
-    description: 'For judges and analysts checking a claim: every LinkMap number with the script that prints it and the committed output file, plus what the data cannot show.',
+    description: 'Every LinkMap number with the script that prints it and its output: OFAC 50% counts, page-CLI parity, a mutation test, the same walk in SQL, Relate plans.',
     image: '/og/results.png',
     crumb: 'Results',
   },
@@ -63,7 +63,7 @@ export const ROUTES = {
   judges: {
     path: '/judges',
     title: 'For judges: LinkMap against the rubric, with evidence',
-    description: 'For Relate hackathon judges: each rubric line, what LinkMap offers for it and a link to the evidence, then a 60-second walk through a blocked memo.',
+    description: 'For Relate judges: each rubric line with its evidence, from Relate plans and set-aside to a mutation test, SQL and a CI gate, then a 60-second memo walk.',
     image: '/og/results.png',
     crumb: 'For judges',
   },

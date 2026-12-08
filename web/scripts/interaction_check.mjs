@@ -449,6 +449,24 @@ for (const width of [390, 1280]) {
     await page.close();
   });
 
+  await step(14, async () => {
+    const page = await open('/screen/13645992');
+    await ready(page);
+    await page.waitForSelector('[data-testid="company-number"]');
+    check(`${tag} the queries section offers Relate's plan before the console opens`, (await page.locator('#cypher [data-testid="cypher-profile-all"]').isVisible()) && (await page.locator('[data-testid="console"]').count()) === 0);
+    await page.locator('[data-testid="cypher-profile-all"]').click();
+    await page.waitForSelector('[data-testid="memo-plans-summary"]', { timeout: 60000 });
+    const planRows = await page.locator('[data-testid="memo-plans-row"]').count();
+    check(`${tag} Profile every memo statement from the queries section opens the console and profiles all`, planRows === 15 && (await page.locator('[data-testid="console-toggle"]').getAttribute('aria-expanded')) === 'true', `${planRows} rows`);
+    const trigger = page.locator('#cypher button[aria-expanded]').filter({ hasText: 'ofac_50' }).first();
+    await trigger.click();
+    await page.locator('[data-testid="cypher-explain"][data-statement="ofac_50"]').click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="console-select"]')?.value === 'ofac_50' && document.querySelector('[data-testid="console-status"]')?.textContent?.startsWith('Planned, not run'), null, { timeout: 30000 });
+    check(`${tag} Explain on a statement line loads it in the console and shows the plan`, (await page.locator('[data-testid="console-plan-row"]').count()) > 0);
+    check(`${tag} queries section with plan buttons fits ${width} px`, await fitsWidth(page));
+    await page.close();
+  });
+
   for (const route of ['/portfolio', '/what-if']) {
     const page = await context.newPage();
     const consoleErrors = [];

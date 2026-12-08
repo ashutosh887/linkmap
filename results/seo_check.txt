@@ -1,4 +1,4 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-08T09:58:15.655Z
+LinkMap SEO and AEO check, web/dist, 2026-12-08T10:24:35.693Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 21 routes.
 
 PASS / title under 60 chars | 54: LinkMap: who owns a company, and do sanctions reach it
@@ -23,9 +23,9 @@ PASS / JSON-LD WebApplication | WebSite,WebApplication,Dataset,SoftwareSourceCod
 PASS / JSON-LD Dataset | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
 PASS / JSON-LD FAQPage | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
 PASS / JSON-LD SoftwareSourceCode | WebSite,WebApplication,Dataset,SoftwareSourceCode,FAQPage
-PASS / FAQPage questions and answers are in the page text | 5 questions, 0 missing
+PASS / FAQPage questions and answers are in the page text | 8 questions, 0 missing
 PASS / one h1 | 1
-PASS / descriptive h2 headings | 6
+PASS / descriptive h2 headings | 7
 PASS / internal links | 19
 PASS / lang en-GB
 PASS /screen title under 60 chars | 59: Screen a UK company for OFAC, UK and EU sanctions | LinkMap
@@ -289,14 +289,14 @@ PASS /how-it-works JSON-LD Dataset | Dataset,SoftwareSourceCode,FAQPage,Breadcru
 PASS /how-it-works JSON-LD FAQPage | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
 PASS /how-it-works JSON-LD SoftwareSourceCode | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
 PASS /how-it-works JSON-LD BreadcrumbList | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
-PASS /how-it-works FAQPage questions and answers are in the page text | 16 questions, 0 missing
+PASS /how-it-works FAQPage questions and answers are in the page text | 21 questions, 0 missing
 PASS /how-it-works breadcrumb ends at this page
 PASS /how-it-works one h1 | 1
-PASS /how-it-works descriptive h2 headings | 12
+PASS /how-it-works descriptive h2 headings | 15
 PASS /how-it-works internal links | 12
 PASS /how-it-works lang en-GB
 PASS /results title under 60 chars | 44: LinkMap results: each number with its script
-PASS /results description under 160 chars | 156
+PASS /results description under 160 chars | 154
 PASS /results canonical | https://trylinkmap.vercel.app/results
 PASS /results og:title
 PASS /results og:description
@@ -345,7 +345,7 @@ PASS /cases descriptive h2 headings | 6
 PASS /cases internal links | 18
 PASS /cases lang en-GB
 PASS /judges title under 60 chars | 53: For judges: LinkMap against the rubric, with evidence
-PASS /judges description under 160 chars | 147
+PASS /judges description under 160 chars | 153
 PASS /judges canonical | https://trylinkmap.vercel.app/judges
 PASS /judges og:title
 PASS /judges og:description
@@ -545,9 +545,9 @@ PASS unique description "Foreign parent, through its LEI. The reg" | /screen/016
 PASS unique description "For compliance analysts with a client li" | /portfolio
 PASS unique description "For analysts and Neo4j judges: owners ra" | /what-if
 PASS unique description "For Neo4j judges and analysts: how the P" | /how-it-works
-PASS unique description "For judges and analysts checking a claim" | /results
+PASS unique description "Every LinkMap number with the script tha" | /results
 PASS unique description "Real UK and Latvian companies where a li" | /cases
-PASS unique description "For Relate hackathon judges: each rubric" | /judges
+PASS unique description "For Relate judges: each rubric line with" | /judges
 PASS unique description "Zhong Yun LTD is on no sanctions list, a" | /cases/blocked-but-on-no-list
 PASS unique description "John Lewis Partnership PLC and John Lewi" | /cases/ownership-loop
 PASS unique description "Aricom Treasury UK Limited gets no OFAC " | /cases/owned-under-eu-rules-only
@@ -584,7 +584,7 @@ PASS robots.txt names the sitemap
 PASS llms.txt starts with a title and summary
 PASS llms.txt links llms-full.txt
 PASS llms-full.txt carries the memo Cypher | 16 cypher blocks
-PASS llms-full.txt cites results files that exist | 36 cited, missing: none
+PASS llms-full.txt cites results files that exist | 52 cited, missing: none
 PASS llms.txt lists the cases | 6 cases
 PASS llms-full.txt has "## The data"
 PASS llms-full.txt has "## Measured results"

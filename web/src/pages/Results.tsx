@@ -89,7 +89,7 @@ function ResultsTable({ group, rows }: { group: (typeof GROUPS)[number]; rows: R
         </TableHeader>
         <TableBody>
           {rows.map((result) => (
-            <TableRow key={result.id} data-testid="result" className="align-top hover:bg-transparent">
+            <TableRow key={result.id} id={`result-${result.id}`} data-testid="result" className="scroll-mt-24 align-top hover:bg-transparent">
               <TableCell className="num px-4 py-4 align-top text-base leading-tight font-semibold tracking-tight text-foreground sm:text-xl">{result.value}</TableCell>
               <TableCell className="px-3 py-4 align-top whitespace-normal">
                 <p className="font-medium">{result.label}</p>

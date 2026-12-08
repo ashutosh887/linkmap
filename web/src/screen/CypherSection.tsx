@@ -1,11 +1,14 @@
+import { GaugeIcon, ListTreeIcon } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/CodeBlock';
 import { SOURCES, STATEMENTS, type StatementName } from '@/engine/memo';
 import type { Memo } from '@/engine/types';
 import { formatCount } from '@/lib/format';
+import type { ConsoleAsk } from './consoleRequest';
 import { MemoSection } from './MemoSection';
 
-export function CypherSection({ memo }: { memo: Memo }) {
+export function CypherSection({ memo, onAsk }: { memo: Memo; onAsk: (ask: ConsoleAsk) => void }) {
   const { pulled } = memo;
   const names = Object.keys(STATEMENTS) as StatementName[];
   return (
@@ -15,6 +18,16 @@ export function CypherSection({ memo }: { memo: Memo }) {
           Pulled {formatCount(pulled.nodes)} node{pulled.nodes === 1 ? '' : 's'} for this memo ({(pulled.shardWireBytes / 1024).toFixed(0)} KB shard{pulled.shardCached ? ', already in this tab' : ''}, {pulled.totalMs.toFixed(0)} ms).
         </p>
       ) : null}
+      <div data-testid="cypher-plans" className="mb-4 flex flex-col gap-3 rounded-lg border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-prose text-sm">
+          <span className="font-medium">Relate&apos;s own plan.</span>{' '}
+          <span className="text-muted-foreground">Profile runs each statement on the engine in this tab and shows rows, time and DB hits per operator, with Relate&apos;s notices. Explain or Profile one statement from its line below.</span>
+        </p>
+        <Button type="button" variant="outline" data-testid="cypher-profile-all" className="h-11 shrink-0 gap-1.5" onClick={() => onAsk({ kind: 'profile-all' })}>
+          <GaugeIcon />
+          Profile every memo statement
+        </Button>
+      </div>
       <Accordion multiple className="rounded-lg border px-4">
         {names.map((name) => (
           <AccordionItem key={name} value={name}>
@@ -25,6 +38,16 @@ export function CypherSection({ memo }: { memo: Memo }) {
               </span>
             </AccordionTrigger>
             <AccordionContent keepMounted>
+              <div className="mb-3 flex flex-wrap gap-2">
+                <Button type="button" variant="outline" size="sm" data-testid="cypher-explain" data-statement={name} className="h-10 gap-1.5" onClick={() => onAsk({ kind: 'statement', id: name, mode: 'explain' })} aria-label={`Explain ${name} in the console`}>
+                  <ListTreeIcon />
+                  Explain
+                </Button>
+                <Button type="button" variant="outline" size="sm" data-testid="cypher-profile" data-statement={name} className="h-10 gap-1.5" onClick={() => onAsk({ kind: 'statement', id: name, mode: 'profile' })} aria-label={`Profile ${name} in the console`}>
+                  <GaugeIcon />
+                  Profile
+                </Button>
+              </div>
               <div className="[&_pre]:max-h-96 [&_pre]:overflow-auto"><CodeBlock code={STATEMENTS[name]} label={name} /></div>
             </AccordionContent>
           </AccordionItem>

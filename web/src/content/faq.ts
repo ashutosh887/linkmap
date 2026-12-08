@@ -1,5 +1,9 @@
 import type { FaqItem } from './types';
-import { formatInteger, incomplete, memoTiming, ofac50, oneAway, portfolioCheck, savedQueries, shardStats, verdicts, whatIf } from './measured';
+import {
+  agentAb, ciGate, citecheck, formatInteger, incomplete, memoPlans, memoTiming, mutation, of, ofac50, oneAway, portfolioCheck, savedQueries, setAside,
+  shardStats, sqlBaseline, verdicts, whatIf,
+} from './measured';
+import { abStoreNote } from './results';
 
 const scope = verdicts.companies;
 
@@ -59,6 +63,26 @@ export const faq = [
   {
     question: 'Can I put the verdict on my own page?',
     answer: 'Yes. Each memo makes an SVG badge with the OFAC and UK verdicts, plus INCOMPLETE when it applies. Copy it as Markdown or HTML, or download the file. The badge links back to the memo. It is a screening lead, not a determination.',
+  },
+  {
+    question: 'Would SQL do the same?',
+    answer: `It gets the same answer, and once the data is loaded SQLite is faster. On the ${formatInteger(sqlBaseline.edges)} banded OWNS edges Relate exports, ${sqlBaseline.sqlVariants} SQL versions of the OFAC 50% walk in SQLite and DuckDB find the same ${sqlBaseline.blocked} blocked companies with the same bands. SQLite's statement takes ${sqlBaseline.sqliteMs} ms against Relate's ${sqlBaseline.relateMs} ms. The cost is in writing it: SQLite rejects a sum inside a recursive query, so the rule is unrolled into ${sqlBaseline.rounds} rounds or looped from Python; DuckDB's plain recursive query gives ${sqlBaseline.fixtureWrong} blocked parties where the answer is ${sqlBaseline.fixtureRight} on a four-company fixture; and an unbounded walk through an ownership loop never stops on its own (results/sql_baseline.txt).`,
+  },
+  {
+    question: 'What happens if one record is wrong?',
+    answer: `On a blocked memo, set that record aside. The page rebuilds the graph in your tab without it, reruns the OFAC 50% rule and says whether the company stays blocked. For ${setAside.agree} of ${setAside.total} blocked companies, the records that unblock a company alone are exactly the critical records in results/support_set.txt (results/setaside_check.txt). Across the whole rule, a mutation test alters ownership records in ${mutation.kinds} ways and compares Relate with a plain Python walk: they agree on ${of({ matched: mutation.agree, total: mutation.total })}, and the ${mutation.disagree} others sit deeper than the statement's ${mutation.hops} hops (results/mutation_check.txt).`,
+  },
+  {
+    question: 'Can I see how Relate runs the memo queries?',
+    answer: `Yes. In "The queries behind this memo", Profile every memo statement runs PROFILE on all ${memoPlans.perCompany} statements on the engine in your tab, with rows, engine time and DB hits per operator and Relate's notices. Explain and Profile also work on any single statement in the console. A check returned a plan for ${memoPlans.explained} of ${memoPlans.statements} statements over ${memoPlans.companies.length} companies (results/memo_plans.txt).`,
+  },
+  {
+    question: 'Can I run the screen in CI?',
+    answer: `Yes. scripts/ci_gate.py reads a CSV of company numbers, screens each against linkmap.rl, read-only, and exits ${ciGate.blockedExit} when one is blocked or listed under OFAC, UK or EU rules, and ${ciGate.clearExit} when the list is clear. examples/ci-gate.yml is a GitHub Actions job that fails a pull request this way (results/ci_gate_example.txt).`,
+  },
+  {
+    question: 'Does an agent answer better with LinkMap?',
+    answer: `In a paired test, DeepSeek V3.2 answered ${agentAb.graph} of ${agentAb.questions} frozen questions right with LinkMap's graph tools and ${agentAb.flat} without them (results/agent_ab_summary_deepseek-v3.2.txt). With LinkMap, ${citecheck.graph.says} of the ${citecheck.graph.cited} records the answers cite say what the answer claims (${citecheck.graph.pct}); without it, ${citecheck.flat.says} of ${citecheck.flat.cited} (results/citecheck.txt). ${abStoreNote}`,
   },
   {
     question: 'Does anyone else do this?',
