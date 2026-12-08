@@ -5,6 +5,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -25,6 +26,7 @@ DATABASE = ROOT / "linkmap.rl"
 QUERIES = ROOT / "queries"
 COUNTS_FILE = ROOT / "results" / "ofac50_counts.txt"
 REPORT = ROOT / "results" / "live_source_check.txt"
+RECEIPTS = ROOT / "results" / "receipts"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 PSC_URL = "https://find-and-update.company-information.service.gov.uk/company/{number}/persons-with-significant-control"
 SDN_URL = "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.csv"
@@ -50,6 +52,7 @@ class Fetcher:
         self.last = 0.0
         self.fresh = 0
         self.cached = 0
+        self.raw = {}
 
     def get(self, url, binary=False):
         key = hashlib.sha256(url.encode()).hexdigest()[:24]
@@ -58,6 +61,7 @@ class Fetcher:
             self.cached += 1
             meta = json.loads(meta_path.read_text())
             data = body_path.read_bytes()
+            self.raw[url] = data
             return (data if binary else data.decode("utf-8", "replace")), meta
         wait = PAUSE_SECONDS - (time.monotonic() - self.last)
         if wait > 0:
@@ -75,6 +79,7 @@ class Fetcher:
         meta = {"url": url, "status": status, "fetched_at": fetched_at, "last_modified": modified}
         body_path.write_bytes(data)
         meta_path.write_text(json.dumps(meta))
+        self.raw[url] = data
         return (data if binary else data.decode("utf-8", "replace")), meta
 
 
@@ -165,7 +170,7 @@ def live_register(fetcher, number):
             psc["bands"] = [(int(m.group(1)), int(m.group(2))) for slug, _label in psc["natures"] for m in [EXACT_BAND.match(slug)] if m]
             entries.append(psc)
     heading = re.search(r'<h1 class="heading-xlarge"[^>]*>(.*?)</h1>', pages[0], re.S)
-    return {"entries": entries, "metas": metas, "name": text_of(heading.group(1)) if heading else "",
+    return {"entries": entries, "metas": metas, "urls": [meta["url"] for meta in metas], "name": text_of(heading.group(1)) if heading else "",
             "status": metas[0]["status"], "pages": len(pages)}
 
 
@@ -262,11 +267,82 @@ def judge_listing(party_id, party, listed, sdn, uk):
     return stands, lines
 
 
+def sha256_of(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def response_of(fetcher, url, meta):
+    data = fetcher.raw[url]
+    return {"url": url, "status": meta["status"], "fetched_at": meta["fetched_at"], "last_modified": meta["last_modified"],
+            "response_sha256": sha256_of(data), "response_bytes": len(data)}
+
+
+def sdn_records(data, wanted):
+    found, buffer = [], b""
+    for line in data.splitlines(keepends=True):
+        buffer += line
+        if buffer.count(b'"') % 2:
+            continue
+        row = next(csv.reader(io.StringIO(buffer.decode("utf-8", "replace"))), [])
+        if row and row[0].strip() in wanted:
+            found.append(buffer)
+        buffer = b""
+    return found
+
+
+def uk_records(data, wanted):
+    found = []
+    for element in re.finditer(rb"<Designation>.*?</Designation>", data, re.S):
+        unique = re.search(rb"<UniqueID>(.*?)</UniqueID>", element.group(0), re.S)
+        if unique and unique.group(1).decode("utf-8", "replace").strip() in wanted:
+            found.append(element.group(0))
+    return found
+
+
+def page_receipt(number, index):
+    return f"companies_house/{number}.html" if index == 0 else f"companies_house/{number}_page{index + 1}.html"
+
+
+def write_receipts(folder, fetcher, register_cache, sdn_meta, used_sdn, uk_meta, used_uk):
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True)
+    files = []
+
+    def save(relative, data, kind, responses, records):
+        (folder / relative).parent.mkdir(parents=True, exist_ok=True)
+        (folder / relative).write_bytes(data)
+        files.append({"path": relative, "kind": kind, "sha256": sha256_of(data), "bytes": len(data), "records": records, "responses": responses})
+
+    for number in sorted(register_cache):
+        for index, (url, meta) in enumerate(zip(register_cache[number]["urls"], register_cache[number]["metas"])):
+            save(page_receipt(number, index), fetcher.raw[url], "Companies House PSC page, the whole response body",
+                 [response_of(fetcher, url, meta)], [number])
+    sdn_rows = sdn_records(fetcher.raw[SDN_URL], used_sdn)
+    save("ofac/sdn_matched_rows.csv", b"".join(sdn_rows), "OFAC SDN rows used, cut byte for byte from the full sdn.csv response",
+         [response_of(fetcher, SDN_URL, sdn_meta)], sorted(used_sdn, key=int))
+    uk_rows = uk_records(fetcher.raw[UK_URL], used_uk)
+    save("uk/matched_designations.xml", b"\n".join(uk_rows) + b"\n", "UK Sanctions List Designation elements used, cut byte for byte from the full XML response",
+         [response_of(fetcher, UK_URL, uk_meta)], sorted(used_uk))
+    manifest = {"made_by": "scripts/live_source_check.py", "folder": str(folder.relative_to(ROOT)),
+                "note": "each file's sha256 is of the file as saved; each response's response_sha256 is of the whole body the source returned. "
+                        "Companies House pages are saved whole; the OFAC SDN and UK lists are too large to commit, so only the records used are saved, "
+                        "and the full response is identified by its URL, fetch time and SHA-256",
+                "sdn_rows_found": len(sdn_rows), "sdn_rows_wanted": len(used_sdn), "uk_designations_found": len(uk_rows), "uk_designations_wanted": len(used_uk),
+                "files": files}
+    body = (json.dumps(manifest, indent=2) + "\n").encode()
+    (folder / "manifest.json").write_bytes(body)
+    return {"path": folder / "manifest.json", "sha256": sha256_of(body), "files": len(files),
+            "bytes": sum(item["bytes"] for item in files) + len(body), "sdn": (len(sdn_rows), len(used_sdn)), "uk": (len(uk_rows), len(used_uk))}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--receipts", type=Path)
     args = parser.parse_args()
     started = time.monotonic()
+    receipts_folder = (args.receipts or RECEIPTS / datetime.now(timezone.utc).strftime("%Y-%m-%d")).resolve()
     fetcher = Fetcher(args.cache)
     numbers = [row["number"] for row in run((QUERIES / "ofac_50_all.cypher").read_text()) if row["confirmed"]]
     expected = expected_count()
@@ -283,6 +359,7 @@ def main():
     hops_checked = hops_matching = intact_companies = 0
     status_counts = {}
     party_cache = {}
+    used_sdn, used_uk = set(), set()
     for number in numbers:
         row = run(statement, {"number": number})[0]
         chains = sorted({tuple(path) for blocker in row["blockers"] for path in blocker["paths"]})
@@ -302,7 +379,8 @@ def main():
         display_name = row["name"] or target_register["name"] or "(name not in snapshot or on the live page)"
         lines = [f"{number}  {display_name}  directly listed: {'yes' if row['directly_listed'] else 'no'}  "
                  f"stored OFAC aggregate {row['lo_pct']:.1f}-{row['hi_pct']:.1f}%",
-                 f"  live page: {PSC_URL.format(number=number)} (HTTP {target_register['status']}, fetched {target_register['metas'][0]['fetched_at']})"]
+                 f"  live page: {PSC_URL.format(number=number)} (HTTP {target_register['status']}, fetched {target_register['metas'][0]['fetched_at']})",
+                 f"  receipt: {receipts_folder.relative_to(ROOT)}/" + ", ".join(page_receipt(number, index) for index in range(target_register['pages']))]
         if not row["name"] and target_register["name"]:
             lines.append(f"  name from the live page; the snapshot has none")
         company_ok = True
@@ -327,6 +405,9 @@ def main():
             party = nodes.get(top) or {"name": top, "reg": None}
             if top not in party_cache:
                 party_cache[top] = judge_listing(top, party, listed, sdn, uk)
+                entries = listed.get(top, {"ofac": [], "uk": []})
+                used_sdn.update(str(row["sdn_id"]) for row in entries["ofac"] if row["strong"])
+                used_uk.update(row["uk_id"] for row in entries["uk"])
             stands, listing_lines = party_cache[top]
             lines.append(f"  listed party: {party['name']}" + (f" ({party['reg']})" if party.get("reg") else ""))
             lines += [f"    {line}" for line in listing_lines]
@@ -336,6 +417,7 @@ def main():
         intact_companies += company_ok
         lines.append(f"  chain intact today: {'yes' if company_ok else 'no'}")
         blocks.append(lines)
+    receipt = write_receipts(receipts_folder, fetcher, register_cache, sdn_meta, used_sdn, uk_meta, used_uk)
     finished = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     seconds = time.monotonic() - started
     header = [
@@ -350,6 +432,9 @@ def main():
         "hop statuses: match = the owner is an active PSC with the stored share band; changed = active with a different band; "
         "ceased = the owner's PSC entry is ceased; not found = no entry for the owner on the live register",
         "chain intact today = every hop matches and every listed party at the top of a chain is still on the current OFAC SDN list",
+        f"receipts: {receipt['path'].relative_to(ROOT)}, sha256 {receipt['sha256']}; {receipt['files']} files, {receipt['bytes'] / 1024:.0f} KB: "
+        f"every Companies House page compared, saved whole, plus the OFAC SDN rows ({receipt['sdn'][0]} of {receipt['sdn'][1]} found) and UK designations "
+        f"({receipt['uk'][0]} of {receipt['uk'][1]} found) used, cut byte for byte from responses whose full SHA-256 the manifest records",
         "",
     ]
     totals = [

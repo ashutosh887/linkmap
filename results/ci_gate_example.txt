@@ -1,0 +1,28 @@
+LinkMap CI gate example: scripts/ci_gate.py on two committed CSVs against linkmap.rl, read-only
+command: bash scripts/ci_gate_example.sh
+exit codes: 0 clear (or not blocked, INCOMPLETE); 3 at least one blocked or listed (OFAC, UK or EU); 4 none blocked, at least one to review or not in the store; 2 usage; 1 store or relate failure
+verdicts: queries/ofac_50.cypher, uk_owned_or_controlled.cypher, eu_owned_or_controlled.cypher through scripts/sanctions_verdicts.py, the views the memo and the Portfolio page use; result labels as web/src/portfolio/report.ts riskOf
+
+$ python3 scripts/ci_gate.py examples/ci_gate_companies.csv
+LinkMap sanctions gate: 4 companies from examples/ci_gate_companies.csv, store linkmap.rl, read-only
+13287342  BLOCKED OR LISTED  Nord Gold Plc  OFAC: blocked (50.00-75.00%), listed directly; UK: owned or controlled, designated directly; EU: not owned or controlled; through Mrs Marina Aleksandrovna Mordashova
+00519500  not blocked, INCOMPLETE  TESCO STORES LIMITED  OFAC: not blocked; UK: not owned or controlled; EU: not owned or controlled; INCOMPLETE: an ownership chain stops or its owner is unknown
+01003142  not blocked, INCOMPLETE  ROLLS-ROYCE PLC  OFAC: not blocked; UK: not owned or controlled; EU: not owned or controlled; INCOMPLETE: an ownership chain stops or its owner is unknown
+01959090  clear  DYSON TECHNOLOGY LIMITED  OFAC: not blocked; UK: not owned or controlled; EU: not owned or controlled
+summary: blocked or listed 1, to review 0, not blocked INCOMPLETE 2, clear 1, not found 0; exit 3
+$ echo $?
+3
+
+$ python3 scripts/ci_gate.py examples/ci_gate_clean.csv
+LinkMap sanctions gate: 3 companies from examples/ci_gate_clean.csv, store linkmap.rl, read-only
+00519500  not blocked, INCOMPLETE  TESCO STORES LIMITED  OFAC: not blocked; UK: not owned or controlled; EU: not owned or controlled; INCOMPLETE: an ownership chain stops or its owner is unknown
+01003142  not blocked, INCOMPLETE  ROLLS-ROYCE PLC  OFAC: not blocked; UK: not owned or controlled; EU: not owned or controlled; INCOMPLETE: an ownership chain stops or its owner is unknown
+01959090  clear  DYSON TECHNOLOGY LIMITED  OFAC: not blocked; UK: not owned or controlled; EU: not owned or controlled
+summary: blocked or listed 0, to review 0, not blocked INCOMPLETE 2, clear 1, not found 0; exit 0
+$ echo $?
+0
+
+$ python3 scripts/ci_gate.py examples/missing.csv
+usage: cannot read examples/missing.csv: No such file or directory. Example: python3 scripts/ci_gate.py companies.csv
+$ echo $?
+2

@@ -1,0 +1,50 @@
+name: sanctions-gate
+
+on:
+  pull_request:
+    paths:
+      - "counterparties/*.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linkmap-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COUNTERPARTIES: counterparties/companies.csv
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out LinkMap (the store, its Cypher and the gate)
+        uses: actions/checkout@v4
+        with:
+          repository: ashutosh887/linkmap
+          path: linkmap
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Relate with the official script
+        run: |
+          curl -sSfL https://relatedb.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: relate --version
+      - name: Screen every company number; exit 3 blocks the merge
+        run: |
+          set +e
+          python linkmap/scripts/ci_gate.py "$COUNTERPARTIES" --markdown "$GITHUB_STEP_SUMMARY" --json "$RUNNER_TEMP/linkmap_gate.json"
+          code=$?
+          set -e
+          case "$code" in
+            0) echo "clean" ;;
+            3) echo "::error::a company in $COUNTERPARTIES is blocked or listed (OFAC, UK or EU)"; exit 3 ;;
+            4) echo "::warning::no company blocked, but at least one is to review or not in the store" ;;
+            2) echo "::error::usage: the CSV has no valid company number"; exit 2 ;;
+            *) echo "::error::the store or relate failed (exit $code)"; exit "$code" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linkmap-gate
+          path: ${{ runner.temp }}/linkmap_gate.json

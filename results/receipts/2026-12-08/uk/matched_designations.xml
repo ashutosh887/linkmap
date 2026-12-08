@@ -1,0 +1,514 @@
+<Designation>
+    <LastUpdated>16/10/2025</LastUpdated>
+    <DateDesignated>14/10/2025</DateDesignated>
+    <UniqueID>GHR0167</UniqueID>
+    <OFSIGroupID>17147</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Zhongbiao</Name1>
+        <Name6>Zhu</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name1>Jack</Name1>
+        <Name6>Zhu</Name6>
+        <NameType>Alias</NameType>
+      </Name>
+    </Names>
+    <RegimeName>The Global Human Rights Sanctions Regulations 2020</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <UKStatementofReasons>
+There are reasonable grounds to suspect that ZHU Zhongbiao (“ZHU”) is an involved person within the meaning of the Global Human Rights Sanctions Regulations 2020 on the basis of the following ground: ZHU is or has been responsible for, engaging in, facilitating or providing support for human rights abuses. Specifically, ZHU is or has been involved in the operation of scam centres in Cambodia, including through the Jin Bei group of companies. The treatment of individuals in these scam centres amounts to a serious abuse of the right not to be subjected to cruel, inhumane or degrading treatment or punishment, and of the right to be free from slavery, not to be held in servitude or required to perform forced or compulsory labour.
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Village 4</AddressLine1>
+        <AddressLine2>Sangkat 4</AddressLine2>
+        <AddressLine6>Preah Sihanouk City</AddressLine6>
+        <AddressCountry>Cambodia</AddressCountry>
+      </Address>
+    </Addresses>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>23/12/1981</DOB>
+        </DOBs>
+        <Nationalities>
+          <Nationality>Cambodia</Nationality>
+        </Nationalities>
+        <NationalIdentifierDetails>
+          <NationalIdentifier>
+            <NationalIdentifierNumber>130216182</NationalIdentifierNumber>
+            <NationalIdentifierAdditionalInformation>Cambodia</NationalIdentifierAdditionalInformation>
+          </NationalIdentifier>
+        </NationalIdentifierDetails>
+        <Positions>
+          <Position>Director of Jin Bei Group Company Limited</Position>
+          <Position>Director of Cambodian Heng Xin Real Estate Company Limited</Position>
+        </Positions>
+        <Genders>
+          <Gender>Male</Gender>
+        </Genders>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>29/09/2025</LastUpdated>
+    <DateDesignated>29/09/2025</DateDesignated>
+    <UniqueID>INU0302</UniqueID>
+    <OFSIGroupID>11185</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name6>BANK SADERAT IRAN  </Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name6>IRAN EXPORT BANK </Name6>
+        <NameType>Alias</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>نک صادرات ایران, </NameNonLatinScript>
+        <NonLatinScriptLanguage>Persian</NonLatinScriptLanguage>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Entity</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>false</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <UKStatementofReasons>
+Bank Saderat Iran is an involved person under the Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019 on the basis of the following ground: 1) Bank Saderat Iran is or has been providing financial services, or making available funds or 
+economic resources, that could contribute to a relevant nuclear activity, namely the proliferation or development of nuclear weapons in, or for use in, Iran or an activity that could lead to the development of nuclear weapons in, or for use in, Iran, or the development of a nuclear weapon delivery system in, or for use in, Iran. 
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Bank Saderat Tower</AddressLine1>
+        <AddressLine2>P.O. Box 15745-631</AddressLine2>
+        <AddressLine3>Somayeh Street</AddressLine3>
+        <AddressLine6>Tehran</AddressLine6>
+        <AddressCountry>Iran</AddressCountry>
+      </Address>
+    </Addresses>
+    <PhoneNumbers>
+      <PhoneNumber>009821 - 8829469</PhoneNumber>
+    </PhoneNumbers>
+    <Websites>
+      <Website>www.saderbank.com</Website>
+    </Websites>
+    <EmailAddresses>
+      <EmailAddress>info@saderbank.ir </EmailAddress>
+    </EmailAddresses>
+    <EntityDetails>
+      <Entity>
+        <BusinessRegistrationNumbers>
+          <BusinessRegistrationNumber>632036752</BusinessRegistrationNumber>
+          <BusinessRegistrationNumber>V4Z5EVUNEX55 </BusinessRegistrationNumber>
+        </BusinessRegistrationNumbers>
+      </Entity>
+    </EntityDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>29/09/2025</LastUpdated>
+    <DateDesignated>29/09/2025</DateDesignated>
+    <UniqueID>INU0318</UniqueID>
+    <OFSIGroupID>12741</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name6>NATIONAL IRANIAN OIL COMPANY</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name6>National Iranian Oil Co </Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>NIOC</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>شرکت ملّی نفت ایران </NameNonLatinScript>
+        <NonLatinScriptLanguage>Persian</NonLatinScriptLanguage>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Entity</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>false</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <UKStatementofReasons>
+National Iranian Oil Company is an involved person under the Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019 on the basis of the following grounds: (1) National Iranian Oil Company has been, and is providing financial services, or making available funds or economic resources, that could contribute to a relevant nuclear activity, namely the proliferation or development of nuclear weapons in, or for use in, Iran; an activity that could lead to the development of nuclear weapons in, or for use in, Iran; or the development of a nuclear weapon delivery system in, or for use in, Iran.
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Hafez Crossing</AddressLine1>
+        <AddressLine2>Taleghani Avenue</AddressLine2>
+        <AddressLine6>Tehran</AddressLine6>
+        <AddressPostalCode>P.O. Box 1863 and 2501</AddressPostalCode>
+        <AddressCountry>Iran</AddressCountry>
+      </Address>
+      <Address>
+        <AddressLine1>National Iranian Oil Company Building 214</AddressLine1>
+        <AddressLine2>Khorramshahr Avenue</AddressLine2>
+        <AddressLine6>Tehran</AddressLine6>
+        <AddressPostalCode>1533743911</AddressPostalCode>
+        <AddressCountry>Iran</AddressCountry>
+      </Address>
+      <Address>
+        <AddressLine1>NIOC Central Building</AddressLine1>
+        <AddressLine2>Junction Of Taleghani Avenue And Hafez Avenue</AddressLine2>
+        <AddressLine6>Tehran</AddressLine6>
+        <AddressPostalCode>15875-1863</AddressPostalCode>
+        <AddressCountry>Iran</AddressCountry>
+      </Address>
+    </Addresses>
+    <Websites>
+      <Website>www.nioc.ir  </Website>
+    </Websites>
+    <EmailAddresses>
+      <EmailAddress>managing.director@nioc.com </EmailAddress>
+    </EmailAddresses>
+    <EntityDetails>
+      <Entity>
+        <BusinessRegistrationNumbers>
+          <BusinessRegistrationNumber>1863 
+4976 
+EPTDKB2J3TX1 </BusinessRegistrationNumber>
+        </BusinessRegistrationNumbers>
+      </Entity>
+    </EntityDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>29/09/2025</LastUpdated>
+    <DateDesignated>29/09/2025</DateDesignated>
+    <UniqueID>INU0332</UniqueID>
+    <OFSIGroupID>11210</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name6>Kala Naft</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Limited</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft Canada</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft Co. SSK</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft Company</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft Company Ltd.</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft London Ltd</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft Tehran</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Kala Naft Tehran Company</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Manufacturing, Support and Procurement Kala Naft Company</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>MSP Kala Naft Co. Tehran</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>MSP-KalaNaft Company</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <RegimeName>The Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Entity</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>false</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <UKStatementofReasons>
+Kala Naft is an involved person under the Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019 on the basis of the following ground: Kala Naft is associated with the National Iranian Oil Company (NIOC), who makes available funds or economic resources that could contribute to a relevant nuclear activity, namely the proliferation or development of nuclear weapons in, or for use in, Iran, or an activity that could lead to the development of nuclear weapons in, or for use in, Iran, or the development of a nuclear weapon delivery system in, or for use in, Iran. 
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>KALA NAFT TEHRAN TRADING BUILDING</AddressLine1>
+        <AddressLine2>SEPAHBOD GHARANI STREET</AddressLine2>
+        <AddressLine3>KARIM KHAN ZAND AVENUE</AddressLine3>
+        <AddressLine6>TEHRAN</AddressLine6>
+        <AddressPostalCode>15988</AddressPostalCode>
+      </Address>
+    </Addresses>
+    <PhoneNumbers>
+      <PhoneNumber>+98 2188802662</PhoneNumber>
+    </PhoneNumbers>
+    <Websites>
+      <Website>www.kalanaft-tehran.com</Website>
+    </Websites>
+    <EntityDetails>
+      <Entity>
+        <Subsidiaries>
+          <Subsidiary>Kala Limited</Subsidiary>
+        </Subsidiaries>
+      </Entity>
+    </EntityDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>29/09/2025</LastUpdated>
+    <DateDesignated>29/09/2025</DateDesignated>
+    <UniqueID>INU0364</UniqueID>
+    <OFSIGroupID>12807</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name6>NATIONAL IRANIAN OIL COMPANY NEDERLAND </Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name6>National Iranian Oil Company </Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+      <Name>
+        <Name6>NIOC Netherlands Representation Office </Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <RegimeName>The Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Entity</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>false</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <UKStatementofReasons>
+National Iranian Oil Company Nederland is an involved person under the Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019 on the basis of the following ground: National Iranian Oil Company Nederland is or has been  making available funds or economic resources that could contribute to a relevant nuclear activity, namely the proliferation or development of nuclear weapons in, or for use in, Iran; an activity that could lead to the development of nuclear weapons in, or for use in, Iran; and the development of a nuclear weapon delivery system in, or for use in, Iran. 
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>512 Blaak</AddressLine1>
+        <AddressLine6>ROTTERDAM</AddressLine6>
+        <AddressPostalCode>3011TA</AddressPostalCode>
+        <AddressCountry>Netherlands</AddressCountry>
+      </Address>
+    </Addresses>
+    <PhoneNumbers>
+      <PhoneNumber>+31(10)2250177</PhoneNumber>
+      <PhoneNumber>+31(10)2250308</PhoneNumber>
+    </PhoneNumbers>
+    <EmailAddresses>
+      <EmailAddress>niocr@planet.nl </EmailAddress>
+    </EmailAddresses>
+  </Designation>
+<Designation>
+    <LastUpdated>09/04/2025</LastUpdated>
+    <DateDesignated>08/11/2023</DateDesignated>
+    <UniqueID>RUS2001</UniqueID>
+    <OFSIGroupID>16217</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Marina</Name1>
+        <Name2>Aleksandrovna</Name2>
+        <Name6>Mordashova</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>Марина Александровна Мордашова</NameNonLatinScript>
+        <NonLatinScriptType>Cyrillic</NonLatinScriptType>
+        <NonLatinScriptLanguage>Russian</NonLatinScriptLanguage>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Russia (Sanctions) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Trust Services Sanctions|Director Disqualification Sanction|Transport sanctions: see "Other information"</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>true</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>Transport sanctions: where transport sanctions apply, a ship owned, controlled, chartered or operated by a designated person is prohibited from entering a port in the UK, may be given a movement or a port entry direction, can be detained, and will be refused permission to register on the UK Ship Register or have its existing registration terminated. Similarly, an aircraft owned, chartered or operated by a designated person is prohibited from overflying or landing in the UK, may be given a movement direction, can be detained or moved to a specified airport, and will be refused permission to register on the CAA Aircraft Register or have its existing registration terminated. This also includes a prohibition of technical assistance relating to aircraft and ships: a prohibition on the provision of technical assistance relating to aircraft or ships will prevent a person from directly or indirectly providing technical assistance to, or for the benefit of, the designated person, where that technical assistance relates to an aircraft or ship. The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+Marina Aleksandrovna Mordashova is an involved person under the Russia (Sanctions) (EU Exit) Regulations 2019 on the following ground: Marina Mordashova is associated with a person who is or has been involved in obtaining a benefit from the Government of Russia, namely Alexey Alexandrovich MORDASHOV.
+</UKStatementofReasons>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>17/05/1979</DOB>
+        </DOBs>
+        <Genders>
+          <Gender>Female</Gender>
+        </Genders>
+        <BirthDetails>
+          <Location>
+            <CountryOfBirth>Russia</CountryOfBirth>
+          </Location>
+        </BirthDetails>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>09/04/2025</LastUpdated>
+    <DateDesignated>08/11/2023</DateDesignated>
+    <UniqueID>RUS2002</UniqueID>
+    <OFSIGroupID>16219</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name6>Nord Gold PLC</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>нордголд</NameNonLatinScript>
+        <NonLatinScriptType>Cyrillic</NonLatinScriptType>
+        <NonLatinScriptLanguage>Russian</NonLatinScriptLanguage>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Russia (Sanctions) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Entity</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Trust Services Sanctions|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>false</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>true</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+Nord Gold PLC is an involved person under the Russia (Sanctions) (EU Exit) Regulations 2019 because it is involved in obtaining a benefit from or supporting the Government of Russia through carrying on business in a sector of strategic significance to the Government of Russia, namely the Russian extractives sector. 
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Apartment 56, Barringer Square</AddressLine1>
+        <AddressLine6>London</AddressLine6>
+        <AddressPostalCode>SW17 8EE</AddressPostalCode>
+        <AddressCountry>United Kingdom</AddressCountry>
+      </Address>
+    </Addresses>
+    <PhoneNumbers>
+      <PhoneNumber>+44 20 7832 8914</PhoneNumber>
+    </PhoneNumbers>
+    <Websites>
+      <Website>www.nordgold.com</Website>
+    </Websites>
+  </Designation>

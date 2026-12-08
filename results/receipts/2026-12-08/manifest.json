@@ -1,0 +1,540 @@
+{
+  "made_by": "scripts/live_source_check.py",
+  "folder": "results/receipts/2026-12-08",
+  "note": "each file's sha256 is of the file as saved; each response's response_sha256 is of the whole body the source returned. Companies House pages are saved whole; the OFAC SDN and UK lists are too large to commit, so only the records used are saved, and the full response is identified by its URL, fetch time and SHA-256",
+  "sdn_rows_found": 11,
+  "sdn_rows_wanted": 11,
+  "uk_designations_found": 7,
+  "uk_designations_wanted": 7,
+  "files": [
+    {
+      "path": "companies_house/01126618.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "bb2d9465babc49c52db9936181a49f1552db077d27f04d46479ef1be27476521",
+      "bytes": 46690,
+      "records": [
+        "01126618"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/01126618/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:27:34 UTC",
+          "last_modified": "",
+          "response_sha256": "bb2d9465babc49c52db9936181a49f1552db077d27f04d46479ef1be27476521",
+          "response_bytes": 46690
+        }
+      ]
+    },
+    {
+      "path": "companies_house/01517853.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "10c1635d5b1972ddb3dd2da49742c03ab8f5a4fd92fba1aa8afc21827521ba7c",
+      "bytes": 37959,
+      "records": [
+        "01517853"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/01517853/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:28:05 UTC",
+          "last_modified": "",
+          "response_sha256": "10c1635d5b1972ddb3dd2da49742c03ab8f5a4fd92fba1aa8afc21827521ba7c",
+          "response_bytes": 37959
+        }
+      ]
+    },
+    {
+      "path": "companies_house/01573317.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "3956415517ea664b03817b5b6d743b6a38e22347c620224b037b72ef9b6645dd",
+      "bytes": 37762,
+      "records": [
+        "01573317"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/01573317/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:28:22 UTC",
+          "last_modified": "",
+          "response_sha256": "3956415517ea664b03817b5b6d743b6a38e22347c620224b037b72ef9b6645dd",
+          "response_bytes": 37762
+        }
+      ]
+    },
+    {
+      "path": "companies_house/02772297.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "97c5c06cefc6598be2a882a6d29620e8e503d59d6b2dc57d32a52a3682e0ea31",
+      "bytes": 37927,
+      "records": [
+        "02772297"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/02772297/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:28:44 UTC",
+          "last_modified": "",
+          "response_sha256": "97c5c06cefc6598be2a882a6d29620e8e503d59d6b2dc57d32a52a3682e0ea31",
+          "response_bytes": 37927
+        }
+      ]
+    },
+    {
+      "path": "companies_house/02824078.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "bf4516419475424855b8f3d37ac3e5b7846f230bd78f34454cf21618cb114181",
+      "bytes": 41390,
+      "records": [
+        "02824078"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/02824078/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:29:01 UTC",
+          "last_modified": "",
+          "response_sha256": "bf4516419475424855b8f3d37ac3e5b7846f230bd78f34454cf21618cb114181",
+          "response_bytes": 41390
+        }
+      ]
+    },
+    {
+      "path": "companies_house/02873779.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "1d59c72816240dfeae0d6ead69006bf347d42388ada2188a78d7cb37d2c5b5bc",
+      "bytes": 38325,
+      "records": [
+        "02873779"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/02873779/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:29:24 UTC",
+          "last_modified": "",
+          "response_sha256": "1d59c72816240dfeae0d6ead69006bf347d42388ada2188a78d7cb37d2c5b5bc",
+          "response_bytes": 38325
+        }
+      ]
+    },
+    {
+      "path": "companies_house/03356589.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "b9400e8901b9a352a98fb9148ad19a4317f26aca3e00d33bf412d5f85008c24f",
+      "bytes": 37731,
+      "records": [
+        "03356589"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/03356589/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:29:47 UTC",
+          "last_modified": "",
+          "response_sha256": "b9400e8901b9a352a98fb9148ad19a4317f26aca3e00d33bf412d5f85008c24f",
+          "response_bytes": 37731
+        }
+      ]
+    },
+    {
+      "path": "companies_house/03818292.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "b234fbf476293875ece6b2fa081de381461a8f078b953cac554c7338b794a70a",
+      "bytes": 37742,
+      "records": [
+        "03818292"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/03818292/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:30:12 UTC",
+          "last_modified": "",
+          "response_sha256": "b234fbf476293875ece6b2fa081de381461a8f078b953cac554c7338b794a70a",
+          "response_bytes": 37742
+        }
+      ]
+    },
+    {
+      "path": "companies_house/05716547.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "51271ced269a65a97fa29d9486442a837544f9e1b15f1ab913ba75fdf523225d",
+      "bytes": 41160,
+      "records": [
+        "05716547"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05716547/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:30:32 UTC",
+          "last_modified": "",
+          "response_sha256": "51271ced269a65a97fa29d9486442a837544f9e1b15f1ab913ba75fdf523225d",
+          "response_bytes": 41160
+        }
+      ]
+    },
+    {
+      "path": "companies_house/10430636.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "467e2a464d3fff5ea55cbc11ab93888f59dd379c17a4c844dd4e0394d8b6e37e",
+      "bytes": 37635,
+      "records": [
+        "10430636"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/10430636/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:30:49 UTC",
+          "last_modified": "",
+          "response_sha256": "467e2a464d3fff5ea55cbc11ab93888f59dd379c17a4c844dd4e0394d8b6e37e",
+          "response_bytes": 37635
+        }
+      ]
+    },
+    {
+      "path": "companies_house/11648866.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "fd08bc25a8a381bc1460e9438494f0aca44333a2723ac1f71b6a1d34fc70d212",
+      "bytes": 44373,
+      "records": [
+        "11648866"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/11648866/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:31:05 UTC",
+          "last_modified": "",
+          "response_sha256": "fd08bc25a8a381bc1460e9438494f0aca44333a2723ac1f71b6a1d34fc70d212",
+          "response_bytes": 44373
+        }
+      ]
+    },
+    {
+      "path": "companies_house/12122640.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "78c18df919469d6d289027f7499bc860c4dfb06f3d6d1412463f2dcaa64434cd",
+      "bytes": 41759,
+      "records": [
+        "12122640"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/12122640/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:31:27 UTC",
+          "last_modified": "",
+          "response_sha256": "78c18df919469d6d289027f7499bc860c4dfb06f3d6d1412463f2dcaa64434cd",
+          "response_bytes": 41759
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13114202.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "10284b3c46665aae25a8614aacd29dd33455c09f5fefc2121df1fc085e50139c",
+      "bytes": 44942,
+      "records": [
+        "13114202"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13114202/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:31:53 UTC",
+          "last_modified": "",
+          "response_sha256": "10284b3c46665aae25a8614aacd29dd33455c09f5fefc2121df1fc085e50139c",
+          "response_bytes": 44942
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13287342.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "f90c51294b5135be2df3251bd57de6d460a5ac026ea6d667ac4d3ba62ce8c8f6",
+      "bytes": 45638,
+      "records": [
+        "13287342"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13287342/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:36:24 UTC",
+          "last_modified": "",
+          "response_sha256": "f90c51294b5135be2df3251bd57de6d460a5ac026ea6d667ac4d3ba62ce8c8f6",
+          "response_bytes": 45638
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13337949.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "b4e6f596d9a056a40813df6c8b9e852fd1620ded61640a530e25586f535779ec",
+      "bytes": 38718,
+      "records": [
+        "13337949"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13337949/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:32:19 UTC",
+          "last_modified": "",
+          "response_sha256": "b4e6f596d9a056a40813df6c8b9e852fd1620ded61640a530e25586f535779ec",
+          "response_bytes": 38718
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13636430.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "53934d893fcf877adbf9664f9da8ae211ab6f0e7096309011cc3a3bb463a19b3",
+      "bytes": 37588,
+      "records": [
+        "13636430"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13636430/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:32:37 UTC",
+          "last_modified": "",
+          "response_sha256": "53934d893fcf877adbf9664f9da8ae211ab6f0e7096309011cc3a3bb463a19b3",
+          "response_bytes": 37588
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13645992.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "9beed84eec682c97834b62ff31b6c76a9658d26a317d8cd2ba45f61cc4de99db",
+      "bytes": 38753,
+      "records": [
+        "13645992"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13645992/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:33:02 UTC",
+          "last_modified": "",
+          "response_sha256": "9beed84eec682c97834b62ff31b6c76a9658d26a317d8cd2ba45f61cc4de99db",
+          "response_bytes": 38753
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13648003.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "21104a9708196012ded139e9e896101b3cd220b5e44d5c3dc01333bc1919acce",
+      "bytes": 37633,
+      "records": [
+        "13648003"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13648003/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:33:30 UTC",
+          "last_modified": "",
+          "response_sha256": "21104a9708196012ded139e9e896101b3cd220b5e44d5c3dc01333bc1919acce",
+          "response_bytes": 37633
+        }
+      ]
+    },
+    {
+      "path": "companies_house/13788264.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "1333a289e553d5dd0b1b10d70382a96758ddea3f42c3bbf790df576a3aff1b5a",
+      "bytes": 37680,
+      "records": [
+        "13788264"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13788264/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:33:54 UTC",
+          "last_modified": "",
+          "response_sha256": "1333a289e553d5dd0b1b10d70382a96758ddea3f42c3bbf790df576a3aff1b5a",
+          "response_bytes": 37680
+        }
+      ]
+    },
+    {
+      "path": "companies_house/14278434.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "739467742e78081bd954beaec4550149eb78485a47181b0f1cd748779b3d6be1",
+      "bytes": 38229,
+      "records": [
+        "14278434"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/14278434/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:34:14 UTC",
+          "last_modified": "",
+          "response_sha256": "739467742e78081bd954beaec4550149eb78485a47181b0f1cd748779b3d6be1",
+          "response_bytes": 38229
+        }
+      ]
+    },
+    {
+      "path": "companies_house/14575184.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "d95f313c8906f66933dbfe3ba0957b40fb41e33d2d0461df616407b5186e6928",
+      "bytes": 44143,
+      "records": [
+        "14575184"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/14575184/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:34:31 UTC",
+          "last_modified": "",
+          "response_sha256": "d95f313c8906f66933dbfe3ba0957b40fb41e33d2d0461df616407b5186e6928",
+          "response_bytes": 44143
+        }
+      ]
+    },
+    {
+      "path": "companies_house/14752579.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "df1a985354bef19fced5a633c821f5aebd0c6535e732db80018ba53cbd1a5b6f",
+      "bytes": 38247,
+      "records": [
+        "14752579"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/14752579/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:34:53 UTC",
+          "last_modified": "",
+          "response_sha256": "df1a985354bef19fced5a633c821f5aebd0c6535e732db80018ba53cbd1a5b6f",
+          "response_bytes": 38247
+        }
+      ]
+    },
+    {
+      "path": "companies_house/15217074.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "dff1d52122705bf6333eda0b980226f5eea42547699e3e64bd1f220a44c08296",
+      "bytes": 38383,
+      "records": [
+        "15217074"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/15217074/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:35:21 UTC",
+          "last_modified": "",
+          "response_sha256": "dff1d52122705bf6333eda0b980226f5eea42547699e3e64bd1f220a44c08296",
+          "response_bytes": 38383
+        }
+      ]
+    },
+    {
+      "path": "companies_house/15817972.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "a684d7f3a695504411dbd6a8d798418487e96d7ef6711eaa1de230215085e28b",
+      "bytes": 38297,
+      "records": [
+        "15817972"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/15817972/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:35:45 UTC",
+          "last_modified": "",
+          "response_sha256": "a684d7f3a695504411dbd6a8d798418487e96d7ef6711eaa1de230215085e28b",
+          "response_bytes": 38297
+        }
+      ]
+    },
+    {
+      "path": "companies_house/15928462.html",
+      "kind": "Companies House PSC page, the whole response body",
+      "sha256": "7df4191e8b7f74d66c86b946e6c4aeaab774e6bb7b3248f89f5a71c5945e8fe9",
+      "bytes": 43269,
+      "records": [
+        "15928462"
+      ],
+      "responses": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/15928462/persons-with-significant-control",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:36:06 UTC",
+          "last_modified": "",
+          "response_sha256": "7df4191e8b7f74d66c86b946e6c4aeaab774e6bb7b3248f89f5a71c5945e8fe9",
+          "response_bytes": 43269
+        }
+      ]
+    },
+    {
+      "path": "ofac/sdn_matched_rows.csv",
+      "kind": "OFAC SDN rows used, cut byte for byte from the full sdn.csv response",
+      "sha256": "5c4cdd01ee3fc6333d9b3d3ad3b99de59c23ec1e7cf2801e52f558cfa253c818",
+      "bytes": 3411,
+      "records": [
+        "10368",
+        "11317",
+        "11636",
+        "37500",
+        "37505",
+        "53942",
+        "54401",
+        "54414",
+        "55956",
+        "57175",
+        "57850"
+      ],
+      "responses": [
+        {
+          "url": "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.csv",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:25:11 UTC",
+          "last_modified": "Mon, 07 Dec 2026 15:02:08 GMT",
+          "response_sha256": "af7b4957396562f575d5ad657b6260cc8bae13e1723a0239e93ccd020534f2b6",
+          "response_bytes": 5844798
+        }
+      ]
+    },
+    {
+      "path": "uk/matched_designations.xml",
+      "kind": "UK Sanctions List Designation elements used, cut byte for byte from the full XML response",
+      "sha256": "5669177a32ded914dbfa7619c5e9fa08a894858c8bb271be1390b59c5b92b403",
+      "bytes": 25347,
+      "records": [
+        "GHR0167",
+        "INU0302",
+        "INU0318",
+        "INU0332",
+        "INU0364",
+        "RUS2001",
+        "RUS2002"
+      ],
+      "responses": [
+        {
+          "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+          "status": 200,
+          "fetched_at": "2026-12-08 09:27:06 UTC",
+          "last_modified": "Mon, 07 Dec 2026 10:00:08 GMT",
+          "response_sha256": "0c3100f3cba8b86f56d87217a606606681b1b2ae78f2260d8d9e0bfa357f71ab",
+          "response_bytes": 22294411
+        }
+      ]
+    }
+  ]
+}
