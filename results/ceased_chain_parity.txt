@@ -1,0 +1,5 @@
+Relate by Neo4j Hackathon: LinkMap. Owners on the designation date, browser engine against the CLI, for every company whose chain crosses a ceased stake
+population: companies within 6 hops below the target of an OWNED edge (569)
+statement: queries/owners_on_designation_date.cypher; CLI on linkmap.rl, browser engine.worker.js on web/public/shards in Node
+companies with at least one designated party on the CLI: 127
+agreeing: 569 of 569
