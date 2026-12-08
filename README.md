@@ -400,7 +400,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 | Cold load to first memo on the live site, headless Chromium | 1,582 ms (engine load 258 ms) | `results/web_api_timing.txt` |
 | Memo statements in the browser's WASM engine, median | 12.9 ms | `results/web_api_timing.txt` |
 | Console checks | every check passes, 0 failed | `results/console_check.txt` |
-| Linked repo paths and routes that exist | 73 of 73 | `results/web_link_check.txt` |
+| Linked repo paths and routes that exist | 77 of 77 | `results/web_link_check.txt` |
 | Extension store against the reference build | verdict MATCH | `results/extension_counts.txt` |
 | Browser interaction check on the live site, at 390 and 1280 px | 749 of 749 passed | `results/web_interaction_check_live.txt` |
 | Lighthouse on `/` (performance, accessibility, best practices, SEO) | 100, 100, 100, 100 | `results/lighthouse.txt` |

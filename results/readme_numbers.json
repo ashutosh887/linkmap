@@ -723,12 +723,12 @@
         "results/web_link_check.txt"
       ],
       "values": {
-        "links": "73",
-        "links_2": "73"
+        "links": "77",
+        "links_2": "77"
       },
       "claims": [
         {
-          "readme_text": "| Linked repo paths and routes that exist | 73 of 73 |",
+          "readme_text": "| Linked repo paths and routes that exist | 77 of 77 |",
           "in_readme": true
         }
       ]
