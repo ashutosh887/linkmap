@@ -9,7 +9,7 @@ import os
 os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from search import ROOT, hybrid_search, search
+from search import RELATE, ROOT, hybrid_search, search
 
 TERMS = ["kentstone properties", "selvic shipping", "Müller cafe", "kala limited", "zzqxv unmatched"]
 TYPO_TERMS = ["shipping selvic", "kentston properties", "selvic shiping"]
@@ -21,7 +21,9 @@ def main():
     parser.add_argument("--database", default=str(ROOT / "linkmap.rl"))
     parser.add_argument("--output", default=str(ROOT / "results" / "search_timing.txt"))
     args = parser.parse_args()
+    version = subprocess.run([str(RELATE), "--version"], capture_output=True, text=True).stdout.splitlines()[0]
     lines = [
+        f"binary: {RELATE}, {version}",
         f"database: {Path(args.database).name}, read-only, index company_name FULLTEXT on Company.name (standard-folding)",
         f"search: scripts/search.py logic, queries/search_company.cypher, AND query then OR fallback, {RUNS} process runs per term",
         "search_ms is the sum of relate execute timings for the statements run; wall_ms includes process start and store open",

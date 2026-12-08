@@ -10,7 +10,7 @@ import os
 os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 ROOT = Path(__file__).resolve().parent.parent
-RELATE = Path.home() / ".local" / "bin" / "relate"
+RELATE = Path(os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate")))
 SEARCH_STATEMENT = (ROOT / "queries" / "search_company.cypher").read_text().strip()
 HYBRID_STATEMENT = (ROOT / "queries" / "search_company_hybrid.cypher").read_text().strip()
 SUFFIX_WORDS = {"LIMITED", "LTD", "LLP", "PLC"}

@@ -1,9 +1,9 @@
-Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-05 18:09 UTC
+Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-08 04:23 UTC
 status: filed, fix posted by us (our diff in the issue, the route CONTRIBUTING.md names), fix open (a pull request names the issue), fix merged, co-authored fix merged (a merged commit credits the author), closed
 
 relatedb/relate#1271 [A] Full-text SEARCH takes time proportional to the index size, even for a term no node holds
   status: fix merged
-  filed by ashutosh887 on 2026-12-04, state open, 1 comment(s)
+  filed by ashutosh887 on 2026-12-04, state open, 2 comment(s)
   our test report on the fix, by ashutosh887 on 2026-12-04: https://github.com/relatedb/relate/pull/1286#issuecomment-7410686654
   fix relatedb/relate#1286 by oskarhane: merged: perf(executor): inverted fulltext corpus, posting-list scans (REL8-2851, ADR-0778)
 
@@ -19,8 +19,9 @@ relatedb/relate#1276 [C] LOAD CSV: the 8 MiB per-file cap can be raised in the R
   fix relatedb/relate#1288 by oskarhane: merged: feat(cli): expose the LOAD CSV per-file byte cap and name it in the refusal (ADR-0081, REL8-2870)
 
 relatedb/relate#1289 [D] Opening a folder that is not a store reports "ambiguous legacy storage role … explicit offline migration required"
-  status: fix posted by us
-  filed by ashutosh887 on 2026-12-04, state open, 0 comment(s)
+  status: fix merged
+  filed by ashutosh887 on 2026-12-04, state closed, 1 comment(s)
   our fix posted as a diff in the issue body
+  fix relatedb/relate#1426 by jexp: merged: fix(storage): name a non-store directory instead of a migration on open (#1289)
 
-issues filed: 4; fix merged 2, fix posted by us 2
+issues filed: 4; fix merged 3, fix posted by us 1

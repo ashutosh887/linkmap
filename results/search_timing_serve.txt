@@ -1,0 +1,25 @@
+database: linkmap.rl, opened once by relate serve --read-only, index company_name FULLTEXT on Company.name (standard-folding)
+search: scripts/search.py full-text logic over HTTP (queries/search_company.cypher, AND query then OR fallback), 5 terms x 3 rounds in one process
+ms is client wall time per search, including HTTP; the server is started fresh for each binary
+v1.5.0: the released binary from relatedb.ai/install.sh
+main-9edece2e: relatedb/relate main at 9edece2e (8 Dec), which includes #1286 and #1304, built with cargo build --release -p relate-cli --bin relate
+machine: macOS 26.6.2, Apple M5, measured 08 Dec 2026 10:01 IST
+v1.5.0: relate, Relate v1.5.0; serve ready in 10194 ms
+  summary: 1,013,613 companies; first search 2,699 ms; later searches median 1,902.1 ms
+  first search in the process ('kentstone properties'): 2699.0 ms
+  every later search, 14 of them: median 1902.1 ms (min 1528.8, max 3880.3)
+  'kentstone properties': rows 1, matched query 'kentstone AND properties', ms per round 2699.0, 1528.8, 1669.1
+  'selvic shipping': rows 1, matched query 'selvic AND shipping', ms per round 2135.2, 1531.8, 1548.9
+  'Müller cafe': rows 10, matched query 'Müller OR cafe', ms per round 3173.0, 3104.5, 3338.5
+  'kala limited': rows 7, matched query 'kala AND limited', ms per round 1567.7, 1555.6, 1613.9
+  'zzqxv unmatched': rows 0, matched query None, ms per round 2938.8, 3123.4, 3880.3
+main-9edece2e: relate-main-9edece2e, Relate v1.6.0; serve ready in 11203 ms
+  summary: 1,013,613 companies; first search 1,226 ms; later searches median 1.2 ms
+  first search in the process ('kentstone properties'): 1225.9 ms
+  every later search, 14 of them: median 1.2 ms (min 0.4, max 10.6)
+  'kentstone properties': rows 1, matched query 'kentstone AND properties', ms per round 1225.9, 0.7, 0.5
+  'selvic shipping': rows 1, matched query 'selvic AND shipping', ms per round 4.6, 0.4, 0.6
+  'Müller cafe': rows 10, matched query 'Müller OR cafe', ms per round 1.9, 1.0, 1.2
+  'kala limited': rows 7, matched query 'kala AND limited', ms per round 10.6, 5.8, 5.8
+  'zzqxv unmatched': rows 0, matched query None, ms per round 1.2, 1.1, 2.0
+answers compared across binaries: 5 of 5 terms return the same companies in the same order
