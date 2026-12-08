@@ -1108,7 +1108,7 @@ Contains public sector information licensed under the Open Government Licence v3
 
 ## AI use
 
-The product has no language model. Every memo line comes from a Cypher statement over the store, and both MCP servers run read-only Cypher only. The A/B calls models on Amazon Bedrock to measure an agent using the store; the server calls none. Two AI coding tools built the code and documentation. Kiro built the project until 3 Dec: the store builders, the Cypher queries, the scripts and the web app. Claude Code took over from 3 Dec: the 4 Dec store rebuild, the reruns of the results files and the edits to this README. The owner reviewed and ran every result, and every number comes from the scripts and files named above.
+The product has no language model. Every memo line comes from a Cypher statement over the store, and both MCP servers run read-only Cypher only. The A/B calls models on Amazon Bedrock to measure an agent using the store; the server calls none. Two AI coding tools built the code and documentation. Kiro built the project until 3 Dec: the store builders, the Cypher queries, the scripts and the web app. Claude Code took over from 3 Dec: the 4 Dec store rebuild, the reruns of the results files, the edits to this README, and from 8 Dec the set-aside, the plan view, the /judges page, the SQL, mutation and citation checks and the CI gate. The owner reviewed and ran every result, and every number comes from the scripts and files named above.
 
 ## Relate telemetry
 
