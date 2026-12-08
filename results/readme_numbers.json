@@ -754,13 +754,13 @@
         "results/web_interaction_check_live.txt"
       ],
       "values": {
-        "passed": "743",
-        "passed_2": "743",
+        "passed": "749",
+        "passed_2": "749",
         "failed": "0"
       },
       "claims": [
         {
-          "readme_text": "at 390 and 1280 px | 743 of 743 passed |",
+          "readme_text": "at 390 and 1280 px | 749 of 749 passed |",
           "in_readme": true
         }
       ]

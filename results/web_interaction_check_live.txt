@@ -17,7 +17,7 @@ PASS 390: / link /llms.txt 200
 PASS 390: / anchor #main has a target
 PASS 390: / external links are https 3 links
 PASS 390: / every link and button has a name 0 unnamed
-PASS 390: / one h1 Check if sanctions block a UK company through its owners.
+PASS 390: / one h1 Check if sanctions block a company through its owners.
 PASS 390: /screen link / 200
 PASS 390: /screen link /screen 200
 PASS 390: /screen link /portfolio 200
@@ -340,18 +340,18 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 6.1 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 6.4 ms. 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 1.3 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.5 ms, showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
-PASS 390: console stops a slow query after 5 s 5.2 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
+PASS 390: console stops a slow query after 5 s 5.4 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
 PASS 390: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 390: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 390: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 390: filing note copied as plain text with verdicts, chain, register pages and statements 40 lines
 PASS 390: print view hides controls and shows the permalink [true,true,true]
-PASS 390: memo prints to PDF 264992 bytes
+PASS 390: memo prints to PDF 265015 bytes
 PASS 390: what-if lists the owners 1
 PASS 390: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 390: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -364,6 +364,9 @@ PASS 390: tour closes on Escape
 PASS 390: tour dismissal remembered
 PASS 390: tour ends on the console Run the Cypher yourself
 PASS 390: tour Done closes
+PASS 390: blocked memo says what the block rests on Rests on 3 records; removing any one unblocks it: the PSC statements on 13337949 and 13645992, and OFAC SDN entry 55956.
+PASS 390: blocked memo says it was checked live Checked live on 8 Dec: both ownership hops match the Companies House register and Mr Zhongbiao Zhu is still on the OFAC SDN list of 7 Dec, so the chain is intact.
+PASS 390: memo outside the 25 shows no proof lines
 PASS 390: /portfolio returns 200 200
 PASS 390: /portfolio renders a heading
 PASS 390: /portfolio has no console errors
@@ -390,7 +393,7 @@ PASS 1280: / link /llms.txt 200
 PASS 1280: / anchor #main has a target
 PASS 1280: / external links are https 3 links
 PASS 1280: / every link and button has a name 0 unnamed
-PASS 1280: / one h1 Check if sanctions block a UK company through its owners.
+PASS 1280: / one h1 Check if sanctions block a company through its owners.
 PASS 1280: /screen link / 200
 PASS 1280: /screen link /screen 200
 PASS 1280: /screen link /portfolio 200
@@ -414,7 +417,7 @@ PASS 1280: /screen/01544410 link /entity?q=01544410 200
 PASS 1280: /screen/01544410 link /llms.txt 200
 PASS 1280: /screen/01544410 anchor #main has a target
 PASS 1280: /screen/01544410 anchor #memo has a target
-PASS 1280: /screen/01544410 external links are https 7 links
+PASS 1280: /screen/01544410 external links are https 3 links
 PASS 1280: /screen/01544410 every link and button has a name 0 unnamed
 PASS 1280: /screen/01544410 one h1 Screen a company
 PASS 1280: /portfolio link / 200
@@ -710,18 +713,18 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 3.0 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 14.5 ms. 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 1.6 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 2.1 ms, showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
-PASS 1280: console stops a slow query after 5 s 5.2 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
+PASS 1280: console stops a slow query after 5 s 5.4 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
 PASS 1280: console copy puts the query on the clipboard MATCH (n) RETURN count(n) AS n
 PASS 1280: memo JSON export parses with store sha and statements 2 owners, 11 statements
 PASS 1280: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 1280: filing note copied as plain text with verdicts, chain, register pages and statements 40 lines
 PASS 1280: print view hides controls and shows the permalink [true,true,true]
-PASS 1280: memo prints to PDF 242368 bytes
+PASS 1280: memo prints to PDF 242390 bytes
 PASS 1280: what-if lists the owners 1
 PASS 1280: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 1280: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -734,6 +737,9 @@ PASS 1280: tour closes on Escape
 PASS 1280: tour dismissal remembered
 PASS 1280: tour ends on the console Run the Cypher yourself
 PASS 1280: tour Done closes
+PASS 1280: blocked memo says what the block rests on Rests on 3 records; removing any one unblocks it: the PSC statements on 13337949 and 13645992, and OFAC SDN entry 55956.
+PASS 1280: blocked memo says it was checked live Checked live on 8 Dec: both ownership hops match the Companies House register and Mr Zhongbiao Zhu is still on the OFAC SDN list of 7 Dec, so the chain is intact.
+PASS 1280: memo outside the 25 shows no proof lines
 PASS 1280: /portfolio returns 200 200
 PASS 1280: /portfolio renders a heading
 PASS 1280: /portfolio has no console errors
@@ -741,5 +747,5 @@ PASS 1280: /what-if returns 200 200
 PASS 1280: /what-if renders a heading
 PASS 1280: /what-if has no console errors
 PASS 1280: no page errors
-743 of 743 passed
+749 of 749 passed
 0 failed
