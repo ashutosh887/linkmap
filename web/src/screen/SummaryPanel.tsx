@@ -1,5 +1,6 @@
 import { DEPTH } from '@/engine/memo';
 import { MemoExport } from './MemoExport';
+import { ProofLines } from './ProofLines';
 import type { Memo } from '@/engine/types';
 import { incompleteCount } from '@/engine/incomplete';
 import { formatCompanyName } from '@/lib/companyName';
@@ -55,6 +56,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
               {rulings.finding.map((line) => <p key={line}>{line}</p>)}
             </Callout>
           ) : null}
+          <ProofLines number={memo.number} />
           {gaps ? (
             <p data-testid="incomplete-summary" className="mt-4 text-sm font-medium text-caution">
               INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling.

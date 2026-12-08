@@ -356,6 +356,23 @@ for (const width of [390, 1280]) {
     await page.close();
   });
 
+  await step(11, async () => {
+    const proof = JSON.parse(readFileSync(join(web, 'src', 'data', 'proof.json'), 'utf8'));
+    const page = await open('/screen/13645992');
+    await ready(page);
+    await page.waitForSelector('[data-testid="proof-support"]');
+    const support = await page.locator('[data-testid="proof-support"]').innerText();
+    const records = proof.companies['13645992'].records;
+    check(`${tag} blocked memo says what the block rests on`, support.startsWith(`Rests on ${records} records;`) && support.includes('13645992'), support);
+    const liveLine = await page.locator('[data-testid="proof-live"]').innerText();
+    check(`${tag} blocked memo says it was checked live`, /^Checked live on \d{1,2} \w{3}: .*chain is intact\.$/.test(liveLine), liveLine);
+    await page.goto(`${base}screen/01544410`);
+    await ready(page);
+    await page.waitForSelector('[data-testid="company-number"]');
+    check(`${tag} memo outside the 25 shows no proof lines`, (await page.locator('[data-testid^="proof-"]').count()) === 0);
+    await page.close();
+  });
+
   for (const route of ['/portfolio', '/what-if']) {
     const page = await context.newPage();
     const consoleErrors = [];

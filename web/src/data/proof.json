@@ -1,0 +1,598 @@
+{
+ "checked": "2026-12-08",
+ "ofacModified": "2026-12-07",
+ "companies": {
+  "10430636": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10430636"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Nord Gold Plc",
+      "still": true
+     }
+    ]
+   }
+  },
+  "11648866": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "11648866"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57175"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Janelyn Eusebio Emperador",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12122640": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12122640"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13114202": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13114202"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57175"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Janelyn Eusebio Emperador",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13287342": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13287342"
+    },
+    {
+     "kind": "ofac",
+     "entry": "37500"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mrs Marina Aleksandrovna Mordashova",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13337949": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13337949"
+    },
+    {
+     "kind": "ofac",
+     "entry": "55956"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Zhongbiao Zhu",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13636430": {
+   "records": 3,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13337949"
+    },
+    {
+     "kind": "psc",
+     "company": "13636430"
+    },
+    {
+     "kind": "ofac",
+     "entry": "55956"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Zhongbiao Zhu",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13645992": {
+   "records": 3,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13337949"
+    },
+    {
+     "kind": "psc",
+     "company": "13645992"
+    },
+    {
+     "kind": "ofac",
+     "entry": "55956"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Zhongbiao Zhu",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13648003": {
+   "records": 3,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13337949"
+    },
+    {
+     "kind": "psc",
+     "company": "13648003"
+    },
+    {
+     "kind": "ofac",
+     "entry": "55956"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Zhongbiao Zhu",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13788264": {
+   "records": 3,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13337949"
+    },
+    {
+     "kind": "psc",
+     "company": "13788264"
+    },
+    {
+     "kind": "ofac",
+     "entry": "55956"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Zhongbiao Zhu",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14278434": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14278434"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14575184": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14575184"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14752579": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14752579"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "15217074": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15217074"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "15817972": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15817972"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "15928462": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15928462"
+    },
+    {
+     "kind": "ofac",
+     "entry": "53942"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Oscar Guillermo Juraidini Silva",
+      "still": true
+     }
+    ]
+   }
+  },
+  "01126618": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "01126618"
+    },
+    {
+     "kind": "ofac",
+     "entry": "10368"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Bank Saderat Iran",
+      "still": true
+     }
+    ]
+   }
+  },
+  "01517853": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "01517853"
+    },
+    {
+     "kind": "ofac",
+     "entry": "11317"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "National Iranian Oil Company",
+      "still": true
+     }
+    ]
+   }
+  },
+  "01573317": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "01573317"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "KALA LIMITED",
+      "still": true
+     }
+    ]
+   }
+  },
+  "02772297": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "02772297"
+    },
+    {
+     "kind": "ofac",
+     "entry": "11317"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "National Iranian Oil Company",
+      "still": true
+     }
+    ]
+   }
+  },
+  "02824078": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "02824078"
+    },
+    {
+     "kind": "ofac",
+     "entry": "54401"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Salim Ahmed Said",
+      "still": true
+     }
+    ]
+   }
+  },
+  "02873779": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "02873779"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "THE WILLETT HOTEL LIMITED",
+      "still": true
+     }
+    ]
+   }
+  },
+  "03356589": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "03356589"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "THE WILLETT HOTEL LIMITED",
+      "still": true
+     }
+    ]
+   }
+  },
+  "03818292": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "03818292"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Nord Gold Plc",
+      "still": true
+     }
+    ]
+   }
+  },
+  "05716547": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "05716547"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Nord Gold Plc",
+      "still": true
+     }
+    ]
+   }
+  }
+ }
+}
