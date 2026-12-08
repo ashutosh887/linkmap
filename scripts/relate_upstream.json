@@ -22,5 +22,11 @@
     "repo": "relatedb/relate",
     "number": 1289,
     "diff_in_issue": true
+  },
+  {
+    "id": "E",
+    "repo": "relatedb/relate",
+    "number": 1453,
+    "diff_in_issue": true
   }
 ]
