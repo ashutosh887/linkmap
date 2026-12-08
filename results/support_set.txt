@@ -1,0 +1,171 @@
+support set: the stored facts each OFAC 50% BLOCKED (confirmed) verdict rests on
+method: scripts/support_set.py reads the store read-only with relate, extracts every strong LISTED_AS match (the weak-match rule of scripts/ofac50.py) and every OWNS edge leaving a node within 6 OWNS hops of a strongly listed party, and re-runs queries/ofac_50_all.cypher in Python: closure of 6 hops, 8 simultaneous rounds, a company blocked at the lower bounds when the share-band lower bounds of its blocked owners sum to 50 or more, confirmed when its aggregate lower bound reaches 50.
+facts used: walking up from the company, each OWNS edge whose owner is blocked at the lower bounds, and, where that owner is a listed party, each of its strong list matches; a listed owner ends the walk. CONTROLS edges carry no stake and do not enter the OFAC test, so none is used.
+critical: a fact (among all extracted facts) whose removal alone, with everything else re-run, leaves the company not confirmed (aggregate lower bound below 50).
+store: linkmap.rl, nodes 1474405, relationships 1393864
+store sha256 before: 7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9
+store sha256 after:  7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9
+store unchanged: True
+extracted: strong list matches 64 on 64 listed parties, OWNS edges 32
+cross-check: recomputed with nothing removed vs queries/ofac_50_all.cypher on the store: 32 companies with hi >= 50 each, 25 confirmed each, mismatches 0
+
+1. BANK SADERAT PLC (01126618): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Bank Saderat Iran (N/A~BANK SADERAT IRAN~IRAN) -> BANK SADERAT PLC (01126618), band 75-100%, source: PSC statement on 01126618 notified 2016-04-06, relationship 5:rl-id:r22483
+   - Bank Saderat Iran (N/A~BANK SADERAT IRAN~IRAN) -> OFAC SDN 10368 BANK SADERAT IRAN [IRAN] [SDGT] [IFSR], list match: exact-normalised-name (name_only), relationship 5:rl-id:r1204195
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+2. KALA LIMITED (01517853): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - National Iranian Oil Company (00001863) -> KALA LIMITED (01517853), band 75-100%, source: PSC statement on 01517853 notified 2016-04-06, relationship 5:rl-id:r31263
+   - National Iranian Oil Company (00001863) -> OFAC SDN 11317 NATIONAL IRANIAN OIL COMPANY [IRAN] [SDGT] [IFSR] [IFCA], list match: exact-normalised-name (name_only), relationship 5:rl-id:r1204094
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+3. KALA PENSION TRUST LIMITED (01573317): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 1
+   - KALA LIMITED (01517853) -> KALA PENSION TRUST LIMITED (01573317), band 75-100%, source: PSC statement on 01573317 notified 2016-04-06, relationship 5:rl-id:r32585
+   This block rests on 2 stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.
+
+4. NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED (02772297): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - National Iranian Oil Company (NOT APPLICABLE~NATIONAL IRANIAN OIL COMPANY~IRAN) -> NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED (02772297), band 75-100%, source: PSC statement on 02772297 notified 2016-04-06, relationship 5:rl-id:r65239
+   - National Iranian Oil Company (NOT APPLICABLE~NATIONAL IRANIAN OIL COMPANY~IRAN) -> OFAC SDN 11317 NATIONAL IRANIAN OIL COMPANY [IRAN] [SDGT] [IFSR] [IFCA], list match: exact-normalised-name (name_only), relationship 5:rl-id:r1204198
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+5. THE WILLETT HOTEL LIMITED (02824078): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Salim Ahmed Said -> THE WILLETT HOTEL LIMITED (02824078), band 75-100%, source: PSC statement on 02824078 notified 2018-09-07, relationship 5:rl-id:r850821
+   - Mr Salim Ahmed Said -> OFAC SDN 54401 SAID, Salim Ahmed [IRAN-EO13902], list match: name-only (dob_match), relationship 5:rl-id:r1204305
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+6. ROBINBEST LIMITED (02873779): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 1
+   - THE WILLETT HOTEL LIMITED (02824078) -> ROBINBEST LIMITED (02873779), band 75-100%, source: PSC statement on 02873779 notified 2016-11-19, relationship 5:rl-id:r68827
+   This block rests on 2 stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.
+
+7. 03356589: aggregate 75.00% to 100.00%
+   facts used: 2; critical: 1
+   - THE WILLETT HOTEL LIMITED (02824078) -> 03356589, band 75-100%, source: PSC statement on 03356589 notified 2017-04-21, relationship 5:rl-id:r85306
+   This block rests on 2 stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.
+
+8. 03818292: aggregate 75.00% to 100.00%
+   facts used: 2; critical: 1
+   - Nord Gold Plc (13287342) -> 03818292, band 75-100%, source: PSC statement on 03818292 notified 2016-04-06, relationship 5:rl-id:r100223
+   This block rests on 2 stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.
+
+9. 05716547: aggregate 75.00% to 100.00%
+   facts used: 2; critical: 1
+   - Nord Gold Plc (13287342) -> 05716547, band 75-100%, source: PSC statement on 05716547 notified 2016-04-06, relationship 5:rl-id:r162570
+   This block rests on 2 stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.
+
+10. 10430636: aggregate 75.00% to 100.00%
+   facts used: 2; critical: 1
+   - Nord Gold Plc (13287342) -> 10430636, band 75-100%, source: PSC statement on 10430636 notified 2016-10-17, relationship 5:rl-id:r327751
+   This block rests on 2 stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.
+
+11. SANOVO LTD (11648866): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Janelyn Eusebio Emperador -> SANOVO LTD (11648866), band 75-100%, source: PSC statement on 11648866 notified 2022-06-14, relationship 5:rl-id:r724934
+   - Janelyn Eusebio Emperador -> OFAC SDN 57175 EMPERADOR, Janelyn Eusebio [IRAN-EO13902], list match: name-only (dob_match), relationship 5:rl-id:r1204240
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+12. TERRA COTTA WARRIORS ISLE OF DOGS LTD (12122640): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Ka On Kong -> TERRA COTTA WARRIORS ISLE OF DOGS LTD (12122640), band 75-100%, source: PSC statement on 12122640 notified 2024-08-23, relationship 5:rl-id:r896896
+   - Mr Ka On Kong -> OFAC SDN 57850 KONG, Ka On [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204249
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+13. SHUQUN LTD (13114202): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Janelyn Eusebio Emperador -> SHUQUN LTD (13114202), band 75-100%, source: PSC statement on 13114202 notified 2022-06-13, relationship 5:rl-id:r748019
+   - Janelyn Eusebio Emperador -> OFAC SDN 57175 EMPERADOR, Janelyn Eusebio [IRAN-EO13902], list match: name-only (dob_match), relationship 5:rl-id:r1204240
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+14. Nord Gold Plc (13287342): aggregate 50.00% to 75.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mrs Marina Aleksandrovna Mordashova -> Nord Gold Plc (13287342), band 50-75%, source: PSC statement on 13287342 notified 2022-02-28, relationship 5:rl-id:r731106
+   - Mrs Marina Aleksandrovna Mordashova -> OFAC SDN 37500 MORDASHOVA, Marina Aleksandrovna [RUSSIA-EO14024], list match: name-only (dob_match), relationship 5:rl-id:r1204254
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+15. HENG YU ZHU GROUP CO LTD (13337949): aggregate 75.00% to 100.00%
+   facts used: 2; critical: 2
+   - Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), band 75-100%, source: PSC statement on 13337949 notified 2021-04-15, relationship 5:rl-id:r832510
+   - Mr Zhongbiao Zhu -> OFAC SDN 55956 ZHU, Zhongbiao [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204321
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+16. 13636430: aggregate 75.00% to 100.00%
+   facts used: 3; critical: 3
+   - Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), band 75-100%, source: PSC statement on 13337949 notified 2021-04-15, relationship 5:rl-id:r832510
+   - HENG YU ZHU GROUP CO LTD (13337949) -> 13636430, band 75-100%, source: PSC statement on 13636430 notified 2021-09-22, relationship 5:rl-id:r476255
+   - Mr Zhongbiao Zhu -> OFAC SDN 55956 ZHU, Zhongbiao [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204321
+   This block rests on 3 stored facts; removing any one of these 3 unblocks it.
+
+17. ZHONG YUN LTD (13645992): aggregate 75.00% to 100.00%
+   facts used: 3; critical: 3
+   - Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), band 75-100%, source: PSC statement on 13337949 notified 2021-04-15, relationship 5:rl-id:r832510
+   - HENG YU ZHU GROUP CO LTD (13337949) -> ZHONG YUN LTD (13645992), band 75-100%, source: PSC statement on 13645992 notified 2021-09-27, relationship 5:rl-id:r476770
+   - Mr Zhongbiao Zhu -> OFAC SDN 55956 ZHU, Zhongbiao [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204321
+   This block rests on 3 stored facts; removing any one of these 3 unblocks it.
+
+18. 13648003: aggregate 75.00% to 100.00%
+   facts used: 3; critical: 3
+   - Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), band 75-100%, source: PSC statement on 13337949 notified 2021-04-15, relationship 5:rl-id:r832510
+   - HENG YU ZHU GROUP CO LTD (13337949) -> 13648003, band 75-100%, source: PSC statement on 13648003 notified 2021-09-28, relationship 5:rl-id:r476841
+   - Mr Zhongbiao Zhu -> OFAC SDN 55956 ZHU, Zhongbiao [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204321
+   This block rests on 3 stored facts; removing any one of these 3 unblocks it.
+
+19. 13788264: aggregate 75.00% to 100.00%
+   facts used: 3; critical: 3
+   - Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), band 75-100%, source: PSC statement on 13337949 notified 2021-04-15, relationship 5:rl-id:r832510
+   - HENG YU ZHU GROUP CO LTD (13337949) -> 13788264, band 75-100%, source: PSC statement on 13788264 notified 2021-12-08, relationship 5:rl-id:r483801
+   - Mr Zhongbiao Zhu -> OFAC SDN 55956 ZHU, Zhongbiao [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204321
+   This block rests on 3 stored facts; removing any one of these 3 unblocks it.
+
+20. MINGMEN LONDON LTD (14278434): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Ka On Kong -> MINGMEN LONDON LTD (14278434), band 75-100%, source: PSC statement on 14278434 notified 2022-08-05, relationship 5:rl-id:r795781
+   - Mr Ka On Kong -> OFAC SDN 57850 KONG, Ka On [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204249
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+21. EAST LINK LONDON LTD (14575184): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Ka On Kong -> EAST LINK LONDON LTD (14575184), band 75-100%, source: PSC statement on 14575184 notified 2024-02-21, relationship 5:rl-id:r975245
+   - Mr Ka On Kong -> OFAC SDN 57850 KONG, Ka On [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204249
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+22. CHASCA LONDON LIMITED (14752579): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Ka On Kong -> CHASCA LONDON LIMITED (14752579), band 75-100%, source: PSC statement on 14752579 notified 2023-03-23, relationship 5:rl-id:r836168
+   - Mr Ka On Kong -> OFAC SDN 57850 KONG, Ka On [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204249
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+23. LUFFA TECHNOLOGY NETWORK COMPANY LIMITED (15217074): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Ka On Kong -> LUFFA TECHNOLOGY NETWORK COMPANY LIMITED (15217074), band 75-100%, source: PSC statement on 15217074 notified 2023-10-17, relationship 5:rl-id:r969884
+   - Mr Ka On Kong -> OFAC SDN 57850 KONG, Ka On [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204249
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+24. CHARCO CHARCO HOLBORN LIMITED (15817972): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Ka On Kong -> CHARCO CHARCO HOLBORN LIMITED (15817972), band 75-100%, source: PSC statement on 15817972 notified 2024-07-03, relationship 5:rl-id:r881581
+   - Mr Ka On Kong -> OFAC SDN 57850 KONG, Ka On [TCO], list match: name-only (dob_match), relationship 5:rl-id:r1204249
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+25. CUCUMBER SWEET WAVES LTD (15928462): aggregate 75.00% to 100.00%; also on the list itself
+   facts used: 2; critical: 2
+   - Mr Oscar Guillermo Juraidini Silva -> CUCUMBER SWEET WAVES LTD (15928462), band 75-100%, source: PSC statement on 15928462 notified 2025-01-08, relationship 5:rl-id:r896385
+   - Mr Oscar Guillermo Juraidini Silva -> OFAC SDN 53942 JURAIDINI SILVA, Oscar Guillermo [SDGT] [ILLICIT-DRUGS-EO14059], list match: name-only (dob_match), relationship 5:rl-id:r1204296
+   This block rests on 2 stored facts; removing any one of these 2 unblocks it.
+
+totals across the 25 blocked companies:
+facts used (summed per company): 54
+distinct stored relationships used: 37
+critical facts (summed per company): 48
+distinct critical relationships: 34
+companies resting on a single critical stored fact (exactly 1 fact whose removal unblocks it): 6
+companies whose used set is a single stored fact: 0
+companies with no single critical fact: 0
+fewest critical facts for one company: 1 (01573317, 02873779, 03356589, 03818292, 05716547, 10430636)
+most critical facts for one company: 3
+critical facts outside the used set: 0
+share of the store's relationships the 25 verdicts rest on: 37 of 1393864 = 0.0027%

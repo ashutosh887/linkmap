@@ -12,7 +12,7 @@ LinkMap tells you who owns a company, through chains of other companies, and whe
 | Documentation and reproducibility | [Reproduce](#reproduce). Every README number is read against `results/` in CI | `python3 scripts/readme_numbers.py` |
 | Creativity | [The three regimes](#the-three-regimes) disagree on the same company. [The designation what-if](#the-designation-what-if) asks what one new listing would reach | [trylinkmap.vercel.app/what-if](https://trylinkmap.vercel.app/what-if) |
 
-**Measured headline.** 25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`). The listed party behind those 9 sits further up the chain: a listed company, or a person whose name and birth month and year match a list entry.
+**Measured headline.** 25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`). The listed party behind those 9 sits further up the chain: a listed company, or a person whose name and birth month and year match a list entry. The 25 verdicts rest on 37 of the store's 1,393,864 relationships, and every one of the 25 has an ownership record or list match whose removal alone takes its aggregate below 50%; for 6 companies there is exactly one (`scripts/support_set.py`, `results/support_set.txt`, store hash unchanged before and after).
 
 **The three regimes give different answers for the same company.** 51 UK companies have a verdict under the OFAC, UK or EU rule, and the regimes disagree on 42 of them: 15 are blocked under OFAC only, 10 under OFAC and the UK test, 5 under the UK test only, 12 under the EU test only, and none under all three (`results/four_regime_counts.txt`).
 
@@ -32,7 +32,7 @@ The arms answered the same 60 questions, so each model is a paired test. With th
 
 **The unedited MCP session:** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) is an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, plus the write and the unbounded read that Relate refused.
 
-Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-based percentages, and any company with an LEI through the parents it declares to GLEIF, without percentages. Not legal advice: every line is a lead for an analyst to check.
+Beyond the UK, LinkMap reads Latvia, Estonia and Slovakia with exact or deposit-based percentages, and any company with an LEI through the parents it declares to GLEIF, without percentages. Across the four registers, 1,905,366 companies, the same rule finds 31 companies blocked: 25 in the UK, 2 in Latvia, 0 in Estonia and 4 in Slovakia. 73 more in Latvia, Estonia and Slovakia are blocked if a person matched by name alone is the listed person: the Estonian and Slovak data give no birth date for a person, and Latvia's only for old-format personal codes, so each is a lead to check (`scripts/four_register_headline.py`, `results/four_register_headline.txt`). Not legal advice: every line is a lead for an analyst to check.
 
 ## Setup and run
 
