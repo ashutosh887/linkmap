@@ -1,0 +1,504 @@
+mutation check: Relate's OFAC 50% verdict against the independent Python walk on perturbed ownership records
+date: 2026-12-08T15:12:19+05:30
+relate: Relate v1.5.0; python: 3.9.6
+seed 20261208; base records read once from linkmap.rl (--read-only): 1028623 OWNS edges with a share band; strongly listed parties 53 companies, 11 persons; read in 4 relate statements, peak 3357 MiB per process
+base records whose owner re-keys to its stored node with build_graph's keying: 1028606 of 1028623 ; examples: 12345678 re-keys to 12345678~CREJAS BV~ (owns 08943251); 12345678 re-keys to 12345678~CREJAS BV~ (owns 13517961); 12345678 re-keys to 12345678~CREJAS BV~ (owns 15303120)
+method: each mutant is a set of PSC-style ownership records (owned company, owner registration number or name and birth month, share band). Relate side: the records are keyed with scripts/build_graph.py's functions (pad_number, owner_number, person_key), written as relate import CSVs into a temporary store (never a committed linkmap*.rl), and screened with queries/ofac_50_blockers_all.cypher. Walk side: the same records are written as a Companies House PSC snapshot zip and read by scripts/independent_walk.py (read_zip, Walker). Compared for every company either side reports with a blocked owner: lo, hi and the number of blocked direct owners.
+targets: 25 blocked and 7 possibly blocked from results/sanctions_verdicts.tsv, 300 random companies with a share-band owner; each target's records are its owners to any depth and its subsidiaries to 2 hops with their owners (capped at 300 companies)
+per target: 1 control, 5 mutants of each of 7 kinds (drop_edge, move_band, add_cycle, split_stake, add_intermediate, duplicate_owner, repoint_to_listed), 10 compound mutants of 2 or 3 kinds, and a boundary probe of 1 to 8 added holding companies between a listed party and its company
+temporary stores: 39 batches of up to 400 mutants, largest 6739 nodes / 6317 relationships; plus 200 mutants each in a store of its own, screened with queries/ofac_50.cypher on the target
+
+HEADLINE
+mutants run: 15528 (15272 controls and mutants, 256 boundary probes)
+Relate and the independent walk agree on 15241 of 15272 controls and mutants (7751 company verdicts compared)
+of the 31 that disagree, 31 match exactly when the walk is cut to the statement's 6 OWNS hops and 8 rounds (a company deeper than that below a listed party); unexplained: 0
+single-store runs (queries/ofac_50.cypher on the target): agree on 196 of 196 controls and mutants, 2 of 4 boundary probes
+controls blocked by Relate: 25 of 332; the 25 committed blocked companies among them: 25
+mutants that changed the target's blocked verdict from its control (walk side): 1684 of 14940
+boundary probes agree on 152 of 256; disagreeing probes explained by the 6-hop, 8-round bound: 104 of 104
+committed stores unchanged (sha256 before and after, 5 files): True
+
+by kind: mutants, agree, target verdict flipped
+  add_cycle: 1660, 1660, 10
+  add_intermediate: 1660, 1660, 9
+  compound: 3320, 3305, 611
+  control: 332, 332, 0
+  drop_edge: 1660, 1660, 93
+  duplicate_owner: 1660, 1660, 10
+  move_band: 1660, 1660, 58
+  repoint_to_listed: 1660, 1644, 864
+  split_stake: 1660, 1660, 29
+by target group: mutants, agree
+  blocked: 1150, 1150
+  possibly blocked: 322, 322
+  random: 13800, 13769
+boundary probe (the store statement walks 6 OWNS hops and 8 rounds; the walk has no bound): probes, agree
+  probe_chain_1: 32, 32
+  probe_chain_2: 32, 32
+  probe_chain_3: 32, 32
+  probe_chain_4: 32, 32
+  probe_chain_5: 32, 24
+  probe_chain_6: 32, 0
+  probe_chain_7: 32, 0
+  probe_chain_8: 32, 0
+
+disagreements in controls and mutants: 31
+  mutant 1806 repoint_to_listed on 05484558 (random), explained by the hop/round bound: repoint [00111714 Wpp Plc -> 08286875 75-100] to listed [15817972 CHARCO CHARCO HOLBORN LIMITED -> 08286875 75-100]
+    company 03170737: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 05484558: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1815 compound on 05484558 (random), explained by the hop/round bound: split [04177804 WPP MR OVERSEAS MEDIA HOLDINGS LIMITED -> 01003653 75-100] into 50-75 and co-holder ZZ001968 25-50; cycle: 05484558 owns 04078291 75-100; repoint [00111714 Wpp Plc -> 08286875 75-100] to listed [04092367 LEGAL INTELLIGENCE GROUP LIMITED -> 08286875 75-100]
+    company 03170737: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 04078291: walk=lo=100.0000 hi=100.0000 blocked_owners=2 store=lo=75.0000 hi=100.0000 blocked_owners=1
+    company 05484558: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1817 compound on 05484558 (random), explained by the hop/round bound: duplicate [02670617 WPP GROUP (UK) LTD -> 04078291 75-100] as [02670617 WPP GROUP (UK) LTD -> 04078291 25-50]; cycle: 05484558 owns 04177804 75-100; repoint [02670617 WPP GROUP (UK) LTD -> 04078291 75-100] to listed [01126618 BANK SADERAT PLC -> 04078291 75-100]
+    company 02670617: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 04078291: walk=lo=100.0000 hi=100.0000 blocked_owners=2 store=lo=75.0000 hi=100.0000 blocked_owners=1
+  mutant 2225 compound on 11814534 (random), explained by the hop/round bound: interpose ZZ002174 (75-100) in [01967716 MCLAREN MARKETING LIMITED -> 00772700 75-100]; duplicate [00772700 Team Mclaren Limited -> 09560385 75-100] as [00772700 Team Mclaren Limited -> 09560385 75-100]; repoint [14925259 MCLAREN GROUP HOLDINGS LIMITED -> 10720174 25-50] to listed [12170407 LMJ TRADING LTD -> 10720174 25-50]
+    company 11814534: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 3416 repoint_to_listed on 02814854 (random), explained by the hop/round bound: repoint [14112262 OCS HOLDCO 3 LIMITED -> 14112368 75-100] to listed [04189598 BANK SEPAH INTERNATIONAL PLC -> 14112368 75-100]
+    company 02814854: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 3419 repoint_to_listed on 02814854 (random), explained by the hop/round bound: repoint [14112166 OCS HOLDCO 2 LIMITED -> 14112262 75-100] to listed [03503060 -> 14112262 75-100]
+    company 02814854: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06355228: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 4112 compound on 05073061 (random), explained by the hop/round bound: repoint [OC359657 INFRARED PARTNERS LLP -> 07444614 75-100] to listed [1 0 2 2 4 0 1 5 0 4 7 4 0 Joint Stock Company "Polyus Krasnoyarsk" -> 07444614 75-100]; band [03917449 INFRARED (INFRASTRUCTURE) CAPITAL PARTNERS LIMITED -> 05622598 75-100] -> 25-50; interpose ZZ003089 (75-100) in [07582396 REDWOOD PARTNERSHIP VENTURES 2 LIMITED -> 05073061 75-100]
+    company 05073070: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 4474 repoint_to_listed on 00417376 (random), explained by the hop/round bound: repoint [00070991 Valderrama Ltd -> 14415281 75-100] to listed [02824078 THE WILLETT HOTEL LIMITED -> 14415281 75-100]
+    company 00417376: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02401020: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02894910: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09257172: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 4477 repoint_to_listed on 00417376 (random), explained by the hop/round bound: repoint [14417289 YELLOW (SPC) BIDCO LIMITED -> 04569346 75-100] to listed [OE028423 GOLDEN NEST GROUP LTD -> 04569346 75-100]
+    company 00417376: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 4482 compound on 00417376 (random), explained by the hop/round bound: repoint [04569346 DIGNITY GROUP HOLDINGS LIMITED -> 04995412 75-100] to listed [NOT APPLICABLE NATIONAL IRANIAN OIL COMPANY -> 04995412 75-100]; interpose ZZ003267 (75-100) in [02401020 PLANTSBROOK GROUP LIMITED -> 00417376 75-100]
+    company 00417376: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 4483 compound on 00417376 (random), explained by the hop/round bound: repoint [14416044 YELLOW (SPC) MIDCO LIMITED -> 14417289 75-100] to listed [OE028423 GOLDEN NEST GROUP LTD -> 14417289 75-100]; duplicate [14417289 YELLOW (SPC) BIDCO LIMITED -> 04569346 75-100] as [14417289 YELLOW (SPC) BIDCO LIMITED -> 04569346 25-50]; cycle: 00417376 owns 02401020 75-100
+    company 00417376: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02401020: walk=lo=100.0000 hi=100.0000 blocked_owners=2 store=none
+  mutant 4484 compound on 00417376 (random), explained by the hop/round bound: split [14415281 LIFE SERVICES GROUP LTD -> 14416044 75-100] through two vehicles ZZ003268 50-75, ZZ003269 50-75; repoint [00070991 Valderrama Ltd -> 14415281 75-100] to listed [14575184 EAST LINK LONDON LTD -> 14415281 75-100]
+    company 00417376: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02401020: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02894910: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 04349697: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09257172: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 4485 compound on 00417376 (random), explained by the hop/round bound: repoint [14415281 LIFE SERVICES GROUP LTD -> 14416044 75-100] to listed [11648866 SANOVO LTD -> 14416044 75-100]; cycle: 00417376 owns 02894910 75-100; band [14417289 YELLOW (SPC) BIDCO LIMITED -> 04569346 75-100] -> 50-75
+    company 00417376: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02401020: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02894910: walk=lo=100.0000 hi=100.0000 blocked_owners=2 store=none
+  mutant 4487 compound on 00417376 (random), explained by the hop/round bound: split [04995412 DIGNITY (2004) LIMITED -> 04349697 75-100] into 25-50 and co-holder ZZ003271 25-50; interpose ZZ003272 (75-100) in [14417289 YELLOW (SPC) BIDCO LIMITED -> 04569346 75-100]; repoint [14417289 YELLOW (SPC) BIDCO LIMITED -> ZZ003272 75-100] to listed [14410280 WINKIE CORPORATE SERVICES(UK) LIMITED -> ZZ003272 75-100]
+    company 00417376: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02401020: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 6590 repoint_to_listed on 12612063 (random), explained by the hop/round bound: repoint [16127451 PEBBLE MIDCO LIMITED -> 16128186 75-100] to listed [12122640 TERRA COTTA WARRIORS ISLE OF DOGS LTD -> 16128186 75-100]
+    company 07686667: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 12612063: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 6593 repoint_to_listed on 12612063 (random), explained by the hop/round bound: repoint [16125595 PEBBLE TOPCO LIMITED -> 16126280 75-100] to listed [08846757 TMR LTD -> 16126280 75-100]
+    company 07686667: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 12612063: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13668903: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13775282: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 7694 repoint_to_listed on 10429305 (random), explained by the hop/round bound: repoint [15951562 FERGUSON BIDCO LIMITED -> 08428265 75-100] to listed [OE028423 GOLDEN NEST GROUP LTD -> 08428265 75-100]
+    company 10429305: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 7707 compound on 10429305 (random), explained by the hop/round bound: repoint [08428265 CALA GROUP (HOLDINGS) LIMITED -> 08428297 75-100] to listed [12122640 TERRA COTTA WARRIORS ISLE OF DOGS LTD -> 08428297 75-100]; interpose ZZ004776 (75-100) in [SC194813 CALA 1999 LIMITED -> SC000610 75-100]; split [SC000610 CALA LIMITED -> 08800163 75-100] through two vehicles ZZ004777 50-75, ZZ004778 50-75
+    company 08800163: walk=lo=100.0000 hi=100.0000 blocked_owners=2 store=none
+    company 10429305: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 9533 repoint_to_listed on 12896873 (random), explained by the hop/round bound: repoint [00136175 Dbp Nilus Holdings, Lp -> 12897000 25-50] to listed [00004976 National Iranian Oil Company -> 12897000 25-50]
+    company 12008248: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 12359292: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 15969913: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 9547 compound on 12896873 (random), explained by the hop/round bound: cycle: 12008248 owns 13624924 50-75; duplicate [12315611 SUBSTANTIAL GROUP LIMITED -> 12008248 75-100] as [12315611 SUBSTANTIAL GROUP LIMITED -> 12008248 75-100]; repoint [00000000 ADVENCAP FIBRE HOLDCO LIMITED -> 12897000 25-50] to listed [13287342 Nord Gold Plc -> 12897000 25-50]
+    company 12008248: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 12359292: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13624924: walk=lo=0.0000 hi=100.0000 blocked_owners=2 store=lo=0.0000 hi=100.0000 blocked_owners=1
+    company 15969913: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 10683 repoint_to_listed on 00941690 (random), explained by the hop/round bound: repoint [06655558 INGROW MILL MANAGEMENT COMPANY LIMITED -> 09188414 75-100] to listed [00004976 National Iranian Oil Company -> 09188414 75-100]
+    company 00414220: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 00941690: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 02235016: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 13035 compound on 12234721 (random), explained by the hop/round bound: duplicate [12234630 SALISBURY DEBTCO LIMITED -> 12234721 75-100] as [12234630 SALISBURY DEBTCO LIMITED -> 12234721 75-100]; cycle: 12234721 owns 06284582 75-100; repoint [12234630 SALISBURY DEBTCO LIMITED -> 12234721 75-100] to listed [08846757 TMR LTD -> 12234721 75-100]
+    company 12234630: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 12234721: walk=lo=100.0000 hi=100.0000 blocked_owners=2 store=lo=75.0000 hi=100.0000 blocked_owners=1
+  mutant 13489 repoint_to_listed on 09415666 (random), explained by the hop/round bound: repoint [06447318 FERN TRADING GROUP LIMITED -> 12203483 75-100] to listed [15928462 CUCUMBER SWEET WAVES LTD -> 12203483 75-100]
+    company 09415666: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 10551548: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 13490 repoint_to_listed on 09415666 (random), explained by the hop/round bound: repoint [06447318 FERN TRADING GROUP LIMITED -> 12203483 75-100] to listed [12170407 LMJ TRADING LTD -> 12203483 75-100]
+    company 09415666: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 10551548: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 13497 compound on 09415666 (random), explained by the hop/round bound: repoint [06447318 FERN TRADING GROUP LIMITED -> 12203483 75-100] to listed [15287079 SAINT ABUNDANT INTERNATIONAL CO LTD -> 12203483 75-100]; band [10551548 PORTHOS SOLAR LIMITED -> 09415666 75-100] -> 50-75; split [12203483 CEDAR ENERGY AND INFRASTRUCTURE LIMITED -> 09379906 75-100] through two vehicles ZZ007457 50-75, ZZ007458 50-75
+    company 09415666: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+    company 09653539: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 10551548: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 13634 compound on 06400450 (random), explained by the hop/round bound: cycle: 06400486 owns 10270040 75-100; repoint [06400453 Hlt Owned Mezz Ix-G Limited -> 06400486 75-100] to listed [SL026873 WELMART GROUP LP -> 06400486 75-100]
+    company 06400450: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06400451: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06400453: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 14409 repoint_to_listed on 04309400 (random), explained by the hop/round bound: repoint [09152506 EXPERIAN HOLDINGS (UK) UNLIMITED -> 05943784 75-100] to listed [15287079 SAINT ABUNDANT INTERNATIONAL CO LTD -> 05943784 75-100]
+    company 03230379: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 03478895: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 04309400: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 05576020: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 14410 repoint_to_listed on 04309400 (random), explained by the hop/round bound: repoint [09152506 EXPERIAN HOLDINGS (UK) UNLIMITED -> 05943784 75-100] to listed [12122640 TERRA COTTA WARRIORS ISLE OF DOGS LTD -> 05943784 75-100]
+    company 03230379: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 03478895: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 04309400: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 05576020: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 14412 repoint_to_listed on 04309400 (random), explained by the hop/round bound: repoint [00093905 Experian Plc -> 09152506 75-100] to listed [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 09152506 75-100]
+    company 03230379: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 03478895: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 03496850: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 04309400: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 05576020: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 14455 repoint_to_listed on 08025996 (random), explained by the hop/round bound: repoint [13700221 BGTF PROTON HOLDINGS LIMITED -> 15957079 75-100] to listed [Mrs Evgeniya Bernova (1974-3) -> 15957079 75-100]
+    company 07530102: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 08025996: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 08393152: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 15246 compound on 12098390 (random), explained by the hop/round bound: split [03880081 BRIDGEPOINT ADVISERS GROUP LIMITED -> 01899316 75-100] through two vehicles ZZ008308 50-75, ZZ008309 25-50; repoint [09303968 BRIDGEPOINT GROUP HOLDINGS LIMITED -> 03880081 75-100] to listed [12170407 LMJ TRADING LTD -> 03880081 75-100]
+    company 12098578: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+disagreements in boundary probes: 104
+  mutant 51 probe_chain_6 on 01126618, explained by the hop/round bound: 6 intermediates at 75-100 between [N/A BANK SADERAT IRAN -> 01126618 75-100]
+    company 01126618: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 52 probe_chain_7 on 01126618, explained by the hop/round bound: 7 intermediates at 75-100 between [N/A BANK SADERAT IRAN -> 01126618 75-100]
+    company 01126618: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000055: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 53 probe_chain_8 on 01126618, explained by the hop/round bound: 8 intermediates at 75-100 between [N/A BANK SADERAT IRAN -> 01126618 75-100]
+    company 01126618: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000062: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000063: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 105 probe_chain_6 on 01517853, explained by the hop/round bound: 6 intermediates at 75-100 between [00001863 National Iranian Oil Company -> 01517853 75-100]
+    company 01517853: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 106 probe_chain_7 on 01517853, explained by the hop/round bound: 7 intermediates at 75-100 between [01517853 KALA LIMITED -> 01573317 75-100]
+    company 01573317: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000112: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 107 probe_chain_8 on 01517853, explained by the hop/round bound: 8 intermediates at 75-100 between [00001863 National Iranian Oil Company -> 01517853 75-100]
+    company 01517853: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000119: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000120: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 159 probe_chain_6 on 01573317, explained by the hop/round bound: 6 intermediates at 75-100 between [00001863 National Iranian Oil Company -> 01517853 75-100]
+    company 01517853: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 160 probe_chain_7 on 01573317, explained by the hop/round bound: 7 intermediates at 75-100 between [01517853 KALA LIMITED -> 01573317 75-100]
+    company 01573317: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000172: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 161 probe_chain_8 on 01573317, explained by the hop/round bound: 8 intermediates at 75-100 between [00001863 National Iranian Oil Company -> 01517853 75-100]
+    company 01517853: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000179: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000180: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 213 probe_chain_6 on 02772297, explained by the hop/round bound: 6 intermediates at 75-100 between [NOT APPLICABLE NATIONAL IRANIAN OIL COMPANY -> 02772297 75-100]
+    company 02772297: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 214 probe_chain_7 on 02772297, explained by the hop/round bound: 7 intermediates at 75-100 between [NOT APPLICABLE NATIONAL IRANIAN OIL COMPANY -> 02772297 75-100]
+    company 02772297: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000236: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 215 probe_chain_8 on 02772297, explained by the hop/round bound: 8 intermediates at 75-100 between [NOT APPLICABLE NATIONAL IRANIAN OIL COMPANY -> 02772297 75-100]
+    company 02772297: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000243: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000244: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 267 probe_chain_6 on 02824078, explained by the hop/round bound: 6 intermediates at 75-100 between [02824078 THE WILLETT HOTEL LIMITED -> 02873779 75-100]
+    company 02873779: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 268 probe_chain_7 on 02824078, explained by the hop/round bound: 7 intermediates at 75-100 between [02824078 THE WILLETT HOTEL LIMITED -> 03356589 75-100]
+    company 03356589: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000294: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 269 probe_chain_8 on 02824078, explained by the hop/round bound: 8 intermediates at 75-100 between [02824078 THE WILLETT HOTEL LIMITED -> 03356589 75-100]
+    company 03356589: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000301: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000302: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 321 probe_chain_6 on 02873779, explained by the hop/round bound: 6 intermediates at 75-100 between [02824078 THE WILLETT HOTEL LIMITED -> 02873779 75-100]
+    company 02873779: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 322 probe_chain_7 on 02873779, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Salim Ahmed Said (1977-12) -> 02824078 75-100]
+    company 02824078: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000350: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 323 probe_chain_8 on 02873779, explained by the hop/round bound: 8 intermediates at 75-100 between [02824078 THE WILLETT HOTEL LIMITED -> 02873779 75-100]
+    company 02873779: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000357: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000358: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 375 probe_chain_6 on 03356589, explained by the hop/round bound: 6 intermediates at 75-100 between [02824078 THE WILLETT HOTEL LIMITED -> 03356589 75-100]
+    company 03356589: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 376 probe_chain_7 on 03356589, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Salim Ahmed Said (1977-12) -> 02824078 75-100]
+    company 02824078: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000405: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 377 probe_chain_8 on 03356589, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Salim Ahmed Said (1977-12) -> 02824078 75-100]
+    company 02824078: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000412: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000413: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 429 probe_chain_6 on 03818292, explained by the hop/round bound: 6 intermediates at 75-100 between [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 13287342 50-75]
+    company 13287342: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+  mutant 430 probe_chain_7 on 03818292, explained by the hop/round bound: 7 intermediates at 75-100 between [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 13287342 50-75]
+    company 13287342: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+    company ZZ000459: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 431 probe_chain_8 on 03818292, explained by the hop/round bound: 8 intermediates at 75-100 between [13287342 Nord Gold Plc -> 03818292 75-100]
+    company 03818292: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000466: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000467: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 483 probe_chain_6 on 05716547, explained by the hop/round bound: 6 intermediates at 75-100 between [13287342 Nord Gold Plc -> 05716547 75-100]
+    company 05716547: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 484 probe_chain_7 on 05716547, explained by the hop/round bound: 7 intermediates at 75-100 between [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 13287342 50-75]
+    company 13287342: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+    company ZZ000516: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 485 probe_chain_8 on 05716547, explained by the hop/round bound: 8 intermediates at 75-100 between [13287342 Nord Gold Plc -> 05716547 75-100]
+    company 05716547: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000523: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000524: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 537 probe_chain_6 on 10430636, explained by the hop/round bound: 6 intermediates at 75-100 between [13287342 Nord Gold Plc -> 10430636 75-100]
+    company 10430636: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 538 probe_chain_7 on 10430636, explained by the hop/round bound: 7 intermediates at 75-100 between [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 13287342 50-75]
+    company 13287342: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+    company ZZ000574: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 539 probe_chain_8 on 10430636, explained by the hop/round bound: 8 intermediates at 75-100 between [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 13287342 50-75]
+    company 13287342: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+    company ZZ000581: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000582: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 591 probe_chain_6 on 11648866, explained by the hop/round bound: 6 intermediates at 75-100 between [Janelyn Eusebio Emperador (1984-6) -> 11648866 75-100]
+    company 11648866: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 592 probe_chain_7 on 11648866, explained by the hop/round bound: 7 intermediates at 75-100 between [Janelyn Eusebio Emperador (1984-6) -> 11648866 75-100]
+    company 11648866: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000636: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 593 probe_chain_8 on 11648866, explained by the hop/round bound: 8 intermediates at 75-100 between [Janelyn Eusebio Emperador (1984-6) -> 11648866 75-100]
+    company 11648866: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000643: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000644: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 645 probe_chain_6 on 12122640, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 12122640 75-100]
+    company 12122640: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 646 probe_chain_7 on 12122640, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 12122640 75-100]
+    company 12122640: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000696: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 647 probe_chain_8 on 12122640, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 12122640 75-100]
+    company 12122640: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000703: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000704: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 699 probe_chain_6 on 13114202, explained by the hop/round bound: 6 intermediates at 75-100 between [Janelyn Eusebio Emperador (1984-6) -> 13114202 75-100]
+    company 13114202: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 700 probe_chain_7 on 13114202, explained by the hop/round bound: 7 intermediates at 75-100 between [Janelyn Eusebio Emperador (1984-6) -> 13114202 75-100]
+    company 13114202: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000764: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 701 probe_chain_8 on 13114202, explained by the hop/round bound: 8 intermediates at 75-100 between [Janelyn Eusebio Emperador (1984-6) -> 13114202 75-100]
+    company 13114202: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000771: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000772: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 753 probe_chain_6 on 13287342, explained by the hop/round bound: 6 intermediates at 75-100 between [13287342 Nord Gold Plc -> 03818292 75-100]
+    company 03818292: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 754 probe_chain_7 on 13287342, explained by the hop/round bound: 7 intermediates at 75-100 between [13287342 Nord Gold Plc -> 03818292 75-100]
+    company 03818292: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000819: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 755 probe_chain_8 on 13287342, explained by the hop/round bound: 8 intermediates at 75-100 between [Mrs Marina Aleksandrovna Mordashova (1979-5) -> 13287342 50-75]
+    company 13287342: walk=lo=50.0000 hi=75.0000 blocked_owners=1 store=none
+    company ZZ000826: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000827: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 806 probe_chain_5 on 13337949, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 807 probe_chain_6 on 13337949, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 808 probe_chain_7 on 13337949, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000879: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 809 probe_chain_8 on 13337949, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000886: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000887: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 860 probe_chain_5 on 13636430, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 861 probe_chain_6 on 13636430, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 862 probe_chain_7 on 13636430, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000936: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 863 probe_chain_8 on 13636430, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13636430: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000943: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000944: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 914 probe_chain_5 on 13645992, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 915 probe_chain_6 on 13645992, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 916 probe_chain_7 on 13645992, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ000993: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 917 probe_chain_8 on 13645992, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13645992: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001000: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001001: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 968 probe_chain_5 on 13648003, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 969 probe_chain_6 on 13648003, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 970 probe_chain_7 on 13648003, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001052: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 971 probe_chain_8 on 13648003, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001059: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001060: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1022 probe_chain_5 on 13788264, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1023 probe_chain_6 on 13788264, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1024 probe_chain_7 on 13788264, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001106: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1025 probe_chain_8 on 13788264, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Zhongbiao Zhu (1981-12) -> 13337949 75-100]
+    company 13337949: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company 13788264: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001113: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001114: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1077 probe_chain_6 on 14278434, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14278434 75-100]
+    company 14278434: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1078 probe_chain_7 on 14278434, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14278434 75-100]
+    company 14278434: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001169: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1079 probe_chain_8 on 14278434, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14278434 75-100]
+    company 14278434: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001176: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001177: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1131 probe_chain_6 on 14575184, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14575184 75-100]
+    company 14575184: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1132 probe_chain_7 on 14575184, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14575184 75-100]
+    company 14575184: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001229: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1133 probe_chain_8 on 14575184, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14575184 75-100]
+    company 14575184: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001236: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001237: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1185 probe_chain_6 on 14752579, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14752579 75-100]
+    company 14752579: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1186 probe_chain_7 on 14752579, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14752579 75-100]
+    company 14752579: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001294: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1187 probe_chain_8 on 14752579, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 14752579 75-100]
+    company 14752579: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001301: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001302: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1239 probe_chain_6 on 15217074, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 15217074 75-100]
+    company 15217074: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1240 probe_chain_7 on 15217074, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 15217074 75-100]
+    company 15217074: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001365: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1241 probe_chain_8 on 15217074, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 15217074 75-100]
+    company 15217074: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001372: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001373: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1293 probe_chain_6 on 15817972, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 15817972 75-100]
+    company 15817972: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1294 probe_chain_7 on 15817972, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 15817972 75-100]
+    company 15817972: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001432: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1295 probe_chain_8 on 15817972, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Ka On Kong (1983-6) -> 15817972 75-100]
+    company 15817972: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001439: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001440: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1347 probe_chain_6 on 15928462, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Oscar Guillermo Juraidini Silva (1984-9) -> 15928462 75-100]
+    company 15928462: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1348 probe_chain_7 on 15928462, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Oscar Guillermo Juraidini Silva (1984-9) -> 15928462 75-100]
+    company 15928462: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001497: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1349 probe_chain_8 on 15928462, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Oscar Guillermo Juraidini Silva (1984-9) -> 15928462 75-100]
+    company 15928462: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001504: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001505: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1401 probe_chain_6 on 04218020, explained by the hop/round bound: 6 intermediates at 75-100 between [00038027 Bank Tejarat -> 04218020 25-50]
+    company 04218020: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1402 probe_chain_7 on 04218020, explained by the hop/round bound: 7 intermediates at 75-100 between [00038027 Bank Tejarat -> 04218020 25-50]
+    company 04218020: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001558: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1403 probe_chain_8 on 04218020, explained by the hop/round bound: 8 intermediates at 75-100 between [00038027 Bank Tejarat -> 04218020 25-50]
+    company 04218020: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001565: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001566: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1454 probe_chain_5 on 04735023, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1455 probe_chain_6 on 04735023, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1456 probe_chain_7 on 04735023, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001614: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1457 probe_chain_8 on 04735023, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001621: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001622: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1508 probe_chain_5 on 06414048, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1509 probe_chain_6 on 06414048, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1510 probe_chain_7 on 06414048, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001677: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1511 probe_chain_8 on 06414048, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001684: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001685: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1563 probe_chain_6 on 06991327, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr John Anthony Fallon (1962-6) -> 06991327 25-50]
+    company 06991327: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1564 probe_chain_7 on 06991327, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr John Anthony Fallon (1962-6) -> 06991327 25-50]
+    company 06991327: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001742: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1565 probe_chain_8 on 06991327, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr John Anthony Fallon (1962-6) -> 06991327 25-50]
+    company 06991327: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001749: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001750: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1616 probe_chain_5 on 09728782, explained by the hop/round bound: 5 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1617 probe_chain_6 on 09728782, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1618 probe_chain_7 on 09728782, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001801: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1619 probe_chain_8 on 09728782, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr Yi Li (1975-2) -> 09728782 25-50]
+    company 04735023: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 06414048: walk=lo=0.0000 hi=100.0000 blocked_owners=1 store=none
+    company 09728782: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001808: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001809: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1671 probe_chain_6 on 10695706, explained by the hop/round bound: 6 intermediates at 75-100 between [1 0 2 2 4 0 1 5 0 4 7 4 0 Joint Stock Company "Polyus Krasnoyarsk" -> 10695706 25-50]
+    company 10695706: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1672 probe_chain_7 on 10695706, explained by the hop/round bound: 7 intermediates at 75-100 between [1 0 2 2 4 0 1 5 0 4 7 4 0 Joint Stock Company "Polyus Krasnoyarsk" -> 10695706 25-50]
+    company 10695706: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001855: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1673 probe_chain_8 on 10695706, explained by the hop/round bound: 8 intermediates at 75-100 between [1 0 2 2 4 0 1 5 0 4 7 4 0 Joint Stock Company "Polyus Krasnoyarsk" -> 10695706 25-50]
+    company 10695706: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001862: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001863: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1725 probe_chain_6 on 12170407, explained by the hop/round bound: 6 intermediates at 75-100 between [Mr John Anthony Fallon (1962-6) -> 12170407 25-50]
+    company 12170407: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+  mutant 1726 probe_chain_7 on 12170407, explained by the hop/round bound: 7 intermediates at 75-100 between [Mr John Anthony Fallon (1962-6) -> 12170407 25-50]
+    company 12170407: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001923: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 1727 probe_chain_8 on 12170407, explained by the hop/round bound: 8 intermediates at 75-100 between [Mr John Anthony Fallon (1962-6) -> 12170407 25-50]
+    company 12170407: walk=lo=25.0000 hi=50.0000 blocked_owners=1 store=none
+    company ZZ001930: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+    company ZZ001931: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+disagreements in single-store runs: 2
+  mutant 970 probe_chain_7: single-store target 13648003: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+  mutant 215 probe_chain_8: single-store target 02772297: walk=lo=75.0000 hi=100.0000 blocked_owners=1 store=none
+
+seconds: reading the store 68, relate import 2, relate screen 8, walk 5, total 92

@@ -1,0 +1,56 @@
+SQL baseline: the OFAC 50% aggregated-ownership walk as recursive SQL, against Relate on the same machine
+date: 2026-12-08T15:16:39+05:30
+machine: Apple M5, 10 cores, 16 GiB RAM, Darwin 26.6.2 arm64
+python: 3.9.6
+relate: Relate v1.5.0; sqlite: 3.51.0; duckdb: 1.4.5
+store: linkmap.rl opened --read-only; statement: queries/ofac_50_all.cypher (6 OWNS hops, 8 simultaneous rounds)
+runs per measurement: 5; times are wall-clock medians; peak memory is the max resident set of the process
+load average at start: 7.4 9.5 11.6
+load average after relate runs: 9.8 9.7 11.4
+load average after sqlite: 8.3 9.4 11.2
+load average after duckdb: 9.5 9.6 11.3
+
+data: exported once from the store by relate (read-only), so SQL gets exactly the edges and matches Relate uses
+OWNS edges with a share band: 1028623 (118.7 MiB JSONL, 20.3 MiB TSV)
+strongly listed parties: 64 (53 companies, 11 persons)
+export: edges 39.0 s in 4 relate statements split on the owned company number's last character (peak 3336 MiB per process; each needs --expression-memory-limit none, the default 256 MB cap rejects a large result), listed parties 8.0 s
+
+HEADLINE
+relate: blocked (lo >= 50) 25, hi >= 50 32; committed results/sanctions_verdicts.tsv blocked 25, same ids: True
+sqlite unrolled (6 hops, 8 rounds, one statement): blocked 25, hi >= 50 32, same ids as relate: True
+sqlite fixpoint (loop driven from Python, no hop limit): blocked 25, hi >= 50 32, same ids as relate: True
+duckdb unrolled (6 hops, 8 rounds, one statement): blocked 25, hi >= 50 32, same ids as relate: True
+duckdb USING KEY recursive fixpoint (no hop limit): blocked 25, hi >= 50 32, same ids as relate: True
+duckdb plain recursive CTE with GROUP BY in the recursive step: blocked 25, hi >= 50 32, same ids as relate: True
+relate statement, engine time from --timings: median 0.0168 s (runs: 0.0174, 0.0171, 0.0167, 0.0164, 0.0168)
+relate whole process (open store + statement + print): median 6.9357 s (runs: 7.4711, 7.0887, 6.9357, 6.7164, 6.6876)
+relate open store + RETURN 1 (whole process): median 6.7921 s (runs: 6.7151, 6.7780, 6.7921, 7.0920, 8.2131)
+sqlite load TSV into :memory: + 2 indexes: median 2.9932 s (runs: 2.9391, 2.7990, 3.1139, 2.9932, 3.1084)
+sqlite unrolled statement: median 0.0017 s (runs: 0.1523, 0.0017, 0.0016, 0.0017, 0.0016)
+sqlite Python-driven fixpoint + verdict: median 0.0004 s (runs: 0.0005, 0.0004, 0.0004, 0.0004, 0.0004)
+duckdb load TSV into :memory:: median 0.1841 s (runs: 0.1994, 0.1822, 0.1825, 0.1841, 0.1921)
+duckdb unrolled statement: median 0.2277 s (runs: 0.2086, 0.3007, 0.2328, 0.1830, 0.2277)
+duckdb USING KEY fixpoint + verdict: median 0.0216 s (runs: 0.0282, 0.0215, 0.0216, 0.0202, 0.0452)
+duckdb plain recursive + verdict: median 0.0153 s (runs: 0.0153, 0.0160, 0.0148, 0.0129, 0.0745)
+peak memory: relate statement process 2587 MiB; sqlite process 193 MiB (in-memory database 59 MiB); duckdb process 1478 MiB
+whole engine process wall time (5 loads and every measurement below): sqlite 20.3 s, duckdb 12.6 s
+from files to answer, one process: relate open + statement 6.9 s; sqlite load + unrolled statement 3.0 s; duckdb load + unrolled statement 0.4 s (the TSV export from relate above is not counted)
+engine time alone: relate 16.8 ms; sqlite unrolled 1.7 ms; duckdb unrolled 227.7 ms
+
+agreement on every row with hi >= 50 (number, lo, hi), relate as reference
+relate identical across its 5 runs: True
+sqlite unrolled: identical
+sqlite fixpoint: identical
+duckdb unrolled: identical
+duckdb USING KEY fixpoint: identical
+duckdb plain recursive: identical
+
+where SQL gives up or needs hand-holding (each measured above or here)
+1. aggregation inside recursion: sqlite rejected: recursive aggregate queries not supported. The 50% test needs sum() over all blocked owners, so sqlite cannot express the fixpoint as one recursive CTE: either unroll a fixed number of rounds into chained CTEs (8 here, the same bound the Cypher statement uses) or loop from the host language (the loop took 3 passes to reach no change).
+2. duckdb accepts GROUP BY in a plain recursive step, but each step sees only the rows added by the previous step, so stakes held by owners blocked in different rounds are not summed together. On this snapshot it happens to give the right answer (result: identical); on a 4-company fixture (listed 1 owns 2 at 75-100; 3 is owned 25-50 by 1 and 25-50 by 2; 3 owns 4 at 75-100) it finds 2 blocked parties where the fixpoint finds 4. The correct single statement needs duckdb's USING KEY with recurring.<cte> (1.3 and later, not standard SQL) and an explicit NOT IN guard: without the guard the same statement re-emits its rows forever (interrupted (InterruptException) after 10.0 s).
+3. cycles: from 00238937 (a member of an ownership ring in results/ownership_rings.txt) an unbounded UNION ALL walk was still producing rows when stopped: 5000000 rows, depth 384616, after 5.0 s. UNION (set semantics) ends: 26 distinct companies in 0.000 s, but it drops depth, so a hop bound needs (node, depth) rows that re-enter every ring once per depth.
+4. path multiplication from 00238937, UNION ALL with a depth bound (rows vs distinct companies, seconds): depth 6: 77 rows, 26 distinct, 0.000 s; depth 12: 155 rows, 26 distinct, 0.000 s; depth 24: 311 rows, 26 distinct, 0.000 s; depth 48: 623 rows, 26 distinct, 0.000 s
+5. path multiplication from the listed parties, UNION ALL by depth bound (rows vs distinct companies): 1: 26/26; 2: 38/32; 3: 38/32; 4: 38/32; 5: 38/32; 6: 38/32
+6. depth: the unrolled statement, like the Cypher one, stops at 6 hops and 8 rounds; the Python-driven sqlite loop has no bound: unbounded vs bounded: identical.
+
+seconds: total 154
