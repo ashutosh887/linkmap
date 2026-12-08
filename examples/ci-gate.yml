@@ -16,13 +16,13 @@ jobs:
     env:
       COUNTERPARTIES: counterparties/companies.csv
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check out LinkMap (the store, its Cypher and the gate)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ashutosh887/linkmap
           path: linkmap
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install Relate with the official script
@@ -43,7 +43,7 @@ jobs:
             2) echo "::error::usage: the CSV has no valid company number"; exit 2 ;;
             *) echo "::error::the store or relate failed (exit $code)"; exit "$code" ;;
           esac
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: linkmap-gate
