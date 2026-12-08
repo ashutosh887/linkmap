@@ -1,13 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
 export function Layout() {
   const { pathname, hash } = useLocation();
+  const previousPath = useRef<string | null>(null);
   useEffect(() => {
+    const cameFrom = previousPath.current;
+    previousPath.current = pathname;
     if (!hash) {
-      if (!pathname.startsWith('/screen')) window.scrollTo(0, 0);
+      const withinScreen = pathname.startsWith('/screen') && cameFrom?.startsWith('/screen');
+      if (!withinScreen) window.scrollTo(0, 0);
       return;
     }
     const id = decodeURIComponent(hash.slice(1));
