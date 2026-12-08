@@ -48,6 +48,10 @@ import crossborderText from '../../../results/crossborder_chains.txt?raw';
 import contractsText from '../../../results/contracts_counts.txt?raw';
 import forecastText from '../../../results/forecast_score.txt?raw';
 import upstreamText from '../../../results/relate_upstream.txt?raw';
+import footprintText from '../../../results/relate_footprint.txt?raw';
+import interactionLiveText from '../../../results/web_interaction_check_live.txt?raw';
+import liveSourceText from '../../../results/live_source_check.txt?raw';
+import readmeNumbersFile from '../../../results/readme_numbers.json';
 import { formatInteger } from './numberFormat';
 
 export { formatInteger, of } from './numberFormat';
@@ -474,3 +478,25 @@ export const upstream = {
   merged: captured(upstreamText, UPSTREAM, /^issues filed: \d+; fix merged (\d+)/m),
   posted: captured(upstreamText, UPSTREAM, /fix posted by us (\d+)$/m),
 };
+
+const FOOTPRINT = 'results/relate_footprint.txt';
+const [footprintUsed, footprintTotal] = capturedPair(footprintText, FOOTPRINT, /^used: (\d+) of (\d+) families$/m);
+export const footprint = { used: footprintUsed, total: footprintTotal };
+
+const INTERACTION_LIVE = 'results/web_interaction_check_live.txt';
+const [interactionPassed, interactionTotal] = capturedPair(interactionLiveText, INTERACTION_LIVE, /^(\d+) of (\d+) passed$/m);
+export const interactionLive = { passed: interactionPassed, total: interactionTotal };
+
+const LIVE_SOURCE = 'results/live_source_check.txt';
+const [liveSourceIntact, liveSourceCompanies] = capturedPair(liveSourceText, LIVE_SOURCE, /^companies whose chain is intact today: (\d+) of (\d+)$/m);
+export const liveSource = {
+  checked: capturedText(liveSourceText, LIVE_SOURCE, /^run finished: (\d{4}-\d{2}-\d{2}) /m),
+  hops: captured(liveSourceText, LIVE_SOURCE, /^hops checked: (\d+)$/m),
+  matching: captured(liveSourceText, LIVE_SOURCE, /^hops matching: (\d+)$/m),
+  intact: liveSourceIntact,
+  companies: liveSourceCompanies,
+};
+
+const README_NUMBERS = 'results/readme_numbers.json';
+if (typeof readmeNumbersFile.claims !== 'number' || !Array.isArray(readmeNumbersFile.disagreements)) throw new Error(`${README_NUMBERS} has no claims count or disagreements list`);
+export const readmeCheck = { claims: readmeNumbersFile.claims, disagreements: readmeNumbersFile.disagreements.length };

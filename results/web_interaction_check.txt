@@ -5,9 +5,10 @@ PASS 390: / link /what-if 200
 PASS 390: / link /cases 200
 PASS 390: / link /how-it-works 200
 PASS 390: / link /results 200
+PASS 390: / link /judges 200
 PASS 390: / link /screen/13645992 200
-PASS 390: / link /screen/01544410 200
-PASS 390: / link /screen/07387595 200
+PASS 390: / link /screen/01965149 200
+PASS 390: / link /screen/01959090 200
 PASS 390: / link /screen/13645992?tour=1 200
 PASS 390: / link /lv 200
 PASS 390: / link /ee 200
@@ -25,6 +26,7 @@ PASS 390: /screen link /what-if 200
 PASS 390: /screen link /cases 200
 PASS 390: /screen link /how-it-works 200
 PASS 390: /screen link /results 200
+PASS 390: /screen link /judges 200
 PASS 390: /screen link /llms.txt 200
 PASS 390: /screen anchor #main has a target
 PASS 390: /screen external links are https 3 links
@@ -37,6 +39,7 @@ PASS 390: /screen/01544410 link /what-if 200
 PASS 390: /screen/01544410 link /cases 200
 PASS 390: /screen/01544410 link /how-it-works 200
 PASS 390: /screen/01544410 link /results 200
+PASS 390: /screen/01544410 link /judges 200
 PASS 390: /screen/01544410 link /entity?q=01544410 200
 PASS 390: /screen/01544410 link /llms.txt 200
 PASS 390: /screen/01544410 anchor #main has a target
@@ -51,6 +54,7 @@ PASS 390: /portfolio link /what-if 200
 PASS 390: /portfolio link /cases 200
 PASS 390: /portfolio link /how-it-works 200
 PASS 390: /portfolio link /results 200
+PASS 390: /portfolio link /judges 200
 PASS 390: /portfolio link /llms.txt 200
 PASS 390: /portfolio anchor #main has a target
 PASS 390: /portfolio external links are https 3 links
@@ -63,6 +67,7 @@ PASS 390: /what-if link /what-if 200
 PASS 390: /what-if link /cases 200
 PASS 390: /what-if link /how-it-works 200
 PASS 390: /what-if link /results 200
+PASS 390: /what-if link /judges 200
 PASS 390: /what-if link /screen/10763268 200
 PASS 390: /what-if link /screen/07343707 200
 PASS 390: /what-if link /screen/01721624 200
@@ -260,6 +265,7 @@ PASS 390: /how-it-works link /what-if 200
 PASS 390: /how-it-works link /cases 200
 PASS 390: /how-it-works link /how-it-works 200
 PASS 390: /how-it-works link /results 200
+PASS 390: /how-it-works link /judges 200
 PASS 390: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
 PASS 390: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
 PASS 390: /how-it-works link /llms.txt 200
@@ -281,6 +287,7 @@ PASS 390: /results link /what-if 200
 PASS 390: /results link /cases 200
 PASS 390: /results link /how-it-works 200
 PASS 390: /results link /results 200
+PASS 390: /results link /judges 200
 PASS 390: /results link /llms.txt 200
 PASS 390: /results anchor #main has a target
 PASS 390: /results anchor #headline has a target
@@ -288,15 +295,31 @@ PASS 390: /results anchor #coverage has a target
 PASS 390: /results anchor #performance has a target
 PASS 390: /results anchor #parity has a target
 PASS 390: /results anchor #limits has a target
-PASS 390: /results external links are https 59 links
+PASS 390: /results external links are https 63 links
 PASS 390: /results every link and button has a name 0 unnamed
 PASS 390: /results one h1 Results
+PASS 390: /judges link / 200
+PASS 390: /judges link /screen 200
+PASS 390: /judges link /portfolio 200
+PASS 390: /judges link /what-if 200
+PASS 390: /judges link /cases 200
+PASS 390: /judges link /how-it-works 200
+PASS 390: /judges link /results 200
+PASS 390: /judges link /judges 200
+PASS 390: /judges link /screen/13645992 200
+PASS 390: /judges link /llms.txt 200
+PASS 390: /judges anchor #main has a target
+PASS 390: /judges anchor #walkthrough has a target
+PASS 390: /judges external links are https 17 links
+PASS 390: /judges every link and button has a name 0 unnamed
+PASS 390: /judges one h1 For judges
 PASS 390: mobile menu has Home
 PASS 390: mobile menu has Screen
 PASS 390: mobile menu has Portfolio
 PASS 390: mobile menu has What if
 PASS 390: mobile menu has How it works
 PASS 390: mobile menu has Results
+PASS 390: mobile menu has For judges
 PASS 390: mobile menu has GitHub
 PASS 390: mobile menu navigates and closes
 PASS 390: five surface tabs on the home page 5
@@ -332,7 +355,7 @@ PASS 390: graph view fits every node on screen
 PASS 390: graph owner toggles by keyboard
 PASS 390: suggestions list only screenable company numbers 01126618
 PASS 390: arrow keys select a suggestion 1
-PASS 390: Enter opens the selected suggestion http://127.0.0.1:57207/screen/01126618
+PASS 390: Enter opens the selected suggestion http://127.0.0.1:64821/screen/01126618
 PASS 390: back returns to the previous company
 PASS 390: forward returns to the next company
 PASS 390: direct load and refresh of /screen/01544410
@@ -340,9 +363,9 @@ PASS 390: console chunk not loaded before opening
 PASS 390: tour chunk not loaded before starting
 PASS 390: console toggle expands
 PASS 390: console shows the memo statement
-PASS 390: console runs the memo's ofac_50 query 1 row in 4.4 ms. 1 rows shown
+PASS 390: console runs the memo's ofac_50 query 1 row in 4.1 ms of engine time (parse 0.0, plan 0.3, execute 3.7 ms; plan cache hit-raw-fastpath). 1 rows shown
 PASS 390: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 390: console caps rows at 200 500 rows in 1.5 ms, showing the first 200. 200
+PASS 390: console caps rows at 200 500 rows in 1.5 ms of engine time (parse 0.1, plan 0.0, execute 1.3 ms; plan cache miss), showing the first 200. 200
 PASS 390: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 390: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 390: store unchanged after the refused write 1
@@ -351,7 +374,7 @@ PASS 390: memo JSON export parses with store sha and statements 2 owners, 11 sta
 PASS 390: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 390: filing note copied as plain text with verdicts, chain, register pages and statements 40 lines
 PASS 390: print view hides controls and shows the permalink [true,true,true]
-PASS 390: memo prints to PDF 265016 bytes
+PASS 390: memo prints to PDF 265027 bytes
 PASS 390: what-if lists the owners 1
 PASS 390: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 390: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -367,6 +390,48 @@ PASS 390: tour Done closes
 PASS 390: blocked memo says what the block rests on Rests on 3 records; removing any one unblocks it: the PSC statements on 13337949 and 13645992, and OFAC SDN entry 55956.
 PASS 390: blocked memo says it was checked live Checked live on 8 Dec: both ownership hops match the Companies House register and Mr Zhongbiao Zhu is still on the OFAC SDN list of 7 Dec, so the chain is intact.
 PASS 390: memo outside the 25 shows no proof lines
+PASS 390: 02873779 set-aside offers the records setaside_check.txt lists 4 on the page, 4 in the check
+PASS 390: 02873779 set-aside starts blocked
+PASS 390: 02873779 record 1 toggles to set aside
+PASS 390: 02873779 record 1 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 5.3 ms.
+PASS 390: 02873779 record 1 restores
+PASS 390: 02873779 record 2 toggles to set aside
+PASS 390: 02873779 record 2 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 6.3 ms.
+PASS 390: 02873779 record 2 restores
+PASS 390: 02873779 record 3 toggles to set aside
+PASS 390: 02873779 record 3 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 6.0 ms.
+PASS 390: 02873779 record 3 restores
+PASS 390: 02873779 record 4 toggles to set aside
+PASS 390: 02873779 record 4 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 6.3 ms.
+PASS 390: 02873779 record 4 restores
+PASS 390: 02873779 set-aside: records that unblock it alone match setaside_check.txt 1 on the page, 1 in the check
+PASS 390: 02873779 two records set aside together
+PASS 390: 02873779 set-aside fits 390 px
+PASS 390: 02873779 restore every record clears the set-aside
+PASS 390: 02873779 memo verdict unchanged after set-asides
+PASS 390: 13645992 set-aside offers the records setaside_check.txt lists 3 on the page, 3 in the check
+PASS 390: 13645992 set-aside starts blocked
+PASS 390: 13645992 record 1 toggles to set aside
+PASS 390: 13645992 record 1 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (4 in the loaded graph, 3 in the scratch copy); queries/ofac_50.cypher ran in 5.4 ms.
+PASS 390: 13645992 record 1 restores
+PASS 390: 13645992 record 2 toggles to set aside
+PASS 390: 13645992 record 2 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (4 in the loaded graph, 3 in the scratch copy); queries/ofac_50.cypher ran in 5.6 ms.
+PASS 390: 13645992 record 2 restores
+PASS 390: 13645992 record 3 toggles to set aside
+PASS 390: 13645992 record 3 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (4 in the loaded graph, 3 in the scratch copy); queries/ofac_50.cypher ran in 4.8 ms.
+PASS 390: 13645992 record 3 restores
+PASS 390: 13645992 set-aside: records that unblock it alone match setaside_check.txt 3 on the page, 3 in the check
+PASS 390: 13645992 two records set aside together
+PASS 390: 13645992 set-aside fits 390 px
+PASS 390: 13645992 restore every record clears the set-aside
+PASS 390: 13645992 memo verdict unchanged after set-asides
+PASS 390: console Explain returns Relate's plan without running Planned, not run, in 11.9 ms of engine time (parse 6.7, plan 0.9, execute 4.3 ms; plan cache miss).
+PASS 390: plan is labelled live from relate-wasm Live from @relate/relate-wasm 1.5.0 in this tab, on the grap
+PASS 390: console Profile shows rows, time and hits per operator 1 row in 10.9 ms of engine time (parse 6.2, plan 0.9, execute 3.8 ms; plan cache miss).
+PASS 390: console shows Relate's notices 1 notices
+PASS 390: every memo statement profiled with engine time and notices 15 rows; 15 statements profiled in 47.8 ms of engine time; Relate raised notices on 15 of them.
+PASS 390: Show plan loads that statement and profiles it witness
+PASS 390: console with plans fits 390 px
 PASS 390: /portfolio returns 200 200
 PASS 390: /portfolio renders a heading
 PASS 390: /portfolio has no console errors
@@ -381,9 +446,10 @@ PASS 1280: / link /what-if 200
 PASS 1280: / link /cases 200
 PASS 1280: / link /how-it-works 200
 PASS 1280: / link /results 200
+PASS 1280: / link /judges 200
 PASS 1280: / link /screen/13645992 200
-PASS 1280: / link /screen/01544410 200
-PASS 1280: / link /screen/07387595 200
+PASS 1280: / link /screen/01965149 200
+PASS 1280: / link /screen/01959090 200
 PASS 1280: / link /screen/13645992?tour=1 200
 PASS 1280: / link /lv 200
 PASS 1280: / link /ee 200
@@ -401,6 +467,7 @@ PASS 1280: /screen link /what-if 200
 PASS 1280: /screen link /cases 200
 PASS 1280: /screen link /how-it-works 200
 PASS 1280: /screen link /results 200
+PASS 1280: /screen link /judges 200
 PASS 1280: /screen link /llms.txt 200
 PASS 1280: /screen anchor #main has a target
 PASS 1280: /screen external links are https 3 links
@@ -413,6 +480,7 @@ PASS 1280: /screen/01544410 link /what-if 200
 PASS 1280: /screen/01544410 link /cases 200
 PASS 1280: /screen/01544410 link /how-it-works 200
 PASS 1280: /screen/01544410 link /results 200
+PASS 1280: /screen/01544410 link /judges 200
 PASS 1280: /screen/01544410 link /entity?q=01544410 200
 PASS 1280: /screen/01544410 link /llms.txt 200
 PASS 1280: /screen/01544410 anchor #main has a target
@@ -427,6 +495,7 @@ PASS 1280: /portfolio link /what-if 200
 PASS 1280: /portfolio link /cases 200
 PASS 1280: /portfolio link /how-it-works 200
 PASS 1280: /portfolio link /results 200
+PASS 1280: /portfolio link /judges 200
 PASS 1280: /portfolio link /llms.txt 200
 PASS 1280: /portfolio anchor #main has a target
 PASS 1280: /portfolio external links are https 3 links
@@ -439,6 +508,7 @@ PASS 1280: /what-if link /what-if 200
 PASS 1280: /what-if link /cases 200
 PASS 1280: /what-if link /how-it-works 200
 PASS 1280: /what-if link /results 200
+PASS 1280: /what-if link /judges 200
 PASS 1280: /what-if link /screen/10763268 200
 PASS 1280: /what-if link /screen/07343707 200
 PASS 1280: /what-if link /screen/01721624 200
@@ -636,6 +706,7 @@ PASS 1280: /how-it-works link /what-if 200
 PASS 1280: /how-it-works link /cases 200
 PASS 1280: /how-it-works link /how-it-works 200
 PASS 1280: /how-it-works link /results 200
+PASS 1280: /how-it-works link /judges 200
 PASS 1280: /how-it-works link /neo4j/neo4j-browser-50-percent-02873779.png 200
 PASS 1280: /how-it-works link /neo4j/neo4j-browser-saved-queries.png 200
 PASS 1280: /how-it-works link /llms.txt 200
@@ -657,6 +728,7 @@ PASS 1280: /results link /what-if 200
 PASS 1280: /results link /cases 200
 PASS 1280: /results link /how-it-works 200
 PASS 1280: /results link /results 200
+PASS 1280: /results link /judges 200
 PASS 1280: /results link /llms.txt 200
 PASS 1280: /results anchor #main has a target
 PASS 1280: /results anchor #headline has a target
@@ -664,14 +736,30 @@ PASS 1280: /results anchor #coverage has a target
 PASS 1280: /results anchor #performance has a target
 PASS 1280: /results anchor #parity has a target
 PASS 1280: /results anchor #limits has a target
-PASS 1280: /results external links are https 59 links
+PASS 1280: /results external links are https 63 links
 PASS 1280: /results every link and button has a name 0 unnamed
 PASS 1280: /results one h1 Results
+PASS 1280: /judges link / 200
+PASS 1280: /judges link /screen 200
+PASS 1280: /judges link /portfolio 200
+PASS 1280: /judges link /what-if 200
+PASS 1280: /judges link /cases 200
+PASS 1280: /judges link /how-it-works 200
+PASS 1280: /judges link /results 200
+PASS 1280: /judges link /judges 200
+PASS 1280: /judges link /screen/13645992 200
+PASS 1280: /judges link /llms.txt 200
+PASS 1280: /judges anchor #main has a target
+PASS 1280: /judges anchor #walkthrough has a target
+PASS 1280: /judges external links are https 17 links
+PASS 1280: /judges every link and button has a name 0 unnamed
+PASS 1280: /judges one h1 For judges
 PASS 1280: header nav Screen
 PASS 1280: header nav Portfolio
 PASS 1280: header nav What if
 PASS 1280: header nav How it works
 PASS 1280: header nav Results
+PASS 1280: header nav For judges
 PASS 1280: wordmark returns home
 PASS 1280: five surface tabs on the home page 5
 PASS 1280: tab 1 selected
@@ -705,7 +793,7 @@ PASS 1280: graph text is legible 17.0 px
 PASS 1280: graph owner toggles by keyboard
 PASS 1280: suggestions list only screenable company numbers 01126618
 PASS 1280: arrow keys select a suggestion 1
-PASS 1280: Enter opens the selected suggestion http://127.0.0.1:57207/screen/01126618
+PASS 1280: Enter opens the selected suggestion http://127.0.0.1:64821/screen/01126618
 PASS 1280: back returns to the previous company
 PASS 1280: forward returns to the next company
 PASS 1280: direct load and refresh of /screen/01544410
@@ -713,9 +801,9 @@ PASS 1280: console chunk not loaded before opening
 PASS 1280: tour chunk not loaded before starting
 PASS 1280: console toggle expands
 PASS 1280: console shows the memo statement
-PASS 1280: console runs the memo's ofac_50 query 1 row in 6.0 ms. 1 rows shown
+PASS 1280: console runs the memo's ofac_50 query 1 row in 4.3 ms of engine time (parse 0.0, plan 0.4, execute 3.8 ms; plan cache hit-raw-fastpath). 1 rows shown
 PASS 1280: console runs an edited query 02873779 ROBINBEST LIMITED
-PASS 1280: console caps rows at 200 500 rows in 1.6 ms, showing the first 200. 200
+PASS 1280: console caps rows at 200 500 rows in 1.6 ms of engine time (parse 0.2, plan 0.0, execute 1.3 ms; plan cache miss), showing the first 200. 200
 PASS 1280: console rejects a write The query did not run Read-only console: CREATE would change the store, so it wa
 PASS 1280: console stops a slow query after 5 s 5.1 s, The query did not run Stopped after 5 s. The store for 02873779 was reloaded; add a LIMIT 
 PASS 1280: store unchanged after the refused write 1
@@ -724,7 +812,7 @@ PASS 1280: memo JSON export parses with store sha and statements 2 owners, 11 st
 PASS 1280: memo permalink copied https://trylinkmap.vercel.app/screen/07387595
 PASS 1280: filing note copied as plain text with verdicts, chain, register pages and statements 40 lines
 PASS 1280: print view hides controls and shows the permalink [true,true,true]
-PASS 1280: memo prints to PDF 242381 bytes
+PASS 1280: memo prints to PDF 242413 bytes
 PASS 1280: what-if lists the owners 1
 PASS 1280: what-if designation is discarded and the copy restored 1 what-if designation existed while the statement ran; after the delete 0 remain, and the ruling and the node and edge c
 PASS 1280: what-if states the outcome Designating Cma Cgm S.A. alone changes this company from not blocked to blocked.
@@ -740,6 +828,48 @@ PASS 1280: tour Done closes
 PASS 1280: blocked memo says what the block rests on Rests on 3 records; removing any one unblocks it: the PSC statements on 13337949 and 13645992, and OFAC SDN entry 55956.
 PASS 1280: blocked memo says it was checked live Checked live on 8 Dec: both ownership hops match the Companies House register and Mr Zhongbiao Zhu is still on the OFAC SDN list of 7 Dec, so the chain is intact.
 PASS 1280: memo outside the 25 shows no proof lines
+PASS 1280: 02873779 set-aside offers the records setaside_check.txt lists 4 on the page, 4 in the check
+PASS 1280: 02873779 set-aside starts blocked
+PASS 1280: 02873779 record 1 toggles to set aside
+PASS 1280: 02873779 record 1 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 5.6 ms.
+PASS 1280: 02873779 record 1 restores
+PASS 1280: 02873779 record 2 toggles to set aside
+PASS 1280: 02873779 record 2 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 6.5 ms.
+PASS 1280: 02873779 record 2 restores
+PASS 1280: 02873779 record 3 toggles to set aside
+PASS 1280: 02873779 record 3 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 5.9 ms.
+PASS 1280: 02873779 record 3 restores
+PASS 1280: 02873779 record 4 toggles to set aside
+PASS 1280: 02873779 record 4 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (5 in the loaded graph, 4 in the scratch copy); queries/ofac_50.cypher ran in 6.4 ms.
+PASS 1280: 02873779 record 4 restores
+PASS 1280: 02873779 set-aside: records that unblock it alone match setaside_check.txt 1 on the page, 1 in the check
+PASS 1280: 02873779 two records set aside together
+PASS 1280: 02873779 set-aside fits 1280 px
+PASS 1280: 02873779 restore every record clears the set-aside
+PASS 1280: 02873779 memo verdict unchanged after set-asides
+PASS 1280: 13645992 set-aside offers the records setaside_check.txt lists 3 on the page, 3 in the check
+PASS 1280: 13645992 set-aside starts blocked
+PASS 1280: 13645992 record 1 toggles to set aside
+PASS 1280: 13645992 record 1 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (4 in the loaded graph, 3 in the scratch copy); queries/ofac_50.cypher ran in 5.4 ms.
+PASS 1280: 13645992 record 1 restores
+PASS 1280: 13645992 record 2 toggles to set aside
+PASS 1280: 13645992 record 2 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (4 in the loaded graph, 3 in the scratch copy); queries/ofac_50.cypher ran in 5.7 ms.
+PASS 1280: 13645992 record 2 restores
+PASS 1280: 13645992 record 3 toggles to set aside
+PASS 1280: 13645992 record 3 rebuilt without exactly one relationship Rebuilt without 1 stored relationship (4 in the loaded graph, 3 in the scratch copy); queries/ofac_50.cypher ran in 4.7 ms.
+PASS 1280: 13645992 record 3 restores
+PASS 1280: 13645992 set-aside: records that unblock it alone match setaside_check.txt 3 on the page, 3 in the check
+PASS 1280: 13645992 two records set aside together
+PASS 1280: 13645992 set-aside fits 1280 px
+PASS 1280: 13645992 restore every record clears the set-aside
+PASS 1280: 13645992 memo verdict unchanged after set-asides
+PASS 1280: console Explain returns Relate's plan without running Planned, not run, in 11.7 ms of engine time (parse 6.6, plan 0.9, execute 4.2 ms; plan cache miss).
+PASS 1280: plan is labelled live from relate-wasm Live from @relate/relate-wasm 1.5.0 in this tab, on the grap
+PASS 1280: console Profile shows rows, time and hits per operator 1 row in 11.2 ms of engine time (parse 6.5, plan 0.8, execute 3.8 ms; plan cache miss).
+PASS 1280: console shows Relate's notices 1 notices
+PASS 1280: every memo statement profiled with engine time and notices 15 rows; 15 statements profiled in 50.7 ms of engine time; Relate raised notices on 15 of them.
+PASS 1280: Show plan loads that statement and profiles it witness
+PASS 1280: console with plans fits 1280 px
 PASS 1280: /portfolio returns 200 200
 PASS 1280: /portfolio renders a heading
 PASS 1280: /portfolio has no console errors
@@ -747,5 +877,5 @@ PASS 1280: /what-if returns 200 200
 PASS 1280: /what-if renders a heading
 PASS 1280: /what-if has no console errors
 PASS 1280: no page errors
-749 of 749 passed
+879 of 879 passed
 0 failed

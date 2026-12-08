@@ -16,6 +16,7 @@ const Latvia = lazyRoute(() => import('@/lv/LvPage'));
 const Estonia = lazyRoute(() => import('@/country/EePage'));
 const Slovakia = lazyRoute(() => import('@/country/SkPage'));
 const Cases = lazyRoute(() => import('@/pages/Cases'));
+const Judges = lazyRoute(() => import('@/pages/Judges'));
 
 const withSuspense = (node: React.ReactNode) => <Suspense fallback={<div className="min-h-[150vh]" />}>{node}</Suspense>;
 
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
       { path: 'ee/:regcode?', element: withSuspense(<Estonia />) },
       { path: 'sk/:regcode?', element: withSuspense(<Slovakia />) },
       { path: 'cases/:slug?', element: withSuspense(<Cases />) },
+      { path: 'judges', element: withSuspense(<Judges />) },
       { path: '*', element: <NotFound /> },
     ],
   },

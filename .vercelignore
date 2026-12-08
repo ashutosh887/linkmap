@@ -61,3 +61,7 @@ web/public/linkmap-web.json.gz
 !results/crossborder_chains.txt
 !results/forecast_score.txt
 !results/relate_upstream.txt
+!results/relate_footprint.txt
+!results/web_interaction_check_live.txt
+!results/live_source_check.txt
+!results/readme_numbers.json

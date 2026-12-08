@@ -218,7 +218,7 @@ for (const width of [390, 1280]) {
   await page.fill('#query', 'saderat');
   await page.click('#search-button');
   await page.waitForFunction(() => /No match for "saderat"/.test((document.getElementById('suggestions')?.innerText ?? '')));
-  record(`${width}: empty search explains prefix matching`, /start of a company name or its number\. Try "bank saderat"/.test(await page.locator('#suggestions').innerText()));
+  record(`${width}: empty search explains prefix matching`, /start of a company name or its number\. Try "chelsea football"/.test(await page.locator('#suggestions').innerText()));
   await page.screenshot({ path: join(shots, `web_${width}_search_empty.png`), fullPage: false });
   await page.locator('#suggestions .action').click();
   await page.waitForFunction(() => /any word in the name/.test((document.getElementById('suggestions')?.innerText ?? '')), null, { timeout: 120000 });

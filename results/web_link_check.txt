@@ -1,5 +1,6 @@
 PASS README.md
 PASS linkmap.rl
+PASS results/agent_ab_stats.txt
 PASS results/agent_ab_summary_deepseek-v3.2.txt
 PASS results/badge_check.txt
 PASS results/bolt_check.txt
@@ -11,11 +12,13 @@ PASS results/eval_results.txt
 PASS results/extension_counts.txt
 PASS results/forecast_score.txt
 PASS results/four_regime_counts.txt
+PASS results/fresh_clone.txt
 PASS results/gleif_layer_counts.txt
 PASS results/graph_counts.txt
 PASS results/handcheck_live.txt
 PASS results/incomplete_counts.txt
 PASS results/independent_walk.txt
+PASS results/live_source_check.txt
 PASS results/lv_counts.txt
 PASS results/lv_four_regime_counts.txt
 PASS results/mcp_transcript.txt
@@ -28,6 +31,8 @@ PASS results/person_matching.txt
 PASS results/portfolio_check.txt
 PASS results/post_designation_transfers.txt
 PASS results/psc_flags_counts.txt
+PASS results/readme_numbers.json
+PASS results/relate_footprint.txt
 PASS results/relate_http_check.txt
 PASS results/relate_upstream.txt
 PASS results/rings_handcheck_live.txt
@@ -38,10 +43,12 @@ PASS results/saved_queries_check.txt
 PASS results/search_timing.txt
 PASS results/shard_stats.txt
 PASS results/store_info.json
+PASS results/support_set.txt
 PASS results/usefulness.txt
 PASS results/web_api_parity.txt
 PASS results/web_api_parity_local.txt
 PASS results/web_api_timing.txt
+PASS results/web_interaction_check_live.txt
 PASS results/what_if_check.txt
 PASS results/what_if_handcheck.txt
 PASS scripts/bolt/bolt_check.mjs
@@ -75,4 +82,4 @@ PASS scripts/what_if_check.py
 PASS scripts/what_if_handcheck.py
 PASS web/scripts/badge_check.mjs
 PASS web/scripts/portfolio_check.mjs
-77 of 77 linked repo paths and routes exist
+84 of 84 linked repo paths and routes exist

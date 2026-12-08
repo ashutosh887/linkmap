@@ -35,7 +35,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 md:flex">
           {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to} className={linkClass}>
+            <NavLink key={item.to} to={item.to} className={(state) => cn(linkClass(state), 'wide' in item && 'max-lg:hidden')}>
               {item.label}
             </NavLink>
           ))}

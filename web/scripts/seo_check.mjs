@@ -21,6 +21,7 @@ const routes = [
   { path: '/how-it-works', types: ['Dataset', 'FAQPage', 'SoftwareSourceCode', 'BreadcrumbList'] },
   { path: '/results', types: ['Dataset', 'SoftwareSourceCode', 'BreadcrumbList'] },
   { path: '/cases', types: ['Dataset', 'BreadcrumbList'] },
+  { path: '/judges', types: ['SoftwareSourceCode', 'BreadcrumbList'] },
   ...caseSlugs.map((slug) => ({ path: `/cases/${slug}`, types: ['Article', 'BreadcrumbList'] })),
 ];
 

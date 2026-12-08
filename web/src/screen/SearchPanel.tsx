@@ -87,7 +87,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
       <div className={action ? 'flex items-start gap-2' : undefined}>
         <form onSubmit={submit} role="search" autoComplete="off" className={action ? 'min-w-0 flex-1' : compact ? undefined : 'max-w-2xl'}>
           <label htmlFor="query" className={compact ? 'sr-only' : 'mb-2 block text-sm font-medium'}>Company number or name</label>
-          <p id="query-hint" className="sr-only">A number such as 01544410 or SC123456, or the first words of the name.</p>
+          <p id="query-hint" className="sr-only">A number such as 01965149 or SC123456, or the first words of the name.</p>
           <Command shouldFilter={false} className="overflow-visible rounded-none! bg-transparent p-0" loop>
             <InputGroup className={compact ? 'h-11 bg-background' : 'h-14 rounded-lg bg-background shadow-xs'}>
               <InputGroupAddon>
@@ -99,7 +99,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
                 value={query}
                 onChange={(event) => onQueryChange(event.target.value)}
                 onKeyDown={keyDown}
-                placeholder="01544410 or bank saderat"
+                placeholder="01965149 or chelsea football"
                 aria-describedby="query-hint"
                 className="text-base md:text-base"
               />
@@ -144,7 +144,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
             <Callout title={`No match for "${suggestions.query}"`}>
               {suggestions.everyWord
                 ? 'No company name has a word starting with every word you typed. Check the spelling, or try fewer words.'
-                : 'Search matches the start of a company name or its number. Try "bank saderat" rather than "saderat", or search every word in the names.'}
+                : 'Search matches the start of a company name or its number. Try "chelsea football" rather than "football", or search every word in the names.'}
               {suggestions.everyWord ? null : <div className="mt-3">{everyWordButton()}</div>}
             </Callout>
           )}

@@ -60,6 +60,13 @@ export const ROUTES = {
     image: '/og/results.png',
     crumb: 'Cases',
   },
+  judges: {
+    path: '/judges',
+    title: 'For judges: LinkMap against the rubric, with evidence',
+    description: 'For Relate hackathon judges: each rubric line, what LinkMap offers for it and a link to the evidence, then a 60-second walk through a blocked memo.',
+    image: '/og/results.png',
+    crumb: 'For judges',
+  },
 } satisfies Record<string, RouteMeta>;
 
 export type RouteKey = keyof typeof ROUTES;

@@ -22,6 +22,7 @@ const GROUPS = [
     links: [
       { label: 'How it works', to: '/how-it-works' },
       { label: 'Results', to: '/results' },
+      { label: 'For judges', to: '/judges' },
       { label: 'Open in Neo4j', to: '/how-it-works#open-in' },
       { label: 'Data and licences', to: '/how-it-works#sources' },
     ],

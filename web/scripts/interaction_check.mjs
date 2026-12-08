@@ -17,7 +17,7 @@ const check = (name, ok, detail = '') => {
   lines.push(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ` ${detail}` : ''}`);
 };
 const ready = (page) => page.waitForFunction(() => window.__linkmap?.ready || window.__linkmap?.error, null, { timeout: 120000 });
-const routes = ['/', '/screen', '/screen/01544410', '/portfolio', '/what-if', '/how-it-works', '/results'];
+const routes = ['/', '/screen', '/screen/01544410', '/portfolio', '/what-if', '/how-it-works', '/results', '/judges'];
 
 for (const width of [390, 1280]) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
@@ -62,7 +62,7 @@ for (const width of [390, 1280]) {
       await page.getByRole('button', { name: 'Open menu' }).click();
       const dialog = page.getByRole('dialog');
       await dialog.waitFor();
-      for (const name of ['Home', 'Screen', 'Portfolio', 'What if', 'How it works', 'Results', 'GitHub']) {
+      for (const name of ['Home', 'Screen', 'Portfolio', 'What if', 'How it works', 'Results', 'For judges', 'GitHub']) {
         check(`${tag} mobile menu has ${name}`, (await dialog.getByRole('link', { name }).count()) > 0);
       }
       await dialog.getByRole('link', { name: 'How it works' }).click();
@@ -70,7 +70,7 @@ for (const width of [390, 1280]) {
       await page.waitForTimeout(600);
       check(`${tag} mobile menu navigates and closes`, (await page.getByRole('dialog').count()) === 0);
     } else {
-      for (const [name, url] of [['Screen', '/screen'], ['Portfolio', '/portfolio'], ['What if', '/what-if'], ['How it works', '/how-it-works'], ['Results', '/results']]) {
+      for (const [name, url] of [['Screen', '/screen'], ['Portfolio', '/portfolio'], ['What if', '/what-if'], ['How it works', '/how-it-works'], ['Results', '/results'], ['For judges', '/judges']]) {
         await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click();
         await page.waitForURL(`**${url}`);
         check(`${tag} header nav ${name}`, page.url().endsWith(url));
@@ -370,6 +370,82 @@ for (const width of [390, 1280]) {
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
     check(`${tag} memo outside the 25 shows no proof lines`, (await page.locator('[data-testid^="proof-"]').count()) === 0);
+    await page.close();
+  });
+
+  const fitsWidth = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+  await step(12, async () => {
+    const checkFile = readFileSync(join(web, '..', 'results', 'setaside_check.txt'), 'utf8');
+    for (const number of ['02873779', '13645992']) {
+      const expected = checkFile.match(new RegExp(`^AGREE .*\\(?${number}\\)?: page offers (\\d+) records, (\\d+) unblock it alone`, 'm'));
+      const page = await open(`/screen/${number}`);
+      await ready(page);
+      await page.waitForSelector('[data-testid="set-aside-record"]', { timeout: 60000 });
+      const records = page.locator('[data-testid="set-aside-record"]');
+      const offered = await records.count();
+      check(`${tag} ${number} set-aside offers the records setaside_check.txt lists`, expected && offered === Number(expected[1]), `${offered} on the page, ${expected?.[1]} in the check`);
+      check(`${tag} ${number} set-aside starts blocked`, (await page.locator('[data-testid="set-aside-before"]').innerText()) === 'Blocked');
+      let unblocking = 0;
+      for (let index = 0; index < offered; index += 1) {
+        const toggle = records.nth(index).locator('[data-testid="set-aside-toggle"]');
+        await toggle.click();
+        await page.waitForFunction(() => window.__linkmap?.lastSetAside && document.querySelector('[data-testid="set-aside-summary"]'), null, { timeout: 30000 });
+        check(`${tag} ${number} record ${index + 1} toggles to set aside`, (await toggle.getAttribute('aria-pressed')) === 'true');
+        const after = await page.locator('[data-testid="set-aside-after"]').innerText();
+        const proof = await page.locator('[data-testid="set-aside-proof"]').innerText();
+        check(`${tag} ${number} record ${index + 1} rebuilt without exactly one relationship`, /^Rebuilt without 1 stored relationship \((\d+) in the loaded graph, (\d+) in the scratch copy\)/.test(proof) && (() => { const [, a, b] = proof.match(/\((\d+) in the loaded graph, (\d+) in/); return Number(a) - Number(b) === 1; })(), proof);
+        if (after !== 'Blocked') unblocking += 1;
+        await toggle.click();
+        await page.waitForFunction(() => !document.querySelector('[data-testid="set-aside-summary"]'));
+        check(`${tag} ${number} record ${index + 1} restores`, (await toggle.getAttribute('aria-pressed')) === 'false');
+      }
+      check(`${tag} ${number} set-aside: records that unblock it alone match setaside_check.txt`, expected && unblocking === Number(expected[2]), `${unblocking} on the page, ${expected?.[2]} in the check`);
+      await records.nth(0).locator('[data-testid="set-aside-toggle"]').click();
+      await page.waitForSelector('[data-testid="set-aside-summary"]');
+      await records.nth(1).locator('[data-testid="set-aside-toggle"]').click();
+      await page.waitForFunction(() => document.querySelector('[data-testid="set-aside-summary"]')?.textContent?.includes('these 2 records'), null, { timeout: 30000 });
+      check(`${tag} ${number} two records set aside together`, (await page.locator('[data-testid="set-aside-record"][data-aside="true"]').count()) === 2);
+      check(`${tag} ${number} set-aside fits ${width} px`, await fitsWidth(page));
+      await page.locator('[data-testid="set-aside-reset"]').click();
+      await page.waitForFunction(() => !document.querySelector('[data-testid="set-aside-record"][data-aside="true"]'));
+      check(`${tag} ${number} restore every record clears the set-aside`, (await page.locator('[data-testid="set-aside-summary"]').count()) === 0);
+      check(`${tag} ${number} memo verdict unchanged after set-asides`, (await page.locator('[data-testid="set-aside-before"]').innerText()) === 'Blocked');
+      await page.close();
+    }
+  });
+
+  await step(13, async () => {
+    const page = await open('/screen/02873779');
+    await ready(page);
+    await page.waitForSelector('[data-testid="company-number"]');
+    await page.locator('[data-testid="console-toggle"]').click();
+    await page.locator('[data-testid="console-editor"]').waitFor();
+    const settle = () => page.waitForFunction(() => document.querySelector('[data-testid="console-status"], [data-testid="console-error"]') && !document.querySelector('[data-testid="console-run"]')?.disabled, null, { timeout: 30000 });
+    await page.locator('[data-testid="console-explain"]').click();
+    await settle();
+    const explainStatus = await page.locator('[data-testid="console-status"]').innerText();
+    check(`${tag} console Explain returns Relate's plan without running`, explainStatus.startsWith('Planned, not run') && (await page.locator('[data-testid="console-plan-row"]').count()) > 0 && (await page.locator('[data-testid="console-table"]').count()) === 0, explainStatus);
+    const source = await page.locator('[data-testid="console-plan-source"]').innerText();
+    check(`${tag} plan is labelled live from relate-wasm`, /^Live from @relate\/relate-wasm \d+\.\d+\.\d+ in this tab/.test(source), source.slice(0, 60));
+    await page.locator('[data-testid="console-profile"]').click();
+    await settle();
+    const profileStatus = await page.locator('[data-testid="console-status"]').innerText();
+    const header = await page.locator('[data-testid="console-plan"] thead').innerText();
+    check(`${tag} console Profile shows rows, time and hits per operator`, /^1 row in [\d.]+ ms of engine time \(parse [\d.]+, plan [\d.]+, execute [\d.]+ ms/.test(profileStatus) && header.includes('DB hits') && (await page.locator('[data-testid="console-table"] tbody tr').count()) === 1, profileStatus);
+    const notices = await page.locator('[data-testid="console-notice"]').allInnerTexts();
+    check(`${tag} console shows Relate's notices`, notices.length > 0 && notices.some((text) => text.includes('Missing index')), `${notices.length} notices`);
+    await page.locator('[data-testid="memo-plans-run"]').click();
+    await page.waitForSelector('[data-testid="memo-plans-summary"]', { timeout: 60000 });
+    const planRows = await page.locator('[data-testid="memo-plans-row"]').count();
+    const summary = await page.locator('[data-testid="memo-plans-summary"]').innerText();
+    check(`${tag} every memo statement profiled with engine time and notices`, planRows === 15 && /^15 statements profiled in [\d.]+ ms of engine time; Relate raised notices on \d+ of them\.$/.test(summary), `${planRows} rows; ${summary}`);
+    await page.locator('[data-testid="memo-plans-row"][data-statement="witness"] [data-testid="memo-plans-show"]').click();
+    await settle();
+    const editor = await page.locator('[data-testid="console-editor"]').inputValue();
+    const selected = await page.locator('[data-testid="console-select"]').inputValue();
+    check(`${tag} Show plan loads that statement and profiles it`, selected === 'witness' && editor.includes('MATCH') && (await page.locator('[data-testid="console-plan"] thead').innerText()).includes('DB hits'), selected);
+    check(`${tag} console with plans fits ${width} px`, await fitsWidth(page));
     await page.close();
   });
 
