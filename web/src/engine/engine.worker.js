@@ -1,52 +1,15 @@
 import { extractClosure, indexShard, hasOwners, shardFile, shardPosition, TABLE_NAMES } from './closure.js';
+import { ingest } from './ingest.js';
+import { withoutRecords } from './setaside.js';
 
 const engineUrl = (file) => new URL(`/relate/${file}`, self.location.origin).href;
-const BATCH = 5000;
-const OWN_FIELDS = 'shares_lo: r[2], shares_hi: r[3], voting_lo: r[4], voting_hi: r[5], appoints: r[6], influence: r[7], notified_on: r[8]';
-const OWNED_FIELDS = `${OWN_FIELDS}, ceased_on: r[9]`;
-const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], candidates: r[5], alias_only: r[6], exact_id: r[7], match_strength: r[8]';
-const EU_LISTED_FIELDS = `${LISTED_FIELDS}, country_conflict: r[9]`;
-const ROW_WIDTHS = {
-  ukdesignated: 8, eudesignated: 5, legal_entities: 5, eu_listed_person: 10, eu_listed_company: 10, consolidates: 4, owned_person: 10, owned_company: 10,
-  listed_person: 10, listed_company: 10, uk_listed_person: 9, uk_listed_company: 9,
-};
-
-const NODE_STATEMENTS = [
-  ['companies', 'UNWIND $rows AS r CREATE (:Company {number: r[0], name: r[1], external: r[2], status: r[3]})'],
-  ['persons', 'UNWIND $rows AS r CREATE (:Person {key: r[0], name: r[1], birth_year: r[2], birth_month: r[3]})'],
-  ['sanctioned', 'UNWIND $rows AS r CREATE (:Sanctioned {sdn_id: r[0], name: r[1], type: r[2], programs: r[3]})'],
-  ['ukdesignated', 'UNWIND $rows AS r CREATE (:UKDesignated {id: r[0], uk_id: r[1], name: r[2], type: r[3], regime: r[4], designation_source: r[5], sanctions_imposed: r[6], designated_on: r[7]})'],
-  ['eudesignated', 'UNWIND $rows AS r CREATE (:EUDesignated {id: r[0], name: r[1], type: r[2], programme: r[3], listed_on: r[4]})'],
-  ['flags', 'UNWIND $rows AS r CREATE (:Flag {id: r[0], type: r[1], category: r[2], description: r[3]})'],
-  ['legal_entities', 'UNWIND $rows AS r CREATE (:LegalEntity {lei: r[0], name: r[1], country: r[2], ra: r[3], ra_entity_id: r[4]})'],
-];
-
-const relationshipStatement = (type, from, fromProperty, to, toProperty, fields) =>
-  `UNWIND $rows AS r MATCH (a:${from} {${fromProperty}: r[0]}) MATCH (b:${to} {${toProperty}: r[1]}) CREATE (a)-[:${type} {${fields}}]->(b)`;
-
-const RELATIONSHIP_STATEMENTS = [
-  ['owns_person', relationshipStatement('OWNS', 'Person', 'key', 'Company', 'number', OWN_FIELDS)],
-  ['owns_company', relationshipStatement('OWNS', 'Company', 'number', 'Company', 'number', OWN_FIELDS)],
-  ['owned_person', relationshipStatement('OWNED', 'Person', 'key', 'Company', 'number', OWNED_FIELDS)],
-  ['owned_company', relationshipStatement('OWNED', 'Company', 'number', 'Company', 'number', OWNED_FIELDS)],
-  ['controls_person', relationshipStatement('CONTROLS', 'Person', 'key', 'Company', 'number', OWN_FIELDS)],
-  ['controls_company', relationshipStatement('CONTROLS', 'Company', 'number', 'Company', 'number', OWN_FIELDS)],
-  ['listed_person', relationshipStatement('LISTED_AS', 'Person', 'key', 'Sanctioned', 'sdn_id', EU_LISTED_FIELDS)],
-  ['listed_company', relationshipStatement('LISTED_AS', 'Company', 'number', 'Sanctioned', 'sdn_id', EU_LISTED_FIELDS)],
-  ['uk_listed_person', relationshipStatement('UK_LISTED_AS', 'Person', 'key', 'UKDesignated', 'id', LISTED_FIELDS)],
-  ['uk_listed_company', relationshipStatement('UK_LISTED_AS', 'Company', 'number', 'UKDesignated', 'id', LISTED_FIELDS)],
-  ['eu_listed_person', relationshipStatement('EU_LISTED_AS', 'Person', 'key', 'EUDesignated', 'id', EU_LISTED_FIELDS)],
-  ['eu_listed_company', relationshipStatement('EU_LISTED_AS', 'Company', 'number', 'EUDesignated', 'id', EU_LISTED_FIELDS)],
-  ['has_flag', relationshipStatement('HAS_FLAG', 'Company', 'number', 'Flag', 'id', 'since: r[2], until: r[3]')],
-  ['has_lei', 'UNWIND $rows AS r MATCH (a:Company {number: r[0]}) MATCH (b:LegalEntity {lei: r[1]}) CREATE (a)-[:HAS_LEI]->(b)'],
-  ['consolidates', relationshipStatement('CONSOLIDATES', 'LegalEntity', 'lei', 'LegalEntity', 'lei', 'kind: r[2], in_psc_chain: r[3]')],
-];
-
 let relate;
 let isWasmTrap = () => false;
 let db;
 let wasmMemory;
 let manifest;
+let openedPayload;
+let openedNumber;
 const shardCache = new Map();
 const SHARD_CACHE_LIMIT = 3;
 
@@ -63,11 +26,12 @@ async function loadEngine() {
   relate = engine;
 }
 
-const execute = (statement, params) => {
-  const envelope = JSON.parse(db.execute(statement, params ? JSON.stringify(params) : null));
+const executeOn = (target, statement, params) => {
+  const envelope = JSON.parse(target.execute(statement, params ? JSON.stringify(params) : null));
   if (envelope.error) throw new Error(envelope.error);
   return envelope;
 };
+const execute = (statement, params) => executeOn(db, statement, params);
 
 const FETCH_ATTEMPTS = 4;
 const FETCH_TIMEOUT_MS = 6000;
@@ -123,16 +87,6 @@ async function shardFor(number) {
   return { ...entry, name, cached: false };
 }
 
-function ingest(payload) {
-  const run = (name, statement) => {
-    const width = ROW_WIDTHS[name];
-    const rows = width ? payload[name].map((row) => (row.length >= width ? row : [...row, ...Array(width - row.length).fill(null)])) : payload[name];
-    for (let offset = 0; offset < rows.length; offset += BATCH) execute(statement, { rows: rows.slice(offset, offset + BATCH) });
-  };
-  for (const [name, statement] of NODE_STATEMENTS) run(name, statement);
-  for (const [name, statement] of RELATIONSHIP_STATEMENTS) run(name, statement);
-}
-
 const counts = () => {
   const nodes = execute('MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label').rows;
   const relationships = execute('MATCH ()-[r]->() RETURN type(r) AS type, count(*) AS n ORDER BY type').rows;
@@ -167,7 +121,9 @@ async function openCompany({ number }) {
   const importStarted = performance.now();
   db.free();
   db = new relate.RelateDb();
-  ingest(payload);
+  openedPayload = payload;
+  openedNumber = number;
+  ingest(execute, payload);
   const importMs = performance.now() - importStarted;
   return {
     found: true,
@@ -195,15 +151,30 @@ const withoutLiterals = (statement) => statement
   .replace(/\/\/[^\n]*/g, ' ')
   .replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`[^`]*`/g, "''");
 
-function consoleRun({ statement, params }) {
+const PLAN_PREFIX = /^\s*(EXPLAIN|PROFILE)\b/i;
+const PREFIX_OF = { explain: 'EXPLAIN', profile: 'PROFILE' };
+
+function consoleRun({ statement, params, mode = 'run' }) {
   const bare = withoutLiterals(statement);
   const write = bare.match(WRITE_CLAUSE);
   if (write) throw new Error(`Read-only console: ${write[1].toUpperCase()} would change the store, so it was not run. Use MATCH, WITH, UNWIND, CALL subqueries and RETURN.`);
   if (/;\s*\S/.test(bare)) throw new Error('Run one statement at a time.');
+  const trimmed = statement.trim().replace(/;\s*$/, '');
+  const typed = bare.match(PLAN_PREFIX)?.[1]?.toLowerCase();
+  const ran = (typed || mode === 'run') ? trimmed : `${PREFIX_OF[mode]} ${trimmed}`;
   const started = performance.now();
-  const envelope = execute(statement.trim().replace(/;\s*$/, ''), params);
+  const envelope = execute(ran, params);
   const rows = envelope.rows ?? [];
-  return { rows: rows.slice(0, CONSOLE_ROW_CAP), total: rows.length, capped: rows.length > CONSOLE_ROW_CAP, elapsedMs: envelope.elapsed_ms ?? performance.now() - started };
+  return {
+    rows: rows.slice(0, CONSOLE_ROW_CAP),
+    total: rows.length,
+    capped: rows.length > CONSOLE_ROW_CAP,
+    elapsedMs: envelope.elapsed_ms ?? performance.now() - started,
+    mode: typed ?? mode,
+    timing: { parseMs: envelope.parse_ms ?? null, planMs: envelope.plan_ms ?? null, executeMs: envelope.execute_ms ?? null, planCache: envelope.plan_cache ?? null },
+    notifications: envelope.notifications ?? [],
+    plan: envelope.plan ?? null,
+  };
 }
 
 const WHAT_IF_DESIGNATE = "MATCH (p) WHERE coalesce(p.key, p.number) = $id CREATE (p)-[:LISTED_AS {exact_id: true, whatif: true}]->(:Sanctioned {sdn_id: 'what-if', name: 'WHAT-IF DESIGNATION', whatif: true})";
@@ -223,6 +194,31 @@ function whatIf({ ofacStatement, number, ownerId }) {
   return { before, after, created, insideNodes, leftNodes, restored };
 }
 
+const RELATIONSHIP_TOTAL = 'MATCH ()-[r]->() RETURN count(r) AS n';
+
+function setAside({ ofacStatement, number, records }) {
+  if (!openedPayload || openedNumber !== number) throw new Error(`The graph loaded in this tab is not ${number}'s. Reload the memo and try again.`);
+  const before = execute(ofacStatement, { number }).rows[0] ?? null;
+  const relationshipsBefore = execute(RELATIONSHIP_TOTAL).rows[0].n;
+  const { payload, removed } = withoutRecords(openedPayload, records);
+  const scratch = new relate.RelateDb();
+  try {
+    const run = (statement, params) => executeOn(scratch, statement, params);
+    ingest(run, payload);
+    const screened = run(ofacStatement, { number });
+    return {
+      before,
+      after: screened.rows[0] ?? null,
+      removed,
+      relationshipsBefore,
+      relationshipsAfter: run(RELATIONSHIP_TOTAL).rows[0].n,
+      engineMs: screened.elapsed_ms,
+    };
+  } finally {
+    scratch.free();
+  }
+}
+
 self.onmessage = async (event) => {
   const message = event.data;
   try {
@@ -239,6 +235,8 @@ self.onmessage = async (event) => {
       send({ id: message.id, result: await openCompany(message) });
     } else if (message.op === 'console') {
       send({ id: message.id, result: consoleRun(message) });
+    } else if (message.op === 'setaside') {
+      send({ id: message.id, result: setAside(message) });
     } else if (message.op === 'whatif') {
       send({ id: message.id, result: whatIf(message) });
     } else if (message.op === 'run') {

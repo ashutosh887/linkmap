@@ -63,26 +63,90 @@ export interface WhatIfRun {
   restored: boolean;
 }
 
+export interface SetAsideRecord {
+  kind: 'ownership' | 'listing';
+  from: string;
+  to: string;
+  notifiedOn: string | null;
+}
+
+export interface SetAsideRun {
+  before: unknown;
+  after: unknown;
+  removed: number;
+  relationshipsBefore: number;
+  relationshipsAfter: number;
+  engineMs: number;
+}
+
+export const runSetAside = (ofacStatement: string, number: string, records: SetAsideRecord[]) =>
+  call<SetAsideRun>({ op: 'setaside', ofacStatement, number, records });
+
 export const runWhatIf = (ofacStatement: string, number: string, ownerId: string) =>
   call<WhatIfRun>({ op: 'whatif', ofacStatement, number, ownerId });
+
+export type ConsoleMode = 'run' | 'explain' | 'profile';
+
+export interface PlanActual {
+  rows: number;
+  time_ms: number;
+  total_time_ms: number;
+  db_hits: number;
+  memory_bytes: number;
+}
+
+export interface PlanNotice {
+  code: string;
+  severity: string;
+  category: string;
+  title: string;
+  description: string;
+  remedy?: string | null;
+}
+
+export interface PlanNode {
+  operator: string;
+  details: string;
+  estimated_rows: number | null;
+  actual: PlanActual | null;
+  children: PlanNode[];
+  warnings: PlanNotice[];
+}
+
+export interface QueryPlan {
+  schema: string;
+  profiled: boolean;
+  root: PlanNode;
+}
+
+export interface EngineTiming {
+  parseMs: number | null;
+  planMs: number | null;
+  executeMs: number | null;
+  planCache: string | null;
+}
 
 export interface ConsoleResult {
   rows: Record<string, unknown>[];
   total: number;
   capped: boolean;
   elapsedMs: number;
+  mode: ConsoleMode;
+  timing: EngineTiming;
+  notifications: PlanNotice[];
+  plan: QueryPlan | null;
 }
 
 export const CONSOLE_TIMEOUT_MS = 5000;
 
-export async function runConsole(statement: string, params: Record<string, unknown>, reopen: string): Promise<ConsoleResult> {
+export async function runConsole(statement: string, params: Record<string, unknown>, reopen: string, mode: ConsoleMode = 'run'): Promise<ConsoleResult> {
   const target = worker;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new Error('timeout')), CONSOLE_TIMEOUT_MS);
   });
   try {
-    return await Promise.race([call<ConsoleResult>({ op: 'console', statement, params }), timeout]);
+    return await Promise.race([call<ConsoleResult>({ op: 'console', statement, params, mode }), timeout]);
   } catch (error) {
     if (error instanceof Error && error.message === 'timeout') {
       if (worker === target) {

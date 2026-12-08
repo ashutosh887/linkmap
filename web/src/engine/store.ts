@@ -21,6 +21,7 @@ export interface Diagnostics {
   lastMemoQueryMs?: number;
   lastMarkdown?: string;
   lastWhatIf?: unknown;
+  lastSetAside?: unknown;
   lastJson?: string;
   lastFilingNote?: string;
   lastError?: string;

@@ -1,10 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { CheckIcon, CopyIcon, LinkIcon, PlayIcon, RotateCcwIcon, TerminalIcon } from 'lucide-react';
+import { CheckIcon, CopyIcon, GaugeIcon, LinkIcon, ListTreeIcon, PlayIcon, RotateCcwIcon, TerminalIcon } from 'lucide-react';
 import { Callout } from '@/components/Callout';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CONSOLE_TIMEOUT_MS, runConsole, type ConsoleResult } from '@/engine/client';
-import { DEFAULT_QUERY_ID, LIBRARY, libraryQuery, matchingQuery, referencedParams, type LibraryQuery, type ParamValue } from './consoleLibrary';
+import { CONSOLE_TIMEOUT_MS, runConsole, type ConsoleMode, type ConsoleResult } from '@/engine/client';
+import { DEFAULT_QUERY_ID, LIBRARY, libraryQuery, matchingQuery, paramsFor, referencedParams, type LibraryQuery } from './consoleLibrary';
+import { MemoPlans } from './MemoPlans';
+import { PlanView, TimingLine } from './PlanView';
 import { permalinkUrl, readPermalink, writePermalink } from './consolePermalink';
 import { relateCommand } from './relateCli';
 
@@ -40,28 +42,15 @@ export default function CypherConsole({ number }: { number: string }) {
   const [start] = useState(startingState);
   const [selected, setSelected] = useState(start.id);
   const [text, setText] = useState(start.text);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<ConsoleMode | null>(null);
   const [result, setResult] = useState<ConsoleResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<Copied>(null);
+  const consoleTop = useRef<HTMLDivElement>(null);
   const touched = useRef(start.id !== DEFAULT_QUERY_ID || start.text !== defaultQuery().statement);
 
-  const params = useMemo(() => {
-    const known: Record<string, ParamValue> = {
-      number,
-      total: window.__linkmap?.witnessTotalEdges ?? 0,
-      ...Object.assign({}, ...LIBRARY.map((query) => query.defaults)),
-      ...(libraryQuery(selected)?.defaults ?? {}),
-    };
-    const supplied: Record<string, ParamValue> = {};
-    for (const name of referencedParams(text)) {
-      const value = known[name];
-      if (value !== undefined) supplied[name] = value;
-    }
-    return supplied;
-  }, [number, selected, text]);
+  const params = useMemo(() => paramsFor(text, selected, number), [number, selected, text]);
 
-  const missing = referencedParams(text).filter((name) => !(name in params));
   const current = libraryQuery(selected);
 
   useEffect(() => {
@@ -84,22 +73,31 @@ export default function CypherConsole({ number }: { number: string }) {
     setError(null);
   };
 
-  const execute = async () => {
-    if (missing.length) {
+  const execute = async (mode: ConsoleMode = 'run', statement = text, queryParams = params) => {
+    const absent = referencedParams(statement).filter((name) => !(name in queryParams));
+    if (absent.length) {
       setResult(null);
-      setError(`No value for ${missing.map((name) => `$${name}`).join(', ')}. The console supplies ${Object.keys(params).length ? Object.keys(params).map((name) => `$${name}`).join(', ') : 'no parameters'} for this query.`);
+      setError(`No value for ${absent.map((name) => `$${name}`).join(', ')}. The console supplies ${Object.keys(queryParams).length ? Object.keys(queryParams).map((name) => `$${name}`).join(', ') : 'no parameters'} for this query.`);
       return;
     }
-    setBusy(true);
+    setBusy(mode);
     setError(null);
     try {
-      setResult(await runConsole(text, params, number));
+      setResult(await runConsole(statement, queryParams, number, mode));
     } catch (failure) {
       setResult(null);
       setError(failure instanceof Error ? failure.message : String(failure));
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
+  };
+
+  const showPlan = (id: string) => {
+    const query = libraryQuery(id);
+    if (!query) return;
+    pick(id);
+    consoleTop.current?.scrollIntoView({ block: 'start' });
+    void execute('profile', query.statement, paramsFor(query.statement, id, number));
   };
 
   const copy = async (kind: Exclude<Copied, null>, value: string) => {
@@ -112,7 +110,7 @@ export default function CypherConsole({ number }: { number: string }) {
   const paramList = Object.entries(params).map(([name, value]) => `$${name} = ${String(value)}`).join(', ');
 
   return (
-    <div data-testid="console" className="space-y-3">
+    <div ref={consoleTop} data-testid="console" className="scroll-mt-20 space-y-3">
       {start.unreadable ? (
         <p data-testid="console-link-unreadable" className="text-sm text-muted-foreground">The query in this link could not be read, so the console opened on {DEFAULT_QUERY_ID}.</p>
       ) : null}
@@ -161,9 +159,17 @@ export default function CypherConsole({ number }: { number: string }) {
         className="block max-h-[28rem] min-h-48 w-full resize-y rounded-md border border-border bg-card p-3 font-mono text-sm leading-relaxed text-foreground outline-none focus-visible:ring-3 focus-visible:ring-primary"
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" data-testid="console-run" className="h-11 gap-1.5 px-4" disabled={busy || !text.trim()} onClick={() => void execute()}>
+        <Button type="button" data-testid="console-run" className="h-11 gap-1.5 px-4" disabled={busy !== null || !text.trim()} onClick={() => void execute()}>
           <PlayIcon />
-          {busy ? 'Running' : 'Run'}
+          {busy === 'run' ? 'Running' : 'Run'}
+        </Button>
+        <Button type="button" variant="outline" data-testid="console-explain" className="h-11 gap-1.5" disabled={busy !== null || !text.trim()} onClick={() => void execute('explain')}>
+          <ListTreeIcon />
+          {busy === 'explain' ? 'Planning' : 'Explain'}
+        </Button>
+        <Button type="button" variant="outline" data-testid="console-profile" className="h-11 gap-1.5" disabled={busy !== null || !text.trim()} onClick={() => void execute('profile')}>
+          <GaugeIcon />
+          {busy === 'profile' ? 'Profiling' : 'Profile'}
         </Button>
         <Button type="button" variant="outline" size="sm" className="h-11 gap-1.5" onClick={() => void copy('query', text)} aria-label="Copy the query">
           {copied === 'query' ? <CheckIcon /> : <CopyIcon />}
@@ -179,7 +185,7 @@ export default function CypherConsole({ number }: { number: string }) {
         </Button>
       </div>
       <p id={hintId} data-testid="console-params" className="text-sm text-muted-foreground">
-        Parameters: {paramList || 'none'}. Read-only, {CONSOLE_TIMEOUT_MS / 1000} s limit, first 200 rows. Ctrl or Cmd + Enter runs.
+        Parameters: {paramList || 'none'}. Read-only, {CONSOLE_TIMEOUT_MS / 1000} s limit, first 200 rows. Ctrl or Cmd + Enter runs. Explain shows Relate's plan without running the statement; Profile runs it and adds rows, time and hits per operator.
       </p>
       <div role="alert" aria-live="assertive">
         {error ? (
@@ -189,7 +195,9 @@ export default function CypherConsole({ number }: { number: string }) {
       <div aria-live="polite">
         {result ? (
           <p data-testid="console-status" className="text-sm text-muted-foreground">
-            {result.total} row{result.total === 1 ? '' : 's'} in {result.elapsedMs.toFixed(1)} ms{result.capped ? ', showing the first 200' : ''}.
+            {result.mode === 'explain' ? `Planned, not run, in ${result.elapsedMs.toFixed(1)} ms of engine time (` : `${result.total} row${result.total === 1 ? '' : 's'} in ${result.elapsedMs.toFixed(1)} ms of engine time (`}
+            <TimingLine timing={result.timing} />
+            {result.mode !== 'explain' && result.capped ? '), showing the first 200.' : ').'}
           </p>
         ) : null}
       </div>
@@ -215,6 +223,8 @@ export default function CypherConsole({ number }: { number: string }) {
           </Table>
         </div>
       ) : null}
+      {result ? <PlanView result={result} /> : null}
+      <MemoPlans number={number} busy={busy !== null} onShow={showPlan} />
     </div>
   );
 }

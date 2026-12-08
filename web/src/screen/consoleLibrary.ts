@@ -3,6 +3,7 @@ import postDesignationTransfers from '../../../queries/post_designation_transfer
 import ownershipRings from '../../../queries/ownership_rings.cypher?raw';
 import ofac50All from '../../../queries/ofac_50_all.cypher?raw';
 import ukOwnedOrControlledAll from '../../../queries/uk_owned_or_controlled_all.cypher?raw';
+import setAsideRecords from '@/engine/setaside_records.cypher?raw';
 import { SOURCES, STATEMENTS, ranStatement, type StatementName } from '@/engine/memo';
 
 export type ParamValue = string | number;
@@ -74,6 +75,15 @@ const extraQueries: LibraryQuery[] = [
     checkedOn: '00238937',
   },
   {
+    id: 'setaside_records',
+    source: 'web/src/engine/setaside_records.cypher',
+    statement: setAsideRecords.trim(),
+    defaults: {},
+    group: 'repo',
+    scope: 'company',
+    checkedOn: '13645992',
+  },
+  {
     id: 'ofac_50_all',
     source: 'queries/ofac_50_all.cypher',
     statement: ofac50All.trim(),
@@ -102,3 +112,18 @@ export const libraryQuery = (id: string): LibraryQuery | undefined => LIBRARY.fi
 export const matchingQuery = (statement: string): LibraryQuery | undefined => LIBRARY.find((query) => query.statement === statement.trim());
 
 export const referencedParams = (statement: string): string[] => [...new Set([...statement.matchAll(/\$([A-Za-z_][A-Za-z0-9_]*)/g)].flatMap((match) => (match[1] ? [match[1]] : [])))];
+
+export function paramsFor(statement: string, queryId: string, number: string): Record<string, ParamValue> {
+  const known: Record<string, ParamValue> = {
+    number,
+    total: window.__linkmap?.witnessTotalEdges ?? 0,
+    ...Object.assign({}, ...LIBRARY.map((query) => query.defaults)),
+    ...(libraryQuery(queryId)?.defaults ?? {}),
+  };
+  const supplied: Record<string, ParamValue> = {};
+  for (const name of referencedParams(statement)) {
+    const value = known[name];
+    if (value !== undefined) supplied[name] = value;
+  }
+  return supplied;
+}

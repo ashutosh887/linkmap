@@ -10,7 +10,7 @@ import type { Memo, OfacRow } from '@/engine/types';
 import { band } from '@/lib/format';
 import { MemoSection } from './MemoSection';
 
-interface Outcome {
+export interface Outcome {
   word: string;
   tone: StampTone;
   band: string;
@@ -27,7 +27,7 @@ interface Result {
   restored: boolean;
 }
 
-const outcomeOf = (row: OfacRow | null): Outcome => {
+export const outcomeOf = (row: OfacRow | null): Outcome => {
   const view = ofacView(row);
   if (view) return { word: view.verdict === 'blocked' ? 'Blocked' : 'Possibly blocked', tone: view.verdict === 'blocked' ? 'blocked' : 'possible', band: band(view.lo, view.hi), blockers: view.blockers.length };
   if (row?.directly_listed) return { word: 'Listed directly', tone: 'blocked', band: 'direct', blockers: 0 };

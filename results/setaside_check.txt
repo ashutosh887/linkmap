@@ -1,0 +1,101 @@
+set-aside check: the memo page's "Set this record aside" against results/support_set.txt
+method: scripts/setaside_check.mjs runs the page's own worker (web/src/engine/engine.worker.js) in Node on the web shards in web/public/shards. For each blocked company in results/support_set.txt it opens the company as the page does, lists the records the page offers (web/src/engine/setaside_records.cypher: every OWNS record on a chain of up to 6 hops from a strongly listed party to the company, and each such party's strong OFAC list match), sets each one aside alone through the worker's setaside op (the loaded graph rebuilt without that record in a scratch Relate database, queries/ofac_50.cypher rerun), and records whether the company stays blocked (aggregate lower bound 50% or more).
+agree: the company starts blocked, each set-aside removes exactly its record, the loaded copy is still blocked afterwards, and the records that unblock it alone are exactly the critical facts support_set.txt lists for it.
+support_set.txt sha256: 3a02c6454a6f743482682cf0e0fcbf15efb56f1e31ae68f063b45f070af8cc95
+web shard manifest sha256: 708667912a7a2c1d1dfe62e367196c54e2aef0894c373fe28cdf78a543f69f81
+companies in support_set.txt: 25
+records offered across them: 66; records that unblock a company alone: 48
+loaded copy unchanged after every set-aside: true
+agreeing: 25 of 25
+
+AGREE BANK SADERAT PLC (01126618): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Bank Saderat Iran -> BANK SADERAT PLC (01126618), 75-100%, notified 2016-04-06; after: no blocked owner holds a stake; relationships 9 -> 8
+   unblocks: set aside list match Bank Saderat Iran -> OFAC SDN 10368; after: no blocked owner holds a stake; relationships 9 -> 8
+AGREE KALA LIMITED (01517853): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership National Iranian Oil Company -> KALA LIMITED (01517853), 75-100%, notified 2016-04-06; after: no blocked owner holds a stake; relationships 7 -> 6
+   unblocks: set aside list match National Iranian Oil Company -> OFAC SDN 11317; after: no blocked owner holds a stake; relationships 7 -> 6
+AGREE KALA PENSION TRUST LIMITED (01573317): page offers 4 records, 1 unblock it alone; support_set.txt lists 1 critical
+   stays blocked: set aside ownership National Iranian Oil Company -> KALA LIMITED (01517853), 75-100%, notified 2016-04-06; after: 75.00% to 100.00%; relationships 9 -> 8
+   unblocks: set aside ownership KALA LIMITED -> KALA PENSION TRUST LIMITED (01573317), 75-100%, notified 2016-04-06; after: no blocked owner holds a stake; relationships 9 -> 8
+   stays blocked: set aside list match National Iranian Oil Company -> OFAC SDN 11317; after: 75.00% to 100.00%; relationships 9 -> 8
+   stays blocked: set aside list match KALA LIMITED -> OFAC SDN 11636; after: 75.00% to 100.00%; relationships 9 -> 8
+AGREE NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED (02772297): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership National Iranian Oil Company -> NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED (02772297), 75-100%, notified 2016-04-06; after: no blocked owner holds a stake; relationships 6 -> 5
+   unblocks: set aside list match National Iranian Oil Company -> OFAC SDN 11317; after: no blocked owner holds a stake; relationships 6 -> 5
+AGREE THE WILLETT HOTEL LIMITED (02824078): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Salim Ahmed Said -> THE WILLETT HOTEL LIMITED (02824078), 75-100%, notified 2018-09-07; after: no blocked owner holds a stake; relationships 3 -> 2
+   unblocks: set aside list match Mr Salim Ahmed Said -> OFAC SDN 54401; after: no blocked owner holds a stake; relationships 3 -> 2
+AGREE ROBINBEST LIMITED (02873779): page offers 4 records, 1 unblock it alone; support_set.txt lists 1 critical
+   unblocks: set aside ownership THE WILLETT HOTEL LIMITED -> ROBINBEST LIMITED (02873779), 75-100%, notified 2016-11-19; after: no blocked owner holds a stake; relationships 5 -> 4
+   stays blocked: set aside ownership Mr Salim Ahmed Said -> THE WILLETT HOTEL LIMITED (02824078), 75-100%, notified 2018-09-07; after: 75.00% to 100.00%; relationships 5 -> 4
+   stays blocked: set aside list match THE WILLETT HOTEL LIMITED -> OFAC SDN 54414; after: 75.00% to 100.00%; relationships 5 -> 4
+   stays blocked: set aside list match Mr Salim Ahmed Said -> OFAC SDN 54401; after: 75.00% to 100.00%; relationships 5 -> 4
+AGREE 03356589: page offers 4 records, 1 unblock it alone; support_set.txt lists 1 critical
+   unblocks: set aside ownership THE WILLETT HOTEL LIMITED -> 03356589, 75-100%, notified 2017-04-21; after: no blocked owner holds a stake; relationships 4 -> 3
+   stays blocked: set aside ownership Mr Salim Ahmed Said -> THE WILLETT HOTEL LIMITED (02824078), 75-100%, notified 2018-09-07; after: 75.00% to 100.00%; relationships 4 -> 3
+   stays blocked: set aside list match THE WILLETT HOTEL LIMITED -> OFAC SDN 54414; after: 75.00% to 100.00%; relationships 4 -> 3
+   stays blocked: set aside list match Mr Salim Ahmed Said -> OFAC SDN 54401; after: 75.00% to 100.00%; relationships 4 -> 3
+AGREE 03818292: page offers 4 records, 1 unblock it alone; support_set.txt lists 1 critical
+   unblocks: set aside ownership Nord Gold Plc -> 03818292, 75-100%, notified 2016-04-06; after: no blocked owner holds a stake; relationships 9 -> 8
+   stays blocked: set aside ownership Mrs Marina Aleksandrovna Mordashova -> Nord Gold Plc (13287342), 50-75%, notified 2022-02-28; after: 75.00% to 100.00%; relationships 9 -> 8
+   stays blocked: set aside list match Nord Gold Plc -> OFAC SDN 37505; after: 75.00% to 100.00%; relationships 9 -> 8
+   stays blocked: set aside list match Mrs Marina Aleksandrovna Mordashova -> OFAC SDN 37500; after: 75.00% to 100.00%; relationships 9 -> 8
+AGREE 05716547: page offers 4 records, 1 unblock it alone; support_set.txt lists 1 critical
+   unblocks: set aside ownership Nord Gold Plc -> 05716547, 75-100%, notified 2016-04-06; after: no blocked owner holds a stake; relationships 10 -> 9
+   stays blocked: set aside ownership Mrs Marina Aleksandrovna Mordashova -> Nord Gold Plc (13287342), 50-75%, notified 2022-02-28; after: 75.00% to 100.00%; relationships 10 -> 9
+   stays blocked: set aside list match Nord Gold Plc -> OFAC SDN 37505; after: 75.00% to 100.00%; relationships 10 -> 9
+   stays blocked: set aside list match Mrs Marina Aleksandrovna Mordashova -> OFAC SDN 37500; after: 75.00% to 100.00%; relationships 10 -> 9
+AGREE 10430636: page offers 4 records, 1 unblock it alone; support_set.txt lists 1 critical
+   unblocks: set aside ownership Nord Gold Plc -> 10430636, 75-100%, notified 2016-10-17; after: no blocked owner holds a stake; relationships 9 -> 8
+   stays blocked: set aside ownership Mrs Marina Aleksandrovna Mordashova -> Nord Gold Plc (13287342), 50-75%, notified 2022-02-28; after: 75.00% to 100.00%; relationships 9 -> 8
+   stays blocked: set aside list match Nord Gold Plc -> OFAC SDN 37505; after: 75.00% to 100.00%; relationships 9 -> 8
+   stays blocked: set aside list match Mrs Marina Aleksandrovna Mordashova -> OFAC SDN 37500; after: 75.00% to 100.00%; relationships 9 -> 8
+AGREE SANOVO LTD (11648866): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Janelyn Eusebio Emperador -> SANOVO LTD (11648866), 75-100%, notified 2022-06-14; after: no blocked owner holds a stake; relationships 5 -> 4
+   unblocks: set aside list match Janelyn Eusebio Emperador -> OFAC SDN 57175; after: no blocked owner holds a stake; relationships 5 -> 4
+AGREE TERRA COTTA WARRIORS ISLE OF DOGS LTD (12122640): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Ka On Kong -> TERRA COTTA WARRIORS ISLE OF DOGS LTD (12122640), 75-100%, notified 2024-08-23; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside list match Mr Ka On Kong -> OFAC SDN 57850; after: no blocked owner holds a stake; relationships 4 -> 3
+AGREE SHUQUN LTD (13114202): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Janelyn Eusebio Emperador -> SHUQUN LTD (13114202), 75-100%, notified 2022-06-13; after: no blocked owner holds a stake; relationships 5 -> 4
+   unblocks: set aside list match Janelyn Eusebio Emperador -> OFAC SDN 57175; after: no blocked owner holds a stake; relationships 5 -> 4
+AGREE Nord Gold Plc (13287342): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mrs Marina Aleksandrovna Mordashova -> Nord Gold Plc (13287342), 50-75%, notified 2022-02-28; after: no blocked owner holds a stake; relationships 8 -> 7
+   unblocks: set aside list match Mrs Marina Aleksandrovna Mordashova -> OFAC SDN 37500; after: no blocked owner holds a stake; relationships 8 -> 7
+AGREE HENG YU ZHU GROUP CO LTD (13337949): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), 75-100%, notified 2021-04-15; after: no blocked owner holds a stake; relationships 3 -> 2
+   unblocks: set aside list match Mr Zhongbiao Zhu -> OFAC SDN 55956; after: no blocked owner holds a stake; relationships 3 -> 2
+AGREE 13636430: page offers 3 records, 3 unblock it alone; support_set.txt lists 3 critical
+   unblocks: set aside ownership Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), 75-100%, notified 2021-04-15; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside ownership HENG YU ZHU GROUP CO LTD -> 13636430, 75-100%, notified 2021-09-22; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside list match Mr Zhongbiao Zhu -> OFAC SDN 55956; after: no blocked owner holds a stake; relationships 4 -> 3
+AGREE ZHONG YUN LTD (13645992): page offers 3 records, 3 unblock it alone; support_set.txt lists 3 critical
+   unblocks: set aside ownership Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), 75-100%, notified 2021-04-15; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside ownership HENG YU ZHU GROUP CO LTD -> ZHONG YUN LTD (13645992), 75-100%, notified 2021-09-27; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside list match Mr Zhongbiao Zhu -> OFAC SDN 55956; after: no blocked owner holds a stake; relationships 4 -> 3
+AGREE 13648003: page offers 3 records, 3 unblock it alone; support_set.txt lists 3 critical
+   unblocks: set aside ownership Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), 75-100%, notified 2021-04-15; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside ownership HENG YU ZHU GROUP CO LTD -> 13648003, 75-100%, notified 2021-09-28; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside list match Mr Zhongbiao Zhu -> OFAC SDN 55956; after: no blocked owner holds a stake; relationships 4 -> 3
+AGREE 13788264: page offers 3 records, 3 unblock it alone; support_set.txt lists 3 critical
+   unblocks: set aside ownership Mr Zhongbiao Zhu -> HENG YU ZHU GROUP CO LTD (13337949), 75-100%, notified 2021-04-15; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside ownership HENG YU ZHU GROUP CO LTD -> 13788264, 75-100%, notified 2021-12-08; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside list match Mr Zhongbiao Zhu -> OFAC SDN 55956; after: no blocked owner holds a stake; relationships 4 -> 3
+AGREE MINGMEN LONDON LTD (14278434): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Ka On Kong -> MINGMEN LONDON LTD (14278434), 75-100%, notified 2022-08-05; after: no blocked owner holds a stake; relationships 3 -> 2
+   unblocks: set aside list match Mr Ka On Kong -> OFAC SDN 57850; after: no blocked owner holds a stake; relationships 3 -> 2
+AGREE EAST LINK LONDON LTD (14575184): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Ka On Kong -> EAST LINK LONDON LTD (14575184), 75-100%, notified 2024-02-21; after: no blocked owner holds a stake; relationships 5 -> 4
+   unblocks: set aside list match Mr Ka On Kong -> OFAC SDN 57850; after: no blocked owner holds a stake; relationships 5 -> 4
+AGREE CHASCA LONDON LIMITED (14752579): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Ka On Kong -> CHASCA LONDON LIMITED (14752579), 75-100%, notified 2023-03-23; after: no blocked owner holds a stake; relationships 3 -> 2
+   unblocks: set aside list match Mr Ka On Kong -> OFAC SDN 57850; after: no blocked owner holds a stake; relationships 3 -> 2
+AGREE LUFFA TECHNOLOGY NETWORK COMPANY LIMITED (15217074): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Ka On Kong -> LUFFA TECHNOLOGY NETWORK COMPANY LIMITED (15217074), 75-100%, notified 2023-10-17; after: no blocked owner holds a stake; relationships 3 -> 2
+   unblocks: set aside list match Mr Ka On Kong -> OFAC SDN 57850; after: no blocked owner holds a stake; relationships 3 -> 2
+AGREE CHARCO CHARCO HOLBORN LIMITED (15817972): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Ka On Kong -> CHARCO CHARCO HOLBORN LIMITED (15817972), 75-100%, notified 2024-07-03; after: no blocked owner holds a stake; relationships 3 -> 2
+   unblocks: set aside list match Mr Ka On Kong -> OFAC SDN 57850; after: no blocked owner holds a stake; relationships 3 -> 2
+AGREE CUCUMBER SWEET WAVES LTD (15928462): page offers 2 records, 2 unblock it alone; support_set.txt lists 2 critical
+   unblocks: set aside ownership Mr Oscar Guillermo Juraidini Silva -> CUCUMBER SWEET WAVES LTD (15928462), 75-100%, notified 2025-01-08; after: no blocked owner holds a stake; relationships 4 -> 3
+   unblocks: set aside list match Mr Oscar Guillermo Juraidini Silva -> OFAC SDN 53942; after: no blocked owner holds a stake; relationships 4 -> 3
