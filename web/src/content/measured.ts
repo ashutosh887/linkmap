@@ -46,6 +46,8 @@ import agentAbText from '../../../results/agent_ab_summary_deepseek-v3.2.txt?raw
 import httpText from '../../../results/relate_http_check.txt?raw';
 import crossborderText from '../../../results/crossborder_chains.txt?raw';
 import contractsText from '../../../results/contracts_counts.txt?raw';
+import forecastText from '../../../results/forecast_score.txt?raw';
+import upstreamText from '../../../results/relate_upstream.txt?raw';
 import { formatInteger } from './numberFormat';
 
 export { formatInteger, of } from './numberFormat';
@@ -455,4 +457,20 @@ export const crossborder = {
   links: captured(crossborderText, CROSSBORDER, /links kept \(.*\): (\d+)$/m),
   companies: captured(crossborderText, CROSSBORDER, /distinct companies held through a cross-border link \(.*\): (\d+)$/m),
   twoBorders: captured(crossborderText, CROSSBORDER, /chains crossing two borders \(.*\): (\d+)$/m),
+};
+
+const FORECAST = 'results/forecast_score.txt';
+const [forecastHits, forecastTotal] = capturedPair(forecastText, FORECAST, /^hits: (\d+) of (\d+) forecast companies/m);
+export const forecast = {
+  total: forecastTotal,
+  hits: forecastHits,
+  frozen: capturedText(forecastText, FORECAST, /^forecast: \S+, frozen (\d{4}-\d{2}-\d{2})/m),
+  scored: capturedText(forecastText, FORECAST, /^scored: (\d{4}-\d{2}-\d{2})/m),
+};
+
+const UPSTREAM = 'results/relate_upstream.txt';
+export const upstream = {
+  filed: captured(upstreamText, UPSTREAM, /^issues filed: (\d+);/m),
+  merged: captured(upstreamText, UPSTREAM, /^issues filed: \d+; fix merged (\d+)/m),
+  posted: captured(upstreamText, UPSTREAM, /fix posted by us (\d+)$/m),
 };

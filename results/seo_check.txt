@@ -1,4 +1,4 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-08T05:50:22.182Z
+LinkMap SEO and AEO check, web/dist, 2026-12-08T07:17:05.481Z
 Script: web/scripts/seo_check.mjs after npm --prefix web run build. 19 routes.
 
 PASS / title under 60 chars | 54: LinkMap: who owns a company, and do sanctions reach it
@@ -530,7 +530,7 @@ PASS robots.txt names the sitemap
 PASS llms.txt starts with a title and summary
 PASS llms.txt links llms-full.txt
 PASS llms-full.txt carries the memo Cypher | 16 cypher blocks
-PASS llms-full.txt cites results files that exist | 34 cited, missing: none
+PASS llms-full.txt cites results files that exist | 36 cited, missing: none
 PASS llms.txt lists the cases | 6 cases
 PASS llms-full.txt has "## The data"
 PASS llms-full.txt has "## Measured results"

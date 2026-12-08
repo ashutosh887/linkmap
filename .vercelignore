@@ -59,3 +59,5 @@ web/public/linkmap-web.json.gz
 !results/contracts_counts.txt
 !results/relate_http_check.txt
 !results/crossborder_chains.txt
+!results/forecast_score.txt
+!results/relate_upstream.txt
