@@ -85,7 +85,7 @@ export function MemoExport({ memo, rulings }: { memo: Memo; rulings: Rulings }) 
         Copy as filing note
       </Button>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        The filing note is plain text: verdicts per regime, the ownership chain, register pages and the Cypher statements cited. The Markdown and JSON files carry every statement, the store sha256 and the command that reruns the memo.
+        The filing note is plain text with the result under each regime, the ownership chain, the register pages and the Cypher statements it cites. The Markdown and JSON files add every statement, the sha256 of the database file and the command that reruns the memo.
       </p>
       <p role="status" data-testid="export-status" className="mt-1 min-h-5 text-sm">{status}</p>
     </div>

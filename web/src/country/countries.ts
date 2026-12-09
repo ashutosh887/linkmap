@@ -31,7 +31,7 @@ export interface CountryConfig {
 const homeMeta = (path: string, adjective: string, crumb: string, numberLabel: string): RouteMeta => ({
   path,
   title: `Screen a${/^[AEIOU]/.test(adjective) ? 'n' : ''} ${adjective} company for OFAC, UK and EU sanctions | LinkMap`,
-  description: `For compliance analysts: enter a${/^[AEIOU]/.test(adjective) ? 'n' : ''} ${adjective} ${numberLabel} or name to see shareholders through chains and the OFAC, UK and EU verdicts, run in your browser.`,
+  description: `Compliance analysts type a${/^[AEIOU]/.test(adjective) ? 'n' : ''} ${adjective} ${numberLabel} or name and see shareholders through every chain and the OFAC, UK and EU answers, in the browser.`,
   image: '/og/screen.png',
   crumb,
 });
@@ -55,7 +55,7 @@ export const LATVIA: CountryConfig = {
   storeFile: 'linkmap-lv.rl',
   memoHook: 'lvMemoFor',
   home: homeMeta('/lv', 'Latvian', 'Latvia', 'registration number'),
-  memoDescription: (label) => `For compliance analysts: who owns ${label}, a Latvian company, through chains, and whether the OFAC 50% rule or the UK or EU test reaches it.`,
+  memoDescription: (label) => `Who owns ${label}, a Latvian company, through every chain, and whether the OFAC 50% rule or the UK or EU test reaches it. For compliance analysts.`,
   sourceNote: 'A screening lead, not legal advice. Shareholders and percentages come from the Latvian Register of Enterprises open data (data.gov.lv, CC0), snapshot 1 Dec 2026. Birth data in the register is a masked code, so person matches against lists are name leads unless a birth month agrees.',
 };
 
@@ -78,7 +78,7 @@ export const ESTONIA: CountryConfig = {
   storeFile: 'linkmap-ee.rl',
   memoHook: 'eeMemoFor',
   home: homeMeta('/ee', 'Estonian', 'Estonia', 'registry code'),
-  memoDescription: (label) => `For compliance analysts: who owns ${label}, an Estonian company, through chains, and whether the OFAC 50% rule or the UK or EU test reaches it.`,
+  memoDescription: (label) => `Who owns ${label}, an Estonian company, through every chain, and whether the OFAC 50% rule or the UK or EU test reaches it. For compliance analysts.`,
   sourceNote: 'A screening lead, not legal advice. Shareholders and their stated percentages come from the Estonian e-Business Register open data (CC BY 4.0, Registrite ja Infosüsteemide Keskus), files of 3 Dec 2026. The open files carry no birth dates, so every match of a person against a list is a name-only lead.',
 };
 
@@ -95,14 +95,14 @@ export const SLOVAKIA: CountryConfig = {
   regcode: /^\d{8}$/,
   examples: [
     { number: '45946892', name: 'Hotel Holding s.r.o. (on the OFAC list by its IČO)' },
-    { number: '50878352', name: 'edere.M, s.r.o. (owner shares an OFAC-listed person’s name, partly through a company)' },
-    { number: '46384227', name: 'European Trading Company s. r. o. (owner’s name matches an EU-listed company)' },
+    { number: '50878352', name: 'edere.M, s.r.o. (owner shares an OFAC-listed person\'s name, partly through a company)' },
+    { number: '46384227', name: 'European Trading Company s. r. o. (owner shares a name with an EU-listed company)' },
   ],
   storeFile: 'linkmap-sk.rl',
   memoHook: 'skMemoFor',
   home: homeMeta('/sk', 'Slovak', 'Slovakia', 'IČO'),
-  memoDescription: (label) => `For compliance analysts: who owns ${label}, a Slovak company, through chains, and whether the OFAC 50% rule or the UK or EU test reaches it.`,
-  sourceNote: 'A screening lead, not legal advice. Shareholders come from the Slovak Register of Legal Entities (RPO) bulk export (CC BY 4.0), snapshot of 7 Nov 2026 with daily changes to 3 Dec 2026. The register states each member’s deposit, not a share: the percentages here are deposit shares, a stand-in for ownership that holds unless the articles say otherwise. The file has no birth dates and no beneficial owners, so every match of a person against a list is a name-only lead.',
+  memoDescription: (label) => `Who owns ${label}, a Slovak company, through every chain, and whether the OFAC 50% rule or the UK or EU test reaches it. For compliance analysts.`,
+  sourceNote: 'A screening lead, not legal advice. Shareholders come from the Slovak Register of Legal Entities (RPO) bulk export (CC BY 4.0), snapshot of 7 Nov 2026 with daily changes to 3 Dec 2026. The register states each member\'s deposit, not a share. The percentages here are deposit shares, which stand in for ownership unless the articles say otherwise. The file has no birth dates and no beneficial owners, so every match of a person against a list is a name-only lead.',
 };
 
 export const countryMeta = (config: CountryConfig, regcode: string | undefined, name?: string | null): RouteMeta =>

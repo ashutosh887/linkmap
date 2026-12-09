@@ -113,7 +113,7 @@ function names(memo: Memo): Map<string, string> {
 }
 
 function listingWord(listings: Memo['owners'][number]['listings']) {
-  return listings.some((listing) => listing.exact_id) ? { tone: 'blocked' as const, word: 'On a list by number' } : { tone: 'possible' as const, word: 'Name matches a list entry' };
+  return listings.some((listing) => listing.exact_id) ? { tone: 'blocked' as const, word: 'On a list by number' } : { tone: 'possible' as const, word: 'Shares a name with a list entry' };
 }
 
 function DirectListings({ config, memo }: { config: CountryConfig; memo: Memo }) {
@@ -122,12 +122,12 @@ function DirectListings({ config, memo }: { config: CountryConfig; memo: Memo })
     <div className="mt-4 flex flex-wrap gap-2">
       {memo.directListings.map((listing) => (
         <Stamp key={`ofac-${listing.sdn_name ?? ''}`} tone={listing.exact_id ? 'blocked' : 'possible'}>
-          {listing.exact_id ? `On the OFAC list by its ${config.numberWord}` : 'Name matches an OFAC entry'}
+          {listing.exact_id ? `On the OFAC list by its ${config.numberWord}` : 'Shares a name with an OFAC entry'}
         </Stamp>
       ))}
       {memo.directUkListings.map((listing) => (
         <Stamp key={`uk-${listing.uk_name ?? ''}`} tone={listing.exact_id ? 'blocked' : 'possible'}>
-          {listing.exact_id ? `On the UK list by its ${config.numberWord}` : 'Name matches a UK list entry'}
+          {listing.exact_id ? `On the UK list by its ${config.numberWord}` : 'Shares a name with a UK list entry'}
         </Stamp>
       ))}
     </div>
@@ -145,7 +145,7 @@ function MemoBody({ config, memo }: { config: CountryConfig; memo: Memo }) {
   const owners = [...memo.owners].sort((a, b) => b.hi - a.hi);
   return (
     <div data-testid={`${code}-memo`}>
-      <MemoSection id={`${code}-rulings`} title="Sanctions rulings" lede="The same ownership chains under the US, UK and EU tests. Each ruling lists the paths behind it.">
+      <MemoSection id={`${code}-rulings`} title="Sanctions rulings" lede="LinkMap tests the same ownership chains under the US, UK and EU rules. Each ruling lists the paths behind it.">
         <div className="divide-y divide-border">
           <RegimeRow code={code} regime="ofac" title="OFAC" rule="50 Percent Rule, aggregate ownership" description={ofac} />
           <RegimeRow code={code} regime="uk" title="UK" rule="OFSI owned or controlled, no aggregation" description={uk} />
@@ -187,7 +187,7 @@ function MemoBody({ config, memo }: { config: CountryConfig; memo: Memo }) {
           </ul>
         </MemoSection>
       ) : null}
-      <MemoSection id={`${code}-queries`} title="Queries behind this memo" lede={`The same Cypher files as the UK memo, run in this tab on the ${config.adjective} store. Copy any of them into the CLI against ${config.storeFile}.`}>
+      <MemoSection id={`${code}-queries`} title="Queries behind this memo" lede={`These are the same Cypher files as the UK memo, run in this tab on the ${config.adjective} store. Copy any of them into the CLI to run against ${config.storeFile}.`}>
         <ul className="divide-y divide-border">
           {REGIME_STATEMENTS.map((name) => (
             <li key={name}>
@@ -198,7 +198,7 @@ function MemoBody({ config, memo }: { config: CountryConfig; memo: Memo }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-muted-foreground">{memo.pulled ? `${formatCount(memo.pulled.nodes ?? 0)} nodes loaded, memo in ${Math.round(memo.totalMs)} ms of queries.` : null}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{memo.pulled ? `Loaded ${formatCount(memo.pulled.nodes ?? 0)} nodes and ran the memo queries in ${Math.round(memo.totalMs)} ms.` : null}</p>
         <Callout title="What this memo is" className="mt-6 max-w-3xl">{config.sourceNote}</Callout>
       </MemoSection>
     </div>
@@ -307,7 +307,7 @@ export function CountryPage({ config }: { config: CountryConfig }) {
       {regcode ? (
         <PageHeader crumb={backLink} title={memo?.company?.name ?? regcode}>
           <p>
-            {config.numberLabel} <span className="num text-foreground">{regcode}</span>{memo?.company?.status ? `, ${memo.company.status}` : ''}. Who owns it through chains, and how the OFAC, UK and EU rules apply, worked out in this tab.
+            {config.numberLabel} <span className="num text-foreground">{regcode}</span>{memo?.company?.status ? `, ${memo.company.status}` : ''}. LinkMap works out in this tab who owns it through every chain and how the OFAC, UK and EU rules apply.
           </p>
           {memo ? <DirectListings config={config} memo={memo} /> : null}
         </PageHeader>
@@ -346,7 +346,7 @@ export function CountryPage({ config }: { config: CountryConfig }) {
       <div id="memo" aria-live="polite" className={regcode ? 'pt-8' : undefined}>
         {state.kind === 'loading' ? (
           <div role="status" className={cn(CONTAINER, 'space-y-3 pb-16')}>
-            <p className="text-muted-foreground">Loading the ownership chains from the {config.country} shards, then running the memo.</p>
+            <p className="text-muted-foreground">Loading every owner above this company from the {config.country} register files, then writing the memo.</p>
             <Skeleton className="h-40 rounded-xl" />
           </div>
         ) : null}

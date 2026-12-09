@@ -39,7 +39,7 @@ export const dataSources = [
     name: 'UK Sanctions List',
     publisher: 'FCDO',
     url: 'https://www.gov.uk/government/publications/the-uk-sanctions-list',
-    licence: 'Open Government Licence v3.0 (assumed: the page gives no separate licence for the data files)',
+    licence: 'Open Government Licence v3.0, assumed, because the page gives no separate licence for the data files',
     licenceUrl: ogl,
     snapshot: 'Report date 01-Dec-2026',
     usedFor: 'Listed parties and designation dates for the UK owned or controlled test.',

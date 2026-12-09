@@ -1,10 +1,10 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Callout } from '@/components/Callout';
 import { Stamp, type StampTone } from '@/components/Pill';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { run } from '@/engine/client';
-import type { Memo, UkRow } from '@/engine/types';
+import type { Memo, UkBlocker, UkRow } from '@/engine/types';
 import { designationView, ukView } from '@/engine/verdicts';
 import { band, keepDate } from '@/lib/format';
 import asOfStatement from '../../../queries/uk_owned_or_controlled_as_of.cypher?raw';
@@ -29,17 +29,20 @@ const shiftDay = (day: string, by: number) => {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+const counts = (blocker: UkBlocker) => blocker.may_hold_over_50 || blocker.controls;
+
+const stakeOf = (blocker: UkBlocker) => (blocker.controls && !blocker.may_hold_over_50 ? blocker.control_basis.join(', ') : band(blocker.lo_pct, blocker.hi_pct));
+
 const resultOf = (asof: string, row: UkRow | null, ms: number): AsOfResult => {
   const view = ukView(row);
   if (!view) {
     return { asof, word: 'Not owned or controlled', tone: 'clear', lines: [], directlyDesignated: row?.directly_designated ?? false, ms };
   }
   const lines = view.blockers
-    .filter((blocker) => blocker.may_hold_over_50 || blocker.controls)
+    .filter(counts)
     .map((blocker) => {
       const path = blocker.paths[0]?.join(' > ');
-      const stake = blocker.controls && !blocker.may_hold_over_50 ? blocker.control_basis.join(', ') : band(blocker.lo_pct, blocker.hi_pct);
-      return `${blocker.name}: ${stake}${path ? `, through ${path}` : ''}`;
+      return `${blocker.name}: ${stakeOf(blocker)}${path ? `, through ${path}` : ''}`;
     });
   return {
     asof,
@@ -51,9 +54,52 @@ const resultOf = (asof: string, row: UkRow | null, ms: number): AsOfResult => {
   };
 };
 
+const designatedParties = (memo: Memo) => designationView(memo.onDesignationDate).filter((party) => !party.lead);
+
+export interface DesignationDayAnswer {
+  asof: string;
+  parties: string[];
+  holdings: string[];
+}
+
+const holdingOf = (blocker: UkBlocker, parties: string[]) => {
+  const between = blocker.paths[0]?.slice(1, -1) ?? [];
+  const holder = parties.includes(blocker.name) && parties.length === 1 ? '' : `${blocker.name} `;
+  return `${holder}${stakeOf(blocker)}${between.length ? ` through ${between.join(' > ')}` : ' directly'}`;
+};
+
+export function useDesignationDayAnswer(memo: Memo): DesignationDayAnswer | null {
+  const [answer, setAnswer] = useState<{ number: string; value: DesignationDayAnswer | null } | null>(null);
+  useEffect(() => {
+    const days = new Map<string, string[]>();
+    for (const party of designatedParties(memo)) days.set(party.designatedOn, [...new Set([...(days.get(party.designatedOn) ?? []), party.party])]);
+    if (!days.size) return;
+    let live = true;
+    const find = async () => {
+      for (const [asof, parties] of [...days].sort(([left], [right]) => (left < right ? -1 : 1))) {
+        const envelope = await run<UkRow>(asOfStatement.trim(), { number: memo.number, asof });
+        if (!live) return;
+        const view = ukView(envelope.rows[0] ?? null);
+        if (view?.verdict === 'owned or controlled') {
+          setAnswer({ number: memo.number, value: { asof, parties, holdings: view.blockers.filter(counts).map((blocker) => holdingOf(blocker, parties)) } });
+          return;
+        }
+      }
+      setAnswer({ number: memo.number, value: null });
+    };
+    find().catch(() => {
+      if (live) setAnswer({ number: memo.number, value: null });
+    });
+    return () => {
+      live = false;
+    };
+  }, [memo]);
+  return answer?.number === memo.number ? answer.value : null;
+}
+
 export function AsOfSection({ memo }: { memo: Memo }) {
   const inputId = useId();
-  const parties = designationView(memo.onDesignationDate).filter((party) => !party.lead);
+  const parties = designatedParties(memo);
   const firstDay = parties.map((party) => party.designatedOn).sort()[0] ?? today();
   const [day, setDay] = useState(firstDay);
   const [result, setResult] = useState<AsOfResult | null>(null);
@@ -95,8 +141,8 @@ export function AsOfSection({ memo }: { memo: Memo }) {
     <MemoSection
       id="as-of"
       testId="as-of"
-      title="Verdict on a past date"
-      lede={<>The UK owned-or-controlled test run on this company's graph as it stood on a date you choose: only stakes notified by then and not yet ended, and only parties the UK had designated by then. Stakes that have since ended stay in the store for companies tied to a listed party, so a sale after a designation shows here. UK only: the OFAC list carries no designation dates.</>}
+      title="The answer on a past date"
+      lede={<>Pick a date and LinkMap runs the UK owned-or-controlled test on this company as it stood that day. It counts only stakes notified by then and not yet ended, and only parties the UK had designated by then. LinkMap keeps ended stakes for companies tied to a listed party, so a sale after a designation still shows. This works for the UK only, because the OFAC list publishes no designation dates.</>}
     >
       <div className="flex flex-wrap gap-2">
         {picks.map((pick) => (

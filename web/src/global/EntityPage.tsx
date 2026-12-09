@@ -9,12 +9,13 @@ import { CodeBlock } from '@/components/CodeBlock';
 import { Stamp, type PillTone } from '@/components/Pill';
 import { applyHead } from '@/lib/head';
 import { cn } from '@/lib/utils';
+import { formatInteger, globalStore } from '@/content/measured';
 import { GLOBAL_EXAMPLES } from './examples';
 import { LEI_SHAPE, gleifRecord, globalMemo, searchGleif, type GleifRecord, type GlobalMemo, type ListingRow, type ScreenRow } from './client';
 
-const CONSOLIDATION_NOTE = 'GLEIF records accounting consolidation: who consolidates whom in its financial statements. It never records a shareholding percentage. '
+const CONSOLIDATION_NOTE = 'GLEIF records accounting consolidation, meaning which company includes which in its financial statements. It never records a shareholding percentage. '
   + 'A listed consolidating parent indicates control. The OFAC 50 Percent Rule needs aggregate ownership of 50% or more, which GLEIF does not record, '
-  + 'so the OFAC reading is: control indicated, percentage unknown. The UK and EU owned-or-controlled tests also count control, so the same parent is evidence for them, still to be confirmed against ownership records.';
+  + 'so the OFAC reading is control indicated, percentage unknown. The UK and EU owned-or-controlled tests also count control, so the same parent is evidence for them, still to be confirmed against ownership records.';
 
 const EXCEPTION_WORDS: Record<string, string> = {
   NATURAL_PERSONS: 'controlled by natural persons',
@@ -125,7 +126,7 @@ function Search({ initial }: { initial: string }) {
           ))}
         </ul>
       ) : null}
-      <p className="mt-3 text-sm text-muted-foreground">Names come from the GLEIF search API. The screening itself runs in your browser on the LinkMap global store.</p>
+      <p className="mt-3 text-sm text-muted-foreground">Names come from the GLEIF search API. The screening itself runs in your browser on the LinkMap LEI store.</p>
     </form>
   );
 }
@@ -196,7 +197,7 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
   return (
     <article data-testid="global-memo" data-lei={entity.lei}>
       <MemoHeader name={entity.name}>
-        <p>Its GLEIF parent chain up to the ultimate parent, and every OFAC, UK and EU listing anywhere in that chain.</p>
+        <p>This memo follows its GLEIF parent chain up to the ultimate parent and shows every OFAC, UK and EU listing anywhere in that chain.</p>
         <p className="mt-2 text-base">
           LEI <span className="num text-foreground">{entity.lei}</span>, {entity.city ? `${entity.city}, ` : ''}{entity.country ?? '?'}, jurisdiction {entity.jurisdiction ?? '?'}, entity {entity.entity_status?.toLowerCase()}, LEI {entity.registration_status?.toLowerCase()}.{' '}
           <a className="link inline-flex min-h-11 items-center" href={`https://search.gleif.org/#/record/${entity.lei}`} target="_blank" rel="noreferrer">GLEIF record</a>
@@ -245,7 +246,7 @@ function MemoView({ memo }: { memo: Extract<GlobalMemo, { found: true }> }) {
         <MemoSection id="rerun" title="Re-run it">
           <CodeBlock code={rerun} label="the re-run command" />
           <p className="mt-2 text-sm text-muted-foreground">
-            {memo.closure.entities} entities and {memo.closure.listings} list edges loaded from {memo.closure.shards.length} shard{memo.closure.shards.length === 1 ? '' : 's'}; queries {memo.queryMs.toFixed(0)} ms, total {memo.totalMs.toFixed(0)} ms. GLEIF Golden Copy 2026-12-02, CC0.
+            Loaded {memo.closure.entities} entities and {memo.closure.listings} list edges from {memo.closure.shards.length} file{memo.closure.shards.length === 1 ? '' : 's'}. Queries took {memo.queryMs.toFixed(0)} ms, {memo.totalMs.toFixed(0)} ms in all. GLEIF Golden Copy 2026-12-02, CC0.
           </p>
         </MemoSection>
       </div>
@@ -286,7 +287,7 @@ export default function EntityPage() {
     applyHead({
       path: lei ? `/entity/${lei}` : '/entity',
       title: lei ? `LEI ${lei}: parent chain sanctions memo | LinkMap` : 'Check an LEI\'s declared parents | LinkMap',
-      description: 'For compliance analysts: any of 3.5 million LEI entities, its GLEIF parent chain to the ultimate parent, and OFAC, UK and EU listings anywhere in that chain.',
+      description: `Compliance analysts check any of ${formatInteger(globalStore.leis)} LEI entities, its GLEIF parent chain to the ultimate parent and any OFAC, UK or EU listing in it.`,
     });
   }, [lei]);
 
@@ -349,7 +350,7 @@ export default function EntityPage() {
       {state.kind === 'loading' ? (
         <>
           <PageHeader crumb={<Link to="/entity" className="link inline-flex min-h-11 items-center text-muted-foreground">Screen any LEI</Link>} title={lei ?? ''} />
-          <p role="status" className={cn(CONTAINER, 'flex items-center gap-2 pt-10 pb-16 text-muted-foreground')}><LoaderCircleIcon className="size-4 animate-spin" />Loading the parent chain into the in-browser Relate engine…</p>
+          <p role="status" className={cn(CONTAINER, 'flex items-center gap-2 pt-10 pb-16 text-muted-foreground')}><LoaderCircleIcon className="size-4 animate-spin" />Loading the parent chain into Relate in this tab…</p>
         </>
       ) : null}
       {state.kind === 'error' ? (

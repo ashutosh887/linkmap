@@ -18,8 +18,8 @@ export const problems = [
   },
   {
     title: `OFAC and the UK disagree on ${scope.ofacOnly + scope.ukOnly} of ${scope.total} companies.`,
-    body: 'OFAC adds up the stakes of every listed party. The UK test looks at one listed party at a time and has a separate test for control. On the same graph the two regimes often reach different verdicts.',
-    number: { value: `${scope.ofacOnly} / ${scope.both} / ${scope.ukOnly}`, label: `OFAC only, both and UK only, of ${scope.total} companies with a verdict, counting listed companies only` },
+    body: 'OFAC adds up the stakes of every listed party. The UK test looks at one listed party at a time and has a separate test for control. On the same graph the two regimes often give different answers.',
+    number: { value: `${scope.ofacOnly} / ${scope.both} / ${scope.ukOnly}`, label: `OFAC only, both and UK only, of ${scope.total} companies with a result under either, counting listed companies only` },
     source: { script: 'scripts/sanctions_verdicts.py', file: 'results/sanctions_verdict_counts.txt' },
   },
 ] satisfies Problem[];

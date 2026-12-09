@@ -235,9 +235,9 @@ export default function Portfolio() {
           </div>
         </div>
           <div id="portfolio-privacy" className="space-y-3 rounded-xl border bg-muted/40 p-5 text-sm text-muted-foreground">
-            <p>Nothing is uploaded. The list stays in this tab, which downloads public register files and runs every Cypher statement itself.</p>
+            <p>LinkMap uploads nothing. Your list stays in this tab, which downloads public register files and runs every Cypher query itself.</p>
             <div id="portfolio-memory" className="flex flex-wrap items-center gap-x-3">
-              <p data-testid="memory-note">This browser keeps verdicts from your last {MAX_RUNS} runs to show what changed.</p>
+              <p data-testid="memory-note">This browser keeps the results of your last {MAX_RUNS} runs to show what changed, and nothing leaves it.</p>
               <span data-testid="memory-count" className="num">{storedRuns} saved</span>
               <Button id="portfolio-clear-runs" variant="ghost" className="min-h-11 px-0 underline underline-offset-4 hover:bg-transparent" disabled={!storedRuns} onClick={clearRuns}>Clear saved runs</Button>
             </div>
@@ -245,7 +245,7 @@ export default function Portfolio() {
         </div>
         {failure ? (
           <Callout tone="danger" role="alert" title="Screening stopped" className="mt-6">
-            {failure}. Rows screened so far are kept; press Screen to run the list again.
+            {failure}. The rows already screened stay on the page. Press Screen to run the list again.
           </Callout>
         ) : null}
       </div>
@@ -257,7 +257,7 @@ export default function Portfolio() {
             title="Results"
             lede={<span id="portfolio-status" aria-live="polite">
               {progress.done ? 'Screened' : 'Screening'} {progress.completed} of {progress.total} in {(progress.ms / 1000).toFixed(1)} s
-              {progress.completed ? `, median ${perCompany.toFixed(0)} ms a company` : ''}, {progress.shardFetches} shard download{progress.shardFetches === 1 ? '' : 's'} for {progress.shards} shard{progress.shards === 1 ? '' : 's'}.
+              {progress.completed ? `, median ${perCompany.toFixed(0)} ms a company` : ''}, {progress.shardFetches} download{progress.shardFetches === 1 ? '' : 's'} of {progress.shards} register file{progress.shards === 1 ? '' : 's'}.
             </span>}
             action={<div className="flex flex-wrap gap-2">
               <Button id="portfolio-download-md" variant="outline" className="min-h-11" disabled={!progress.done} onClick={saveMarkdown}><DownloadIcon />Report</Button>
@@ -271,8 +271,8 @@ export default function Portfolio() {
                   <span className="num w-12 text-right text-sm text-muted-foreground">{Math.round(fraction * 100)}%</span>
                 </div>
               )}
-              {engine.kind === 'loading' && !progress.completed ? <p className="text-sm text-muted-foreground">Starting the Relate engine in your browser.</p> : null}
-              <ul id="portfolio-summary" aria-label="Verdict counts, updated as results arrive" className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
+              {engine.kind === 'loading' && !progress.completed ? <p className="text-sm text-muted-foreground">Starting Relate in this tab.</p> : null}
+              <ul id="portfolio-summary" aria-label="Result counts, updated as each company finishes" className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
                 {summaryItems.map((item) => (
                   <li key={item.label} data-summary={item.label} className="flex flex-col gap-1 rounded-lg border p-3">
                     <span className="text-muted-foreground">{item.label}</span>
@@ -348,7 +348,7 @@ export default function Portfolio() {
               <dl className="grid gap-4 text-sm md:grid-cols-3">
                 <div><dt className="font-semibold">Blocked or listed</dt><dd className="text-muted-foreground">Blocked under the OFAC 50% rule, owned or controlled under the UK test, or listed directly.</dd></div>
                 <div><dt className="font-semibold">To review</dt><dd className="text-muted-foreground">Possibly blocked or possibly owned, a register flag, or an ownership loop.</dd></div>
-                <div><dt className="font-semibold">INCOMPLETE</dt><dd className="text-muted-foreground">An ownership branch stops before a person or a company with a record, so figures may be understated.</dd></div>
+                <div><dt className="font-semibold">INCOMPLETE</dt><dd className="text-muted-foreground">An ownership branch stops before it reaches a person or a company with a record, so the stakes shown may be too low.</dd></div>
               </dl>
               <p className="text-sm text-muted-foreground">Each result is a lead for an analyst to review, not a legal determination. Open a number for its full memo.</p>
             </div>
@@ -357,7 +357,7 @@ export default function Portfolio() {
         </>
       ) : (
         <div className={CONTAINER}>
-          <p id="portfolio-empty" className="rounded-xl border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">Results appear here as each company is screened.</p>
+          <p id="portfolio-empty" className="rounded-xl border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">Each company&apos;s result appears here once LinkMap screens it.</p>
         </div>
       )}
     </div>

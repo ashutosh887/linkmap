@@ -1,5 +1,6 @@
 import { band, keepDate, pct } from '@/lib/format';
 import type { DesignationRow, EuBlocker, EuRow, FlagRow, Listing, OfacBlocker, OfacRow, UkBlocker, UkRow } from './types';
+import { ofacHopsPhrase } from './depth';
 
 const cap = (value: number) => (value > 100 ? 100 : value);
 const byName = <Item extends { name: string }>(a: Item, b: Item) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -12,10 +13,10 @@ const byPath = (a: unknown[], b: unknown[]) => {
 
 export const OFAC_RULE = 'OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or indirectly, by one or more blocked persons are themselves blocked.';
 export const OFAC_RULE_URL = 'https://ofac.treasury.gov/faqs/topic/1521';
-export const UK_RULE = 'OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person\u2019s wishes. OFSI 4.1.4: \u201cOFSI would not simply aggregate different designated persons\u2019 holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\u201d';
+export const UK_RULE = 'OFSI general guidance 4.1: an entity is owned or controlled when the person holds (directly or indirectly) more than 50% of the shares or voting rights, has the right to appoint or remove a majority of the board of directors, or it is reasonable to expect the person would be able to ensure the affairs of the entity are conducted in accordance with the person\'s wishes. OFSI 4.1.4: "OFSI would not simply aggregate different designated persons\' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another."';
 export const UK_RULE_URL = 'https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance';
 
-export const EU_RULE = 'EU Best Practices for the effective implementation of restrictive measures (Council doc. 11623/24, 3 July 2024), para 63: ownership is \u201cthe possession of 50% or more of the proprietary rights of an entity or having majority interest in it\u201d, and \u201cthe aggregated ownership of the entity should, also be taken into account\u201d; para 64: control includes the right to appoint or remove a majority of the board, a majority of voting rights, or a dominant influence.';
+export const EU_RULE = 'EU Best Practices for the effective implementation of restrictive measures (Council doc. 11623/24, 3 July 2024), para 63: ownership is "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it", and "the aggregated ownership of the entity should, also be taken into account"; para 64: control includes the right to appoint or remove a majority of the board, a majority of voting rights, or a dominant influence.';
 export const EU_RULE_URL = 'https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf';
 export const UN_RULE = 'UN Security Council asset freezes reach the listed party and what it owns or controls, directly or indirectly, but the Council sets no percentage. LinkMap applies the EU test (50% or more in aggregate, or control) to parties on the UN Security Council Consolidated List, because the EU carries UN listings into EU law and applies its own ownership test to them.';
 export const UN_RULE_URL = 'https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list';
@@ -31,6 +32,8 @@ const matchBasis = (exactId: boolean, kind: string | null, dobMatch: boolean, bl
 export const basisOf = (blocker: { exact_id: boolean; kind: string | null; dob_match: boolean; blocked_by_rule?: boolean }): Basis =>
   matchBasis(blocker.exact_id, blocker.kind, blocker.dob_match, blocker.blocked_by_rule);
 export const listingBasis = (listing: Listing): Basis => matchBasis(listing.exact_id, listing.kind, listing.match_strength === 'dob_match');
+export const isStrongListing = (listing: Listing): boolean =>
+  listing.exact_id || (listingBasis(listing) !== 'name lead' && !listing.name_lead && (!listing.alias_only || listing.match_strength === 'dob_match'));
 
 export const BASIS_WORDS: Record<Basis, string> = {
   'registration number': 'matched by registration number',
@@ -120,8 +123,6 @@ export function euView(row: EuRow | null): EuView | null {
   return { lo, hi, verdict: lo >= 50 || controlled ? 'owned or controlled' : 'possibly owned', controlled, directlyListed: row.directly_listed, blockers };
 }
 
-const HOPS = 'ownership chains of up to 6 hops';
-
 export interface BlockerDescription {
   values: Record<string, unknown>;
   line: string;
@@ -140,7 +141,7 @@ export function describeOfac(view: OfacView | null, listedDirectly = false): Des
     return {
       status: listedDirectly ? 'blocked' : 'ok',
       values: { verdict: 'none' },
-      headline: listedDirectly ? `No other listed party holds a stake through ${HOPS}.` : `No listed party holds a stake through ${HOPS}.`,
+      headline: listedDirectly ? `No other listed party holds a stake through ${ofacHopsPhrase}.` : `No listed party holds a stake through ${ofacHopsPhrase}.`,
       blockers: [],
     };
   }
@@ -162,7 +163,7 @@ export function describeUk(view: UkView | null, ofac: OfacView | null, designate
       ? 'No other designated person holds more than 50% or controls this company.'
       : 'No UK-designated person holds more than 50% or controls this company.';
     if (!designatedDirectly && ofac && ofac.verdict === 'blocked' && ofac.largestSingleLo <= 50) {
-      headline = `No single designated person holds more than 50%: the largest single holding is ${pct(ofac.largestSingleLo)}%, and none has control. OFAC adds separate holdings together; OFSI 4.1.4 does not.`;
+      headline = `No single designated person holds more than 50%. The largest single holding is ${pct(ofac.largestSingleLo)}%, and none has control. OFAC adds separate holdings together; OFSI 4.1.4 does not.`;
     }
     return { status: designatedDirectly ? 'blocked' : 'ok', values: { verdict: 'none' }, headline, blockers: [] };
   }

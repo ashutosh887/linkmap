@@ -77,5 +77,6 @@ web/public/linkmap-web.json.gz
 !results/facts.json
 !results/name_lead_effect.txt
 !results/opensanctions_control_check.txt
+!results/blind_check.txt
 !facts
 !facts/identity.json

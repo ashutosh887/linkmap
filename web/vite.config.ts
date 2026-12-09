@@ -4,12 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
 import { measuredInline } from './build/measuredInline';
 import { prerender } from './build/prerender';
+import { depthCheck } from './build/depthCheck';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
 export default defineConfig({
   base: '/',
-  plugins: [measuredInline(), react(), tailwindcss(), prerender()],
+  plugins: [depthCheck(fileURLToPath(new URL('../queries', import.meta.url))), measuredInline(), react(), tailwindcss(), prerender()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { fs: { allow: [repoRoot] } },
   worker: { format: 'es' },

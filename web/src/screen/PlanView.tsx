@@ -1,9 +1,7 @@
-import relatePackage from '../../node_modules/@relate/relate-wasm/package.json';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { ConsoleResult, EngineTiming, PlanNode, PlanNotice } from '@/engine/client';
-
-export const RELATE_WASM_VERSION = relatePackage.version;
+import { RELATE_WASM_VERSION } from '@/lib/relateVersion';
 
 export const ms = (value: number | null | undefined): string => (value == null ? '-' : value.toFixed(1));
 
@@ -104,6 +102,20 @@ function PlanTable({ root, profiled }: { root: PlanNode; profiled: boolean }) {
   );
 }
 
+const AGGREGATION_ISSUE = 'https://github.com/relatedb/relate/issues/1482';
+
+function UnmeasuredNote({ root }: { root: PlanNode }) {
+  const nodes = flatten(root).map(({ node }) => node);
+  const unmeasured = nodes.filter((node) => node.actual == null);
+  if (!unmeasured.length) return null;
+  return (
+    <p data-testid="console-plan-unmeasured" className="text-sm text-muted-foreground">
+      Relate returned no measures for {unmeasured.length} of {nodes.length} operators ({[...new Set(unmeasured.map((node) => node.operator))].join(', ')}), shown as -.
+      {unmeasured.some((node) => node.operator === 'EagerAggregation') ? <> Relate drops them for an aggregation followed by WHERE, <a href={AGGREGATION_ISSUE} className="link">relate#1482</a>.</> : null}
+    </p>
+  );
+}
+
 export function PlanView({ result }: { result: ConsoleResult }) {
   const plan = result.plan;
   return (
@@ -111,12 +123,13 @@ export function PlanView({ result }: { result: ConsoleResult }) {
       {plan ? (
         <div className="space-y-2">
           <h4 className="text-sm font-medium">
-            {plan.profiled ? 'PROFILE' : 'EXPLAIN'}: Relate's plan, {plan.profiled ? 'run with per-operator rows, time and hits' : 'not run'}
+            Relate's plan from {plan.profiled ? 'PROFILE, run with rows, time and hits for each operator' : 'EXPLAIN, without running the statement'}
           </h4>
           <p data-testid="console-plan-source" className="text-sm text-muted-foreground">
-            Live from @relate/relate-wasm {RELATE_WASM_VERSION} in this tab, on the graph loaded for this company. Read bottom up: each operator feeds the one above it. The browser's clock rounds times to about 0.1 ms.
+            Live from @relate/relate-wasm {RELATE_WASM_VERSION} in this tab, on the graph loaded for this company. Read it from the bottom up, since each operator feeds the one above it. The browser's clock rounds times to about 0.1 ms.
           </p>
           <PlanTable root={plan.root} profiled={plan.profiled} />
+          {plan.profiled ? <UnmeasuredNote root={plan.root} /> : null}
         </div>
       ) : null}
       <Notices notices={result.notifications} />

@@ -1,6 +1,6 @@
 # Screening memo for company {{number}}
 
-Not legal advice. A lead list for a compliance analyst, every line re-runnable.
+Not legal advice. LinkMap gives a compliance analyst leads to review, and you can re-run every line.
 
 ## Store
 
@@ -25,7 +25,7 @@ These are the statements behind the ownership, OFAC 50 Percent Rule, UK owned-or
 {{statements}}
 ## Reproduce
 
-Run from the repository root. The output has one result envelope per statement, in the order above.
+Run it from the repository root. With --mode envelope, the output holds one JSON result per statement, in the order above.
 
 ```sh
 {{command}}

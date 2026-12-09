@@ -26,8 +26,8 @@ async function loadEngine() {
   relate = engine;
 }
 
-const executeOn = (target, statement, params) => {
-  const envelope = JSON.parse(target.execute(statement, params ? JSON.stringify(params) : null));
+const executeOn = (target, statement, params, options) => {
+  const envelope = JSON.parse(target.execute(statement, params ? JSON.stringify(params) : null, options ?? null));
   if (envelope.error) throw new Error(envelope.error);
   return envelope;
 };
@@ -182,19 +182,36 @@ function explainedPlan(body, params) {
 
 const changesOf = (stats) => Object.entries(stats ?? {}).filter(([, count]) => count > 0).map(([counter, count]) => `${counter.replace(/_/g, ' ')} ${count}`);
 
-function dryRun(ran, params) {
+const READ_ACCESS_REFUSAL = /AccessMode/;
+const TIMED_OUT = /timed out/i;
+
+function withTimeout(target, timeoutMs, work) {
+  target.setStatementTimeout(timeoutMs ?? 0);
+  try {
+    return work();
+  } catch (error) {
+    if (timeoutMs && TIMED_OUT.test(String(error?.message ?? error))) {
+      throw new Error(`Stopped after ${timeoutMs / 1000} s by Relate's statement timeout. The store in this tab is unchanged; add a LIMIT or a shorter path bound and run again.`);
+    }
+    throw error;
+  } finally {
+    target.setStatementTimeout(0);
+  }
+}
+
+function dryRun(ran, params, timeoutMs) {
   if (!openedPayload) throw new Error('Read-only console: no company is loaded to copy for a dry run, so it was not run.');
   const scratch = new relate.RelateDb();
   try {
     ingest((text, values) => executeOn(scratch, text, values), openedPayload);
-    const envelope = executeOn(scratch, ran, params);
+    const envelope = withTimeout(scratch, timeoutMs, () => executeOn(scratch, ran, params));
     return { envelope, changes: changesOf(envelope.stats) };
   } finally {
     scratch.free();
   }
 }
 
-function screenConsole(statement, params, mode) {
+function screenConsole(statement, params, mode, timeoutMs) {
   const bare = withoutLiterals(statement);
   const clause = bare.match(WRITE_CLAUSE)?.[1]?.toUpperCase() ?? null;
   const single = !/;\s*\S/.test(bare);
@@ -214,7 +231,7 @@ function screenConsole(statement, params, mode) {
   let dry = null;
   if (plan?.opaque && !plan.writes.length && runMode !== 'explain') {
     try {
-      dry = dryRun(ran, params);
+      dry = dryRun(ran, params, timeoutMs);
     } catch (error) {
       planError = error;
     }
@@ -240,15 +257,27 @@ function consoleGuards({ statement, params, mode = 'run' }) {
   };
 }
 
-function consoleRun({ statement, params, mode = 'run' }) {
-  const screened = screenConsole(statement, params, mode);
+const refusedMessage = (refusals) => `Read-only console: refused by ${refusals.join(' and by ')}. It would change the store, so it was not run. Use MATCH, WITH, UNWIND, CALL subqueries and RETURN.`;
+
+function readOnlyRun(ran, params, timeoutMs) {
+  try {
+    return withTimeout(db, timeoutMs, () => executeOn(db, ran, params, { readOnly: true }));
+  } catch (error) {
+    const message = String(error?.message ?? error);
+    if (READ_ACCESS_REFUSAL.test(message)) throw new Error(refusedMessage([`Relate's read access mode (${message})`]));
+    throw error;
+  }
+}
+
+function consoleRun({ statement, params, mode = 'run', timeoutMs }) {
+  const screened = screenConsole(statement, params, mode, timeoutMs);
   const refusals = [screened.planRefusal, screened.textRefusal].filter(Boolean);
-  if (refusals.length) throw new Error(`Read-only console: refused by ${refusals.join(' and by ')}. It would change the store, so it was not run. Use MATCH, WITH, UNWIND, CALL subqueries and RETURN.`);
+  if (refusals.length) throw new Error(refusedMessage(refusals));
   if (!screened.single) throw new Error('Run one statement at a time.');
   if (screened.planError) throw screened.planError;
   const { ran, typed } = screened;
   const started = performance.now();
-  const envelope = screened.dry ? screened.dry.envelope : execute(ran, params);
+  const envelope = screened.dry ? screened.dry.envelope : readOnlyRun(ran, params, timeoutMs);
   const rows = envelope.rows ?? [];
   return {
     rows: rows.slice(0, CONSOLE_ROW_CAP),

@@ -25,7 +25,7 @@ const STEPS = [
   'Copy the store and open the copy with autocommit off.',
   'Create a LISTED_AS edge from the chosen party to a new Sanctioned node marked what-if.',
   'Rerun queries/ofac_50_all.cypher in the same transaction. Stakes held through other listed parties now count.',
-  'Roll back, then prove the copy is unchanged: no what-if node is left and the screening rows equal those from before.',
+  'Roll back, then prove the copy is unchanged. No what-if node is left, and the screening rows equal those from before.',
 ];
 
 const maxPossible = Math.max(...data.rows.map((row) => row.possible), 1);
@@ -85,13 +85,13 @@ export default function WhatIf() {
     <div className="pb-8">
       <Seo route={ROUTES.whatIf} />
       <PageHeader title="What if one owner were designated?">
-        Owners ranked by how many UK companies would become blocked under the OFAC 50% rule if that owner alone were sanctioned.
+        This page ranks owners by how many UK companies the OFAC 50% rule would block if that owner alone were sanctioned.
       </PageHeader>
 
       <Section
         id="ranking"
         title={`The top ${data.rows.length} owners`}
-        lede={<>It measures how much an owner holds, not how likely a designation is, and accuses no one. A linked name opens that company's memo. <a href={repoFile('results/designation_impact.tsv')} className="link">Download the full ranking</a>.</>}
+        lede={<>The ranking measures how much an owner holds. It says nothing about how likely a designation is, and it accuses no one. Click a linked name to open that company's memo. <a href={repoFile('results/designation_impact.tsv')} className="link">Download the full ranking</a>.</>}
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
@@ -157,7 +157,7 @@ export default function WhatIf() {
         </div>
       </Section>
 
-      <Section id="verified" title="What was checked">
+      <Section id="verified" title="What we checked">
         <div className="overflow-hidden rounded-xl border">
         <Table className="lg:table-fixed">
           <TableHeader className="bg-muted/50">
@@ -170,7 +170,7 @@ export default function WhatIf() {
           <TableBody>
                 {[
                   { value: `${transaction.agreed} of ${transaction.of}`, claim: 'Top parties where the transaction matches the ranking, each with a clean rollback', detail: null, script: 'scripts/what_if_check.py', file: 'results/what_if_check.txt' },
-                  { value: `${handCheck.standing} of ${handCheck.of}`, claim: 'Reached companies still showing the designated party at its snapshot band, on every link, on the live Companies House PSC page', detail: `3 reached companies for each of 3 top parties, seed ${handCheck.seed}. ${handCheck.throughIntermediate} of the ${handCheck.of} go through an intermediate company. The re-run on ${handCheck.date} used ${handCheck.freshRequests} fresh requests (cached pages). Filing pages were not fetched.`, script: 'scripts/what_if_handcheck.py', file: 'results/what_if_handcheck.txt' },
+                  { value: `${handCheck.standing} of ${handCheck.of}`, claim: 'Reached companies still showing the designated party at its snapshot band, on every link, on the live Companies House PSC page', detail: `The sample takes reached companies from the top-ranked parties, seed ${handCheck.seed}. Of the ${handCheck.of}, ${handCheck.throughIntermediate} go through an intermediate company. The re-run on ${handCheck.date} sent ${handCheck.freshRequests} fresh requests and read the rest from cache. It did not fetch filing pages.`, script: 'scripts/what_if_handcheck.py', file: 'results/what_if_handcheck.txt' },
                   { value: format(stats.partiesTenOrMore), claim: 'Parties whose designation alone would put 10 or more companies at a confirmed 50% or more', detail: `${format(stats.partiesTwoOrMore)} parties reach 2 or more, out of ${format(stats.partiesWithStake)} that own a company with a share band.`, script: 'scripts/designation_impact.py', file: 'results/designation_impact.txt' },
                 ].map((row) => (
                   <TableRow key={row.file} data-testid="what-if-number" className="align-top hover:bg-transparent">
@@ -188,7 +188,7 @@ export default function WhatIf() {
         </div>
       </Section>
 
-      <Section id="method" title="How it is computed" lede="Each top owner is tested in a transaction that is rolled back, so the store never changes.">
+      <Section id="method" title="How the ranking works" lede="LinkMap tests each top owner inside a transaction, then rolls it back, so the store never changes.">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <ol className="divide-y rounded-xl border *:px-4 sm:*:px-5">
@@ -200,7 +200,7 @@ export default function WhatIf() {
               ))}
             </ol>
             <p className="mt-3 text-sm text-muted-foreground">
-              The ranking counts companies a designation alone puts at a confirmed 50% or more (lower bound of the share bands, up to 6 ownership hops) and ignores stakes held through other listed parties. The transaction includes them. Scripts: <a href={repoFile('scripts/what_if.py')} className="link">what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="link">designation_impact.py</a>.
+              The ranking counts the companies a designation alone puts at a confirmed 50% or more, using the lower bound of each share band and up to 6 ownership hops. It ignores stakes held through other listed parties, and the transaction counts them. Scripts: <a href={repoFile('scripts/what_if.py')} className="link">what_if.py</a>, <a href={repoFile('scripts/designation_impact.py')} className="link">designation_impact.py</a>.
             </p>
           </div>
           <div id="reproduce">

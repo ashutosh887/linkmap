@@ -128,12 +128,13 @@ export interface Limit {
 }
 
 export interface StoreFacts {
-  file: string;
+  name: string;
+  url: string;
   mode: string;
   bytes: number;
   sizeLabel: string;
   sha256: string;
-  committedAt: string;
+  where: string;
   snapshot: string;
   relateVersion: string;
   note: string;

@@ -88,7 +88,7 @@ const clipboard = (page) => page.evaluate(() => navigator.clipboard.readText());
   const broken = await openCompany('02873779', '?q=%21%21not-base64');
   await broken.locator('[data-testid="console-editor"]').waitFor({ timeout: 30000 });
   const notice = await textOf(broken.locator('[data-testid="console-link-unreadable"]'));
-  check('permalink: an unreadable ?q= says so and opens on ofac_50', notice.includes('could not be read') && (await broken.locator('[data-testid="console-select"]').inputValue()) === 'ofac_50', notice);
+  check('permalink: an unreadable ?q= says so and opens on ofac_50', notice.includes('could not read') && (await broken.locator('[data-testid="console-select"]').inputValue()) === 'ofac_50', notice);
   await broken.close();
 }
 

@@ -158,7 +158,7 @@ for (const width of [390, 1280]) {
   record(`${width}: store loaded`, !diagnostics.error, `${((Date.now() - started) / 1000).toFixed(1)} s wall, engine total ${(diagnostics.load?.totalMs / 1000).toFixed(1)} s`);
   record(`${width}: no raw loader text`, !/owns_company|\d+\/\d+/.test(await page.locator('#load-text').innerText()));
   record(`${width}: input usable while loading`, await page.evaluate(() => !document.getElementById('query').disabled));
-  record(`${width}: any-company notice`, (await page.locator('#subset-notice').textContent()).includes(`Any of the ${companyCount} companies`), await page.locator('#subset-notice').textContent());
+  record(`${width}: any-company notice`, (await page.locator('#subset-notice').textContent()).includes(`Search any of the ${companyCount} UK companies`), await page.locator('#subset-notice').textContent());
   record(`${width}: not-legal-advice line`, (await page.locator('footer').innerText()).includes('Not legal advice. LinkMap gives a compliance analyst leads to review, and you can re-run every line.'));
   record(`${width}: every example chip shown`, (await page.locator('.chip').count()) === examples.length);
   for (const [index, entry] of examples.entries()) {
@@ -198,7 +198,7 @@ for (const width of [390, 1280]) {
   record(`${width}: a company off the register shows its Companies House name`, /intercontinental travel network/i.test(unnamed.headline) && !unnamed.note && !/unknown/i.test(unnamed.status), JSON.stringify(unnamed));
   const unnamedValues = await pageValues(page);
   record(`${width}: 03356589 screening values match memo.py`, canonical(withoutPageOnly(unnamedValues.screening)) === canonical(expected['03356589'].screening));
-  record(`${width}: memo says how many nodes were pulled`, /Pulled \d+ nodes? for this memo/.test(await page.locator('.pulled').innerText()), await page.locator('.pulled').innerText());
+  record(`${width}: memo says how many nodes were pulled`, /Loaded \d+ nodes? for this memo/.test(await page.locator('.pulled').innerText()), await page.locator('.pulled').innerText());
   await page.fill('#query', '00000086');
   await page.click('#search-button');
   await page.waitForFunction(() => document.querySelector('h2.company .number')?.textContent.trim() === '00000086', null, { timeout: 60000 });

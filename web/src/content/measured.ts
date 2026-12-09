@@ -63,6 +63,7 @@ import ciGateText from '../../../results/ci_gate_example.txt?raw';
 import consoleGuardText from '../../../results/console_guard_check.txt?raw';
 import controlFlagsText from '../../../results/opensanctions_control_check.txt?raw';
 import nameLeadText from '../../../results/name_lead_effect.txt?raw';
+import blindText from '../../../results/blind_check.txt?raw';
 import abStoreFile from '../data/ab_store.json';
 import factsFile from '../../../results/facts.json';
 import { formatInteger } from './numberFormat';
@@ -659,4 +660,16 @@ export const nameRules = {
   nationality: captured(nameLeadText, NAME_LEAD, /^UK companies confirmed blocked only through a person whose nationality and residence differ from the list, no longer given a verdict: (\d+)$/m),
   middleName: captured(nameLeadText, NAME_LEAD, /^UK companies newly confirmed blocked through a middle-name match with an agreeing birth date: (\d+)$/m),
   unnumberedOwners: captured(nameLeadText, NAME_LEAD, /^UK companies newly confirmed blocked through a listed owner filed with no registration number: (\d+)$/m),
+};
+
+const BLIND = 'results/blind_check.txt';
+const [blindCases, blindVerdicts] = capturedPair(blindText, BLIND, /^cases: (\d+); expected verdicts: (\d+)$/m);
+export const blindCheck = {
+  cases: blindCases,
+  verdicts: blindVerdicts,
+  workedExamples: countedLines(blindText, BLIND, /^case blind_\d+: WORKED EXAMPLE/),
+  python: captured(blindText, BLIND, /^python disagreements with the sources: (\d+)$/m),
+  cypher: captured(blindText, BLIND, /^cypher disagreements with the sources: (\d+)$/m),
+  storeWide: captured(blindText, BLIND, /^cypher store-wide disagreements with the sources: (\d+)$/m),
+  written: capturedText(blindText, BLIND, /^written by: .*, (\d{4}-\d{2}-\d{2})$/m),
 };

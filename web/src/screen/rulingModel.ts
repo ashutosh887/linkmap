@@ -1,7 +1,8 @@
 import { describeEu, describeOfac, describeUk, designationView, euView, ofacView, ukView, UN_NOT_LOADED, type Description, type Status } from '@/engine/verdicts';
-import { incompleteCount } from '@/engine/incomplete';
+import { incompleteCount, ownerUnknownFlags } from '@/engine/incomplete';
+import { INCOMPLETE_DEPTH } from '@/engine/depth';
 import { band, keepDate } from '@/lib/format';
-import type { Memo } from '@/engine/types';
+import type { IncompleteBranch, IncompleteView, Memo } from '@/engine/types';
 import { formatCompanyName } from '@/lib/companyName';
 import { OFAC_WORDS, UK_WORDS } from './helpers';
 
@@ -61,6 +62,31 @@ export function designationFindings(memo: Memo): { lines: string[]; divestments:
     }
   }
   return { lines, divestments };
+}
+
+const stopReason = (branch: IncompleteBranch): string => {
+  if (branch.beyondCap) return `where the chain runs on past the ${INCOMPLETE_DEPTH}-hop limit of the screen`;
+  if (branch.external) return 'which is outside the UK register data, so its owners are unknown';
+  if (ownerUnknownFlags(branch.flagTypes).length) return 'whose owner the register lists as unknown';
+  if (branch.flagTypes.length) return 'whose register entry names no owner above it';
+  if (branch.controlled) return 'which has only a control record above it and no recorded stake';
+  return 'which has no ownership record';
+};
+
+const ROOT_REASON: Record<NonNullable<IncompleteView['rootGap']>, string> = {
+  no_record: 'the register records no owner for this company and gives no reason',
+  control_only: 'this company has only a control record and no recorded stake',
+  owner_unknown_statement: "the register says this company's owner is unknown",
+};
+
+export function incompleteReason(view: IncompleteView): string | null {
+  const nearest = [...view.branches].sort((left, right) => left.hops - right.hops)[0];
+  const first = view.rootGap
+    ? ROOT_REASON[view.rootGap]
+    : nearest ? `the screen stops at ${formatCompanyName(nearest.ownerName || nearest.ownerId)}, ${plural(nearest.hops, 'hop')} up, ${stopReason(nearest)}` : null;
+  if (!first) return null;
+  const more = incompleteCount(view) - 1;
+  return `Incomplete because ${first}.${more ? ` The ruling lists ${more} more place${more === 1 ? '' : 's'} where it stops.` : ''}`;
 }
 
 export function rulingsOf(memo: Memo): Rulings {

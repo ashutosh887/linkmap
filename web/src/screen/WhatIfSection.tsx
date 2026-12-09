@@ -119,7 +119,7 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
             </p>
             <p data-testid="what-if-discard" className="max-w-prose text-sm text-muted-foreground">
               <span>
-                {result.insideNodes} what-if designation existed while the statement ran; after the delete {result.leftNodes} remain, and the ruling and the node and edge counts {result.restored ? 'equal those from before' : 'DO NOT equal those from before'}.
+                While the statement ran, {result.insideNodes} what-if designation existed. After LinkMap deleted it, {result.leftNodes} remain, and the ruling and the node and edge counts {result.restored ? 'equal those from before' : 'DO NOT equal those from before'}.
               </span>
             </p>
           </div>

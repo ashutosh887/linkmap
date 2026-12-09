@@ -9,13 +9,13 @@ export interface TourStep {
 export const TOUR_STEPS: TourStep[] = [
   {
     target: 'aside[aria-label="Memo summary"]',
-    title: 'The verdict',
-    body: 'Each memo opens with the verdict under each regime, the company number and how long the graph queries took in this tab.',
+    title: 'The answer',
+    body: 'Each memo opens with the answer under each sanctions regime, the company number and how long Relate took to answer in this tab.',
   },
   {
     target: '#graph',
     title: 'The ownership chain',
-    body: 'Every ownership chain from an owner down to this company, drawn from the register. Select an owner to highlight its chains and the band on each hop; over more than one hop the bands are multiplied.',
+    body: 'Every ownership chain from an owner down to this company, as the register records it. Select an owner to highlight its chains and the share band on each hop. Over more than one hop, LinkMap multiplies the bands.',
   },
   {
     target: '#ruling',
@@ -30,7 +30,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: '#loops',
     title: 'Ownership loops',
-    body: 'Companies that own each other, in a pair or a three, through this one. A loop is a lead to review, not a finding.',
+    body: 'Companies that own each other, in a pair or a ring of three, through this one. A loop is a lead to review, not a finding.',
   },
   {
     target: '#run-cypher',

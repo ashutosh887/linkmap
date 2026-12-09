@@ -122,7 +122,7 @@ export default function CypherConsole({ number, request = null }: { number: stri
   return (
     <div ref={consoleTop} data-testid="console" className="scroll-mt-20 space-y-3">
       {start.unreadable ? (
-        <p data-testid="console-link-unreadable" className="text-sm text-muted-foreground">The query in this link could not be read, so the console opened on {DEFAULT_QUERY_ID}.</p>
+        <p data-testid="console-link-unreadable" className="text-sm text-muted-foreground">LinkMap could not read the query in this link, so the console opened {DEFAULT_QUERY_ID} instead.</p>
       ) : null}
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">
@@ -149,7 +149,7 @@ export default function CypherConsole({ number, request = null }: { number: stri
         </Button>
       </div>
       {current?.scope === 'loaded graph' ? (
-        <p data-testid="console-scope" className="text-sm text-muted-foreground">This query scans the whole store on the CLI. Here it scans only the graph loaded for {number}: its owners, their owners and the listings they match.</p>
+        <p data-testid="console-scope" className="text-sm text-muted-foreground">On the command line this query scans the whole linkmap.rl database. Here it scans only the graph loaded for {number}: its owners, their owners and the list entries they match.</p>
       ) : null}
       <label htmlFor={editorId} className="sr-only">Cypher statement</label>
       <textarea
@@ -195,7 +195,7 @@ export default function CypherConsole({ number, request = null }: { number: stri
         </Button>
       </div>
       <p id={hintId} data-testid="console-params" className="text-sm text-muted-foreground">
-        Parameters: {paramList || 'none'}. Read-only, {CONSOLE_TIMEOUT_MS / 1000} s limit, first 200 rows. Ctrl or Cmd + Enter runs. Explain shows Relate's plan without running the statement; Profile runs it and adds rows, time and hits per operator.
+        Parameters: {paramList || 'none'}. The console is read-only, stops a query after {CONSOLE_TIMEOUT_MS / 1000} s and shows the first 200 rows. Press Ctrl or Cmd + Enter to run. Explain shows Relate's plan without running the statement. Profile runs it and adds rows, time and hits for each operator.
       </p>
       <div role="alert" aria-live="assertive">
         {error ? (
@@ -205,7 +205,7 @@ export default function CypherConsole({ number, request = null }: { number: stri
       <div aria-live="polite">
         {result ? (
           <p data-testid="console-status" className="text-sm text-muted-foreground">
-            {result.mode === 'explain' ? `Planned, not run, in ${result.elapsedMs.toFixed(1)} ms of engine time (` : `${result.total} row${result.total === 1 ? '' : 's'} in ${result.elapsedMs.toFixed(1)} ms of engine time (`}
+            {result.mode === 'explain' ? `Planned without running, in ${result.elapsedMs.toFixed(1)} ms of query time (` : `${result.total} row${result.total === 1 ? '' : 's'} in ${result.elapsedMs.toFixed(1)} ms of query time (`}
             <TimingLine timing={result.timing} />
             {result.mode !== 'explain' && result.capped ? '), showing the first 200.' : ').'}
           </p>

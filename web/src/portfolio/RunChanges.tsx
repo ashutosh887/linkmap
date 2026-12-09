@@ -87,7 +87,7 @@ export function RunChanges({ outcome }: { outcome: MemoryOutcome }) {
         id="portfolio-changes"
         title="Changes since the last run"
         lede={diff
-          ? `Compared with the run on ${date}. ${diff.compared} companies in both runs, ${diff.newToList} new to the list, ${diffTotal(diff)} change${diffTotal(diff) === 1 ? '' : 's'}. Register snapshot ${diff.previousSnapshot ?? 'date unknown'} then, ${diff.currentSnapshot ?? 'date unknown'} now.`
+          ? `Compared with the run on ${date}: ${diff.compared} companies in both runs, ${diff.newToList} new to the list, ${diffTotal(diff)} change${diffTotal(diff) === 1 ? '' : 's'}. Register snapshot ${diff.previousSnapshot ?? 'date unknown'} then, ${diff.currentSnapshot ?? 'date unknown'} now.`
           : 'Each finished run is compared with the one before it.'}
       >
         <div className="space-y-8">
@@ -100,7 +100,7 @@ export function RunChanges({ outcome }: { outcome: MemoryOutcome }) {
             <p data-testid="run-saved" className="text-sm">{saved ? 'This run was saved in this browser. Screen the list again later to see what changed.' : 'No earlier run was found to compare with.'}</p>
           ) : (
             <>
-              <ChangeGroup testId="diff-new-blocked" title="New blocked" count={diff.newlyBlocked.length}><StatusTable changes={diff.newlyBlocked} /></ChangeGroup>
+              <ChangeGroup testId="diff-new-blocked" title="Newly blocked" count={diff.newlyBlocked.length}><StatusTable changes={diff.newlyBlocked} /></ChangeGroup>
               <ChangeGroup testId="diff-cleared" title="No longer blocked" count={diff.cleared.length}><StatusTable changes={diff.cleared} /></ChangeGroup>
               <ChangeGroup testId="diff-owner-changes" title="Owner changes" count={diff.ownerChanges.length}><OwnerTable changes={diff.ownerChanges} /></ChangeGroup>
               <ChangeGroup testId="diff-new-incomplete" title="Newly INCOMPLETE" count={diff.newlyIncomplete.length}><StatusTable changes={diff.newlyIncomplete} /></ChangeGroup>

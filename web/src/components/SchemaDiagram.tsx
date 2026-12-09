@@ -68,7 +68,7 @@ export function SchemaDiagram() {
         </svg>
       </div>
       <figcaption className="mt-2 max-w-3xl text-sm text-muted-foreground">
-        Node counts from the committed store. A Person can also carry LISTED_AS and UK_LISTED_AS. ListedName holds a 128-dimension vector per listed name for vector SEARCH, and has no edge.
+        Node counts come from the store itself. A Person can also carry LISTED_AS and UK_LISTED_AS. ListedName holds a 128-dimension vector per listed name for vector SEARCH, and has no edge.
       </figcaption>
     </figure>
   );

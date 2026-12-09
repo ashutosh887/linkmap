@@ -335,7 +335,7 @@ for (const width of [390, 1280]) {
     const dialog = tour.getByRole('dialog');
     check(`${tag} tour opens from the landing page`, await dialog.isVisible());
     const firstTitle = await dialog.locator('#tour-title').innerText();
-    check(`${tag} tour starts on the verdict`, firstTitle === 'The verdict', firstTitle);
+    check(`${tag} tour starts on the verdict`, firstTitle === 'The answer', firstTitle);
     check(`${tag} tour focuses its Next button`, await page.evaluate(() => document.activeElement?.getAttribute('data-testid') === 'tour-next'));
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(300);
@@ -366,7 +366,7 @@ for (const width of [390, 1280]) {
     const records = proof.companies[demoCompany].records;
     check(`${tag} blocked memo says what the block rests on`, support.startsWith(`Rests on ${records} records;`) && support.includes(demoCompany), support);
     const liveLine = await page.locator('[data-testid="proof-live"]').innerText();
-    check(`${tag} blocked memo says it was checked live`, /^Checked live on \d{1,2} \w{3}: .*chain is intact\.$/.test(liveLine), liveLine);
+    check(`${tag} blocked memo says it was checked live`, /^Checked live on \d{1,2} \w{3}\. .*chain is intact\.$/.test(liveLine), liveLine);
     await page.goto(`${base}screen/01544410`);
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
@@ -426,21 +426,21 @@ for (const width of [390, 1280]) {
     await page.locator('[data-testid="console-explain"]').click();
     await settle();
     const explainStatus = await page.locator('[data-testid="console-status"]').innerText();
-    check(`${tag} console Explain returns Relate's plan without running`, explainStatus.startsWith('Planned, not run') && (await page.locator('[data-testid="console-plan-row"]').count()) > 0 && (await page.locator('[data-testid="console-table"]').count()) === 0, explainStatus);
+    check(`${tag} console Explain returns Relate's plan without running`, explainStatus.startsWith('Planned without running') && (await page.locator('[data-testid="console-plan-row"]').count()) > 0 && (await page.locator('[data-testid="console-table"]').count()) === 0, explainStatus);
     const source = await page.locator('[data-testid="console-plan-source"]').innerText();
     check(`${tag} plan is labelled live from relate-wasm`, /^Live from @relate\/relate-wasm \d+\.\d+\.\d+ in this tab/.test(source), source.slice(0, 60));
     await page.locator('[data-testid="console-profile"]').click();
     await settle();
     const profileStatus = await page.locator('[data-testid="console-status"]').innerText();
     const header = await page.locator('[data-testid="console-plan"] thead').innerText();
-    check(`${tag} console Profile shows rows, time and hits per operator`, /^1 row in [\d.]+ ms of engine time \(parse [\d.]+, plan [\d.]+, execute [\d.]+ ms/.test(profileStatus) && header.includes('DB hits') && (await page.locator('[data-testid="console-table"] tbody tr').count()) === 1, profileStatus);
+    check(`${tag} console Profile shows rows, time and hits per operator`, /^1 row in [\d.]+ ms of query time \(parse [\d.]+, plan [\d.]+, execute [\d.]+ ms/.test(profileStatus) && header.includes('DB hits') && (await page.locator('[data-testid="console-table"] tbody tr').count()) === 1, profileStatus);
     const notices = await page.locator('[data-testid="console-notice"]').allInnerTexts();
     check(`${tag} console shows Relate's notices`, notices.length > 0 && notices.some((text) => text.includes('Missing index')), `${notices.length} notices`);
     await page.locator('[data-testid="memo-plans-run"]').click();
     await page.waitForSelector('[data-testid="memo-plans-summary"]', { timeout: 60000 });
     const planRows = await page.locator('[data-testid="memo-plans-row"]').count();
     const summary = await page.locator('[data-testid="memo-plans-summary"]').innerText();
-    check(`${tag} every memo statement profiled with engine time and notices`, planRows === 15 && /^15 statements profiled in [\d.]+ ms of engine time; Relate raised notices on \d+ of them\.$/.test(summary), `${planRows} rows; ${summary}`);
+    check(`${tag} every memo statement profiled with engine time and notices`, planRows === 15 && /^Profiled 15 statements in [\d.]+ ms of query time\. Relate raised notices on \d+ of them\.$/.test(summary), `${planRows} rows; ${summary}`);
     await page.locator('[data-testid="memo-plans-row"][data-statement="witness"] [data-testid="memo-plans-show"]').click();
     await settle();
     const editor = await page.locator('[data-testid="console-editor"]').inputValue();
@@ -462,7 +462,7 @@ for (const width of [390, 1280]) {
     const trigger = page.locator('#cypher button[aria-expanded]').filter({ hasText: 'ofac_50' }).first();
     await trigger.click();
     await page.locator('[data-testid="cypher-explain"][data-statement="ofac_50"]').click();
-    await page.waitForFunction(() => document.querySelector('[data-testid="console-select"]')?.value === 'ofac_50' && document.querySelector('[data-testid="console-status"]')?.textContent?.startsWith('Planned, not run'), null, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelector('[data-testid="console-select"]')?.value === 'ofac_50' && document.querySelector('[data-testid="console-status"]')?.textContent?.startsWith('Planned without running'), null, { timeout: 30000 });
     check(`${tag} Explain on a statement line loads it in the console and shows the plan`, (await page.locator('[data-testid="console-plan-row"]').count()) > 0);
     check(`${tag} queries section with plan buttons fits ${width} px`, await fitsWidth(page));
     await page.close();
@@ -471,6 +471,13 @@ for (const width of [390, 1280]) {
   await step(15, async () => {
     const page = await open('/screen/01965149');
     await ready(page);
+    await page.waitForSelector('[data-testid="as-of-headline"]', { timeout: 10000 });
+    const headline = page.locator('[data-testid="as-of-headline"]');
+    const headlineText = await headline.innerText();
+    check(`${tag} Chelsea FC memo top names the designation day and the past answer`, (await headline.getAttribute('data-day')) === '2022-03-10' && headlineText.includes('10 Mar 2022') && headlineText.includes('owned or controlled') && /fordstam/i.test(headlineText), headlineText.replace(/\s+/g, ' '));
+    const reason = await page.locator('[data-testid="incomplete-summary"]').innerText();
+    check(`${tag} Chelsea FC memo top says where the screen stops`, /^Incomplete because the screen stops at 22 Holdco Limited/i.test(reason), reason);
+    check(`${tag} memo top with the past-date line fits ${width} px`, await fitsWidth(page));
     await page.waitForSelector('[data-testid="as-of-pick"]', { timeout: 60000 });
     const verdictOn = async (day) => {
       await page.locator(`[data-testid="as-of-pick"][data-day="${day}"]`).first().click();

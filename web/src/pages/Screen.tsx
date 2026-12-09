@@ -136,14 +136,14 @@ export default function Screen() {
         />
       </div>
       {number ? null : (
-        <Section id="examples" title="Or open an example" lede="Real UK companies, each showing a different kind of finding.">
+        <Section id="examples" title="Or open an example" lede="Each one is a real UK company with a different kind of finding.">
           <Examples activeNumber={number} onOpen={open} />
         </Section>
       )}
       <div id="memo" ref={memoRegion} tabIndex={-1} className="scroll-mt-20 outline-none">
         {failure ? null : <>
-        {state.kind === 'queued' ? <MemoSkeleton text={`Queued: ${state.label} will open as soon as the engine has loaded.`} /> : null}
-        {state.kind === 'loading' ? <MemoSkeleton text={`Loading the ownership chains for ${state.number} from the register shards, then running the memo.`} /> : null}
+        {state.kind === 'queued' ? <MemoSkeleton text={`${state.label} opens as soon as Relate has loaded in this tab.`} /> : null}
+        {state.kind === 'loading' ? <MemoSkeleton text={`Loading every owner above ${state.number} from the register files, then writing the memo.`} /> : null}
         {state.kind === 'ready' ? <MemoView key={state.memo.number} memo={state.memo} /> : null}
         {state.kind === 'notfound' ? (
           <div className={cn(CONTAINER, 'pt-6')}>
@@ -159,8 +159,8 @@ export default function Screen() {
             <Callout tone="danger" role="alert" data-testid="memo-error" title={shownError.network ? 'Could not reach the register data' : 'Could not build the memo'}>
               <p>
                 {shownError.network
-                  ? 'The page could not download the file it needs. Check your connection, then try again. Nothing was sent anywhere, because every lookup reads static files.'
-                  : 'The Relate engine in this tab returned an error. Try again, or reload the page.'}
+                  ? 'The page could not download the file it needs. Check your connection, then try again. The page sends nothing anywhere, because every lookup reads static files.'
+                  : 'Relate, running in this tab, returned an error. Try again, or reload the page.'}
               </p>
               <p className="detail-text mt-1 font-mono text-sm">{shownError.message}</p>
               <Button type="button" variant="outline" className="action mt-3 min-h-11" onClick={shownError.retry}>Try again</Button>

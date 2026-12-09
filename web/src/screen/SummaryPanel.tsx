@@ -1,14 +1,15 @@
 import { DEPTH } from '@/engine/memo';
+import { regimeHopsPhrase } from '@/engine/depth';
+import { useDesignationDayAnswer, type DesignationDayAnswer } from './AsOfSection';
 import { MemoExport } from './MemoExport';
 import { ProofLines } from './ProofLines';
 import type { Memo } from '@/engine/types';
-import { incompleteCount } from '@/engine/incomplete';
 import { formatCompanyName } from '@/lib/companyName';
 import { Stamp } from '@/components/Pill';
 import { Callout } from '@/components/Callout';
 import { CONTAINER } from '@/components/Section';
 import { cn } from '@/lib/utils';
-import { toneOf, type Ruling, type Rulings } from './rulingModel';
+import { incompleteReason, toneOf, type Ruling, type Rulings } from './rulingModel';
 
 const REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/';
 
@@ -21,13 +22,27 @@ function Verdict({ label, ruling }: { label: string; ruling: Ruling }) {
   );
 }
 
+const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+const joinNames = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+
+function DesignationDayLine({ answer }: { answer: DesignationDayAnswer }) {
+  return (
+    <p data-testid="as-of-headline" data-day={answer.asof} className="mt-4 max-w-[64ch] text-sm leading-relaxed">
+      <span className="font-medium">On {longDate(answer.asof)}, the day the UK designated {joinNames(answer.parties)}: owned or controlled, {answer.holdings.join('; ')}.</span>{' '}
+      <a href="#as-of" className="link whitespace-nowrap">Replay any date</a>
+    </p>
+  );
+}
+
 export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }) {
   const named = Boolean(memo.company?.name);
   const title = memo.company?.name ?? `Company ${memo.number}`;
   const confirmed = memo.owners.filter((owner) => owner.verdict === 'confirmed').length;
   const possible = memo.owners.filter((owner) => owner.verdict === 'possible').length;
   const companyStatus = memo.company?.status ? `${memo.company.status}. ` : '';
-  const gaps = incompleteCount(memo.incomplete);
+  const reason = incompleteReason(memo.incomplete);
+  const designationDay = useDesignationDayAnswer(memo);
   return (
     <aside aria-label="Memo summary" className={cn(CONTAINER, 'pt-8 pb-6 sm:pt-10')}>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
@@ -42,7 +57,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
             </p>
           )}
           <p className="status-line mt-3 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">
-            Screening memo. {companyStatus}{confirmed} owner{confirmed === 1 ? '' : 's'} confirmed at 25% or more, {possible} possible. Computed in {memo.totalMs.toFixed(0)} ms, depth cap {DEPTH} hops.
+            Screening memo. {companyStatus}{confirmed} owner{confirmed === 1 ? '' : 's'} confirmed at 25% or more, {possible} possible. Relate answered in {memo.totalMs.toFixed(0)} ms in this tab. Owners are listed through chains of up to {DEPTH} hops, and {regimeHopsPhrase}.
           </p>
           <p className="mt-8 text-lg font-semibold">{rulings.summary}.</p>
           <dl className="mt-4 grid max-w-3xl grid-cols-2 gap-3 md:grid-cols-4">
@@ -51,17 +66,18 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
             <Verdict label="EU" ruling={rulings.eu} />
             <Verdict label="UN" ruling={rulings.un} />
           </dl>
+          {reason ? (
+            <p data-testid="incomplete-summary" className="mt-3 max-w-[64ch] text-sm font-medium text-caution">
+              {reason}
+            </p>
+          ) : null}
+          {designationDay ? <DesignationDayLine answer={designationDay} /> : null}
           {rulings.finding.length ? (
             <Callout data-testid="designation-finding" className="mt-4 max-w-[64ch]">
               {rulings.finding.map((line) => <p key={line}>{line}</p>)}
             </Callout>
           ) : null}
           <ProofLines number={memo.number} />
-          {gaps ? (
-            <p data-testid="incomplete-summary" className="mt-4 text-sm font-medium text-caution">
-              INCOMPLETE for {gaps} reason{gaps === 1 ? '' : 's'}: see the ruling.
-            </p>
-          ) : null}
         </div>
         <div className="lg:pt-2">
           <MemoExport memo={memo} rulings={rulings} />

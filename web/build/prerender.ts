@@ -12,7 +12,8 @@ import whatIf from '../src/data/what_if.json';
 import { caseMeta, caseStudies, type CaseStudy } from '../src/content/cases';
 import { rubric, walkthrough, type Evidence } from '../src/content/judges';
 import { TOUR_PATH } from '../src/tour/path';
-import { store } from '../src/content/measured';
+import { RELATE_WASM_VERSION } from '../src/lib/relateVersion';
+import { portfolioCheck, store } from '../src/content/measured';
 import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, ORIGIN, ROUTES, companyMeta, type RouteMeta } from '../src/lib/routes';
 
 const escape = (text: string | number) =>
@@ -47,11 +48,11 @@ const codeLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
   name: 'LinkMap',
-  description: 'Source, Cypher queries, scripts and the committed Relate store linkmap.rl for LinkMap, a UK company ownership and sanctions screening tool.',
+  description: 'Source, Cypher queries and scripts for LinkMap, which screens company ownership against the OFAC, UK and EU sanctions rules for compliance analysts, and its Relate store linkmap.rl.',
   codeRepository: content.site.repoUrl,
   url: content.site.repoUrl,
   programmingLanguage: ['Cypher', 'Python', 'TypeScript'],
-  runtimePlatform: 'Relate 1.5.0',
+  runtimePlatform: `Relate ${RELATE_WASM_VERSION}`,
   license: `${content.site.repoUrl}/blob/main/LICENSE`,
   author: { '@type': 'Person', name: 'ashutosh887', url: 'https://github.com/ashutosh887' },
 };
@@ -94,8 +95,8 @@ const datasetLd = {
   distribution: [
     {
       '@type': 'DataDownload',
-      name: content.storeFacts.file,
-      contentUrl: `${content.site.repoUrl}/blob/main/${content.storeFacts.file}`,
+      name: content.storeFacts.name,
+      contentUrl: content.storeFacts.url,
       encodingFormat: 'application/x-relate',
       contentSize: `${content.storeFacts.bytes} B`,
       sha256: content.storeFacts.sha256,
@@ -135,14 +136,14 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <h2>One Relate file, every way in</h2>${list(surfaces.map((surface) => `<strong>${escape(surface.title)}</strong>. ${escape(surface.body)} <code>${escape(surface.command)}</code> ${escape(surface.proof)} (<a href="${repoFile(surface.source)}">${escape(surface.source)}</a>)`))}
 <h2>Try it in the browser, the terminal or your agent</h2>${list(content.tryItThreeWays.map((way) => `<strong>${escape(way.title)}</strong>. ${escape(way.summary)}`))}
 <h2>Questions a compliance analyst asks</h2>${landingFaq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
-  screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap loads its ownership chains into your browser and gives the OFAC, UK and EU verdicts. The page needs JavaScript and WebAssembly.</p>
+  screen: () => `<h1>Screen a company</h1><p>Enter a UK company number or the start of its name. LinkMap loads its ownership chains into Relate in your browser tab and gives the OFAC, UK and EU answers. The page needs JavaScript and WebAssembly.</p>
 <h2>Example companies to screen</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}
 <h2>What the memo contains</h2>${list(content.features.map(featureHtml))}`,
-  portfolio: () => `<h1>Screen a portfolio</h1><p>Paste or drop a list of UK company numbers, one per line or as a CSV with a number or company_number column. Each company gets the OFAC 50% rule and UK owned or controlled verdicts, register flags and ownership loops, with a link to its memo and a Markdown and CSV download. Nothing is uploaded. The list stays in the browser and every Cypher statement runs in Relate compiled to WebAssembly. The page needs JavaScript and WebAssembly.</p>
-<h2>How the list is screened</h2><p>Each number runs the same Cypher as its memo. In a check the verdicts equalled the command-line memo on every company tested (<a href="${repoFile('results/portfolio_check.txt')}">results/portfolio_check.txt</a>).</p>
+  portfolio: () => `<h1>Screen a portfolio</h1><p>Paste or drop a list of UK company numbers, one per line or as a CSV with a number or company_number column. Each company gets the OFAC 50% rule and UK owned or controlled answers, register flags and ownership loops, with a link to its memo and a Markdown and CSV download. LinkMap uploads nothing. The list stays in the browser and every Cypher statement runs in Relate compiled to WebAssembly. The page needs JavaScript and WebAssembly.</p>
+<h2>How LinkMap screens the list</h2><p>Each number runs the same Cypher as its memo. In a check of ${portfolioCheck.total} companies, the page's answers equalled the command-line memo for ${portfolioCheck.equal} (<a href="${repoFile('results/portfolio_check.txt')}">results/portfolio_check.txt</a>).</p>
 <h2>Try a single company first</h2>${list(content.examples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.chip)}`))}`,
-  whatIf: () => `<h1>What if one party were designated?</h1><p>For each owner on the UK PSC register, the number of companies the OFAC 50% rule would newly block if that one party alone were designated. Each what-if runs in a Relate transaction on a copy of the store, then rolls back. The top of the list is leads for an analyst, mostly large holding groups and nominee or corporate-services firms. LinkMap accuses no real party.</p>
-<p>Checks: the transaction matches the ranking for ${whatIf.transaction.agreed} of ${whatIf.transaction.of} top parties with a clean rollback, and ${whatIf.handCheck.standing} of ${whatIf.handCheck.of} sampled reached companies still show the designated party at its snapshot band on the live Companies House page.</p>
+  whatIf: () => `<h1>What if one party were designated?</h1><p>For each owner on the UK PSC register, the number of companies the OFAC 50% rule would newly block if that one party alone were designated. Each what-if runs in a Relate transaction on a copy of the store, then rolls back. The top of the list holds leads for an analyst, mostly large holding groups and nominee or corporate-services firms. LinkMap accuses no real party.</p>
+<p>In the checks, the transaction matches the ranking for ${whatIf.transaction.agreed} of ${whatIf.transaction.of} top parties with a clean rollback, and ${whatIf.handCheck.standing} of ${whatIf.handCheck.of} sampled reached companies still show the designated party at its snapshot band on the live Companies House page.</p>
 <h2>Top ${whatIf.rows.length} parties</h2>${list(whatIf.rows.map((row) => `${row.rank}. ${row.memo ? `<a href="/screen/${row.memo}">${escape(row.party)} (${row.memo})</a>` : escape(row.party)}: ${row.confirmed.toLocaleString('en-GB')} companies at a confirmed 50% or more`))}
 <h2>Reproduce</h2><p><code>python scripts/designation_impact.py</code> then <code>python scripts/what_if.py 07343707</code></p>`,
   howItWorks: () => `<h1>How LinkMap works</h1>${content.howItWorks.map((section) => `<h2>${escape(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}${section.bullets ? list(section.bullets.map(escape)) : ''}`).join('')}
@@ -152,12 +153,12 @@ const bodies: Record<keyof typeof ROUTES, () => string> = {
 <h3>MCP, read-only</h3><p><code>${escape(openInMcp.command)}</code></p>${list(openInMcp.questions.map((item) => `<strong>${escape(item.question)}</strong> ${escape(item.answer)}`))}<p>${escape(openInMcp.skill.note)} <code>${escape(openInMcp.skill.command)}</code></p>
 <h2>What the graph holds</h2>${list(content.schemaCounts.map((row) => `${escape(row.name)} (${row.kind}): ${row.count.toLocaleString('en-GB')}. ${escape(row.description)}`))}
 <h2>Questions</h2>${content.faq.map((item) => `<h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p>`).join('')}`,
-  results: () => `<h1>Results</h1><p>Each number is printed by a script in the repository, and its output is committed under results/.</p>${list(content.results.map((result) => `<strong>${escape(result.value)}</strong> ${escape(result.label)}. ${escape(result.detail)} Script <a href="${repoFile(result.source.script)}">${escape(result.source.script)}</a>, output <a href="${repoFile(result.source.file)}">${escape(result.source.file)}</a>`))}
+  results: () => `<h1>Results</h1><p>A script in the repository prints each number, and its output sits under results/.</p>${list(content.results.map((result) => `<strong>${escape(result.value)}</strong> ${escape(result.label)}. ${escape(result.detail)} Script <a href="${repoFile(result.source.script)}">${escape(result.source.script)}</a>, output <a href="${repoFile(result.source.file)}">${escape(result.source.file)}</a>`))}
 <h2>Limits</h2>${list(content.limits.map((limit) => `<strong>${escape(limit.title)}</strong>. ${escape(limit.body)}`))}`,
-  judges: () => `<h1>For judges</h1><p>Each line of the rubric, what LinkMap offers for it and the file, page or command that shows it. Every number is read from a committed results file.</p>
+  judges: () => `<h1>For judges</h1><p>Each line of the rubric, what LinkMap offers for it and the file, page or command that shows it. The page reads every number from a committed results file.</p>
 <h2>The rubric, line by line</h2>${rubric.map((line) => `<h3>${escape(line.criterion)}, ${line.points} points</h3>${list(line.claims.map((claim) => `${escape(claim.text)} ${evidenceHtml(claim.evidence)}`))}<p>One thing to run: <code>${escape(line.run)}</code></p>`).join('')}
-<h2>The 60-second walkthrough</h2><ol>${walkthrough.map((step) => `<li><strong>${step.start}, ${step.seconds} s: ${escape(step.title)}</strong>. ${escape(step.body)} ${evidenceHtml(step.evidence)}</li>`).join('')}</ol>`,
-  cases: () => `<h1>Six cases from the register</h1><p>Each is a real company in the register snapshot, with the memo that found it. Every number on these pages is read from a results file in the repository.</p>${caseStudies.map((study) => `<h2><a href="/cases/${study.slug}">${escape(study.title)}</a></h2><p>${escape(study.summary)}</p>`).join('')}`,
+<h2>A walkthrough in ${walkthrough.reduce((total, step) => total + step.seconds, 0)} seconds</h2><ol>${walkthrough.map((step) => `<li><strong>${step.start}, ${step.seconds} s: ${escape(step.title)}</strong>. ${escape(step.body)} ${evidenceHtml(step.evidence)}</li>`).join('')}</ol>`,
+  cases: () => `<h1>${caseStudies.length} cases from the register</h1><p>Each is a real company in the register snapshot, with the memo that found it. These pages read every number from a results file in the repository.</p>${caseStudies.map((study) => `<h2><a href="/cases/${study.slug}">${escape(study.title)}</a></h2><p>${escape(study.summary)}</p>`).join('')}`,
 };
 
 const ldFor: Record<keyof typeof ROUTES, object[]> = {
@@ -260,6 +261,8 @@ function llmsText(): string {
     '## Measured results',
     ...content.results.map((result) => `- ${result.value}: ${result.label}. ${result.detail} (script ${result.source.script}, output ${result.source.file})`),
     '',
+    '## For judges, by rubric line',
+    ...rubric.flatMap((line) => [`### ${line.criterion}, ${line.points} points`, ...line.claims.map((claim) => `- ${claim.text} (${claim.evidence.kind === 'file' ? claim.evidence.file : claim.evidence.kind === 'page' ? `${ORIGIN}${claim.evidence.to}` : claim.evidence.command})`), '']),
     '## Open in Neo4j or your agent',
     ...openInNeo4j.steps.map((step) => `- ${step.text}${step.command ? ` \`${step.command}\`` : ''}`),
     `- MCP, read-only: \`${openInMcp.command}\``,
@@ -292,7 +295,7 @@ const QUERY_FILES = [
   ['Owners on the designation date', 'owners_on_designation_date.cypher'],
   ['Register flags', 'psc_flags.cypher'],
   ['Ownership loops', 'ownership_rings.cypher'],
-  ['Witness count', 'witness.cypher'],
+  ['Edge count behind each stake', 'witness.cypher'],
 ] as const;
 
 function llmsFullText(): string {
@@ -329,7 +332,7 @@ function llmsFullText(): string {
     '',
     ...content.dataSources.map((source) => `- [${source.name}](${source.url}), ${source.publisher}, ${source.snapshot}, ${source.licence}. Used for: ${source.usedFor}`),
     '',
-    `The store is ${content.storeFacts.file}, ${content.storeFacts.sizeLabel} (${content.storeFacts.bytes} bytes), sha256 ${content.storeFacts.sha256}, snapshot ${content.storeFacts.snapshot}, ${content.storeFacts.relateVersion}. ${content.storeFacts.note}`,
+    `The store is ${content.storeFacts.name}, ${content.storeFacts.sizeLabel} (${content.storeFacts.bytes} bytes), sha256 ${content.storeFacts.sha256}, snapshot ${content.storeFacts.snapshot}, ${content.storeFacts.relateVersion}. ${content.storeFacts.note}`,
     '',
     '### What the graph holds',
     '',
@@ -337,10 +340,13 @@ function llmsFullText(): string {
     '',
     '## Measured results',
     '',
-    'Each number comes from a script in the repository, and its output is committed under results/.',
+    'A script in the repository prints each number, and its output sits under results/.',
     '',
     ...content.results.map((result) => `- **${result.value}**: ${result.label}. ${result.detail} Script \`${result.source.script}\`, output \`${result.source.file}\`.`),
     '',
+    '## For judges, by rubric line',
+    '',
+    ...rubric.flatMap((line) => [`### ${line.criterion}, ${line.points} points`, '', ...line.claims.map((claim) => `- ${claim.text} (${claim.evidence.kind === 'file' ? claim.evidence.file : claim.evidence.kind === 'page' ? `${ORIGIN}${claim.evidence.to}` : claim.evidence.command})`), '']),
     '## Example companies',
     '',
     ...content.examples.map((example) => `- [${example.name} (${example.number})](${ORIGIN}/screen/${example.number}): ${example.chip}. ${example.story}`),

@@ -93,8 +93,8 @@ function Features() {
     <Section
       id="features"
       title="What it does"
-      lede="One memo per company: who owns it through every chain and what each sanctions regime decides. Then ways to check it: set a record aside, read Relate's own plan, or run the same walk in SQL."
-      action={<Link to="/results" className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>Every number with its script<ArrowRightIcon aria-hidden="true" /></Link>}
+      lede="LinkMap writes one memo per company. It shows who owns the company through every chain and what each sanctions regime decides. You can check any memo yourself: set a record aside, read Relate's query plan, or run the same walk in SQL."
+      action={<Link to="/results" className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>See every number and its script<ArrowRightIcon aria-hidden="true" /></Link>}
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {picked.map((feature) => (
@@ -159,7 +159,7 @@ function Surfaces() {
     <Section
       id="every-way-in"
       title="Use the same file anywhere"
-      lede={<>The store is linkmap.rl, one <span className="num">{store.snapshot}</span> snapshot. Every surface below reads that same file.</>}
+      lede={<>All the data sits in one Relate file, linkmap.rl, built from the register snapshot of <span className="num">{store.snapshot}</span>. Each tool below opens that same file.</>}
       action={<Link to="/how-it-works#open-in" className={cn(buttonVariants({ variant: 'ghost' }), 'gap-2')}>Setup guide<ArrowRightIcon aria-hidden="true" /></Link>}
     >
       <Tabs defaultValue={SURFACE_TABS[0]} className="gap-6">
@@ -184,7 +184,7 @@ function Surfaces() {
 
 function CoverageSection() {
   return (
-    <Section id="coverage" title="Registers it reads" lede="Each register is its own Relate store with the same OFAC, UK and EU statements.">
+    <Section id="coverage" title="Registers it reads" lede="Each register is its own Relate store, and each runs the same OFAC, UK and EU ownership rules.">
       <Coverage compact />
     </Section>
   );
@@ -197,7 +197,7 @@ function Closing() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="closing-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Screen a UK company</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Any of <span className="num">{formatInteger(schemaCountsMeasured.nodes.Company ?? 0)}</span> UK companies. Nothing to install, and no company name leaves your browser.
+            Search any of the <span className="num">{formatInteger(schemaCountsMeasured.nodes.Company ?? 0)}</span> UK companies by name or number. There is nothing to install, and no company name leaves your browser.
           </p>
           <div className="mx-auto mt-8 max-w-xl text-left">
             <SearchBox id="closing-query" label="Screen another company" />

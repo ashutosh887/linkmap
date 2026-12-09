@@ -52,7 +52,7 @@ export function buildFilingNote(memo: Memo, rulings: Rulings, info: StoreInfo, l
     `Memo: ${link}`,
     `Register snapshot: ${info.snapshot_date}; store ${info.path}, sha256 ${info.sha256}`,
     '',
-    'Verdicts per regime',
+    'Result under each regime',
     regimeLine('OFAC 50% rule', rulings.ofac),
     regimeLine('UK owned or controlled', rulings.uk),
     regimeLine('EU owned or controlled', rulings.eu),

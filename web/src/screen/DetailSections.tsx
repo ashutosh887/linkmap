@@ -14,7 +14,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
     <MemoSection
       id="designation"
       title="Owners on the designation date"
-      lede="Who held a stake in each UK-designated party on the day the UK listed it. A stake that ended later is a timing lead to review, not a finding of evasion. A party that only shares a name with a list entry is shown as a lead."
+      lede="Who held a stake in each UK-designated party on the day the UK listed it. A stake that ended later is a timing lead to review, not a finding of evasion. LinkMap shows a party that only shares a name with a list entry as a lead."
     >
       <ul data-testid="designated" className="designated space-y-10">
         {parties.map((party) => (
@@ -30,7 +30,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
             <h3 className="text-lg font-semibold">
               {formatCompanyName(party.party)}
               {party.lead
-                ? <span data-testid="designation-lead" className="block text-sm font-normal text-muted-foreground">shares a name with the UK list entry {party.designation}, designated {keepDate(party.designatedOn)}: {party.strengthWords}. A lead, not a designated person.</span>
+                ? <span data-testid="designation-lead" className="block text-sm font-normal text-muted-foreground">shares a name with the UK list entry {party.designation}, designated {keepDate(party.designatedOn)}, {party.strengthWords}. It is a lead, not a designated person.</span>
                 : <span className="block text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>}
             </h3>
             {party.owners.length ? (
@@ -73,7 +73,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
 export function FlagsSection({ memo }: { memo: Memo }) {
   if (!memo.flags.length) return null;
   return (
-    <MemoSection id="flags" title="Register flags" lede="Current PSC statements, super-secure records and exemptions on the register for this company.">
+    <MemoSection id="flags" title="Register flags" lede="What the register currently records about this company's owners: statements about persons with significant control (PSC), super-secure records and exemptions.">
       <ul data-testid="flags" className="flags divide-y divide-border">
         {memo.flags.map((flag) => (
           <li key={`${flag.type}-${flag.since}`} data-values={JSON.stringify(flagValues(flag))} className="py-3 text-sm">
@@ -114,7 +114,7 @@ export function DeclaredParentsSection({ memo }: { memo: Memo }) {
     <MemoSection
       id="parents"
       title="Declared parents"
-      lede="The parents this company's LEI record names in GLEIF (accounting consolidation, CC0). A control path, not a share: no sanctions test uses it."
+      lede="The parents this company names in its LEI record at GLEIF, by accounting consolidation (CC0 data). They show control, not a share, so no sanctions test here uses them."
     >
       <ul data-testid="declared-parents" className="divide-y divide-border text-sm">
         {memo.declaredParents.map((parent) => {
@@ -149,7 +149,7 @@ export function DeclaredParentsSection({ memo }: { memo: Memo }) {
 
 export function NothingFoundSection({ memo }: { memo: Memo }) {
   const rows = [
-    { id: 'control', empty: !memo.controls.length, name: 'Control without ownership', note: 'None recorded. These paths are not multiplied and do not count toward a share.' },
+    { id: 'control', empty: !memo.controls.length, name: 'Control without ownership', note: 'None recorded. LinkMap never multiplies a control record along a chain or counts it toward a share.' },
     { id: 'parents', empty: !memo.declaredParents.length, name: 'Declared parents', note: 'None. This company has no LEI with a parent declared in GLEIF.' },
     { id: 'flags', empty: !memo.flags.length, name: 'Register flags', note: 'None.' },
     { id: 'loops', empty: !memo.loops.length, name: 'Ownership loops', note: 'None. No company that this one owns, directly or through one more company, owns it back.' },

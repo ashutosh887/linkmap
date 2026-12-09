@@ -12,16 +12,16 @@ export function CypherSection({ memo, onAsk }: { memo: Memo; onAsk: (ask: Consol
   const { pulled } = memo;
   const names = Object.keys(STATEMENTS) as StatementName[];
   return (
-    <MemoSection id="cypher" title="The queries behind this memo" lede="Every figure above comes from one of these Cypher statements, read from the repository file named on each line. Parameter: $number.">
+    <MemoSection id="cypher" title="The queries behind this memo" lede="Every figure above comes from one of these Cypher statements. Each line names the repository file the statement comes from, and each takes the company number as $number.">
       {pulled ? (
         <p data-testid="pulled" className="pulled mb-4 text-sm text-muted-foreground">
-          Pulled {formatCount(pulled.nodes)} node{pulled.nodes === 1 ? '' : 's'} for this memo ({(pulled.shardWireBytes / 1024).toFixed(0)} KB shard{pulled.shardCached ? ', already in this tab' : ''}, {pulled.totalMs.toFixed(0)} ms).
+          Loaded {formatCount(pulled.nodes)} node{pulled.nodes === 1 ? '' : 's'} for this memo from a {(pulled.shardWireBytes / 1024).toFixed(0)} KB slice of the register{pulled.shardCached ? ' already in this tab' : ''}, in {pulled.totalMs.toFixed(0)} ms.
         </p>
       ) : null}
       <div data-testid="cypher-plans" className="mb-4 flex flex-col gap-3 rounded-lg border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-prose text-sm">
           <span className="font-medium">Relate&apos;s own plan.</span>{' '}
-          <span className="text-muted-foreground">Profile runs each statement on the engine in this tab and shows rows, time and DB hits per operator, with Relate&apos;s notices. Explain or Profile one statement from its line below.</span>
+          <span className="text-muted-foreground">Profile runs each statement in Relate in this tab and shows the rows, time and database hits for each operator, with any notices Relate raises. To explain or profile one statement, use the buttons on its line below.</span>
         </p>
         <Button type="button" variant="outline" data-testid="cypher-profile-all" className="h-11 shrink-0 gap-1.5" onClick={() => onAsk({ kind: 'profile-all' })}>
           <GaugeIcon />

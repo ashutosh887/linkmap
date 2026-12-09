@@ -4,7 +4,7 @@ import { bolt, formatInteger, mcpQuestions, roundtrip, savedQueries } from './me
 export const openInNeo4j = {
   steps: [
     {
-      text: `Serve the committed store read-only over Bolt. Wait for "Bolt enabled on 127.0.0.1:7687". It took ${bolt.readySeconds} s in our check.`,
+      text: `Serve the store read-only over Bolt. Wait for "Bolt enabled on 127.0.0.1:7687". It took ${bolt.readySeconds} s in our check.`,
       command: 'relate serve --database ./linkmap.rl --read-only --bolt 7687 --auth neo4j:linkmap',
     },
     {
@@ -37,7 +37,7 @@ export const openInNeo4j = {
   caveats: [
     'relate push in Relate 1.5.0 sends application/vnd.neo4j.query.v1.2. Neo4j 5.26 and 2025.12 answer HTTP 415. Neo4j 2026.10 accepts it.',
     'Neo4j Community cannot store vector properties, so the round trip drops name_vec from a temporary copy first. linkmap.rl does not change.',
-    'The round trip covers one case, the 02873779 closure, in Docker. Pushing the whole store and pushing to Aura are untested. Neo4j does not endorse this project.',
+    'The round trip covers one case, 02873779 and every owner above it, in Docker. Pushing the whole store and pushing to Aura are untested. Neo4j does not endorse this project.',
   ],
   source: { script: 'scripts/bolt/bolt_check.mjs', file: 'results/bolt_check.txt' },
 } satisfies OpenInNeo4j;

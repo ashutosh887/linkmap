@@ -124,7 +124,7 @@ export function SetAsideSection({ memo }: { memo: Memo }) {
       id="set-aside"
       testId="set-aside"
       title="Set a record aside"
-      lede={<>The records this OFAC verdict can rest on: each ownership record on a chain from a listed party to this company, and each of those parties' matches to the OFAC list. Set one aside, as if the filing or the match were found wrong, and LinkMap rebuilds this tab's graph without it in a scratch Relate database and reruns the OFAC 50 Percent Rule. The loaded graph is not changed.</>}
+      lede={<>These are the records the OFAC result rests on: each ownership record on a chain from a listed party to this company, and each of those parties' links to the OFAC list. Set one aside, as if the filing or the link turned out wrong. LinkMap rebuilds the graph without it in a scratch Relate database in this tab and reruns the OFAC 50 Percent Rule. The loaded graph stays as it was.</>}
     >
       <dl className="grid gap-x-10 rounded-lg border px-4 text-sm sm:grid-cols-2">
         <div className="py-4">
@@ -167,7 +167,7 @@ export function SetAsideSection({ memo }: { memo: Memo }) {
             return (
               <li key={key} data-testid="set-aside-record" data-kind={row.kind} data-aside={isAside} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className={isAside ? 'min-w-0 space-y-1 text-muted-foreground line-through decoration-1' : 'min-w-0 space-y-1'}>
-                  <Badge variant="outline">{row.kind === 'ownership' ? 'Ownership record' : 'List match'}</Badge>
+                  <Badge variant="outline">{row.kind === 'ownership' ? 'Ownership record' : 'List record'}</Badge>
                   <p className="text-sm [overflow-wrap:anywhere]">{recordLine(row)}</p>
                   {recordSource(row) ? <p className="text-xs text-muted-foreground [overflow-wrap:anywhere]">{recordSource(row)}</p> : null}
                 </div>

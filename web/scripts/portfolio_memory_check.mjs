@@ -135,7 +135,7 @@ export async function runMemoryChecks({ browser, base }) {
       return start < 0 ? '' : markdown.slice(start, next < 0 ? undefined : next);
     };
     check('markdown carries the diff header and previous snapshot', markdown.includes('## Changes since the previous run') && markdown.includes('Register snapshot 2026-11-01'));
-    check('markdown lists the new blocked company', part('### New blocked').includes(nb.number));
+    check('markdown lists the new blocked company', part('### Newly blocked').includes(nb.number));
     check('markdown lists cleared companies with INCOMPLETE wording', part('### No longer blocked').includes(clearedPlain.number) && part('### No longer blocked').includes('not blocked, INCOMPLETE') && !/clear/i.test(part('### No longer blocked')));
     check('markdown lists owner changes', part('### Owner changes').includes(ownerMove.number) && part('### Owner changes').includes('Departed Owner Ltd'));
     check('markdown lists newly INCOMPLETE company', part('### Newly INCOMPLETE').includes(newlyIncomplete.number));

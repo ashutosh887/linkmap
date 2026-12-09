@@ -1,5 +1,7 @@
 import type { SchemaCount, StoreFacts } from './types';
+import identity from '../../../facts/identity.json';
 import { formatInteger, graphCounts, schemaCountsMeasured, store } from './measured';
+import { RELATE_WASM_VERSION } from '../lib/relateVersion';
 
 const nodes = schemaCountsMeasured.nodes;
 const relationships = schemaCountsMeasured.relationships;
@@ -10,7 +12,7 @@ const counted = (table: Record<string, number>, name: string): number => {
 };
 
 export const schemaCounts = [
-  { name: 'Company', kind: 'node', count: counted(nodes, 'Company'), description: `A UK company or a legal-person owner. ${formatInteger(graphCounts.external)} are external, meaning not a register filer in the store, and ${formatInteger(graphCounts.unnamed)} have no name in BasicCompanyData.` },
+  { name: 'Company', kind: 'node', count: counted(nodes, 'Company'), description: `A UK company or a legal-person owner. Of these, ${formatInteger(graphCounts.external)} are external, meaning not a register filer in the store, and ${formatInteger(graphCounts.unnamed)} have no name in BasicCompanyData.` },
   { name: 'Person', kind: 'node', count: counted(nodes, 'Person'), description: 'A natural person with significant control. The store identifies a person by normalised name plus birth year and month.' },
   { name: 'Sanctioned', kind: 'node', count: counted(nodes, 'Sanctioned'), description: 'An entry on the OFAC SDN list.' },
   { name: 'UKDesignated', kind: 'node', count: counted(nodes, 'UKDesignated'), description: 'An entry on the UK Sanctions List, with its designated_on date.' },
@@ -30,13 +32,14 @@ export const schemaCounts = [
 ] satisfies SchemaCount[];
 
 export const storeFacts = {
-  file: 'linkmap.rl',
+  name: 'linkmap.rl',
+  url: identity.store_url,
   mode: 'Single file, opened read-only',
   bytes: store.bytes,
   sizeLabel: store.sizeLabel,
   sha256: store.sha256,
-  committedAt: 'Repo root, commit fb9a109',
+  where: 'Repo root, downloaded by ./setup.sh, which checks its sha256',
   snapshot: store.snapshot,
-  relateVersion: 'Relate v1.5.0',
-  note: 'Clone the repo and you have the whole graph. You need no server and no credentials, and no company name leaves your machine.',
+  relateVersion: `@relate/relate-wasm ${RELATE_WASM_VERSION} in the page`,
+  note: 'Clone the repo and run ./setup.sh. It downloads the whole graph as one file and checks it against results/store_info.json. You need no server and no credentials, and no company name leaves your machine.',
 } satisfies StoreFacts;

@@ -8,7 +8,7 @@ export const MEMO_JSON_FORMAT = 'linkmap-memo/1';
 export function buildMemoJson(memo: Memo, rulings: Rulings, info: StoreInfo, link: string) {
   const record = {
     format: MEMO_JSON_FORMAT,
-    disclaimer: 'Not legal advice. A lead list for a compliance analyst, every line re-runnable.',
+    disclaimer: 'Not legal advice. LinkMap gives a compliance analyst leads to review, and you can re-run every line.',
     link,
     store: { path: info.path, sha256: info.sha256, snapshot_date: info.snapshot_date },
     company: { number: memo.number, name: memo.company?.name ?? null, status: memo.company?.status ?? null },

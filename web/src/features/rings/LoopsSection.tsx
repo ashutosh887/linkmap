@@ -11,7 +11,7 @@ export function LoopsSection({ loops, currentNumber }: { loops: LoopRow[]; curre
       id="loops"
       title="Ownership loops to review"
       lede={<>
-        Companies that own each other round a loop through this one, on the register&apos;s stake bands. Many are legitimate group structures, such as employee trusts and nominee companies, or errors in the register. A loop is a lead to review, not a finding of wrongdoing.
+        These companies own each other in a loop that runs through this one, using the register&apos;s stake bands. Many loops are ordinary group structures, such as employee trusts and nominee companies, and some are register errors. A loop is a lead to review, not a finding of wrongdoing.
       </>}
     >
       {ordered.length ? (
@@ -39,7 +39,7 @@ export function LoopsSection({ loops, currentNumber }: { loops: LoopRow[]; curre
                   ))}
                 </ol>
                 <p className="mt-3 text-sm">
-                  Circular stake <span className="num font-medium">{view.circular}</span>: the product of the stakes round the loop, lower bounds to upper bounds.
+                  Circular stake <span className="num font-medium">{view.circular}</span>, the product of the stakes round the loop from lower to upper bounds.
                   {view.mutualMajority ? ' Companies cannot each hold a majority of the other, so check the register entries.' : ''}
                 </p>
               </li>

@@ -7,11 +7,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Callout } from '@/components/Callout';
 import { StakeBar } from '@/components/StakeBar';
 import type { ChainRow, Memo, Owner } from '@/engine/types';
-import { BASIS_BADGES } from '@/engine/verdicts';
+import { isStrongListing } from '@/engine/verdicts';
 import { band, formatCount } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { MemoSection } from './MemoSection';
-import { graphMarks, listingText, strongestBasis } from './helpers';
+import { graphMarks, listingBadge, listingText } from './helpers';
 import { ChainList } from './ChainList';
 const OwnershipGraph = lazy(() => import('./OwnershipGraph'));
 
@@ -62,7 +62,7 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
           {formatCompanyName(owner.name)}: <span className="num">{band(owner.lo, owner.hi)}</span>
         </h3>
         <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          Each chain multiplies the stakes along it; the chains add up{capped ? ' and are capped at 100%' : ''}. The answer rests on {owner.witnessK} of the {formatCount(owner.witnessN)} ownership links in this store; the witness statement under Cypher returns their ids.
+          Each chain multiplies the stakes along it, and the chains add up{capped ? ' to at most 100%' : ''}. {owner.witnessK} of the store's {formatCount(owner.witnessN)} ownership and control relationships carry this answer, its edge count. The witness query in the Cypher section lists their ids.
         </p>
       </div>
       <div className="mt-4">
@@ -82,8 +82,8 @@ function OwnerDetail({ owner }: { owner: Owner | undefined }) {
           ))}
         </ol>
         <p className="mt-4 border-t pt-3 text-sm font-semibold num">Sum{capped ? ' (capped)' : ''}: {band(owner.lo, owner.hi)}</p>
-        {owner.listings.length ? <p className="mt-2 text-sm text-muted-foreground">On the OFAC SDN list: {owner.listings.map(listingText).join('; ')}.</p> : null}
-        {owner.ukListings.length ? <p className="mt-2 text-sm text-muted-foreground">On the UK sanctions list: {owner.ukListings.map(listingText).join('; ')}.</p> : null}
+        {owner.listings.length ? <p className="mt-2 text-sm text-muted-foreground">{owner.listings.some(isStrongListing) ? 'On the OFAC SDN list' : 'Shares a name with an OFAC SDN entry'}: {owner.listings.map(listingText).join('; ')}.</p> : null}
+        {owner.ukListings.length ? <p className="mt-2 text-sm text-muted-foreground">{owner.ukListings.some(isStrongListing) ? 'On the UK sanctions list' : 'Shares a name with a UK sanctions list entry'}: {owner.ukListings.map(listingText).join('; ')}.</p> : null}
       </div>
     </div>
   );
@@ -102,7 +102,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
   const marks = graphMarks(memo);
   return (
     <>
-      <MemoSection id="graph" title="Who owns it" lede="Every chain of stakes from an owner down to this company, with any chain that blocks it marked.">
+      <MemoSection id="graph" title="Who owns it" lede="Every chain of stakes from an owner down to this company. LinkMap marks any chain that blocks it.">
         <div className="space-y-6">
           {memo.edges.length ? (
             <>
@@ -119,7 +119,7 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
           {view === 'graph' || !memo.edges.length ? <OwnerDetail owner={selected} /> : null}
         </div>
       </MemoSection>
-      <MemoSection id="owners" title="Owners and their stakes" lede="Each owner's effective stake, with the chains multiplied and added. Each bar runs from 0 to 100% of the company; the shaded zone is 50% or more.">
+      <MemoSection id="owners" title="Owners and their stakes" lede="Each owner's effective stake. LinkMap multiplies the stakes along each chain and adds the chains together. Each bar runs from 0 to 100% of the company, and the shaded zone marks 50% or more.">
         {memo.owners.length ? (
           <div>
             <Table data-testid="owners-table">
@@ -128,9 +128,9 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                   <TableHead className="pl-4 text-muted-foreground">Owner</TableHead>
                   <TableHead className="hidden text-muted-foreground sm:table-cell">Type</TableHead>
                   <TableHead className="text-muted-foreground">Effective stake</TableHead>
-                  <TableHead className="text-muted-foreground">At 25%</TableHead>
+                  <TableHead className="text-muted-foreground">Holds 25% or more</TableHead>
                   <TableHead className="hidden text-right text-muted-foreground md:table-cell">Chains</TableHead>
-                  <TableHead className="hidden text-right text-muted-foreground md:table-cell">Witness count</TableHead>
+                  <TableHead className="hidden text-right text-muted-foreground md:table-cell">Edge count</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -153,10 +153,10 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                       <TableCell className="whitespace-normal pl-4">
                         <span className="font-medium" title={owner.name}>{formatCompanyName(owner.name)}</span>
                         {owner.listings.length || owner.ukListings.length ? (
-                          <span className="mt-1 block text-sm font-medium text-danger">
-                            {owner.listings.length ? `SDN ${BASIS_BADGES[strongestBasis(owner.listings)]}` : ''}
+                          <span className={cn('mt-1 block text-sm font-medium', [...owner.listings, ...owner.ukListings].some(isStrongListing) ? 'text-danger' : 'text-caution')}>
+                            {owner.listings.length ? listingBadge('SDN', owner.listings) : ''}
                             {owner.listings.length && owner.ukListings.length ? '; ' : ''}
-                            {owner.ukListings.length ? `UK ${BASIS_BADGES[strongestBasis(owner.ukListings)]}` : ''}
+                            {owner.ukListings.length ? listingBadge('UK', owner.ukListings) : ''}
                           </span>
                         ) : null}
                       </TableCell>
@@ -175,10 +175,13 @@ export function OwnersSection({ memo, selectedId, onSelect }: Props) {
                 })}
               </TableBody>
             </Table>
+            <p data-testid="edge-count-note" className="mt-3 hidden max-w-prose text-sm text-muted-foreground md:block">
+              In the Edge count column, k of N means k of the store&apos;s {formatCount(memo.owners[0]?.witnessN ?? 0)} ownership and control relationships carry that owner&apos;s stake. The witness query in the Cypher section lists them.
+            </p>
           </div>
         ) : (
           <Callout title="No owners recorded">
-            The register lists no person or company with significant control for this company. That is not proof that nobody owns it: it may be exempt, may state it has no registrable person, or may not have filed. Check Register flags below.
+            The register lists no person or company with significant control for this company. That does not prove nobody owns it. The company may be exempt, may state it has no registrable person, or may not have filed. See Register flags below.
           </Callout>
         )}
       </MemoSection>

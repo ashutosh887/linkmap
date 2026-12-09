@@ -111,18 +111,18 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'owned-under-eu-rules-only',
     title: 'Owned or controlled under EU rules, and under no other',
-    summary: `${name(euOnly.name)} gets no OFAC or UK verdict. The EU test finds it owned or controlled.`,
+    summary: `Neither OFAC nor the UK reaches ${name(euOnly.name)}. The EU test finds it owned or controlled.`,
     topic: 'EU owned or controlled',
     subject: { name: name(euOnly.name), id: euOnly.number, idLabel: 'Company' },
     body: [
-      `${name(euOnly.name)} (${euOnly.number}) gets no verdict under OFAC or the UK test. ${name(euOwner?.name ?? '')}, which is on the EU list, holds ${band(euOwner?.lo ?? 0, euOwner?.hi ?? 0)} of it through ${name(euMemo.eu[0]?.name ?? '')}. The EU test adds stakes together and also counts control, so it finds the company owned or controlled.`,
-      `${formatInteger(euOnly.euOnlyCompanies)} UK companies in the store are owned or controlled under the EU test and get no verdict from OFAC or the UK. A screen against one list would clear every one of them.`,
+      `Neither OFAC nor the UK test reaches ${name(euOnly.name)} (${euOnly.number}). ${name(euOwner?.name ?? '')}, which is on the EU list, holds ${band(euOwner?.lo ?? 0, euOwner?.hi ?? 0)} of it through ${name(euMemo.eu[0]?.name ?? '')}. The EU test adds stakes together and also counts control, so it finds the company owned or controlled.`,
+      `In the store, ${formatInteger(euOnly.euOnlyCompanies)} UK companies are owned or controlled under the EU test and reached by neither OFAC nor the UK. A screen against one list would clear every one of them.`,
     ],
     chain: { path: euChain?.path ?? [], lo: euChain?.lo ?? [], hi: euChain?.hi ?? [], listed: [euOwner?.name ?? ''], listedOn: 'EU' },
     chainCaption: `${name(euOwner?.name ?? '')}'s share through the chain: ${band(euOwner?.lo ?? 0, euOwner?.hi ?? 0)}.`,
     rulings: rulingsOf(euMemo),
     facts: [
-      { value: formatInteger(euOnly.euOnlyCompanies), label: 'UK companies with an EU verdict and no other', file: 'results/four_regime_counts.txt' },
+      { value: formatInteger(euOnly.euOnlyCompanies), label: 'UK companies only the EU test reaches', file: 'results/four_regime_counts.txt' },
       { value: band(euOwner?.lo ?? 0, euOwner?.hi ?? 0), label: `${name(euOwner?.name ?? '')}'s effective share`, file: 'results/cases.txt' },
     ],
     memo: { to: `/screen/${euOnly.number}`, label: 'Open the live memo' },
@@ -135,8 +135,8 @@ export const caseStudies: CaseStudy[] = [
     topic: 'Latvia',
     subject: { name: latvia.name, id: latvia.regcode, idLabel: 'Registration number' },
     body: [
-      `${latvia.name} (${latvia.regcode}) is on no sanctions list. Its ${latvia.stake}% owner, ${lvShortName(latvia.blocker)}, is on the OFAC list, matched by ${latvia.basis}. One link is enough: the OFAC 50% rule reaches ${latvia.name} through it.`,
-      `The Latvian Register of Enterprises runs through the same Cypher statements as the UK register. It holds ${formatInteger(latvia.companies)} Latvian companies, and ${latvia.verdicts} of them get a verdict under at least one regime.`,
+      `${latvia.name} (${latvia.regcode}) is on no sanctions list. Its ${latvia.stake}% owner, ${lvShortName(latvia.blocker)}, is on the OFAC list, matched by ${latvia.basis}. That one link is enough for the OFAC 50% rule to reach ${latvia.name}.`,
+      `The Latvian Register of Enterprises runs through the same Cypher statements as the UK register. It holds ${formatInteger(latvia.companies)} Latvian companies, and at least one regime reaches ${latvia.verdicts} of them.`,
     ],
     chain: { path: latvia.path.map(lvShortName), lo: [lvBlocker?.lo ?? latvia.stake], hi: [lvBlocker?.hi ?? latvia.stake], listed: [lvShortName(latvia.blocker)], listedOn: 'OFAC' },
     chainCaption: `Listed by OFAC, matched by ${latvia.basis}.`,
@@ -144,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
     facts: [
       { value: `${latvia.stake}%`, label: `held by ${lvShortName(latvia.blocker)}`, file: 'results/lv_counts.txt' },
       { value: formatInteger(latvia.companies), label: 'Latvian companies in the store', file: 'results/lv_counts.txt' },
-      { value: String(latvia.verdicts), label: 'Latvian companies with a verdict', file: 'results/lv_four_regime_counts.txt' },
+      { value: String(latvia.verdicts), label: 'Latvian companies at least one regime reaches', file: 'results/lv_four_regime_counts.txt' },
     ],
     memo: { to: `/lv/${latvia.regcode}`, label: 'Open the live memo' },
     command: `relate --database linkmap-lv.rl --read-only --param 'number="${latvia.regcode}"' "$(cat queries/ofac_50.cypher)"`,
@@ -177,7 +177,7 @@ export const caseStudies: CaseStudy[] = [
     subject: { name: name(whatIf.party), id: whatIf.number, idLabel: 'Company' },
     body: [
       `If ${name(whatIf.party)} (${whatIf.number}) alone were designated, the OFAC 50% rule would newly block ${formatInteger(whatIf.confirmed)} UK companies that it owns 50% or more of, directly or through other companies. LinkMap computes this inside a Relate transaction on a copy of the store, reruns the OFAC statement, then rolls back.`,
-      `The count measures how much of the register sits under one owner. It accuses no one. For the ${whatIf.checked} owners at the top of the ranking, the transaction gave the same count as the ranking ${whatIf.agreed} times out of ${whatIf.checked}, and the store was unchanged afterwards each time.`,
+      `The count measures how much of the register sits under one owner. It accuses no one. For the ${whatIf.checked} owners at the top of the ranking, the transaction gave the same count as the ranking ${whatIf.agreed} times out of ${whatIf.checked}, and the store stayed unchanged each time.`,
     ],
     chain: { path: [], lo: [], hi: [], listed: [] },
     chainCaption: '',

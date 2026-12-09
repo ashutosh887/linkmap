@@ -138,15 +138,16 @@ export interface ConsoleResult {
 }
 
 export const CONSOLE_TIMEOUT_MS = 5000;
+const CONSOLE_KILL_MS = CONSOLE_TIMEOUT_MS * 2;
 
 export async function runConsole(statement: string, params: Record<string, unknown>, reopen: string, mode: ConsoleMode = 'run'): Promise<ConsoleResult> {
   const target = worker;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error('timeout')), CONSOLE_TIMEOUT_MS);
+    timer = setTimeout(() => reject(new Error('timeout')), CONSOLE_KILL_MS);
   });
   try {
-    return await Promise.race([call<ConsoleResult>({ op: 'console', statement, params, mode }), timeout]);
+    return await Promise.race([call<ConsoleResult>({ op: 'console', statement, params, mode, timeoutMs: CONSOLE_TIMEOUT_MS }), timeout]);
   } catch (error) {
     if (error instanceof Error && error.message === 'timeout') {
       if (worker === target) {
@@ -154,12 +155,12 @@ export async function runConsole(statement: string, params: Record<string, unkno
         worker = undefined;
         for (const [id, entry] of pending) {
           pending.delete(id);
-          entry.reject(new Error('The engine was restarted after a query timed out.'));
+          entry.reject(new Error('Relate restarted in this tab after a query timed out.'));
         }
         await initEngine();
         await pullCompany(reopen);
       }
-      throw new Error(`Stopped after ${CONSOLE_TIMEOUT_MS / 1000} s. The store for ${reopen} was reloaded; add a LIMIT or a shorter path bound and run again.`);
+      throw new Error(`Stopped after ${CONSOLE_KILL_MS / 1000} s, when Relate's statement timeout had not ended it. The store for ${reopen} was reloaded; add a LIMIT or a shorter path bound and run again.`);
     }
     throw error;
   } finally {

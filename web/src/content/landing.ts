@@ -45,9 +45,9 @@ export const comparisons: Comparison[] = [
 ];
 
 export const surfaces = [
-  { title: 'Browser, on Relate WASM', body: 'One shard of the store loads into your tab and the memo Cypher runs there.', command: 'npm --prefix web run build', proof: `${of(parity.random)} memos equal the CLI`, source: 'results/web_api_parity_local.txt' },
-  { title: 'Command line', body: 'The whole graph is one file, opened read-only with no server.', command: 'relate --database ./linkmap.rl --read-only', proof: `Full memo in ${memoTiming.medianMs} ms, median`, source: 'results/memo_timing.txt' },
-  { title: 'MCP agent tools', body: 'An MCP client gets read_cypher and get_schema; writes are refused.', command: 'relate serve --mcp stdio --database ./linkmap.rl --read-only', proof: `${mcpQuestions} recorded agent questions`, source: 'results/mcp_transcript.txt' },
+  { title: 'Browser, on Relate WASM', body: 'Relate loads the slice of the store that holds the company into your tab and runs the memo Cypher there.', command: 'npm --prefix web run build', proof: `${of(parity.random)} memos equal the CLI`, source: 'results/web_api_parity_local.txt' },
+  { title: 'Command line', body: 'The whole graph is one file. Relate opens it read-only, with no server.', command: 'relate --database ./linkmap.rl --read-only', proof: `Full memo in ${memoTiming.medianMs} ms, median`, source: 'results/memo_timing.txt' },
+  { title: 'MCP agent tools', body: 'An MCP client gets read_cypher and get_schema. Relate refuses writes.', command: 'relate serve --mcp stdio --database ./linkmap.rl --read-only', proof: `${mcpQuestions} recorded agent questions`, source: 'results/mcp_transcript.txt' },
   { title: 'Neo4j Browser over Bolt', body: 'The official driver and Neo4j Browser read the same file.', command: 'relate serve --database ./linkmap.rl --read-only --bolt 7687', proof: `neo4j-driver 6 on Bolt ${bolt.protocol}`, source: 'results/bolt_check.txt' },
   { title: 'HTTP Query API', body: 'The Neo4j Query API v2 shape, read-only, with a credential.', command: 'relate serve --database ./linkmap.rl --read-only --http 7474 --auth linkmap:$PASSWORD', proof: `${httpCheck.passed} of ${httpCheck.total} checks pass, rows equal the CLI`, source: 'results/relate_http_check.txt' },
 ] as const;

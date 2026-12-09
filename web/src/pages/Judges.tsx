@@ -119,17 +119,17 @@ export default function Judges() {
         actions={(
           <>
             <Link to={`/screen/${DEMO_COMPANY}`} className={cn(buttonVariants(), 'min-h-11 px-4')}>Open the blocked memo</Link>
-            <a href="#walkthrough" className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>The 60-second walkthrough</a>
+            <a href="#walkthrough" className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>Walk through one memo</a>
           </>
         )}
       >
-        <p>Each line of the rubric, what LinkMap offers for it and the file, page or command that shows it. Every number is read from a committed results file.</p>
+        <p>This page takes each line of the judging rubric and shows what LinkMap offers for it, with the file, page or command that proves it. Every number here comes from a results file in the repository.</p>
       </PageHeader>
       <div className="pt-4">
         <Section id="rubric" title="The rubric, line by line" lede="File links open the committed output on GitHub. Commands run from a clone of the repository with Relate installed.">
           <RubricTable />
         </Section>
-        <Section id="walkthrough" title="The 60-second walkthrough" lede="On the live site, nothing to install. Start the clock on the first link.">
+        <Section id="walkthrough" title="A walkthrough of one blocked memo" lede="It runs on the live site with nothing to install. Start the clock when you open the first link.">
           <Walkthrough />
         </Section>
       </div>

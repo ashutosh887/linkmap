@@ -41,7 +41,7 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       await navigator.clipboard.writeText(text);
       setStatus(`${label} copied`);
     } catch {
-      setStatus('Copy failed: select the snippet and copy it by hand');
+      setStatus('Copy failed. Select the snippet and copy it by hand.');
     }
   };
   const download = () => {
@@ -57,8 +57,8 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
     <MemoSection
       id="badge"
       testId="badge"
-      title="Embed this verdict"
-      lede="A badge of this memo's four results for a README or a wiki page. It carries the snapshot date and never updates."
+      title="A badge with the answer, to embed"
+      lede="Show this memo's four results in a README or a wiki page. The badge carries the register snapshot date and never updates."
     >
       <div tabIndex={0} role="region" aria-label="Badge preview" className="max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-foreground"><p className="inline-block border border-border px-4 py-3"><img src={badgeDataUrl(svg)} alt={alt} height={24} data-testid="badge-image" className="h-6 w-auto max-w-none" /></p></div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -71,7 +71,7 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
         <AccordionItem value="notes" className="border-0">
           <AccordionTrigger className="min-h-11 py-2 font-sans text-sm">Limits of the badge</AccordionTrigger>
           <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-            A later designation or register change is not reflected, so treat an old badge as stale. It links to /screen/{memo.number}. A screening lead, not legal advice. When the memo is INCOMPLETE the badge shows its results in amber. GitHub strips inline data images from README files: download the SVG and commit it there. The HTML snippet works wherever inline images are allowed.
+            The badge does not change when a party is designated or the register changes later, so treat an old badge as stale. It links to /screen/{memo.number}. It is a screening lead, not legal advice. When the memo is INCOMPLETE, the badge shows its results in amber. GitHub strips inline data images from README files, so download the SVG and commit it there. The HTML snippet works on any page that shows inline images.
           </AccordionContent>
         </AccordionItem>
       </Accordion>

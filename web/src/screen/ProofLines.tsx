@@ -35,7 +35,7 @@ const decidingList = (deciding: Deciding[]): string => {
 
 const supportLine = ({ records, deciding }: Proof): string => {
   const count = deciding.length;
-  if (!count) return 'no single one, removed, unblocks it.';
+  if (!count) return 'removing any single one leaves it blocked.';
   const lead = count === records
     ? plural(count, 'removing it unblocks it', 'removing any one unblocks it')
     : count === 1 ? 'only one, if removed, unblocks it' : `any one of these ${count}, if removed, unblocks it`;
@@ -44,8 +44,8 @@ const supportLine = ({ records, deciding }: Proof): string => {
 
 const liveLine = ({ live }: Proof): string => {
   const hops = live.matching === live.hops
-    ? live.hops === 1 ? 'the ownership hop matches' : live.hops === 2 ? 'both ownership hops match' : `all ${live.hops} ownership hops match`
-    : `${live.matching} of ${live.hops} ownership hops match`;
+    ? live.hops === 1 ? 'The ownership hop matches' : live.hops === 2 ? 'Both ownership hops match' : `All ${live.hops} ownership hops match`
+    : `Only ${live.matching} of ${live.hops} ownership hops match`;
   const names = (still: boolean) => live.listed.filter((party) => party.still === still).map((party) => formatCompanyName(party.party));
   const kept = names(true);
   const gone = names(false);
@@ -65,7 +65,7 @@ export function ProofLines({ number }: { number: string }) {
         <span className="font-medium text-foreground">Rests on {entry.records} {plural(entry.records, 'record', 'records')}</span>; {supportLine(entry)}
       </p>
       <p data-testid="proof-live">
-        <span className="font-medium text-foreground">Checked live on {shortDate(proof.checked)}</span>: {liveLine(entry)}
+        <span className="font-medium text-foreground">Checked live on {shortDate(proof.checked)}.</span> {liveLine(entry)}
       </p>
     </div>
   );

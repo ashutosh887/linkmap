@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { crossborder, estonia, formatInteger, globalStore, latvia, schemaCountsMeasured, slovakia } from '@/content/measured';
+import { crossborder, estonia, formatInteger, globalStore, latvia, schemaCountsMeasured, slovakia, store } from '@/content/measured';
 import { Cite } from '@/components/SourceLine';
 import { cn } from '@/lib/utils';
 import { ArrowRightIcon } from 'lucide-react';
@@ -24,10 +24,10 @@ export const COVERAGE_ROWS: CoverageRow[] = [
   {
     id: 'uk',
     name: 'United Kingdom',
-    scope: 'Companies House PSC register, 1 Dec 2026',
+    scope: `Companies House PSC register, snapshot ${store.snapshot}`,
     entities: `${formatInteger(nodes.Company ?? 0)} companies`,
     links: `${formatInteger((edges.OWNS ?? 0) + (edges.CONTROLS ?? 0))} ownership and control links`,
-    verdicts: 'OFAC, UK, EU, UN',
+    verdicts: 'OFAC, UK and EU rules run',
     file: 'results/schema_counts.json',
     action: { label: 'Screen a UK company', to: '/screen' },
   },
@@ -37,7 +37,7 @@ export const COVERAGE_ROWS: CoverageRow[] = [
     scope: 'Register of Enterprises, data.gov.lv, CC0',
     entities: `${formatInteger(latvia.companies)} companies`,
     links: `${formatInteger(latvia.owns)} shareholdings`,
-    verdicts: `${formatInteger(latvia.verdicts)} with a verdict`,
+    verdicts: `${formatInteger(latvia.verdicts)} companies`,
     file: 'results/lv_counts.txt',
     action: { label: 'Screen a Latvian company', to: '/lv' },
   },
@@ -47,7 +47,7 @@ export const COVERAGE_ROWS: CoverageRow[] = [
     scope: 'e-Business Register shareholders and beneficial owners, CC BY 4.0, 3 Dec 2026',
     entities: `${formatInteger(estonia.companies)} companies`,
     links: `${formatInteger(estonia.owns)} shareholdings`,
-    verdicts: `${formatInteger(estonia.verdicts)} with a verdict`,
+    verdicts: `${formatInteger(estonia.verdicts)} companies`,
     file: 'results/ee_counts.txt',
     action: { label: 'Screen an Estonian company', to: '/ee' },
   },
@@ -57,7 +57,7 @@ export const COVERAGE_ROWS: CoverageRow[] = [
     scope: 'Register of Legal Entities (RPO), CC BY 4.0, 3 Dec 2026. Percentages are deposit shares',
     entities: `${formatInteger(slovakia.companies)} companies`,
     links: `${formatInteger(slovakia.owns)} shareholdings`,
-    verdicts: `${formatInteger(slovakia.verdicts)} with a verdict`,
+    verdicts: `${formatInteger(slovakia.verdicts)} companies`,
     file: 'results/sk_counts.txt',
     action: { label: 'Screen a Slovak company', to: '/sk' },
   },
@@ -84,7 +84,7 @@ export function Coverage({ className, compact = false }: { className?: string; c
               <TableHead className="pl-4">Register</TableHead>
               <TableHead className="text-right">Entities</TableHead>
               <TableHead className="hidden text-right sm:table-cell">Links</TableHead>
-              <TableHead className="hidden text-right md:table-cell">Verdicts</TableHead>
+              <TableHead className="hidden text-right md:table-cell">Flagged by a sanctions rule</TableHead>
               <TableHead className="pr-4 text-right"><span className="sr-only">Open</span></TableHead>
             </TableRow>
           </TableHeader>
@@ -111,7 +111,7 @@ export function Coverage({ className, compact = false }: { className?: string; c
       </div>
       {compact ? null : (
         <p className="mt-4 max-w-[68ch] text-sm text-muted-foreground">
-          <span className="num">{formatInteger(crossborder.links)}</span> ownership links cross a border between the UK, Latvia, Estonia and Slovakia; <span className="num">{formatInteger(crossborder.companies)}</span> companies are held through one, and <span className="num">{formatInteger(crossborder.twoBorders)}</span> chains cross two borders. <Cite file="results/crossborder_chains.txt" />
+          Between the UK, Latvia, Estonia and Slovakia, <span className="num">{formatInteger(crossborder.links)}</span> ownership links cross a border. Owners reach <span className="num">{formatInteger(crossborder.companies)}</span> companies through one of them, and <span className="num">{formatInteger(crossborder.twoBorders)}</span> chains cross two borders. <Cite file="results/crossborder_chains.txt" />
         </p>
       )}
     </div>

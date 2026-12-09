@@ -16,15 +16,15 @@ export function OneAwaySection({ memo }: { memo: Memo }) {
         <AccordionItem value="one-away" className="border-b-0">
           <AccordionTrigger data-testid="one-away-toggle" className="items-center py-3 text-sm">
             <span>
-              {memo.oneAway.length === 1 ? '1 party' : `${count}`}{memo.oneAway.length === 1 ? ' could' : ' could each'} put this company at a confirmed 50% or more with one designation. Largest lower bound {pct(top.lo_pct)}%, via {(top.party_name ?? top.party_id).replace(/\.$/, '')}
-              {open ? '. Open because the OFAC verdict is possibly blocked and one designation can settle it.' : '. Not decisive for the current ruling.'}
+              {memo.oneAway.length === 1 ? '1 party' : `${count}`}{memo.oneAway.length === 1 ? ' could' : ' could each'} put this company at a confirmed 50% or more with one designation. The largest lower bound is {pct(top.lo_pct)}%, through {(top.party_name ?? top.party_id).replace(/\.$/, '')}
+              {open ? '. Open because OFAC rates this company possibly blocked, and one designation can settle it.' : '. None of them changes the current OFAC result on its own.'}
             </span>
           </AccordionTrigger>
           <AccordionContent keepMounted>
             <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
-              Leads to review, not findings. This is a lower bound. It lists at most 5 parties, skips ownership links that publish no percentage band, does not add the new party's stake to stakes already held by listed parties,
-              and multiplies stakes along the chain, which is not OFAC's link-by-link test. Not being listed here does not mean no single designation could reach this company. The{' '}
-              <Link to="/what-if" className="link">what-if page</Link> shows how the check is run in a rolled-back transaction.
+              These are leads to review, not findings, and each share is a lower bound. The list stops at 5 parties and skips ownership links that publish no percentage band.
+              It does not add the new party's stake to stakes listed parties already hold, and it multiplies stakes along the chain, which is not OFAC's link-by-link test. A party missing from this list could still reach this company with one designation. The{' '}
+              <Link to="/what-if" className="link">what-if page</Link> shows how LinkMap runs the check inside a transaction it then rolls back.
             </p>
             <ul className="mt-4 divide-y divide-border text-sm">
               {memo.oneAway.map((party) => (

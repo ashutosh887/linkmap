@@ -85,14 +85,14 @@ const changeTable = (heading: string, changes: StatusChange[]) => [
 export function diffMarkdown(diff: RunDiff | null): string[] {
   if (!diff) return ['## Changes since the previous run', '', 'No earlier run was saved in this browser, so there is nothing to compare. This run is saved here for next time.', ''];
   const snapshots = diff.previousSnapshot === diff.currentSnapshot
-    ? `Same register snapshot (${diff.currentSnapshot ?? 'date unknown'}), so any change comes from the list or the engine.`
+    ? `Same register snapshot (${diff.currentSnapshot ?? 'date unknown'}), so any change comes from the sanctions lists or from LinkMap itself.`
     : `Register snapshot ${diff.previousSnapshot ?? 'date unknown'} before, ${diff.currentSnapshot ?? 'date unknown'} now.`;
   return [
     '## Changes since the previous run',
     '',
     `Previous run ${diff.previousAt}. ${snapshots} Compared ${diff.compared} companies in both runs; ${diff.newToList} not in the previous run. ${diffTotal(diff)} change${diffTotal(diff) === 1 ? '' : 's'} listed. A company that stops being blocked but is INCOMPLETE reads "not blocked, INCOMPLETE", never clear.`,
     '',
-    ...changeTable('New blocked', diff.newlyBlocked),
+    ...changeTable('Newly blocked', diff.newlyBlocked),
     ...changeTable('No longer blocked', diff.cleared),
     `### Owner changes at 25% or more (${diff.ownerChanges.length})`,
     '',
@@ -115,8 +115,8 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
     info ? `Store: ${info.label}, snapshot ${info.snapshot_date}, sha256 ${info.sha256}.` : '',
     '',
     `Companies screened: ${rows.length}. Blocked or listed: ${count('hit')}. To review: ${count('review')}. Not blocked, INCOMPLETE: ${count('incomplete')}. Clear: ${count('clear')}. Not found: ${count('missing')}.`,
-    `INCOMPLETE companies (all rows with the label, including those counted above as blocked or listed, or to review): ${rows.filter((row) => row.incomplete).length}. For these the ownership record stops or is unknown, so no hit found does not cover the owners behind. Clear means no hit, no flag, no loop and no INCOMPLETE label, which is not a guarantee that every owner was found.`,
-    `Run time: ${(progress.ms / 1000).toFixed(1)} s; shard downloads: ${progress.shardFetches} for ${progress.shards} shards.`,
+    `INCOMPLETE companies (all rows with the label, including those counted above as blocked or listed, or to review): ${rows.filter((row) => row.incomplete).length}. For these the ownership record stops early or names an unknown owner, so finding no hit says nothing about the owners behind that point. Clear means no hit, no flag, no loop and no INCOMPLETE label. It does not guarantee that LinkMap found every owner.`,
+    `Run time: ${(progress.ms / 1000).toFixed(1)} s; register slices downloaded: ${progress.shardFetches}, covering ${progress.shards} slices.`,
     '',
     'OFAC: the 50 Percent Rule, listed parties\' stakes added together through chains of up to 6 hops; blocked at 50% or more for certain, possibly blocked when the upper band reaches 50%.',
     'UK: OFSI owned-or-controlled test, one designated person holding more than 50% or having control; holdings are not aggregated.',

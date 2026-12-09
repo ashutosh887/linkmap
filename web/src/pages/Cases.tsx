@@ -18,8 +18,8 @@ function CaseList() {
   return (
     <>
       <Seo route={ROUTES.cases} />
-      <PageHeader title="Six cases from the register">
-        Six real companies where following the ownership chain changes the sanctions answer. Each one opens the memo that found it.
+      <PageHeader title="Cases from the register">
+        In each of these {caseStudies.length} real companies, following the ownership chain changes the sanctions answer. Each case opens the memo that found it.
       </PageHeader>
       <div className={cn(CONTAINER, 'pt-12 pb-16 sm:pt-16 sm:pb-24')}>
         <ol className="grid gap-4 md:grid-cols-2">

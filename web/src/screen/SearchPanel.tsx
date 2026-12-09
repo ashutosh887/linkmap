@@ -30,7 +30,7 @@ function EngineStatus() {
   const engine = useEngine();
   if (engine.kind === 'error') {
     return (
-      <Callout tone="danger" role="alert" title="The engine did not load">
+      <Callout tone="danger" role="alert" title="Relate did not load in this tab">
         <span data-testid="load-text" id="load-text">{engine.message}</span>{' '}
         <span data-testid="subset-notice" id="subset-notice">Reload the page to try again.</span>
       </Callout>
@@ -40,16 +40,16 @@ function EngineStatus() {
   return (
     <div className="space-y-2">
       {ready ? null : (
-        <div id="load" data-testid="load" role="progressbar" aria-label="Loading the engine" className="relative h-0.5 max-w-md overflow-hidden bg-muted">
+        <div id="load" data-testid="load" role="progressbar" aria-label="Loading Relate into this tab" className="relative h-0.5 max-w-md overflow-hidden bg-muted">
           <div className="absolute inset-y-0 left-0 w-1/3 bg-foreground motion-safe:animate-[busy-slide_1.4s_linear_infinite]" />
         </div>
       )}
       <p className="text-sm text-muted-foreground">
         <span data-testid="load-text" id="load-text" role="status">
-          {ready ? `Engine ready in ${duration(engine.stats.totalMs)}.` : 'Loading the Relate engine into this tab. You can search while it loads.'}
+          {ready ? `Relate is running in this tab, loaded in ${duration(engine.stats.totalMs)}.` : 'Loading Relate, the graph database, into this tab. You can search while it loads.'}
         </span>{' '}
         <span data-testid="subset-notice" id="subset-notice">
-          {ready ? `Any of the ${formatCount(engine.stats.companies)} companies in the register opens here.` : 'Any company in the register opens here.'}
+          {ready ? `Search any of the ${formatCount(engine.stats.companies)} UK companies in LinkMap by name or number.` : 'Search any UK company in LinkMap by name or number.'}
         </span>
       </p>
     </div>
@@ -154,7 +154,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
       {scanError ? <p role="status" className="mt-2 text-sm text-danger">Could not read the name files: {scanError}. Try again.</p> : null}
       {compact ? (
         <details className="mt-2 text-sm">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Example companies and engine status</summary>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Example companies and load status</summary>
           <div className="mt-2 space-y-4 pb-2">
             <GlobalLookupHint query={query} />
             <Examples activeNumber={activeNumber} onOpen={onOpen} />

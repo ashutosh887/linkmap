@@ -23,11 +23,11 @@ export const tryItThreeWays = [
   {
     id: 'cli',
     title: 'On the command line',
-    summary: 'Clone the repo and print a memo from the committed store.',
+    summary: 'Clone the repo, fetch the store and print a memo.',
     steps: [
       { text: 'Install Relate.', command: 'curl -sSfL https://relatedb.ai/install.sh | bash' },
       { text: 'Clone the repo.', command: 'git clone git@github.com:ashutosh887/linkmap.git\ncd linkmap' },
-      { text: 'Run setup. It checks relate and python3, opens the store and prints the memo.', command: './setup.sh 01544410' },
+      { text: 'Run setup. It checks relate and python3, downloads the store if it is missing, opens it and prints the memo.', command: './setup.sh 01544410' },
     ],
   },
   {

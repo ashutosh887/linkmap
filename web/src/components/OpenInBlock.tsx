@@ -9,7 +9,7 @@ export function OpenInBlock() {
   return (
     <section id="open-in" aria-labelledby="open-in-title" className="scroll-mt-24">
       <h2 id="open-in-title" className="text-2xl font-semibold tracking-[-0.018em] sm:text-title">Open in Neo4j, or in your agent</h2>
-      <p className="prose-measure mt-2 text-muted-foreground">The same linkmap.rl opens in Neo4j Browser and the official drivers over Bolt, and in any MCP client. Every step was run, and its output is in results/.</p>
+      <p className="prose-measure mt-2 text-muted-foreground">The same linkmap.rl opens in Neo4j Browser and the official drivers over Bolt, and in any MCP client. We ran every step, and each output is in results/.</p>
 
       <div className="mt-6 space-y-12">
         <div className="space-y-8">
@@ -26,7 +26,7 @@ export function OpenInBlock() {
             ))}
           </ol>
           <p className="text-sm text-muted-foreground">
-            Saved queries: <a href={repoFile('scripts/bolt/linkmap_saved_queries.csv')} className={linkClass}>linkmap_saved_queries.csv</a>. Walk-through: <a href={repoFile('README.md#neo4j-browser')} className={linkClass}>README, Neo4j Browser</a>.
+            Saved queries: <a href={repoFile('scripts/bolt/linkmap_saved_queries.csv')} className={linkClass}>linkmap_saved_queries.csv</a>. Walk-through: <a href={repoFile('README.md#neo4j-browser')} className={linkClass}>Neo4j Browser guide</a>.
           </p>
           <dl className="divide-y rounded-xl border *:px-4 sm:*:px-5">
             {openInNeo4j.facts.map((fact) => (
@@ -44,7 +44,7 @@ export function OpenInBlock() {
               </a>
             ))}
           </div>
-          <Callout tone="caution" title="What was not tested">
+          <Callout tone="caution" title="What we did not test">
             <ul className="list-disc space-y-1 pl-4">
               {openInNeo4j.caveats.map((caveat) => <li key={caveat}>{caveat}</li>)}
             </ul>
@@ -55,7 +55,7 @@ export function OpenInBlock() {
         <div className="space-y-8">
           <h3 className="border-t pt-4 text-xl font-semibold">MCP, read-only</h3>
           <div className="max-w-3xl space-y-3">
-            <p className="text-muted-foreground">Point an MCP client at the store. It gets two tools, and write and schema statements are rejected.</p>
+            <p className="text-muted-foreground">Point an MCP client at the store. The client gets two tools, and the server refuses any statement that writes data or changes the schema.</p>
             <CodeBlock code={openInMcp.command} label="MCP server command" />
             <ul className="space-y-1 text-base">
               {openInMcp.tools.map((tool) => (

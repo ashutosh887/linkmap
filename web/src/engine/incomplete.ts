@@ -1,10 +1,11 @@
 import statements from '../data/register_statements.json';
+import { INCOMPLETE_DEPTH } from './depth';
 import type { IncompleteBranch, IncompleteRow, IncompleteView, RootGap } from './types';
-
-export const INCOMPLETE_DEPTH = 6;
 
 const NO_OWNER_STATEMENTS = new Set<string>(statements.noOwnerOrExempt);
 const OWNER_UNKNOWN_STATEMENTS = new Set<string>(statements.ownerUnknown);
+
+export const ownerUnknownFlags = (kinds: string[]): string[] => kinds.filter((kind) => OWNER_UNKNOWN_STATEMENTS.has(kind));
 
 export function incompleteView(rows: IncompleteRow[], hasOwners: boolean, flagTypes: string[], hasControls: boolean): IncompleteView {
   const branches: IncompleteBranch[] = rows.map((row) => ({
@@ -45,7 +46,7 @@ export const incompleteRootLine = (view: IncompleteView): string => {
 const branchReason = (branch: IncompleteBranch): string => {
   if (branch.beyondCap) return `the chain continues past the ${INCOMPLETE_DEPTH}-hop screening limit, so the owners above it were not screened`;
   if (branch.external) return 'outside the UK register data (foreign or unresolved)';
-  const unknown = branch.flagTypes.filter((kind) => OWNER_UNKNOWN_STATEMENTS.has(kind));
+  const unknown = ownerUnknownFlags(branch.flagTypes);
   if (unknown.length) return `the register says its owner is unknown or unconfirmed (${statementWords(unknown)})`;
   if (branch.flagTypes.length) return `the register states ${statementWords(branch.flagTypes)}, and names no owner above it`;
   if (branch.controlled) return 'no ownership stake is recorded above it, only a control record';

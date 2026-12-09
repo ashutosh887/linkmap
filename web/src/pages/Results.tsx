@@ -129,7 +129,7 @@ export default function Results() {
           </nav>
         )}
       >
-        <p>Every number LinkMap claims, the script that prints it and the committed output file. The copy button gives a command that re-runs the script and fails if the output changed.</p>
+        <p>Each number LinkMap claims sits beside the script that prints it and the output file in the repository. The copy button gives you a command that re-runs the script and fails if the output has changed.</p>
       </PageHeader>
       <div className="pt-4">
         {GROUPS.map((group) => {
@@ -137,7 +137,7 @@ export default function Results() {
           return rows.length ? <ResultsTable key={group.id} group={group} rows={rows} /> : null;
         })}
 
-        <Section id="limits" title="Limits" lede="What the numbers above do not show. Timings differ by machine.">
+        <Section id="limits" title="Limits" lede="These are the things the numbers above do not show. Timings differ from one machine to the next.">
             <div className="overflow-hidden rounded-xl border">
             <Table className="lg:table-fixed">
               <colgroup>
@@ -169,7 +169,7 @@ export default function Results() {
             </Table>
             </div>
           <p className="mt-6 max-w-prose text-sm text-muted-foreground">
-            A person matched to a list is a lead or a match to review, never an identity. The method is in <Link to="/how-it-works" className="link inline-flex min-h-11 items-center">how it works</Link>.
+            A person matched to a list by name is a lead for an analyst to review, never an identity. The matching rule is on <Link to="/how-it-works" className="link inline-flex min-h-11 items-center">how it works</Link>.
           </p>
         </Section>
       </div>

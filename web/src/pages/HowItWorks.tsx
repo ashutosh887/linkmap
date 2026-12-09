@@ -48,12 +48,12 @@ function Steps<T>({ items, render }: { items: T[]; render: (item: T, index: numb
 
 export default function HowItWorks() {
   const facts = [
-    ['File', storeFacts.file],
+    ['File', storeFacts.name],
     ['Mode', storeFacts.mode],
     ['Size', `${storeFacts.sizeLabel} (${formatCount(storeFacts.bytes)} bytes)`],
-    ['Where', storeFacts.committedAt],
+    ['Where', storeFacts.where],
     ['Snapshot', storeFacts.snapshot],
-    ['Engine', storeFacts.relateVersion],
+    ['Relate version', storeFacts.relateVersion],
   ];
   const cli = tryItThreeWays.find((way) => way.id === 'cli');
   return (
@@ -88,7 +88,7 @@ export default function HowItWorks() {
         />
       </Section>
 
-      <Section id="checks" title="How the answer is checked" lede="Beyond the browser and CLI parity checks: the same rule in SQL, a mutation test against a second implementation, and a gate for a CI pipeline.">
+      <Section id="checks" title="How the answer is checked" lede="Besides the browser and CLI parity checks, the same rule runs in SQL, against a mutation test, against cases written blind from the published guidance, and as a gate for a CI pipeline.">
         <div className="divide-y rounded-xl border">
           {howItWorksChecks.map((section) => (
             <div key={section.id} className="max-w-3xl space-y-3 px-4 py-5 sm:px-5">
@@ -104,7 +104,7 @@ export default function HowItWorks() {
         </div>
       </Section>
 
-      <Section id="store" title="The store: one file in the repository" lede={storeFacts.note}>
+      <Section id="store" title="The store, one Relate file" lede={storeFacts.note}>
         <dl className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label} className="bg-card p-4">
@@ -115,7 +115,7 @@ export default function HowItWorks() {
         </dl>
         <p className="mt-2 text-sm text-muted-foreground">sha256 <span className="num [overflow-wrap:anywhere]">{storeFacts.sha256}</span></p>
         <h3 className="mt-10 text-lg font-semibold">What the graph holds</h3>
-        <p className="mt-1 mb-4 text-muted-foreground">The browser loads one company&apos;s upstream slice of this graph, never the whole file.</p>
+        <p className="mt-1 mb-4 text-muted-foreground">For each company, the browser loads only the part of this graph above it, never the whole file.</p>
         <SchemaDiagram />
         <ul className="mt-6 divide-y rounded-xl border *:px-4 sm:*:px-5" aria-label="Node and relationship counts">
           {schemaCounts.map((row) => (
@@ -144,7 +144,7 @@ export default function HowItWorks() {
       </Section>
 
       {cli ? (
-        <Section id="try" title="Run it yourself" lede={`${cli.summary} The command line reads the committed store, so its memo is the one the page shows.`}>
+        <Section id="try" title="Run it yourself" lede={`${cli.summary} The command line reads the same store as the page, so it prints the same memo.`}>
           <Steps
             items={cli.steps}
             render={(step) => (
@@ -157,7 +157,7 @@ export default function HowItWorks() {
         </Section>
       ) : null}
 
-      <Section id="open-in" title="Open the store in Neo4j or an agent" lede="The same linkmap.rl opens in Neo4j Browser and the official drivers over Bolt, and in any MCP client. Every step was run, and its output is in results/.">
+      <Section id="open-in" title="Open the store in Neo4j or an agent" lede="The same linkmap.rl opens in Neo4j Browser and the official drivers over Bolt, and in any MCP client. We ran every step, and each output is in results/.">
         <h3 className="text-lg font-semibold">Neo4j Browser over Bolt</h3>
         <div className="mt-4">
           <Steps
@@ -171,7 +171,7 @@ export default function HowItWorks() {
           />
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Saved queries: <a href={repoFile('scripts/bolt/linkmap_saved_queries.csv')} className={linkClass}>linkmap_saved_queries.csv</a>. Walk-through: <a href={repoFile('README.md#neo4j-browser')} className={linkClass}>README, Neo4j Browser</a>.
+          Saved queries: <a href={repoFile('scripts/bolt/linkmap_saved_queries.csv')} className={linkClass}>linkmap_saved_queries.csv</a>. Walk-through: <a href={repoFile('README.md#neo4j-browser')} className={linkClass}>Neo4j Browser guide</a>.
         </p>
         <dl className="mt-6 divide-y rounded-xl border *:px-4 sm:*:px-5">
           {openInNeo4j.facts.map((fact) => (
@@ -189,7 +189,7 @@ export default function HowItWorks() {
             </a>
           ))}
         </div>
-        <Callout tone="caution" title="What was not tested" className="mt-6 max-w-3xl">
+        <Callout tone="caution" title="What we did not test" className="mt-6 max-w-3xl">
           <ul className="list-disc space-y-1 pl-4">
             {openInNeo4j.caveats.map((caveat) => <li key={caveat}>{caveat}</li>)}
           </ul>
@@ -198,7 +198,7 @@ export default function HowItWorks() {
 
         <h3 className="mt-12 text-lg font-semibold">MCP, read-only</h3>
         <div className="mt-3 max-w-3xl space-y-3">
-          <p className="text-muted-foreground">Point an MCP client at the store. It gets two tools, and write and schema statements are rejected.</p>
+          <p className="text-muted-foreground">Point an MCP client at the store. The client gets two tools, and the server refuses any statement that writes data or changes the schema.</p>
           <CodeBlock code={openInMcp.command} label="MCP server command" />
           <ul className="space-y-1">
             {openInMcp.tools.map((tool) => (

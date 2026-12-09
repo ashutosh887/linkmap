@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { runConsole, type ConsoleResult, type PlanNode } from '@/engine/client';
 import { LIBRARY, paramsFor } from './consoleLibrary';
-import { ms, RELATE_WASM_VERSION, uniqueNotices } from './PlanView';
+import { RELATE_WASM_VERSION } from '@/lib/relateVersion';
+import { ms, uniqueNotices } from './PlanView';
 
 interface Profiled {
   id: string;
@@ -57,7 +58,7 @@ export function MemoPlans({ number, busy, onShow, startKey = null }: { number: s
       <div className="space-y-1">
         <h3 className="text-base font-semibold">Relate's plan for every memo statement</h3>
         <p className="max-w-prose text-sm text-muted-foreground">
-          Runs PROFILE on each of the {MEMO_QUERIES.length} statements the memo ran, live in this tab on @relate/relate-wasm {RELATE_WASM_VERSION}: rows, engine time and Relate's notices beside each. Show plan opens the operator tree in the console above.
+          Runs PROFILE on each of the {MEMO_QUERIES.length} statements behind this memo, in this tab on @relate/relate-wasm {RELATE_WASM_VERSION}, and lists the rows, query time and Relate's notices for each. Show plan opens the full plan in the console above.
         </p>
       </div>
       <Button type="button" variant="outline" data-testid="memo-plans-run" className="h-11 gap-1.5" disabled={running || busy} onClick={() => void profileAll()}>
@@ -70,7 +71,7 @@ export function MemoPlans({ number, busy, onShow, startKey = null }: { number: s
       <div aria-live="polite">
         {rows.length && !running ? (
           <p data-testid="memo-plans-summary" className="text-sm text-muted-foreground">
-            {rows.length} statements profiled in {ms(total)} ms of engine time; Relate raised notices on {noticed} of them.
+            Profiled {rows.length} statements in {ms(total)} ms of query time. Relate raised notices on {noticed} of them.
           </p>
         ) : null}
       </div>
@@ -81,7 +82,7 @@ export function MemoPlans({ number, busy, onShow, startKey = null }: { number: s
               <TableRow>
                 <TableHead>Statement</TableHead>
                 <TableHead className="hidden sm:table-cell text-right">Rows</TableHead>
-                <TableHead className="hidden sm:table-cell text-right">Engine ms</TableHead>
+                <TableHead className="hidden sm:table-cell text-right">Query ms</TableHead>
                 <TableHead className="hidden sm:table-cell text-right">Operators</TableHead>
                 <TableHead className="hidden sm:table-cell">Notices</TableHead>
                 <TableHead><span className="sr-only">Plan</span></TableHead>

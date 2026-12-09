@@ -16,6 +16,7 @@ import listedParty from '../../queries/listed_party.cypher?raw';
 import ukListedParty from '../../queries/uk_listed_party.cypher?raw';
 import { OWNERSHIP_LOOPS_SOURCE, OWNERSHIP_LOOPS_STATEMENT, type LoopRow } from '../features/rings';
 import { findCompany, regimesLoaded, run } from './client';
+import { OWNERS_DEPTH } from './depth';
 import { incompleteView } from './incomplete';
 import { oneAwayView } from './oneAway';
 import { searchNames, searchEveryWord, type NameSearch } from './names';
@@ -27,7 +28,7 @@ import type {
 export { searchEveryWord };
 
 const DEPTH_PATTERN = /\*1\.\.\d+/;
-export const DEPTH = 4;
+export const DEPTH = OWNERS_DEPTH;
 
 const withDepth = (text: string) => text.trim().replace(DEPTH_PATTERN, `*1..${DEPTH}`);
 

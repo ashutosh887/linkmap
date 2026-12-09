@@ -9,7 +9,7 @@ export function GlobalLookupHint({ query }: { query: string }) {
     return (
       <p data-testid="global-hint" className="mt-3 flex items-center gap-2 rounded-md border border-primary/30 bg-accent px-3 py-2 text-sm">
         <GlobeIcon className="size-4 text-primary" />
-        <span>That is an LEI. <Link to={`/entity/${lei}`} className="font-medium text-primary underline underline-offset-2">Open the global memo for {lei}</Link></span>
+        <span>That is an LEI. <Link to={`/entity/${lei}`} className="font-medium text-primary underline underline-offset-2">Open the LEI memo for {lei}</Link></span>
       </p>
     );
   }
@@ -17,7 +17,7 @@ export function GlobalLookupHint({ query }: { query: string }) {
   return (
     <p data-testid="global-hint" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
       <GlobeIcon className="size-4" />
-      <span>Not a UK company? <Link to={`/entity?q=${encodeURIComponent(text)}`} className="text-primary underline underline-offset-2">Check &quot;{text}&quot; by LEI, declared parents only</Link></span>
+      <span>Not a UK company? <Link to={`/entity?q=${encodeURIComponent(text)}`} className="text-primary underline underline-offset-2">Check &quot;{text}&quot; through its declared GLEIF parents</Link></span>
     </p>
   );
 }
