@@ -1,6 +1,6 @@
 {
-  "checks": 48,
-  "claims": 70,
+  "checks": 50,
+  "claims": 74,
   "files": [
     "README.md"
   ],
@@ -54,7 +54,7 @@
           "in_readme": true
         },
         {
-          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 45 |",
+          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools)) | 59 against 45 |",
           "in_readme": true
         }
       ]
@@ -289,6 +289,50 @@
       "claims": [
         {
           "readme_text": "| 124,085 of 460,103 (26.97%) |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "For 460,103 UK companies, the Companies House page lists only other companies as owners.",
+          "in_readme": true
+        },
+        {
+          "readme_text": "names a person holding 25% or more, confirmed, for 124,085 of them",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Person match hand-check",
+      "sources": [
+        "results/hand_check_stats.txt"
+      ],
+      "values": {
+        "rows": "19",
+        "stand": "17",
+        "stand_2": "89.5",
+        "low": "69",
+        "high": "97"
+      },
+      "claims": [
+        {
+          "readme_text": "Of 19 kept matches checked by hand against the list text, 17 stand, 89.5% with a 95% interval of 69% to 97%",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Direct-owner screen against the chain",
+      "sources": [
+        "results/direct_owner_screen.txt"
+      ],
+      "values": {
+        "no_list": "75",
+        "direct": "72",
+        "chained": "3"
+      },
+      "claims": [
+        {
+          "readme_text": "A listed party is among the direct owners of 72 of those 75, so a screen of each company's direct owners would flag them too. The other 3 are found only through a chain of companies",
           "in_readme": true
         }
       ]

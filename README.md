@@ -2,53 +2,35 @@
 
 LinkMap tells a compliance analyst, a sanctions lawyer or a journalist who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it.
 
-It reads the UK, Latvia, Estonia and Slovakia registers, each as its own Relate store, and follows owners up the chains to the people at the top. The UK register, with over a million companies, is the deepest. Elsewhere it covers companies with an LEI, through their declared GLEIF parents. GLEIF gives no percentages, so the OFAC 50% test cannot be decided there. The answer is a screening memo, and every line of it is a Cypher statement over a Relate store that you can run again.
+**The register page names a company. LinkMap names the person.** For 460,103 UK companies, the Companies House page lists only other companies as owners. LinkMap follows the ownership chains above them, in one Relate store of 1,014,829 companies, and names a person holding 25% or more, confirmed, for 124,085 of them (`scripts/usefulness.py`, `results/usefulness.txt`, `results/schema_counts.json`). The answer is a screening memo, and every line of it is a Cypher statement you can run again.
 
-Open it at [trylinkmap.vercel.app](https://trylinkmap.vercel.app), with no install. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [the /judges page](https://trylinkmap.vercel.app/judges). Everything else is further down this page ([detail, by topic](#detail-by-topic)).
+**Two hops, and the rules disagree.** [FORDSTAM DEVELOPMENTS LIMITED (11305710)](https://trylinkmap.vercel.app/screen/11305710) is on no list, and its register page names one owner, Fordstam Limited. Above Fordstam Limited is a person whose name and birth month and year match the UK and EU list entries for Roman Abramovich, holding 75-100%. So the UK and EU tests find Fordstam Developments owned or controlled. The US never listed him, so the OFAC rule does not block it (`results/sanctions_verdicts.tsv`, `results/four_regime_verdicts.tsv`). A name match is a lead to review, never an identity.
 
-[![The live screening memo for CEVA GROUND LOGISTICS UK LIMITED (01544410)](assets/readme/linkmap-memo-01544410.png)](https://trylinkmap.vercel.app/screen/01544410)
+[![The live screening memo for FORDSTAM DEVELOPMENTS LIMITED (11305710): owned or controlled under the UK and EU tests, two hops up through Fordstam Limited](assets/readme/linkmap-memo-11305710.png)](https://trylinkmap.vercel.app/screen/11305710)
+
+Open it at [trylinkmap.vercel.app](https://trylinkmap.vercel.app), with no install, or run `./setup.sh` after the clone. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [the /judges page](https://trylinkmap.vercel.app/judges). Everything else is further down this page ([detail, by topic](#detail-by-topic)).
 
 ## The headline
 
-109 UK companies are blocked under the OFAC 50% rule. 75 of them are on no list, so a list lookup finds 34 (`results/ofac50_counts.txt`). The listed party behind each of those 75 sits above it in the chain. It is a listed company or state body, or a person whose name and birth month and year match a list entry. Of the 109, 28 are still on the Companies House register and 81 are dissolved, and 11 of the 28 on the register are on no list (`results/ofac50_counts.txt`, `scripts/register_status.py`).
+109 UK companies are blocked under the OFAC 50% rule. 75 of them are on no list, so a list lookup finds 34 (`results/ofac50_counts.txt`). The listed party behind each of those 75 sits above it in the chain. It is a listed company or state body, or a person whose name and birth month and year match a list entry. Of the 109, 28 are still on the Companies House register and 81 are dissolved, and 11 of the 28 on the register are on no list (`results/ofac50_counts.txt`, `scripts/register_status.py`). A listed party is among the direct owners of 72 of those 75, so a screen of each company's direct owners would flag them too. The other 3 are found only through a chain of companies, and each of those chains runs through a middle company that has since been dissolved or converted, so those 3 rest on register records nobody updated. Of the 28 still on the register, 19 are active, 7 have a proposal to strike off, and 2 are in administration or liquidation (`scripts/direct_owner_screen.py`, `results/direct_owner_screen.txt`).
 
-The 109 verdicts rest on 192 of the store's 1,396,346 relationships. All but 2 of the 109 have an ownership record or list match whose removal alone takes the aggregate below 50%, and for 8 companies there is exactly one. The 2 others, CREW DEVELOPMENT LIMITED (04651294) and Nord Gold SE (SE000102), are held by several listed parties at once, so no single record unblocks them (`scripts/support_set.py`, `results/support_set.txt`, store hash unchanged before and after).
-
-We checked them against the live sources. All 125 hops behind the 109 still match the Companies House register with the same share band, every one of the 109 chains is intact, and all 77 listed parties at the top of those chains are still listed. We fetched the register pages on 8 and 9 Dec and saved them whole as receipts in `results/receipts/2026-12-09/`, and fetched the OFAC SDN list on 8 Dec, last modified 7 Dec (`scripts/live_source_check.py`, `results/live_source_check.txt`). Each blocked company's memo page shows both checks for that company: how many records its block rests on, which of them would unblock it if removed alone, and when its chain was checked live (`web/scripts/build_proof_data.mjs` writes them from the two results files).
+**On matching people by name.** A person counts as a listed party only when the name and the birth month and year match a list entry and the nationality and residence on the register do not contradict it; 10 listed Person nodes failed that country check and count as leads only (`scripts/nationality_check.py`, `results/ofac50_counts.txt`). Of 19 kept matches checked by hand against the list text, 17 stand, 89.5% with a 95% interval of 69% to 97% (`scripts/hand_check_stats.py`, `results/hand_check_stats.txt`). With listed companies alone as blockers, 10 companies are blocked (`results/ofac50_counts.txt`). Each match is a lead to review, never an identity.
 
 **The three regimes give different answers for the same company.** 186 UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three. The other 15 have only a possible verdict (`results/four_regime_counts.txt`).
 
-**An agent gets more answers right with the graph tools.** On 60 frozen questions, two models on Amazon Bedrock answered 59 and 58 right with LinkMap's eight graph tools. With a sanctions list search and the raw register rows, they answered 45 and 49. The arms differ in tools as well as data: the graph tools run the ownership rule, while the other arm has to work it out from rows, as a screener with a list lookup and the register would. The answer key comes from the raw register files, not from the graph (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`, every transcript in `results/agent_ab/`). [The A/B](#the-ab-one-model-with-and-without-the-graph) has the method.
-
-| On Amazon Bedrock, 60 questions | DeepSeek V3.2, with the graph | DeepSeek V3.2, without it | GLM-5, with the graph | GLM-5, without it |
-|---|---|---|---|---|
-| All 60 questions | **59** | 45 | **58** | 49 |
-| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 62.8% to 84.2% | 88.6% to 99.1% | 70.1% to 89.4% |
-| Sanctions verdicts two or more hops from a listed party (11) | 11 | 7 | 11 | 11 |
-| What one designation would reach (7) | 6 | 2 | 5 | 2 |
-| Declared parents from GLEIF (7) | 7 | 2 | 7 | 2 |
-| Questions with no positive answer (18) | 18 | 17 | 17 | 17 |
-| Answers citing a source | 60 | 51 | 58 | 51 |
-
-The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 14 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.00012); GLM-5 got 10 against 1 (p = 0.012). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table). The A/B ran on 9 Dec on today's store, and all 30 of its verdict questions have the same answer in the store as in the key (`scripts/agent_ab_rescore.py`, `results/agent_ab_rescore.txt`). With the graph, the lead is widest on what one designation would reach and on GLEIF parents; without it, GLM-5 still traced all 11 verdicts two or more hops out from the raw rows.
-
-**The unedited MCP session.** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) records an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, and the write and the unbounded read that Relate refused.
-
-**A forecast, timestamped before judging.** On 8 Dec LinkMap froze the 110 companies it finds blocked, or owned or controlled, through their ownership while no OFAC, UK or EU list names them: 20 in the UK, 3 in Latvia, 8 in Slovakia and 79 companies with an LEI under a listed GLEIF parent (`forecast/2026-12-08/forecast.tsv`). OpenTimestamps stamped the file, the list entries it was checked against and the manifest in Bitcoin (`.ots` files beside them), so nobody, us included, can change them after the fact. `python3 scripts/forecast_score.py` downloads today's lists and counts how many of the 110 a list has named since. The count is 0, from a run on the day of the freeze (`results/forecast_score.txt`).
-
-Beyond the UK, LinkMap reads the Latvia, Estonia and Slovakia registers, with exact or deposit-based percentages. Elsewhere it covers companies with an LEI, through their declared GLEIF parents, without percentages. Across the four registers, 1,906,582 companies, the same rule finds 115 companies blocked: 109 in the UK, 2 in Latvia, 0 in Estonia and 4 in Slovakia. Another 73 in Latvia, Estonia and Slovakia are blocked if a person matched by name alone is the listed person. The Estonian and Slovak data give no birth date for a person, and the Latvian data give one only in old-format personal codes, so each of the 73 is a lead to check (`scripts/four_register_headline.py`, `results/four_register_headline.txt`). This is not legal advice. Every line is a lead for an analyst to check.
+LinkMap reads the UK, Latvia, Estonia and Slovakia registers, each as its own Relate store, and follows owners up the chains to the people at the top. The UK register, with over a million companies, is the deepest. Elsewhere it covers companies with an LEI, through their declared GLEIF parents. GLEIF gives no percentages, so the OFAC 50% test cannot be decided there.
 
 ## Five minutes for judges
 
-1. **A blocked company on no list.** Open [VOLGA-DNEPR UK LTD. (03818835)](https://trylinkmap.vercel.app/screen/03818835). It is still on the register and on no list, and its block rests on 2 stored records; set either one aside and the verdict falls below 50% (`results/support_set.txt`).
-2. **Three rules, three answers.** Open [Nord Gold PLC (13287342)](https://trylinkmap.vercel.app/screen/13287342). It is on the OFAC list itself, and listed persons hold 75-100% of it. OFAC blocks it, the UK test finds it owned or controlled, and the EU test finds it only possibly owned (`results/sanctions_verdicts.tsv`, `results/four_regime_verdicts.tsv`).
+1. **Two hops, and the rules disagree.** Open [FORDSTAM DEVELOPMENTS LIMITED (11305710)](https://trylinkmap.vercel.app/screen/11305710). Its register page names only Fordstam Limited; LinkMap walks up to a person matched to Roman Abramovich's UK and EU entries. The UK and EU tests find it owned or controlled, and OFAC does not block it, because the US never listed him (`results/four_regime_verdicts.tsv`).
+2. **A blocked company on no list.** Open [VOLGA-DNEPR UK LTD. (03818835)](https://trylinkmap.vercel.app/screen/03818835). It is on no list and still on the register, in administration, and its block rests on 2 stored records; set either one aside and the verdict falls below 50% (`results/support_set.txt`).
 3. **Owners on the designation date.** Open [Chelsea Football Club Limited (01965149)](https://trylinkmap.vercel.app/screen/01965149). On 10 March 2022 the UK designations of that day reached 16 companies through their owners, Chelsea among them, and Chelsea is not owned or controlled today (`results/asof_replay.txt`).
 4. **What one designation would reach.** Open [/what-if](https://trylinkmap.vercel.app/what-if) and find LLOYDS BANKING GROUP PLC. Its designation alone would put 510 companies at a confirmed 50% or more (`results/designation_impact.txt`).
 5. **Every number and its file.** Open [/results](https://trylinkmap.vercel.app/results) for the 109 UK companies blocked under the OFAC 50% rule and every other count, each with the script and results file behind it (`results/ofac50_counts.txt`).
 
 ## Setup and run
 
-**In the browser, with nothing to install.** Open [trylinkmap.vercel.app/screen/03818835](https://trylinkmap.vercel.app/screen/03818835). VOLGA-DNEPR UK LTD. is still on the register and on no list. A person whose name and birth month and year match the OFAC entry for Alexey Isaykin (SDN 50248) holds 75-100% of it, so the 50% rule blocks it and the UK test finds it owned or controlled (`results/support_set.txt`, `results/four_regime_verdicts.tsv`). A person match is a match to review, never an identity.
+**In the browser, with nothing to install.** Open [trylinkmap.vercel.app/screen/03818835](https://trylinkmap.vercel.app/screen/03818835). VOLGA-DNEPR UK LTD. is on no list and still on the register, in administration (`results/direct_owner_screen.txt`). A person whose name and birth month and year match the OFAC entry for Alexey Isaykin (SDN 50248) holds 75-100% of it, so the 50% rule blocks it and the UK test finds it owned or controlled (`results/support_set.txt`, `results/four_regime_verdicts.tsv`). A person match is a match to review, never an identity.
 
 Search any of the 1,014,829 UK companies from the home page (`results/schema_counts.json`), or paste an LEI for a company elsewhere.
 
@@ -62,9 +44,9 @@ git clone https://github.com/ashutosh887/linkmap.git && cd linkmap
 ./setup.sh 03818835
 ```
 
-`setup.sh [company_number]` checks `relate` and `python3`, downloads `linkmap.rl` from CloudFront if it is missing and checks its sha256 against `results/store_info.json`, opens it read-only, prints the company count and then the memo for the number, or for a default company when none is given. You need `git`, `python3` and Relate. Node is only for the web checks, and `pip install relate-db` only for the what-if scripts.
+`setup.sh [company_number]` checks `relate` and `python3`, downloads `linkmap.rl` from CloudFront if it is missing and checks its sha256 against `results/store_info.json`, opens it read-only, prints the company count and then the memo for the number, or for the demo company in `facts/identity.json` (VOLGA-DNEPR UK LTD.) when none is given. You need `git`, `python3` and Relate. Node is only for the web checks, and `pip install relate-db` only for the what-if scripts.
 
-The install script has given Relate v1.6.0 since 8 Dec. We built and measured LinkMap on v1.5.0. The [CI run of 9 Dec](https://github.com/ashutosh887/linkmap/actions/runs/48254536105) installed v1.6.0 with that script and passed `store-smoke` and `explain-gate` on Ubuntu and Windows. We have not rerun the other scripts on v1.6.0.
+The install script has given Relate v1.6.0 since 8 Dec. LinkMap was built on v1.5.0 and rechecked on v1.6.0 on 9 and 10 Dec. `python3 scripts/verify.py` holds 16 of 16 checks (`results/verify.txt`), `./setup.sh` prints the demo memo, and the live page and the CLI give the same memo for 200 of 200 sampled companies (`results/web_api_parity.txt`). The page's engine is `@relate/relate-wasm` 1.6.0 (`results/memo_plans.txt`, `results/console_guard_check.txt`), and Neo4j's JavaScript driver reads the store from `relate serve --bolt` on 1.6.0 (`results/bolt_check.txt`). The [CI run of 9 Dec](https://github.com/ashutosh887/linkmap/actions/runs/48254536105) installed v1.6.0 with that script and passed `store-smoke` and `explain-gate` on Ubuntu and Windows. The MCP transcript, the differential tests and the timings were recorded on v1.5.0. `./setup.sh`, the memo, the MCP server and the Bolt server open `linkmap.rl` with `--read-only`, so v1.6.0 never rewrites the store, and after the runs above its sha256 still equals `results/store_info.json` (`results/verify.txt`).
 
 | Try | How |
 |---|---|
@@ -79,6 +61,34 @@ The install script has given Relate v1.6.0 since 8 Dec. We built and measured Li
 | Let an agent query the graph | [The Investigator and MCP](#the-investigator-and-mcp) |
 | Open the store in Neo4j Browser | [Neo4j Browser](#neo4j-browser) |
 
+## More behind the headline
+
+The 109 verdicts rest on 192 of the store's 1,396,346 relationships. All but 2 of the 109 have an ownership record or list match whose removal alone takes the aggregate below 50%, and for 8 companies there is exactly one. The 2 others, CREW DEVELOPMENT LIMITED (04651294) and Nord Gold SE (SE000102), are held by several listed parties at once, so no single record unblocks them (`scripts/support_set.py`, `results/support_set.txt`, store hash unchanged before and after).
+
+We checked them against the live sources. All 125 hops behind the 109 still match the Companies House register with the same share band, every one of the 109 chains is intact, and all 77 listed parties at the top of those chains are still listed. We fetched the register pages on 8 and 9 Dec and saved them whole as receipts in `results/receipts/2026-12-09/`, and fetched the OFAC SDN list on 8 Dec, last modified 7 Dec (`scripts/live_source_check.py`, `results/live_source_check.txt`). Each blocked company's memo page shows both checks for that company: how many records its block rests on, which of them would unblock it if removed alone, and when its chain was checked live (`web/scripts/build_proof_data.mjs` writes them from the two results files).
+
+**An agent gets more answers right with the graph tools.** On 60 frozen questions, two models on Amazon Bedrock answered 59 and 58 right with LinkMap's eight graph tools. With a sanctions list search and the raw register rows, they answered 45 and 49. The arms differ in tools as well as data: the graph tools run the ownership rule, while the other arm has to work it out from rows, as a screener with a list lookup and the register would. The answer key comes from the raw register files, not from the graph (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`, every transcript in `results/agent_ab/`). [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools) has the method.
+
+| On Amazon Bedrock, 60 questions | DeepSeek V3.2, with the graph | DeepSeek V3.2, without it | GLM-5, with the graph | GLM-5, without it |
+|---|---|---|---|---|
+| All 60 questions | **59** | 45 | **58** | 49 |
+| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 62.8% to 84.2% | 88.6% to 99.1% | 70.1% to 89.4% |
+| Sanctions verdicts two or more hops from a listed party (11) | 11 | 7 | 11 | 11 |
+| What one designation would reach (7) | 6 | 2 | 5 | 2 |
+| Declared parents from GLEIF (7) | 7 | 2 | 7 | 2 |
+| Questions with no positive answer (18) | 18 | 17 | 17 | 17 |
+| Answers citing a source | 60 | 51 | 58 | 51 |
+| Tool calls | 180 | 225 | 131 | 249 |
+| Input tokens, as the endpoint reported them | 639,025 | 503,721 | 404,274 | 359,852 |
+
+The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 14 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.00012); GLM-5 got 10 against 1 (p = 0.012). In both models the graph arm made fewer tool calls and read more input tokens (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table). The A/B ran on 9 Dec on today's store, and all 30 of its verdict questions have the same answer in the store as in the key (`scripts/agent_ab_rescore.py`, `results/agent_ab_rescore.txt`). With the graph, the lead is widest on what one designation would reach and on GLEIF parents; without it, GLM-5 still traced all 11 verdicts two or more hops out from the raw rows.
+
+**The unedited MCP session.** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) records an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, and the write and the unbounded read that Relate refused.
+
+**A forecast, timestamped before judging.** On 8 Dec LinkMap froze the 110 companies it finds blocked, or owned or controlled, through their ownership while no OFAC, UK or EU list names them: 20 in the UK, 3 in Latvia, 8 in Slovakia and 79 companies with an LEI under a listed GLEIF parent (`forecast/2026-12-08/forecast.tsv`). OpenTimestamps stamped the file, the list entries it was checked against and the manifest in Bitcoin (`.ots` files beside them), so nobody, us included, can change them after the fact. `python3 scripts/forecast_score.py` downloads today's lists and counts how many of the 110 a list has named since. The count is 0, from a run on the day of the freeze (`results/forecast_score.txt`).
+
+Beyond the UK, LinkMap reads the Latvia, Estonia and Slovakia registers, with exact or deposit-based percentages. Elsewhere it covers companies with an LEI, through their declared GLEIF parents, without percentages. Across the four registers, 1,906,582 companies, the same rule finds 115 companies blocked: 109 in the UK, 2 in Latvia, 0 in Estonia and 4 in Slovakia. Another 73 in Latvia, Estonia and Slovakia are blocked if a person matched by name alone is the listed person. The Estonian and Slovak data give no birth date for a person, and the Latvian data give one only in old-format personal codes, so each of the 73 is a lead to check (`scripts/four_register_headline.py`, `results/four_register_headline.txt`). This is not legal advice. Every line is a lead for an analyst to check.
+
 ## Where each criterion is answered
 
 The same table, with a 60-second walkthrough, is at [trylinkmap.vercel.app/judges](https://trylinkmap.vercel.app/judges).
@@ -87,7 +97,7 @@ The same table, with a 60-second walkthrough, is at [trylinkmap.vercel.app/judge
 |---|---|---|
 | Relate and connected context | [How it uses Relate](#how-it-uses-relate) finds 30 of 31 Relate feature families in the code, each with its file and line (`results/relate_footprint.txt`). [Testing Relate itself](#testing-relate-itself) has the 5 issues we filed upstream. The maintainers merged fixes for 4, and Relate v1.6.0 ships 3 of them (`results/relate_upstream.txt`). Every memo's console shows Relate's own EXPLAIN and PROFILE. [Against SQL](#against-sql) runs the same walk in SQLite and DuckDB and shows what SQL needed | `relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"` |
 | Functionality | The live page needs no install: open [trylinkmap.vercel.app/screen/03818835](https://trylinkmap.vercel.app/screen/03818835). The CLI prints the same memo, and so does a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1) with nothing installed. Set any record aside and the verdict recomputes. An independent walk checks 19,642 controls and mutants of real ownership records. On 30 ownership cases written blind from the OFAC, OFSI and EU guidance, the rule code has 0 disagreements ([Blind rule test](#blind-rule-test)) | `./setup.sh 03818835` |
-| Usefulness | The headline above counts companies blocked through a chain that a list lookup misses. [The A/B](#the-ab-one-model-with-and-without-the-graph): an agent with and without the graph | `python3 scripts/agent_ab_stats.py` |
+| Usefulness | The headline above counts companies blocked through a chain that a list lookup misses. [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools): an agent with and without LinkMap's graph tools | `python3 scripts/agent_ab_stats.py` |
 | Documentation and reproducibility | [Reproduce](#reproduce). CI reads every checked number in the README against `results/` | `python3 scripts/readme_numbers.py` |
 | Creativity | [The three regimes](#the-three-regimes) disagree on the same company. [The designation what-if](#the-designation-what-if) asks what one new listing would reach | [trylinkmap.vercel.app/what-if](https://trylinkmap.vercel.app/what-if) |
 
@@ -160,7 +170,7 @@ Everything below the licences table is the full detail, on this page, in this or
 | [Results](#results) | Every result with its script and file, the forecast and the comparison with OpenSanctions |
 | [Registers and coverage](#registers-and-coverage) | The UK, Latvia, Estonia and Slovakia registers, companies with an LEI elsewhere, and the links across borders |
 | [The Investigator and MCP](#the-investigator-and-mcp) | The Investigator's eight tools and raw MCP, with the client setup |
-| [The A/B: one model with and without the graph](#the-ab-one-model-with-and-without-the-graph) | The A/B, one model with and without the graph: its questions, answer key, citation check and how to rerun it |
+| [The A/B: one model with and without LinkMap's graph tools](#the-ab-one-model-with-and-without-linkmaps-graph-tools) | The A/B, one model with and without LinkMap's graph tools: its questions, answer key, citation check and how to rerun it |
 | [Which companies are newly blocked since yesterday's lists](#which-companies-are-newly-blocked-since-yesterdays-lists) | A daily diff of the OFAC and UK lists, rerun through the store's own screens, with its test and limits |
 | [Query without cloning](#query-without-cloning) | Open a store straight from its URL, timed for each store |
 | [UK public contracts](#uk-public-contracts) | UK public contract awards joined to the store |
@@ -283,7 +293,7 @@ The memo lists up to 5 parties whose designation alone would put the company at 
 
 Each listed individual's names and aliases are `ListedName` nodes with a 128-dimension hashed trigram vector and the list's dates of birth. `scripts/person_matching.py` runs Relate vector `SEARCH` from each listed name into a Person vector index filtered to the list's birth month. It keeps a candidate only when at least 2 name words agree and the PSC surname appears in the list name (cosine 0.8 or more). A list date fixes the month when it is a full date, a month and year, or a range of 12 months or less. A person edge is `dob_match` when the register's birth month and year fall inside such a date, and the script drops it when every list date excludes it.
 
-In the store, the 181 listed Person nodes split by match strength into 97 `dob_match`, 59 `name_only`, 15 `common_name` and 10 `nationality_conflict`; only the 97 can count as listed parties (`results/ofac50_counts.txt`). A hand-check set of 19 `dob_match` edges, seed 887 (`evals/person_match_set.csv`, `scripts/person_matching_report.py`, `results/person_matching.txt`): the birth month and year agree with the list text for all 19, the name for 17, and 17 stand as matches to review.
+In the store, the 181 listed Person nodes split by match strength into 97 `dob_match`, 59 `name_only`, 15 `common_name` and 10 `nationality_conflict`; only the 97 can count as listed parties (`results/ofac50_counts.txt`). A hand-check set of 19 `dob_match` edges, seed 887 (`evals/person_match_set.csv`, `scripts/person_matching_report.py`, `results/person_matching.txt`): the birth month and year agree with the list text for all 19, the name for 17, and 17 stand as matches to review (`results/hand_check_stats.txt`).
 
 A `dob_match` is a match to review, shown as "name + DOB month/year match, to review". A name-only match stays a lead. Neither is an identity.
 
@@ -430,7 +440,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 
 | Result | Number | Output |
 |---|---|---|
-| Agent answers on 60 frozen questions, with the graph tools and without (DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 45 | `results/agent_ab_summary_deepseek-v3.2.txt` |
+| Agent answers on 60 frozen questions, with the graph tools and without (DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools)) | 59 against 45 | `results/agent_ab_summary_deepseek-v3.2.txt` |
 | The same with GLM-5 on Amazon Bedrock | 58 against 49 | `results/agent_ab_summary_glm-5.txt` |
 | UK companies blocked under the OFAC 50% rule | 109, of which a list lookup finds 34 (through listed companies only: 10, of which 5) | `results/ofac50_counts.txt` |
 | UK companies OFAC blocked and not owned or controlled under the UK test | 85 of 175 (6 of 85 counting listed companies only) | `results/sanctions_verdict_counts.txt` |
@@ -775,7 +785,7 @@ relate --database ./linkmap.rl --read-only --param number='"17337405"' "$(cat qu
 
 ### The A/B
 
-[The A/B](#the-ab-one-model-with-and-without-the-graph) runs one model through the same frozen questions with these eight tools and without them.
+[The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools) runs one model through the same frozen questions with these eight tools and without them.
 
 ### Raw MCP: the agent writes Cypher
 
@@ -827,7 +837,7 @@ Each refusal exits with code 6. `--read-only=live` is refused for a `.rl` file (
 
 </details>
 
-## The A/B: one model with and without the graph
+## The A/B: one model with and without LinkMap's graph tools
 
 `scripts/agent_ab_run.py` runs one model through 60 frozen questions twice, with the same system prompt and a 10-turn limit; only the tool list differs. The graph arm gets the eight tools (`--toolset graph`). The flat arm (`--toolset flat`) gets the lookup a compliance desk has without a graph: `sanctions_list_search`, a name or number search over the OFAC, UK and EU lists, and `psc_direct_owners`, the raw PSC rows for one company. A flat-arm model can still walk a chain one lookup at a time.
 
