@@ -1,0 +1,67 @@
+date: 2026-12-09T10:00:47.322Z
+PASS names: fixture Chelsea Football Club -> 01965149 is in the names file (CHELSEA FOOTBALL CLUB LIMITED)
+PASS names: fixture Volga-Dnepr UK -> 03818835 is in the names file (VOLGA-DNEPR UK LTD.)
+PASS names: fixture John Lewis Partnership -> 00238937 is in the names file (JOHN LEWIS PARTNERSHIP PLC)
+PASS names: fixture Dyson Technology -> 01959090 is in the names file (DYSON TECHNOLOGY LIMITED)
+PASS names: fixture Nord Gold -> 13287342 is in the names file (Nord Gold Plc)
+PASS names: fixture Tesco -> 00445790 is in the names file (TESCO PLC)
+PASS names: fixture Rolls-Royce -> 01003142 is in the names file (ROLLS-ROYCE PLC)
+PASS names: fixture Marks & Spencer -> 00214436 is in the names file (MARKS AND SPENCER P.L.C.)
+PASS names: fixture Jagaur Land Rover -> 01672070 is in the names file (JAGUAR LAND ROVER LIMITED)
+PASS names: fixture: no names-file row equals "Gazprom Neft"
+PASS names: 1280: 10 names matched and screened in 1.0 s
+PASS names: 1280: "Chelsea Football Club" -> 01965149, same (picked 01965149 "CHELSEA FOOTBALL CLUB LIMITED", same, similarity 1.00, shared 1)
+PASS names: 1280: 01965149 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Volga-Dnepr UK" -> 03818835, same (picked 03818835 "VOLGA-DNEPR UK LTD.", same, similarity 1.00, shared 1)
+PASS names: 1280: 03818835 screened, answer OFAC blocked, UK owned or controlled, EU none (four_regime_verdicts.tsv: OFAC blocked, UK owned or controlled, EU none)
+PASS names: 1280: "John Lewis Partnership" -> 00238937, same (picked 00238937 "JOHN LEWIS PARTNERSHIP PLC", same, similarity 1.00, shared 1)
+PASS names: 1280: 00238937 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Dyson Technology" -> 01959090, same (picked 01959090 "DYSON TECHNOLOGY LIMITED", same, similarity 1.00, shared 1)
+PASS names: 1280: 01959090 screened, answer OFAC none, UK none, EU none (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Nord Gold" -> 13287342, same (picked 13287342 "Nord Gold Plc", same, similarity 1.00, shared 1)
+PASS names: 1280: 13287342 screened, answer OFAC blocked, UK owned or controlled, EU possibly owned (four_regime_verdicts.tsv: OFAC blocked, UK owned or controlled, EU possibly owned)
+PASS names: 1280: "Tesco" -> 00445790, same (picked 00445790 "TESCO PLC", same, similarity 1.00, shared 1)
+PASS names: 1280: 00445790 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Rolls-Royce" -> 01003142, same (picked 01003142 "ROLLS-ROYCE PLC", same, similarity 1.00, shared 1)
+PASS names: 1280: 01003142 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Marks & Spencer" -> 00214436, same (picked 00214436 "MARKS AND SPENCER P.L.C.", same, similarity 1.00, shared 1)
+PASS names: 1280: 00214436 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Jagaur Land Rover" -> 01672070, similar (picked 01672070 "JAGUAR LAND ROVER LIMITED", similar, similarity 0.75, shared 2)
+PASS names: 1280: 01672070 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 1280: "Gazprom Neft" -> not matched, none (picked none , none, similarity -, shared 0)
+PASS names: 1280: the unmatched name is listed in the names table
+PASS names: 1280: page says names stay in the tab
+PASS names: 1280: "Jagaur Land Rover" offers more than one company to pick from (01672070 JAGUAR LAND ROVER LIMITED; 09983977 Jaguar Land Rover Limited; 04019301 JAGUAR LAND ROVER HOLDINGS LIMITED; 06477691 JAGUAR LAND ROVER AUTOMOTIVE PLC; 04102133 JAGUAR LAND ROVER PENSION TRUSTEES LIMITED)
+PASS names: 1280: picking 09983977 for "Jagaur Land Rover" screens it and drops 01672070
+PASS names: 1280: CSV lists the unmatched name as Not matched (Gazprom Neft)
+PASS names: 1280: CSV carries your name for every screened row (9 rows)
+PASS names: 1280: report has a Names matched table with the unmatched name
+PASS names: 1280: no page errors
+PASS names: 390: CSV text with a counterparty column parses 10 names and 1 number (1 company number and 10 names ready.)
+PASS names: 390: 10 names matched and screened in 1.0 s
+PASS names: 390: "Chelsea Football Club" -> 01965149, same (picked 01965149 "CHELSEA FOOTBALL CLUB LIMITED", same, similarity 1.00, shared 1)
+PASS names: 390: 01965149 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 390: "Volga-Dnepr UK" -> 03818835, same (picked 03818835 "VOLGA-DNEPR UK LTD.", same, similarity 1.00, shared 1)
+PASS names: 390: 03818835 screened, answer OFAC blocked, UK owned or controlled, EU none (four_regime_verdicts.tsv: OFAC blocked, UK owned or controlled, EU none)
+PASS names: 390: "John Lewis Partnership" -> 00238937, same (picked 00238937 "JOHN LEWIS PARTNERSHIP PLC", same, similarity 1.00, shared 1)
+PASS names: 390: 00238937 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 390: "Dyson Technology" -> 01959090, same (picked 01959090 "DYSON TECHNOLOGY LIMITED", same, similarity 1.00, shared 1)
+PASS names: 390: 01959090 screened, answer OFAC none, UK none, EU none (not in four_regime_verdicts.tsv)
+PASS names: 390: "Nord Gold" -> 13287342, same (picked 13287342 "Nord Gold Plc", same, similarity 1.00, shared 1)
+PASS names: 390: 13287342 screened, answer OFAC blocked, UK owned or controlled, EU possibly owned (four_regime_verdicts.tsv: OFAC blocked, UK owned or controlled, EU possibly owned)
+PASS names: 390: "Tesco" -> 00445790, same (picked 00445790 "TESCO PLC", same, similarity 1.00, shared 1)
+PASS names: 390: 00445790 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 390: "Rolls-Royce" -> 01003142, same (picked 01003142 "ROLLS-ROYCE PLC", same, similarity 1.00, shared 1)
+PASS names: 390: 01003142 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 390: "Marks & Spencer" -> 00214436, same (picked 00214436 "MARKS AND SPENCER P.L.C.", same, similarity 1.00, shared 1)
+PASS names: 390: 00214436 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 390: "Jagaur Land Rover" -> 01672070, similar (picked 01672070 "JAGUAR LAND ROVER LIMITED", similar, similarity 0.75, shared 2)
+PASS names: 390: 01672070 screened, answer OFAC none, UK none, EU none, INCOMPLETE (not in four_regime_verdicts.tsv)
+PASS names: 390: "Gazprom Neft" -> not matched, none (picked none , none, similarity -, shared 0)
+PASS names: 390: the unmatched name is listed in the names table
+PASS names: 390: page says names stay in the tab
+PASS names: 390: typed number 02772297 screened beside the names
+PASS names: 390: no sideways scroll (0 px)
+PASS names: 390: each matched company gets the same answer as when its number is typed (9 of 9 equal on found, ofac, ofacLo, ofacHi, uk, eu, euLo, euHi, listedOfac, listedUk, listedEu, flags, loops, incomplete)
+PASS names: 390: no page errors
+failures: 0

@@ -4,6 +4,7 @@ import { UN_NOT_LOADED } from '@/engine/verdicts';
 import type { StoreInfo } from '@/engine/types';
 import { describeMove, describeOwner, diffTotal, type RunDiff, type StatusChange } from './memory';
 import type { PortfolioProgress, PortfolioRow } from './screenPortfolio';
+import { MATCH_ORDER, matchSummary, type NameMatch } from './matchNames';
 
 export type RiskLevel = 'hit' | 'review' | 'incomplete' | 'clear' | 'missing';
 
@@ -104,6 +105,33 @@ export function diffMarkdown(diff: RunDiff | null): string[] {
   ];
 }
 
+const pickedName = (match: NameMatch) => match.candidates.find((candidate) => candidate.number === match.picked)?.name ?? null;
+
+const sortMatches = (names: NameMatch[]) => [...names].sort((a, b) => Number(Boolean(a.picked)) - Number(Boolean(b.picked)) || MATCH_ORDER.indexOf(a.level) - MATCH_ORDER.indexOf(b.level));
+
+export const sourcesByNumber = (names: NameMatch[] | undefined) => {
+  const sources = new Map<string, NameMatch[]>();
+  for (const match of names ?? []) {
+    if (match.picked) sources.set(match.picked, [...(sources.get(match.picked) ?? []), match]);
+  }
+  return sources;
+};
+
+export function namesMarkdown(names: NameMatch[] | undefined): string[] {
+  if (!names?.length) return [];
+  const unmatched = names.filter((match) => !match.picked);
+  return [
+    '## Names matched',
+    '',
+    `${names.length} names from your list. ${names.length - unmatched.length} matched to a UK company by spelling, ${unmatched.length} not matched. A name match is a match to review, never an identity. Check each number before you rely on its result.`,
+    '',
+    '| Your name | Company | Number | Match |',
+    '| --- | --- | --- | --- |',
+    ...sortMatches(names).map((match) => `| ${cell(match.input)} | ${cell(pickedName(match) ?? 'not matched')} | ${match.picked ?? ''} | ${cell(matchSummary(match))} |`),
+    '',
+  ];
+}
+
 export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreInfo | null, generatedAt: Date, diff: RunDiff | null = null): string {
   const rows = sortForReport(progress.rows);
   const count = (level: RiskLevel) => rows.filter((row) => riskOf(row) === level).length;
@@ -129,6 +157,7 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
     '',
     'Each memo link opens the full ruling with the ownership chains, the matched list entries and the Cypher statements behind every figure.',
     '',
+    ...namesMarkdown(progress.names),
     ...diffMarkdown(diff),
     site.disclaimer,
     '',
@@ -137,14 +166,20 @@ export function buildPortfolioMarkdown(progress: PortfolioProgress, info: StoreI
 }
 
 export function buildPortfolioCsv(progress: PortfolioProgress): string {
-  const header = ['number', 'name', 'found', 'result', 'ofac_verdict', 'ofac_lo_pct', 'ofac_hi_pct', 'ofac_listed_directly', 'uk_verdict', 'uk_designated_directly', 'eu_verdict', 'eu_lo_pct', 'eu_hi_pct', 'eu_listed_directly', 'flags', 'flag_types', 'loops', 'incomplete', 'memo_url'];
+  const header = ['number', 'name', 'found', 'result', 'ofac_verdict', 'ofac_lo_pct', 'ofac_hi_pct', 'ofac_listed_directly', 'uk_verdict', 'uk_designated_directly', 'eu_verdict', 'eu_lo_pct', 'eu_hi_pct', 'eu_listed_directly', 'flags', 'flag_types', 'loops', 'incomplete', 'memo_url', 'your_name', 'name_match'];
+  const sources = sourcesByNumber(progress.names);
+  const unmatched = sortMatches((progress.names ?? []).filter((match) => !match.picked)).map((match) => [
+    '', '', false, 'Not matched', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', match.input, matchSummary(match),
+  ].map(csvCell).join(','));
   const rows = sortForReport(progress.rows).map((row) => [
     row.number, row.name, row.found, RISK_WORDS[riskOf(row)], row.found ? row.ofac : '', row.ofacLo?.toFixed(2) ?? '', row.ofacHi?.toFixed(2) ?? '',
     row.listedOfac, row.found ? row.uk : '', row.listedUk,
     row.found ? row.eu : '', row.euLo?.toFixed(2) ?? '', row.euHi?.toFixed(2) ?? '', row.listedEu, row.flags, [...new Set(row.flagTypes)].join('; '), row.loops, row.incomplete,
     row.found ? `${ORIGIN}/screen/${row.number}` : '',
+    (sources.get(row.number) ?? []).map((match) => match.input).join('; '),
+    (sources.get(row.number) ?? []).map(matchSummary).join('; '),
   ].map(csvCell).join(','));
-  return `${[header.join(','), ...rows].join('\n')}\n`;
+  return `${[header.join(','), ...rows, ...unmatched].join('\n')}\n`;
 }
 
 export function download(name: string, text: string, type: string) {

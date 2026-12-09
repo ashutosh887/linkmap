@@ -28,7 +28,7 @@ export const ROUTES = {
   portfolio: {
     path: '/portfolio',
     title: 'Screen a list of UK companies for sanctions | LinkMap',
-    description: 'Compliance analysts paste a client list of Companies House numbers and get OFAC 50%, UK and EU answers, register flags and loops. Nothing leaves the browser.',
+    description: 'Compliance analysts paste a client list of company names or Companies House numbers and get OFAC 50%, UK and EU answers, register flags and loops. Nothing leaves the browser.',
     image: '/og/portfolio.png',
     crumb: 'Screen a portfolio',
   },

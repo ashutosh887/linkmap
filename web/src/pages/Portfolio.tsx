@@ -19,8 +19,12 @@ import { cn } from '@/lib/utils';
 import { loadStoreInfo } from '@/engine/markdown';
 import { ensureEngine, useEngine } from '@/engine/store';
 import { portfolioSamples } from '@/content/portfolio';
-import { PORTFOLIO_LIMIT, parseCompanyList, screenPortfolio, type PortfolioProgress, type PortfolioRow } from '@/portfolio/screenPortfolio';
-import { RISK_ORDER, RISK_WORDS, buildPortfolioCsv, buildPortfolioMarkdown, download, euText, ofacText, riskOf, summarise, ukText, type RiskLevel } from '@/portfolio/report';
+import { PORTFOLIO_LIMIT, screenOne, screenPortfolio, type PortfolioProgress, type PortfolioRow } from '@/portfolio/screenPortfolio';
+import { RISK_ORDER, RISK_WORDS, buildPortfolioCsv, buildPortfolioMarkdown, download, euText, ofacText, riskOf, sourcesByNumber, summarise, ukText, type RiskLevel } from '@/portfolio/report';
+import { parseCounterpartyList, type ListEntry } from '@/portfolio/parseList';
+import { NAME_SAMPLES, matchName, matchSummary, pickCandidate, type NameMatch } from '@/portfolio/matchNames';
+import { NameMatches } from '@/portfolio/NameMatches';
+import { loadNameIndex } from '@/engine/names';
 
 type SortKey = 'number' | 'name' | 'risk' | 'ofac' | 'uk' | 'eu' | 'flags' | 'loops' | 'incomplete';
 type Filter = RiskLevel | 'all';
@@ -32,7 +36,7 @@ const EU_RANK = { 'owned or controlled': 0, 'possibly owned': 1, none: 2, 'not l
 const compare: Record<SortKey, (a: PortfolioRow, b: PortfolioRow) => number> = {
   number: (a, b) => (a.number < b.number ? -1 : a.number > b.number ? 1 : 0),
   name: (a, b) => (a.name ?? '').localeCompare(b.name ?? ''),
-  risk: (a, b) => RISK_ORDER.indexOf(riskOf(a)) - RISK_ORDER.indexOf(riskOf(b)),
+  risk: (a, b) => RISK_ORDER.indexOf(riskOf(a)) - RISK_ORDER.indexOf(riskOf(b)) || OFAC_RANK[a.ofac] - OFAC_RANK[b.ofac] || UK_RANK[a.uk] - UK_RANK[b.uk] || EU_RANK[a.eu] - EU_RANK[b.eu],
   ofac: (a, b) => OFAC_RANK[a.ofac] - OFAC_RANK[b.ofac] || (b.ofacHi ?? 0) - (a.ofacHi ?? 0),
   uk: (a, b) => UK_RANK[a.uk] - UK_RANK[b.uk],
   eu: (a, b) => EU_RANK[a.eu] - EU_RANK[b.eu],
@@ -69,6 +73,14 @@ const median = (values: number[]) => {
 
 const stamp = (date: Date) => date.toISOString().slice(0, 10);
 
+type Matching = { phase: 'reading'; fraction: number } | { phase: 'matching'; done: number; total: number };
+
+const MATCH_BATCH = 10;
+
+const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+
 export default function Portfolio() {
   const engine = useEngine();
   const [text, setText] = useState('');
@@ -81,9 +93,14 @@ export default function Portfolio() {
   const [sort, setSort] = useState<{ key: SortKey; ascending: boolean }>({ key: 'risk', ascending: true });
   const [outcome, setOutcome] = useState<MemoryOutcome | null>(null);
   const [storedRuns, setStoredRuns] = useState(() => readMemory(browserStorage()).runs.length);
+  const [matches, setMatches] = useState<NameMatch[] | null>(null);
+  const [matching, setMatching] = useState<Matching | null>(null);
+  const [typed, setTyped] = useState<string[]>([]);
+  const [companies, setCompanies] = useState<number | null>(null);
+  const [repicking, setRepicking] = useState(false);
   const runId = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
-  const parsed = useMemo(() => parseCompanyList(text), [text]);
+  const parsed = useMemo(() => parseCounterpartyList(text), [text]);
 
   useEffect(() => {
     ensureEngine().catch(() => undefined);
@@ -111,31 +128,90 @@ export default function Portfolio() {
     setOutcome(null);
   };
 
-  const start = useCallback(async (numbers: string[]) => {
-    if (!numbers.length) return;
+  const matchAll = useCallback(async (names: string[], id: number) => {
+    setMatching({ phase: 'reading', fraction: 0 });
+    const index = await loadNameIndex((fraction) => {
+      if (id === runId.current) setMatching({ phase: 'reading', fraction });
+    });
+    setCompanies(index.names.length);
+    const found: NameMatch[] = [];
+    for (const name of names) {
+      if (id !== runId.current) return null;
+      found.push(matchName(index, name));
+      if (found.length % MATCH_BATCH === 0) {
+        setMatching({ phase: 'matching', done: found.length, total: names.length });
+        await nextFrame();
+      }
+    }
+    return found;
+  }, []);
+
+  const start = useCallback(async (entries: ListEntry[]) => {
+    if (!entries.length) return;
     const id = ++runId.current;
     setRunning(true);
     setFailure(null);
     setFilter('all');
     setSearch('');
     setOutcome(null);
+    setProgress(null);
+    setMatches(null);
+    const numbers = entries.flatMap((entry) => (entry.kind === 'number' ? [entry.number] : []));
+    const names = entries.flatMap((entry) => (entry.kind === 'name' ? [entry.name] : []));
+    setTyped(numbers);
     try {
-      await screenPortfolio(numbers, (next) => {
+      const found = names.length ? await matchAll(names, id) : [];
+      setMatching(null);
+      if (found == null || id !== runId.current) return;
+      setMatches(found.length ? found : null);
+      const picked = found.flatMap((match) => (match.picked ? [match.picked] : []));
+      const all = [...new Set([...numbers, ...picked])];
+      const withNames = (next: PortfolioProgress): PortfolioProgress => (found.length ? { ...next, names: found } : next);
+      await screenPortfolio(all, (next) => {
         if (id !== runId.current) return;
-        window.__linkmap.portfolio = next;
-        setProgress(next);
+        const shown = withNames(next);
+        window.__linkmap.portfolio = shown;
+        setProgress(shown);
         if (next.done) void remember(next, id);
       }, () => id !== runId.current);
     } catch (error) {
       if (id === runId.current) setFailure(error instanceof Error ? error.message : String(error));
     } finally {
-      if (id === runId.current) setRunning(false);
+      if (id === runId.current) {
+        setRunning(false);
+        setMatching(null);
+      }
     }
-  }, [remember]);
+  }, [remember, matchAll]);
+
+  const pick = useCallback(async (position: number, number: string | null) => {
+    if (!matches || !progress) return;
+    const next = matches.map((match, at) => (at === position ? pickCandidate(match, number) : match));
+    setMatches(next);
+    const id = runId.current;
+    let rows = progress.rows;
+    if (number && !rows.some((row) => row.number === number)) {
+      setRepicking(true);
+      try {
+        const stats = await ensureEngine();
+        const { row } = await screenOne(number, stats.witnessTotalEdges);
+        if (id !== runId.current) return;
+        rows = [...rows, row];
+      } catch (error) {
+        setFailure(error instanceof Error ? error.message : String(error));
+      } finally {
+        setRepicking(false);
+      }
+    }
+    const updated = { ...progress, rows, names: next };
+    window.__linkmap.portfolio = updated;
+    setProgress(updated);
+  }, [matches, progress]);
 
   const stop = () => {
     runId.current += 1;
     setRunning(false);
+    setMatching(null);
   };
 
   const readFile = async (file: File) => setText(await file.text());
@@ -151,19 +227,31 @@ export default function Portfolio() {
   const loadSamples = () => {
     const list = portfolioSamples.join('\n');
     setText(list);
-    start(portfolioSamples);
+    start(portfolioSamples.map((number) => ({ kind: 'number', number, label: null })));
   };
 
+  const loadNameSamples = () => {
+    const list = NAME_SAMPLES.join('\n');
+    setText(list);
+    start(parseCounterpartyList(list).entries);
+  };
+
+  const active = useMemo(() => new Set([...typed, ...(matches ?? []).flatMap((match) => (match.picked ? [match.picked] : []))]), [typed, matches]);
+  const activeRows = useMemo(() => (progress?.rows ?? []).filter((row) => active.has(row.number)), [progress, active]);
+  const sources = useMemo(() => sourcesByNumber(matches ?? undefined), [matches]);
+  const shownProgress = useMemo(() => (progress ? { ...progress, rows: activeRows } : null), [progress, activeRows]);
+
   const rows = useMemo(() => {
-    const all = progress?.rows ?? [];
+    const all = activeRows;
     const needle = search.trim().toLowerCase();
     const shown = all.filter((row) => (filter === 'all' || riskOf(row) === filter)
-      && (!needle || row.number.toLowerCase().includes(needle) || (row.name ?? '').toLowerCase().includes(needle)));
+      && (!needle || row.number.toLowerCase().includes(needle) || (row.name ?? '').toLowerCase().includes(needle)
+      || (sources.get(row.number) ?? []).some((match) => match.input.toLowerCase().includes(needle))));
     const order = compare[sort.key];
     return shown.sort((a, b) => (sort.ascending ? 1 : -1) * order(a, b) || compare.number(a, b));
-  }, [progress, filter, search, sort]);
+  }, [activeRows, filter, search, sort]);
 
-  const summary = useMemo(() => summarise(progress?.rows ?? []), [progress]);
+  const summary = useMemo(() => summarise(activeRows), [activeRows]);
   const counts: Record<Filter, number> = { all: summary.total, ...summary.risk };
   const summaryItems = [
     { label: 'OFAC blocked', count: summary.ofacBlocked },
@@ -176,20 +264,21 @@ export default function Portfolio() {
   ];
 
   const saveMarkdown = async () => {
-    if (!progress) return;
+    if (!shownProgress) return;
     const now = new Date();
     const info = await loadStoreInfo().catch(() => null);
-    download(`linkmap-portfolio-${stamp(now)}.md`, buildPortfolioMarkdown(progress, info, now, outcome?.diff ?? null), 'text/markdown');
+    download(`linkmap-portfolio-${stamp(now)}.md`, buildPortfolioMarkdown(shownProgress, info, now, outcome?.diff ?? null), 'text/markdown');
   };
 
   const saveCsv = () => {
-    if (!progress) return;
-    download(`linkmap-portfolio-${stamp(new Date())}.csv`, buildPortfolioCsv(progress), 'text/csv');
+    if (!shownProgress) return;
+    download(`linkmap-portfolio-${stamp(new Date())}.csv`, buildPortfolioCsv(shownProgress), 'text/csv');
   };
 
   const toggleSort = (key: SortKey) => setSort((current) => ({ key, ascending: current.key === key ? !current.ascending : true }));
   const fraction = progress && progress.total ? progress.completed / progress.total : 0;
-  const perCompany = median((progress?.rows ?? []).map((row) => row.ms));
+  const perCompany = median(activeRows.map((row) => row.ms));
+  const busy = running || repicking;
 
   const dropProps = {
     onDragOver: (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDragging(true); },
@@ -201,41 +290,45 @@ export default function Portfolio() {
     <div className="pb-16">
       <Seo route={ROUTES.portfolio} />
       <PageHeader title="Screen a portfolio">
-        Paste up to {PORTFOLIO_LIMIT} UK company numbers to screen them all at once against the OFAC, UK and EU ownership rules.
+        Paste up to {PORTFOLIO_LIMIT} UK company names or numbers, such as a counterparty list from your CRM, and screen them all at once against the OFAC, UK and EU ownership rules.
       </PageHeader>
       <div className={cn(CONTAINER, 'pt-10 pb-10 sm:pt-12')}>
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
         <div className="space-y-3 rounded-xl border bg-card p-5 sm:p-6">
-          <label htmlFor="portfolio-input" className="block text-sm font-medium">Company numbers</label>
-          <p id="portfolio-input-hint" className="text-sm text-muted-foreground">One per line, or a CSV with a column named number or company_number. You can also drop a file on the box.</p>
+          <label htmlFor="portfolio-input" className="block text-sm font-medium">Company names or numbers</label>
+          <p id="portfolio-input-hint" className="text-sm text-muted-foreground">One per line, or CSV text with a column named name or number. LinkMap matches each name to a UK company and shows you the match to check. You can also drop a file on the box.</p>
           <div {...dropProps} className={cn('rounded-lg', dragging && 'outline-2 outline-offset-2 outline-ring')}>
             <Textarea
               id="portfolio-input"
               aria-describedby="portfolio-input-hint"
               value={text}
               onChange={(event) => setText(event.target.value)}
-              placeholder={'02873779\n1126618\nSC123456'}
+              placeholder={'Chelsea Football Club\nJohn Lewis Partnership\n03818835'}
               spellCheck={false}
               rows={6}
               className="max-h-64 min-h-36 overflow-y-auto font-mono text-base placeholder:text-muted-foreground/60"
             />
           </div>
           <p id="portfolio-parsed" className="text-sm text-muted-foreground" aria-live="polite">
-            {parsed.numbers.length} compan{parsed.numbers.length === 1 ? 'y' : 'ies'} ready
-            {parsed.duplicates ? `, ${parsed.duplicates} duplicate${parsed.duplicates === 1 ? '' : 's'} removed` : ''}
-            {parsed.skipped.length ? `, ${parsed.skipped.length} line${parsed.skipped.length === 1 ? '' : 's'} skipped (not a company number: ${parsed.skipped.slice(0, 3).join(', ')}${parsed.skipped.length > 3 ? ', ...' : ''})` : ''}
+            {plural(parsed.numbers.length, 'company number', 'company numbers')} and {plural(parsed.names.length, 'name', 'names')} ready
+            {parsed.duplicates ? `, ${plural(parsed.duplicates, 'duplicate', 'duplicates')} removed` : ''}
+            {parsed.skipped.length ? `, ${plural(parsed.skipped.length, 'line', 'lines')} skipped as too short or not a company number (${parsed.skipped.slice(0, 3).join(', ')}${parsed.skipped.length > 3 ? ', ...' : ''})` : ''}
             {parsed.truncated ? `, ${parsed.truncated} over the ${PORTFOLIO_LIMIT} cap left out` : ''}.
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button id="portfolio-run" className="min-h-11 px-5" disabled={running || !parsed.numbers.length} onClick={() => start(parsed.numbers)}>Screen {parsed.numbers.length || ''} {parsed.numbers.length === 1 ? 'company' : 'companies'}</Button>
+            <Button id="portfolio-run" className="min-h-11 px-5" disabled={busy || !parsed.entries.length} onClick={() => start(parsed.entries)}>
+              {parsed.names.length ? `Match ${plural(parsed.names.length, 'name', 'names')} and screen` : `Screen ${parsed.numbers.length || ''} ${parsed.numbers.length === 1 ? 'company' : 'companies'}`}
+            </Button>
             {running ? <Button variant="outline" className="min-h-11 px-5" onClick={stop}>Stop</Button> : null}
-            <Button variant="outline" className="min-h-11" disabled={running} onClick={() => fileInput.current?.click()}>Choose a file</Button>
-            <Button id="portfolio-sample" variant="outline" className="min-h-11" disabled={running} onClick={loadSamples}>Try {portfolioSamples.length} sample companies</Button>
+            <Button variant="outline" className="min-h-11" disabled={busy} onClick={() => fileInput.current?.click()}>Choose a file</Button>
+            <Button id="portfolio-sample" variant="outline" className="min-h-11" disabled={busy} onClick={loadSamples}>Try {portfolioSamples.length} sample companies</Button>
+            <Button id="portfolio-sample-names" variant="outline" className="min-h-11" disabled={busy} onClick={loadNameSamples}>Try {NAME_SAMPLES.length} sample names</Button>
             <input ref={fileInput} id="portfolio-file" type="file" tabIndex={-1} aria-hidden="true" aria-label="Choose a company list file" accept=".csv,.tsv,.txt,text/csv,text/plain" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readFile(file); event.target.value = ''; }} />
           </div>
         </div>
           <div id="portfolio-privacy" className="space-y-3 rounded-xl border bg-muted/40 p-5 text-sm text-muted-foreground">
             <p>LinkMap uploads nothing. Your list stays in this tab, which downloads public register files and runs every Cypher query itself.</p>
+            <p data-testid="names-note">LinkMap matches names here too. The tab downloads the names of UK companies once and compares yours with them, so no name you paste is sent anywhere.</p>
             <div id="portfolio-memory" className="flex flex-wrap items-center gap-x-3">
               <p data-testid="memory-note">This browser keeps the results of your last {MAX_RUNS} runs to show what changed, and nothing leaves it.</p>
               <span data-testid="memory-count" className="num">{storedRuns} saved</span>
@@ -243,6 +336,11 @@ export default function Portfolio() {
             </div>
           </div>
         </div>
+        {matching ? (
+          <p id="portfolio-matching" role="status" className="mt-6 text-sm text-muted-foreground">
+            {matching.phase === 'reading' ? `Reading the names of UK companies, ${Math.round(matching.fraction * 100)}%.` : `Matching names, ${matching.done} of ${matching.total}.`}
+          </p>
+        ) : null}
         {failure ? (
           <Callout tone="danger" role="alert" title="Screening stopped" className="mt-6">
             {failure}. The rows already screened stay on the page. Press Screen to run the list again.
@@ -250,18 +348,20 @@ export default function Portfolio() {
         ) : null}
       </div>
 
+      {matches ? <NameMatches matches={matches} companies={companies} disabled={busy} onPick={pick} /> : null}
+
       {progress ? (
         <>
           <Section
             id="portfolio-results"
             title="Results"
             lede={<span id="portfolio-status" aria-live="polite">
-              {progress.done ? 'Screened' : 'Screening'} {progress.completed} of {progress.total} in {(progress.ms / 1000).toFixed(1)} s
+              {progress.done ? `Screened ${activeRows.length} of ${activeRows.length}` : `Screening ${progress.completed} of ${progress.total}`} in {(progress.ms / 1000).toFixed(1)} s
               {progress.completed ? `, median ${perCompany.toFixed(0)} ms a company` : ''}, {progress.shardFetches} download{progress.shardFetches === 1 ? '' : 's'} of {progress.shards} register file{progress.shards === 1 ? '' : 's'}.
             </span>}
             action={<div className="flex flex-wrap gap-2">
-              <Button id="portfolio-download-md" variant="outline" className="min-h-11" disabled={!progress.done} onClick={saveMarkdown}><DownloadIcon />Report</Button>
-              <Button id="portfolio-download-csv" variant="outline" className="min-h-11" disabled={!progress.done} onClick={saveCsv}><DownloadIcon />CSV</Button>
+              <Button id="portfolio-download-md" variant="outline" className="min-h-11" disabled={!progress.done || repicking} onClick={saveMarkdown}><DownloadIcon />Report</Button>
+              <Button id="portfolio-download-csv" variant="outline" className="min-h-11" disabled={!progress.done || repicking} onClick={saveCsv}><DownloadIcon />CSV</Button>
             </div>}
           >
             <div className="space-y-5">
@@ -314,6 +414,9 @@ export default function Portfolio() {
                         <TableRow key={row.number} data-number={row.number} data-risk={risk} className="align-top">
                           <TableCell className="min-w-40 pl-4 whitespace-normal">
                             <span className="block font-medium">{row.found ? (row.name ?? <span className="text-muted-foreground">Name not in the snapshot</span>) : <span className="text-muted-foreground">Not in the register snapshot</span>}</span>
+                            {sources.get(row.number)?.length ? (
+                              <span data-testid="row-source" className="block text-sm text-muted-foreground">Your list: {(sources.get(row.number) ?? []).map((match) => `${match.input} (${matchSummary(match).toLowerCase()})`).join('; ')}</span>
+                            ) : null}
                             {row.found ? <Link to={`/screen/${row.number}`} className="num inline-flex min-h-11 items-center text-muted-foreground underline decoration-foreground/25 underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{row.number}</Link> : <span className="num">{row.number}</span>}
                           </TableCell>
                           <TableCell className="whitespace-normal">
@@ -356,7 +459,7 @@ export default function Portfolio() {
           {outcome && progress.done ? <RunChanges outcome={outcome} /> : null}
         </>
       ) : (
-        <div className={CONTAINER}>
+        matches ? null : <div className={CONTAINER}>
           <p id="portfolio-empty" className="rounded-xl border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">Each company&apos;s result appears here once LinkMap screens it.</p>
         </div>
       )}

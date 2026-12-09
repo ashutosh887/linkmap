@@ -6,6 +6,7 @@ import { euView, ofacView, ukView } from '@/engine/verdicts';
 import { shardPosition } from '@/engine/closure.js';
 import { assetUrl } from '@/engine/assets';
 import { ownersAtThreshold, type StoredOwner } from './memory';
+import type { NameMatch } from './matchNames';
 
 export const PORTFOLIO_LIMIT = 500;
 
@@ -48,21 +49,8 @@ export interface PortfolioProgress {
   shardFetches: number;
   shards: number;
   rows: PortfolioRow[];
+  names?: NameMatch[];
 }
-
-export interface ParsedList {
-  numbers: string[];
-  skipped: string[];
-  duplicates: number;
-  truncated: number;
-}
-
-const NUMBER_COLUMNS = ['number', 'company_number', 'companynumber', 'company number', 'company_no', 'registration_number'];
-const VALID_NUMBER = /^[A-Z0-9]{8}$/;
-
-const splitRow = (line: string, separator: string) => line.split(separator).map((cell) => cell.trim().replace(/^"(.*)"$/, '$1').trim());
-
-const separatorOf = (line: string) => (line.includes('\t') ? '\t' : line.includes(';') && !line.includes(',') ? ';' : ',');
 
 export const normaliseCompanyNumber = (text: string): string => {
   const value = text.trim().toUpperCase().replace(/\s+/g, '');
@@ -74,32 +62,6 @@ export const normaliseCompanyNumber = (text: string): string => {
   }
   return value;
 };
-
-export function parseCompanyList(text: string): ParsedList {
-  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  const [first] = lines;
-  if (first == null) return { numbers: [], skipped: [], duplicates: 0, truncated: 0 };
-  const header = splitRow(first, separatorOf(first)).map((cell) => cell.toLowerCase());
-  const column = header.findIndex((cell) => NUMBER_COLUMNS.includes(cell));
-  const cells = column >= 0
-    ? lines.slice(1).map((line) => splitRow(line, separatorOf(line))[column] ?? '')
-    : lines.map((line) => splitRow(line, separatorOf(line))[0] ?? '');
-  const seen = new Set<string>();
-  const skipped: string[] = [];
-  let duplicates = 0;
-  for (const cell of cells) {
-    if (!cell) continue;
-    const number = normaliseCompanyNumber(cell);
-    if (!VALID_NUMBER.test(number)) {
-      if (column >= 0 || !/^(number|company_number|company number)$/i.test(cell)) skipped.push(cell);
-      continue;
-    }
-    if (seen.has(number)) duplicates += 1;
-    else seen.add(number);
-  }
-  const all = [...seen];
-  return { numbers: all.slice(0, PORTFOLIO_LIMIT), skipped, duplicates, truncated: Math.max(0, all.length - PORTFOLIO_LIMIT) };
-}
 
 let starts: Promise<string[]> | undefined;
 
