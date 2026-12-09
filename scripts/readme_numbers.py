@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 README = ROOT / "README.md"
+DOCS = ROOT / "docs"
+LINK_TARGET = re.compile(r"\]\([^)\s]*\)")
 OUTPUT = RESULTS / "readme_numbers.json"
 
 DOB = "company-and-dob-matched-person-blockers"
@@ -146,10 +148,17 @@ CHECKS = [
         "source": "graph_counts.txt",
         "values": {"companies": r"^nodes Company: (\d+)$", "external": r"^nodes Company external=true: (\d+)$"},
         "claims": [
-            "Search any of the {companies} UK companies from the home page",
-            "The whole UK graph ({companies} companies)",
             "| Company | {companies} |",
             "Of the {companies} Company nodes, {external} are foreign or unresolved owners",
+        ],
+    },
+    {
+        "name": "UK companies in the store in use",
+        "source": "schema_counts.json",
+        "values": {"companies": r'"Company": (\d+),'},
+        "claims": [
+            "Search any of the {companies} UK companies from the home page (`results/schema_counts.json`)",
+            "The whole UK graph ({companies} companies)",
         ],
     },
     {
@@ -493,6 +502,15 @@ CHECKS = [
 ]
 
 
+def without_link_targets(text):
+    return LINK_TARGET.sub("]()", text)
+
+
+def read_docs(readme, docs):
+    paths = [readme] + sorted(docs.glob("*.md")) if docs.is_dir() else [readme]
+    return without_link_targets("\n".join(path.read_text() for path in paths)), paths
+
+
 def number(text):
     if re.fullmatch(r"\d+", text) and len(text) > 3:
         return f"{int(text):,}"
@@ -526,9 +544,10 @@ def read_values(source, patterns, problems, name):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--readme", type=Path, default=README)
+    parser.add_argument("--docs", type=Path, default=DOCS)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    readme = args.readme.read_text()
+    readme, read = read_docs(args.readme, args.docs)
     problems = []
     report = []
     claims_checked = 0
@@ -544,14 +563,14 @@ def main():
             sources.append(f"results/{extra_source}")
         for key in check.get("zero", []):
             if key in raw and raw[key] != "0":
-                problems.append(f"{name}: {key} is {raw[key]} in {', '.join(sources)}, the README states none")
+                problems.append(f"{name}: {key} is {raw[key]} in {', '.join(sources)}, the README and docs/ state none")
         claims = list(check["claims"])
         for left, right in check.get("equal", []):
             if left in raw and right in raw:
                 if raw[left] == raw[right]:
                     claims += check.get("claims_if_equal", [])
                 else:
-                    problems.append(f"{name}: {left} {raw[left]} and {right} {raw[right]} differ in {', '.join(sources)}, the README states they are equal")
+                    problems.append(f"{name}: {left} {raw[left]} and {right} {raw[right]} differ in {', '.join(sources)}, the README and docs/ state they are equal")
         shown = {key: number(value) for key, value in raw.items()}
         results = []
         for claim in claims:
@@ -561,14 +580,15 @@ def main():
                 problems.append(f"{name}: no value for {missing} in {', '.join(sources)}")
                 continue
             claims_checked += 1
-            present = text in readme
+            present = without_link_targets(text) in readme
             results.append({"readme_text": text, "in_readme": present})
             if not present:
-                problems.append(f"{name}: README does not say {text.strip()!r} ({', '.join(sources)})")
+                problems.append(f"{name}: neither the README nor docs/ says {text.strip()!r} ({', '.join(sources)})")
         report.append({"name": name, "sources": sources, "values": raw, "claims": results})
-    summary = {"checks": len(CHECKS), "claims": claims_checked, "disagreements": problems, "numbers": report}
+    files = [str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path) for path in read]
+    summary = {"checks": len(CHECKS), "claims": claims_checked, "files": files, "disagreements": problems, "numbers": report}
     args.output.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
-    print(f"{len(CHECKS)} checks, {claims_checked} README statements read against results/")
+    print(f"{len(CHECKS)} checks, {claims_checked} statements in README.md and {len(read) - 1} docs/ files read against results/")
     for problem in problems:
         print(f"DISAGREE {problem}")
     print(f"{len(problems)} disagreements")

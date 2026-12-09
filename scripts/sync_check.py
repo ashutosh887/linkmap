@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "results" / "sync_check.txt"
 DOCS = {
     "README.md": ROOT / "README.md",
+    **{f"docs/{path.name}": path for path in sorted((ROOT / "docs").glob("*.md"))},
     "submission/devpost.md": ROOT / "submission" / "devpost.md",
     "submission/PROJECT-BODY.md": ROOT / "submission" / "PROJECT-BODY.md",
 }
@@ -70,11 +71,11 @@ def tail_count(lines, prefix):
 
 
 def check_docs(report, facts, private):
-    surfaces = {name: path for name, path in DOCS.items() if private or name == "README.md"}
+    surfaces = {name: path for name, path in DOCS.items() if private or not name.startswith("submission/")}
     for surface, path in surfaces.items():
         check_text(report, surface, path.read_text(), facts)
     code, lines = run([sys.executable, "scripts/readme_numbers.py", "--output", os.devnull])
-    report.check("README.md", "scripts/readme_numbers.py: every checked claim agrees with results/", code == 0, lines[-1] if lines else "")
+    report.check("README.md and docs/", "scripts/readme_numbers.py: every checked claim agrees with results/", code == 0, lines[-1] if lines else "")
     for surface in surfaces:
         code, lines = run([sys.executable, "scripts/number_audit.py", surface])
         report.check(surface, "scripts/number_audit.py: every number on a line citing a results file is in that file", code == 0, lines[-1] if lines else "")
@@ -121,6 +122,11 @@ def check_demo(report, facts):
     off_register = re.search(rf"^{re.escape(demo['number'])} \| [^|]+ \| ([^|]+?) \|", status, re.MULTILINE)
     report.check(surface, "on the register (not in results/register_status.txt's off-register table)", off_register is None,
                  off_register[1] if off_register else "")
+    for name, path in DOCS.items():
+        if not path.exists():
+            continue
+        others = sorted(set(re.findall(r"\./setup\.sh (\w+)", path.read_text())) - {demo["number"]})
+        report.check(name, f"every ./setup.sh example uses the demo company {demo['number']}", not others, ", ".join(others))
 
 
 def check_dist(report, facts):

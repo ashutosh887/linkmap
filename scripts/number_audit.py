@@ -25,9 +25,13 @@ def audit(name):
     return misses
 
 
+def default_names():
+    return ["README.md"] + sorted(str(path.relative_to(ROOT)) for path in (ROOT / "docs").glob("*.md"))
+
+
 def main():
     total = 0
-    for name in sys.argv[1:]:
+    for name in sys.argv[1:] or default_names():
         for line_number, miss in audit(name):
             print(f"{name}:{line_number} {miss}")
             total += 1
