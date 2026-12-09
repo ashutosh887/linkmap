@@ -895,7 +895,7 @@ Limits: `what_if_designate` covers the OFAC rule only. `ownership_chain` follows
 
 ```bash
 ./setup.sh
-python3 -m venv .venv-diff && .venv-diff/bin/pip install relate-db==1.5.0
+python3 -m venv .venv-diff && .venv-diff/bin/pip install relate-db==1.6.0
 .venv-diff/bin/python scripts/list_diff.py --since 2026-12-08
 ```
 

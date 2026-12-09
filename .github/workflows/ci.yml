@@ -103,7 +103,7 @@ jobs:
       - if: runner.os == 'Linux'
         name: List diff on a made-up store and two made-up days of lists, rolled-back what-if
         run: |
-          python -m pip install --quiet relate-db==1.5.0
+          python -m pip install --quiet relate-db==1.6.0
           python scripts/list_diff_check.py
       - if: always()
         uses: actions/upload-artifact@v7

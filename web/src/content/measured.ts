@@ -625,12 +625,14 @@ const receiptsMatch = liveSourceText.match(RECEIPTS);
 if (!receiptsMatch?.[1] || !receiptsMatch[2] || !receiptsMatch[3]) throw new Error(`${LIVE_SOURCE} has no receipts line`);
 export const receipts = { manifest: receiptsMatch[1], files: Number(receiptsMatch[2]), kb: Number(receiptsMatch[3]) };
 
+type AbStoreQuestion = { id: string; regime: string; number: string; answer: string; today: string };
+const abStoreChanged: AbStoreQuestion[] = abStoreFile.changed;
 if (typeof abStoreFile.verdictQuestions !== 'number' || abStoreFile.verdictQuestions === 0) throw new Error('src/data/ab_store.json has no verdict questions; run web/scripts/build_ab_store_data.mjs');
 export const agentAbStore = {
   verdictQuestions: abStoreFile.verdictQuestions,
-  changed: abStoreFile.changed.map((question) => question.id),
-  blockedBefore: abStoreFile.changed.filter((question) => question.answer === 'blocked').map((question) => question.id),
-  possibleBefore: abStoreFile.changed.filter((question) => question.answer === 'possibly blocked').map((question) => question.id),
+  changed: abStoreChanged.map((question) => question.id),
+  blockedBefore: abStoreChanged.filter((question) => question.answer === 'blocked').map((question) => question.id),
+  possibleBefore: abStoreChanged.filter((question) => question.answer === 'possibly blocked').map((question) => question.id),
 };
 
 const CONSOLE_GUARD = 'results/console_guard_check.txt';
