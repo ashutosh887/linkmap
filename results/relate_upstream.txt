@@ -1,4 +1,4 @@
-Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-09 08:21 UTC
+Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-09 19:59 UTC
 status: filed, fix posted by us (our diff in the issue, the route CONTRIBUTING.md names), fix open (a pull request names the issue), fix merged, co-authored fix merged (a merged commit credits the author), closed
 
 relatedb/relate#1271 [A] Full-text SEARCH takes time proportional to the index size, even for a term no node holds
@@ -10,7 +10,7 @@ relatedb/relate#1271 [A] Full-text SEARCH takes time proportional to the index s
 
 relatedb/relate-web#95 [B] Search reference: "+, - and ! before a word change no result", but relate 1.5.0 refuses them
   status: fix posted by us
-  filed by ashutosh887 on 2026-12-04, state open, 2 comment(s)
+  filed by ashutosh887 on 2026-12-04, state open, 3 comment(s)
   our fix posted as a diff by ashutosh887 on 2026-12-04: https://github.com/relatedb/relate-web/issues/95#issuecomment-7409907383
 
 relatedb/relate#1276 [C] LOAD CSV: the 8 MiB per-file cap can be raised in the Rust API but not from the CLI, and the error does not name it
