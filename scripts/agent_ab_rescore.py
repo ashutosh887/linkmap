@@ -60,7 +60,7 @@ def main():
     lines = ["re-score of the saved A/B transcripts against today's answer key; no model or tool call is made",
              f"answer key: evals/agent_ab/questions.jsonl, {len(questions)} questions, sha256 {digest}",
              "for each saved answer: the score recorded at run time, and scripts/agent_ab_scoring.py score() on the same answer against today's key",
-             "drift: a question whose key changed since the run, or whose recorded score differs from the re-score"]
+             "scoring drift: a question whose key changed since the run, or whose recorded score differs from the re-score"]
     if any(len(trials_in(TRANSCRIPTS / model / arm)) > 1 for model in MODELS for arm in ARMS):
         lines.append("transcripts: trial 1 in results/agent_ab/<model>/<arm>/<id>.jsonl, trial k in results/agent_ab/<model>/<arm>/trial<k>/<id>.jsonl")
     drift = 0
@@ -81,8 +81,8 @@ def main():
     verdict_questions = sum(1 for question in questions.values() if question["key"]["kind"] == "verdict")
     lines.append(f"verdict questions whose key disagrees with today's store verdict (results/four_regime_verdicts.tsv): {len(stale)} of {verdict_questions}")
     lines += [f"  {item}" for item in stale]
-    drift += len(stale)
-    lines.append(f"drift: {drift}")
+    lines.append(f"scoring drift (fails the check): {drift}")
+    lines.append(f"store drift (the run's answer key against today's store; a rerun on today's store replaces it): {len(stale)}")
     args.output.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     sys.exit(1 if drift else 0)

@@ -32,7 +32,7 @@ Checked against the live sources, all 125 hops behind the 109 still match the Co
 | Questions with no positive answer (18) | 18 | 18 | 18 | 17 |
 | Answers citing a source | 60 | 52 | 57 | 51 |
 
-The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 17 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.000015); GLM-5 got 16 and none (p = 0.000031). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table).
+The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 17 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.000015); GLM-5 got 16 and none (p = 0.000031). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table). The A/B ran on the 3 Dec store. On today's store, 13 of its 30 verdict questions have a different answer, because the name-lead, nationality, middle-name and unnumbered-owner rules came after it, so the counts above describe the 3 Dec store; `scripts/agent_ab_rescore.py` lists the 13 (`results/agent_ab_rescore.txt`).
 
 **The unedited MCP session:** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) is an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, plus the write and the unbounded read that Relate refused.
 
