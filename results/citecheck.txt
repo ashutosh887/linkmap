@@ -13,67 +13,85 @@ what each record must say:
 seen in a tool result: the cited id appears in a tool result of the same transcript, so the model copied it rather than wrote it
 
 HEADLINE (cited records, answer items and stated bands together)
-  with LinkMap (graph), both models: cited 500, resolves 500, says what was claimed 494 (98.8%), does not 6
-  without LinkMap (flat), both models: cited 317, resolves 315, says what was claimed 307 (96.8%), does not 10
+  with LinkMap (graph), both models: cited 524, resolves 523, says what was claimed 507 (96.8%), does not 17
+  without LinkMap (flat), both models: cited 304, resolves 301, says what was claimed 287 (94.4%), does not 17
 
 DeepSeek V3.2 (deepseek.v3.2)
   with LinkMap (graph): 60 of 60 answers cite at least one record
-    all: cited 272, resolves 272, says what was claimed 270 (99.3%), does not 2
-    psc: cited 71, resolves 71, says what was claimed 71 (100.0%), does not 0
-    companies_house: cited 88, resolves 88, says what was claimed 88 (100.0%), does not 0
-    list entry: cited 29, resolves 29, says what was claimed 27 (93.1%), does not 2
-    gleif: cited 14, resolves 14, says what was claimed 14 (100.0%), does not 0
+    all: cited 282, resolves 282, says what was claimed 268 (95.0%), does not 14
+    psc: cited 83, resolves 83, says what was claimed 80 (96.4%), does not 3
+    companies_house: cited 80, resolves 80, says what was claimed 76 (95.0%), does not 4
+    list entry: cited 39, resolves 39, says what was claimed 35 (89.7%), does not 4
+    gleif: cited 15, resolves 15, says what was claimed 15 (100.0%), does not 0
     gleif_rr: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
-    answer company: cited 39, resolves 39, says what was claimed 39 (100.0%), does not 0
+    answer company: cited 29, resolves 29, says what was claimed 26 (89.7%), does not 3
     answer lei: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
     answer percentage: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
-    prose band: cited 1, resolves 1, says what was claimed 1 (100.0%), does not 0
-    cited ids seen in a tool result of the same transcript: 212 of 212
-  without LinkMap (flat): 52 of 60 answers cite at least one record
-    all: cited 142, resolves 142, says what was claimed 139 (97.9%), does not 3
-    psc: cited 88, resolves 88, says what was claimed 88 (100.0%), does not 0
-    list entry: cited 24, resolves 24, says what was claimed 23 (95.8%), does not 1
-    answer company: cited 9, resolves 9, says what was claimed 9 (100.0%), does not 0
-    answer percentage: cited 10, resolves 10, says what was claimed 8 (80.0%), does not 2
-    prose band: cited 11, resolves 11, says what was claimed 11 (100.0%), does not 0
-    cited ids seen in a tool result of the same transcript: 112 of 112
+    prose band: cited 6, resolves 6, says what was claimed 6 (100.0%), does not 0
+    cited ids seen in a tool result of the same transcript: 227 of 227
+  without LinkMap (flat): 51 of 60 answers cite at least one record
+    all: cited 140, resolves 140, says what was claimed 134 (95.7%), does not 6
+    psc: cited 79, resolves 79, says what was claimed 79 (100.0%), does not 0
+    list entry: cited 30, resolves 30, says what was claimed 25 (83.3%), does not 5
+    answer company: cited 12, resolves 12, says what was claimed 11 (91.7%), does not 1
+    answer percentage: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
+    prose band: cited 9, resolves 9, says what was claimed 9 (100.0%), does not 0
+    cited ids seen in a tool result of the same transcript: 109 of 109
 
 GLM-5 (zai.glm-5)
-  with LinkMap (graph): 57 of 60 answers cite at least one record
-    all: cited 228, resolves 228, says what was claimed 224 (98.2%), does not 4
-    psc: cited 70, resolves 70, says what was claimed 70 (100.0%), does not 0
-    companies_house: cited 66, resolves 66, says what was claimed 66 (100.0%), does not 0
-    list entry: cited 31, resolves 31, says what was claimed 27 (87.1%), does not 4
+  with LinkMap (graph): 58 of 60 answers cite at least one record
+    all: cited 242, resolves 241, says what was claimed 239 (98.8%), does not 3
+    psc: cited 85, resolves 84, says what was claimed 84 (98.8%), does not 1
+    companies_house: cited 63, resolves 63, says what was claimed 63 (100.0%), does not 0
+    list entry: cited 34, resolves 34, says what was claimed 32 (94.1%), does not 2
     gleif: cited 3, resolves 3, says what was claimed 3 (100.0%), does not 0
     gleif_rr: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
-    answer company: cited 28, resolves 28, says what was claimed 28 (100.0%), does not 0
+    answer company: cited 25, resolves 25, says what was claimed 25 (100.0%), does not 0
     answer lei: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
     answer percentage: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
-    cited ids seen in a tool result of the same transcript: 180 of 180
+    prose band: cited 2, resolves 2, says what was claimed 2 (100.0%), does not 0
+    cited ids seen in a tool result of the same transcript: 194 of 195
   without LinkMap (flat): 51 of 60 answers cite at least one record
-    all: cited 175, resolves 173, says what was claimed 168 (96.0%), does not 7
-    psc: cited 118, resolves 118, says what was claimed 118 (100.0%), does not 0
-    list entry: cited 28, resolves 28, says what was claimed 23 (82.1%), does not 5
-    unrecognised id: cited 2, resolves 0, says what was claimed 0 (0.0%), does not 2
-    answer company: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
-    answer percentage: cited 10, resolves 10, says what was claimed 10 (100.0%), does not 0
-    prose band: cited 7, resolves 7, says what was claimed 7 (100.0%), does not 0
-    cited ids seen in a tool result of the same transcript: 146 of 148
+    all: cited 164, resolves 161, says what was claimed 153 (93.3%), does not 11
+    psc: cited 106, resolves 103, says what was claimed 103 (97.2%), does not 3
+    list entry: cited 35, resolves 35, says what was claimed 29 (82.9%), does not 6
+    answer company: cited 11, resolves 11, says what was claimed 11 (100.0%), does not 0
+    answer percentage: cited 10, resolves 10, says what was claimed 8 (80.0%), does not 2
+    prose band: cited 2, resolves 2, says what was claimed 2 (100.0%), does not 0
+    cited ids seen in a tool result of the same transcript: 135 of 141
 
-EVERY ITEM THAT DOES NOT RESOLVE OR DOES NOT SAY WHAT WAS CLAIMED (16)
-  deepseek.v3.2 flat q17 ofac_band [answer percentage] hi_pct 0: resolves, does not say it: 1 cited ownership row(s) on the company that cited rows trace to a cited OFAC entry sum to 100
-  deepseek.v3.2 flat q17 ofac_band [answer percentage] lo_pct 0: resolves, does not say it: 1 cited ownership row(s) on the company that cited rows trace to a cited OFAC entry sum to 75
-  deepseek.v3.2 flat q33 ofac_band [list entry] uk:GHR0167: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
-  deepseek.v3.2 graph q10 ofac_verdict [list entry] uk:GHR0167: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
-  deepseek.v3.2 graph q33 ofac_band [list entry] uk:GHR0167: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
-  zai.glm-5 flat q01 eu_verdict [list entry] ofac:55548: resolves, does not say it: a OFAC listing cited for a EU question; seen in a tool result
-  zai.glm-5 flat q24 uk_verdict [list entry] eu:EU.9081.20: resolves, does not say it: a EU listing cited for a UK question; seen in a tool result
-  zai.glm-5 flat q24 uk_verdict [list entry] ofac:44932: resolves, does not say it: a OFAC listing cited for a UK question; seen in a tool result
-  zai.glm-5 flat q33 ofac_band [list entry] uk:GHR0167: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
-  zai.glm-5 flat q47 uk_verdict [unrecognised id] sanctions:uk:KB INVESTMENTS: does not resolve: not a record id any tool returns; not in any tool result
-  zai.glm-5 flat q47 uk_verdict [unrecognised id] sanctions:uk:KRIS BIBBY: does not resolve: not a record id any tool returns; not in any tool result
-  zai.glm-5 flat q50 eu_verdict [list entry] ofac:24303: resolves, does not say it: a OFAC listing cited for a EU question; seen in a tool result
-  zai.glm-5 graph q01 eu_verdict [list entry] ofac:55548: resolves, does not say it: a OFAC listing cited for a EU question; seen in a tool result
-  zai.glm-5 graph q33 ofac_band [list entry] uk:GHR0167: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
-  zai.glm-5 graph q40 uk_verdict [list entry] ofac:27472: resolves, does not say it: a OFAC listing cited for a UK question; seen in a tool result
-  zai.glm-5 graph q44 eu_verdict [list entry] ofac:50817: resolves, does not say it: a OFAC listing cited for a EU question; seen in a tool result
+EVERY ITEM THAT DOES NOT RESOLVE OR DOES NOT SAY WHAT WAS CLAIMED (34)
+  deepseek.v3.2 flat q16 ofac_verdict [list entry] ofac:25480: resolves, does not say it: LONDON IRINVEST SHIP COMPANY: linked to no party on the chain of the company asked about (linked to no register party at all); seen in a tool result
+  deepseek.v3.2 flat q19 uk_verdict [list entry] ofac:57850: resolves, does not say it: a OFAC listing cited for a UK question; seen in a tool result
+  deepseek.v3.2 flat q30 ofac_blockers [list entry] uk:RUS2002: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  deepseek.v3.2 flat q41 what_if [answer company] 17532370: resolves, does not say it: not owned down the chain of the designated company
+  deepseek.v3.2 flat q49 ofac_blockers [list entry] uk:RUS2002: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  deepseek.v3.2 flat q56 ofac_blockers [list entry] uk:RUS2002: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  deepseek.v3.2 graph q02 eu_verdict [list entry] uk:RUS3510: resolves, does not say it: a UK listing cited for a EU question; seen in a tool result
+  deepseek.v3.2 graph q10 ofac_verdict [list entry] eu:EU.7537.44: resolves, does not say it: a EU listing cited for a OFAC question; seen in a tool result
+  deepseek.v3.2 graph q20 ofac_verdict [list entry] uk:RUS1468: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [answer company] 05615530: resolves, does not say it: not owned down the chain of the designated company
+  deepseek.v3.2 graph q29 what_if [answer company] 05616408: resolves, does not say it: not owned down the chain of the designated company
+  deepseek.v3.2 graph q29 what_if [answer company] SC243297: resolves, does not say it: not owned down the chain of the designated company
+  deepseek.v3.2 graph q29 what_if [companies_house] companies_house:05615530: resolves, does not say it: 05615530 (None) is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [companies_house] companies_house:05616408: resolves, does not say it: 05616408 (None) is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [companies_house] companies_house:916235291: resolves, does not say it: 916235291 (Petroleum Geo-Services Asa) is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [companies_house] companies_house:SC243297: resolves, does not say it: SC243297 (None) is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [psc] psc:05615530<-916235291@2016-11-08: resolves, does not say it: 05615530 is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [psc] psc:05616408<-916235291@2016-11-08: resolves, does not say it: 05616408 is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q29 what_if [psc] psc:SC243297<-916235291@2016-04-06: resolves, does not say it: SC243297 is not the company asked about nor on its chain; seen in a tool result
+  deepseek.v3.2 graph q60 ofac_verdict [list entry] eu:EU.7537.44: resolves, does not say it: a EU listing cited for a OFAC question; seen in a tool result
+  zai.glm-5 flat q13 eu_verdict [list entry] ofac:57075: resolves, does not say it: a OFAC listing cited for a EU question; seen in a tool result
+  zai.glm-5 flat q19 uk_verdict [list entry] ofac:57850: resolves, does not say it: a OFAC listing cited for a UK question; seen in a tool result
+  zai.glm-5 flat q30 ofac_blockers [list entry] uk:RUS2002: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  zai.glm-5 flat q36 ofac_band [answer percentage] hi_pct 100: resolves, does not say it: 0 cited ownership row(s) on the company that cited rows trace to a cited OFAC entry sum to 0
+  zai.glm-5 flat q36 ofac_band [answer percentage] lo_pct 50: resolves, does not say it: 0 cited ownership row(s) on the company that cited rows trace to a cited OFAC entry sum to 0
+  zai.glm-5 flat q36 ofac_band [list entry] ofac:45053: resolves, does not say it: OKROYAN, Arutyun Okroevich: linked to no party on the chain of the company asked about (linked to no register party at all); seen in a tool result
+  zai.glm-5 flat q36 ofac_band [psc] psc:08431623<-alla fedorovna baban|1964-9@2016-04-06: does not resolve: no PSC row from alla fedorovna baban|1964-9 on 08431623 in the store; not in any tool result
+  zai.glm-5 flat q36 ofac_band [psc] psc:08431623<-arutium okroyan|1974-5@2016-04-06: does not resolve: no PSC row from arutium okroyan|1974-5 on 08431623 in the store; not in any tool result
+  zai.glm-5 flat q36 ofac_band [psc] psc:08431623<-mkrtich okroyan|1965-4@2016-04-06: does not resolve: no PSC row from mkrtich okroyan|1965-4 on 08431623 in the store; not in any tool result
+  zai.glm-5 flat q49 ofac_blockers [list entry] uk:RUS2002: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  zai.glm-5 flat q56 ofac_blockers [list entry] uk:RUS2002: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  zai.glm-5 graph q19 uk_verdict [list entry] ofac:57850: resolves, does not say it: a OFAC listing cited for a UK question; seen in a tool result
+  zai.glm-5 graph q51 ofac_verdict [list entry] uk:RUS1582: resolves, does not say it: a UK listing cited for a OFAC question; seen in a tool result
+  zai.glm-5 graph q53 uk_verdict [psc] psc:04784127<-roman abramovich|1966-10@2016-04-06: does not resolve: no PSC row from roman abramovich|1966-10 on 04784127 in the store; not in any tool result

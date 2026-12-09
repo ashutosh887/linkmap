@@ -1,24 +1,11 @@
 re-score of the saved A/B transcripts against today's answer key; no model or tool call is made
-answer key: evals/agent_ab/questions.jsonl, 60 questions, sha256 c06d098416856d65fe7dcadb09cf887bbe3206c9e09f4141f0d70eeba7328a84
+answer key: evals/agent_ab/questions.jsonl, 60 questions, sha256 b504c4280e2432f43c786c27011b81a80e4f66296f2414d49609d0565607c7a3
 for each saved answer: the score recorded at run time, and scripts/agent_ab_scoring.py score() on the same answer against today's key
 scoring drift: a question whose key changed since the run, or whose recorded score differs from the re-score
 DeepSeek V3.2 graph: recorded 59 of 60, re-scored 59 of 60; key changed 0; score changed 0; questions with no transcript 0
-DeepSeek V3.2 flat: recorded 42 of 60, re-scored 42 of 60; key changed 0; score changed 0; questions with no transcript 0
+DeepSeek V3.2 flat: recorded 45 of 60, re-scored 45 of 60; key changed 0; score changed 0; questions with no transcript 0
 GLM-5 graph: recorded 58 of 60, re-scored 58 of 60; key changed 0; score changed 0; questions with no transcript 0
-GLM-5 flat: recorded 42 of 60, re-scored 42 of 60; key changed 0; score changed 0; questions with no transcript 0
-verdict questions whose key disagrees with today's store verdict (results/four_regime_verdicts.tsv): 13 of 30
-  q04 (ofac 17259870: key blocked, store not blocked)
-  q10 (ofac 13645992: key blocked, store not blocked)
-  q11 (ofac 17337405: key blocked, store not blocked)
-  q15 (ofac 12116526: key possibly blocked, store not blocked)
-  q23 (ofac 09979110: key blocked, store not blocked)
-  q24 (uk 12640220: key owned or controlled, store not owned or controlled)
-  q26 (ofac 04735023: key possibly blocked, store not blocked)
-  q28 (ofac 15797443: key blocked, store not blocked)
-  q32 (eu 08343277: key possibly owned or controlled, store not owned or controlled)
-  q37 (ofac 03690496: key blocked, store not blocked)
-  q48 (eu 14730199: key owned or controlled, store not owned or controlled)
-  q49 (eu 15652979: key owned or controlled, store not owned or controlled)
-  q59 (eu 15645910: key owned or controlled, store not owned or controlled)
+GLM-5 flat: recorded 49 of 60, re-scored 49 of 60; key changed 0; score changed 0; questions with no transcript 0
+verdict questions whose key disagrees with today's store verdict (results/four_regime_verdicts.tsv): 0 of 30
 scoring drift (fails the check): 0
-store drift (the run's answer key against today's store; a rerun on today's store replaces it): 13
+store drift (the run's answer key against today's store; a rerun on today's store replaces it): 0

@@ -1,12 +1,14 @@
-command: python scripts/agent_ab_run.py --estimate
-question set: 60 questions, sha256 c06d098416856d65fe7dcadb09cf887bbe3206c9e09f4141f0d70eeba7328a84; max tool turns per question 10
+command: python scripts/agent_ab_run.py --estimate --price-in 0.62 --price-out 1.85
+question set: 60 questions, sha256 b504c4280e2432f43c786c27011b81a80e4f66296f2414d49609d0565607c7a3; max tool turns per question 10
 basis: the dry-run transcripts in results/agent_ab/dryrun (real tool results from the real MCP servers), tokens at 4 characters per token
 assumptions: a model makes the oracle's tool calls plus one more (a search, about 400 tokens of result); 150 output tokens per tool-calling turn and 300 for the answer; the whole conversation is resent on every call (no prompt caching assumed)
 ceiling: every question uses all its turns and every turn adds the largest tool result that question's arm returned in the dry run
-arm graph expected: 180 model calls, 362,545 input tokens, 36,000 output tokens
-arm graph ceiling: 660 model calls, 2,853,367 input tokens, 108,000 output tokens
-arm flat expected: 230 model calls, 346,618 input tokens, 43,500 output tokens
-arm flat ceiling: 660 model calls, 2,344,232 input tokens, 108,000 output tokens
-both arms expected: 410 model calls, 709,163 input tokens, 79,500 output tokens
-both arms ceiling: 1320 model calls, 5,197,599 input tokens, 216,000 output tokens
+arm graph expected: 180 model calls, 365,492 input tokens, 36,000 output tokens
+arm graph ceiling: 660 model calls, 3,017,003 input tokens, 108,000 output tokens
+arm flat expected: 228 model calls, 350,739 input tokens, 43,200 output tokens
+arm flat ceiling: 660 model calls, 2,331,098 input tokens, 108,000 output tokens
+both arms expected: 408 model calls, 716,231 input tokens, 79,200 output tokens
+  at $0.62 per million input and $1.85 per million output tokens: $0.59
+both arms ceiling: 1320 model calls, 5,348,101 input tokens, 216,000 output tokens
+  at $0.62 per million input and $1.85 per million output tokens: $3.72
 cost = input tokens / 1e6 x input price + output tokens / 1e6 x output price, at the provider's current price page

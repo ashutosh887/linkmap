@@ -1,0 +1,3 @@
+command: python3 scripts/agent_ab_stats.py
+preregistration: evals/agent_ab/PREREG.md, written by scripts/agent_ab_prereg.py and stamped with OpenTimestamps before the run
+no PREREG.md: the transcripts scored here were not preregistered; nothing to check

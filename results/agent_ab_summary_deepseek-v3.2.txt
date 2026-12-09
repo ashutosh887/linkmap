@@ -1,5 +1,5 @@
-command: python scripts/agent_ab_run.py --arm both --python /tmp/lmagentvenv/bin/python --summary results/agent_ab_summary_deepseek-v3.2.txt
-question set: evals/agent_ab/questions.jsonl, 60 questions, sha256 c06d098416856d65fe7dcadb09cf887bbe3206c9e09f4141f0d70eeba7328a84
+command: python scripts/agent_ab_run.py --arm both --summary results/agent_ab_summary_deepseek-v3.2.txt
+question set: evals/agent_ab/questions.jsonl, 60 questions, sha256 b504c4280e2432f43c786c27011b81a80e4f66296f2414d49609d0565607c7a3
 model: deepseek.v3.2 ; endpoint: https://bedrock-mantle.us-east-1.api.aws/v1
 arms: graph = agent/server/server.py --toolset graph (8 fixed-Cypher tools over linkmap.rl); flat = --toolset flat (sanctions list name search, raw PSC rows for one company)
 same system prompt in both arms; max tool turns 10; tool results cut at 20000 characters; transcripts in results/agent_ab/deepseek.v3.2/<arm>/<id>.jsonl
@@ -7,51 +7,48 @@ answer key: evals/agent_ab/questions.jsonl, computed by scripts/agent_ab_build_s
 
 arm graph: 59 of 60 correct (98.3%)
   positives 41 of 42, negatives 18 of 18
-  model calls 232, tool calls 172, hit the turn limit 0, answers with citations 60
-  tokens in 581595, out 26950 (reported by the endpoint)
-  sanctions positives one register hop from a listed party 21 of 21, two or more hops 6 of 6
+  model calls 240, tool calls 180, hit the turn limit 1, answers with citations 60
+  tokens in 639025, out 27469 (reported by the endpoint)
+  sanctions positives one register hop from a listed party 16 of 16, two or more hops 11 of 11
   declared_parents: 7 of 7
   eu_verdict: 8 of 8
   loop_members: 7 of 7
   ofac_band: 5 of 5
   ofac_blockers: 4 of 4
-  ofac_verdict: 15 of 15
-  uk_verdict: 7 of 7
+  ofac_verdict: 14 of 14
+  uk_verdict: 8 of 8
   what_if: 6 of 7
 
-arm flat: 42 of 60 correct (70.0%)
-  positives 24 of 42, negatives 18 of 18
-  model calls 304, tool calls 244, hit the turn limit 1, answers with citations 52
-  tokens in 562357, out 42870 (reported by the endpoint)
-  sanctions positives one register hop from a listed party 18 of 21, two or more hops 2 of 6
+arm flat: 45 of 60 correct (75.0%)
+  positives 28 of 42, negatives 17 of 18
+  model calls 285, tool calls 225, hit the turn limit 2, answers with citations 51
+  tokens in 503721, out 39257 (reported by the endpoint)
+  sanctions positives one register hop from a listed party 16 of 16, two or more hops 7 of 11
   declared_parents: 2 of 7
-  eu_verdict: 5 of 8
-  loop_members: 6 of 7
-  ofac_band: 4 of 5
+  eu_verdict: 6 of 8
+  loop_members: 7 of 7
+  ofac_band: 5 of 5
   ofac_blockers: 4 of 4
-  ofac_verdict: 14 of 15
-  uk_verdict: 5 of 7
+  ofac_verdict: 13 of 14
+  uk_verdict: 6 of 8
   what_if: 2 of 7
 
 wrong in arm graph:
-  q31 what_if: answered ["04192520"], key ["04192520", "05087629"]
+  q29 what_if: answered ["05615530", "05616408", "SC243297"], key ["06020168", "12930687", "12932266"]
 
 wrong in arm flat:
-  q05 declared_parents: answered [], key ["254900DZLNQYSSCLBT57", "549300JE8XHZZ7OHN517"]
-  q06 declared_parents: answered [], key ["RILFO74KP1CM8P6PCT96", "U4LOSYZ7YG4W3S5F2G91"]
-  q07 loop_members: answered [], key ["10362760", "12959272"]
-  q10 ofac_verdict: answered "not blocked", key "blocked"
-  q13 what_if: answered [], key ["00947724", "01933173", "03155092", "07155534", "07984908"]
-  q16 uk_verdict: answered "not owned or controlled", key "owned or controlled"
-  q17 ofac_band: answered {"lo_pct": 0, "hi_pct": 0}, key {"hi_pct": 100, "kind": "band", "lo_pct": 75, "tolerance": 0.5}
-  q21 what_if: answered [], key ["11243908", "11621734", "12012624", "16016149", "16016302", "16016508", "16018424", "16069538", "16469526"]
-  q22 declared_parents: answered [], key ["F0HUI1NY1AZMJMD8LP67", "MLU0ZO3ML4LN2LL2TL39"]
-  q27 uk_verdict: answered "not owned or controlled", key "owned or controlled"
-  q31 what_if: answered [], key ["04192520", "05087629"]
-  q41 what_if: answered [], key ["16856539", "16920826", "16922318"]
-  q46 declared_parents: answered [], key ["549300XFX12G42QIKN82", "NHXOBHMY8K53VRC7MZ54"]
-  q48 eu_verdict: answered "possibly owned or controlled", key "owned or controlled"
-  q49 eu_verdict: answered "not owned or controlled", key "owned or controlled"
-  q52 declared_parents: answered [], key ["549300MW265RRCSDUE83", "8I5DZWZKVSZI1NUHU748"]
-  q57 what_if: answered [], key ["00620082", "00924581", "00989650", "01073622", "01476428", "01530521", "01832844", "02274977", "SC041753", "SC113674"]
-  q59 eu_verdict: answered "not owned or controlled", key "owned or controlled"
+  q04 eu_verdict: answered "not owned or controlled", key "owned or controlled"
+  q05 what_if: answered [], key ["01881167", "02488035", "02624014", "07029488", "08503270"]
+  q06 eu_verdict: answered "not owned or controlled", key "owned or controlled"
+  q14 declared_parents: answered [], key ["2138001YYBULX5SZ2H24", "6367006SR0K8KB907961"]
+  q18 declared_parents: answered [], key ["724500C3SQBXDD1UT879", "724500YHFD5J7JUSWK07"]
+  q19 uk_verdict: answered "owned or controlled", key "not owned or controlled"
+  q20 ofac_verdict: answered "not blocked", key "blocked"
+  q29 what_if: answered [], key ["06020168", "12930687", "12932266"]
+  q33 what_if: answered [], key ["01996684", "07700939", "11200945"]
+  q41 what_if: answered ["17532370"], key ["03011365", "03013390"]
+  q42 what_if: answered [], key ["02375567", "06498490", "08711316", "12536733", "13500012"]
+  q43 declared_parents: answered [], key ["0JK55UGWSWNF3X7KLQ85", "549300FIBAKMNHPZ4009"]
+  q47 declared_parents: answered [], key ["549300E9PC51EN656011", "549300H4ZG7JIH8FZJ30"]
+  q50 declared_parents: answered [], key ["549300EEJH4FEPDBBR25", "549300KHUWYHTCXJ7O78"]
+  q52 uk_verdict: answered "not owned or controlled", key "owned or controlled"

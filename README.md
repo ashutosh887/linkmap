@@ -18,19 +18,19 @@ We checked them against the live sources. All 125 hops behind the 109 still matc
 
 **The three regimes give different answers for the same company.** 186 UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three. The other 15 have only a possible verdict (`results/four_regime_counts.txt`).
 
-**An agent gets it right with the graph and wrong without it.** On 60 frozen questions, two models on Amazon Bedrock answered 59 and 58 right with LinkMap's eight graph tools. With a sanctions list search and the raw register rows, both answered 42. The answer key comes from the raw register files, not from the graph (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`, every transcript in `results/agent_ab/`). [The A/B](#the-ab-one-model-with-and-without-the-graph) has the method.
+**An agent gets it right with the graph and wrong without it.** On 60 frozen questions, two models on Amazon Bedrock answered 59 and 58 right with LinkMap's eight graph tools. With a sanctions list search and the raw register rows, they answered 45 and 49. The answer key comes from the raw register files, not from the graph (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`, every transcript in `results/agent_ab/`). [The A/B](#the-ab-one-model-with-and-without-the-graph) has the method.
 
 | On Amazon Bedrock, 60 questions | DeepSeek V3.2, with the graph | DeepSeek V3.2, without it | GLM-5, with the graph | GLM-5, without it |
 |---|---|---|---|---|
-| All 60 questions | **59** | 42 | **58** | 42 |
-| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 57.5% to 80.1% | 88.6% to 99.1% | 57.5% to 80.1% |
-| Sanctions verdicts two or more hops from a listed party (6) | 6 | 2 | 6 | 4 |
+| All 60 questions | **59** | 45 | **58** | 49 |
+| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 62.8% to 84.2% | 88.6% to 99.1% | 70.1% to 89.4% |
+| Sanctions verdicts two or more hops from a listed party (11) | 11 | 7 | 11 | 11 |
 | What one designation would reach (7) | 6 | 2 | 5 | 2 |
 | Declared parents from GLEIF (7) | 7 | 2 | 7 | 2 |
-| Questions with no positive answer (18) | 18 | 18 | 18 | 17 |
-| Answers citing a source | 60 | 52 | 57 | 51 |
+| Questions with no positive answer (18) | 18 | 17 | 17 | 17 |
+| Answers citing a source | 60 | 51 | 58 | 51 |
 
-The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 17 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.000015); GLM-5 got 16 and none (p = 0.000031). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table). The A/B ran on the 3 Dec store. On today's store, 13 of its 30 verdict questions have a different answer, because the name-lead, nationality, middle-name and unnumbered-owner rules came after it, so the counts above describe the 3 Dec store; `scripts/agent_ab_rescore.py` lists the 13 (`results/agent_ab_rescore.txt`).
+The arms answered the same 60 questions, so each model is a paired test. With the graph, DeepSeek V3.2 got 14 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.00012); GLM-5 got 10 against 1 (p = 0.012). [`scripts/agent_ab_stats.py`](scripts/agent_ab_stats.py) computes the intervals and tests from the transcripts, with no model calls (`results/agent_ab_stats.txt`, which also covers each row of the table). The A/B ran on 9 Dec on today's store, and all 30 of its verdict questions have the same answer in the store as in the key (`scripts/agent_ab_rescore.py`, `results/agent_ab_rescore.txt`). With the graph, the lead is widest on what one designation would reach and on GLEIF parents; without it, GLM-5 still traced all 11 verdicts two or more hops out from the raw rows.
 
 **The unedited MCP session.** [`results/mcp_transcript.txt`](results/mcp_transcript.txt) records an agent on `relate serve --mcp --read-only --safe` answering 4 analyst questions in its own Cypher, with every tool call and answer, and the write and the unbounded read that Relate refused.
 
@@ -109,6 +109,8 @@ The idea comes from judge Michael Hunger's [relate-ideas](https://github.com/jex
 
 **Contest period and reuse.** Built for the Relate by Neo4j Hackathon. The first commit is dated 2026-12-01, after the 11 Nov start (`git log --reverse`). Everything in `scripts/`, `queries/`, `agent/`, `web/src/` and `extension/` was written for this entry during the contest period. Reused material is third-party only: Relate, `relate-db`, networkx, `neo4j-viz`, the packages in `web/package.json`, and the open data under [Data sources and licences](#data-sources-and-licences).
 
+**Newly blocked since yesterday's lists.** `scripts/list_diff.py` answers the question in Michael Hunger's relate-ideas, which of my counterparties became exposed with this morning's list update: it diffs today's OFAC and UK lists against yesterday's and reruns the store's own screens in a rolled-back transaction. On 9 Dec, 35 OFAC changes since 8 Dec reach no party in the store, so no company is newly blocked (`results/list_diff.txt`). [The full section](#which-companies-are-newly-blocked-since-yesterdays-lists).
+
 ## How it uses Relate
 
 **Footprint, checked in code.** `scripts/relate_footprint.py` searches LinkMap's tracked source, not this README or the page copy, for 31 Relate feature families and prints the file and line of the first use of each: 30 of 31 are used. The one not used is the Node client `@relate/relate`, because the browser runs the WASM build and the scripts use Python (`results/relate_footprint.txt`).
@@ -137,6 +139,7 @@ The persistent store is `linkmap.rl` at the repo root: one Relate file of 102,26
 
 A script in `scripts/` writes each number to `results/`, and each results file starts with the command that wrote it. [Results](#results), further down, lists every result with its file, and [How LinkMap is checked](#how-linkmap-is-checked) has each check in full.
 
+- **One command.** After `./setup.sh`, `python3 scripts/verify.py` reruns 16 checks against your copy of the store and `results/`: the store's hash and counts, the 109 / 34 / 75 headline, the demo company, the blind and guidance fixtures and every README number. 16 of 16 hold, in about ten seconds (`results/verify.txt`). `--live` also reads the live site. [How](#every-claim-in-one-command).
 - **Every checked number in this README.** CI runs `python3 scripts/readme_numbers.py`, which reads each claim against its results file and fails on any disagreement.
 - **Every cheap check in about five minutes.** `PYTHON=python3 scripts/verify_all.sh` prints one PASS, FAIL or SKIP line per step and exits non-zero if any fails ([the steps](#reproduce)).
 - **An independent walk.** Plain Python over the raw PSC snapshot, with no graph and no Cypher, agrees with the store on 475 of 475 companies (`results/independent_walk.txt`).
@@ -158,6 +161,8 @@ Everything below the licences table is the full detail, on this page, in this or
 | [Registers and coverage](#registers-and-coverage) | The UK, Latvia, Estonia and Slovakia registers, companies with an LEI elsewhere, and the links across borders |
 | [The Investigator and MCP](#the-investigator-and-mcp) | The Investigator's eight tools and raw MCP, with the client setup |
 | [The A/B: one model with and without the graph](#the-ab-one-model-with-and-without-the-graph) | The A/B, one model with and without the graph: its questions, answer key, citation check and how to rerun it |
+| [Which companies are newly blocked since yesterday's lists](#which-companies-are-newly-blocked-since-yesterdays-lists) | A daily diff of the OFAC and UK lists, rerun through the store's own screens, with its test and limits |
+| [Query without cloning](#query-without-cloning) | Open a store straight from its URL, timed for each store |
 | [UK public contracts](#uk-public-contracts) | UK public contract awards joined to the store |
 | [Neo4j Browser, drivers, GDS and Aura](#neo4j-browser-drivers-gds-and-aura) | Neo4j Browser, the drivers, HTTP, push and pull, graph algorithms and Aura |
 | [How LinkMap uses Relate](#how-linkmap-uses-relate) | Every Relate feature in use, the graph model, the Relate limits worked around, the extension, and Testing Relate itself |
@@ -425,8 +430,8 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 
 | Result | Number | Output |
 |---|---|---|
-| Agent answers on 60 frozen questions, with the graph tools and without (DeepSeek V3.2 on Amazon Bedrock; run on the 3 Dec store, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 42 | `results/agent_ab_summary_deepseek-v3.2.txt` |
-| The same with GLM-5 on Amazon Bedrock | 58 against 42 | `results/agent_ab_summary_glm-5.txt` |
+| Agent answers on 60 frozen questions, with the graph tools and without (DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 45 | `results/agent_ab_summary_deepseek-v3.2.txt` |
+| The same with GLM-5 on Amazon Bedrock | 58 against 49 | `results/agent_ab_summary_glm-5.txt` |
 | UK companies blocked under the OFAC 50% rule | 109, of which a list lookup finds 34 (through listed companies only: 10, of which 5) | `results/ofac50_counts.txt` |
 | UK companies OFAC blocked and not owned or controlled under the UK test | 85 of 175 (6 of 85 counting listed companies only) | `results/sanctions_verdict_counts.txt` |
 | UK companies owned or controlled under the EU test with no OFAC or UK verdict | 11 | `results/four_regime_counts.txt` |
@@ -499,7 +504,7 @@ A list lookup finds 34 of the 109 because those 34 are listed themselves. The ot
 - **Name search.** Browser search reaches recall@1 of 99.5% against 21.0% for prefix only on 200 queries, and 99.0% against 21.5% on a held-out seed (`scripts/name_search_eval.mjs`, `results/name_search_eval.txt`). CLI search for "selvic shipping" takes a median 3,235 ms of query time and 14,724 ms wall (`scripts/time_search.py`, `results/search_timing.txt`).
 - **Site.** Lighthouse mobile emulation gives `/` and `/screen/06296371` 100 on all four categories (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The interaction check passes 749 of 749 checks on the live site at 390 and 1280 px (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`). Every console check passes (`web/scripts/console_check.mjs`, `results/console_check.txt`), and 100 of 100 repo paths and routes linked from the site exist (`web/scripts/link_check.mjs`, `results/web_link_check.txt`).
 - **Agent pack.** 53 of 53 statements and recipes pass the Cypher gate, and it rejects 3 of 3 negative controls (`scripts/cypher_gate.py`, `results/cypher_gate.txt`). 10 of 10 recipes in `agent/SKILL.md` return the row counts they state (`scripts/agent_pack_check.py`, `results/agent_pack_check.txt`).
-- **Agent A/B in detail.** DeepSeek with the graph: 41 of 42 positives, 18 of 18 negatives, 6 of 6 sanctions verdicts two or more hops from a listed party, 60 of 60 answers cited. Without it: 24 of 42 positives, 18 of 18 negatives, 2 of 6 at two or more hops. Transcripts in `results/agent_ab/deepseek.v3.2/`.
+- **Agent A/B in detail.** DeepSeek with the graph: 41 of 42 positives, 18 of 18 negatives, 11 of 11 sanctions verdicts two or more hops from a listed party, 60 of 60 answers cited. Without it: 28 of 42 positives, 17 of 18 negatives, 7 of 11 at two or more hops. Transcripts in `results/agent_ab/deepseek.v3.2/`.
 - **Evaluation budget.** `scripts/budget_sweep.py` ran all 20 memo statements on the 6,313 hardest companies of `linkmap.rl` as built before the 4 Dec rebuild (most owners, longest chains, all 78 with a verdict on that build) and the one-designation-away statement on every one of 171,791 Latvian companies. Before the rewrite of `queries/one_designation_away.cypher`, two Latvian companies hit Relate's evaluation budget; after it none do, and every row is identical where the old statement finished (`results/budget_sweep.txt`).
 - **Rebuild diff.** `scripts/rebuild_diff.py` compares every number before and after the rebuild with person matching and ended stakes (`results/rebuild_diff.txt`). Before the date-of-birth step dropped name-only leads, 187 companies had a verdict and 91 were blocked.
 
@@ -841,11 +846,11 @@ The question set is `evals/agent_ab/questions.jsonl`; its sha256 is pinned in `e
 
 The answer key never comes from the graph tools. `scripts/agent_ab_build_set.py` reads the raw PSC snapshot (33 zips) in plain Python and applies `scripts/ownership_rules.py`, which agrees with the store on every verdict (`results/rule_store_check.txt`) and with the 18 rule fixtures. Loops come from strongly connected components of the raw share edges, parents from the raw GLEIF files. The store supplies one input only, which parties are listed, frozen in `evals/agent_ab/seeds.json` and shared by both arms. `results/agent_ab_build_set.txt` lists every question with its key.
 
-Both arms say "not blocked" correctly when nothing is there. The flat arm fails where the answer sits above the first owner: it said "not blocked" for q10, which is blocked through a chain. The graph misses are what-if questions where the agent named too few companies, or none. The two runs cost $0.84 and $0.88 on AWS credits.
+Both arms say "not blocked" correctly when nothing is there, almost always. The flat arm fails where the answer sits above the first owner: it said "not blocked" for q20, CARGOLOGICAIR LTD. (09468908), which is blocked two hops up. The graph misses are what-if questions (q29, q32 and q42) where the agent named too few companies, or the wrong ones. The two runs cost $0.83 each on AWS credits, smoke tests included.
 
-**Which store the A/B ran on.** The transcripts were recorded on 3 Dec, against the store before the 4 Dec rebuild that added the country guard ([Results](#results)), and the answer key was built with the listed parties of that day. Under today's rules, 6 of the 30 verdict questions have a different answer: q04, q11, q23, q28 and q37 were blocked and q15 possibly blocked, and today none of the six is blocked (`results/four_regime_verdicts.tsv`). So the A/B measures whether an agent reads the graph it is given; it is not a check of today's verdicts. Every record the answers cite still exists in today's store.
+**Which store the A/B ran on.** The transcripts were recorded on 9 Dec against today's store, and the answer key was built the same day with today's listed parties. `scripts/agent_ab_rescore.py` checks all 30 verdict questions against `results/four_regime_verdicts.tsv`: 0 differ, and rescoring the stored answers gives the same counts (`results/agent_ab_rescore.txt`). An earlier run on the 3 Dec store gave 59 and 58 against 42 and 42; it was replaced because later rule changes moved 13 of its 30 verdicts.
 
-**Citation check.** `scripts/citecheck.py` reads the 240 final answers and, with no model calls, resolves every record each one cites (PSC rows, company numbers, list entries, LEIs, GLEIF relationships, answer companies, percentages and share bands stated in the text) and checks that the record says what the answer claims. With LinkMap, both models cited 500 records: 500 resolve and 494 say what was claimed (98.8%). Without it, 317: 315 resolve and 307 say what was claimed (96.8%). 12 of the 16 that do not are a list entry from the wrong regime, such as a UK listing cited for an OFAC question, and the graph tool invites that by returning all three regimes' ids. 2 are ids no record has, both from GLM-5 without the graph (`results/citecheck.txt`).
+**Citation check.** `scripts/citecheck.py` reads the 240 final answers and, with no model calls, resolves every record each one cites (PSC rows, company numbers, list entries, LEIs, GLEIF relationships, answer companies, percentages and share bands stated in the text) and checks that the record says what the answer claims. With LinkMap, both models cited 524 records: 523 resolve and 507 say what was claimed (96.8%). Without it, 304: 301 resolve and 287 say what was claimed (94.4%). 15 of the 34 that do not are a list entry from the wrong regime, such as a UK listing cited for an OFAC question, and the graph tool invites that by returning all three regimes' ids. 4 are ids no record has, all from GLM-5, 3 of them without the graph (`results/citecheck.txt`).
 
 <details>
 <summary>Run the A/B yourself: dry run, cost estimate, your own key</summary>
@@ -854,7 +859,7 @@ Both arms say "not blocked" correctly when nothing is there. The flat arm fails 
 .venv-agent/bin/python scripts/agent_ab_run.py --dry-run
 ```
 
-This replaces the model with a scripted oracle and runs everything else for real: both MCP servers over stdio, every tool call, the transcripts and the scoring (`results/agent_ab_dryrun.txt`, transcripts in `results/agent_ab/dryrun/`). The graph oracle scores 60 of 60, which says the eight tools agree with the independent key on every question; it is not a model score. A fixed list-lookup policy in the flat arm scores 39 of 60, with 0 of 6 sanctions cases two or more hops from a listed party.
+This replaces the model with a scripted oracle and runs everything else for real: both MCP servers over stdio, every tool call, the transcripts and the scoring (`results/agent_ab_dryrun.txt`, transcripts in `results/agent_ab/dryrun/`). The graph oracle scores 60 of 60, which says the eight tools agree with the independent key on every question; it is not a model score. A fixed list-lookup policy in the flat arm scores 28 of 60, with 2 of 11 sanctions cases two or more hops from a listed party.
 
 ```
 .venv-agent/bin/python scripts/agent_ab_run.py --estimate --price-in <USD per million input tokens> --price-out <USD per million output tokens>
@@ -881,6 +886,75 @@ Flags: `--arm graph|flat|both`, `--limit N`, `--max-turns` (default 10; on the l
 Limits: `what_if_designate` covers the OFAC rule only. `ownership_chain` follows 1 to 4 share hops, as the memo does; the sanctions queries go to 6, and the key has no hop limit. Every question sits within those limits. The listing join is the same in both arms and in the key, so a wrong name match there would be wrong everywhere.
 
 </details>
+
+## Which companies are newly blocked since yesterday's lists
+
+`scripts/list_diff.py` answers the question from Michael Hunger's [relate-ideas](https://github.com/jexp/relate-ideas): which of my counterparties became exposed with this morning's list update? It downloads today's OFAC SDN and UK Sanctions List, diffs them against an older copy, and reruns the store's own ownership screens to list the UK companies that are newly blocked or newly unblocked.
+
+### Run it
+
+```bash
+./setup.sh
+python3 -m venv .venv-diff && .venv-diff/bin/pip install relate-db==1.5.0
+.venv-diff/bin/python scripts/list_diff.py --since 2026-12-08
+```
+
+`--since <day>` compares against the copy saved on that day in `data/work/forecast_lists/<day>/`. Each run saves its own download there, so a daily run always has yesterday's copy to diff against. Without `--since`, the older side is the copy the store was built from (`data/raw/`, 1 Dec), and the answer covers everything since the build. The output goes to `results/list_diff.txt`.
+
+Lists on 9 Dec, parsed with the store's own parsers: the OFAC SDN gained 33 entries and lost 2 since 8 Dec. Since the store's 1 Dec copy, it gained 34 and lost 57, and the UK list gained 17 and lost none. On the full store on 9 Dec, none of the 35 changes since 8 Dec matches a party in the store, so no company is newly blocked or unblocked (`results/list_diff.txt`). Since the build, 4 store parties match changed OFAC SDN entries, and still no company changes its answer (`results/list_diff_since_store.txt`). The run takes about a minute after `./setup.sh`.
+
+### What it does
+
+1. It parses both days with the parsers the store build uses (`build_sanctions.py`, `build_uk_sanctions.py`, `person_matching.py`) and compares entries by list id (OFAC `ent_num`, UK `UniqueID`). An entry can be added, removed, or changed (same id, new names, numbers or birth dates).
+2. It matches each added entry to parties in the store:
+   - a company by the UK company number in the entry,
+   - a company by an exact normalised name of two or more words, found through the store's full-text index,
+   - a person by an exact normalised name and a birth month and year inside the entry's precise date of birth, found through the `Person.key` index.
+
+   The new edge carries the same fields as the store's own list edges: candidate count from the newer list, alias only or not, match strength. The store's `STRONG` predicate (`scripts/ofac50.py`) then decides whether it blocks. Two list entries sharing one name and birth month stay weak, the same as in the build.
+3. A removed entry loses every store edge pointing at it. A changed entry keeps its existing edges and gains matches for its new names or numbers only.
+4. All edits run inside one relate-db transaction on a copy of the store. `queries/ofac_50_all.cypher` and `queries/uk_owned_or_controlled_all.cypher` run before and after the edits, and then the transaction rolls back. The file records how many what-if nodes were left after rollback (0).
+
+### Tested on a made-up store
+
+`scripts/list_diff_check.py` builds a nine-company store and two days of made-up lists: a person added by name and birth month, a company by UK number, a company by unique name, two entries sharing one name and birth month, an entry that matches nobody, a removal, and a UK entity added by number. It expects exactly 00000001, 00000003 and 00000008 newly blocked under OFAC, 00000004 newly unblocked, and 00000006 newly owned under the UK test. It gets all four sets right (`results/list_diff_check.txt`). CI runs it in the `explain-gate` job on Linux, with no store download.
+
+### Limits
+
+- New matches skip four guards the build applies after matching: the nationality check (`nationality_check.py`), the common-name test (`common_name_guard.py`), the OFAC country guard, and the first-and-last-name rule (`middle_name_match.py`). The file names every newly matched party so a reviewer can check it before acting.
+- A person is found only when the register name, lower-cased, equals the list name. Accents and apostrophes the Person key drops are missed.
+- Only companies already in the store can become blocked. A newly listed company outside the store owns nothing the store knows about.
+- The EU and UN lists are not diffed.
+
+### Why there is no daily CI job
+
+The diff itself runs anywhere, but the matching and the screens need the 102 MB store and relate-db. The scheduled `live-sync` job has neither and runs in under five minutes. The diff runs as a local daily command instead. The made-up-store test runs in CI on every push.
+
+## Query without cloning
+
+Relate can open a store straight from its URL, with no clone and no download step:
+
+```bash
+relate --load https://d1y65om90qxwqj.cloudfront.net/stores/linkmap-lv.rl "MATCH (c:Company) RETURN count(c) AS companies"
+relate --load https://d1y65om90qxwqj.cloudfront.net/stores/linkmap-ee.rl "MATCH (c:Company) RETURN count(c) AS companies"
+relate --load https://d1y65om90qxwqj.cloudfront.net/stores/linkmap-sk.rl "MATCH (c:Company) RETURN count(c) AS companies"
+```
+
+Measured with Relate 1.5.0 on a Mac on 9 Dec (`results/no_clone_timing.txt`, written by `scripts/no_clone_timing.py`):
+
+| Store | Size | `--load <url>` | curl, then open read-only | Peak memory |
+|---|---|---|---|---|
+| Latvia | 27 MB | 6.2 s | 8.5 s | 674 MB |
+| Estonia | 61 MB | 10.3 s | 10.6 s | 1,098 MB |
+| Slovakia | 46 MB | 9.3 s | 9.7 s | 1,185 MB |
+
+Both ways gave the same answer for each store. `--load` fetches the file to a temporary copy, loads it into memory and deletes the copy, so nothing is left on disk.
+
+The UK store is 102 MB, and the download is most of its time. Measured the same way on 9 Dec, `--load` took 204.5 s and curl plus a local open took 196.0 s, of which the open was 4.6 s; the download ran at 0.5 MB/s on that connection (`results/no_clone_timing.txt`). Both gave the demo company's OFAC answer, blocked at 75.00% to 100.00%. For the UK store, use `./setup.sh`, which downloads once and checks the sha256:
+
+```bash
+relate --load https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl --param number='"03818835"' "$(curl -s https://raw.githubusercontent.com/ashutosh887/linkmap/main/queries/ofac_50.cypher)"
+```
 
 ## UK public contracts
 
@@ -1100,6 +1174,30 @@ relate clone my.rl linkmap.rl
 ## How LinkMap is checked
 
 The short list is [above](#how-it-is-checked). The differential tests and the issues filed upstream are under [Testing Relate itself](#testing-relate-itself).
+
+### Every claim in one command
+
+After `./setup.sh`, one command reruns the cheap checks against your copy of the store and `results/`:
+
+```bash
+python3 scripts/verify.py          # local store and results/ only
+python3 scripts/verify.py --live   # also reads https://trylinkmap.vercel.app over plain HTTP
+```
+
+It prints one line per claim and ends with "N of N checks hold": 16 of 16 on 9 Dec, in about ten seconds (`results/verify.txt`). It exits 0 when every check holds and 1 otherwise. The output goes to `results/verify.txt`. It opens the store once, read-only, and runs every store statement in that one process.
+
+What it checks:
+
+- the store's sha256 and size against `results/store_info.json`
+- node and relationship counts by label against `results/schema_counts.json`
+- the OFAC 50% screen (`queries/ofac_50_all.cypher`) against every all-blockers line of `results/ofac50_counts.txt`, and the 109 / 34 / 75 headline against `results/facts.json`
+- the demo company 03818835 (VOLGA-DNEPR UK LTD.): blocked, with no OFAC, UK or EU list match of its own, and still on the register
+- the plain-Python walk in `scripts/support_set.py` against the Cypher screen, and the records that alone unblock 03818835 against `results/support_set.txt`
+- the blind fixture (`tests/blind/cases.json`) and the OFAC FAQ 398/399/401, OFSI and EU fixture, each rebuilt into a fresh store and compared with `results/blind_check.txt` and `results/ofac_faq401_check.txt`
+- every README number, through `scripts/readme_numbers.py`
+- with `--live`: the site's `store-info.json` names the same store, and `/`, `/judges`, `/results` and `/llms.txt` show the headline recomputed on your machine and the demo company
+
+CI runs it in the `store-smoke` job after the store download.
 
 ### Against SQL
 

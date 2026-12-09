@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import ownership_rules
 import rule_fixture_check
-from independent_walk import pad, person_key
+from independent_walk import ENTITY_KINDS, pad, person_key
 from placeholder_numbers import is_placeholder, owner_key
 from rule_store_check import NODE_KEY, SEEDS
 
@@ -41,6 +41,8 @@ PARENT_TYPES = {"IS_DIRECTLY_CONSOLIDATED_BY": "direct", "IS_ULTIMATELY_CONSOLID
 SHARE_BAND = re.compile(r"^ownership-of-shares-(\d+)-to-(\d+)-percent$")
 VOTING_BAND = re.compile(r"^voting-rights-(\d+)-to-(\d+)-percent$")
 MAX_WHAT_IF_DEPTH = 5
+STORE_NAMES = ("MATCH (c:Company) WHERE (NOT coalesce(c.external, false) OR c.status STARTS WITH 'Dissolved') AND NOT c.number CONTAINS '~' "
+               "RETURN c.number AS number, c.name AS name")
 OFAC_LABEL = {"blocked": "blocked", "possible": "possibly blocked", "none": "not blocked"}
 REGIME_LABEL = {"owned or controlled": "owned or controlled", "possible": "possibly owned or controlled", "none": "not owned or controlled"}
 PLAN = {
@@ -60,8 +62,9 @@ def store_seeds():
         statement = f"MATCH (n)-[l:{relationship}]->(:{label}) WHERE {strong} RETURN DISTINCT {NODE_KEY.format(v='n')} AS id"
         statements[regime] = statement
         found[regime] = sorted(row["id"] for row in connection.execute(statement))
+    names = {row["number"]: row["name"] for row in connection.execute(STORE_NAMES) if row["name"]}
     connection.close()
-    return found, statements
+    return found, statements, names
 
 
 def band(natures, pattern):
@@ -88,7 +91,7 @@ def read_zip(args):
                         continue
                     filed.add(owned)
                     kind = data.get("kind")
-                    if kind not in ("corporate-entity-person-with-significant-control", "individual-person-with-significant-control"):
+                    if kind not in ENTITY_KINDS | {"individual-person-with-significant-control"}:
                         continue
                     natures = data.get("natures_of_control", [])
                     shares = band(natures, SHARE_BAND)
@@ -96,13 +99,11 @@ def read_zip(args):
                     appoints = int(any(n.startswith("right-to-appoint-and-remove") for n in natures))
                     influence = int(any(n.startswith("significant-influence-or-control") for n in natures))
                     fields = (shares[0], shares[1], voting[0], voting[1], appoints, influence, data.get("notified_on", ""))
-                    if kind == "corporate-entity-person-with-significant-control":
+                    if kind in ENTITY_KINDS:
                         identification = data.get("identification") or {}
                         registration = (identification.get("registration_number") or "").strip()
-                        if not registration:
-                            continue
                         country = (identification.get("country_registered") or identification.get("place_registered") or "").strip()
-                        corporate.append((owned, pad(registration), data.get("name", "").replace("\t", " "), country) + fields)
+                        corporate.append((owned, pad(registration) if registration else None, data.get("name", "").replace("\t", " "), country) + fields)
                     else:
                         name = data.get("name", "")
                         if not name.strip():
@@ -118,7 +119,7 @@ def raw_edges(seeds, workers):
     CACHE.mkdir(parents=True, exist_ok=True)
     parts = sorted(SNAPSHOT.glob("*.zip"))
     person_keys = {node[1:] for ids in seeds.values() for node in ids if node.startswith("P")}
-    stamp = ["store-scope"] + [(part.name, part.stat().st_size) for part in parts] + sorted(person_keys)
+    stamp = ["store-scope", "unnumbered-owners"] + [(part.name, part.stat().st_size) for part in parts] + sorted(person_keys)
     cache = CACHE / "raw_edges.pkl"
     if cache.exists():
         stored = pickle.loads(cache.read_bytes())
@@ -136,8 +137,14 @@ def raw_edges(seeds, workers):
             names[row["number"]] = row["name"]
     known = filed | set(names)
     edges = []
+    listed = {node[1:] for ids in seeds.values() for node in ids if node.startswith("C")}
     for owned, number, name, country, *fields in corporate:
-        owner = owner_key(number, name, country) if is_placeholder(number) and number not in known else number
+        if number is None:
+            owner = owner_key("", name, "")
+            if owner not in listed:
+                continue
+        else:
+            owner = owner_key(number, name, country) if is_placeholder(number) and number not in known else number
         if owner == owned:
             continue
         edges.append(edge("C" + owner, "C" + owned, fields))
@@ -541,18 +548,26 @@ def main():
     args = parser.parse_args()
     started = time.time()
     SET_DIR.mkdir(parents=True, exist_ok=True)
-    seeds, statements = store_seeds()
+    seeds, statements, store_names = store_seeds()
     SEEDS_FILE.write_text(json.dumps({"store": DATABASE.name, "statements": statements, "seeds": seeds}, indent=1) + "\n")
     agree, cases = fixture_agreement()
     edges, names, zips, cached = raw_edges(seeds, args.workers)
+    dissolved_names = 0
+    for number, name in store_names.items():
+        if number not in names:
+            names[number] = name
+            dissolved_names += 1
     register = Register(edges)
     uk_leis, parents, all_leis, gleif_cached = gleif_extract()
     log = [f"command: .venv-agent/bin/python scripts/agent_ab_build_set.py",
            "answer key: computed in plain Python from raw files; no graph tool, no Cypher verdict and no store path is read for any answer",
-           "the store supplies only the strongly listed parties (the listing join, shared by both arms); they are frozen in evals/agent_ab/seeds.json",
+           "the store supplies only the strongly listed parties (the listing join, shared by both arms), frozen in evals/agent_ab/seeds.json, "
+           "and the names of dissolved companies, used in question text only",
            f"seeds: ofac {len(seeds['ofac'])}, uk {len(seeds['uk'])}, eu {len(seeds['eu'])}",
            f"rule fixtures (tests/ofac_faq401_fixture, OFAC FAQ 398/399/401, OFSI 4.1, EU 11623/24) through scripts/ownership_rules.py: {agree} of {cases} cases agree",
-           f"raw PSC snapshot: {zips} zips, {len(edges)} current edges kept (corporate with a registration number; persons matching a seed, on any company in the register, the scope of the store and of scripts/independent_walk.py){' (cache)' if cached else ''}",
+           f"raw PSC snapshot: {zips} zips, {len(edges)} current edges kept (corporate and legal-person owners with a registration number, or with none when the owner is a listed party keyed by name as in "
+           f"scripts/independent_walk.py; persons matching a seed, on any company in the register, the scope of the store and of scripts/independent_walk.py){' (cache)' if cached else ''}",
+           f"company names: data/work/company_names.csv, plus {dissolved_names} UK companies it lacks (dissolved) named from the store, so dissolved companies can be asked about",
            f"GLEIF golden copy 2026-12-02{' (cache)' if gleif_cached else ''}"]
     if agree != cases:
         sys.exit("rule fixtures disagree with scripts/ownership_rules.py; key not written")

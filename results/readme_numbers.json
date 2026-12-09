@@ -40,21 +40,21 @@
       ],
       "values": {
         "graph": "59",
-        "flat": "42",
+        "flat": "45",
         "graph_cited": "60",
-        "flat_cited": "52"
+        "flat_cited": "51"
       },
       "claims": [
         {
-          "readme_text": "| All 60 questions | **59** | 42 |",
+          "readme_text": "| All 60 questions | **59** | 45 |",
           "in_readme": true
         },
         {
-          "readme_text": "| Answers citing a source | 60 | 52 |",
+          "readme_text": "| Answers citing a source | 60 | 51 |",
           "in_readme": true
         },
         {
-          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock; run on the 3 Dec store, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 42 |",
+          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 45 |",
           "in_readme": true
         }
       ]
@@ -66,21 +66,21 @@
       ],
       "values": {
         "graph": "58",
-        "flat": "42",
-        "graph_cited": "57",
+        "flat": "49",
+        "graph_cited": "58",
         "flat_cited": "51"
       },
       "claims": [
         {
-          "readme_text": "| **58** | 42 |\n",
+          "readme_text": "| **58** | 49 |\n",
           "in_readme": true
         },
         {
-          "readme_text": "| 57 | 51 |\n",
+          "readme_text": "| 58 | 51 |\n",
           "in_readme": true
         },
         {
-          "readme_text": "| The same with GLM-5 on Amazon Bedrock | 58 against 42 |",
+          "readme_text": "| The same with GLM-5 on Amazon Bedrock | 58 against 49 |",
           "in_readme": true
         }
       ]
@@ -93,9 +93,9 @@
       ],
       "values": {
         "deepseek": "59",
-        "deepseek_flat": "42",
+        "deepseek_flat": "45",
         "glm": "58",
-        "glm_flat": "42"
+        "glm_flat": "49"
       },
       "claims": [
         {
@@ -103,7 +103,7 @@
           "in_readme": true
         },
         {
-          "readme_text": "both answered 42.",
+          "readme_text": "they answered 45 and 49.",
           "in_readme": true
         }
       ]
@@ -116,25 +116,26 @@
       "values": {
         "ds_g_lo": "91.1%",
         "ds_g_hi": "99.7%",
-        "ds_f_lo": "57.5%",
-        "ds_f_hi": "80.1%",
-        "ds_b": "17",
+        "ds_f_lo": "62.8%",
+        "ds_f_hi": "84.2%",
+        "ds_b": "14",
         "ds_c": "0",
-        "ds_p": "0.000015",
+        "ds_p": "0.00012",
         "glm_g_lo": "88.6%",
         "glm_g_hi": "99.1%",
-        "glm_f_lo": "57.5%",
-        "glm_f_hi": "80.1%",
-        "glm_b": "16",
-        "glm_p": "0.000031"
+        "glm_f_lo": "70.1%",
+        "glm_f_hi": "89.4%",
+        "glm_b": "10",
+        "glm_c": "1",
+        "glm_p": "0.012"
       },
       "claims": [
         {
-          "readme_text": "| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 57.5% to 80.1% | 88.6% to 99.1% | 57.5% to 80.1% |",
+          "readme_text": "| 95% interval for all 60 (Wilson) | 91.1% to 99.7% | 62.8% to 84.2% | 88.6% to 99.1% | 70.1% to 89.4% |",
           "in_readme": true
         },
         {
-          "readme_text": "DeepSeek V3.2 got 17 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.000015); GLM-5 got 16 and none (p = 0.000031)",
+          "readme_text": "DeepSeek V3.2 got 14 questions right that it got wrong without it, and none the other way (exact McNemar p = 0.00012); GLM-5 got 10 against 1 (p = 0.012)",
           "in_readme": true
         }
       ]
@@ -923,18 +924,18 @@
         "results/citecheck.txt"
       ],
       "values": {
-        "graph": "500",
-        "graph_2": "500",
-        "graph_3": "494",
-        "graph_4": "98.8",
-        "flat": "317",
-        "flat_2": "315",
-        "flat_3": "307",
-        "flat_4": "96.8"
+        "graph": "524",
+        "graph_2": "523",
+        "graph_3": "507",
+        "graph_4": "96.8",
+        "flat": "304",
+        "flat_2": "301",
+        "flat_3": "287",
+        "flat_4": "94.4"
       },
       "claims": [
         {
-          "readme_text": "With LinkMap, both models cited 500 records: 500 resolve and 494 say what was claimed (98.8%). Without it, 317: 315 resolve and 307 say what was claimed (96.8%).",
+          "readme_text": "With LinkMap, both models cited 524 records: 523 resolve and 507 say what was claimed (96.8%). Without it, 304: 301 resolve and 287 say what was claimed (94.4%).",
           "in_readme": true
         }
       ]

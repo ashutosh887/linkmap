@@ -1,5 +1,5 @@
 SYNC CHECK: every surface against one source (facts/identity.json for who and where, results/ for every number and date)
-run: 2026-12-09 09:40:02 UTC; scripts/sync_check.py --source-only
+run: 2026-12-09 14:43:42 UTC; scripts/sync_check.py --source-only
 headline: {"blocked": 109, "listed": 34, "no_list": 75, "registered": 28, "registered_no_list": 11, "dissolved": 81}; dates: {"register_snapshot": "2026-12-01", "live_checked": "2026-12-08"}
 checks: 17, failures: 0
 

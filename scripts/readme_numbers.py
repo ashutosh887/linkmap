@@ -43,7 +43,7 @@ CHECKS = [
         "claims": [
             "| All 60 questions | **{graph}** | {flat} |",
             "| Answers citing a source | {graph_cited} | {flat_cited} |",
-            "(DeepSeek V3.2 on Amazon Bedrock; run on the 3 Dec store, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | {graph} against {flat} |",
+            "(DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | {graph} against {flat} |",
         ],
     },
     {
@@ -76,8 +76,9 @@ CHECKS = [
         "claims": [
             "answered {deepseek} and {glm} right with LinkMap's eight graph tools",
         ],
-        "equal": [("deepseek_flat", "glm_flat")],
-        "claims_if_equal": ["both answered {deepseek_flat}."],
+        "claims_if_different": ["they answered {deepseek_flat} and {glm_flat}."],
+        "different": [("deepseek_flat", "glm_flat")],
+        "claims_if_same": ["both answered {deepseek_flat}."],
     },
     {
         "name": "Agent A/B intervals and paired tests",
@@ -95,11 +96,12 @@ CHECKS = [
             "glm_f_lo": r"GLM-5 [\s\S]*?All 60 questions \(60\)\n.*\n\s+without it\s+\d+ of 60 \([\d.]+%\), 95% CI ([\d.]+%)",
             "glm_f_hi": r"GLM-5 [\s\S]*?All 60 questions \(60\)\n.*\n\s+without it\s+\d+ of 60 \([\d.]+%\), 95% CI [\d.]+% to ([\d.]+%)",
             "glm_b": r"GLM-5 [\s\S]*?All 60 questions \(60\)\n.*\n.*\n\s+paired: graph only (\d+)",
+            "glm_c": r"GLM-5 [\s\S]*?All 60 questions \(60\)\n.*\n.*\n\s+paired: graph only \d+, flat only (\d+)",
             "glm_p": r"GLM-5 [\s\S]*?All 60 questions \(60\)\n.*\n.*\n.*exact McNemar p = ([\d.]+)",
         },
         "claims": [
             "| 95% interval for all 60 (Wilson) | {ds_g_lo} to {ds_g_hi} | {ds_f_lo} to {ds_f_hi} | {glm_g_lo} to {glm_g_hi} | {glm_f_lo} to {glm_f_hi} |",
-            "DeepSeek V3.2 got {ds_b} questions right that it got wrong without it, and none the other way (exact McNemar p = {ds_p}); GLM-5 got {glm_b} and none (p = {glm_p})",
+            "DeepSeek V3.2 got {ds_b} questions right that it got wrong without it, and none the other way (exact McNemar p = {ds_p}); GLM-5 got {glm_b} against {glm_c} (p = {glm_p})",
         ],
         "zero": ["ds_c"],
     },
@@ -565,6 +567,9 @@ def main():
             if key in raw and raw[key] != "0":
                 problems.append(f"{name}: {key} is {raw[key]} in {', '.join(sources)}, the README and docs/ state none")
         claims = list(check["claims"])
+        for left, right in check.get("different", []):
+            if left in raw and right in raw:
+                claims += check["claims_if_same"] if raw[left] == raw[right] else check["claims_if_different"]
         for left, right in check.get("equal", []):
             if left in raw and right in raw:
                 if raw[left] == raw[right]:
