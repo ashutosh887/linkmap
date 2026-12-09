@@ -64,6 +64,10 @@ if [ "$bytes" -ge "$GITHUB_FILE_LIMIT" ]; then
   [ "$bytes" -lt "$GITHUB_FILE_LIMIT" ] || { echo "still $bytes bytes, over the limit" >&2; exit 1; }
 fi
 
+step "guards: OFAC country conflicts, then common-name birth-month matches"
+"$PYTHON" scripts/ofac_country_guard.py --database "$STAGE/contracts.rl" 2>&1 | tee -a "$LOG"
+"$PYTHON" scripts/common_name_guard.py --database "$STAGE/contracts.rl" --parts "$PARTS_DIR/psc_[0-9]*.tsv" 2>&1 | tee -a "$LOG"
+
 step "final"
 mv "$STAGE/contracts.rl" "$OUT"
 ls -l "$OUT" | tee -a "$LOG"

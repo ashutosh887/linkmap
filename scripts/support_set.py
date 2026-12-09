@@ -15,7 +15,7 @@ OUTPUT = ROOT / "results" / "support_set.txt"
 SCREEN = ROOT / "queries" / "ofac_50_all.cypher"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 STRONG = ("(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
-          "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))")
+          "AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))")
 HOPS = 6
 ROUNDS = 8
 LABEL = "coalesce(CASE WHEN {v}:Company THEN coalesce({v}.name + ' (' + {v}.number + ')', {v}.number) ELSE {v}.name END, elementId({v}))"
@@ -174,6 +174,7 @@ def main():
         "no stake and do not enter the OFAC test, so none is used.",
         "critical: a fact (among all extracted facts) whose removal alone, with everything else re-run, leaves the "
         "company not confirmed (aggregate lower bound below 50).",
+        "under each company, a line starting '-' is a critical fact and a line starting '+' is another fact used.",
         f"store: {args.database.name}, nodes {size['nodes']}, relationships {size['relationships']}",
         f"store sha256 before: {hash_before}",
         f"store sha256 after:  {hash_after}",
@@ -199,6 +200,7 @@ def main():
         lines.append(f"{index}. {name_of[node]}: aggregate {row['lo_pct']:.2f}% to {row['hi_pct']:.2f}%{listed_note}")
         lines.append(f"   facts used: {len(used)}; critical: {len(critical)}")
         lines += [f"   - {describe(fact, edges_by_rel, listings_by_rel)}" for fact in critical]
+        lines += [f"   + {describe(fact, edges_by_rel, listings_by_rel)}" for fact in sorted(used, key=str) if fact not in critical]
         if len(critical) == 1:
             lines.append(f"   This block rests on {len(used)} stored facts; removing this 1 unblocks it, and removing any other alone leaves it blocked.")
         elif critical:

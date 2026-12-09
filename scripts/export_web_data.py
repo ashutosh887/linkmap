@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 
 OWN_FIELDS = "r.shares_lo, r.shares_hi, r.voting_lo, r.voting_hi, r.appoints, r.influence, r.notified_on"
-LISTED_FIELDS = "r.method, r.normalised_name, r.confidence, r.candidates, r.alias_only, r.exact_id, r.match_strength"
+LISTED_FIELDS = "r.method, r.normalised_name, r.confidence, r.candidates, r.alias_only, r.exact_id, r.match_strength, coalesce(r.name_lead, false)"
 EU_LISTED_FIELDS = LISTED_FIELDS + ", r.country_conflict"
 OWNED_FIELDS = OWN_FIELDS + ", r.ceased_on"
 

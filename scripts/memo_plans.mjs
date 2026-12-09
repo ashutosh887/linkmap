@@ -14,7 +14,8 @@ const NAMES = ['effective_ownership', 'threshold_25', 'ownership_chains', 'contr
   'uk_owned_or_controlled', 'eu_owned_or_controlled', 'declared_parents', 'psc_flags', 'owners_on_designation_date', 'one_designation_away',
   'ownership_loops', 'graph_edges'];
 const WITNESS_COUNT_BLOCK = /CALL \{.*?\}\s*(?=MATCH p)/s;
-const numbers = process.argv.slice(2).length ? process.argv.slice(2) : ['13645992', '02873779', '01544410'];
+const demoCompany = JSON.parse(readFileSync(join(root, 'facts', 'identity.json'), 'utf8')).demo_company.number;
+const numbers = process.argv.slice(2).length ? process.argv.slice(2) : [demoCompany, '02873779', '01544410'];
 const relateVersion = JSON.parse(readFileSync(join(root, 'web', 'node_modules', '@relate', 'relate-wasm', 'package.json'), 'utf8')).version;
 
 function statementText(name) {

@@ -55,7 +55,7 @@ RETURN coalesce(o.key, o.number) AS owner_id,
        CASE WHEN eff_lo >= 25 THEN 'confirmed' ELSE 'possible' END AS verdict
 ORDER BY verdict, eff_hi DESC, owner_id",12,1,false,false
 12. ofac_50,US OFAC 50 Percent Rule verdict with the blocking paths.,"MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)
-WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
+WHERE (coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))
 WITH collect(DISTINCT blocker) AS listed
 MATCH (target:Company {number: $number})
 OPTIONAL MATCH (target)<-[:OWNS*1..5]-(up:Company)
@@ -105,14 +105,14 @@ WITH target, collect({name: coalesce(owner.name, owner.number), kind: labels(own
 WITH target, blockers, CASE WHEN total_lo > 100 THEN 100.0 ELSE total_lo END AS lo_pct,
      CASE WHEN total_hi > 100 THEN 100.0 ELSE total_hi END AS hi_pct
 OPTIONAL MATCH (target)-[listing:LISTED_AS]->(:Sanctioned)
-WHERE (coalesce(listing.exact_id, false) OR (listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2))
+WHERE (coalesce(listing.exact_id, false) OR (NOT coalesce(listing.country_conflict, false) AND listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2))
 WITH target, lo_pct, hi_pct, blockers, count(listing) > 0 AS directly_listed
 RETURN target.number AS number, target.name AS name,
        lo_pct, hi_pct,
        lo_pct >= 50 AS confirmed, hi_pct >= 50 AS possible,
        directly_listed, blockers",13,1,false,false
 13. uk_owned_or_controlled,UK OFSI owned-or-controlled verdict with its paths.,"MATCH (blocker)-[l:UK_LISTED_AS]->(:UKDesignated)
-WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
+WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))
 WITH DISTINCT blocker
 MATCH (target:Company {number: $number})
 WHERE EXISTS { MATCH (blocker)-[:OWNS|CONTROLS*1..6]->(target) }
@@ -164,7 +164,7 @@ WITH target,
               control_basis: [c IN control_edges | CASE WHEN c.appoints = 1 THEN 'right to appoint or remove directors' WHEN c.influence = 1 THEN 'significant influence or control' ELSE 'voting rights over 50%' END],
               paths: paths}) AS blockers
 OPTIONAL MATCH (target)-[listing:UK_LISTED_AS]->(:UKDesignated)
-WHERE (coalesce(listing.exact_id, false) OR (listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2))
+WHERE (coalesce(listing.exact_id, false) OR (listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2))
 WITH target, blockers, count(listing) > 0 AS directly_designated
 RETURN target.number AS number, target.name AS name, directly_designated,
        any(b IN blockers WHERE b.holds_over_50) AS owned,
@@ -188,7 +188,7 @@ WITH party, designation, listing,
 RETURN coalesce(party.name, party.number) AS designated_party,
        designation.name AS designation, designation.designated_on AS designated_on,
        CASE WHEN coalesce(listing.exact_id, false) THEN 'registration-number match'
-            WHEN listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
+            WHEN listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
             ELSE 'weak name match' END AS strength,
        owners
 ORDER BY designated_on, designated_party",15,1,false,false
@@ -216,7 +216,7 @@ RETURN coalesce(owner.key, owner.number) AS owner_id,
        labels(owner)[0] AS owner_kind,
        designation.name AS designation, designation.designated_on AS designated_on,
        CASE WHEN coalesce(listing.exact_id, false) THEN 'registration-number match'
-            WHEN listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
+            WHEN listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
             ELSE 'weak name match' END AS strength,
        target.number AS target_number, target.name AS target_name,
        stake.shares_lo AS shares_lo, stake.shares_hi AS shares_hi,
@@ -272,9 +272,9 @@ RETURN size(members) AS size,
        [m IN members | coalesce(m.name, '')] AS names,
        lo_stakes, hi_stakes, circular_lo, circular_hi,
        [m IN members | EXISTS { MATCH (m)-[l:LISTED_AS]->(:Sanctioned)
-                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2) }
+                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2) }
                        OR EXISTS { MATCH (m)-[l:UK_LISTED_AS]->(:UKDesignated)
-                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2) }] AS listed,
+                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2) }] AS listed,
        [m IN members | EXISTS { MATCH (m)-[:LISTED_AS|UK_LISTED_AS]->() }] AS listed_any,
        [m IN members | EXISTS { MATCH (m)-[:HAS_FLAG]->(:Flag) }] AS flagged",20,1,false,false
 20. ownership_loops_long,Ownership loops of 4 to 14 companies.,"MATCH (a:Company)-[:OWNS]->(b:Company)

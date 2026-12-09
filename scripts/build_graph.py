@@ -41,7 +41,7 @@ INDEX_STATEMENTS = (
 
 
 def use_work_dir(work):
-    global WORK, NAMES_FILE, OWNER_COUNTRIES_FILE, SANCTIONS_FILE, SANCTION_IDS_FILE, UK_NAMES_FILE, UK_IDS_FILE, UK_DESIGNATIONS_FILE
+    global WORK, NAMES_FILE, OWNER_COUNTRIES_FILE, SANCTIONS_FILE, SANCTION_IDS_FILE, UK_NAMES_FILE, UK_IDS_FILE, UK_DESIGNATIONS_FILE, EU_NAMES_FILE, EU_BIRTHS_FILE
     WORK = Path(work)
     NAMES_FILE = WORK / "company_names.csv"
     OWNER_COUNTRIES_FILE = WORK / "owner_countries.tsv"
@@ -50,6 +50,8 @@ def use_work_dir(work):
     UK_NAMES_FILE = WORK / "uk_sanctions.csv"
     UK_IDS_FILE = WORK / "uk_sanction_ids.csv"
     UK_DESIGNATIONS_FILE = WORK / "uk_designations.csv"
+    EU_NAMES_FILE = WORK / "eu_sanctions.csv"
+    EU_BIRTHS_FILE = WORK / "eu_births.csv"
 
 
 use_work_dir(ROOT / "data" / "work")
@@ -327,7 +329,71 @@ def relationship_type(row):
     return "OWNS" if row["shares_lo"] else "CONTROLS"
 
 
-def select(parts, max_companies, registry, countries):
+def load_eu_individual_dobs():
+    dobs = defaultdict(list)
+    if not EU_BIRTHS_FILE.exists():
+        return dobs
+    with open(EU_BIRTHS_FILE, newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if not row["birth_year"].isdigit():
+                continue
+            year = int(row["birth_year"])
+            if row["birth_month"].isdigit():
+                month = person_matching.month_index(year, int(row["birth_month"]))
+                dobs[row["list_id"]].append((month, month, 1))
+            else:
+                dobs[row["list_id"]].append((person_matching.month_index(year, 1), person_matching.month_index(year, 12), 0))
+    return dobs
+
+
+def listed_individual_names():
+    names = defaultdict(list)
+    sources = ((SANCTIONS_FILE, "sdn_id", person_matching.load_sdn_individual_dobs()),
+               (UK_NAMES_FILE, "uk_id", person_matching.load_uk_individual_dobs()),
+               (EU_NAMES_FILE, "list_id", load_eu_individual_dobs()))
+    for path, id_column, dobs in sources:
+        if not path.exists():
+            continue
+        with open(path, newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                if row["type"] == "individual":
+                    names[row["normalised_name"]].append(dobs.get(row[id_column], []))
+    return names
+
+
+def outer_tokens(normalised):
+    tokens = normalised.split()
+    return (tokens[0], tokens[-1]) if len(tokens) >= 2 else None
+
+
+def by_outer_tokens(names):
+    index = defaultdict(list)
+    for name in names:
+        if len(name.split()) > 2:
+            index[outer_tokens(name)].append(name)
+    return index
+
+
+def could_be_listed(names, outer, name, year, month):
+    normalised = person_normalised(name)
+    if len(normalised.split()) < 2:
+        return False
+    dated = year.isdigit() and month.isdigit()
+    born = person_matching.month_index(int(year), int(month)) if dated else None
+    if normalised in names and (not dated or any(not dobs or any(first <= born <= last for first, last, _ in dobs) for dobs in names[normalised])):
+        return True
+    longer = [listed for listed in outer.get(outer_tokens(normalised), ()) if set(normalised.split()) < set(listed.split())]
+    return dated and any(precise and first <= born <= last for listed in longer for dobs in names[listed] for first, last, precise in dobs)
+
+
+def listed_name_holdings(parts):
+    names = listed_individual_names()
+    outer = by_outer_tokens(names)
+    return {pad_number(row["company_number"]) for row in rows(parts)
+            if row["kind"] == "I" and could_be_listed(names, outer, row["name"], row["birth_year"], row["birth_month"])}
+
+
+def select(parts, max_companies, registry, countries, held=()):
     global KNOWN_NUMBERS
     registered = set()
     corporate_rows = []
@@ -352,6 +418,9 @@ def select(parts, max_companies, registry, countries):
         if row["name"] and not companies[owner]:
             companies[owner] = row["name"]
         chosen.append((owned, owner, row))
+    for number in sorted(held):
+        if not max_companies or len(companies) < max_companies:
+            companies.setdefault(number, "")
     return registered, companies, chosen
 
 
@@ -466,7 +535,7 @@ def database_bytes(database):
     return sum(p.stat().st_size for p in database.rglob("*") if p.is_file())
 
 
-STRONG_NAME = "l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2"
+STRONG_NAME = "l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2"
 
 
 def listing_counts(database, relationship):
@@ -557,8 +626,12 @@ def main():
     started = time.time()
     registry = load_company_names()
     countries = load_owner_countries()
-    registered, companies, corporate_edges = select(parts, args.max_companies, registry, countries)
+    held = listed_name_holdings(parts)
+    registered, companies, corporate_edges = select(parts, args.max_companies, registry, countries, held)
     stats = defaultdict(int)
+    stats["companies_held_by_a_listed_name"] = len(held)
+    corporate = {number for owned, owner, _ in corporate_edges for number in (owned, owner)}
+    stats["companies_held_by_a_listed_name_outside_corporate_graph"] = len(held - corporate)
     files, register_counts = write_graph(parts, registered, companies, corporate_edges, registry, stats, args.csv_dir)
     transfers.extend_graph(sys.modules[__name__], files, args.csv_dir, WORK, args.ceased_scope)
     run_import(files, args.database, args.csv_dir)

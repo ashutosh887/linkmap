@@ -21,6 +21,11 @@ COUNT = ("MATCH (n) WITH count(n) AS nodes, sum(size(keys(n))) AS nprops "
          "OPTIONAL MATCH ()-[r]->() RETURN nodes, nprops, count(r) AS rels, sum(size(keys(r))) AS rprops")
 
 
+
+def without_home(text):
+    root = str(Path(__file__).resolve().parents[2])
+    return text.replace(root + "/", "").replace(str(Path.home()), "~")
+
 def docker(*args):
     return subprocess.run(["docker", *args], capture_output=True, text=True).stdout.strip()
 
@@ -108,7 +113,7 @@ def main():
         lines.append(f"  by nodes plus relationships: {by_elements:.0f} MB; by nodes, relationships and properties: {by_props:.0f} MB; range {low:.0f} to {high:.0f} MB (vectors excluded, as Community stores none)")
         lines.append(f"  push time scaled the same way: about {lv['push_s'] * (full['nodes'] + full['rels']) / (src['nodes'] + src['rels']) / 60:.0f} minutes for dry run, push and second push together over loopback")
         lines.append("  for sizing: the Aura instance must hold the store files plus the indexes Aura builds for the 8 uniqueness constraints; Person.name_vec and ListedName.vec add 128 bytes of INTEGER8 per vector before overhead if pushed without --drop-vectors")
-    OUT.write_text("\n".join(lines) + "\n")
+    OUT.write_text(without_home("\n".join(lines) + "\n"))
     print("\n".join(lines))
 
 

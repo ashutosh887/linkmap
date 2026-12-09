@@ -3,9 +3,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 QUERIES = ROOT / "queries"
 ROUNDS = 8
-STRONG_PLAIN = "coalesce({v}.exact_id, false) OR ({v}.candidates = 1 AND NOT {v}.alias_only AND size(split({v}.normalised_name, ' ')) >= 2)"
+STRONG_PLAIN = "coalesce({v}.exact_id, false) OR ({v}.candidates = 1 AND (NOT {v}.alias_only OR {v}.match_strength = 'dob_match') AND NOT coalesce({v}.name_lead, false) AND size(split({v}.normalised_name, ' ')) >= 2)"
 STRONG_GUARDED = ("coalesce({v}.exact_id, false) OR (NOT coalesce({v}.country_conflict, false) AND {v}.candidates = 1 "
-                  "AND NOT {v}.alias_only AND size(split({v}.normalised_name, ' ')) >= 2)")
+                  "AND (NOT {v}.alias_only OR {v}.match_strength = 'dob_match') AND NOT coalesce({v}.name_lead, false) AND size(split({v}.normalised_name, ' ')) >= 2)")
 SHARED = "r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL"
 CONTROL = "(r.appoints = 1 OR r.influence = 1 OR r.voting_lo >= 50)"
 MAJORITY = "(r.appoints = 1 OR r.voting_lo >= 50)"
@@ -13,6 +13,8 @@ UK_LO = "r.shares_lo + CASE WHEN r.shares_lo IN [25, 50] AND r.shares_hi > r.sha
 CONTROL_BASIS = ("[c IN control_edges | CASE WHEN c.appoints = 1 THEN 'right to appoint or remove directors' "
                  "WHEN c.influence = 1 THEN 'significant influence or control' ELSE 'voting rights over 50%' END]")
 NAME = "coalesce({v}.name, {v}.number)"
+IN_FORCE = ("(coalesce({v}.notified_on, '') = '' OR {v}.notified_on <= $asof) "
+            "AND (coalesce({v}.ceased_on, '') = '' OR {v}.ceased_on > $asof)")
 AGGREGATE_REGIMES = {
     "ofac_50": {"rel": "LISTED_AS", "label": "Sanctioned", "strong": STRONG_GUARDED, "walk": "OWNS", "control": False},
     "eu_owned_or_controlled": {"rel": "EU_LISTED_AS", "label": "EUDesignated", "strong": STRONG_GUARDED, "walk": "OWNS|CONTROLS", "control": True},
@@ -21,18 +23,21 @@ AGGREGATE_REGIMES = {
 UK_REGIME = {"rel": "UK_LISTED_AS", "label": "UKDesignated", "strong": STRONG_PLAIN}
 
 
-def seed(regime, distinct):
-    head = f"MATCH (blocker)-[l:{regime['rel']}]->(:{regime['label']})\nWHERE ({regime['strong'].format(v='l')})\n"
+def seed(regime, distinct, asof=False):
+    dated = " AND coalesce(d.designated_on, '') <> '' AND d.designated_on <= $asof" if asof else ""
+    head = f"MATCH (blocker)-[l:{regime['rel']}]->({'d' if asof else ''}:{regime['label']})\nWHERE ({regime['strong'].format(v='l')}){dated}\n"
     return head + ("WITH DISTINCT blocker\n" if distinct else "WITH collect(DISTINCT blocker) AS listed\n")
 
 
-def stake_sum(members, column, owned, adjust=None):
+def stake_sum(members, column, owned, adjust=None, asof=False):
     value = adjust or f"r.{column}"
-    return f"reduce(t = 0.0, s IN [({owned})<-[r:OWNS]-(o) WHERE o IN {members} AND {SHARED} | {value}] | t + s)"
+    kinds, dated = ("OWNS|OWNED", f" AND {IN_FORCE.format(v='r')}") if asof else ("OWNS", "")
+    return f"reduce(t = 0.0, s IN [({owned})<-[r:{kinds}]-(o) WHERE o IN {members} AND {SHARED}{dated} | {value}] | t + s)"
 
 
-def any_edge(members, owned, condition):
-    return f"size([({owned})<-[r:OWNS|CONTROLS]-(o) WHERE o IN {members} AND {condition} | 1]) > 0"
+def any_edge(members, owned, condition, asof=False):
+    kinds, dated = ("OWNS|OWNED|CONTROLS", f" AND {IN_FORCE.format(v='r')}") if asof else ("OWNS|CONTROLS", "")
+    return f"size([({owned})<-[r:{kinds}]-(o) WHERE o IN {members} AND {condition}{dated} | 1]) > 0"
 
 
 def aggregate_round(step, carry, control):
@@ -46,12 +51,12 @@ def aggregate_round(step, carry, control):
     return f"WITH {carry}, closure,\n     " + ",\n     ".join(lines) + "\n"
 
 
-def uk_round(step, carry):
+def uk_round(step, carry, asof=False):
     lines = []
     for bound in ("lo", "hi"):
         previous = f"{bound}{step - 1}"
-        total = stake_sum(previous, f"shares_{bound}", "c", UK_LO if bound == "lo" else None)
-        lines.append(f"{previous} + [c IN closure WHERE NOT c IN {previous} AND ({total} > 50 OR {any_edge(previous, 'c', MAJORITY)})] AS {bound}{step}")
+        total = stake_sum(previous, f"shares_{bound}", "c", UK_LO if bound == "lo" else None, asof)
+        lines.append(f"{previous} + [c IN closure WHERE NOT c IN {previous} AND ({total} > 50 OR {any_edge(previous, 'c', MAJORITY, asof)})] AS {bound}{step}")
     return f"WITH {carry}, closure,\n     " + ",\n     ".join(lines) + "\n"
 
 
@@ -129,34 +134,38 @@ def ofac_summary_statement(regime):
                    "ORDER BY confirmed DESC, lo_pct DESC, number\n")
 
 
-def uk_statement(single):
+def uk_statement(single, asof=False):
     regime = UK_REGIME
     rel, label = regime["rel"], regime["label"]
-    text = seed(regime, distinct=True)
+    walk = "OWNS|OWNED|CONTROLS" if asof else "OWNS|CONTROLS"
+    path_in_force = f" AND all(r IN relationships(p) WHERE {IN_FORCE.format(v='r')})" if asof else ""
+    edge_in_force = f" AND {IN_FORCE.format(v='r')}" if asof else ""
+    own_label, own_dated = ("own", " AND coalesce(own.designated_on, '') <> '' AND own.designated_on <= $asof") if asof else ("", "")
+    text = seed(regime, distinct=True, asof=asof)
     if single:
         text += ("MATCH (target:Company {number: $number})\n"
-                 "WHERE EXISTS { MATCH (blocker)-[:OWNS|CONTROLS*1..6]->(target) }\n"
-                 "OPTIONAL MATCH (target)<-[:OWNS|CONTROLS*1..5]-(up:Company)\n"
+                 f"WHERE EXISTS {{ MATCH (blocker)-[:{walk}*1..6]->(target) }}\n"
+                 f"OPTIONAL MATCH (target)<-[:{walk}*1..5]-(up:Company)\n"
                  "WITH blocker, target, [target] + [n IN collect(DISTINCT up) WHERE n <> target] AS closure\n")
         carry = "blocker, target"
     else:
-        text += ("MATCH (blocker)-[:OWNS|CONTROLS*1..6]->(down:Company)\n"
+        text += (f"MATCH (blocker)-[:{walk}*1..6]->(down:Company)\n"
                  "WITH blocker, collect(DISTINCT down) AS closure\n")
         carry = "blocker"
-    text += rounds(carry, "[blocker]", uk_round)
+    text += rounds(carry, "[blocker]", lambda step, c: uk_round(step, c, asof))
     text += f"WITH {carry}, closure, lo{ROUNDS} AS held_lo, hi{ROUNDS} AS held_hi\n"
     if not single:
         text += "UNWIND closure AS target\n"
     text += ("WITH blocker, target, held_lo, held_hi,\n"
-             f"     {stake_sum('held_lo', 'shares_lo', 'target', UK_LO)} AS raw_lo,\n"
-             f"     {stake_sum('held_hi', 'shares_hi', 'target')} AS raw_hi,\n"
-             f"     [(target)<-[r:OWNS|CONTROLS]-(o) WHERE o IN held_lo AND {CONTROL} | r] AS control_edges\n"
+             f"     {stake_sum('held_lo', 'shares_lo', 'target', UK_LO, asof)} AS raw_lo,\n"
+             f"     {stake_sum('held_hi', 'shares_hi', 'target', None, asof)} AS raw_hi,\n"
+             f"     [(target)<-[r:{walk}]-(o) WHERE o IN held_lo AND {CONTROL}{edge_in_force} | r] AS control_edges\n"
              "WITH blocker, target, held_hi, control_edges,\n"
              "     CASE WHEN raw_lo > 100 THEN 100.0 ELSE raw_lo END AS lo_pct,\n"
              "     CASE WHEN raw_hi > 100 THEN 100.0 ELSE raw_hi END AS hi_pct\n"
              "WHERE hi_pct > 50 OR size(control_edges) > 0\n"
              "WITH blocker, target, control_edges, lo_pct, hi_pct,\n"
-             "     [p = (blocker)-[:OWNS|CONTROLS*1..6]->(target) WHERE all(n IN nodes(p)[1..-1] WHERE n IN held_hi) | "
+             f"     [p = (blocker)-[:{walk}*1..6]->(target) WHERE all(n IN nodes(p)[1..-1] WHERE n IN held_hi){path_in_force} | "
              f"[n IN nodes(p) | {NAME.format(v='n')}]][..5] AS paths\n"
              "WITH target,\n"
              f"     collect({{name: {NAME.format(v='blocker')}, kind: labels(blocker)[0],\n"
@@ -167,7 +176,8 @@ def uk_statement(single):
              "              controls: size(control_edges) > 0,\n"
              f"              control_basis: {CONTROL_BASIS},\n"
              "              paths: paths}) AS blockers\n"
-             f"OPTIONAL MATCH (target)-[listing:{rel}]->(:{label})\nWHERE ({regime['strong'].format(v='listing')})\n"
+             f"OPTIONAL MATCH (target)-[listing:{rel}]->({own_label}:{label})\nWHERE ({regime['strong'].format(v='listing')})"
+             f"{own_dated}\n"
              "WITH target, blockers, count(listing) > 0 AS directly_designated\n"
              "RETURN target.number AS number, target.name AS name, directly_designated,\n"
              "       any(b IN blockers WHERE b.holds_over_50) AS owned,\n"
@@ -226,6 +236,8 @@ def statements():
     written["one_designation_away"] = one_designation_away_statement()
     written["uk_owned_or_controlled"] = uk_statement(single=True)
     written["uk_owned_or_controlled_all"] = uk_statement(single=False)
+    written["uk_owned_or_controlled_as_of"] = uk_statement(single=True, asof=True)
+    written["uk_owned_or_controlled_all_as_of"] = uk_statement(single=False, asof=True)
     return written
 
 

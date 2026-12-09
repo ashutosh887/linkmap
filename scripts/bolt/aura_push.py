@@ -22,6 +22,11 @@ REL_KEY = "push_key"
 VECTOR_PROPERTIES = ["name_vec", "vec"]
 
 
+
+def without_home(text):
+    root = str(Path(__file__).resolve().parents[2])
+    return text.replace(root + "/", "").replace(str(Path.home()), "~")
+
 def load_credentials(env_file):
     creds = {}
     if env_file and Path(env_file).exists():
@@ -221,7 +226,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
         if args.report:
-            Path(args.report).write_text("\n".join(lines) + "\n")
+            Path(args.report).write_text(without_home("\n".join(lines) + "\n"))
     return lines
 
 

@@ -33,7 +33,7 @@ WORKERS = 4
 COMPARED = ("branches", "root_gap", "root_flag_types")
 LISTED_COMPANIES = (
     "MATCH (n:Company)-[l:LISTED_AS]->(:Sanctioned) "
-    "WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)) "
+    "WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)) "
     "RETURN DISTINCT n.number AS number"
 )
 

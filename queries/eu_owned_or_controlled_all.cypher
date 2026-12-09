@@ -1,5 +1,5 @@
 MATCH (blocker)-[l:EU_LISTED_AS]->(:EUDesignated)
-WHERE (coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
+WHERE (coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))
 WITH collect(DISTINCT blocker) AS listed
 UNWIND listed AS source
 OPTIONAL MATCH (source)-[:OWNS|CONTROLS*1..6]->(down:Company)
@@ -50,6 +50,6 @@ WITH target, collect({name: coalesce(owner.name, owner.number), kind: labels(own
               controls: size(control_edges) > 0, control_basis: [c IN control_edges | CASE WHEN c.appoints = 1 THEN 'right to appoint or remove directors' WHEN c.influence = 1 THEN 'significant influence or control' ELSE 'voting rights over 50%' END]}) AS blockers,
      sum(lo_pct) AS total_lo, sum(hi_pct) AS total_hi
 OPTIONAL MATCH (target)-[listing:EU_LISTED_AS]->(:EUDesignated)
-WHERE (coalesce(listing.exact_id, false) OR (NOT coalesce(listing.country_conflict, false) AND listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2))
+WHERE (coalesce(listing.exact_id, false) OR (NOT coalesce(listing.country_conflict, false) AND listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2))
 WITH target, blockers, count(listing) > 0 AS directly_listed
 RETURN target.number AS number, target.name AS name, directly_listed, blockers

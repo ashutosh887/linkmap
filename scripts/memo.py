@@ -17,6 +17,12 @@ ROOT = Path(__file__).resolve().parent.parent
 QUERY_DIR = ROOT / "queries"
 RELATE = Path.home() / ".local" / "bin" / "relate"
 QUERY_NAMES = ["effective_ownership", "threshold_25", "ownership_chains", "control_paths", "witness", "incomplete_branches"]
+LEAD_WORDS = {
+    "name_only": "name match",
+    "dob_conflict": "name match, birth month/year differs",
+    "common_name": "name and birth month/year match, but many holders share that name",
+    "nationality_conflict": "name and birth month/year match, but their nationality and residence differ from the list",
+}
 SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owners_on_designation_date", "one_designation_away",
                          "eu_owned_or_controlled", "un_owned_or_controlled", "declared_parents", "regimes_loaded"]
 DEPTH_PATTERN = re.compile(r"\*1\.\.\d+")
@@ -291,7 +297,12 @@ def render_text(memo):
     if not memo["owners_on_designation_date"]:
         lines.append("    no UK-designated party in this company's ownership chain, or no ceased-stake records kept for it")
     for party in memo["owners_on_designation_date"]:
-        lines.append(f"    {party['designated_party']} designated {party['designated_on']} ({party['strength']})")
+        if party["strength"] == "weak name match":
+            words = LEAD_WORDS.get(party.get("match_strength") or "", "name match only")
+            lines.append(f"    {party['designated_party']} shares a name with the UK list entry {party['designation']}, designated {party['designated_on']} ({party['strength']})")
+            lines.append(f"      a lead, not a designated person: {words}")
+        else:
+            lines.append(f"    {party['designated_party']} designated {party['designated_on']} ({party['strength']})")
         if not party["owners"]:
             lines.append("      no owner on record on that date")
         for holder in party["owners"]:

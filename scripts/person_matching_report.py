@@ -36,7 +36,7 @@ def person_edges(database, relationship, label, id_property):
 
 
 def strong(edge):
-    return edge["candidates"] == 1 and not edge["alias_only"] and edge["tokens"] >= 2
+    return edge["candidates"] == 1 and (not edge["alias_only"] or edge["strength"] == "dob_match") and edge["tokens"] >= 2
 
 
 def raw_sdn_dob_text():

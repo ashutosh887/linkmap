@@ -144,7 +144,8 @@ def raw_edges(seeds, workers):
         if owner not in names and name:
             names.setdefault(owner, name)
     in_store = {item["owner"] for item in edges} | {item["owned"] for item in edges} | \
-        {node for ids in seeds.values() for node in ids if node.startswith("C")}
+        {node for ids in seeds.values() for node in ids if node.startswith("C")} | \
+        {"C" + owned for owned, *_ in personal if owned in known}
     for owned, key, *fields in personal:
         if "C" + owned in in_store:
             edges.append(edge("P" + key, "C" + owned, fields))
@@ -546,12 +547,12 @@ def main():
     edges, names, zips, cached = raw_edges(seeds, args.workers)
     register = Register(edges)
     uk_leis, parents, all_leis, gleif_cached = gleif_extract()
-    log = [f"command: /tmp/lmagentvenv/bin/python scripts/agent_ab_build_set.py",
+    log = [f"command: .venv-agent/bin/python scripts/agent_ab_build_set.py",
            "answer key: computed in plain Python from raw files; no graph tool, no Cypher verdict and no store path is read for any answer",
            "the store supplies only the strongly listed parties (the listing join, shared by both arms); they are frozen in evals/agent_ab/seeds.json",
            f"seeds: ofac {len(seeds['ofac'])}, uk {len(seeds['uk'])}, eu {len(seeds['eu'])}",
            f"rule fixtures (tests/ofac_faq401_fixture, OFAC FAQ 398/399/401, OFSI 4.1, EU 11623/24) through scripts/ownership_rules.py: {agree} of {cases} cases agree",
-           f"raw PSC snapshot: {zips} zips, {len(edges)} current edges kept (corporate with a registration number; persons matching a seed, on a company in the corporate graph, the scope of the store and of scripts/independent_walk.py){' (cache)' if cached else ''}",
+           f"raw PSC snapshot: {zips} zips, {len(edges)} current edges kept (corporate with a registration number; persons matching a seed, on any company in the register, the scope of the store and of scripts/independent_walk.py){' (cache)' if cached else ''}",
            f"GLEIF golden copy 2026-12-02{' (cache)' if gleif_cached else ''}"]
     if agree != cases:
         sys.exit("rule fixtures disagree with scripts/ownership_rules.py; key not written")

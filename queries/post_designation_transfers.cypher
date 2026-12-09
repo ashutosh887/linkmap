@@ -22,7 +22,7 @@ RETURN coalesce(owner.key, owner.number) AS owner_id,
        labels(owner)[0] AS owner_kind,
        designation.name AS designation, designation.designated_on AS designated_on,
        CASE WHEN coalesce(listing.exact_id, false) THEN 'registration-number match'
-            WHEN listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
+            WHEN listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
             ELSE 'weak name match' END AS strength,
        target.number AS target_number, target.name AS target_name,
        stake.shares_lo AS shares_lo, stake.shares_hi AS shares_hi,

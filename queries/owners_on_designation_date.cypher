@@ -15,7 +15,8 @@ WITH party, designation, listing,
 RETURN coalesce(party.name, party.number) AS designated_party,
        designation.name AS designation, designation.designated_on AS designated_on,
        CASE WHEN coalesce(listing.exact_id, false) THEN 'registration-number match'
-            WHEN listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
+            WHEN listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2 THEN 'unique name match'
             ELSE 'weak name match' END AS strength,
+       listing.match_strength AS match_strength,
        owners
 ORDER BY designated_on, designated_party

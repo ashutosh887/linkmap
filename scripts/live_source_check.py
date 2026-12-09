@@ -38,11 +38,14 @@ TITLES = {"mr", "mrs", "ms", "miss", "mx", "dr", "sir", "dame", "lady", "lord", 
 MONTHS = {name: index for index, name in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], 1)}
 STRONG = ("(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
-          "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))")
+          "AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))")
 CONFIRMED_LINE = "all-blockers confirmed (lo>=50): "
 OWNER_PATH = ("[[coalesce(owner.name, owner.number), coalesce(target.name, target.number)]]", "[[owner.id, target.id]]")
 RULE_PATH = ("reverse([n IN nodes(p) | coalesce(n.name, n.number)]) + [coalesce(target.name, target.number)]",
              "reverse([n IN nodes(p) | n.id]) + [target.id]")
+
+
+RETRIES = 4
 
 
 class Fetcher:
@@ -68,12 +71,19 @@ class Fetcher:
             time.sleep(wait)
         request = urllib.request.Request(url, headers={"User-Agent": AGENT})
         fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-        try:
-            with urllib.request.urlopen(request, timeout=180) as response:
-                data, status = response.read(), response.status
-                modified = response.headers.get("Last-Modified", "")
-        except urllib.error.HTTPError as error:
-            data, status, modified = b"", error.code, ""
+        for attempt in range(RETRIES):
+            try:
+                with urllib.request.urlopen(request, timeout=180) as response:
+                    data, status = response.read(), response.status
+                    modified = response.headers.get("Last-Modified", "")
+                break
+            except urllib.error.HTTPError as error:
+                data, status, modified = b"", error.code, ""
+                break
+            except (ConnectionError, TimeoutError, urllib.error.URLError):
+                if attempt == RETRIES - 1:
+                    raise
+                time.sleep(PAUSE_SECONDS * 5 * (attempt + 1))
         self.last = time.monotonic()
         self.fresh += 1
         meta = {"url": url, "status": status, "fetched_at": fetched_at, "last_modified": modified}

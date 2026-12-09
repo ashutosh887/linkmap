@@ -20,9 +20,9 @@ FOUR_COUNTS = ROOT / "results/lv_four_regime_counts.txt"
 FOUR_TSV = ROOT / "results/lv_four_regime_verdicts.tsv"
 UK_NAMES = ROOT / "data/work/company_names.csv"
 STRONG = {
-    "LISTED_AS": "coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)",
-    "UK_LISTED_AS": "coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)",
-    "EU_LISTED_AS": "coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)",
+    "LISTED_AS": "coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)",
+    "UK_LISTED_AS": "coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)",
+    "EU_LISTED_AS": "coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)",
 }
 REGIME_OF = {"LISTED_AS": "OFAC", "UK_LISTED_AS": "UK", "EU_LISTED_AS": "EU"}
 QUERY_OF = {"ofac": "ofac_50", "uk": "uk_owned_or_controlled", "eu": "eu_owned_or_controlled"}

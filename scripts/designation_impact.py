@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATABASE = ROOT / "linkmap.rl"
 RESULTS = ROOT / "results"
 MAX_HOPS = 6
-STRONG = "(coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))"
+STRONG = "(coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))"
 EDGES = ("MATCH (a)-[r:OWNS]->(b:Company) WHERE r.shares_lo IS NOT NULL AND r.shares_hi IS NOT NULL "
          "RETURN id(a) AS src, id(b) AS dst, r.shares_lo AS lo, r.shares_hi AS hi")
 NODE = "MATCH (n) WHERE id(n) = $id RETURN labels(n)[0] AS kind, n.name AS name, n.number AS number"

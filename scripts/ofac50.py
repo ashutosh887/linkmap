@@ -21,8 +21,8 @@ ENTITY_BLOCKERS_ONLY = ("MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)", "MATCH (
 DOB_MATCHED_PERSONS = ("MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)\nWHERE (",
                        "MATCH (blocker)-[l:LISTED_AS]->(:Sanctioned)\nWHERE (blocker:Company OR l.match_strength = 'dob_match') AND (")
 WEAK_RULE = ("strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, "
-             "not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops")
-STRONG = "(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))"
+             "not via alias only unless the birth month and year also match, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops")
+STRONG = "(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))"
 
 
 def run(statement, parameters=None):
@@ -47,15 +47,20 @@ def memo(number):
         print(f"  {blocker['name']}: {blocker['lo_pct']:.2f}% to {blocker['hi_pct']:.2f}% over {blocker['chains']} chain(s)")
 
 
-def summarise(label, rows):
+def summarise(label, rows, off_register=frozenset()):
     confirmed = [row for row in rows if row["confirmed"]]
     possible_only = [row for row in rows if not row["confirmed"]]
+    live = [row for row in confirmed if row["number"] not in off_register]
     return [
         f"{label} companies with aggregate hi>=50 (confirmed or possible): {len(rows)}",
         f"{label} confirmed (lo>=50): {len(confirmed)}",
         f"{label} possible only (lo<50, hi>=50): {len(possible_only)}",
         f"{label} confirmed and directly listed: {sum(row['directly_listed'] for row in confirmed)}",
         f"{label} confirmed, blocked but on no list: {sum(not row['directly_listed'] for row in confirmed)}",
+        f"{label} confirmed and still on the register (not dissolved): {len(live)}",
+        f"{label} confirmed, on the register and directly listed: {sum(row['directly_listed'] for row in live)}",
+        f"{label} confirmed, on the register, blocked but on no list: {sum(not row['directly_listed'] for row in live)}",
+        f"{label} confirmed but dissolved (on_register = false): {len(confirmed) - len(live)}",
         f"{label} possible only, on no list: {sum(not row['directly_listed'] for row in possible_only)}",
         f"{label} blocked-or-possible but on no list: {sum(not row['directly_listed'] for row in rows)}",
         f"{label} aggregate lo at the 100 cap: {sum(row['lo_pct'] >= 100 for row in rows)}",
@@ -78,10 +83,12 @@ def store_wide():
     lines += [f"of which listed by exact registration number {row['label']}: {row['n']}" for row in exact]
     weak = run(f"MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE NOT ({STRONG}) RETURN labels(n)[0] AS label, count(DISTINCT n) AS n ORDER BY label")
     lines += [f"weakly listed nodes (excluded) {row['label']}: {row['n']}" for row in weak]
-    lines += summarise("all-blockers", run(statement))
-    lines += summarise("company-blockers-only", run(statement.replace(*ENTITY_BLOCKERS_ONLY)))
+    off_register = {row["number"] for row in run("MATCH (c:Company) WHERE c.on_register = false RETURN c.number AS number")}
+    lines.append(f"dissolved companies with a verdict (on_register = false, scripts/register_status.py): {len(off_register)}")
+    lines += summarise("all-blockers", run(statement), off_register)
+    lines += summarise("company-blockers-only", run(statement.replace(*ENTITY_BLOCKERS_ONLY)), off_register)
     assert DOB_MATCHED_PERSONS[0] in statement
-    lines += summarise("company-and-dob-matched-person-blockers", run(statement.replace(*DOB_MATCHED_PERSONS)))
+    lines += summarise("company-and-dob-matched-person-blockers", run(statement.replace(*DOB_MATCHED_PERSONS)), off_register)
     for row in run("MATCH (n:Person)-[l:LISTED_AS]->(:Sanctioned) RETURN coalesce(l.match_strength, 'unlabelled') AS s, "
                    "count(DISTINCT n) AS n ORDER BY s"):
         lines.append(f"listed Person nodes by match_strength {row['s']}: {row['n']}")

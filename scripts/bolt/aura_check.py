@@ -20,6 +20,11 @@ EXAMPLES = ["07387595", "02873779", "01544410", "00238937", "16268871", "0157331
 DEPTH = 4
 
 
+
+def without_home(text):
+    root = str(Path(__file__).resolve().parents[2])
+    return text.replace(root + "/", "").replace(str(Path.home()), "~")
+
 def memo_statements():
     names = memo.QUERY_NAMES + memo.SCREENING_QUERY_NAMES
     texts = [memo.load_query(n, DEPTH) for n in memo.QUERY_NAMES]
@@ -98,7 +103,7 @@ def main():
             note("  " + d)
     note(f"total: {same} identical, {differ} different, over {len(args.numbers)} companies")
     if args.report:
-        Path(args.report).write_text("\n".join(lines) + "\n")
+        Path(args.report).write_text(without_home("\n".join(lines) + "\n"))
     return lines
 
 

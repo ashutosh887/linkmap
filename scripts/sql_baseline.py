@@ -24,7 +24,7 @@ VERDICTS = ROOT / "results" / "sanctions_verdicts.tsv"
 OUTPUT = ROOT / "results" / "sql_baseline.txt"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 STRONG = ("(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
-          "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))")
+          "AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))")
 EDGE_COLUMNS = ("elementId(o) AS owner, o.number AS owner_number, elementId(c) AS owned, "
                 "c.number AS owned_number, r.shares_lo AS lo, r.shares_hi AS hi")
 LISTED_STATEMENT = (f"MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE {STRONG} "

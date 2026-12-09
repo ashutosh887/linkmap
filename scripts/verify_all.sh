@@ -34,7 +34,7 @@ trap cleanup EXIT
 
 : > "$REPORT"
 emit() {
-  echo "$1" | tee -a "$REPORT"
+  echo "$1" | sed -e "s#$ROOT/##g" -e "s#$HOME#~#g" | tee -a "$REPORT"
 }
 
 step() {
@@ -51,7 +51,7 @@ step() {
   else
     FAILED=$((FAILED + 1))
     emit "FAIL $name (${took}s, exit $code)"
-    tail -n 15 "$log" | sed 's/^/     /' | tee -a "$REPORT"
+    tail -n 15 "$log" | sed -e 's/^/     /' -e "s#$ROOT/##g" -e "s#$HOME#~#g" | tee -a "$REPORT"
   fi
 }
 

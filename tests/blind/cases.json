@@ -1,0 +1,1572 @@
+{
+  "written_by": "A Claude agent working blind from the published OFAC, OFSI and EU Council guidance texts only; no repository code, README or app was opened or read.",
+  "written_on": "2026-12-08",
+  "sources": {
+    "ofac_faq_398": "https://ofac.treasury.gov/faqs/398",
+    "ofac_faq_399": "https://ofac.treasury.gov/faqs/399",
+    "ofac_faq_401": "https://ofac.treasury.gov/faqs/401",
+    "ofac_2014_guidance": "https://ofac.treasury.gov/media/6186/download?inline",
+    "ofsi_general_guidance": "https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance",
+    "eu_best_practices_11623_24": "https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf"
+  },
+  "cases": [
+    {
+      "id": "blind_01",
+      "source": "WORKED EXAMPLE, OFAC FAQ 399: \"if Blocked Person X owns 25 percent of Entity A, and Blocked Person Y owns another 25 percent of Entity A, Entity A is considered to be blocked.\" Contrast OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\" and EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "Straight from FAQ 399: 25 + 25 = 50 percent in the aggregate, so A is blocked.",
+        "uk": "Two different designated persons each hold 25%; OFSI does not aggregate them and neither exceeds 50%, so A is not owned or controlled.",
+        "eu": "Para 63 aggregates designated persons' holdings and uses '50% or more': 25 + 25 = 50 meets it."
+      },
+      "persons": [
+        "X",
+        "Y"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X",
+        "Y"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          25,
+          25
+        ],
+        [
+          "Y",
+          "A",
+          25,
+          25
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked"
+        },
+        "uk": {
+          "A": "none"
+        },
+        "eu": {
+          "A": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_02",
+      "source": "WORKED EXAMPLE, EU 11623/24 para 63: \"if one designated person owns 30% of the entity and another designated persons owns 25% of the entity, the entity should, in principle, be considered as owned by designated persons.\" Contrast OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\"",
+      "reasoning": {
+        "ofac": "30 + 25 = 55 percent in the aggregate by blocked persons, at or above 50 (FAQ 399).",
+        "uk": "Two different designated persons, 30% and 25%, no joint arrangement: not aggregated, each below the threshold, so none.",
+        "eu": "Straight from para 63's example: 30% + 25% is owned by designated persons."
+      },
+      "persons": [
+        "X",
+        "Y"
+      ],
+      "companies": [
+        "C"
+      ],
+      "listed": [
+        "X",
+        "Y"
+      ],
+      "owns": [
+        [
+          "X",
+          "C",
+          30,
+          30
+        ],
+        [
+          "Y",
+          "C",
+          25,
+          25
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "C": "blocked"
+        },
+        "uk": {
+          "C": "none"
+        },
+        "eu": {
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_03",
+      "source": "WORKED EXAMPLE, OFSI 4.1.4: \"if each of the designated person's holdings falls below the 50% threshold in respect of share ownership and there is no evidence of a joint arrangement or that the shares are held jointly, the company would not be directly or indirectly owned by a designated person.\"",
+      "reasoning": {
+        "ofac": "40 + 40 = 80 percent in the aggregate by blocked persons (FAQ 399), so blocked.",
+        "uk": "Straight from 4.1.4: each designated holding (40%) is below 50% and nothing records a joint arrangement, so not owned.",
+        "eu": "Para 63 aggregation: 80% held by designated persons, owned."
+      },
+      "persons": [
+        "X",
+        "Y"
+      ],
+      "companies": [
+        "C"
+      ],
+      "listed": [
+        "X",
+        "Y"
+      ],
+      "owns": [
+        [
+          "X",
+          "C",
+          40,
+          40
+        ],
+        [
+          "Y",
+          "C",
+          40,
+          40
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "C": "blocked"
+        },
+        "uk": {
+          "C": "none"
+        },
+        "eu": {
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_04",
+      "source": "WORKED EXAMPLE, OFAC FAQ 401 Example 1: \"Blocked Person X owns 50 percent of Entity A, and Entity A owns 50 percent of Entity B. Entity B is considered to be blocked.\"",
+      "reasoning": {
+        "ofac": "Straight from Example 1: A is blocked at 50 percent, and A's 50 percent of B makes B blocked.",
+        "uk": "UK needs more than 50%: X's 50% of A does not make A owned or controlled, so A's 50% of B is not held indirectly by X; and A's own 50% of B would not exceed 50% anyway. Both none.",
+        "eu": "A is owned (50% or more, para 63). B is 50% owned by A; reading A's holding as X's (para 62) gives B owned. The guidance does not address a chain through an entity that is only 50% owned, hence ambiguous."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          50,
+          50
+        ],
+        [
+          "A",
+          "B",
+          50,
+          50
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked"
+        },
+        "uk": {
+          "A": "none",
+          "B": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled"
+        }
+      },
+      "ambiguous": true
+    },
+    {
+      "id": "blind_05",
+      "source": "WORKED EXAMPLE, OFAC FAQ 401 Example 2: \"Entities A and B each own 25 percent of Entity C. Entity C is considered to be blocked.\"",
+      "reasoning": {
+        "ofac": "Straight from Example 2: A and B are blocked at 50 percent each, and their 25 + 25 in C totals 50 percent.",
+        "uk": "X's 50% of A and of B does not exceed 50%, so neither is owned or controlled and nothing reaches C; all none.",
+        "eu": "A and B are each owned (50% or more). C is 25% + 25% held by A and B; whether an owned-but-not-listed entity's holdings are aggregated as the listed person's is not stated in paras 62-68. Reading them as X's gives 50%, owned; ambiguous."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          50,
+          50
+        ],
+        [
+          "X",
+          "B",
+          50,
+          50
+        ],
+        [
+          "A",
+          "C",
+          25,
+          25
+        ],
+        [
+          "B",
+          "C",
+          25,
+          25
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked",
+          "C": "blocked"
+        },
+        "uk": {
+          "A": "none",
+          "B": "none",
+          "C": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "owned or controlled"
+        }
+      },
+      "ambiguous": true
+    },
+    {
+      "id": "blind_06",
+      "source": "WORKED EXAMPLE, OFAC FAQ 401 Example 3: \"Blocked Person X owns 50 percent of Entity A and 10 percent of Entity B. Entity A also owns 40 percent of Entity B. Entity B is considered to be blocked.\"",
+      "reasoning": {
+        "ofac": "Straight from Example 3: X's direct 10 plus 40 through blocked A totals 50 percent.",
+        "uk": "A is exactly 50% owned, not more than 50%, so not controlled; X's own holding in B is 10%. Both none.",
+        "eu": "A is owned (50% or more). B: X's 10% plus A's 40% is 50% only if A's holding is attributed to X, which the guidance does not state; ambiguous, read as owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          50,
+          50
+        ],
+        [
+          "X",
+          "B",
+          10,
+          10
+        ],
+        [
+          "A",
+          "B",
+          40,
+          40
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked"
+        },
+        "uk": {
+          "A": "none",
+          "B": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled"
+        }
+      },
+      "ambiguous": true
+    },
+    {
+      "id": "blind_07",
+      "source": "WORKED EXAMPLE, OFAC FAQ 401 Example 4: \"Blocked Person X owns 50 percent of Entity A and 25 percent of Entity B. Entities A and B each own 25 percent of Entity C. Entity C is not considered to be blocked.\"",
+      "reasoning": {
+        "ofac": "Straight from Example 4: A is blocked, B (25%) is not, and only A's 25 percent of C counts.",
+        "uk": "Nothing exceeds 50%: A at 50%, B at 25%, so nothing is held indirectly in C. All none.",
+        "eu": "A is owned at 50%. B (25%) is not. C has at most A's 25% attributable to X under any reading, below 50%: none."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          50,
+          50
+        ],
+        [
+          "X",
+          "B",
+          25,
+          25
+        ],
+        [
+          "A",
+          "C",
+          25,
+          25
+        ],
+        [
+          "B",
+          "C",
+          25,
+          25
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "none",
+          "C": "none"
+        },
+        "uk": {
+          "A": "none",
+          "B": "none",
+          "C": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "none",
+          "C": "none"
+        }
+      }
+    },
+    {
+      "id": "blind_08",
+      "source": "WORKED EXAMPLE, OFAC FAQ 401 Example 5: \"Blocked Person X owns 25 percent of Entity A and 25 percent of Entity B. Entities A and B each own 50 percent of Entity C. Entity C is not considered to be blocked.\"",
+      "reasoning": {
+        "ofac": "Straight from Example 5: neither A nor B is blocked, so nothing flows to C.",
+        "uk": "25% stakes control nothing; A and B are not owned or controlled, so C is not either.",
+        "eu": "A and B are 25% owned, below 50%; C's owners are not owned by a listed party, so none (even a multiplied look-through gives X only 25% of C)."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          25,
+          25
+        ],
+        [
+          "X",
+          "B",
+          25,
+          25
+        ],
+        [
+          "A",
+          "C",
+          50,
+          50
+        ],
+        [
+          "B",
+          "C",
+          50,
+          50
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "none",
+          "B": "none",
+          "C": "none"
+        },
+        "uk": {
+          "A": "none",
+          "B": "none",
+          "C": "none"
+        },
+        "eu": {
+          "A": "none",
+          "B": "none",
+          "C": "none"
+        }
+      }
+    },
+    {
+      "id": "blind_09",
+      "source": "WORKED EXAMPLE, OFSI 4.1 example: \"Entity X is not listed on the sanctions list. However, your research shows that the majority owner of Entity X is designated Entity Y. As the ownership and control criterion has been met, Entity X is also subject to the same restrictions as designated Entity Y.\"",
+      "reasoning": {
+        "ofac": "Y holds 60 percent of X, at or above 50: X is blocked. Y is listed but nobody owns it, so the ownership test gives none for Y.",
+        "uk": "Straight from the 4.1 example: designated Entity Y is the majority owner (60%) of X, so X is owned or controlled. Y itself has no owner: none.",
+        "eu": "60% is 50% or more (para 63): X owned. Y has no owner: none."
+      },
+      "persons": [],
+      "companies": [
+        "Y",
+        "X"
+      ],
+      "listed": [
+        "Y"
+      ],
+      "owns": [
+        [
+          "Y",
+          "X",
+          60,
+          60
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "Y": "none",
+          "X": "blocked"
+        },
+        "uk": {
+          "Y": "none",
+          "X": "owned or controlled"
+        },
+        "eu": {
+          "Y": "none",
+          "X": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_10",
+      "source": "WORKED EXAMPLE, EU 11623/24 para 67(a): \"the designated person has 40%, whereas the other shareholders each have 10%. Such situation may warrant further analysis whether the designated person fulfils any of the abovementioned control criteria\"",
+      "reasoning": {
+        "ofac": "40 percent is below 50; FAQ 398 urges caution only. None.",
+        "uk": "A 40% minority interest; 4.1.2 says this 'does not necessarily mean' sanctions apply, and no control fact is recorded. None.",
+        "eu": "Para 67(a) makes this an indication warranting analysis, not a met criterion; with no control criterion recorded the test is not met. None."
+      },
+      "persons": [
+        "X",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "companies": [
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "C",
+          40,
+          40
+        ],
+        [
+          "P1",
+          "C",
+          10,
+          10
+        ],
+        [
+          "P2",
+          "C",
+          10,
+          10
+        ],
+        [
+          "P3",
+          "C",
+          10,
+          10
+        ],
+        [
+          "P4",
+          "C",
+          10,
+          10
+        ],
+        [
+          "P5",
+          "C",
+          10,
+          10
+        ],
+        [
+          "P6",
+          "C",
+          10,
+          10
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "C": "none"
+        },
+        "uk": {
+          "C": "none"
+        },
+        "eu": {
+          "C": "none"
+        }
+      }
+    },
+    {
+      "id": "blind_11",
+      "source": "OFAC 2014 guidance: \"any entity owned in the aggregate, directly or indirectly, 50 percent or more by one or more blocked persons is itself considered to be a blocked person.\" vs OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\" vs EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "Exactly 50 percent is '50 percent or more': blocked.",
+        "uk": "Exactly 50% is not 'more than 50%', and no control fact is recorded: none.",
+        "eu": "Exactly 50% is '50% or more': owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          50,
+          50
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked"
+        },
+        "uk": {
+          "A": "none"
+        },
+        "eu": {
+          "A": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_12",
+      "source": "OFAC 2014 guidance (\"50 percent or more\"); OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "51 percent is at or above 50: blocked.",
+        "uk": "51% is more than 50%: owned or controlled.",
+        "eu": "51% is 50% or more: owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          51,
+          51
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_13",
+      "source": "OFAC 2014 guidance (\"50 percent or more\"); OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "49 percent is below 50; a significant minority stake only calls for caution (2014 guidance). None.",
+        "uk": "49% is not more than 50% and no control fact is recorded: none.",
+        "eu": "49% is below 50% and no control criterion is recorded: none."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          49,
+          49
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "none"
+        },
+        "uk": {
+          "A": "none"
+        },
+        "eu": {
+          "A": "none"
+        }
+      }
+    },
+    {
+      "id": "blind_14",
+      "source": "OFAC FAQ 398: \"OFAC's 50 Percent Rule speaks only to ownership and not to control.\" vs OFSI 4.1: \"the person has the right (directly or indirectly) to appoint or remove a majority of the board of directors of the entity\" vs EU 11623/24 para 64(a): \"having the right or exercising the power to appoint or remove a majority of the members of the administrative, management or supervisory body\"",
+      "reasoning": {
+        "ofac": "X owns 10 percent and controls the board; FAQ 398: an entity controlled but not owned 50 percent or more is not automatically blocked. None.",
+        "uk": "X has the right to appoint a majority of the board: owned or controlled under 4.1.",
+        "eu": "Para 64(a), and para 65 ('If any of these criteria are satisfied, it is considered that the legal person or entity is controlled'): owned or controlled."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          10,
+          10
+        ]
+      ],
+      "controls": [
+        [
+          "X",
+          "A",
+          "appoints"
+        ]
+      ],
+      "expected": {
+        "ofac": {
+          "A": "none"
+        },
+        "uk": {
+          "A": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_15",
+      "source": "OFAC FAQ 398: \"OFAC's 50 Percent Rule speaks only to ownership and not to control.\" vs OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\" (\"shares or voting rights\") vs EU 11623/24 para 64(a)-(c) on voting-based control and para 63 \"having majority interest in it\"",
+      "reasoning": {
+        "ofac": "X holds 75-100% of the votes but no recorded shares; the 50 Percent Rule speaks only to ownership, so none.",
+        "uk": "4.1 counts 'more than 50% of the shares or voting rights': 75%+ of voting rights is owned or controlled.",
+        "eu": "A 75%+ voting majority gives the power to appoint the board (64(a)) and a majority interest (63): owned or controlled."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [],
+      "controls": [
+        [
+          "X",
+          "A",
+          "voting"
+        ]
+      ],
+      "expected": {
+        "ofac": {
+          "A": "none"
+        },
+        "uk": {
+          "A": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_16",
+      "source": "OFAC FAQ 398: \"OFAC's 50 Percent Rule speaks only to ownership and not to control.\" vs OFSI 4.1: \"it is reasonable to expect that the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes\" vs EU 11623/24 para 64(d): \"having the right to exercise a dominant influence over a legal person or entity\"",
+      "reasoning": {
+        "ofac": "20 percent ownership plus influence; control is not ownership under FAQ 398. None.",
+        "uk": "AMBIGUOUS: a right to 'significant influence or control' is not word-for-word the 4.1 test ('ensure the affairs of the entity are conducted in accordance with the person's wishes', 'dominant influence'). Read as control: owned or controlled.",
+        "eu": "AMBIGUOUS: para 64(d) says 'dominant influence', stronger than 'significant influence'; para 64 lists are 'inter alia'. Read as control: owned or controlled."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          20,
+          20
+        ]
+      ],
+      "controls": [
+        [
+          "X",
+          "A",
+          "influence"
+        ]
+      ],
+      "expected": {
+        "ofac": {
+          "A": "none"
+        },
+        "uk": {
+          "A": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled"
+        }
+      },
+      "ambiguous": true
+    },
+    {
+      "id": "blind_17",
+      "source": "OFAC FAQ 398: \"OFAC's 50 Percent Rule speaks only to ownership and not to control.\"; OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\" vs OFSI 4.1: \"the person has the right (directly or indirectly) to appoint or remove a majority of the board of directors of the entity\" (\"directly or indirectly\") vs EU 11623/24 para 62: \"this includes assets owned by non listed entities, that are owned or controlled by listed persons or entities\"",
+      "reasoning": {
+        "ofac": "A is controlled, not owned, by X, so A is not blocked (FAQ 398); indirect ownership only runs through entities 50 percent or more owned (FAQ 401), so B is not blocked either.",
+        "uk": "X appoints A's board, so A is controlled. A holds 100% of B, so X has the right indirectly to appoint B's board: B owned or controlled.",
+        "eu": "A is controlled (64(a)). A's 100% of B is an asset of an entity controlled by X (para 62), so B is owned or controlled."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "A",
+          "B",
+          100,
+          100
+        ]
+      ],
+      "controls": [
+        [
+          "X",
+          "A",
+          "appoints"
+        ]
+      ],
+      "expected": {
+        "ofac": {
+          "A": "none",
+          "B": "none"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_18",
+      "source": "OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\"; OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "X's 40 percent leaves A unblocked; FAQ 401 counts indirect ownership only through entities 50 percent or more owned, so B is not blocked.",
+        "uk": "A is a 40% minority interest, not controlled; B's owner is not owned or controlled by X. Both none.",
+        "eu": "A is 40% owned, below 50%; B's only owner is not owned or controlled by X (a multiplied look-through also gives 40%). Both none."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          40,
+          40
+        ],
+        [
+          "A",
+          "B",
+          100,
+          100
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "none",
+          "B": "none"
+        },
+        "uk": {
+          "A": "none",
+          "B": "none"
+        },
+        "eu": {
+          "A": "none",
+          "B": "none"
+        }
+      }
+    },
+    {
+      "id": "blind_19",
+      "source": "OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\" (Example 1 pattern extended); OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\" with OFSI 4.1: \"it is reasonable to expect that the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "Every link is 60 percent: each entity is 50 percent or more owned by a blocked entity, so all five are blocked.",
+        "uk": "Each link exceeds 50%, so each entity controls the next and X controls the whole chain. The guidance gives no arithmetic for chains; a holding by an entity the designated person owns more than 50% of (or otherwise controls) is read as held indirectly by that person, since the person controls how it is exercised (4.1 'directly or indirectly'; 4.1.4 'one party controls the rights of another'). All owned or controlled (a multiplied share would be about 8% at E, but the guidance's control test, not multiplication, decides).",
+        "eu": "Each link is 50% or more by an entity itself owned by X. Paras 62-68 do not spell out chain arithmetic; a holding by an entity that is itself owned (50% or more) or controlled by the listed party is read as that party's, since the entity's assets are themselves frozen as owned or controlled by it (para 62). All owned or controlled."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          60,
+          60
+        ],
+        [
+          "A",
+          "B",
+          60,
+          60
+        ],
+        [
+          "B",
+          "C",
+          60,
+          60
+        ],
+        [
+          "C",
+          "D",
+          60,
+          60
+        ],
+        [
+          "D",
+          "E",
+          60,
+          60
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked",
+          "C": "blocked",
+          "D": "blocked",
+          "E": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "owned or controlled",
+          "D": "owned or controlled",
+          "E": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "owned or controlled",
+          "D": "owned or controlled",
+          "E": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_20",
+      "source": "OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\"; OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "A and B are wholly owned, so blocked; B's 30 percent of C is below 50, so C is not blocked, and D (owned by unblocked C) is not.",
+        "uk": "A and B are wholly owned and controlled; C is only 30% held through B, so C and D are none.",
+        "eu": "A and B owned; C at 30% is below 50%, so C and D are none."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          100,
+          100
+        ],
+        [
+          "A",
+          "B",
+          100,
+          100
+        ],
+        [
+          "B",
+          "C",
+          30,
+          30
+        ],
+        [
+          "C",
+          "D",
+          100,
+          100
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked",
+          "C": "none",
+          "D": "none"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "none",
+          "D": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "none",
+          "D": "none"
+        }
+      }
+    },
+    {
+      "id": "blind_21",
+      "source": "OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\"; OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "A is wholly owned and blocked; A's 50 percent of B is 50 percent or more: B blocked.",
+        "uk": "A is owned (100%). B is held 50% through A, not more than 50%: none.",
+        "eu": "A owned. B is 50% held by A, which X wholly owns: 50% or more, owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          100,
+          100
+        ],
+        [
+          "A",
+          "B",
+          50,
+          50
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_22",
+      "source": "OFAC FAQ 401 Example 2 pattern: \"through its 50 percent ownership of Entity A, Blocked Person X is considered to indirectly own 25 percent of Entity C\"; OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "A and B are wholly owned and blocked; their 30 + 30 = 60 percent of C makes C blocked.",
+        "uk": "One designated person, not several: X controls A and B and so the rights of both ('one party controls the rights of another'), holding 60% of C indirectly. Owned or controlled.",
+        "eu": "A and B are wholly owned by X; 60% of C sits in entities X owns outright, so C is owned (any look-through gives 60%)."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          100,
+          100
+        ],
+        [
+          "X",
+          "B",
+          100,
+          100
+        ],
+        [
+          "A",
+          "C",
+          30,
+          30
+        ],
+        [
+          "B",
+          "C",
+          30,
+          30
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked",
+          "C": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_23",
+      "source": "OFAC FAQ 401 Example 2 pattern; OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "A and B wholly owned and blocked; 25 + 25 = 50 percent of C: blocked.",
+        "uk": "X holds C indirectly through two wholly owned subsidiaries, 25% + 25% = 50%, which is not more than 50%: none.",
+        "eu": "50% of C held by entities X wholly owns: 50% or more, owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          100,
+          100
+        ],
+        [
+          "X",
+          "B",
+          100,
+          100
+        ],
+        [
+          "A",
+          "C",
+          25,
+          25
+        ],
+        [
+          "B",
+          "C",
+          25,
+          25
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "blocked",
+          "C": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "none"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "owned or controlled",
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_24",
+      "source": "OFAC FAQ 401 Example 3 pattern (direct plus indirect totalled); OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\" (\"directly or indirectly\"); EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\"",
+      "reasoning": {
+        "ofac": "A is wholly owned and blocked; X's direct 30 plus A's 30 = 60 percent of C: blocked.",
+        "uk": "One designated person: 30% directly plus 30% through wholly owned A = 60%, more than 50%: owned or controlled.",
+        "eu": "60% of C held by X directly and through its wholly owned A: owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          100,
+          100
+        ],
+        [
+          "X",
+          "C",
+          30,
+          30
+        ],
+        [
+          "A",
+          "C",
+          30,
+          30
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "C": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "C": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_25",
+      "source": "OFAC 2014 guidance (\"50 percent or more\"); OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\" — band (25, 50] as in the UK register's 'more than 25% to 50%'",
+      "reasoning": {
+        "ofac": "The share is somewhere in (25, 50]: at the upper bound 50 it is blocked, at the lower it is not. Possible.",
+        "uk": "Even at the upper bound 50% is not more than 50%: none.",
+        "eu": "At the upper bound 50% meets '50% or more'; at the lower it does not. Possible."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          25,
+          50
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "possible"
+        },
+        "uk": {
+          "A": "none"
+        },
+        "eu": {
+          "A": "possible"
+        }
+      }
+    },
+    {
+      "id": "blind_26",
+      "source": "OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\"; OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\" — bands",
+      "reasoning": {
+        "ofac": "A: X holds more than 50 percent even at the lower bound: blocked. B: blocked A holds (25, 50]: blocked only at the upper bound, possible. C: (75, 100]: blocked.",
+        "uk": "A: more than 50% at the lower bound: owned or controlled. B: at most 50% through A, never more than 50%: none. C: more than 75% through controlled A: owned or controlled.",
+        "eu": "A: owned. B: A (majority owned by X) holds up to 50%: owned only at the upper bound, possible. C: owned."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          50,
+          75
+        ],
+        [
+          "A",
+          "B",
+          25,
+          50
+        ],
+        [
+          "A",
+          "C",
+          75,
+          100
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "B": "possible",
+          "C": "blocked"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "B": "none",
+          "C": "owned or controlled"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "B": "possible",
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_27",
+      "source": "OFAC FAQ 401: \"'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s).\" (direct plus indirect); OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\" — a band plus an exact share",
+      "reasoning": {
+        "ofac": "A is wholly owned and blocked. C: X's (25, 50] plus A's 10 = (35, 60]: blocked only toward the upper bound. Possible.",
+        "uk": "One designated person: X's (25, 50] directly plus 10% through wholly owned A = (35, 60]; more than 50% only near the upper bound. Possible.",
+        "eu": "Same total (35, 60] held by X directly and through wholly owned A: 50% or more only near the upper bound. Possible."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "A",
+        "C"
+      ],
+      "listed": [
+        "X"
+      ],
+      "owns": [
+        [
+          "X",
+          "A",
+          100,
+          100
+        ],
+        [
+          "X",
+          "C",
+          25,
+          50
+        ],
+        [
+          "A",
+          "C",
+          10,
+          10
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "A": "blocked",
+          "C": "possible"
+        },
+        "uk": {
+          "A": "owned or controlled",
+          "C": "possible"
+        },
+        "eu": {
+          "A": "owned or controlled",
+          "C": "possible"
+        }
+      }
+    },
+    {
+      "id": "blind_28",
+      "source": "OFAC FAQ 399: \"OFAC's 50 Percent Rule applies to entities owned 50 percent or more in the aggregate by one or more blocked persons.\"; OFSI 4.1.4: \"OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another.\"; EU 11623/24 para 63: \"if one designated person owns 30% of the entity and another designated persons owns 25% of the entity, the entity should, in principle, be considered as owned by designated persons.\" — two bands",
+      "reasoning": {
+        "ofac": "Each blocked person holds more than 25 percent, so together more than 50 percent even at the lower bounds: blocked.",
+        "uk": "Two different designated persons, each at most 50%, not aggregated: none even at the upper bounds.",
+        "eu": "Aggregated, more than 50% even at the lower bounds: owned."
+      },
+      "persons": [
+        "X",
+        "Y"
+      ],
+      "companies": [
+        "C"
+      ],
+      "listed": [
+        "X",
+        "Y"
+      ],
+      "owns": [
+        [
+          "X",
+          "C",
+          25,
+          50
+        ],
+        [
+          "Y",
+          "C",
+          25,
+          50
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "C": "blocked"
+        },
+        "uk": {
+          "C": "none"
+        },
+        "eu": {
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_29",
+      "source": "OFAC FAQ 398: \"OFAC's 50 Percent Rule speaks only to ownership and not to control.\"; OFAC FAQ 399: \"OFAC's 50 Percent Rule applies to entities owned 50 percent or more in the aggregate by one or more blocked persons.\" vs OFSI 4.1: \"the person has the right (directly or indirectly) to appoint or remove a majority of the board of directors of the entity\" vs EU 11623/24 para 64(a): \"having the right or exercising the power to appoint or remove a majority of the members of the administrative, management or supervisory body\"",
+      "reasoning": {
+        "ofac": "Only X's 30 percent is ownership; Y's board appointment right is control, which FAQ 398 excludes. 30 < 50: none.",
+        "uk": "Designated Y has the right to appoint a majority of the board: owned or controlled (whatever X holds).",
+        "eu": "Y meets para 64(a): controlled (para 65). Owned or controlled."
+      },
+      "persons": [
+        "X",
+        "Y"
+      ],
+      "companies": [
+        "C"
+      ],
+      "listed": [
+        "X",
+        "Y"
+      ],
+      "owns": [
+        [
+          "X",
+          "C",
+          30,
+          30
+        ]
+      ],
+      "controls": [
+        [
+          "Y",
+          "C",
+          "appoints"
+        ]
+      ],
+      "expected": {
+        "ofac": {
+          "C": "none"
+        },
+        "uk": {
+          "C": "owned or controlled"
+        },
+        "eu": {
+          "C": "owned or controlled"
+        }
+      }
+    },
+    {
+      "id": "blind_30",
+      "source": "OFAC 2014 guidance: entities owned \"directly or indirectly, 50 percent or more by one or more blocked persons\"; OFSI 4.1: \"the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity\"; EU 11623/24 para 63: \"the possession of 50% or more of the proprietary rights of an entity or having majority interest in it\" — a listed company that is itself owned",
+      "reasoning": {
+        "ofac": "L is wholly owned by blocked X, so the ownership test gives blocked for L too; A is 60 percent owned by L: blocked.",
+        "uk": "L: 100% held by designated X, owned or controlled. A: 60% held by L, more than 50%: owned or controlled.",
+        "eu": "L owned (100%); A owned (60% by listed L)."
+      },
+      "persons": [
+        "X"
+      ],
+      "companies": [
+        "L",
+        "A"
+      ],
+      "listed": [
+        "X",
+        "L"
+      ],
+      "owns": [
+        [
+          "X",
+          "L",
+          100,
+          100
+        ],
+        [
+          "L",
+          "A",
+          60,
+          60
+        ]
+      ],
+      "controls": [],
+      "expected": {
+        "ofac": {
+          "L": "blocked",
+          "A": "blocked"
+        },
+        "uk": {
+          "L": "owned or controlled",
+          "A": "owned or controlled"
+        },
+        "eu": {
+          "L": "owned or controlled",
+          "A": "owned or controlled"
+        }
+      }
+    }
+  ]
+}

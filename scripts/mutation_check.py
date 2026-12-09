@@ -28,7 +28,7 @@ BATCH_SCREEN = ROOT / "queries" / "ofac_50_blockers_all.cypher"
 SINGLE_SCREEN = ROOT / "queries" / "ofac_50.cypher"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
 STRONG = ("(coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
-          "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))")
+          "AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))")
 EDGE_COLUMNS = ("labels(o)[0] AS label, o.number AS number, o.name AS name, o.birth_year AS year, "
                 "o.birth_month AS month, o.key AS key, c.number AS owned, r.shares_lo AS lo, r.shares_hi AS hi")
 LISTED = (f"MATCH (n)-[l:LISTED_AS]->(:Sanctioned) WHERE {STRONG} "
@@ -416,10 +416,15 @@ def store_rows(records, listed_companies, listed_persons):
                  for record in records if record.kind == "C"}
     corporate_edges = []
     for record in records:
-        if record.kind != "C" or not record.registration.strip():
+        if record.kind != "C":
+            continue
+        owned = build_graph.pad_number(record.owned)
+        if not record.registration.strip():
+            unnumbered = owner_of(record)[1]
+            if unnumbered in listed_companies:
+                corporate_edges.append((owned, unnumbered, record))
             continue
         row = {"registration_number": record.registration, "name": record.name, "company_number": record.owned}
-        owned = build_graph.pad_number(record.owned)
         owner = build_graph.owner_number(row, registered, countries)
         if owner != owned:
             corporate_edges.append((owned, owner, record))

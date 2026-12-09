@@ -126,7 +126,7 @@ def match_regime(prefix, companies, persons, registry, stats):
 
 
 def strong(edge):
-    return edge["exact_id"] or (not edge["country_conflict"] and edge["candidates"] == 1 and not edge["alias_only"] and len(edge["normalised_name"].split()) >= 2)
+    return edge["exact_id"] or (not edge["country_conflict"] and edge["candidates"] == 1 and (not edge["alias_only"] or edge.get("match_strength") == "dob_match") and len(edge["normalised_name"].split()) >= 2)
 
 
 def apply(cursor, prefix, edges, added):

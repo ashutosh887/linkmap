@@ -7,6 +7,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from agent_ab_layout import trial_dir, trial_label, trials_in
+
 os.environ.setdefault("RELATE_MAX_ROWS", "0")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,14 +61,14 @@ def load_transcripts():
             questions[question["id"]] = question
     runs = []
     for model in MODELS:
-        for arm in ARMS:
-            for path in sorted((TRANSCRIPTS / model / arm).glob("q*.jsonl")):
+        for arm, trial in [(arm, trial) for arm in ARMS for trial in trials_in(TRANSCRIPTS / model / arm)]:
+            for path in sorted(trial_dir(TRANSCRIPTS / model / arm, trial).glob("q*.jsonl")):
                 events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
                 finals = [event for event in events if event["event"] == "model" and not event["message"].get("tool_calls")]
                 content = finals[-1]["message"].get("content") or "" if finals else ""
                 tool_text = "\n".join(event.get("content") or "" for event in events if event["event"] == "tool")
                 parsed = parse_answer(content) or {}
-                runs.append({"model": model, "arm": arm, "id": path.stem, "question": questions[path.stem], "content": content,
+                runs.append({"model": model, "arm": arm, "trial": trial, "id": path.stem, "question": questions[path.stem], "content": content,
                              "tool_text": tool_text, "answer": parsed.get("answer"), "citations": parsed.get("citations") or [],
                              "path": str(path.relative_to(ROOT))})
     return runs
@@ -203,7 +206,7 @@ class Checker:
         return text in run["tool_text"]
 
     def item(self, run, kind, cited, resolves, says, reason, basis="store"):
-        return {"model": run["model"], "arm": run["arm"], "id": run["id"], "type": run["question"]["type"], "kind": kind, "cited": cited,
+        return {"model": run["model"], "arm": run["arm"], "trial": run["trial"], "id": run["id"], "type": run["question"]["type"], "kind": kind, "cited": cited,
                 "resolves": resolves, "says": bool(resolves and says), "reason": reason, "basis": basis,
                 "seen_in_tool_result": self.seen(run, cited) if kind not in ("answer company", "answer lei", "answer percentage", "prose band") else None}
 
@@ -397,10 +400,13 @@ def main():
     checker = Checker(store, raw)
     items = [item for run in runs for item in checker.check(run)]
     record_items = [item for item in items if item["kind"] not in ("prose band",)]
+    trial_count = max(run["trial"] for run in runs)
+    shape = f"{len(MODELS)} models x {len(ARMS)} arms x 60 questions" + (f" x {trial_count} trials" if trial_count > 1 else "")
+    where = "results/agent_ab/<model>/<arm>/<id>.jsonl" + (", trial k in results/agent_ab/<model>/<arm>/trial<k>/<id>.jsonl" if trial_count > 1 else "")
     lines = [
         "LinkMap CITECHECK: does every record an A/B answer cites exist, and does it say what the answer claims? No model is called.",
         "command: python3 scripts/citecheck.py",
-        f"input: the final answer of each of the {len(runs)} transcripts in results/agent_ab/<model>/<arm>/<id>.jsonl (2 models x 2 arms x 60 questions), "
+        f"input: the final answer of each of the {len(runs)} transcripts in {where} ({shape}), "
         "parsed as agent_ab_run.py parses it; questions from evals/agent_ab/questions.jsonl",
         f"store: {args.database.name}, read-only, one relate call for every lookup; "
         f"raw PSC files (data/work/psc_<n>.tsv, not in git) {'used for rows the store lacks' if raw is not None else 'not present, so not used'}",
@@ -438,10 +444,10 @@ def main():
         lines.append("")
     failing = [item for item in items if not item["says"]]
     lines.append(f"EVERY ITEM THAT DOES NOT RESOLVE OR DOES NOT SAY WHAT WAS CLAIMED ({len(failing)})")
-    for item in sorted(failing, key=lambda i: (i["model"], i["arm"], i["id"], i["kind"], i["cited"])):
+    for item in sorted(failing, key=lambda i: (i["model"], i["arm"], i["trial"], i["id"], i["kind"], i["cited"])):
         state = "does not resolve" if not item["resolves"] else "resolves, does not say it"
         seen = "" if item["seen_in_tool_result"] is None else ("; seen in a tool result" if item["seen_in_tool_result"] else "; not in any tool result")
-        lines.append(f"  {item['model']} {item['arm']} {item['id']} {item['type']} [{item['kind']}] {item['cited']}: {state}: {item['reason']}{seen}")
+        lines.append(f"  {item['model']} {item['arm']}{trial_label(item['trial'])} {item['id']} {item['type']} [{item['kind']}] {item['cited']}: {state}: {item['reason']}{seen}")
     text = "\n".join(lines) + "\n"
     args.output.write_text(text)
     start = lines.index("HEADLINE (cited records, answer items and stated bands together)")

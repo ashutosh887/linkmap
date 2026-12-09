@@ -22,7 +22,7 @@ RETURN coalesce(o.key, o.number) AS owner, labels(o)[0] AS owner_kind, coalesce(
 """
 LISTED = """
 MATCH (n)-[l:LISTED_AS|UK_LISTED_AS]->()
-WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)
+WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)
 RETURN DISTINCT coalesce(n.key, n.number) AS id
 """
 NAMES = "MATCH (c:Company) WHERE c.number IN $numbers RETURN c.number AS number, c.name AS name"

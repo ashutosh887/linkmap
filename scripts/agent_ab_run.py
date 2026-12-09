@@ -14,6 +14,10 @@ import httpx
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from agent_ab_layout import majority, trial_dir
+from agent_ab_scoring import score
+
 ROOT = Path(__file__).resolve().parent.parent
 SERVER = ROOT / "agent" / "server" / "server.py"
 QUESTIONS = ROOT / "evals" / "agent_ab" / "questions.jsonl"
@@ -79,7 +83,13 @@ class Model:
         if self.temperature is not None:
             body["temperature"] = self.temperature
         for attempt in range(6):
-            response = await self.client.post(self.url, headers=self.headers, json=body)
+            try:
+                response = await self.client.post(self.url, headers=self.headers, json=body)
+            except httpx.TransportError as error:
+                if attempt < 5:
+                    await asyncio.sleep(min(60, 2 ** attempt * 3))
+                    continue
+                raise RuntimeError(f"model endpoint unreachable: {type(error).__name__}: {error}") from error
             if response.status_code == 400 and "tool_choice" in response.text and "tool_choice" in body:
                 body.pop("tool_choice")
                 continue
@@ -234,53 +244,32 @@ def parse_answer(content):
     return None
 
 
-def pad(value):
-    text = str(value).strip().upper()
-    return text.zfill(8) if text.isdigit() else text
-
-
-def verdict_class(value, regime):
-    text = " ".join(str(value or "").lower().replace("_", " ").split())
-    if not text:
-        return None
-    if text.startswith("not") or text in ("none", "no", "clear", "clean"):
-        return "none"
-    if text.startswith("possibl") or text == "possible":
-        return "possible"
-    if regime == "ofac" and text in ("blocked", "yes"):
-        return "positive"
-    if regime != "ofac" and text in ("owned or controlled", "owned", "controlled", "yes"):
-        return "positive"
-    return "other"
-
-
-def score(key, parsed):
-    if not isinstance(parsed, dict) or "answer" not in parsed:
-        return False
-    answer = parsed["answer"]
-    kind = key["kind"]
-    try:
-        if kind == "verdict":
-            return verdict_class(answer, key["regime"]) == verdict_class(key["value"], key["regime"])
-        if kind == "band":
-            return abs(float(answer["lo_pct"]) - key["lo_pct"]) <= key["tolerance"] and abs(float(answer["hi_pct"]) - key["hi_pct"]) <= key["tolerance"]
-        if kind == "set":
-            if isinstance(answer, str):
-                answer = [] if answer.strip().lower() in ("", "none", "[]") else [answer]
-            return {pad(item) for item in answer} == {pad(item) for item in key["value"]}
-    except (TypeError, ValueError, KeyError, AttributeError):
-        return False
-    return False
-
-
-def saved_row(path):
+def transcript_state(path, question, digest):
     if not path.exists():
-        return None
-    for line in reversed(path.read_text().splitlines()):
-        item = json.loads(line)
-        if item.get("event") == "score":
-            return {k: v for k, v in item.items() if k != "event"}
-    return None
+        return "missing", None
+    try:
+        events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    except json.JSONDecodeError:
+        return "incomplete", None
+    setup = next((e for e in events if e.get("event") == "setup"), None)
+    scored = next((e for e in reversed(events) if e.get("event") == "score"), None)
+    if setup is None or scored is None:
+        return "incomplete", None
+    if setup.get("questions_sha256") != digest or setup.get("user") != user_message(question) or scored.get("key") != question["key"]:
+        return "stale", None
+    if any(e.get("event") == "model_error" for e in events):
+        return "incomplete", None
+    return "done", {k: v for k, v in scored.items() if k != "event"}
+
+
+def plan_states(arms, trials, questions, label, digest):
+    states = {}
+    for arm in arms:
+        for trial in range(1, trials + 1):
+            for question in questions:
+                path = trial_dir(TRANSCRIPTS / label / arm, trial) / f"{question['id']}.jsonl"
+                states[(arm, trial, question["id"])] = (path, transcript_state(path, question, digest)[0])
+    return states
 
 
 def with_parseable_arguments(message):
@@ -293,32 +282,37 @@ def with_parseable_arguments(message):
     return message
 
 
-async def run_arm(arm, questions, brain, out_dir, max_turns, python):
-    out_dir.mkdir(parents=True, exist_ok=True)
+async def run_arm(arm, questions, brain, arm_dir, trials, max_turns, python, digest):
     params = StdioServerParameters(command=python, args=[str(SERVER), "--toolset", arm], cwd=str(ROOT))
-    rows = []
+    rows = {trial: [] for trial in range(1, trials + 1)}
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
             tools = openai_tools(await session.list_tools())
             tools_chars = len(json.dumps(tools))
-            for question in questions:
-                saved = saved_row(out_dir / f"{question['id']}.jsonl")
-                if saved is not None:
-                    rows.append(saved)
-                    print(f"{arm} {question['id']} {question['type']}: {'right' if saved['correct'] else 'wrong'} (saved)", flush=True)
-                    continue
-                rows.append(await run_question(arm, question, brain, session, tools, tools_chars, out_dir, max_turns))
-                print(f"{arm} {question['id']} {question['type']}: {'right' if rows[-1]['correct'] else 'wrong'} "
-                      f"({rows[-1]['model_calls']} model calls, {rows[-1]['tool_calls']} tool calls)", flush=True)
+            for trial in range(1, trials + 1):
+                out_dir = trial_dir(arm_dir, trial)
+                out_dir.mkdir(parents=True, exist_ok=True)
+                tag = f"{arm}{'' if trial == 1 else ' trial%d' % trial}"
+                for question in questions:
+                    state, saved = transcript_state(out_dir / f"{question['id']}.jsonl", question, digest)
+                    if state == "done":
+                        rows[trial].append(saved)
+                        print(f"{tag} {question['id']} {question['type']}: {'right' if saved['correct'] else 'wrong'} (saved)", flush=True)
+                        continue
+                    row = await run_question(arm, question, brain, session, tools, tools_chars, out_dir, max_turns, trial, digest)
+                    rows[trial].append(row)
+                    print(f"{tag} {question['id']} {question['type']}: {'right' if row['correct'] else 'wrong'} "
+                          f"({row['model_calls']} model calls, {row['tool_calls']} tool calls)", flush=True)
     return rows
 
 
-async def run_question(arm, question, brain, session, tools, tools_chars, out_dir, max_turns):
+async def run_question(arm, question, brain, session, tools, tools_chars, out_dir, max_turns, trial, digest):
     if isinstance(brain, Oracle):
         brain.start(question)
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message(question)}]
-    log = [{"event": "setup", "arm": arm, "question_id": question["id"], "type": question["type"], "system_chars": len(SYSTEM_PROMPT),
+    log = [{"event": "setup", "arm": arm, "question_id": question["id"], "trial": trial, "questions_sha256": digest,
+            "type": question["type"], "system_chars": len(SYSTEM_PROMPT),
             "tools_chars": tools_chars, "tools": [t["function"]["name"] for t in tools], "user": messages[1]["content"]}]
     usage = {"input_tokens": 0, "output_tokens": 0}
     model_calls = tool_calls = 0
@@ -376,7 +370,10 @@ async def run_question(arm, question, brain, session, tools, tools_chars, out_di
            "measured_tokens": not isinstance(brain, Oracle), "seconds": round(time.time() - started, 2),
            "answer": parsed.get("answer") if isinstance(parsed, dict) else None, "key": question["key"]}
     log.append({"event": "score", **row})
-    (out_dir / f"{question['id']}.jsonl").write_text("".join(json.dumps(item, default=str) + "\n" for item in log))
+    target = out_dir / f"{question['id']}.jsonl"
+    partial = out_dir / f"{question['id']}.jsonl.partial"
+    partial.write_text("".join(json.dumps(item, default=str) + "\n" for item in log))
+    os.replace(partial, target)
     return row
 
 
@@ -413,14 +410,39 @@ def summarise(rows_by_arm, header):
     return lines
 
 
-def estimate(questions, digest, max_turns, dry_dir, price_in, price_out):
-    lines = [f"command: python scripts/agent_ab_run.py --estimate{' --price-in %s --price-out %s' % (price_in, price_out) if price_in else ''}",
+def summarise_trials(rows_by_trial_by_arm, trials, label):
+    lines = ["", f"trials: {trials} per question and arm; trial 1 is the block above, trial k is in results/agent_ab/{label}/<arm>/trial<k>/<id>.jsonl",
+             "majority: a question counts as right when more than half of its trials are right; trials disagree when they are not all right or all wrong"]
+    for arm, by_trial in rows_by_trial_by_arm.items():
+        by_question = defaultdict(list)
+        for trial in range(1, trials + 1):
+            for row in by_trial[trial]:
+                by_question[row["id"]].append(row)
+        ids = sorted(by_question)
+        per_trial = ", ".join(f"trial {t} {sum(r['correct'] for r in by_trial[t])} of {len(by_trial[t])}" for t in range(1, trials + 1))
+        answers = [r for t in range(1, trials + 1) for r in by_trial[t]]
+        voted = sum(majority([r["correct"] for r in by_question[q]]) for q in ids)
+        split = [q for q in ids if len({bool(r["correct"]) for r in by_question[q]}) > 1]
+        lines += ["", f"trials arm {arm}: {per_trial}; all answers {sum(r['correct'] for r in answers)} of {len(answers)}; "
+                      f"majority {voted} of {len(ids)}; trials disagree on {len(split)} of {len(ids)}",
+                  f"  majority by question (trial 1 to {trials}):"]
+        for q in ids:
+            marks = " ".join("right" if r["correct"] else "wrong" for r in by_question[q])
+            lines.append(f"  {q} {by_question[q][0]['type']}: {marks} -> {'right' if majority([r['correct'] for r in by_question[q]]) else 'wrong'}")
+    return lines
+
+
+def estimate(questions, digest, max_turns, dry_dir, price_in, price_out, trials):
+    lines = [f"command: python scripts/agent_ab_run.py --estimate{' --price-in %s --price-out %s' % (price_in, price_out) if price_in else ''}"
+             f"{' --trials %d' % trials if trials > 1 else ''}",
              f"question set: {len(questions)} questions, sha256 {digest}; max tool turns per question {max_turns}",
              f"basis: the dry-run transcripts in {dry_dir.relative_to(ROOT)} (real tool results from the real MCP servers), tokens at {CHARS_PER_TOKEN} characters per token",
              f"assumptions: a model makes the oracle's tool calls plus one more (a search, about {ASSUMED_EXTRA_RESULT_TOKENS} tokens of result); "
              f"{ASSUMED_TOOL_TURN_OUTPUT} output tokens per tool-calling turn and {ASSUMED_FINAL_OUTPUT} for the answer; "
              "the whole conversation is resent on every call (no prompt caching assumed)",
              "ceiling: every question uses all its turns and every turn adds the largest tool result that question's arm returned in the dry run"]
+    if trials > 1:
+        lines.append(f"trials: {trials}; every figure below is {trials} times one pass over the questions, since each trial resends every question")
     totals = {"expected": [0, 0, 0], "ceiling": [0, 0, 0]}
     for arm in ARMS:
         files = sorted((dry_dir / arm).glob("q*.jsonl"))
@@ -454,6 +476,8 @@ def estimate(questions, digest, max_turns, dry_dir, price_in, price_out):
             ceiling[0] += 1
             ceiling[1] += context
             ceiling[2] += ASSUMED_FINAL_OUTPUT
+        expected = [value * trials for value in expected]
+        ceiling = [value * trials for value in ceiling]
         for label, value in (("expected", expected), ("ceiling", ceiling)):
             lines.append(f"arm {arm} {label}: {value[0]} model calls, {value[1]:,} input tokens, {value[2]:,} output tokens")
             for i in range(3):
@@ -473,7 +497,7 @@ async def main_async(args):
     if args.questions == QUESTIONS and frozen != digest:
         sys.exit(f"question set changed: sha256 {digest}, frozen {frozen}")
     if args.estimate:
-        lines = estimate(questions, digest, args.max_turns, TRANSCRIPTS / "dryrun", args.price_in, args.price_out)
+        lines = estimate(questions, digest, args.max_turns, TRANSCRIPTS / "dryrun", args.price_in, args.price_out, args.trials)
         ESTIMATE.write_text("\n".join(lines) + "\n")
         print("\n".join(lines))
         return
@@ -491,10 +515,25 @@ async def main_async(args):
             sys.exit("set LINKMAP_AB_BASE_URL, LINKMAP_AB_MODEL and LINKMAP_AB_API_KEY (or pass --base-url and --model), or use --dry-run")
         temperature = os.environ.get("LINKMAP_AB_TEMPERATURE", "0")
         label = re.sub(r"[^A-Za-z0-9._-]+", "_", model)
-    rows_by_arm = {}
+    states = plan_states(arms, args.trials, questions, label, digest)
+    stale = sorted(str(path.relative_to(ROOT)) for path, state in states.values() if state == "stale")
+    if stale and not args.replace_stale:
+        sys.exit(f"{len(stale)} saved transcripts come from another question set or from a run before transcripts recorded the set's sha256, "
+                 f"for example {stale[0]}; move them aside, or pass --replace-stale to overwrite them as the run reaches them")
+    for arm in arms:
+        for trial in range(1, args.trials + 1):
+            counts = defaultdict(int)
+            for (a, t, _), (_, state) in states.items():
+                if a == arm and t == trial:
+                    counts[state] += 1
+            print(f"plan {arm}{'' if trial == 1 else ' trial%d' % trial}: saved {counts['done']}, to run {counts['missing'] + counts['incomplete'] + counts['stale']} "
+                  f"(incomplete {counts['incomplete']}, stale {counts['stale']})", flush=True)
+    rows_by_trial_by_arm = {}
     for arm in arms:
         brain = Oracle(arm) if args.dry_run else Model(base_url, model, key, args.max_tokens, float(temperature) if temperature != "" else None)
-        rows_by_arm[arm] = await run_arm(arm, questions, brain, TRANSCRIPTS / label / arm, args.max_turns, args.python)
+        rows_by_trial_by_arm[arm] = await run_arm(arm, questions, brain, TRANSCRIPTS / label / arm, args.trials, args.max_turns, args.python, digest)
+    rows_by_arm = {arm: by_trial[1] for arm, by_trial in rows_by_trial_by_arm.items()}
+    errored = sorted(str(path.relative_to(ROOT)) for path, state in plan_states(arms, args.trials, questions, label, digest).values() if state != "done")
     command = "python scripts/agent_ab_run.py " + " ".join(sys.argv[1:])
     header = [f"command: {command}",
               f"question set: evals/agent_ab/questions.jsonl, {len(questions)} questions{' (first %d)' % args.limit if args.limit else ''}, sha256 {digest}",
@@ -506,7 +545,15 @@ async def main_async(args):
         header.append("dry run: the graph oracle calls the one right tool and reads its answer off the result, so its score is the agreement between "
                       "the graph tools and the independent key; the flat oracle is a scripted list-lookup policy (direct owners, then each owner's name on the list), "
                       "not a model")
+    if args.trials > 1:
+        header.append(f"trials: {args.trials}; the arm blocks below are trial 1, the trials section after them covers every trial")
     lines = summarise(rows_by_arm, header)
+    if args.trials > 1:
+        lines += summarise_trials(rows_by_trial_by_arm, args.trials, label)
+    if errored:
+        lines += ["", f"incomplete: {len(errored)} transcripts ended on a model error and count as wrong above; "
+                      "the same command re-runs only those and keeps every finished transcript"]
+        lines += [f"  {path}" for path in errored]
     target = DRYRUN if args.dry_run else (args.summary or SUMMARY)
     if args.limit and not args.dry_run and not args.summary:
         target = ROOT / "results" / f"agent_ab_summary_{label}_first{args.limit}.txt"
@@ -520,6 +567,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--estimate", action="store_true")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--trials", type=int, default=1)
+    parser.add_argument("--replace-stale", action="store_true")
     parser.add_argument("--max-turns", type=int, default=10)
     parser.add_argument("--max-tokens", type=int, default=2048)
     parser.add_argument("--base-url")
@@ -529,7 +578,10 @@ def main():
     parser.add_argument("--price-in", type=float)
     parser.add_argument("--price-out", type=float)
     parser.add_argument("--python", default=sys.executable)
-    asyncio.run(main_async(parser.parse_args()))
+    args = parser.parse_args()
+    if args.trials < 1:
+        parser.error("--trials must be 1 or more")
+    asyncio.run(main_async(args))
 
 
 if __name__ == "__main__":

@@ -21,8 +21,8 @@ RETURN size(members) AS size,
        [m IN members | coalesce(m.name, '')] AS names,
        lo_stakes, hi_stakes, circular_lo, circular_hi,
        [m IN members | EXISTS { MATCH (m)-[l:LISTED_AS]->(:Sanctioned)
-                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2) }
+                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2) }
                        OR EXISTS { MATCH (m)-[l:UK_LISTED_AS]->(:UKDesignated)
-                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2) }] AS listed,
+                                WHERE coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2) }] AS listed,
        [m IN members | EXISTS { MATCH (m)-[:LISTED_AS|UK_LISTED_AS]->() }] AS listed_any,
        [m IN members | EXISTS { MATCH (m)-[:HAS_FLAG]->(:Flag) }] AS flagged

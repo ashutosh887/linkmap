@@ -18,3 +18,5 @@ web/public/global/
 web/public/lv/
 web/public/ee/
 web/public/sk/
+.venv-agent/
+/linkmap.rl

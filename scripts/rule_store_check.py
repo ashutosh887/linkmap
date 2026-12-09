@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "results" / "rule_store_check.txt"
 DEPTH = 12
 SEEDS = {
-    "ofac": ("LISTED_AS", "Sanctioned", "coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)"),
-    "uk": ("UK_LISTED_AS", "UKDesignated", "coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)"),
+    "ofac": ("LISTED_AS", "Sanctioned", "coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)"),
+    "uk": ("UK_LISTED_AS", "UKDesignated", "coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)"),
     "eu": ("EU_LISTED_AS", "EUDesignated", "coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
-                                           "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)"),
+                                           "AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)"),
 }
 STORE_WIDE = {"ofac": "ofac_50_blockers_all", "uk": "uk_owned_or_controlled_all", "eu": "eu_owned_or_controlled_all"}
 NODE_KEY = "CASE WHEN {v}:Company THEN 'C' + {v}.number ELSE 'P' + coalesce({v}.key, elementId({v})) END"

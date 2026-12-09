@@ -11,6 +11,7 @@ from collections import defaultdict
 from multiprocessing import Pool
 from pathlib import Path
 
+from build_graph import pad_number as pad
 from placeholder_numbers import is_placeholder, owner_key
 
 os.environ.setdefault("RELATE_MAX_ROWS", "0")
@@ -23,7 +24,8 @@ VERDICTS = ROOT / "results" / "sanctions_verdicts.tsv"
 QUERIES = ROOT / "queries"
 OUTPUT = ROOT / "results" / "independent_walk.txt"
 RELATE = os.environ.get("RELATE", str(Path.home() / ".local" / "bin" / "relate"))
-PERSON_KINDS = {"corporate-entity-person-with-significant-control", "individual-person-with-significant-control"}
+ENTITY_KINDS = {"corporate-entity-person-with-significant-control", "legal-person-person-with-significant-control"}
+PERSON_KINDS = ENTITY_KINDS | {"individual-person-with-significant-control"}
 SPOT_CHECKS = 6
 SEED = 20261201
 SAMPLE_SIZE = 300
@@ -31,7 +33,7 @@ TOLERANCE = 1e-6
 SHARE_BAND = re.compile(r"^ownership-of-shares-(\d+)-to-(\d+)-percent$")
 HONORIFICS = re.compile(r"^(mr|mrs|ms|miss|dr|prof|sir|lord|lady|dame|mx|rev)\b\.?\s+")
 STRONG_FILTER = ("coalesce(l.exact_id, false) OR (NOT coalesce(l.country_conflict, false) AND l.candidates = 1 "
-                 "AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2)")
+                 "AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2)")
 
 
 def relate(statement, parameters=None):
@@ -40,11 +42,6 @@ def relate(statement, parameters=None):
         command += ["--param", f"{name}={json.dumps(value)}"]
     result = subprocess.run(command + [statement], check=True, capture_output=True, text=True)
     return [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
-
-
-def pad(number):
-    value = number.strip().upper()
-    return value.zfill(8) if value.isdigit() else value
 
 
 def person_key(name, year, month):
@@ -85,9 +82,11 @@ def read_zip(args):
                     if band is None:
                         continue
                     owned = pad(record["company_number"])
-                    if kind == "corporate-entity-person-with-significant-control":
+                    if kind in ENTITY_KINDS:
                         registration = (data.get("identification") or {}).get("registration_number") or ""
-                        if registration.strip():
+                        if not registration.strip():
+                            corporate.append((owned, None, owner_key("", data.get("name", "").replace("\t", " "), ""), band[0], band[1]))
+                        else:
                             owner = pad(registration)
                             identification = data.get("identification") or {}
                             country = identification.get("country_registered") or identification.get("place_registered") or ""
@@ -129,12 +128,14 @@ def build_edges(strong_companies, strong_persons, workers):
     with REGISTER.open(newline="") as handle:
         known = filed | {row["number"] for row in csv.DictReader(handle)}
     for owned, number, placeholder, lo, hi in found:
+        if number is None and placeholder not in strong_companies:
+            continue
         owner = placeholder if placeholder and number not in known else number
         corporate_nodes.add(owned)
         corporate_nodes.add(owner)
         owners_of[owned].append((("C", owner), lo, hi))
         owned_by[("C", owner)].append((owned, lo, hi))
-    companies = corporate_nodes | strong_companies
+    companies = corporate_nodes | strong_companies | {owned for owned, *_ in personal_edges if owned in known}
     kept_personal = 0
     for owned, key, lo, hi in personal_edges:
         if owned in companies:
@@ -258,6 +259,7 @@ def main():
         f"independent walk of the raw Companies House PSC snapshot ({zips} zips) against {DATABASE.name}",
         "reads only data/raw/psc_snapshot_2026-12-01; the store supplies the strongly listed parties once and the comparison values",
         "corporate owners with a placeholder registration number (N/A, 00000000, ...) that is not a Companies House number are keyed on number + name + country of registration, as scripts/build_graph.py does",
+        "corporate and legal-person owners filed with no registration number are kept only when their name key (~name~) is a strongly listed party, as scripts/unnumbered_owner_match.py does",
         "convention (OFAC FAQ 401, as scripts/ofac50.py): a company owned 50% or more in aggregate by blocked parties is blocked and its stakes count in full; "
         "fixpoint over the raw edges with no hop limit (the store stops at 6 OWNS hops), lo over companies blocked at the lower bounds, hi at the upper bounds, each capped at 100; "
         "compared: lo, hi and the number of blocked direct owners",

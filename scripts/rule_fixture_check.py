@@ -130,16 +130,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--previous", default=PRODUCT_RULE_REVISION)
+    parser.add_argument("--fixture", type=Path, default=FIXTURE)
+    parser.add_argument("--store", type=Path, default=STORE)
     args = parser.parse_args()
-    fixture = json.loads(FIXTURE.read_text())
+    fixture = json.loads(args.fixture.read_text())
     cases = fixture["cases"]
-    build_store(cases, STORE)
+    build_store(cases, args.store)
     statements = write_regime_queries.statements()
     on_disk = {name: (ROOT / "queries" / f"{name}.cypher").read_text() for name in statements}
     stale = sorted(name for name in statements if on_disk[name] != statements[name])
-    wide = cypher_store_wide(STORE, statements)
+    wide = cypher_store_wide(args.store, statements)
     old = previous_statements(args.previous) if args.previous else {}
-    lines = ["rule fixture: tests/ofac_faq401_fixture/cases.json, hand-made ownership trees with the outcome each source gives",
+    lines = [f"rule fixture: {args.fixture.resolve().relative_to(ROOT)}, hand-made ownership trees with the outcome each source gives",
+             *([f"written by: {fixture['written_by']}, {fixture.get('written_on', '')}"] if "written_by" in fixture else []),
              *[f"source {key}: {url}" for key, url in fixture["sources"].items()],
              "paths checked: scripts/ownership_rules.py (plain Python fixpoint, no Cypher); queries/ofac_50.cypher, "
              "queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher per company; their store-wide forms "
@@ -149,10 +152,10 @@ def main():
              f"cases: {len(cases)}; expected verdicts: {sum(len(v) for case in cases for v in case['expected'].values())}"]
     totals = {"python": 0, "cypher": 0, "cypher store-wide": 0, "previous cypher": 0}
     for case in cases:
-        results = {"python": python_verdicts(case), "cypher": cypher_single(STORE, case, statements),
+        results = {"python": python_verdicts(case), "cypher": cypher_single(args.store, case, statements),
                    "cypher store-wide": store_wide_verdicts(case, wide)}
         if old:
-            previous = cypher_single(STORE, case, {**statements, **old})
+            previous = cypher_single(args.store, case, {**statements, **old})
             results["previous cypher"] = previous
         lines.append(f"\ncase {case['id']}: {case['source']}")
         for regime, wants in case["expected"].items():

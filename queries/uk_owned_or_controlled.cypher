@@ -1,5 +1,5 @@
 MATCH (blocker)-[l:UK_LISTED_AS]->(:UKDesignated)
-WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND NOT l.alias_only AND size(split(l.normalised_name, ' ')) >= 2))
+WHERE (coalesce(l.exact_id, false) OR (l.candidates = 1 AND (NOT l.alias_only OR l.match_strength = 'dob_match') AND NOT coalesce(l.name_lead, false) AND size(split(l.normalised_name, ' ')) >= 2))
 WITH DISTINCT blocker
 MATCH (target:Company {number: $number})
 WHERE EXISTS { MATCH (blocker)-[:OWNS|CONTROLS*1..6]->(target) }
@@ -51,7 +51,7 @@ WITH target,
               control_basis: [c IN control_edges | CASE WHEN c.appoints = 1 THEN 'right to appoint or remove directors' WHEN c.influence = 1 THEN 'significant influence or control' ELSE 'voting rights over 50%' END],
               paths: paths}) AS blockers
 OPTIONAL MATCH (target)-[listing:UK_LISTED_AS]->(:UKDesignated)
-WHERE (coalesce(listing.exact_id, false) OR (listing.candidates = 1 AND NOT listing.alias_only AND size(split(listing.normalised_name, ' ')) >= 2))
+WHERE (coalesce(listing.exact_id, false) OR (listing.candidates = 1 AND (NOT listing.alias_only OR listing.match_strength = 'dob_match') AND NOT coalesce(listing.name_lead, false) AND size(split(listing.normalised_name, ' ')) >= 2))
 WITH target, blockers, count(listing) > 0 AS directly_designated
 RETURN target.number AS number, target.name AS name, directly_designated,
        any(b IN blockers WHERE b.holds_over_50) AS owned,
