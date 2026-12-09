@@ -1,4 +1,4 @@
-Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-08 06:29 UTC
+Relate by Neo4j Hackathon: LinkMap. Issues filed upstream by ashutosh887, read from the GitHub API on 2026-12-09 08:21 UTC
 status: filed, fix posted by us (our diff in the issue, the route CONTRIBUTING.md names), fix open (a pull request names the issue), fix merged, co-authored fix merged (a merged commit credits the author), closed
 
 relatedb/relate#1271 [A] Full-text SEARCH takes time proportional to the index size, even for a term no node holds
@@ -6,6 +6,7 @@ relatedb/relate#1271 [A] Full-text SEARCH takes time proportional to the index s
   filed by ashutosh887 on 2026-12-04, state open, 3 comment(s)
   our test report on the fix, by ashutosh887 on 2026-12-04: https://github.com/relatedb/relate/pull/1286#issuecomment-7410686654
   fix relatedb/relate#1286 by oskarhane: merged: perf(executor): inverted fulltext corpus, posting-list scans (REL8-2851, ADR-0778)
+  fix relatedb/relate#1483 by jexp: merged: perf(cypher): build the fulltext corpus in parallel chunks with batched property reads (ADR-0832) (REL8-3016)
 
 relatedb/relate-web#95 [B] Search reference: "+, - and ! before a word change no result", but relate 1.5.0 refuses them
   status: fix posted by us
@@ -25,8 +26,9 @@ relatedb/relate#1289 [D] Opening a folder that is not a store reports "ambiguous
   fix relatedb/relate#1426 by jexp: merged: fix(storage): name a non-store directory instead of a migration on open (#1289)
 
 relatedb/relate#1453 [E] datetime.truncate keeps the input's UTC offset when the truncated time falls across a DST change (fix attached)
-  status: fix posted by us
-  filed by ashutosh887 on 2026-12-08, state open, 0 comment(s)
+  status: fix merged
+  filed by ashutosh887 on 2026-12-08, state closed, 2 comment(s)
   our fix posted as a diff in the issue body
+  fix relatedb/relate#1488 by jexp: merged: fix(temporal): datetime.truncate re-reads the zone at the truncated wall clock (REL8-3081)
 
-issues filed: 5; fix merged 3, fix posted by us 2
+issues filed: 5; fix merged 4, fix posted by us 1
