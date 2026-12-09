@@ -649,7 +649,8 @@ const CONTROL_FLAGS = 'results/opensanctions_control_check.txt';
 const controlClass = (name: string): number => captured(controlFlagsText, CONTROL_FLAGS, new RegExp(`^ {2}${name}: (\\d+) `, 'm'));
 export const controlFlags = {
   total: captured(controlFlagsText, CONTROL_FLAGS, /^UK companies flagged sanction\.control: (\d+)$/m),
-  agrees: controlClass('agrees') + controlClass('possible'),
+  agrees: controlClass('agrees'),
+  possible: controlClass('possible'),
   outside: controlClass('outside'),
   nameOnly: controlClass('name_only'),
   lead: controlClass('lead'),
