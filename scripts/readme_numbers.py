@@ -43,7 +43,7 @@ CHECKS = [
         "claims": [
             "| All 60 questions | **{graph}** | {flat} |",
             "| Answers citing a source | {graph_cited} | {flat_cited} |",
-            "(DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | {graph} against {flat} |",
+            "(DeepSeek V3.2 on Amazon Bedrock, see [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools)) | {graph} against {flat} |",
         ],
     },
     {
@@ -188,7 +188,36 @@ CHECKS = [
             "population": r"^Results \(N = (\d+)\)$",
             "confirmed": r"^Named natural person, confirmed \(eff_lo >= 25\): (\d+) \(([\d.]+)%\)$",
         },
-        "claims": ["| {confirmed} of {population} ({confirmed_2}%) |"],
+        "claims": [
+            "| {confirmed} of {population} ({confirmed_2}%) |",
+            "For {population} UK companies, the Companies House page lists only other companies as owners.",
+            "names a person holding 25% or more, confirmed, for {confirmed} of them",
+        ],
+    },
+    {
+        "name": "Person match hand-check",
+        "source": "hand_check_stats.txt",
+        "values": {
+            "rows": r"^rows checked: (\d+)$",
+            "stand": r"^stand as matches to review: (\d+) of \d+ \(([\d.]+)%\)$",
+            "low": r"^95% Wilson interval: (\d+)% to \d+%$",
+            "high": r"^95% Wilson interval: \d+% to (\d+)%$",
+        },
+        "claims": [
+            "Of {rows} kept matches checked by hand against the list text, {stand} stand, {stand_2}% with a 95% interval of {low}% to {high}%",
+        ],
+    },
+    {
+        "name": "Direct-owner screen against the chain",
+        "source": "direct_owner_screen.txt",
+        "values": {
+            "no_list": r"^OFAC blocked, on no list: (\d+)$",
+            "direct": r"^on no list, a listed party among its direct owners \(a direct-owner screen catches it\): (\d+)$",
+            "chained": r"^on no list, found only through a chain of companies: (\d+)$",
+        },
+        "claims": [
+            "A listed party is among the direct owners of {direct} of those {no_list}, so a screen of each company's direct owners would flag them too. The other {chained} are found only through a chain of companies",
+        ],
     },
     {
         "name": "Memo timing",

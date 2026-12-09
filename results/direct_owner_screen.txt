@@ -1,0 +1,34 @@
+question: of the companies blocked under the OFAC 50% rule that no OFAC, UK, EU or UN list names, how many would a screen of the company's direct owners against the lists also catch, and how many need the ownership chain
+direct-owner screen: look the company up on the register, take its direct owners, and search each owner's name on the lists; it catches a company when a listed party is one of its direct owners
+chain: every blocking path in results/sanctions_verdicts.tsv (ofac_paths) has an unlisted company between the listed party and the blocked company
+sources: results/sanctions_verdicts.tsv, results/four_regime_verdicts.tsv, results/register_status.txt
+
+OFAC blocked: 109
+OFAC blocked, on no list: 75
+on no list, a listed party among its direct owners (a direct-owner screen catches it): 72
+on no list, found only through a chain of companies: 3
+on no list, found only through a chain, still on the register: 1
+on no list, found only through a chain whose middle company is off the register (dissolved or converted): 3
+
+found only through a chain:
+04375663 | CHELYABINSK COPPER COMPANY LIMITED | dissolved | OFAC 75.00-100.00% | Kirill Mordashov > Nord Gold Se > CHELYABINSK COPPER COMPANY LIMITED | middle company Nord Gold Se (SE000102): Converted / Closed — Converted to PLC
+04921104 | EUREKA MINING LIMITED | dissolved | OFAC 75.00-100.00% | Kirill Mordashov > Nord Gold Se > EUREKA MINING LIMITED | middle company Nord Gold Se (SE000102): Converted / Closed — Converted to PLC
+09468908 | CARGOLOGICAIR LTD. | on the register | OFAC 75.00-100.00% | Alexey Isaykin > Cargo Logic Holding Limited > CARGOLOGICAIR LTD. | middle company Cargo Logic Holding Limited (09605430): Dissolved on 7 November 2023
+
+OFAC blocked and on the register, by company status in the register file of 2026-12-01 (data/work/company_names.csv, from BasicCompanyDataAsOneFile by scripts/extract_company_names.py): 28
+  Active: 19
+  Active - Proposal to Strike off: 7
+  In Administration: 1
+  Liquidation: 1
+on the register and on no list:
+  03818835 | VOLGA-DNEPR UK LTD. | In Administration
+  08905411 | WHITE RIVER PROPERTIES LIMITED | Active
+  08928434 | BLACK RIVER PROPERTIES LIMITED | Active
+  09314228 | CYTO CORD MANAGEMENT LTD | Active
+  09468908 | CARGOLOGICAIR LTD. | Liquidation
+  10355258 | G NED LTD | Active - Proposal to Strike off
+  10704222 | INTERNATIONAL TRADING & LOGISTICS LTD | Active - Proposal to Strike off
+  11764284 | SSA DIGITAL LTD | Active
+  14751342 | PACTUM LONDON LIMITED | Active
+  15738209 | NIPPON ZAKKAYA LIMITED | Active
+  17049990 | ATAVITA FOODS LTD | Active

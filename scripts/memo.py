@@ -28,6 +28,7 @@ SCREENING_QUERY_NAMES = ["psc_flags", "ofac_50", "uk_owned_or_controlled", "owne
 DEPTH_PATTERN = re.compile(r"\*1\.\.\d+")
 FIXED_DEPTH_STATEMENTS = {"incomplete_branches"}
 INCOMPLETE_DEPTH = 6
+REGIME_DEPTH = max(int(n) for n in re.findall(r"\d+", re.search(r"REGIME_DEPTH = \{([^}]*)\}", (Path(__file__).resolve().parent.parent / "web" / "src" / "engine" / "depth.ts").read_text())[1]))
 STATEMENTS = json.loads((ROOT / "web" / "src" / "data" / "register_statements.json").read_text())
 NO_OWNER_STATEMENTS = set(STATEMENTS["noOwnerOrExempt"])
 OWNER_UNKNOWN_STATEMENTS = set(STATEMENTS["ownerUnknown"])
@@ -274,7 +275,7 @@ def format_pct(value):
 
 
 def render_text(memo):
-    lines = [f"Ownership memo for company {memo['company_number']} (depth cap {memo['depth_cap']})", ""]
+    lines = [f"Ownership memo for company {memo['company_number']} (owner chains up to {memo['depth_cap']} hops; sanctions tests up to {REGIME_DEPTH})", ""]
     lines.extend(incomplete_lines(memo["incomplete"]) or [INCOMPLETE_ABSENT_NOTE])
     lines.append("")
     if not memo["owners"]:

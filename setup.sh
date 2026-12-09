@@ -3,7 +3,6 @@ set -euo pipefail
 export RELATE_MAX_ROWS=0
 
 cd "$(dirname "$0")"
-company_number="${1:-00186222}"
 relate_home="$HOME/.local/bin"
 
 if ! command -v relate >/dev/null 2>&1 && [ ! -x "$relate_home/relate" ]; then
@@ -18,6 +17,7 @@ if [ ! -x "$relate_home/relate" ]; then
 fi
 
 command -v python3 >/dev/null 2>&1 || { echo "python3 is required" >&2; exit 1; }
+company_number="${1:-$(python3 -c "import json; print(json.load(open('facts/identity.json'))['demo_company']['number'])")}"
 
 store_url="${LINKMAP_STORE_URL:-https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl}"
 store_sha=$(python3 -c "import json; print(json.load(open('results/store_info.json'))['sha256'])")

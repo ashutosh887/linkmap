@@ -1,0 +1,13 @@
+hand-check of dob_match person edges: evals/person_match_set.csv (seed 887), each row read against the list entry's own text
+a row stands when the check verdict is 'match to review': the same name and a birth month and year inside the list's date of birth
+
+rows checked: 19
+birth month and year agree with the list text: 19
+same name: 17; partial name: 2
+stand as matches to review: 17 of 19 (89.5%)
+95% Wilson interval: 69% to 97%
+doubtful: 2
+
+doubtful rows:
+OFAC SDN 52181 VIKTOROV, Maksim Valeryevich <- Mr Maxim Viktorov (partial name: VIKTOROV)
+OFAC SDN 52498 EMAMJOMEH, Meisam <- Mr Meisam Emamjome (partial name: MEISAM)
