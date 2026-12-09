@@ -19,7 +19,7 @@ VERDICTS = ROOT / "results" / "four_regime_verdicts.tsv"
 RINGS = ROOT / "results" / "ownership_rings.tsv"
 SEED = 887
 SAMPLE = 200
-WORKERS = 4
+WORKERS = 2
 ROUND = 6
 
 

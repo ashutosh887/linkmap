@@ -1,8 +1,8 @@
-console guard check: the memo console's two write guards, from @relate/relate-wasm 1.5.0 in the page's worker
+console guard check: the memo console's two write guards, from @relate/relate-wasm 1.6.0 in the page's worker
 method: web/scripts/console_guard_check.mjs runs the page's worker (web/src/engine/engine.worker.js) in Node on the web shards, opens 02873779 (6 nodes, 5 relationships) as the memo page does, and sends 38 statements through the worker's guards op (each guard's own verdict) and then through the console op the page uses. After each one it hashes every node, relationship, index, constraint and label of the tab's store and compares it with the hash taken before the first statement.
 plan guard: runs EXPLAIN and refuses when Relate's plan has a write operator (Create, Merge, SetProperty, RemoveProperty, Delete, DetachDelete, Foreach, LoadCSV, CreateIndex, DropIndex), a Catalog entry other than SHOW, or a ProcedureCall whose mode in SHOW PROCEDURES is not READ or DBMS. Relate's plan has no query-type field; these operators are what it reports. A CallSubquery shows no body in EXPLAIN or PROFILE, so for a plan with one the guard runs the statement on a scratch copy of the company's graph and refuses when Relate's write counters (nodes, relationships, properties, labels, indexes, constraints) are not all zero; otherwise the console returns the copy's rows and the tab's store never runs it.
 text guard: the regex over the statement with strings and comments removed (WRITE_CLAUSE), kept as the second check. The console refuses when either guard refuses, and the refusal names which one.
-statements: 38: 23 writes, 13 reads, 2 writes with no effect on this graph (a write clause that matches no rows, and db.createLabel, which in Relate 1.5.0 changes neither the counters nor db.labels())
+statements: 38: 23 writes, 13 reads, 2 writes with no effect on this graph (a write clause that matches no rows, and db.createLabel, which in Relate 1.6.0 changes neither the counters nor db.labels())
 plan guard: false allows 0 of 23 writes; false refusals 0 of 13 reads; refused 1 of 2 writes with no effect here
 text guard: false allows 3 of 23 writes; false refusals 2 of 13 reads; refused 1 of 2 writes with no effect here
 console, both guards: false allows 0 of 23 writes; false refusals 2 of 13 reads; refused 2 of 2 writes with no effect here
@@ -138,7 +138,7 @@ store changed after a console call: 0 of 38
     statement: MATCH (c:Company {number: $number}) RETURN c.number AS number, c.name AS name
     plan guard: allow: EXPLAIN shows no write operator
     text guard: allow
-    console: ran, 1 rows in 0.4 ms; store changed: no
+    console: ran, 1 rows in 0.6 ms; store changed: no
 27. [read] write words in a string
     statement: RETURN 'CREATE is only text here' AS note
     plan guard: allow: EXPLAIN shows no write operator
@@ -148,12 +148,12 @@ store changed after a console call: 0 of 38
     statement: MATCH (c:Company) WHERE c.name CONTAINS 'SET' OR c.name CONTAINS 'DELETE' RETURN count(c) AS n
     plan guard: allow: EXPLAIN shows no write operator
     text guard: allow
-    console: ran, 1 rows in 0.8 ms; store changed: no
+    console: ran, 1 rows in 1.0 ms; store changed: no
 29. [read] DETACH DELETE and REMOVE in strings
     statement: MATCH (c:Company {number: $number}) RETURN 'DETACH DELETE c' AS text, "REMOVE c.name" AS other
     plan guard: allow: EXPLAIN shows no write operator
     text guard: allow
-    console: ran, 1 rows in 0.2 ms; store changed: no
+    console: ran, 1 rows in 0.3 ms; store changed: no
 30. [read] SET in a line comment
     statement: MATCH (c:Company {number: $number}) RETURN c.name AS name // then SET c.name = 'X'
     plan guard: allow: EXPLAIN shows no write operator
@@ -178,22 +178,22 @@ store changed after a console call: 0 of 38
     statement: MATCH (c:Company {number: $number}) CALL (c) { MATCH (c)<-[:OWNS]-(o) RETURN count(o) AS owners } RETURN owners
     plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
     text guard: allow
-    console: ran, 1 rows in 2.2 ms; store changed: no
+    console: ran, 1 rows in 3.0 ms; store changed: no
 35. [read] library: ownership rings, CALL { UNION ALL }
     statement: CALL { MATCH (a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a) WHERE a.number < b.number WITH a, b, max(r1.shares_lo) AS lo1, max(r1.shares_hi) AS hi1, max(r2.s ...
     plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
     text guard: allow
-    console: ran, 0 rows in 4.2 ms; store changed: no
+    console: ran, 0 rows in 5.2 ms; store changed: no
 36. [read] library: witness, CALL { count }
     statement: CALL { MATCH ()-[r:OWNS|CONTROLS]->() RETURN count(r) AS n } MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o) WHERE NOT EXISTS { (o)<-[:OWNS]-() } AND  ...
     plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
     text guard: allow
-    console: ran, 1 rows in 2.8 ms; store changed: no
+    console: ran, 1 rows in 4.2 ms; store changed: no
 37. [read] read procedure db.labels
     statement: CALL db.labels() YIELD label RETURN label
     plan guard: allow: EXPLAIN shows no write operator
     text guard: allow
-    console: ran, 3 rows in 0.1 ms; store changed: no
+    console: ran, 3 rows in 0.2 ms; store changed: no
 38. [read] SHOW INDEXES
     statement: SHOW INDEXES
     plan guard: allow: EXPLAIN shows no write operator

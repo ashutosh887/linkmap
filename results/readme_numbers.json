@@ -396,14 +396,14 @@
       "values": {
         "random": "200",
         "random_2": "200",
-        "verdict": "51",
-        "verdict_2": "51",
+        "verdict": "186",
+        "verdict_2": "186",
         "loops": "759",
         "loops_2": "759"
       },
       "claims": [
         {
-          "readme_text": "| 200 of 200 random, 51 of 51 with a verdict, 759 of 759 in an ownership loop |",
+          "readme_text": "| 200 of 200 random, 186 of 186 with a verdict, 759 of 759 in an ownership loop |",
           "in_readme": true
         }
       ]
@@ -705,17 +705,17 @@
         "results/web_api_timing.txt"
       ],
       "values": {
-        "cold": "1582",
-        "engine": "258",
-        "wasm": "12.9"
+        "cold": "1408",
+        "engine": "513",
+        "wasm": "17.9"
       },
       "claims": [
         {
-          "readme_text": "| 1,582 ms (engine load 258 ms) |",
+          "readme_text": "| 1,408 ms (engine load 513 ms) |",
           "in_readme": true
         },
         {
-          "readme_text": "| Memo statements in the browser's WASM engine, median | 12.9 ms |",
+          "readme_text": "| Memo statements in the browser's WASM engine, median | 17.9 ms |",
           "in_readme": true
         }
       ]

@@ -1,15 +1,26 @@
 SYNC CHECK: every surface against one source (facts/identity.json for who and where, results/ for every number and date)
-run: 2026-12-09 14:53:10 UTC; scripts/sync_check.py --source-only
+run: 2026-12-09 18:08:49 UTC; scripts/sync_check.py
 headline: {"blocked": 109, "listed": 34, "no_list": 75, "registered": 28, "registered_no_list": 11, "dissolved": 81}; dates: {"register_snapshot": "2026-12-01", "live_checked": "2026-12-08"}
-checks: 17, failures: 0
+checks: 40, failures: 0
 
 PASS | results/facts.json | equals what scripts/facts.py computes from results/ and facts/identity.json
 PASS | README.md | never says 'worldwide'
 PASS | README.md | never says 'OpenSanctions misses'
 PASS | README.md | headline 'blocked' equals 109 | found [109]
 PASS | README.md | headline 'no_list' equals 75 | found [75]
+PASS | submission/devpost.md | never says 'worldwide'
+PASS | submission/devpost.md | never says 'OpenSanctions misses'
+PASS | submission/PROJECT-BODY.md | never says 'worldwide'
+PASS | submission/PROJECT-BODY.md | never says 'OpenSanctions misses'
+PASS | submission/PROJECT-BODY.md | headline 'blocked' equals 109 | found [109]
+PASS | submission/PROJECT-BODY.md | headline 'no_list' equals 75 | found [75]
 PASS | README.md and docs/ | scripts/readme_numbers.py: every checked claim agrees with results/ | 0 disagreements
 PASS | README.md | scripts/number_audit.py: every number on a line citing a results file is in that file | unmatched: 0
+PASS | submission/devpost.md | scripts/number_audit.py: every number on a line citing a results file is in that file | unmatched: 0
+PASS | submission/PROJECT-BODY.md | scripts/number_audit.py: every number on a line citing a results file is in that file | unmatched: 0
+PASS | submission/devpost.md | tagline equals facts/identity.json
+PASS | submission/PROJECT-BODY.md | title carries the tagline
+PASS | submission/devpost.md | submission/devpost_check.py: cited files exist and hold each number | 0 numbers not found
 PASS | web/src | no file types the snapshot date 2026-12-01 by hand (read it from results/store_info.json)
 PASS | facts/identity.json demo_company | 03818835 has a row in results/four_regime_verdicts.tsv
 PASS | facts/identity.json demo_company | name equals results/four_regime_verdicts.tsv | VOLGA-DNEPR UK LTD.
@@ -20,3 +31,15 @@ PASS | facts/identity.json demo_company | on the register (not in results/regist
 PASS | README.md | every ./setup.sh example uses the demo company 03818835
 PASS | submission/devpost.md | every ./setup.sh example uses the demo company 03818835
 PASS | submission/PROJECT-BODY.md | every ./setup.sh example uses the demo company 03818835
+PASS | web/dist | built after the last change to results/, web/src and facts/ | build 2026-12-09 23:38, newest input 2026-12-09 23:38
+PASS | web/dist/store-info.json | store sha equals results/store_info.json | cf4a7734fc8e
+PASS | web/dist/llms.txt | never says 'worldwide'
+PASS | web/dist/llms.txt | never says 'OpenSanctions misses'
+PASS | web/dist/llms-full.txt | never says 'worldwide'
+PASS | web/dist/llms-full.txt | never says 'OpenSanctions misses'
+PASS | web/dist/llms-full.txt | headline 'no_list' equals 75 | found [75]
+PASS | web/dist/index.html | never says 'worldwide'
+PASS | web/dist/index.html | never says 'OpenSanctions misses'
+PASS | web/dist/index.html | headline 'no_list' equals 75 | found [75]
+PASS | web/dist/index.html | footer names the register snapshot and the live recheck date
+PASS | planning/HANDOVER.md | the newest START HERE names today's blocked count 109

@@ -1,8 +1,8 @@
-companies in linkmap.rl: 1013613
-sampled (seed 887, from all companies): 200, of which 164 have owners
+companies in linkmap.rl: 1014829
+sampled (seed 887, from all companies): 200, of which 156 have owners
 path: closure shard fetched in the page, imported into the WASM store, the memo statements run there
 compared with scripts/memo.py on linkmap.rl (order of blockers and of paths inside a verdict ignored, because path enumeration order is not defined): owners (id, lo, hi, 25% verdict, chain count, witness k), OFAC row, UK row, EU row, GLEIF declared parents, register flags, control paths (relationship ids excluded), ownership loops
 base: https://trylinkmap.vercel.app/
 memos identical, random sample: 200/200
-memos identical, companies with an OFAC, UK or EU verdict (results/four_regime_verdicts.tsv): 51/51
+memos identical, companies with an OFAC, UK or EU verdict (results/four_regime_verdicts.tsv): 186/186
 memos identical, every company in an ownership loop (results/ownership_rings.tsv): 759/759

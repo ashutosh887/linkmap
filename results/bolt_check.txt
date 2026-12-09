@@ -1,9 +1,13 @@
-relate serve --bolt ready in 4.4 s
-driver: neo4j-driver (JavaScript), server agent: Relate/1.5.0, protocol 5.4
-nodes Company: 1011235
+relate serve --bolt ready in 4.5 s
+driver: neo4j-driver (JavaScript), server agent: Relate/1.6.0, protocol 5.4
+nodes Award: 60180
+nodes Buyer: 5405
+nodes Company: 1014829
+nodes EUDesignated: 6303
 nodes Flag: 28
+nodes LegalEntity: 11282
 nodes ListedName: 25931
-nodes Person: 328129
+nodes Person: 329159
 nodes Sanctioned: 17717
 nodes UKDesignated: 5764
 01544410 designated party: Jsc Russian Railways, designated 2022-03-24, unique name match
