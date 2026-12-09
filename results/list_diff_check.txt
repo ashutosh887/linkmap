@@ -1,0 +1,8 @@
+list diff fixture: a made-up store and two made-up days of OFAC SDN and UK lists (scripts/list_diff_check.py)
+older lists: SDN 900 (a person matched by name and birth month, owns 75-100% of 00000004), SDN 950 (matches nothing); UK UKOLD001
+newer lists: 900 removed; 901 a person by name and birth month (owns 50-75% of 00000001); 902 a company by UK number (00000002, owns 00000003); 903 a company by unique name (owns 00000008); 904 and 905 share one name and birth month (2 candidates, not strong; the person owns 00000009); 906 matches nobody; UK UKNEW001 a company by number (00000005, owns 00000006)
+OFAC newly blocked: expected ['00000001', '00000003', '00000008'], got ['00000001', '00000003', '00000008']: match
+OFAC newly unblocked: expected ['00000004'], got ['00000004']: match
+UK newly blocked: expected ['00000006'], got ['00000006']: match
+UK newly unblocked: expected [], got []: match
+mismatches: 0

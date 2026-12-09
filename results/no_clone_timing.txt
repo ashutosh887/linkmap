@@ -1,0 +1,37 @@
+no-clone timing: 2026-12-09T09:28:11Z, Relate v1.5.0, darwin
+query on linkmap.rl: queries/ofac_50.cypher for the demo company 03818835; on the country stores: MATCH (c:Company) RETURN count(c) AS companies
+each store is timed twice from the same CloudFront URL: relate --load <url> (fetch to a temp copy, load into memory, query), then curl download + relate --database <file> --read-only (open, query)
+store linkmap-lv.rl (https://d1y65om90qxwqj.cloudfront.net/stores/linkmap-lv.rl)
+  relate --load <url>: 6.2 s total, peak memory 674 MB, answer: companies 171791
+  curl download: 6.7 s for 27,414,528 bytes (4.1 MB/s), sha256 f26694bd8d91c8f8e53b22a4d5b848138ac40a75b7b363f02ba22e265ab8794f
+  local open --read-only: 1.7 s, peak memory 651 MB, answer: companies 171791
+  download + local open: 8.5 s
+  same answer both ways: yes
+store linkmap-ee.rl (https://d1y65om90qxwqj.cloudfront.net/stores/linkmap-ee.rl)
+  relate --load <url>: 10.3 s total, peak memory 1098 MB, answer: companies 331367
+  curl download: 7.4 s for 60,686,336 bytes (8.2 MB/s), sha256 cc83fc5cc30a392a7f72d1ef814d952c17ad6f440f960f413cee1a9ba1c5caf6
+  local open --read-only: 3.3 s, peak memory 1119 MB, answer: companies 331367
+  download + local open: 10.6 s
+  same answer both ways: yes
+store linkmap-sk.rl (https://d1y65om90qxwqj.cloudfront.net/stores/linkmap-sk.rl)
+  relate --load <url>: 9.3 s total, peak memory 1185 MB, answer: companies 411651
+  curl download: 6.1 s for 46,325,760 bytes (7.6 MB/s), sha256 6095e8b8b916bbb82c854e784b6e83d36e88e7dc923d20bf496393e96697c1a8
+  local open --read-only: 3.6 s, peak memory 1204 MB, answer: companies 411651
+  download + local open: 9.7 s
+  same answer both ways: yes
+
+linkmap-lv.rl: --load 6.2 s, curl + open 8.5 s, faster: --load
+linkmap-ee.rl: --load 10.3 s, curl + open 10.6 s, faster: --load
+linkmap-sk.rl: --load 9.3 s, curl + open 9.7 s, faster: --load
+
+no-clone timing: 2026-12-09T14:18:36Z, Relate v1.5.0, darwin
+query on linkmap.rl: queries/ofac_50.cypher for the demo company 03818835; on the country stores: MATCH (c:Company) RETURN count(c) AS companies
+each store is timed twice from the same CloudFront URL: relate --load <url> (fetch to a temp copy, load into memory, query), then curl download + relate --database <file> --read-only (open, query)
+store linkmap.rl (https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl)
+  relate --load <url>: 204.5 s total, peak memory 2170 MB, answer: 03818835 VOLGA-DNEPR UK LTD.: 75.00% to 100.00% blocked
+  curl download: 191.5 s for 102,264,832 bytes (0.5 MB/s), sha256 cf4a7734fc8e7846fefcb874f8cd844f4a8a0e6c8ac14660e8a7e793f2cfb2b0
+  local open --read-only: 4.6 s, peak memory 2553 MB, answer: 03818835 VOLGA-DNEPR UK LTD.: 75.00% to 100.00% blocked
+  download + local open: 196.0 s
+  same answer both ways: yes
+
+linkmap.rl: --load 204.5 s, curl + open 196.0 s, faster: curl + open

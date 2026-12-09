@@ -1,0 +1,65 @@
+list diff: which companies in the store become blocked or unblocked between two days' OFAC SDN and UK Sanctions Lists
+run: 2026-12-09T14:25:18Z, store linkmap.rl
+method: each list is parsed with the store's own parsers (scripts/build_sanctions.py, build_uk_sanctions.py, person_matching.py); entries are compared by list id (OFAC ent_num, UK UniqueID); an added entry is matched to store parties by the store's strong rule: a UK company number in the entry, or an exact normalised name of 2 or more tokens (companies), or an exact normalised name with a precise birth month and year inside the entry's date of birth (persons, looked up by the Person key index); the candidate count is taken from the newer list; a removed entry drops every store edge to it; a changed entry (same id, new names, numbers or birth dates) adds matches for the new data only. The edits run inside one relate-db transaction on a copy of the store, the store's own screens (queries/ofac_50_all.cypher, queries/uk_owned_or_controlled_all.cypher) run before and after, and the transaction is rolled back.
+not rerun for new matches: the nationality guard (scripts/nationality_check.py), the common-name guard (scripts/common_name_guard.py), the OFAC country guard and the first-and-last-name rule (scripts/middle_name_match.py); a newly matched person or company is listed below so a reviewer can check it.
+older lists (saved snapshot of 2026-12-08):
+  ofac_sdn: data/work/forecast_lists/2026-12-08/ofac_sdn, sha256 af7b4957396562f5
+  ofac_alt: data/work/forecast_lists/2026-12-08/ofac_alt, sha256 67f88c7d77a0213e
+  uk: data/work/forecast_lists/2026-12-08/uk, sha256 0c3100f3cba8b86f
+  entries: OFAC SDN 17663 (entities and individuals), UK 5781 (entities and individuals; UK list DateGenerated 07/12/2026)
+newer lists (downloaded 2026-12-09):
+  ofac_sdn: data/work/forecast_lists/2026-12-09/ofac_sdn, sha256 0cc3a63a9bd13771
+  ofac_alt: data/work/forecast_lists/2026-12-09/ofac_alt, sha256 742baa58bdf99dd4
+  uk: data/work/forecast_lists/2026-12-09/uk, sha256 0c3100f3cba8b86f
+  entries: OFAC SDN 17694 (entities and individuals), UK 5781 (entities and individuals; UK list DateGenerated 07/12/2026)
+
+OFAC SDN: entries added 33, removed 2, changed 0
+  added: OFAC SDN 59310 SAPPHIRE MARITIME LTD (entity, IRAN-EO13902)
+  added: OFAC SDN 59311 IVANOV, Mykhailo (individual, IRAN-EO13902)
+  added: OFAC SDN 59314 POWERFUL SUPER LIMITED (entity, IRAN-EO13902)
+  added: OFAC SDN 59315 ZINGER SHIPPING LLC FZ (entity, IRAN-EO13902)
+  added: OFAC SDN 59317 ALLIED CHARTERING S.A. (entity, SDGT] [IFSR)
+  added: OFAC SDN 59318 KUZNETSOV, Oleksii (individual, IRAN-EO13902)
+  added: OFAC SDN 59322 ROMANOVSCAIA, Ludmila (individual, IRAN-EO13902)
+  added: OFAC SDN 59325 MRK SHIPMANAGEMENT SRL (entity, IRAN-EO13902)
+  added: OFAC SDN 59326 BARANSKYI, Viktor (individual, IRAN-EO13902)
+  added: OFAC SDN 59328 EQUUS MARE SHIPPING AND TRADING CO. PTE. LTD. (entity, IRAN-EO13902)
+  added: OFAC SDN 59329 STERGIOPOULOS, Alexandros (individual, SDGT)
+  added: OFAC SDN 59330 ZOLOS SHIPPING SRL (entity, IRAN-EO13902)
+  added: OFAC SDN 59332 SAMSON, Alina (individual, IRAN-EO13902)
+  added: OFAC SDN 59334 OCEAN WIND SHIPPING LTD (entity, IRAN-EO13902)
+  added: OFAC SDN 59335 FLOURIS, Ioannis (individual, SDGT)
+  added: OFAC SDN 59338 HAMED, Karim Mohamed Osman (individual, SDGT)
+  added: OFAC SDN 59339 CHRISTOFORIDI, Labrini (individual, SDGT)
+  added: OFAC SDN 59340 ARADAS ENERGY FZCO (entity, SDGT)
+  added: OFAC SDN 59341 AMSTRAD MARITIME LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59342 IALAIA, Ariadne (individual, SDGT)
+  added: OFAC SDN 59343 DOMINION SHIP SERVICES LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59344 EVERLOADING LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59345 OLIMA SHIP SERVICES LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59346 AVERIN, Kirill Vladimirovich (individual, SDGT)
+  added: OFAC SDN 59347 PORTO SHIPPING LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59348 PROGRESSIVE TANKERS LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59350 SELMA SHIPPING LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59351 NAEMA TRADING LP (entity, IRAN-EO13902)
+  added: OFAC SDN 59354 VICTORIA SHIPPING VENTURES LLC FZ (entity, SDGT)
+  added: OFAC SDN 59355 AMSTRAD MARITIME CO., LIMITED (entity, IRAN-EO13902)
+  added: OFAC SDN 59356 SYNC SOLUTION, SRL (entity, IRAN-EO13902)
+  added: OFAC SDN 59357 BUREVESTMARIN LLC (entity, SDGT)
+  added: OFAC SDN 59359 LAKAN PRISON (entity, CAATSA - IRAN)
+  removed: OFAC SDN 49498 3NOD DIGITAL HONG KONG LIMITED (entity, RUSSIA-EO14024)
+  removed: OFAC SDN 58739 DISTRIBUIDORA Y COMERCIALIZADORA ATAF (entity, SDGT] [ILLICIT-DRUGS-EO14059)
+  parties in the store matched to these entries: 0
+  test: blocked under the OFAC 50% rule (aggregate lower bound 50% or more)
+  newly blocked: 0 (no added, removed or changed entry matches a party in the store)
+  newly unblocked: 0 (no added, removed or changed entry matches a party in the store)
+
+UK Sanctions List: entries added 0, removed 0, changed 0
+  parties in the store matched to these entries: 0
+  test: owned or controlled by a UK-designated party (UK test)
+  newly blocked: 0 (no entry was added, removed or changed)
+  newly unblocked: 0 (no entry was added, removed or changed)
+
+rolled back: what-if nodes left in the copy after rollback: 0
+total: companies newly blocked 0, newly unblocked 0
+took 60 s
