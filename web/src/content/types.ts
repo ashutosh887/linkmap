@@ -6,6 +6,8 @@ export interface Link {
 export interface Hero {
   title: string;
   lede: string;
+  demo: { number: string; name: string; text: string };
+  headline: string;
   primary: Link;
   secondary: Link;
   searchLabel: string;

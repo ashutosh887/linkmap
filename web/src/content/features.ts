@@ -4,11 +4,10 @@ import { OWNERS_DEPTH, regimeHopsPhrase } from '../engine/depth';
 import { RELATE_WASM_VERSION } from '../lib/relateVersion';
 import {
   badge, bolt, extension, flags, formatInteger, holdout, incomplete, independentWalk, liveParity, loops, mcpQuestions, memoTiming, of,
-  oneAway, personMatching, portfolioCheck, savedQueries, shardStats, transfers, usefulness, verdicts, whatIf, ciGate, memoPlans, mutation,
-  setAside, sqlBaseline, asOf,
+  oneAway, personMatching, portfolioCheck, savedQueries, shardStats, transfers, usefulness, whatIf, ciGate, memoPlans, mutation,
+  setAside, sqlBaseline, asOf, regimes,
 } from './measured';
 
-const scope = verdicts.companies;
 
 export const features = [
   {
@@ -18,8 +17,8 @@ export const features = [
     icon: 'scale',
     to: '/screen',
     relateFeature: 'Variable-length path patterns in Cypher over one graph',
-    measured: { value: `${scope.ofacOnly} / ${scope.both} / ${scope.ukOnly}`, label: `OFAC only, both and UK only, of ${scope.total} companies with a result, counting listed companies only` },
-    source: { script: 'scripts/sanctions_verdicts.py', file: 'results/sanctions_verdict_counts.txt' },
+    measured: { value: of({ matched: regimes.ofacUkEu, total: regimes.companies }), label: `UK companies with a verdict where the OFAC, UK and EU tests all block` },
+    source: { script: 'scripts/four_regimes.py', file: 'results/four_regime_counts.txt' },
   },
   {
     id: 'chains',

@@ -51,6 +51,7 @@ import upstreamText from '../../../results/relate_upstream.txt?raw';
 import footprintText from '../../../results/relate_footprint.txt?raw';
 import interactionLiveText from '../../../results/web_interaction_check_live.txt?raw';
 import liveSourceText from '../../../results/live_source_check.txt?raw';
+import directOwnerText from '../../../results/direct_owner_screen.txt?raw';
 import readmeNumbersFile from '../../../results/readme_numbers.json';
 import memoPlansText from '../../../results/memo_plans.txt?raw';
 import setAsideText from '../../../results/setaside_check.txt?raw';
@@ -65,7 +66,6 @@ import controlFlagsText from '../../../results/opensanctions_control_check.txt?r
 import nameLeadText from '../../../results/name_lead_effect.txt?raw';
 import blindText from '../../../results/blind_check.txt?raw';
 import abStoreFile from '../data/ab_store.json';
-import factsFile from '../../../results/facts.json';
 import { formatInteger } from './numberFormat';
 
 export { formatInteger, of } from './numberFormat';
@@ -107,7 +107,8 @@ export const store = {
   bytes: storeInfo.bytes,
   sha256: storeInfo.sha256,
   snapshot: storeInfo.snapshot_date,
-  liveChecked: factsFile.dates.live_checked,
+  liveChecked: capturedText(liveSourceText, 'results/live_source_check.txt', /^run finished: (\d{4}-\d{2}-\d{2}) /m),
+  listsFetched: capturedText(liveSourceText, 'results/live_source_check.txt', /^source \d+: OFAC SDN list, .*?fetched (\d{4}-\d{2}-\d{2}) /m),
   sizeLabel: `${(storeInfo.bytes / 1e6).toFixed(1)} MB`,
 };
 
@@ -128,9 +129,9 @@ const regimeCompanies = captured(fourRegimeText, 'results/four_regime_counts.txt
 const [euOwned, euPossible] = capturedPair(fourRegimeText, 'results/four_regime_counts.txt', /^\[all-blockers\] EU owned or controlled: (\d+); possible only: (\d+)$/m);
 const euOnly = captured(fourRegimeText, 'results/four_regime_counts.txt', /^\[all-blockers\] EU owned or controlled with no verdict under OFAC, UK or UN: (\d+)$/m);
 const euCompanyOwned = captured(fourRegimeText, 'results/four_regime_counts.txt', /^\[company-blockers-only\] EU owned or controlled: (\d+);/m);
-const disagree = captured(fourRegimeText, 'results/four_regime_counts.txt', /^\[all-blockers\] all four regimes settled: \d+; regimes disagree: (\d+)$/m);
+const ofacUkEu = captured(fourRegimeText, 'results/four_regime_counts.txt', /^\[all-blockers\] {5}1110: (\d+)$/m);
 
-export const regimes = { companies: regimeCompanies, euOwned, euPossible, euOnly, euCompanyOwned, disagree };
+export const regimes = { companies: regimeCompanies, euOwned, euPossible, euOnly, euCompanyOwned, ofacUkEu };
 
 const ukLeis = captured(gleifText, 'results/gleif_layer_counts.txt', /^UK LEIs \(registration authority RA000585\) matched to a Company node by number: (\d+)$/m);
 const withParent = captured(gleifText, 'results/gleif_layer_counts.txt', /^matched UK LEIs with a GLEIF parent: (\d+)$/m);
@@ -161,6 +162,8 @@ export const ofac50 = {
   confirmed: ofacScope('company-and-dob-matched-person-blockers', 'confirmed (lo>=50)'),
   listed: ofacScope('company-and-dob-matched-person-blockers', 'confirmed and directly listed'),
   unlisted: ofacScope('company-and-dob-matched-person-blockers', 'confirmed, blocked but on no list'),
+  registered: ofacScope('company-and-dob-matched-person-blockers', 'confirmed and still on the register (not dissolved)'),
+  registeredUnlisted: ofacScope('company-and-dob-matched-person-blockers', 'confirmed, on the register, blocked but on no list'),
   possible: ofacScope('company-and-dob-matched-person-blockers', 'possible only (lo<50, hi>=50)'),
   allConfirmed: ofacScope('all-blockers', 'confirmed (lo>=50)'),
   weakExcluded: captured(ofac50Text, OFAC50, /^weakly listed nodes \(excluded\) Company: (\d+)$/m),
@@ -197,6 +200,16 @@ export const usefulness = {
   eitherPct: usefulEitherPct,
   endsAtCompany: captured(usefulnessText, USEFULNESS, /^ {2}of which at least one chain exists[^:]*: (\d+)$/m),
   noChain: captured(usefulnessText, USEFULNESS, /^ {2}of which no complete OWNS chain within 4 hops[^:]*: (\d+)$/m),
+};
+
+const DIRECT_OWNER = 'results/direct_owner_screen.txt';
+export const directOwnerScreen = {
+  blocked: captured(directOwnerText, DIRECT_OWNER, /^OFAC blocked: (\d+)$/m),
+  unlisted: captured(directOwnerText, DIRECT_OWNER, /^OFAC blocked, on no list: (\d+)$/m),
+  caught: captured(directOwnerText, DIRECT_OWNER, /^on no list, a listed party among its direct owners[^:]*: (\d+)$/m),
+  chainOnly: captured(directOwnerText, DIRECT_OWNER, /^on no list, found only through a chain of companies: (\d+)$/m),
+  chainOnlyRegistered: captured(directOwnerText, DIRECT_OWNER, /^on no list, found only through a chain, still on the register: (\d+)$/m),
+  chainOnlyMiddleGone: captured(directOwnerText, DIRECT_OWNER, /^on no list, found only through a chain whose middle company is off the register[^:]*: (\d+)$/m),
 };
 
 const WALK = 'results/independent_walk.txt';

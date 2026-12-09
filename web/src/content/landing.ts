@@ -1,4 +1,4 @@
-import { agentAb, bolt, contracts, formatInteger, httpCheck, mcpQuestions, memoTiming, of, ofac50, parity, usefulness } from './measured';
+import { agentAb, bolt, contracts, directOwnerScreen, formatInteger, httpCheck, mcpQuestions, memoTiming, of, ofac50, parity, usefulness } from './measured';
 
 export interface Comparison {
   id: string;
@@ -17,6 +17,14 @@ export const comparisons: Comparison[] = [
     linkmap: `${ofac50.confirmed} of ${ofac50.confirmed}`,
     linkmapTone: 'found',
     file: 'results/ofac50_counts.txt',
+  },
+  {
+    id: 'direct-owners',
+    question: `Of the ${directOwnerScreen.unlisted} blocked companies on no list, found by looking up each company's direct owners on the lists. ${directOwnerScreen.chainOnlyMiddleGone === directOwnerScreen.chainOnly ? 'Each' : directOwnerScreen.chainOnlyMiddleGone} of the ${directOwnerScreen.chainOnly} found only through a chain runs through a middle company since dissolved or converted`,
+    lookup: `${directOwnerScreen.caught} of ${directOwnerScreen.unlisted}`,
+    linkmap: `${directOwnerScreen.unlisted} of ${directOwnerScreen.unlisted}`,
+    linkmapTone: 'found',
+    file: 'results/direct_owner_screen.txt',
   },
   {
     id: 'agent',
@@ -70,4 +78,4 @@ export const steps = [
   },
 ] as const;
 
-export const LANDING_FEATURES = ['two-laws', 'chains', 'as-of', 'set-aside', 'relate-plan', 'ci-gate', 'sql-baseline', 'mutation-test', 'portfolio', 'what-if'] as const;
+export const LANDING_FEATURES = ['two-laws', 'chains', 'as-of', 'set-aside', 'relate-plan', 'ci-gate', 'mutation-test', 'portfolio', 'what-if'] as const;

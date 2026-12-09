@@ -269,7 +269,7 @@ export default function OwnershipGraph({ memo, selectedId, onSelect, marks }: Pr
       </div>
       <div className="flex items-center justify-between gap-3 border-t bg-card py-1.5 pr-1.5 pl-3">
         <p className="text-sm text-muted-foreground">
-          {blocking.size ? <><span className="font-semibold text-danger">Marked</span>: the path that blocks the company. </> : null}
+          {blocking.size ? <><span className="font-semibold text-danger">Marked</span>: the path behind a sanctions verdict. </> : null}
           Drag to pan. Select an owner to trace its chains.
         </p>
         <div className="flex shrink-0 gap-1">

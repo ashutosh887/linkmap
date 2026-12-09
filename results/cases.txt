@@ -14,6 +14,11 @@ case: list lookup against the graph
   ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed (lo>=50): 109
   ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed, blocked but on no list: 75
 
+case: two hops, UK and EU, not OFAC
+  sanctions_verdicts.tsv: 11305710 | FORDSTAM DEVELOPMENTS LIMITED | not blocked |  |  |  | owned or controlled |  | Mr Roman Abramovich > FORDSTAM LIMITED > FORDSTAM DEVELOPMENTS LIMITED
+  four_regime_verdicts.tsv: 11305710 | FORDSTAM DEVELOPMENTS LIMITED | not blocked | owned or controlled | owned or controlled | not owned or controlled | false | false | false | false
+  sanctions_verdicts.tsv: 04784127	FORDSTAM LIMITED
+
 case: ownership loop
   ownership_rings.txt: 1. 00238937 00481406  JOHN LEWIS PARTNERSHIP PLC | JOHN LEWIS PARTNERSHIP TRUST LIMITED
   ownership_rings.txt: JOHN LEWIS PARTNERSHIP TRUST LIMITED
@@ -49,6 +54,8 @@ case: what if one owner were designated
 
 live memos, read from the built site (Relate WASM on the shards)
   /screen/03818835: OFAC Blocked; UK Owned or controlled; EU Not owned or controlled; owners Mr. Alexey Ivanovich Isaykin 75-100%; loops 0; declared parents 0
+  /screen/11305710: OFAC Not blocked; UK Owned or controlled; EU Owned or controlled; owners Mr Roman Abramovich 56.25-100%; loops 0; declared parents 0
+  /screen/04784127: OFAC Not blocked; UK Owned or controlled; EU Owned or controlled; owners Mr Roman Abramovich 75-100%; loops 0; declared parents 0
   /screen/00238937: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Not owned or controlled in what the screen could see; owners none; loops 1; declared parents 0
   /screen/06296371: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Owned or controlled; owners PETROPAVLOVSK PLC 56.25-100%; loops 0; declared parents 0
   /screen/00000950: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Not owned or controlled in what the screen could see; owners Cna Financial Corporation 56.25-100%; loops 0; declared parents 2
@@ -59,6 +66,12 @@ checks
   PASS hero is on no list itself
   PASS hero effective stake equals the live memo
   PASS EU-only company has an EU blocker in the live memo
+  PASS two-hop case: UK and EU owned or controlled, OFAC not blocked, on no list
+  PASS two-hop case: live memo UK blocker reaches it through two hops
+  PASS two-hop case: live memo EU blocker sits on a path from the same party
+  PASS two-hop case: the middle company's live memo has the same party as a name and birth month and year EU match
+  PASS two-hop case: no owner carries an OFAC listing
+  PASS two-hop case: the register names one direct owner, the middle company of the UK path
   PASS loop company shows a loop in the live memo
   PASS GLEIF case shows a declared parent in the live memo
   PASS Latvian company is reached by its listed owner in the live memo

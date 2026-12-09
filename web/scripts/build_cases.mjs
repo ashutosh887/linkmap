@@ -91,6 +91,20 @@ const listLookup = {
   unlisted: number('ofac50_counts.txt', /^company-and-dob-matched-person-blockers confirmed, blocked but on no list: (\d+)$/m),
 };
 
+section('case: two hops, UK and EU, not OFAC');
+const TWO_HOP = '11305710';
+const twoHopRow = tsvRow('sanctions_verdicts.tsv', TWO_HOP);
+const twoHopRegimes = tsvRow('four_regime_verdicts.tsv', TWO_HOP);
+const twoHop = {
+  number: TWO_HOP,
+  name: twoHopRow.name,
+  ukPath: twoHopRow.uk_paths.split(' > '),
+  verdicts: { ofac: twoHopRegimes.ofac_verdict, uk: twoHopRegimes.uk_verdict, eu: twoHopRegimes.eu_verdict },
+  onList: Object.entries(twoHopRegimes).some(([key, value]) => key.endsWith('_directly_listed') && value === 'true'),
+  middle: '',
+};
+twoHop.middle = grab('sanctions_verdicts.tsv', new RegExp(`^(\\w{8})\\t${twoHop.ukPath[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\t`, 'm'))[1];
+
 section('case: ownership loop');
 const [, loopA, loopB, loopNameA, loopNameB] = grab('ownership_rings.txt', /^ {2}1\. (\w{8}) (\w{8}) {2}(.+?) \| (.+)$/m);
 const [, linkA, linkB, circular] = grab('ownership_rings.txt', new RegExp(`${loopNameB.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n {5}links (\\S+) > (\\S+); weakest lower bound \\d+%; circular stake (\\S+)`));
@@ -183,13 +197,17 @@ const chainsOf = (memo) => memo.owners.map((owner) => ({
   chains: owner.chains.map((chain) => ({ path: chain.path, lo: chain.lo_stakes, hi: chain.hi_stakes, chainLo: chain.chain_lo, chainHi: chain.chain_hi })),
 }));
 const live = {};
-for (const company of [hero.number, loopA, euOnly.number, gleif.number]) {
+for (const company of [hero.number, twoHop.number, twoHop.middle, loopA, euOnly.number, gleif.number]) {
   const memo = await memoJson(company);
   live[company] = {
     name: memo.company.name,
     rulings: { ofac: memo.rulings.ofac.word, uk: memo.rulings.uk.word, eu: memo.rulings.eu.word },
     owners: chainsOf(memo),
-    eu: (memo.eu_owned_or_controlled?.blockers ?? []).map((blocker) => ({ name: blocker.name, lo: blocker.lo_pct, hi: blocker.hi_pct, paths: blocker.paths, controls: blocker.controls })),
+    eu: (memo.eu_owned_or_controlled?.blockers ?? []).map((blocker) => ({ name: blocker.name, lo: blocker.lo_pct, hi: blocker.hi_pct, paths: blocker.paths, controls: blocker.controls, dobMatch: blocker.dob_match })),
+    uk: (memo.uk_owned_or_controlled?.blockers ?? []).map((blocker) => ({ name: blocker.name, lo: blocker.lo_pct, hi: blocker.hi_pct, paths: blocker.paths, dobMatch: blocker.dob_match })),
+    status: memo.company.status,
+    directOwners: [...new Set(memo.owners.flatMap((owner) => owner.chains.map((chain) => chain.path.at(-2))))],
+    ofacListed: memo.owners.filter((owner) => (owner.ofac_listings ?? []).length > 0).map((owner) => owner.name),
     loops: (memo.ownership_loops ?? []).map((row) => row),
     declaredParents: memo.declared_parents ?? [],
   };
@@ -215,6 +233,13 @@ const checks = [
   ['hero is on no list itself', !hero.onList],
   ['hero effective stake equals the live memo', live[hero.number].owners.some((owner) => owner.name === hero.effective.owner && owner.lo === hero.effective.lo && owner.hi === hero.effective.hi)],
   ['EU-only company has an EU blocker in the live memo', live[euOnly.number].eu.length > 0],
+  ['two-hop case: UK and EU owned or controlled, OFAC not blocked, on no list', twoHop.verdicts.uk === 'owned or controlled' && twoHop.verdicts.eu === 'owned or controlled' && twoHop.verdicts.ofac === 'not blocked' && !twoHop.onList],
+  ['two-hop case: live memo UK blocker reaches it through two hops', live[twoHop.number].uk.some((blocker) => blocker.name === twoHop.ukPath[0] && blocker.paths.some((path) => path.length === 3))],
+  ['two-hop case: live memo EU blocker sits on a path from the same party', live[twoHop.number].eu.some((blocker) => blocker.paths.some((path) => path[0] === twoHop.ukPath[0]))],
+  ['two-hop case: the middle company\'s live memo has the same party as a name and birth month and year EU match', live[twoHop.middle].eu.some((blocker) => blocker.name === twoHop.ukPath[0] && blocker.dobMatch)],
+  ['two-hop case: both companies active in the snapshot', live[twoHop.number].status === 'Active' && live[twoHop.middle].status === 'Active'],
+  ['two-hop case: no owner carries an OFAC listing', live[twoHop.number].ofacListed.length === 0 && /^not blocked/i.test(live[twoHop.number].rulings.ofac)],
+  ['two-hop case: the register names one direct owner, the middle company of the UK path', live[twoHop.number].directOwners.length === 1 && live[twoHop.number].directOwners[0] === twoHop.ukPath[1]],
   ['loop company shows a loop in the live memo', live[loopA].loops.length > 0],
   ['GLEIF case shows a declared parent in the live memo', live[gleif.number].declaredParents.some((row) => row.parent_lei === gleif.parentLei)],
   ['Latvian company is reached by its listed owner in the live memo', live[latvia.regcode].ofac.some((blocker) => blocker.name === latvia.blocker && blocker.lo === latvia.stake)],
@@ -223,7 +248,7 @@ log.push('', 'checks');
 for (const [name, ok] of checks) log.push(`  ${ok ? 'PASS' : 'FAIL'} ${name}`);
 const failed = checks.filter(([, ok]) => !ok).length;
 
-const data = { hero, cases: { listLookup, loop, euOnly, latvia, gleif, whatIf }, live };
+const data = { hero, cases: { listLookup, twoHop, loop, euOnly, latvia, gleif, whatIf }, live };
 writeFileSync(join(web, 'src', 'data', 'cases.json'), `${JSON.stringify(data, null, 1)}\n`);
 writeFileSync(join(results, 'cases.txt'), [
   'command: npm --prefix web run build && node web/scripts/build_cases.mjs',

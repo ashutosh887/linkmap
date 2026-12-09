@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Command, CommandItem, CommandList } from '@/components/ui/command';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import examples from '@/data/examples.json';
+import { DEMO_COMPANY, DEMO_NAME } from '@/content/demo';
 import { useEngine } from '@/engine/store';
 import { formatCount } from '@/lib/format';
 import type { Suggestions } from './useScreening';
@@ -183,7 +184,7 @@ export function Examples({ activeNumber, onOpen }: { activeNumber: string | unde
             className="chip group flex h-full min-h-14 w-full flex-col gap-1 rounded-xl border bg-card p-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:border-foreground/30 aria-[current=true]:bg-muted/50"
           >
             <span className="flex w-full items-baseline justify-between gap-3">
-              <span className="chip-name font-medium text-foreground group-hover:underline group-hover:underline-offset-4">{example.name}</span>
+              <span className="chip-name font-medium text-foreground group-hover:underline group-hover:underline-offset-4">{example.number === DEMO_COMPANY ? DEMO_NAME : example.name}</span>
               <span className="num shrink-0 text-xs text-muted-foreground">{example.number}</span>
             </span>
             <span className="chip-label text-sm text-muted-foreground">{example.label}</span>

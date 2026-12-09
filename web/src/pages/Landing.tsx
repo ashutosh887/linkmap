@@ -55,6 +55,10 @@ function Hero() {
             {hero.title}
           </h1>
           <p className="mt-6 max-w-[54ch] text-lg text-muted-foreground">{hero.lede}</p>
+          <p data-testid="hero-demo" className="mt-4 max-w-[54ch] text-base text-muted-foreground">
+            <Link to={`/screen/${hero.demo.number}`} className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">{hero.demo.name}</Link> {hero.demo.text}
+          </p>
+          <p data-testid="hero-headline" className="num mt-4 max-w-[54ch] text-sm text-muted-foreground">{hero.headline}</p>
           <div className="mt-10 max-w-xl">
             <SearchBox id="hero-query" label="Screen a company" />
             <p className="mt-4 text-sm text-muted-foreground">
@@ -93,7 +97,7 @@ function Features() {
     <Section
       id="features"
       title="What it does"
-      lede="LinkMap writes one memo per company. It shows who owns the company through every chain and what each sanctions regime decides. You can check any memo yourself: set a record aside, read Relate's query plan, or run the same walk in SQL."
+      lede="LinkMap writes one memo per company. It shows who owns the company through every chain and what each sanctions regime decides. You can check any memo yourself: set a record aside, read Relate's query plan, or replay it on an earlier date."
       action={<Link to="/results" className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>See every number and its script<ArrowRightIcon aria-hidden="true" /></Link>}
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

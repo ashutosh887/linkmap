@@ -1,10 +1,11 @@
 [
+  { "number": "03818835", "label": "Blocked, on no list", "name": "Volga-Dnepr UK Ltd." },
+  { "number": "11305710", "label": "Two hops, UK and EU", "name": "Fordstam Developments Limited" },
   { "number": "01959090", "label": "Owned through a chain", "name": "Dyson Technology Limited" },
   { "number": "01965149", "label": "Stake sold after designation", "name": "Chelsea Football Club Limited" },
   { "number": "13287342", "label": "Listed, and owned by a listed person", "name": "Nord Gold PLC" },
   { "number": "02772297", "label": "Owned by a listed company", "name": "NIOC International Affairs (London)" },
   { "number": "10695706", "label": "Possibly blocked", "name": "Polyus Finance PLC" },
   { "number": "01672070", "label": "Foreign parent, through its LEI", "name": "Jaguar Land Rover Limited" },
-  { "number": "00238937", "label": "Ownership loop to review", "name": "John Lewis Partnership PLC" },
-  { "number": "03818835", "label": "Blocked, on no list", "name": "Volga-Dnepr UK Ltd." }
+  { "number": "00238937", "label": "Ownership loop to review", "name": "John Lewis Partnership PLC" }
 ]

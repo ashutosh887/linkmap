@@ -47,7 +47,7 @@ export function SiteFooter() {
             <Wordmark />
           </Link>
           <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer}</p>
-          <p className="num mt-3 text-sm text-muted-foreground">Register snapshot taken {store.snapshot}. We rechecked every blocked chain against the live register and lists on {store.liveChecked}. An entry to the {site.hackathon}.</p>
+          <p className="num mt-3 text-sm text-muted-foreground">Register snapshot taken {store.snapshot}. Every blocked chain rechecked against the live register on {store.liveChecked} and the OFAC and UK lists fetched {store.listsFetched}. An entry to the {site.hackathon}.</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 sm:gap-x-16">
           {GROUPS.map((group) => (

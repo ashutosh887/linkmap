@@ -95,6 +95,6 @@ export const faq = [
   },
   {
     question: 'What are the limits?',
-    answer: `The register and lists are a snapshot of ${store.snapshot}, rechecked for every blocked chain on ${store.liveChecked}, and not real-time. Stakes are bands. A foreign parent ends a chain because the UK register has no entry above it. Designation dates cover the UK list only. Person matches are leads or matches to review, never identities. The results page lists every limit.`,
+    answer: `The register and lists are a snapshot of ${store.snapshot}, rechecked for every blocked chain against the live register on ${store.liveChecked} and the lists fetched ${store.listsFetched}, and not real-time. Stakes are bands. A foreign parent ends a chain because the UK register has no entry above it. Designation dates cover the UK list only. Person matches are leads or matches to review, never identities. The results page lists every limit.`,
   },
 ] satisfies FaqItem[];

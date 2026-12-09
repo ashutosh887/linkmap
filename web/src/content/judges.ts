@@ -104,7 +104,7 @@ export const rubric: RubricLine[] = [
     criterion: 'Creativity',
     points: 10,
     claims: [
-      { text: `The OFAC, UK and EU rules disagree on ${regimes.disagree} of the ${regimes.companies} UK companies that any of them reaches.`, evidence: { kind: 'file', file: 'results/four_regime_counts.txt' } },
+      { text: `Of the ${regimes.companies} UK companies that the OFAC, UK or EU rule reaches, all three block only ${regimes.ofacUkEu}.`, evidence: { kind: 'file', file: 'results/four_regime_counts.txt' } },
       { text: `What one new designation would reach. Each what-if runs in a Relate transaction that rolls back. The transaction matches the ranking for ${whatIf.agree} of ${whatIf.total} top parties.`, evidence: { kind: 'file', file: 'results/what_if_check.txt' } },
       { text: `On ${forecast.frozen} LinkMap froze the list of ${forecast.total} companies it finds blocked, or owned or controlled, that no OFAC, UK or EU list names, and timestamped it in Bitcoin. A list has named ${forecast.hits} of them so far.`, evidence: { kind: 'file', file: 'results/forecast_score.txt' } },
     ],

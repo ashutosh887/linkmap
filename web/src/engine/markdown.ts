@@ -1,6 +1,7 @@
 import template from './memo_template.md?raw';
 import statementTemplate from './memo_statement.md?raw';
 import { assetUrl } from './assets';
+import { regimeHopsPhrase } from './depth';
 import { STATEMENTS, SOURCES, DEPTH, type StatementName } from './memo';
 import type { StoreInfo } from './types';
 
@@ -30,6 +31,7 @@ export function buildMarkdown(number: string, info: StoreInfo): string {
     snapshot_date: info.snapshot_date,
     store_note: info.note,
     depth: DEPTH,
+    regime_hops: regimeHopsPhrase,
     statements,
     command: buildCommand(number, info.path),
   });

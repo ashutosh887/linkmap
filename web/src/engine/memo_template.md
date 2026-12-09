@@ -16,7 +16,7 @@ Check the file first: `shasum -a 256 {{store_path}}` must print the sha256 above
 ## Parameters
 
 - `$number` = `"{{number}}"`
-- Ownership chains are capped at {{depth}} hops.
+- Owners are listed through chains of up to {{depth}} hops; {{regime_hops}}.
 
 ## Statements
 

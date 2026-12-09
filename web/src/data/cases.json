@@ -40,6 +40,22 @@
    "confirmed": 109,
    "unlisted": 75
   },
+  "twoHop": {
+   "number": "11305710",
+   "name": "FORDSTAM DEVELOPMENTS LIMITED",
+   "ukPath": [
+    "Mr Roman Abramovich",
+    "FORDSTAM LIMITED",
+    "FORDSTAM DEVELOPMENTS LIMITED"
+   ],
+   "verdicts": {
+    "ofac": "not blocked",
+    "uk": "owned or controlled",
+    "eu": "owned or controlled"
+   },
+   "onList": false,
+   "middle": "04784127"
+  },
   "loop": {
    "numbers": [
     "00238937",
@@ -121,6 +137,79 @@
   }
  },
  "live": {
+  "11305710": {
+   "name": "FORDSTAM DEVELOPMENTS LIMITED",
+   "rulings": {
+    "ofac": "Not blocked",
+    "uk": "Owned or controlled",
+    "eu": "Owned or controlled"
+   },
+   "owners": [
+    {
+     "name": "Mr Roman Abramovich",
+     "type": "Person",
+     "lo": 56.25,
+     "hi": 100,
+     "chains": [
+      {
+       "path": [
+        "Mr Roman Abramovich",
+        "FORDSTAM LIMITED",
+        "FORDSTAM DEVELOPMENTS LIMITED"
+       ],
+       "lo": [
+        75,
+        75
+       ],
+       "hi": [
+        100,
+        100
+       ],
+       "chainLo": 56.25,
+       "chainHi": 100
+      }
+     ]
+    }
+   ],
+   "eu": [
+    {
+     "name": "FORDSTAM LIMITED",
+     "lo": 75,
+     "hi": 100,
+     "paths": [
+      [
+       "Mr Roman Abramovich",
+       "FORDSTAM LIMITED",
+       "FORDSTAM DEVELOPMENTS LIMITED"
+      ]
+     ],
+     "controls": false,
+     "dobMatch": false
+    }
+   ],
+   "uk": [
+    {
+     "name": "Mr Roman Abramovich",
+     "lo": 75,
+     "hi": 100,
+     "paths": [
+      [
+       "Mr Roman Abramovich",
+       "FORDSTAM LIMITED",
+       "FORDSTAM DEVELOPMENTS LIMITED"
+      ]
+     ],
+     "dobMatch": true
+    }
+   ],
+   "status": "Active",
+   "directOwners": [
+    "FORDSTAM LIMITED"
+   ],
+   "ofacListed": [],
+   "loops": [],
+   "declaredParents": []
+  },
   "03818835": {
    "name": "VOLGA-DNEPR UK LTD.",
    "rulings": {
@@ -153,6 +242,95 @@
     }
    ],
    "eu": [],
+   "uk": [
+    {
+     "name": "Mr. Alexey Ivanovich Isaykin",
+     "lo": 75,
+     "hi": 100,
+     "paths": [
+      [
+       "Mr. Alexey Ivanovich Isaykin",
+       "VOLGA-DNEPR UK LTD."
+      ]
+     ],
+     "dobMatch": true
+    }
+   ],
+   "status": "In Administration",
+   "directOwners": [
+    "Mr. Alexey Ivanovich Isaykin"
+   ],
+   "ofacListed": [
+    "Mr. Alexey Ivanovich Isaykin"
+   ],
+   "loops": [],
+   "declaredParents": []
+  },
+  "04784127": {
+   "name": "FORDSTAM LIMITED",
+   "rulings": {
+    "ofac": "Not blocked",
+    "uk": "Owned or controlled",
+    "eu": "Owned or controlled"
+   },
+   "owners": [
+    {
+     "name": "Mr Roman Abramovich",
+     "type": "Person",
+     "lo": 75,
+     "hi": 100,
+     "chains": [
+      {
+       "path": [
+        "Mr Roman Abramovich",
+        "FORDSTAM LIMITED"
+       ],
+       "lo": [
+        75
+       ],
+       "hi": [
+        100
+       ],
+       "chainLo": 75,
+       "chainHi": 100
+      }
+     ]
+    }
+   ],
+   "eu": [
+    {
+     "name": "Mr Roman Abramovich",
+     "lo": 75,
+     "hi": 100,
+     "paths": [
+      [
+       "Mr Roman Abramovich",
+       "FORDSTAM LIMITED"
+      ]
+     ],
+     "controls": false,
+     "dobMatch": true
+    }
+   ],
+   "uk": [
+    {
+     "name": "Mr Roman Abramovich",
+     "lo": 75,
+     "hi": 100,
+     "paths": [
+      [
+       "Mr Roman Abramovich",
+       "FORDSTAM LIMITED"
+      ]
+     ],
+     "dobMatch": true
+    }
+   ],
+   "status": "Active",
+   "directOwners": [
+    "Mr Roman Abramovich"
+   ],
+   "ofacListed": [],
    "loops": [],
    "declaredParents": []
   },
@@ -165,6 +343,10 @@
    },
    "owners": [],
    "eu": [],
+   "uk": [],
+   "status": "Active",
+   "directOwners": [],
+   "ofacListed": [],
    "loops": [
     {
      "size": 2,
@@ -236,9 +418,16 @@
        "Aricom Treasury Uk Limited"
       ]
      ],
-     "controls": true
+     "controls": true,
+     "dobMatch": false
     }
    ],
+   "uk": [],
+   "status": "Dissolved on 16 January 2018 (Companies House page)",
+   "directOwners": [
+    "Aricom Finance Uk Limited"
+   ],
+   "ofacListed": [],
    "loops": [],
    "declaredParents": []
   },
@@ -277,6 +466,12 @@
     }
    ],
    "eu": [],
+   "uk": [],
+   "status": "Active",
+   "directOwners": [
+    "CNA EUROPE HOLDINGS LIMITED"
+   ],
+   "ofacListed": [],
    "loops": [],
    "declaredParents": [
     {

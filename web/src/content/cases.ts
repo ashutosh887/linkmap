@@ -209,6 +209,30 @@ export const heroChain = {
   eu: shortWord(heroMemo.rulings.eu),
 };
 
+const twoHopMemo = live[cases.twoHop.number as keyof typeof live] as (typeof live)['11305710'];
+const twoHopMiddle = live[cases.twoHop.middle as keyof typeof live] as (typeof live)['04784127'];
+const [twoHopParty = '', twoHopVia = ''] = cases.twoHop.ukPath;
+const twoHopUk = twoHopMemo.uk.find((blocker) => blocker.name === twoHopParty);
+const twoHopEu = twoHopMiddle.eu.find((blocker) => blocker.name === twoHopParty);
+const twoHopTop = twoHopMemo.owners.find((owner) => owner.name === twoHopParty)?.chains[0];
+if (!twoHopUk || !twoHopTop) throw new Error('cases.json two-hop case needs its UK blocker and chain');
+
+export const twoHopCase = {
+  number: cases.twoHop.number,
+  name: name(cases.twoHop.name),
+  via: name(twoHopVia),
+  party: twoHopParty.replace(/^(Mr|Mrs|Ms|Miss|Dr|Sir)\.? /, ''),
+  top: { lo: twoHopTop.lo[0] ?? 0, hi: twoHopTop.hi[0] ?? 0 },
+  directOwners: twoHopMemo.directOwners.length,
+  ukDob: twoHopUk.dobMatch,
+  euDob: twoHopEu?.dobMatch ?? false,
+  uk: cases.twoHop.verdicts.uk,
+  eu: cases.twoHop.verdicts.eu,
+  ofac: cases.twoHop.verdicts.ofac,
+  ofacListed: twoHopMemo.ofacListed.length > 0,
+  onList: cases.twoHop.onList,
+};
+
 export const caseMeta = (slug: string): RouteMeta => {
   const study = caseBySlug(slug);
   if (!study) return { path: `/cases/${slug}`, title: NOT_FOUND_TITLE, description: NOT_FOUND_DESCRIPTION };

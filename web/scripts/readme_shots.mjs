@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const demoCompany = JSON.parse(readFileSync(join(root, 'facts', 'identity.json'), 'utf8')).demo_company.number;
+const leadCase = JSON.parse(readFileSync(join(root, 'web', 'src', 'data', 'cases.json'), 'utf8')).cases.twoHop.number;
 const base = process.env.LINKMAP_URL ?? 'https://trylinkmap.vercel.app';
 const shots = [
   ['linkmap-site-home', '/'],
-  [`linkmap-memo-${demoCompany}`, `/screen/${demoCompany}`],
+  [`linkmap-memo-${leadCase}`, `/screen/${leadCase}`],
   ['linkmap-memo-01544410', '/screen/01544410'],
 ];
 const browser = await chromium.launch();

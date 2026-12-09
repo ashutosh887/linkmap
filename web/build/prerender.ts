@@ -22,7 +22,7 @@ const escape = (text: string | number) =>
 const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 const repoFile = (path: string) => `${content.site.repoUrl}/blob/main/${path}`;
 const nav = `<nav><a href="/">LinkMap</a> <a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/cases">Cases</a> <a href="/how-it-works">How it works</a> <a href="/how-it-works#open-in">Open in Neo4j</a> <a href="${TOUR_PATH}">Tour</a> <a href="/results">Results</a> <a href="/judges">For judges</a> <a href="${content.site.repoUrl}">GitHub</a></nav>`;
-const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>Register snapshot of ${escape(store.snapshot)}; every blocked chain rechecked against the live register and lists on ${escape(store.liveChecked)}. ${escape(content.site.hackathon)} entry.</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p><nav aria-label="Footer"><a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/cases">Cases</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="/judges">For judges</a> <a href="/how-it-works#sources">Data and licences</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="/sitemap.xml">Sitemap</a></nav>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
+const footer = `<footer><p>${escape(content.site.disclaimer)}</p><p>Register snapshot of ${escape(store.snapshot)}; every blocked chain rechecked against the live register on ${escape(store.liveChecked)} and the OFAC and UK lists fetched ${escape(store.listsFetched)}. ${escape(content.site.hackathon)} entry.</p><p>${escape(content.site.relateNote)} ${escape(content.site.licence)} licence.</p><nav aria-label="Footer"><a href="/screen">Screen a company</a> <a href="/portfolio">Screen a portfolio</a> <a href="/what-if">What if</a> <a href="/cases">Cases</a> <a href="/how-it-works">How it works</a> <a href="/results">Results</a> <a href="/judges">For judges</a> <a href="/how-it-works#sources">Data and licences</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="/sitemap.xml">Sitemap</a></nav>${list(content.dataSources.map((source) => `<a href="${source.url}">${escape(source.name)}</a>, ${escape(source.publisher)}, ${escape(source.licence)}`))}</footer>`;
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -128,7 +128,7 @@ const evidenceHtml = (evidence: Evidence) =>
       : `<code>${escape(evidence.command)}</code>`;
 
 const bodies: Record<keyof typeof ROUTES, () => string> = {
-  home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p><p>${escape(content.site.disclaimer)}</p>
+  home: () => `<h1>${escape(content.hero.title)}</h1><p>${escape(content.hero.lede)}</p><p><a href="/screen/${content.hero.demo.number}">${escape(content.hero.demo.name)}</a> ${escape(content.hero.demo.text)}</p><p>${escape(content.hero.headline)}</p><p>${escape(content.site.disclaimer)}</p>
 <h2>What it does</h2>${list(landingFeatures.map(featureHtml))}
 <h2>Try a real company</h2>${list(heroExamples.map((example) => `<a href="/screen/${example.number}">${escape(example.name)} (${example.number})</a>: ${escape(example.outcome)}`))}
 <h2>What a list lookup misses</h2>${list(comparisons.map((row) => `<strong>${escape(row.question)}</strong>: list lookup ${escape(row.lookup)}; LinkMap ${escape(row.linkmap)}. Source: <a href="${repoFile(row.file)}">${escape(row.file)}</a>`))}
@@ -315,6 +315,10 @@ function llmsFullText(): string {
     '## What it does',
     '',
     content.hero.lede,
+    '',
+    `[${content.hero.demo.name} (${content.hero.demo.number})](${ORIGIN}/screen/${content.hero.demo.number}) ${content.hero.demo.text}`,
+    '',
+    content.hero.headline,
     '',
     ...steps.flatMap((step, index) => [`${index + 1}. ${step.title}. ${step.body} \`${step.code}\``]),
     '',
