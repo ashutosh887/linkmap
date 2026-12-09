@@ -1,0 +1,256 @@
+rule fixture: tests/blind/cases.json, hand-made ownership trees with the outcome each source gives
+written by: A Claude agent working blind from the published OFAC, OFSI and EU Council guidance texts only; no repository code, README or app was opened or read., 2026-12-08
+source ofac_faq_398: https://ofac.treasury.gov/faqs/398
+source ofac_faq_399: https://ofac.treasury.gov/faqs/399
+source ofac_faq_401: https://ofac.treasury.gov/faqs/401
+source ofac_2014_guidance: https://ofac.treasury.gov/media/6186/download?inline
+source ofsi_general_guidance: https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance
+source eu_best_practices_11623_24: https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf
+paths checked: scripts/ownership_rules.py (plain Python fixpoint, no Cypher); queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher per company; their store-wide forms (ofac_50_blockers_all, uk_owned_or_controlled_all, eu_owned_or_controlled_all); each Cypher row read through scripts/sanctions_verdicts.py views
+queries on disk match scripts/write_regime_queries.py: yes
+previous cypher: the same three statements at commit , the chain-product convention
+cases: 30; expected verdicts: 174
+
+case blind_01: WORKED EXAMPLE, OFAC FAQ 399: "if Blocked Person X owns 25 percent of Entity A, and Blocked Person Y owns another 25 percent of Entity A, Entity A is considered to be blocked." Contrast OFSI 4.1.4: "OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another." and EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked
+  expected uk: A none
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_02: WORKED EXAMPLE, EU 11623/24 para 63: "if one designated person owns 30% of the entity and another designated persons owns 25% of the entity, the entity should, in principle, be considered as owned by designated persons." Contrast OFSI 4.1.4: "OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another."
+  expected ofac: C blocked
+  expected uk: C none
+  expected eu: C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_03: WORKED EXAMPLE, OFSI 4.1.4: "if each of the designated person's holdings falls below the 50% threshold in respect of share ownership and there is no evidence of a joint arrangement or that the shares are held jointly, the company would not be directly or indirectly owned by a designated person."
+  expected ofac: C blocked
+  expected uk: C none
+  expected eu: C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_04: WORKED EXAMPLE, OFAC FAQ 401 Example 1: "Blocked Person X owns 50 percent of Entity A, and Entity A owns 50 percent of Entity B. Entity B is considered to be blocked."
+  expected ofac: A blocked, B blocked
+  expected uk: A none, B none
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_05: WORKED EXAMPLE, OFAC FAQ 401 Example 2: "Entities A and B each own 25 percent of Entity C. Entity C is considered to be blocked."
+  expected ofac: A blocked, B blocked, C blocked
+  expected uk: A none, B none, C none
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_06: WORKED EXAMPLE, OFAC FAQ 401 Example 3: "Blocked Person X owns 50 percent of Entity A and 10 percent of Entity B. Entity A also owns 40 percent of Entity B. Entity B is considered to be blocked."
+  expected ofac: A blocked, B blocked
+  expected uk: A none, B none
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_07: WORKED EXAMPLE, OFAC FAQ 401 Example 4: "Blocked Person X owns 50 percent of Entity A and 25 percent of Entity B. Entities A and B each own 25 percent of Entity C. Entity C is not considered to be blocked."
+  expected ofac: A blocked, B none, C none
+  expected uk: A none, B none, C none
+  expected eu: A owned or controlled, B none, C none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_08: WORKED EXAMPLE, OFAC FAQ 401 Example 5: "Blocked Person X owns 25 percent of Entity A and 25 percent of Entity B. Entities A and B each own 50 percent of Entity C. Entity C is not considered to be blocked."
+  expected ofac: A none, B none, C none
+  expected uk: A none, B none, C none
+  expected eu: A none, B none, C none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_09: WORKED EXAMPLE, OFSI 4.1 example: "Entity X is not listed on the sanctions list. However, your research shows that the majority owner of Entity X is designated Entity Y. As the ownership and control criterion has been met, Entity X is also subject to the same restrictions as designated Entity Y."
+  expected ofac: Y none, X blocked
+  expected uk: Y none, X owned or controlled
+  expected eu: Y none, X owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_10: WORKED EXAMPLE, EU 11623/24 para 67(a): "the designated person has 40%, whereas the other shareholders each have 10%. Such situation may warrant further analysis whether the designated person fulfils any of the abovementioned control criteria"
+  expected ofac: C none
+  expected uk: C none
+  expected eu: C none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_11: OFAC 2014 guidance: "any entity owned in the aggregate, directly or indirectly, 50 percent or more by one or more blocked persons is itself considered to be a blocked person." vs OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity" vs EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked
+  expected uk: A none
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_12: OFAC 2014 guidance ("50 percent or more"); OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked
+  expected uk: A owned or controlled
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_13: OFAC 2014 guidance ("50 percent or more"); OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A none
+  expected uk: A none
+  expected eu: A none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_14: OFAC FAQ 398: "OFAC's 50 Percent Rule speaks only to ownership and not to control." vs OFSI 4.1: "the person has the right (directly or indirectly) to appoint or remove a majority of the board of directors of the entity" vs EU 11623/24 para 64(a): "having the right or exercising the power to appoint or remove a majority of the members of the administrative, management or supervisory body"
+  expected ofac: A none
+  expected uk: A owned or controlled
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_15: OFAC FAQ 398: "OFAC's 50 Percent Rule speaks only to ownership and not to control." vs OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity" ("shares or voting rights") vs EU 11623/24 para 64(a)-(c) on voting-based control and para 63 "having majority interest in it"
+  expected ofac: A none
+  expected uk: A owned or controlled
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_16: OFAC FAQ 398: "OFAC's 50 Percent Rule speaks only to ownership and not to control." vs OFSI 4.1: "it is reasonable to expect that the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes" vs EU 11623/24 para 64(d): "having the right to exercise a dominant influence over a legal person or entity"
+  expected ofac: A none
+  expected uk: A owned or controlled
+  expected eu: A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_17: OFAC FAQ 398: "OFAC's 50 Percent Rule speaks only to ownership and not to control."; OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)." vs OFSI 4.1: "the person has the right (directly or indirectly) to appoint or remove a majority of the board of directors of the entity" ("directly or indirectly") vs EU 11623/24 para 62: "this includes assets owned by non listed entities, that are owned or controlled by listed persons or entities"
+  expected ofac: A none, B none
+  expected uk: A owned or controlled, B owned or controlled
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_18: OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)."; OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A none, B none
+  expected uk: A none, B none
+  expected eu: A none, B none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_19: OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)." (Example 1 pattern extended); OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity" with OFSI 4.1: "it is reasonable to expect that the person would be able to ensure the affairs of the entity are conducted in accordance with the person's wishes"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked, B blocked, C blocked, D blocked, E blocked
+  expected uk: A owned or controlled, B owned or controlled, C owned or controlled, D owned or controlled, E owned or controlled
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled, D owned or controlled, E owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_20: OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)."; OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked, B blocked, C none, D none
+  expected uk: A owned or controlled, B owned or controlled, C none, D none
+  expected eu: A owned or controlled, B owned or controlled, C none, D none
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_21: OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)."; OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked, B blocked
+  expected uk: A owned or controlled, B none
+  expected eu: A owned or controlled, B owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_22: OFAC FAQ 401 Example 2 pattern: "through its 50 percent ownership of Entity A, Blocked Person X is considered to indirectly own 25 percent of Entity C"; OFSI 4.1.4: "OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another."; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked, B blocked, C blocked
+  expected uk: A owned or controlled, B owned or controlled, C owned or controlled
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_23: OFAC FAQ 401 Example 2 pattern; OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked, B blocked, C blocked
+  expected uk: A owned or controlled, B owned or controlled, C none
+  expected eu: A owned or controlled, B owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_24: OFAC FAQ 401 Example 3 pattern (direct plus indirect totalled); OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity" ("directly or indirectly"); EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"
+  expected ofac: A blocked, C blocked
+  expected uk: A owned or controlled, C owned or controlled
+  expected eu: A owned or controlled, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_25: OFAC 2014 guidance ("50 percent or more"); OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it" — band (25, 50] as in the UK register's 'more than 25% to 50%'
+  expected ofac: A possible
+  expected uk: A none
+  expected eu: A possible
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_26: OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)."; OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it" — bands
+  expected ofac: A blocked, B possible, C blocked
+  expected uk: A owned or controlled, B none, C owned or controlled
+  expected eu: A owned or controlled, B possible, C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_27: OFAC FAQ 401: "'Indirectly' ... refers to one or more blocked persons' ownership of shares of an entity through another entity or entities that are 50 percent or more owned in the aggregate by the blocked person(s)." (direct plus indirect); OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it" — a band plus an exact share
+  expected ofac: A blocked, C possible
+  expected uk: A owned or controlled, C possible
+  expected eu: A owned or controlled, C possible
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_28: OFAC FAQ 399: "OFAC's 50 Percent Rule applies to entities owned 50 percent or more in the aggregate by one or more blocked persons."; OFSI 4.1.4: "OFSI would not simply aggregate different designated persons' holdings in a company, unless, for example, the shares or rights are subject to a joint arrangement between the designated parties or one party controls the rights of another."; EU 11623/24 para 63: "if one designated person owns 30% of the entity and another designated persons owns 25% of the entity, the entity should, in principle, be considered as owned by designated persons." — two bands
+  expected ofac: C blocked
+  expected uk: C none
+  expected eu: C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_29: OFAC FAQ 398: "OFAC's 50 Percent Rule speaks only to ownership and not to control."; OFAC FAQ 399: "OFAC's 50 Percent Rule applies to entities owned 50 percent or more in the aggregate by one or more blocked persons." vs OFSI 4.1: "the person has the right (directly or indirectly) to appoint or remove a majority of the board of directors of the entity" vs EU 11623/24 para 64(a): "having the right or exercising the power to appoint or remove a majority of the members of the administrative, management or supervisory body"
+  expected ofac: C none
+  expected uk: C owned or controlled
+  expected eu: C owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+case blind_30: OFAC 2014 guidance: entities owned "directly or indirectly, 50 percent or more by one or more blocked persons"; OFSI 4.1: "the person holds (directly or indirectly) more than 50% of the shares or voting rights in an entity"; EU 11623/24 para 63: "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it" — a listed company that is itself owned
+  expected ofac: L blocked, A blocked
+  expected uk: L owned or controlled, A owned or controlled
+  expected eu: L owned or controlled, A owned or controlled
+  python: all match
+  cypher: all match
+  cypher store-wide: all match
+
+python disagreements with the sources: 0
+cypher disagreements with the sources: 0
+cypher store-wide disagreements with the sources: 0

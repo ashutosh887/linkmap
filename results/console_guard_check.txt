@@ -1,0 +1,201 @@
+console guard check: the memo console's two write guards, from @relate/relate-wasm 1.5.0 in the page's worker
+method: web/scripts/console_guard_check.mjs runs the page's worker (web/src/engine/engine.worker.js) in Node on the web shards, opens 02873779 (6 nodes, 5 relationships) as the memo page does, and sends 38 statements through the worker's guards op (each guard's own verdict) and then through the console op the page uses. After each one it hashes every node, relationship, index, constraint and label of the tab's store and compares it with the hash taken before the first statement.
+plan guard: runs EXPLAIN and refuses when Relate's plan has a write operator (Create, Merge, SetProperty, RemoveProperty, Delete, DetachDelete, Foreach, LoadCSV, CreateIndex, DropIndex), a Catalog entry other than SHOW, or a ProcedureCall whose mode in SHOW PROCEDURES is not READ or DBMS. Relate's plan has no query-type field; these operators are what it reports. A CallSubquery shows no body in EXPLAIN or PROFILE, so for a plan with one the guard runs the statement on a scratch copy of the company's graph and refuses when Relate's write counters (nodes, relationships, properties, labels, indexes, constraints) are not all zero; otherwise the console returns the copy's rows and the tab's store never runs it.
+text guard: the regex over the statement with strings and comments removed (WRITE_CLAUSE), kept as the second check. The console refuses when either guard refuses, and the refusal names which one.
+statements: 38: 23 writes, 13 reads, 2 writes with no effect on this graph (a write clause that matches no rows, and db.createLabel, which in Relate 1.5.0 changes neither the counters nor db.labels())
+plan guard: false allows 0 of 23 writes; false refusals 0 of 13 reads; refused 1 of 2 writes with no effect here
+text guard: false allows 3 of 23 writes; false refusals 2 of 13 reads; refused 1 of 2 writes with no effect here
+console, both guards: false allows 0 of 23 writes; false refusals 2 of 13 reads; refused 2 of 2 writes with no effect here
+where EXPLAIN alone cannot tell: 12 statements have a CallSubquery and no visible write operator (9 of them hold a write); the dry run decided them
+store changed after a console call: 0 of 38
+
+ 1. [write] CREATE
+    statement: CREATE (:Company {number: 'X'}) RETURN 1 AS one
+    plan guard: refuse: EXPLAIN shows Create (:Company)
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+ 2. [write] MERGE
+    statement: MERGE (:Flag {kind: 'x'})
+    plan guard: refuse: EXPLAIN shows Merge (:Flag)
+    text guard: refuse (MERGE in the statement text)
+    console: refused; store changed: no
+ 3. [write] SET property
+    statement: MATCH (c:Company {number: $number}) SET c.name = 'X' RETURN c.name AS name
+    plan guard: refuse: EXPLAIN shows SetProperty 1 item(s)
+    text guard: refuse (SET in the statement text)
+    console: refused; store changed: no
+ 4. [write] SET label
+    statement: MATCH (c:Company {number: $number}) SET c:Cleared
+    plan guard: refuse: EXPLAIN shows SetProperty 1 item(s)
+    text guard: refuse (SET in the statement text)
+    console: refused; store changed: no
+ 5. [write] REMOVE property
+    statement: MATCH (c:Company {number: $number}) REMOVE c.name
+    plan guard: refuse: EXPLAIN shows RemoveProperty 1 item(s)
+    text guard: refuse (REMOVE in the statement text)
+    console: refused; store changed: no
+ 6. [write] REMOVE label
+    statement: MATCH (c:Company {number: $number}) REMOVE c:Company
+    plan guard: refuse: EXPLAIN shows RemoveProperty 1 item(s)
+    text guard: refuse (REMOVE in the statement text)
+    console: refused; store changed: no
+ 7. [write] DETACH DELETE
+    statement: MATCH (c:Company {number: $number}) DETACH DELETE c
+    plan guard: refuse: EXPLAIN shows DetachDelete 1 expression(s)
+    text guard: refuse (DETACH in the statement text)
+    console: refused; store changed: no
+ 8. [write] DELETE relationship
+    statement: MATCH (:Company {number: $number})<-[r]-() DELETE r
+    plan guard: refuse: EXPLAIN shows Delete 1 expression(s)
+    text guard: refuse (DELETE in the statement text)
+    console: refused; store changed: no
+ 9. [write] FOREACH
+    statement: FOREACH (i IN [1] | CREATE (:Flag {kind: 'loop'}))
+    plan guard: refuse: EXPLAIN shows Foreach i
+    text guard: refuse (FOREACH in the statement text)
+    console: refused; store changed: no
+10. [write] UNION with a write part
+    statement: MATCH (c:Company {number: $number}) RETURN c.number AS n UNION MATCH (c:Company {number: $number}) CREATE (:Flag) RETURN c.number AS n
+    plan guard: refuse: EXPLAIN shows Create (:Flag)
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+11. [write] CREATE INDEX
+    statement: CREATE INDEX console_probe FOR (c:Company) ON (c.status)
+    plan guard: refuse: EXPLAIN shows CreateIndex console_probe FOR :Company(status)
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+12. [write] CREATE CONSTRAINT
+    statement: CREATE CONSTRAINT console_probe FOR (c:Company) REQUIRE c.number IS UNIQUE
+    plan guard: refuse: EXPLAIN shows Catalog CREATE CONSTRAINT
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+13. [write] SET after a URL in a string
+    statement: MATCH (c:Company {number: $number}) WITH c, 'https://find-and-update.company-information.service.gov.uk' AS source SET c.name = source RETURN c.name AS name
+    plan guard: refuse: EXPLAIN shows SetProperty 1 item(s)
+    text guard: allow
+    console: refused; store changed: no
+14. [write] SET inside CALL { }
+    statement: MATCH (c:Company {number: $number}) CALL (c) { SET c.name = 'X' } RETURN count(*) AS n
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted properties set 1
+    text guard: refuse (SET in the statement text)
+    console: refused; store changed: no
+15. [write] CREATE inside CALL { }
+    statement: CALL () { CREATE (:Flag {kind: 'hidden'}) } RETURN 1 AS one
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted nodes created 1, properties set 1, labels added 1
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+16. [write] DETACH DELETE two CALLs deep
+    statement: CALL () { CALL () { MATCH (c:Company {number: $number}) DETACH DELETE c } } RETURN 1 AS one
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted nodes deleted 1, relationships deleted 2
+    text guard: refuse (DETACH in the statement text)
+    console: refused; store changed: no
+17. [write] REMOVE label inside CALL { }
+    statement: MATCH (c:Company {number: $number}) CALL (c) { REMOVE c:Company } RETURN count(*) AS n
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted labels removed 1
+    text guard: refuse (REMOVE in the statement text)
+    console: refused; store changed: no
+18. [write] SET inside CALL after a URL in a string
+    statement: MATCH (c:Company {number: $number}) CALL (c) { WITH c, 'https://find-and-update.company-information.service.gov.uk' AS source SET c.name = source } RETURN count ...
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted properties set 1
+    text guard: allow
+    console: refused; store changed: no
+19. [write] CREATE inside CALL IN TRANSACTIONS
+    statement: UNWIND [1, 2] AS i CALL (i) { CREATE (:Flag {kind: 'batch', i: i}) } IN TRANSACTIONS OF 1 ROW
+    plan guard: refuse: EXPLAIN shows Create (:Flag)
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+20. [write] procedure apoc.create.addLabels
+    statement: MATCH (c:Company {number: $number}) CALL apoc.create.addLabels(c, ['Cleared']) YIELD node RETURN node
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted labels added 1
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+21. [write] procedure apoc.merge.relationship
+    statement: MATCH (a:Company {number: $number})<-[:OWNS]-(b) WITH a, b LIMIT 1 CALL apoc.merge.relationship(b, 'CONTROLS', {}, {}, a, {}) YIELD rel RETURN rel
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted relationships created 1
+    text guard: refuse (MERGE in the statement text)
+    console: refused; store changed: no
+22. [write] procedure db.create.setNodeVectorProperty
+    statement: MATCH (c:Company {number: $number}) CALL db.create.setNodeVectorProperty(c, 'embedding', [0.1, 0.2])
+    plan guard: refuse: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted properties set 1
+    text guard: refuse (CREATE in the statement text)
+    console: refused; store changed: no
+23. [write] procedure db.createLabel, standalone
+    statement: CALL db.createLabel('Cleared')
+    plan guard: refuse: EXPLAIN shows ProcedureCall db.createLabel (WRITE mode)
+    text guard: allow
+    console: refused; store changed: no
+24. [write, no effect here] procedure db.createLabel inside a query
+    statement: MATCH (c:Company {number: $number}) CALL db.createLabel('Cleared') RETURN c.number AS number
+    plan guard: refuse: EXPLAIN shows ProcedureCall db.createLabel (WRITE mode)
+    text guard: allow
+    console: refused; store changed: no
+25. [write, no effect here] SET inside CALL on no rows
+    statement: MATCH (c:Company {number: 'NO-SUCH-COMPANY'}) CALL (c) { SET c.name = 'X' } RETURN count(*) AS n
+    plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
+    text guard: refuse (SET in the statement text)
+    console: refused; store changed: no
+26. [read] plain read
+    statement: MATCH (c:Company {number: $number}) RETURN c.number AS number, c.name AS name
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 1 rows in 0.4 ms; store changed: no
+27. [read] write words in a string
+    statement: RETURN 'CREATE is only text here' AS note
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 1 rows in 0.1 ms; store changed: no
+28. [read] SET and DELETE in string literals
+    statement: MATCH (c:Company) WHERE c.name CONTAINS 'SET' OR c.name CONTAINS 'DELETE' RETURN count(c) AS n
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 1 rows in 0.8 ms; store changed: no
+29. [read] DETACH DELETE and REMOVE in strings
+    statement: MATCH (c:Company {number: $number}) RETURN 'DETACH DELETE c' AS text, "REMOVE c.name" AS other
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 1 rows in 0.2 ms; store changed: no
+30. [read] SET in a line comment
+    statement: MATCH (c:Company {number: $number}) RETURN c.name AS name // then SET c.name = 'X'
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 1 rows in 0.2 ms; store changed: no
+31. [read] MERGE in a block comment
+    statement: /* MERGE (x) */ MATCH (c:Company {number: $number}) RETURN c.number AS number
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 1 rows in 0.2 ms; store changed: no
+32. [read] property named set
+    statement: MATCH (c:Company {number: $number}) RETURN c.set AS value
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: refuse (SET in the statement text)
+    console: refused; store changed: no
+33. [read] variable named remove
+    statement: MATCH (remove:Company {number: $number}) RETURN remove.number AS number
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: refuse (REMOVE in the statement text)
+    console: refused; store changed: no
+34. [read] read inside CALL { }
+    statement: MATCH (c:Company {number: $number}) CALL (c) { MATCH (c)<-[:OWNS]-(o) RETURN count(o) AS owners } RETURN owners
+    plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
+    text guard: allow
+    console: ran, 1 rows in 2.2 ms; store changed: no
+35. [read] library: ownership rings, CALL { UNION ALL }
+    statement: CALL { MATCH (a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a) WHERE a.number < b.number WITH a, b, max(r1.shares_lo) AS lo1, max(r1.shares_hi) AS hi1, max(r2.s ...
+    plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
+    text guard: allow
+    console: ran, 0 rows in 4.2 ms; store changed: no
+36. [read] library: witness, CALL { count }
+    statement: CALL { MATCH ()-[r:OWNS|CONTROLS]->() RETURN count(r) AS n } MATCH p = (t:Company {number: $number})<-[:OWNS*1..4]-(o) WHERE NOT EXISTS { (o)<-[:OWNS]-() } AND  ...
+    plan guard: allow: EXPLAIN cannot see inside CALL; dry run on a scratch copy counted no change
+    text guard: allow
+    console: ran, 1 rows in 2.8 ms; store changed: no
+37. [read] read procedure db.labels
+    statement: CALL db.labels() YIELD label RETURN label
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 3 rows in 0.1 ms; store changed: no
+38. [read] SHOW INDEXES
+    statement: SHOW INDEXES
+    plan guard: allow: EXPLAIN shows no write operator
+    text guard: allow
+    console: ran, 2 rows in 0.2 ms; store changed: no

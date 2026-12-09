@@ -1,0 +1,11 @@
+command: /tmp/lmvenv/bin/python scripts/contracts_import.py --source expanded.rl --target data/work/rebuild2/contracts.rl --since 2024-01-01 --without-title --without-names --sample 06695717
+statements: scripts/contracts_import.cypher, run in order with batched $buyers, $awards and $links parameters, then relate clone to compact
+scope: awards with at least one supplier that is a Company in the store; suppliers outside the store have no ownership data to screen; awards dated 2024-01-01 or later; award titles left out; supplier names as written on the notice left out
+parameters: buyers 5405, awards 60180, award-to-company links 81176
+stored: Award 60180, Buyer 5405, AWARDED 60180, AWARDED_TO 81176
+size before (expanded.rl): 94,699,520 bytes; after clone: 102,248,448 bytes; increase 7,548,928 bytes (8.0%)
+target sha256: 762aee25b3aa017c2c5ae0ad65d1f7a10fe32088978efc8e248d5e3a753bc193
+queries/contracts_for_company.cypher for 06695717: 8 rows; first: {'award_date': '2029-01-18', 'buyer': 'Aylesbury Vale District Council', 'title': None, 'amount': 0.0, 'currency': 'GBP', 'suppliers_on_award': 1, 'name_on_notice': None, 'source': 'cf', 'notice_url': 'https://www.contractsfinder.service.gov.uk/Notice/68d29e39-74b9-499a-bbf9-da8b801c846a'}
+queries/contracts_for_company.cypher timing over 5 runs (ms): median 0.1, all 2.8, 0.1, 0.1, 0.1, 0.1
+queries/contracts_awards_downstream.cypher for 06695717: 1 rows; first: {'supplier_number': '06695717', 'supplier_name': 'LATCHAM DIRECT LIMITED', 'awards': 8, 'total_gbp': 1178961.4, 'latest_award': '2029-01-18'}
+seconds: 26

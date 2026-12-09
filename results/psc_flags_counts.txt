@@ -1,4 +1,4 @@
-companies in store: 1013613
+companies in store: 1014823
 companies in store with at least one current flag: 23437
 HAS_FLAG edges: 23636
 per type: type | category | register current records | register companies | store companies

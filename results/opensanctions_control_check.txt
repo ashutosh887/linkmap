@@ -1,0 +1,195 @@
+OPENSANCTIONS CONTROL FLAGS: what lies behind each UK company OpenSanctions tags as controlled by a sanctioned party, and what LinkMap says about it
+run: 2026-12-09 06:47:08 UTC; script scripts/opensanctions_control_check.py
+OpenSanctions file: data/work/opensanctions/default-20261208065437-ohl/entities.ftm.json (3970397 lines, sha256 c1189f25998d6ebd2b5fe99c483859d5b22a2371eb3a469ca0cd6e6a0826c7cf); licence CC BY-NC 4.0 (see results/incumbent_check.txt)
+flag: topic sanction.control (OpenSanctions' graph tagging: owned or controlled by a sanctioned entity at any stake, down the chain), on a Company, Organization, LegalEntity or PublicBody with a UK company number, not itself carrying topic sanction
+LinkMap side: results/four_regime_verdicts.tsv (OFAC, UK, EU, UN verdicts), the store linkmap.rl (is the company in it, do its owners carry a list match), the PSC filings in data/work, the register snapshot data/work/company_names.csv
+routes: OpenSanctions Ownership relations from the company up to 6 hops to an entity with topic sanction; a route counts for OFAC/UK/EU/UN when that entity carries us_ofac_sdn, gb_fcdo_sanctions or gb_hmt_sanctions, eu_fsf or eu_journal_sanctions, un_sc_sanctions
+
+UK companies flagged sanction.control: 160
+  agrees: 25  LinkMap reaches a settled verdict too (blocked, or owned or controlled)
+  possible: 3  LinkMap: possibly blocked only (the stake band straddles 50%)
+  outside: 92  every sanctioned owner OpenSanctions reaches is on none of the OFAC SDN, UK, EU or UN lists
+  name_only: 8  the only route to an OFAC/UK/EU/UN party is a UK person OpenSanctions joined to a listed person by name, where the official list (OFAC SDN, UK, EU files LinkMap loads) gives a different birth month or year, none, or a different spelling
+  ended: 0  every route to an OFAC/UK/EU/UN party runs through an ownership that has ended
+  below: 1  every route to an OFAC/UK/EU/UN party is at most 50% (OFAC) or not more than 50% without board rights (UK, EU, UN), or influence without shares
+  unknown: 2  OpenSanctions' route gives no stake size (a 'shareholder of' link, or an overseas-entity filing saying only 'more than 25%'), so neither test can be applied to its data
+  lead: 5  LinkMap holds the owner's list match, but sets it aside as a lead by design (common name, alias spelling, or no list birth date to compare), so the memo shows a lead, not a verdict
+  gap: 24  LinkMap gives no verdict where OpenSanctions' route holds: a LinkMap gap, reason given per company
+
+lists behind the 'outside' flags (companies per dataset of the sanctioned owner): ext_gb_coh_psc 89, ua_nsdc_sanctions 66, wikidata 37, ext_ru_egrul 32, ext_icij_offshoreleaks 22, us_trade_csl 18, wd_oligarchs 15, ru_billionaires_2021 13, wd_curated 12, ru_acf_bribetakers 12, ext_gleif 10, permid 9
+LinkMap gaps by reason:
+  12: overseas entity: the Register of Overseas Entities is not loaded
+  6: not on today's register (dissolved or removed)
+  3: its corporate or state owner has no registration number in the PSC filing, so the build drops the edge and the company
+  2: in the store, but no owner carries a list match (spelling or legal-form difference)
+  1: no live PSC filing
+
+per company: number | name | class | OpenSanctions route (top stake; listed party and its regimes) | LinkMap
+  00044736 | Valton Limited | gap | top ?%, 1 hop(s) to Andrey Melnichenko [EU, OFAC, UK] | not in store | not on today's register (dissolved or removed)
+  00045548 | LP1 Limited | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  00045549 | LP2 Limited | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  00078416 | ALFA CAPITAL HOLDINGS ( CYPRUS ) LIMITED, LONDON BRANCH | outside | top 100%, 1 hop(s) to ABH Financial Limited [other lists only]; top 100%, 1 hop(s) to ABH Holdings SA [other lists only] | not in store
+  00099891 | NLI Hotels Limited | outside | top ?%, 1 hop(s) to LIBYAN FOREIGN INVESTMENT COMPANY (LAFICO) [other lists only] | not in store
+  00119924 | SIB (CYPRUS) LIMITED | gap | top 100%, 1 hop(s) to Public Joint Stock Company Sberbank of Russia [EU, OFAC, UK] | not in store | not on today's register (dissolved or removed)
+  00159752 | VTB CAPITAL PLC | gap | top 100%, 1 hop(s) to VTB Bank Public Joint Stock Company [EU, OFAC, UK] | not in store | no live PSC filing
+  00202231 | LIBYA OIL SUDAN LIMITED | agrees | top 100%, 1 hop(s) to Libyan Investment Authority [EU, UK, UN] | verdict
+  00243842 | OLA ENERGY ETHIOPIA LIMITED | agrees | top 100%, 1 hop(s) to Libyan Investment Authority [EU, UK, UN] | verdict
+  00555092 | Franbury Investments Limited | gap | top ?%, 1 hop(s) to Iskandar Kakhramonovich Makhmudov [OFAC, UK] | not in store | not on today's register (dissolved or removed)
+  00638861 | Stuarton Commerce Inc. | gap | top ?%, 1 hop(s) to Vadim Moshkovich [EU, UK] | not in store | not on today's register (dissolved or removed)
+  00653068 | Telecom Express Ltd. | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  01374383 | Meidan Investments Ltd. | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  01424319 | SERMOLENT EQUITIES INC. | gap | top ?%, 1 hop(s) to Maksim Liksutov [UK] | not in store | not on today's register (dissolved or removed)
+  02700093 | Sovcomflot (UK) Ltd | unknown | top ?%, 1 hop(s) to Sovcomflot [EU, OFAC, UK] | not in store
+  02803744 | LIBYA OIL ERITREA LIMITED | agrees | top 100%, 1 hop(s) to Libyan Investment Authority [EU, UK, UN] | verdict
+  02858337 | STATIC CONTROL COMPONENTS (EUROPE) LIMITED | outside | top 100%, 2 hop(s) to Ninestar Corporation [other lists only] | in store, no verdict
+  03059237 | Renaissance Capital Limited | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  03222610 | MARITIME REGISTER OF SHIPPING (UK) LTD | gap | top 100%, 1 hop(s) to Russian Maritime Register of Shipping [EU] | in store, no verdict | in the store, but no owner carries a list match (spelling or legal-form difference)
+  03587673 | HARECOURT SERVICES LIMITED | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  03821218 | VSMPO TIRUS LIMITED | outside | top 0%, 1 hop(s) to Corporation Vsmpo-Avisma [other lists only] | in store, no verdict
+  03834701 | INTERNATIONAL POTASH COMPANY (UK) LIMITED | outside | top 0%, 1 hop(s) to a listed person [other lists only]; top 0% (ended), 1 hop(s) to a listed person [other lists only] | not in store
+  04153409 | VIA FILM (UK) LIMITED | agrees | top 0%, 1 hop(s) to Dmytro Firtash [UK] | verdict
+  04621383 | Sova Capital Limited | outside | top 100%, 1 hop(s) to a listed person [other lists only] | in store, no verdict
+  04783112 | SBERBANK CIB (UK) LIMITED | gap | top 75% (ended), 1 hop(s) to Central Bank of the Russian Federation [UK]; top 100%, 1 hop(s) to Public Joint Stock Company Sberbank of Russia [EU, OFAC, UK] | not in store | its corporate or state owner has no registration number in the PSC filing, so the build drops the edge and the company
+  04784127 | FORDSTAM LIMITED | agrees | top 100%, 1 hop(s) to Roman Abramovich [EU, UK] | verdict
+  04818143 | Oriel Resources Limited | gap | top 0% (ended), 1 hop(s) to Mr Igor Vladimirovich Zyuzin [EU, UK]; top 100%, 1 hop(s) to MECHEL STEEL GROUP OAO [OFAC, UK] | in store, no verdict | in the store, but no owner carries a list match (spelling or legal-form difference)
+  04832637 | TRANSTK (UK) LIMITED | gap | top 100%, 1 hop(s) to Government of the Russian Federation [UK] | not in store | its corporate or state owner has no registration number in the PSC filing, so the build drops the edge and the company
+  05033169 | INFO-SYSTEM (UK) LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  05284678 | GS20PH SERVICE LIMITED | agrees | top 0%, 1 hop(s) to Michel Litvak [UK] | verdict
+  05333751 | SUPERLIMA LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  05992614 | CHINA UNICOM (EUROPE) OPERATIONS LIMITED | outside | top 100%, 1 hop(s) to China Unicom (Hong Kong) Limited [other lists only] | in store, no verdict
+  06001931 | BRENIG WIND LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | not in store
+  06952225 | SILPHIUM ASSET MANAGEMENT LIMITED | gap | top 100%, 1 hop(s) to LIBYAN AFRICA INVESTMENT PORTFOLIO [EU, UK, UN] | not in store | its corporate or state owner has no registration number in the PSC filing, so the build drops the edge and the company
+  07044536 | TYROLESE (668) LIMITED | agrees | top 0%, 1 hop(s) to Aleksandr Frolov [UK] | verdict
+  07328996 | RENAISSANCE CAPITAL SERVICES LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  07877636 | GAZPROM INTERNATIONAL UK LTD. | below | top 0%, 1 hop(s) to Pjsc Gazprom [UK] | in store, no verdict
+  08106295 | CAPITAL ESTATE (LONDON) LIMITED | outside | top 75%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  08311287 | EVRAZ NORTH AMERICA PLC | agrees | top 100%, 1 hop(s) to Evraz Plc [EU, UK] | verdict
+  08500762 | ROUST UK LTD | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  08588043 | UK HOUSEHOLD PROPERTY MANAGEMENT LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  08905411 | WHITE RIVER PROPERTIES LIMITED | agrees | top 100%, 1 hop(s) to Raja Salameh [OFAC, UK] | verdict
+  08928434 | BLACK RIVER PROPERTIES LIMITED | agrees | top 100%, 1 hop(s) to Raja Salameh [OFAC, UK] | verdict
+  09142456 | CGN GLOBAL URANIUM LIMITED | outside | top 100%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  09308417 | CGN EUROPE ENERGY UK HOLDING LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  09314228 | CYTO CORD MANAGEMENT LTD | agrees | top 75%, 1 hop(s) to Valerii Copeichin [OFAC] | verdict
+  09623686 | 4 SEASON F & V LTD | agrees | top 100%, 1 hop(s) to Mr Hemin Ali Salih [UK] | verdict
+  09648525 | HEIR HILL LIMITED | agrees | top 100%, 1 hop(s) to Mr Murtaza Ali Lakhani [EU, UK] | verdict
+  09652002 | Static Control Components Limited | outside | top 0%, 1 hop(s) to Ninestar Corporation [other lists only] | in store, no verdict
+  09783748 | CGN EUROPE ENERGY WALES HOLDING LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | not in store
+  09873445 | ARTISAN FARM LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  10355258 | G NED LTD | agrees | top 100%, 1 hop(s) to Delyan Peevski [OFAC, UK] | verdict
+  10457981 | SDV GROWTH LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  10695706 | POLYUS FINANCE PLC | possible | top 0% (ended), 1 hop(s) to Said Kerimov [EU, OFAC, UK]; top 50%, 1 hop(s) to Joint Stock Company "Polyus Krasnoyarsk" [OFAC] | verdict
+  10797015 | SVETSKY LIMITED | outside | top 50%, 1 hop(s) to a listed person [other lists only] | not in store
+  10797881 | TOUGHTAC PROTECTION LTD | possible | top 50%, 1 hop(s) to Mr Waseem Pasha Tajammal [OFAC] | verdict
+  10921701 | ZA COMMUNICATION LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  11298396 | EAST AFRICAN CRUDE OIL PIPELINE (EACOP) LTD | outside | top 25%, 1 hop(s) to Cnooc Limited [other lists only] | in store, no verdict
+  11363930 | GURKIRT TRANSPORT LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  11619305 | RAZZOID LTD | outside | top 50%, 1 hop(s) to a listed person [other lists only] | not in store
+  11630296 | CHELSEA DIGITAL VENTURES LIMITED | agrees | top 100%, 1 hop(s) to Roman Abramovich [EU, UK] | verdict
+  11735691 | GEOORGANICS LIMITED | outside | top 50%, 1 hop(s) to a listed person [other lists only]; top 75%, 1 hop(s) to a listed person [other lists only] | not in store
+  11764284 | SSA DIGITAL LTD | agrees | top 100%, 1 hop(s) to Mingming Wang [OFAC] | verdict
+  11766228 | BUCKWHEAT STUDIO LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  11894677 | CNOOC U.K. MARKETING LTD | outside | top 100% (ended), 1 hop(s) to Cnooc Limited [other lists only]; top 100%, 1 hop(s) to Cnooc Limited [other lists only] | not in store
+  12140004 | PPK INVESTMENTS LIMITED | agrees | top 100%, 1 hop(s) to Polina KOVALEVA [UK] | verdict
+  (not named: the owner is most likely a private person) | lead | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  12374889 | SH INVEST LIMITED | unknown | top ?%, 1 hop(s) to Altair Holding SA [UK]; top 0% (ended), 1 hop(s) to a listed person [OFAC] | not in store
+  12434294 | KOLBA LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  12997822 | EUROS PAY LIMITED | outside | top 50%, 1 hop(s) to a listed person [other lists only] | not in store
+  13209945 | ZIMROCK LIMITED | outside | top 100%, 1 hop(s) to Islamic Aid [other lists only]; top 100% (ended), 1 hop(s) to Islamic Aid [other lists only] | in store, no verdict
+  13247459 | RCL NOMINEES LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  13256888 | RENAISSANCE CAPITAL (UK) HOLDINGS LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | lead | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  13495620 | FREEDOM PRIME UK LTD | outside | top 75%, 1 hop(s) to a listed person [other lists only] | not in store
+  13565926 | LARNABELL (UK) LIMITED | agrees | top 0%, 1 hop(s) to Said Gutseriev [UK] | verdict
+  (not named: the owner is most likely a private person) | lead | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  13839973 | REBEL ION LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  13892609 | SAVING PUNJAB CIC | agrees | top 100%, 1 hop(s) to Gurpreet Singh REHAL [UK] | verdict
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  14156019 | PEREGRINE CONCIERGE LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  14556993 | RHEOWAX LTD | possible | top 50%, 1 hop(s) to Mr Morteza Rajabieslami [OFAC]; top 50% (ended), 1 hop(s) to Mr Morteza Rajabieslami [OFAC] | verdict
+  14700545 | TRANSFORMATIVE KIND LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | in store, no verdict
+  14751342 | PACTUM LONDON LIMITED | agrees | top 100% (ended), 1 hop(s) to Mr Ka On Kong [OFAC]; top 100%, 1 hop(s) to Mr Ka On Kong [OFAC] | verdict
+  14888104 | SIGNET POLO TEAM LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  15468074 | KANOU SERVICES LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  15662866 | WHITE HAWK CONSULTATIONS LTD | agrees | top 100%, 1 hop(s) to Gurpreet Singh REHAL [UK] | verdict
+  15738209 | NIPPON ZAKKAYA LIMITED | agrees | top 100%, 1 hop(s) to Mr Ka On Kong [OFAC] | verdict
+  15741576 | INTREPID FOX PROJECT LIMITED | outside | top 75%, 1 hop(s) to a listed person [other lists only] | not in store
+  16042732 | VAAMO SOLUTIONS LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  16160850 | BARAKAT TRANSPORT LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  16308411 | PARASOCIAL LIMITED | outside | top 50%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | lead | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  16637103 | ELITE LONDON CLUB LTD | agrees | top 100%, 1 hop(s) to Mr Gheorghe Cavcaliuc [EU] | verdict
+  (not named: the owner is most likely a private person) | lead | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  16957183 | AUREX INVEST LIMITED | outside | top 100%, 1 hop(s) to Smartflow Payments Limited [other lists only] | in store, no verdict
+  17037645 | ODESSYS TECH LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  17049990 | ATAVITA FOODS LTD | agrees | top 75%, 1 hop(s) to Mr Yusuf Ibrahimi [OFAC] | verdict
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  17177931 | NPAT GROUP LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  HE126370 | NORILSK NICKEL (CYPRUS) LIMITED | gap | top ?%, 1 hop(s) to Vladimir Potanin [OFAC, UK] | not in store | not on today's register (dissolved or removed)
+  HE319233 | SHIRIN LTD | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  NI602158 | CARN HILL WINDFARM LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI602487 | CREGGANCONROE WINDFARM LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI602488 | CORBY KNOWE WINDFARM LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI602489 | Inishative Windfarm Limited | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI602490 | DUNBEG WINDFARM LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI603288 | MONNABOY WINDFARM LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI603290 | CLOONTY WINDFARM LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI620250 | GAELECTRIC GREEN ENERGY LIMITED | outside | top 100%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  NI633940 | GAELECTRIC NATURAL RESOURCES LIMITED | outside | top 0%, 1 hop(s) to China General Nuclear Power Corporation [other lists only] | in store, no verdict
+  OC451053 | KANOU CAPITAL LLP | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE003510 | Iverna Limited | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE008780 | MARINA POINT (IOM) LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE010111 | BIRCH VENTURES LIMITED | gap | top ?%, 1 hop(s) to Ali Ansari [EU, OFAC, UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE013206 | SKYMIST HOLDINGS LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE015777 | ANFIELD HOLDINGS LIMITED | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE016535 | BAROQUE INVESTMENTS LIMITED | gap | top ?%, 1 hop(s) to Libyan Investment Authority [EU, UK, UN] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE016882 | FEBRUARY LIMITED | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE016901 | OTERO ENTERPRISES CORP. | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE018624 | EASTCOTTS MANAGEMENT LTD. | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE018660 | SPRINGVALE WORLDWIDE LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE021848 | KERRERA LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE026258 | APILOSA CORPORATION | gap | top ?%, 1 hop(s) to Ms Anzhelika Khan [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE026260 | Afrimpex trading and investment company | gap | top ?%, 1 hop(s) to Libyan Investment Authority [EU, UK, UN] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE027594 | FULWOOD INVEST SARL | gap | top ?%, 1 hop(s) to Riad Salameh [OFAC, UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE027801 | NERPART HOLDINGS LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE028111 | THE DIPLOMATIC MISSION OF THE DEMOCRATIC PEOPLE'S OF KOREA | outside | top 0%, 1 hop(s) to Democratic People's Republic Of Korea [other lists only] | not in store
+  OE028551 | HACIENDA VENTURES LTD | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE028553 | GREEN SHORE HOLDINGS LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE028555 | NEW HORIZON PROPERTIES LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE028556 | TADWICK INTERNATIONAL LIMITED | outside | top ?%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE029134 | WINNINGTON ROAD 1 LIMITED | gap | top ?%, 1 hop(s) to Dr Viatcheslav Kantor [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE029135 | WINNINGTON ROAD 2 LIMITED | gap | top ?%, 1 hop(s) to Dr Viatcheslav Kantor [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE029136 | HILLGROVE INVESTMENTS LIMITED | gap | top ?%, 1 hop(s) to Dr Viatcheslav Kantor [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE029137 | TALALLA INVESTMENT HOLDINGS LIMITED | gap | top ?%, 1 hop(s) to Dr Viatcheslav Kantor [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE029138 | VERASSE HOLDINGS LIMITED | gap | top ?%, 1 hop(s) to Dr Viatcheslav Kantor [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE029610 | EMBASSY OF MEXICO TO THE UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND | outside | top 0%, 1 hop(s) to Government Of Mexico [other lists only] | not in store
+  OE029882 | Delta Trustees Limited | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE030549 | Frontier Group Limited | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  OE032909 | UNTIED FAITH LIMITED | gap | top ?%, 1 hop(s) to Zhi Chen [EU, OFAC, UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  OE032942 | A. CORP TRUSTEE LIMITED | gap | top ?%, 1 hop(s) to Meritservus Hc Limited [UK]; top ?%, 1 hop(s) to Demetris Ioannides [UK] | not in store | overseas entity: the Register of Overseas Entities is not loaded
+  SC737552 | PADDINGTON ENGINEERING LIMITED | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  SC897082 | ARQ BOARD SOLUTIONS LTD | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL012935 | MIDGARD MARITIME L.P. | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL019325 | PANDORA PROPERTY COMPANY L.P. | outside | top 50%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL020938 | FERASS TRADE LP | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL023882 | MARKET IN LP | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  (not named: the owner is most likely a private person) | name_only | 1 route(s) through a UK person sharing a name with a listed person | no verdict
+  SL028907 | FEDENA ENTERPRISES LP | agrees | top 0%, 1 hop(s) to Liga Lemberga [UK] | verdict
+  SL028992 | ATOMAR LP | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL029328 | UNIVERSUM TRADING LP | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL031350 | LERGEN STYLE LP | outside | top 0%, 1 hop(s) to a listed person [other lists only] | not in store
+  SL032669 | PBS GLOBAL MARKETING LP | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+  SO304417 | ATALAYA ALLIANCE LLP | outside | top 100%, 1 hop(s) to a listed person [other lists only] | not in store
+
+limitations:
+  OpenSanctions' sanction.control is a screening signal, not a legal verdict; this file sorts its flags against four legal tests, it does not say a flag is wrong
+  'outside' owners sit on lists such as Ukraine's NSDC list or Japan's end-user list; a firm bound by those regimes may still need the flag
+  'name_only' compares the birth month and year in the UK PSC filing with OpenSanctions' birthDate on the listed person; OpenSanctions may hold evidence for the join that this file does not see
+  'gap' counts a route of more than 50%, 50% or more for OFAC, or board rights for UK, EU or UN; an overseas entity or a dissolved company counts as a gap even when the stake is unknown, since LinkMap holds no data on it
+  'below' uses the PSC band top (25-50% reads 50, under the OFAC test) or OpenSanctions' percentage; the UK and EU control tests can still reach a company through board rights, which LinkMap's UK and EU verdicts already apply where it holds the company
+  one snapshot of each side; the per-company table names no private person

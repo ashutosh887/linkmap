@@ -1,453 +1,453 @@
 memo plans: Relate's own EXPLAIN and PROFILE for every statement the memo runs, from @relate/relate-wasm 1.5.0 in the page's worker
 method: scripts/memo_plans.mjs runs the page's worker (web/src/engine/engine.worker.js) in Node on the web shards in web/public/shards, opens each company as the page does, and sends each memo statement through the console op in explain and in profile mode, the same call the memo page's console makes. Times are from this machine and this run; the page shows its own.
-companies: 13645992, 02873779, 01544410
+companies: 03818835, 02873779, 01544410
 statements: 45; EXPLAIN returned a plan: 45 of 45; PROFILE returned a profiled plan: 45 of 45
 notices raised by PROFILE: Missing index 45, Unknown relationship type 33, Unknown label 16, Unknown property key 52, Deprecated function 3
 
-== 13645992: 5 nodes loaded
--- effective_ownership: PROFILE 1 rows, engine 6.263 ms (parse 1.094, plan 0.143, execute 4.995), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [6 item(s), ordered] est -; rows 1, 0.148 ms, db hits 0
-     EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.075 ms, db hits 0
-       Projection [3 item(s)] est -; rows 1, 0.710 ms, db hits 0
-         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 3.893 ms, db hits 5; Missing index
--- threshold_25: PROFILE 1 rows, engine 2.166 ms (parse 1.090, plan 0.141, execute 0.919), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [6 item(s), ordered] est -; rows 1, 0.082 ms, db hits 0
-     Projection [4 item(s), WHERE filter] est -; rows 1, 0.068 ms, db hits 0
-       EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.036 ms, db hits 0
-         Projection [3 item(s)] est -; rows 1, 0.049 ms, db hits 0
-           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.193 ms, db hits 5; Missing index
--- ownership_chains: PROFILE 1 rows, engine 1.909 ms (parse 0.883, plan 0.141, execute 0.870), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [10 item(s), ordered] est -; rows 1, 0.090 ms, db hits 0
-     Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.684 ms, db hits 5; Missing index
--- control_paths: PROFILE 0 rows, engine 0.905 ms (parse 0.556, plan 0.063, execute 0.277), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown relationship type
-   ProduceResults [9 item(s), ordered] est -; rows 0, 0.018 ms, db hits 0
-     Expand [(t:Company)<-[r:CONTROLS]-(c), strategy: MorselPipeline] est 1; rows 0, 0.216 ms, db hits 1; Missing index
--- witness: PROFILE 1 rows, engine 1.946 ms (parse 0.741, plan 0.105, execute 1.089), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [4 item(s), ordered] est -; rows 1, 0.329 ms, db hits 0
-     EagerAggregation [3 item(s), keys: n, o, aggregation] est -; rows 1, 0.238 ms, db hits 0
-       Unwind [AS rid] est -; rows 2, 0.052 ms, db hits 0
-         Projection [3 item(s)] est -; rows 1, 0.019 ms, db hits 0
-           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.207 ms, db hits 5; Missing index
-             Projection [1 item(s)] est -; rows 1, 0.014 ms, db hits 0
--- incomplete_branches: PROFILE 0 rows, engine 1.628 ms (parse 0.774, plan 0.118, execute 0.724), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
+== 03818835: 4 nodes loaded
+-- effective_ownership: PROFILE 1 rows, engine 3.326 ms (parse 0.489, plan 0.067, execute 2.752), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.074 ms, db hits 0
+     EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.043 ms, db hits 0
+       Projection [3 item(s)] est -; rows 1, 0.360 ms, db hits 0
+         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 2.174 ms, db hits 3; Missing index
+-- threshold_25: PROFILE 1 rows, engine 0.806 ms (parse 0.497, plan 0.068, execute 0.234), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.033 ms, db hits 0
+     Projection [4 item(s), WHERE filter] est -; rows 1, 0.035 ms, db hits 0
+       EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.012 ms, db hits 0
+         Projection [3 item(s)] est -; rows 1, 0.029 ms, db hits 0
+           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.098 ms, db hits 3; Missing index
+-- ownership_chains: PROFILE 1 rows, engine 1.109 ms (parse 0.405, plan 0.060, execute 0.637), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [10 item(s), ordered] est -; rows 1, 0.045 ms, db hits 0
+     Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.341 ms, db hits 3; Missing index
+-- control_paths: PROFILE 0 rows, engine 0.361 ms (parse 0.176, plan 0.026, execute 0.154), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown relationship type
+   ProduceResults [9 item(s), ordered] est -; rows 0, 0.010 ms, db hits 0
+     Expand [(t:Company)<-[r:CONTROLS]-(c), strategy: MorselPipeline] est 1; rows 0, 0.127 ms, db hits 1; Missing index
+-- witness: PROFILE 1 rows, engine 0.982 ms (parse 0.340, plan 0.051, execute 0.586), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [4 item(s), ordered] est -; rows 1, 0.174 ms, db hits 0
+     EagerAggregation [3 item(s), keys: n, o, aggregation] est -; rows 1, 0.124 ms, db hits 0
+       Unwind [AS rid] est -; rows 1, 0.027 ms, db hits 0
+         Projection [3 item(s)] est -; rows 1, 0.005 ms, db hits 0
+           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.110 ms, db hits 3; Missing index
+             Projection [1 item(s)] est -; rows 1, 0.018 ms, db hits 0
+-- incomplete_branches: PROFILE 0 rows, engine 1.765 ms (parse 0.975, plan 0.149, execute 0.623), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
    EagerAggregation [8 item(s), keys: owner_id, owner_name, external, beyond_cap, flag_types, controlled, aggregation, ordered] est -; rows 0, 0.019 ms, db hits 0
-     Expand [p = (t:Company)<-[:OWNS*1..6]-(o:Company), WHERE filter, strategy: FrontierNfa] est 1; rows 0, 0.664 ms, db hits 5; Missing index
--- ofac_50: PROFILE 1 rows, engine 16.704 ms (parse 7.785, plan 1.181, execute 7.636), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [8 item(s)] est -; rows 1, 0.201 ms, db hits 0
-     EagerAggregation [5 item(s), keys: target, lo_pct, hi_pct, blockers, aggregation] est -; rows 1, 0.110 ms, db hits 0
-       Optional(Expand) [(target)-[listing:LISTED_AS]->(:Sanctioned), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.103 ms, db hits 1
-         Projection [4 item(s)] est -; rows 1, 0.024 ms, db hits 0
-           EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 1, 0.167 ms, db hits 2
-             Projection [8 item(s)] est -; rows 1, 0.227 ms, db hits 3
-               Projection [7 item(s), WHERE filter] est -; rows 1, 0.055 ms, db hits 0
-                 EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 1, 0.066 ms, db hits 0
-                   Expand [(target)<-[r:OWNS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.063 ms, db hits 2
-                     Projection [5 item(s)] est -; rows 1, 0.022 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 1, 0.330 ms, db hits 8
-                         Projection [5 item(s)] est -; rows 1, 0.482 ms, db hits 8
-                           Projection [5 item(s)] est -; rows 1, 0.336 ms, db hits 8
-                             Projection [5 item(s)] est -; rows 1, 0.369 ms, db hits 8
-                               Projection [5 item(s)] est -; rows 1, 0.345 ms, db hits 8
-                                 Projection [5 item(s)] est -; rows 1, 0.336 ms, db hits 8
-                                   Projection [5 item(s)] est -; rows 1, 0.362 ms, db hits 8
-                                     Projection [5 item(s)] est -; rows 1, 1.791 ms, db hits 8
-                                       Projection [5 item(s)] est -; rows 1, 0.031 ms, db hits 0
-                                         EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.651 ms, db hits 0
-                                           Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.053 ms, db hits 5
-                                             NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.158 ms, db hits 1; Missing index
-                                               EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.132 ms, db hits 0
-                                                 Expand [(:Sanctioned)<-[l:LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.863 ms, db hits 2
--- uk_owned_or_controlled: PROFILE 1 rows, engine 15.738 ms (parse 8.451, plan 1.273, execute 5.916), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
-   ProduceResults [7 item(s)] est -; rows 1, 0.036 ms, db hits 0
-     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 1, 0.045 ms, db hits 0
-       Optional(Expand) [(target)-[listing:UK_LISTED_AS]->(:UKDesignated), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.033 ms, db hits 1
-         EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 1, 0.142 ms, db hits 4
-           Projection [6 item(s)] est -; rows 1, 0.129 ms, db hits 5
-             Projection [6 item(s), WHERE filter] est -; rows 1, 0.033 ms, db hits 0
-               Projection [7 item(s)] est -; rows 1, 0.349 ms, db hits 6
-                 Projection [5 item(s)] est -; rows 1, 0.018 ms, db hits 0
-                   Projection [5 item(s)] est -; rows 1, 0.461 ms, db hits 16
-                     Projection [5 item(s)] est -; rows 1, 0.494 ms, db hits 16
-                       Projection [5 item(s)] est -; rows 1, 0.465 ms, db hits 16
-                         Projection [5 item(s)] est -; rows 1, 0.465 ms, db hits 16
-                           Projection [5 item(s)] est -; rows 1, 0.471 ms, db hits 16
-                             Projection [5 item(s)] est -; rows 1, 0.519 ms, db hits 16
-                               Projection [5 item(s)] est -; rows 1, 0.504 ms, db hits 16
-                                 Projection [5 item(s)] est -; rows 1, 0.499 ms, db hits 16
-                                   Projection [5 item(s)] est -; rows 1, 0.026 ms, db hits 0
-                                     EagerAggregation [3 item(s), keys: blocker, target, aggregation] est -; rows 1, 0.084 ms, db hits 0
-                                       Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.034 ms, db hits 5
-                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.399 ms, db hits 11; Missing index
-                                           Projection [1 item(s), distinct] est -; rows 1, 0.009 ms, db hits 0
-                                             Expand [(:UKDesignated)<-[l:UK_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.305 ms, db hits 2
--- eu_owned_or_controlled: PROFILE 0 rows, engine 11.370 ms (parse 7.869, plan 1.045, execute 2.381), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
-   ProduceResults [4 item(s)] est -; rows 0, 0.009 ms, db hits 0
-     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.012 ms, db hits 0
-       Optional(Expand) [(target)-[listing:EU_LISTED_AS]->(:EUDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.011 ms, db hits 0
-         EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.009 ms, db hits 0
-           Projection [9 item(s)] est -; rows 0, 0.008 ms, db hits 0
-             Projection [8 item(s), WHERE filter] est -; rows 0, 0.009 ms, db hits 0
-               EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.014 ms, db hits 0
-                 Expand [(target)<-[r:OWNS|:CONTROLS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.019 ms, db hits 0
-                   Projection [5 item(s)] est -; rows 1, 0.017 ms, db hits 0
-                     Projection [5 item(s)] est -; rows 1, 0.209 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 1, 0.208 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 1, 0.225 ms, db hits 0
-                           Projection [5 item(s)] est -; rows 1, 0.204 ms, db hits 0
-                             Projection [5 item(s)] est -; rows 1, 0.216 ms, db hits 0
-                               Projection [5 item(s)] est -; rows 1, 0.207 ms, db hits 0
-                                 Projection [5 item(s)] est -; rows 1, 0.216 ms, db hits 0
-                                   Projection [5 item(s)] est -; rows 1, 0.267 ms, db hits 0
-                                     Projection [5 item(s)] est -; rows 1, 0.022 ms, db hits 0
-                                       EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.075 ms, db hits 0
-                                         Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.050 ms, db hits 5
-                                           NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.064 ms, db hits 1; Missing index
-                                             EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.021 ms, db hits 0
-                                               Expand [(:EUDesignated)<-[l:EU_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.089 ms, db hits 0
--- declared_parents: PROFILE 0 rows, engine 0.669 ms (parse 0.256, plan 0.051, execute 0.356), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
-   ProduceResults [8 item(s), ordered] est -; rows 0, 0.017 ms, db hits 0
-     Expand [(p:LegalEntity)-[r:CONSOLIDATES]->(e:LegalEntity)<-[:HAS_LEI]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.304 ms, db hits 0; Missing index
--- psc_flags: PROFILE 0 rows, engine 0.336 ms (parse 0.188, plan 0.033, execute 0.110), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
-   ProduceResults [5 item(s), ordered] est -; rows 0, 0.012 ms, db hits 0
-     Expand [(f:Flag)<-[h:HAS_FLAG]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.071 ms, db hits 0; Missing index
--- owners_on_designation_date: PROFILE 1 rows, engine 2.532 ms (parse 0.843, plan 0.114, execute 1.563), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown relationship type
-   ProduceResults [5 item(s), ordered] est -; rows 1, 0.057 ms, db hits 0
-     EagerAggregation [4 item(s), keys: party, designation, listing, aggregation] est -; rows 1, 0.058 ms, db hits 0
-       Optional(Expand) [(target)<-[stake:OWNS|:OWNED]-(owner), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.075 ms, db hits 2
-         Expand [(party)-[listing:UK_LISTED_AS]->(designation:UKDesignated), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.128 ms, db hits 4
-           Projection [2 item(s), distinct] est -; rows 3, 0.010 ms, db hits 0
-             Expand [(target)<-[:OWNS|:OWNED*0..6]-(party), strategy: FrontierNfa] est -; rows 3, 0.966 ms, db hits 5
-               NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.165 ms, db hits 1; Missing index
--- one_designation_away: PROFILE 1 rows, engine 6.496 ms (parse 3.889, plan 0.495, execute 2.075), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [4 item(s), ordered, limit] est -; rows 1, 0.164 ms, db hits 0
-     Projection [2 item(s), WHERE filter] est -; rows 1, 0.033 ms, db hits 0
-       Projection [7 item(s)] est -; rows 1, 0.026 ms, db hits 0
-         Projection [7 item(s)] est -; rows 1, 0.025 ms, db hits 0
-           Projection [7 item(s)] est -; rows 1, 0.025 ms, db hits 0
-             Projection [7 item(s)] est -; rows 1, 0.026 ms, db hits 0
-               Projection [7 item(s)] est -; rows 1, 0.027 ms, db hits 0
-                 Projection [7 item(s)] est -; rows 1, 0.029 ms, db hits 0
-                   Projection [7 item(s)] est -; rows 1, 0.169 ms, db hits 0
-                     Projection [7 item(s)] est -; rows 1, 0.161 ms, db hits 0
-                       Projection [6 item(s)] est -; rows 1, 0.025 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 1, 0.076 ms, db hits 2
-                           Projection [4 item(s), WHERE filter] est -; rows 1, 0.145 ms, db hits 3
-                             Unwind [AS party] est -; rows 2, 0.010 ms, db hits 0
-                               Projection [4 item(s)] est -; rows 1, 0.186 ms, db hits 4
-                                 EagerAggregation [3 item(s), keys: target, parties, aggregation] est -; rows 1, 0.069 ms, db hits 0
-                                   Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.034 ms, db hits 5
-                                     EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 1, 0.024 ms, db hits 0
-                                       Expand [(target)<-[:OWNS*1..6]-(reached), WHERE filter, strategy: FrontierNfa] est -; rows 2, 0.416 ms, db hits 5
-                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.203 ms, db hits 3; Missing index
--- ownership_loops: PROFILE 0 rows, engine 1.600 ms (parse 1.099, plan 0.161, execute 0.327), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+     Expand [p = (t:Company)<-[:OWNS*1..6]-(o:Company), WHERE filter, strategy: FrontierNfa] est 1; rows 0, 0.535 ms, db hits 3; Missing index
+-- ofac_50: PROFILE 1 rows, engine 6.482 ms (parse 2.907, plan 0.435, execute 3.106), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [8 item(s)] est -; rows 1, 0.088 ms, db hits 0
+     EagerAggregation [5 item(s), keys: target, lo_pct, hi_pct, blockers, aggregation] est -; rows 1, 0.051 ms, db hits 0
+       Optional(Expand) [(target)-[listing:LISTED_AS]->(:Sanctioned), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.022 ms, db hits 1
+         Projection [4 item(s)] est -; rows 1, 0.011 ms, db hits 0
+           EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 1, 0.095 ms, db hits 4
+             Projection [8 item(s)] est -; rows 1, 0.022 ms, db hits 0
+               Projection [7 item(s), WHERE filter] est -; rows 1, 0.026 ms, db hits 0
+                 EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 1, 0.027 ms, db hits 0
+                   Expand [(target)<-[r:OWNS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.027 ms, db hits 2
+                     Projection [5 item(s)] est -; rows 1, 0.009 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 1, 0.077 ms, db hits 4
+                         Projection [5 item(s)] est -; rows 1, 0.146 ms, db hits 4
+                           Projection [5 item(s)] est -; rows 1, 0.077 ms, db hits 4
+                             Projection [5 item(s)] est -; rows 1, 0.093 ms, db hits 4
+                               Projection [5 item(s)] est -; rows 1, 0.086 ms, db hits 4
+                                 Projection [5 item(s)] est -; rows 1, 0.081 ms, db hits 4
+                                   Projection [5 item(s)] est -; rows 1, 0.087 ms, db hits 4
+                                     Projection [5 item(s)] est -; rows 1, 0.729 ms, db hits 4
+                                       Projection [5 item(s)] est -; rows 1, 0.130 ms, db hits 0
+                                         EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.308 ms, db hits 0
+                                           Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.157 ms, db hits 3
+                                             NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.077 ms, db hits 1; Missing index
+                                               EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.066 ms, db hits 0
+                                                 Expand [(:Sanctioned)<-[l:LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.461 ms, db hits 2
+-- uk_owned_or_controlled: PROFILE 1 rows, engine 6.859 ms (parse 4.050, plan 0.555, execute 2.199), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
+   ProduceResults [7 item(s)] est -; rows 1, 0.019 ms, db hits 0
+     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 1, 0.024 ms, db hits 0
+       Optional(Expand) [(target)-[listing:UK_LISTED_AS]->(:UKDesignated), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.018 ms, db hits 1
+         EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 1, 0.076 ms, db hits 4
+           Projection [6 item(s)] est -; rows 1, 0.086 ms, db hits 3
+             Projection [6 item(s), WHERE filter] est -; rows 1, 0.017 ms, db hits 0
+               Projection [7 item(s)] est -; rows 1, 0.178 ms, db hits 6
+                 Projection [5 item(s)] est -; rows 1, 0.009 ms, db hits 0
+                   Projection [5 item(s)] est -; rows 1, 0.130 ms, db hits 8
+                     Projection [5 item(s)] est -; rows 1, 0.144 ms, db hits 8
+                       Projection [5 item(s)] est -; rows 1, 0.127 ms, db hits 8
+                         Projection [5 item(s)] est -; rows 1, 0.129 ms, db hits 8
+                           Projection [5 item(s)] est -; rows 1, 0.130 ms, db hits 8
+                             Projection [5 item(s)] est -; rows 1, 0.159 ms, db hits 8
+                               Projection [5 item(s)] est -; rows 1, 0.132 ms, db hits 8
+                                 Projection [5 item(s)] est -; rows 1, 0.170 ms, db hits 8
+                                   Projection [5 item(s)] est -; rows 1, 0.014 ms, db hits 0
+                                     EagerAggregation [3 item(s), keys: blocker, target, aggregation] est -; rows 1, 0.046 ms, db hits 0
+                                       Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.016 ms, db hits 3
+                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.217 ms, db hits 7; Missing index
+                                           Projection [1 item(s), distinct] est -; rows 1, 0.006 ms, db hits 0
+                                             Expand [(:UKDesignated)<-[l:UK_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.224 ms, db hits 2
+-- eu_owned_or_controlled: PROFILE 0 rows, engine 5.317 ms (parse 3.810, plan 0.524, execute 0.940), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
+   ProduceResults [4 item(s)] est -; rows 0, 0.002 ms, db hits 0
+     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.007 ms, db hits 0
+       Optional(Expand) [(target)-[listing:EU_LISTED_AS]->(:EUDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.007 ms, db hits 0
+         EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.005 ms, db hits 0
+           Projection [9 item(s)] est -; rows 0, 0.004 ms, db hits 0
+             Projection [8 item(s), WHERE filter] est -; rows 0, 0.005 ms, db hits 0
+               EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.007 ms, db hits 0
+                 Expand [(target)<-[r:OWNS|:CONTROLS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.010 ms, db hits 0
+                   Projection [5 item(s)] est -; rows 1, 0.008 ms, db hits 0
+                     Projection [5 item(s)] est -; rows 1, 0.059 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 1, 0.062 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 1, 0.062 ms, db hits 0
+                           Projection [5 item(s)] est -; rows 1, 0.067 ms, db hits 0
+                             Projection [5 item(s)] est -; rows 1, 0.066 ms, db hits 0
+                               Projection [5 item(s)] est -; rows 1, 0.082 ms, db hits 0
+                                 Projection [5 item(s)] est -; rows 1, 0.092 ms, db hits 0
+                                   Projection [5 item(s)] est -; rows 1, 0.088 ms, db hits 0
+                                     Projection [5 item(s)] est -; rows 1, 0.012 ms, db hits 0
+                                       EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.039 ms, db hits 0
+                                         Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.031 ms, db hits 3
+                                           NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.037 ms, db hits 1; Missing index
+                                             EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.017 ms, db hits 0
+                                               Expand [(:EUDesignated)<-[l:EU_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.065 ms, db hits 0
+-- declared_parents: PROFILE 0 rows, engine 0.302 ms (parse 0.109, plan 0.020, execute 0.170), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
+   ProduceResults [8 item(s), ordered] est -; rows 0, 0.007 ms, db hits 0
+     Expand [(p:LegalEntity)-[r:CONSOLIDATES]->(e:LegalEntity)<-[:HAS_LEI]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.149 ms, db hits 0; Missing index
+-- psc_flags: PROFILE 0 rows, engine 0.139 ms (parse 0.078, plan 0.015, execute 0.044), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
+   ProduceResults [5 item(s), ordered] est -; rows 0, 0.005 ms, db hits 0
+     Expand [(f:Flag)<-[h:HAS_FLAG]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.030 ms, db hits 0; Missing index
+-- owners_on_designation_date: PROFILE 1 rows, engine 1.155 ms (parse 0.401, plan 0.062, execute 0.687), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown relationship type
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.032 ms, db hits 0
+     EagerAggregation [4 item(s), keys: party, designation, listing, aggregation] est -; rows 1, 0.027 ms, db hits 0
+       Optional(Expand) [(target)<-[stake:OWNS|:OWNED]-(owner), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.040 ms, db hits 2
+         Expand [(party)-[listing:UK_LISTED_AS]->(designation:UKDesignated), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.052 ms, db hits 3
+           Projection [2 item(s), distinct] est -; rows 2, 0.004 ms, db hits 0
+             Expand [(target)<-[:OWNS|:OWNED*0..6]-(party), strategy: FrontierNfa] est -; rows 2, 0.442 ms, db hits 3
+               NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.043 ms, db hits 1; Missing index
+-- one_designation_away: PROFILE 0 rows, engine 2.635 ms (parse 1.733, plan 0.239, execute 0.646), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [4 item(s), ordered, limit] est -; rows 0, 0.047 ms, db hits 0
+     Projection [2 item(s), WHERE filter] est -; rows 0, 0.002 ms, db hits 0
+       Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+         Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+           Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+             Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+               Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                 Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                   Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                     Projection [7 item(s)] est -; rows 0, 0.004 ms, db hits 0
+                       Projection [6 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                           Projection [4 item(s), WHERE filter] est -; rows 0, 0.063 ms, db hits 2
+                             Unwind [AS party] est -; rows 1, 0.005 ms, db hits 0
+                               Projection [4 item(s)] est -; rows 1, 0.055 ms, db hits 2
+                                 EagerAggregation [3 item(s), keys: target, parties, aggregation] est -; rows 1, 0.031 ms, db hits 0
+                                   Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.017 ms, db hits 3
+                                     EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 1, 0.009 ms, db hits 0
+                                       Expand [(target)<-[:OWNS*1..6]-(reached), WHERE filter, strategy: FrontierNfa] est -; rows 1, 0.200 ms, db hits 3
+                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.101 ms, db hits 3; Missing index
+-- ownership_loops: PROFILE 0 rows, engine 0.655 ms (parse 0.420, plan 0.079, execute 0.151), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
    UnionAll [2 parts] est -; not profiled
-     ProduceResults [7 item(s)] est -; rows 0, 0.009 ms, db hits 0
-       EagerAggregation [6 item(s), keys: a, b, aggregation] est -; rows 0, 0.010 ms, db hits 0
-         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.112 ms, db hits 1; Missing index
-     ProduceResults [7 item(s)] est -; rows 0, 0.008 ms, db hits 0
-       EagerAggregation [9 item(s), keys: a, b, c, aggregation] est -; rows 0, 0.010 ms, db hits 0
-         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.107 ms, db hits 1
--- graph_edges: PROFILE 2 rows, engine 1.318 ms (parse 0.608, plan 0.089, execute 0.612), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Deprecated function
-   ProduceResults [9 item(s)] est -; rows 2, 0.305 ms, db hits 0
-     Projection [1 item(s), distinct] est -; rows 2, 0.024 ms, db hits 0
-       Unwind [AS r] est -; rows 2, 0.037 ms, db hits 0
-         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.171 ms, db hits 5; Missing index
+     ProduceResults [7 item(s)] est -; rows 0, 0.005 ms, db hits 0
+       EagerAggregation [6 item(s), keys: a, b, aggregation] est -; rows 0, 0.005 ms, db hits 0
+         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.052 ms, db hits 1; Missing index
+     ProduceResults [7 item(s)] est -; rows 0, 0.004 ms, db hits 0
+       EagerAggregation [9 item(s), keys: a, b, c, aggregation] est -; rows 0, 0.005 ms, db hits 0
+         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.052 ms, db hits 1
+-- graph_edges: PROFILE 1 rows, engine 0.534 ms (parse 0.250, plan 0.034, execute 0.246), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Deprecated function
+   ProduceResults [9 item(s)] est -; rows 1, 0.132 ms, db hits 0
+     Projection [1 item(s), distinct] est -; rows 1, 0.009 ms, db hits 0
+       Unwind [AS r] est -; rows 1, 0.020 ms, db hits 0
+         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.061 ms, db hits 3; Missing index
 
 == 02873779: 6 nodes loaded
--- effective_ownership: PROFILE 1 rows, engine 1.061 ms (parse 0.672, plan 0.084, execute 0.297), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [6 item(s), ordered] est -; rows 1, 0.045 ms, db hits 0
-     EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.018 ms, db hits 0
-       Projection [3 item(s)] est -; rows 1, 0.048 ms, db hits 0
-         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.156 ms, db hits 5; Missing index
--- threshold_25: PROFILE 1 rows, engine 1.041 ms (parse 0.686, plan 0.090, execute 0.257), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [6 item(s), ordered] est -; rows 1, 0.047 ms, db hits 0
-     Projection [4 item(s), WHERE filter] est -; rows 1, 0.018 ms, db hits 0
-       EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.013 ms, db hits 0
-         Projection [3 item(s)] est -; rows 1, 0.031 ms, db hits 0
-           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.120 ms, db hits 5; Missing index
--- ownership_chains: PROFILE 1 rows, engine 0.937 ms (parse 0.552, plan 0.080, execute 0.297), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [10 item(s), ordered] est -; rows 1, 0.024 ms, db hits 0
-     Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.244 ms, db hits 5; Missing index
--- control_paths: PROFILE 0 rows, engine 0.402 ms (parse 0.248, plan 0.039, execute 0.111), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown relationship type
-   ProduceResults [9 item(s), ordered] est -; rows 0, 0.012 ms, db hits 0
-     Expand [(t:Company)<-[r:CONTROLS]-(c), strategy: MorselPipeline] est 1; rows 0, 0.075 ms, db hits 1; Missing index
--- witness: PROFILE 1 rows, engine 0.828 ms (parse 0.496, plan 0.076, execute 0.251), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [4 item(s), ordered] est -; rows 1, 0.030 ms, db hits 0
-     EagerAggregation [3 item(s), keys: n, o, aggregation] est -; rows 1, 0.030 ms, db hits 0
-       Unwind [AS rid] est -; rows 2, 0.007 ms, db hits 0
-         Projection [3 item(s)] est -; rows 1, 0.009 ms, db hits 0
-           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.137 ms, db hits 5; Missing index
-             Projection [1 item(s)] est -; rows 1, 0.009 ms, db hits 0
--- incomplete_branches: PROFILE 0 rows, engine 0.740 ms (parse 0.494, plan 0.083, execute 0.156), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
-   EagerAggregation [8 item(s), keys: owner_id, owner_name, external, beyond_cap, flag_types, controlled, aggregation, ordered] est -; rows 0, 0.013 ms, db hits 0
-     Expand [p = (t:Company)<-[:OWNS*1..6]-(o:Company), WHERE filter, strategy: FrontierNfa] est 1; rows 0, 0.120 ms, db hits 5; Missing index
--- ofac_50: PROFILE 1 rows, engine 8.928 ms (parse 4.878, plan 0.733, execute 3.267), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [8 item(s)] est -; rows 1, 0.035 ms, db hits 0
-     EagerAggregation [5 item(s), keys: target, lo_pct, hi_pct, blockers, aggregation] est -; rows 1, 0.049 ms, db hits 0
-       Optional(Expand) [(target)-[listing:LISTED_AS]->(:Sanctioned), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.051 ms, db hits 2
-         Projection [4 item(s)] est -; rows 1, 0.019 ms, db hits 0
-           EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 1, 0.126 ms, db hits 4
-             Projection [8 item(s)] est -; rows 1, 0.032 ms, db hits 0
-               Projection [7 item(s), WHERE filter] est -; rows 1, 0.048 ms, db hits 0
-                 EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 1, 0.038 ms, db hits 0
-                   Expand [(target)<-[r:OWNS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.047 ms, db hits 2
-                     Projection [5 item(s)] est -; rows 1, 0.020 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 1, 0.237 ms, db hits 8
-                         Projection [5 item(s)] est -; rows 1, 0.257 ms, db hits 8
-                           Projection [5 item(s)] est -; rows 1, 0.436 ms, db hits 8
-                             Projection [5 item(s)] est -; rows 1, 0.267 ms, db hits 8
-                               Projection [5 item(s)] est -; rows 1, 0.247 ms, db hits 8
-                                 Projection [5 item(s)] est -; rows 1, 0.253 ms, db hits 8
-                                   Projection [5 item(s)] est -; rows 1, 0.245 ms, db hits 8
-                                     Projection [5 item(s)] est -; rows 1, 0.297 ms, db hits 8
-                                       Projection [5 item(s)] est -; rows 1, 0.023 ms, db hits 0
-                                         EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.161 ms, db hits 0
-                                           Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.032 ms, db hits 5
-                                             NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.043 ms, db hits 1; Missing index
-                                               EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.016 ms, db hits 0
-                                                 Expand [(:Sanctioned)<-[l:LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 3; rows 3, 0.145 ms, db hits 6
--- uk_owned_or_controlled: PROFILE 0 rows, engine 8.898 ms (parse 7.407, plan 1.015, execute 0.399), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
-   ProduceResults [7 item(s)] est -; rows 0, 0.007 ms, db hits 0
-     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.012 ms, db hits 0
-       Optional(Expand) [(target)-[listing:UK_LISTED_AS]->(:UKDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.012 ms, db hits 0
-         EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 0, 0.007 ms, db hits 0
-           Projection [6 item(s)] est -; rows 0, 0.005 ms, db hits 0
-             Projection [6 item(s), WHERE filter] est -; rows 0, 0.006 ms, db hits 0
-               Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
+-- effective_ownership: PROFILE 1 rows, engine 0.518 ms (parse 0.289, plan 0.039, execute 0.187), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.024 ms, db hits 0
+     EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.009 ms, db hits 0
+       Projection [3 item(s)] est -; rows 1, 0.026 ms, db hits 0
+         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.112 ms, db hits 5; Missing index
+-- threshold_25: PROFILE 1 rows, engine 0.495 ms (parse 0.318, plan 0.041, execute 0.132), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.024 ms, db hits 0
+     Projection [4 item(s), WHERE filter] est -; rows 1, 0.009 ms, db hits 0
+       EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.007 ms, db hits 0
+         Projection [3 item(s)] est -; rows 1, 0.016 ms, db hits 0
+           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.062 ms, db hits 5; Missing index
+-- ownership_chains: PROFILE 1 rows, engine 0.459 ms (parse 0.259, plan 0.037, execute 0.158), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [10 item(s), ordered] est -; rows 1, 0.013 ms, db hits 0
+     Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.129 ms, db hits 5; Missing index
+-- control_paths: PROFILE 0 rows, engine 0.202 ms (parse 0.124, plan 0.019, execute 0.057), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown relationship type
+   ProduceResults [9 item(s), ordered] est -; rows 0, 0.007 ms, db hits 0
+     Expand [(t:Company)<-[r:CONTROLS]-(c), strategy: MorselPipeline] est 1; rows 0, 0.041 ms, db hits 1; Missing index
+-- witness: PROFILE 1 rows, engine 0.415 ms (parse 0.229, plan 0.036, execute 0.146), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [4 item(s), ordered] est -; rows 1, 0.019 ms, db hits 0
+     EagerAggregation [3 item(s), keys: n, o, aggregation] est -; rows 1, 0.021 ms, db hits 0
+       Unwind [AS rid] est -; rows 2, 0.004 ms, db hits 0
+         Projection [3 item(s)] est -; rows 1, 0.004 ms, db hits 0
+           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.075 ms, db hits 5; Missing index
+             Projection [1 item(s)] est -; rows 1, 0.006 ms, db hits 0
+-- incomplete_branches: PROFILE 0 rows, engine 0.352 ms (parse 0.227, plan 0.037, execute 0.084), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
+   EagerAggregation [8 item(s), keys: owner_id, owner_name, external, beyond_cap, flag_types, controlled, aggregation, ordered] est -; rows 0, 0.006 ms, db hits 0
+     Expand [p = (t:Company)<-[:OWNS*1..6]-(o:Company), WHERE filter, strategy: FrontierNfa] est 1; rows 0, 0.065 ms, db hits 5; Missing index
+-- ofac_50: PROFILE 1 rows, engine 4.877 ms (parse 2.572, plan 0.411, execute 1.863), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [8 item(s)] est -; rows 1, 0.019 ms, db hits 0
+     EagerAggregation [5 item(s), keys: target, lo_pct, hi_pct, blockers, aggregation] est -; rows 1, 0.029 ms, db hits 0
+       Optional(Expand) [(target)-[listing:LISTED_AS]->(:Sanctioned), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.038 ms, db hits 2
+         Projection [4 item(s)] est -; rows 1, 0.010 ms, db hits 0
+           EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 1, 0.074 ms, db hits 4
+             Projection [8 item(s)] est -; rows 1, 0.018 ms, db hits 0
+               Projection [7 item(s), WHERE filter] est -; rows 1, 0.026 ms, db hits 0
+                 EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 1, 0.028 ms, db hits 0
+                   Expand [(target)<-[r:OWNS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.028 ms, db hits 2
+                     Projection [5 item(s)] est -; rows 1, 0.010 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 1, 0.126 ms, db hits 8
+                         Projection [5 item(s)] est -; rows 1, 0.130 ms, db hits 8
+                           Projection [5 item(s)] est -; rows 1, 0.208 ms, db hits 8
+                             Projection [5 item(s)] est -; rows 1, 0.136 ms, db hits 8
+                               Projection [5 item(s)] est -; rows 1, 0.135 ms, db hits 8
+                                 Projection [5 item(s)] est -; rows 1, 0.133 ms, db hits 8
+                                   Projection [5 item(s)] est -; rows 1, 0.146 ms, db hits 8
+                                     Projection [5 item(s)] est -; rows 1, 0.202 ms, db hits 8
+                                       Projection [5 item(s)] est -; rows 1, 0.022 ms, db hits 0
+                                         EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.041 ms, db hits 0
+                                           Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.026 ms, db hits 5
+                                             NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.032 ms, db hits 1; Missing index
+                                               EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.015 ms, db hits 0
+                                                 Expand [(:Sanctioned)<-[l:LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 3; rows 3, 0.133 ms, db hits 6
+-- uk_owned_or_controlled: PROFILE 0 rows, engine 4.427 ms (parse 3.671, plan 0.484, execute 0.234), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
+   ProduceResults [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.006 ms, db hits 0
+       Optional(Expand) [(target)-[listing:UK_LISTED_AS]->(:UKDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.006 ms, db hits 0
+         EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 0, 0.004 ms, db hits 0
+           Projection [6 item(s)] est -; rows 0, 0.003 ms, db hits 0
+             Projection [6 item(s), WHERE filter] est -; rows 0, 0.003 ms, db hits 0
+               Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
                  Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                   Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                     Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                           Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                             Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                               Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                                 Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                                   Projection [5 item(s)] est -; rows 0, 0.006 ms, db hits 0
-                                     EagerAggregation [3 item(s), keys: blocker, target, aggregation] est -; rows 0, 0.028 ms, db hits 0
-                                       Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 0, 0.007 ms, db hits 0
-                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.016 ms, db hits 0; Missing index
-                                           Projection [1 item(s), distinct] est -; rows 0, 0.005 ms, db hits 0
-                                             Expand [(:UKDesignated)<-[l:UK_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.070 ms, db hits 0
--- eu_owned_or_controlled: PROFILE 0 rows, engine 9.886 ms (parse 6.872, plan 0.939, execute 2.006), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
-   ProduceResults [4 item(s)] est -; rows 0, 0.005 ms, db hits 0
-     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.011 ms, db hits 0
-       Optional(Expand) [(target)-[listing:EU_LISTED_AS]->(:EUDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.010 ms, db hits 0
-         EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.009 ms, db hits 0
-           Projection [9 item(s)] est -; rows 0, 0.007 ms, db hits 0
-             Projection [8 item(s), WHERE filter] est -; rows 0, 0.009 ms, db hits 0
-               EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.012 ms, db hits 0
-                 Expand [(target)<-[r:OWNS|:CONTROLS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.018 ms, db hits 0
-                   Projection [5 item(s)] est -; rows 1, 0.014 ms, db hits 0
-                     Projection [5 item(s)] est -; rows 1, 0.192 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 1, 0.174 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 1, 0.183 ms, db hits 0
-                           Projection [5 item(s)] est -; rows 1, 0.173 ms, db hits 0
-                             Projection [5 item(s)] est -; rows 1, 0.178 ms, db hits 0
-                               Projection [5 item(s)] est -; rows 1, 0.197 ms, db hits 0
-                                 Projection [5 item(s)] est -; rows 1, 0.186 ms, db hits 0
-                                   Projection [5 item(s)] est -; rows 1, 0.224 ms, db hits 0
-                                     Projection [5 item(s)] est -; rows 1, 0.018 ms, db hits 0
-                                       EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.065 ms, db hits 0
-                                         Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.050 ms, db hits 5
-                                           NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.053 ms, db hits 1; Missing index
-                                             EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.015 ms, db hits 0
-                                               Expand [(:EUDesignated)<-[l:EU_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.056 ms, db hits 0
--- declared_parents: PROFILE 0 rows, engine 0.380 ms (parse 0.225, plan 0.040, execute 0.110), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
-   ProduceResults [8 item(s), ordered] est -; rows 0, 0.012 ms, db hits 0
-     Expand [(p:LegalEntity)-[r:CONSOLIDATES]->(e:LegalEntity)<-[:HAS_LEI]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.075 ms, db hits 0; Missing index
--- psc_flags: PROFILE 0 rows, engine 0.267 ms (parse 0.157, plan 0.029, execute 0.077), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
-   ProduceResults [5 item(s), ordered] est -; rows 0, 0.008 ms, db hits 0
-     Expand [(f:Flag)<-[h:HAS_FLAG]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.052 ms, db hits 0; Missing index
--- owners_on_designation_date: PROFILE 0 rows, engine 1.160 ms (parse 0.761, plan 0.105, execute 0.283), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
-   ProduceResults [5 item(s), ordered] est -; rows 0, 0.011 ms, db hits 0
-     EagerAggregation [4 item(s), keys: party, designation, listing, aggregation] est -; rows 0, 0.011 ms, db hits 0
-       Optional(Expand) [(target)<-[stake:OWNS|:OWNED]-(owner), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.010 ms, db hits 0
-         Expand [(party)-[listing:UK_LISTED_AS]->(designation:UKDesignated), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.093 ms, db hits 0
-           Projection [2 item(s), distinct] est -; rows 3, 0.006 ms, db hits 0
-             Expand [(target)<-[:OWNS|:OWNED*0..6]-(party), strategy: FrontierNfa] est -; rows 3, 0.066 ms, db hits 5
-               NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.055 ms, db hits 1; Missing index
--- one_designation_away: PROFILE 0 rows, engine 4.307 ms (parse 3.387, plan 0.453, execute 0.434), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [4 item(s), ordered, limit] est -; rows 0, 0.010 ms, db hits 0
-     Projection [2 item(s), WHERE filter] est -; rows 0, 0.004 ms, db hits 0
-       Projection [7 item(s)] est -; rows 0, 0.005 ms, db hits 0
-         Projection [7 item(s)] est -; rows 0, 0.005 ms, db hits 0
-           Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-             Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-               Projection [7 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                 Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-                   Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-                     Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-                       Projection [6 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                           Projection [4 item(s), WHERE filter] est -; rows 0, 0.016 ms, db hits 0
+                   Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                     Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                           Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                             Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                               Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                                 Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                                   Projection [5 item(s)] est -; rows 0, 0.004 ms, db hits 0
+                                     EagerAggregation [3 item(s), keys: blocker, target, aggregation] est -; rows 0, 0.020 ms, db hits 0
+                                       Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 0, 0.004 ms, db hits 0
+                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.008 ms, db hits 0; Missing index
+                                           Projection [1 item(s), distinct] est -; rows 0, 0.004 ms, db hits 0
+                                             Expand [(:UKDesignated)<-[l:UK_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.050 ms, db hits 0
+-- eu_owned_or_controlled: PROFILE 0 rows, engine 5.087 ms (parse 3.486, plan 0.464, execute 1.103), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
+   ProduceResults [4 item(s)] est -; rows 0, 0.003 ms, db hits 0
+     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.006 ms, db hits 0
+       Optional(Expand) [(target)-[listing:EU_LISTED_AS]->(:EUDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.006 ms, db hits 0
+         EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.005 ms, db hits 0
+           Projection [9 item(s)] est -; rows 0, 0.004 ms, db hits 0
+             Projection [8 item(s), WHERE filter] est -; rows 0, 0.005 ms, db hits 0
+               EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.006 ms, db hits 0
+                 Expand [(target)<-[r:OWNS|:CONTROLS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.009 ms, db hits 0
+                   Projection [5 item(s)] est -; rows 1, 0.007 ms, db hits 0
+                     Projection [5 item(s)] est -; rows 1, 0.097 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 1, 0.095 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 1, 0.094 ms, db hits 0
+                           Projection [5 item(s)] est -; rows 1, 0.101 ms, db hits 0
+                             Projection [5 item(s)] est -; rows 1, 0.102 ms, db hits 0
+                               Projection [5 item(s)] est -; rows 1, 0.093 ms, db hits 0
+                                 Projection [5 item(s)] est -; rows 1, 0.103 ms, db hits 0
+                                   Projection [5 item(s)] est -; rows 1, 0.117 ms, db hits 0
+                                     Projection [5 item(s)] est -; rows 1, 0.010 ms, db hits 0
+                                       EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.039 ms, db hits 0
+                                         Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.029 ms, db hits 5
+                                           NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.033 ms, db hits 1; Missing index
+                                             EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.010 ms, db hits 0
+                                               Expand [(:EUDesignated)<-[l:EU_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.042 ms, db hits 0
+-- declared_parents: PROFILE 0 rows, engine 0.183 ms (parse 0.104, plan 0.019, execute 0.057), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
+   ProduceResults [8 item(s), ordered] est -; rows 0, 0.006 ms, db hits 0
+     Expand [(p:LegalEntity)-[r:CONSOLIDATES]->(e:LegalEntity)<-[:HAS_LEI]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.039 ms, db hits 0; Missing index
+-- psc_flags: PROFILE 0 rows, engine 0.133 ms (parse 0.076, plan 0.014, execute 0.041), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
+   ProduceResults [5 item(s), ordered] est -; rows 0, 0.005 ms, db hits 0
+     Expand [(f:Flag)<-[h:HAS_FLAG]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.027 ms, db hits 0; Missing index
+-- owners_on_designation_date: PROFILE 0 rows, engine 0.603 ms (parse 0.392, plan 0.052, execute 0.154), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
+   ProduceResults [6 item(s), ordered] est -; rows 0, 0.006 ms, db hits 0
+     EagerAggregation [4 item(s), keys: party, designation, listing, aggregation] est -; rows 0, 0.005 ms, db hits 0
+       Optional(Expand) [(target)<-[stake:OWNS|:OWNED]-(owner), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.006 ms, db hits 0
+         Expand [(party)-[listing:UK_LISTED_AS]->(designation:UKDesignated), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.049 ms, db hits 0
+           Projection [2 item(s), distinct] est -; rows 3, 0.003 ms, db hits 0
+             Expand [(target)<-[:OWNS|:OWNED*0..6]-(party), strategy: FrontierNfa] est -; rows 3, 0.040 ms, db hits 5
+               NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.028 ms, db hits 1; Missing index
+-- one_designation_away: PROFILE 0 rows, engine 2.099 ms (parse 1.657, plan 0.214, execute 0.212), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [4 item(s), ordered, limit] est -; rows 0, 0.005 ms, db hits 0
+     Projection [2 item(s), WHERE filter] est -; rows 0, 0.002 ms, db hits 0
+       Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+         Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+           Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+             Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+               Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                 Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                   Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                     Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                       Projection [6 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                           Projection [4 item(s), WHERE filter] est -; rows 0, 0.010 ms, db hits 0
                              Unwind [AS party] est -; rows 0, 0.001 ms, db hits 0
-                               Projection [4 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                                 EagerAggregation [3 item(s), keys: target, parties, aggregation] est -; rows 0, 0.022 ms, db hits 0
-                                   Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 0, 0.006 ms, db hits 0
-                                     EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 0, 0.009 ms, db hits 0
-                                       Expand [(target)<-[:OWNS*1..6]-(reached), WHERE filter, strategy: FrontierNfa] est -; rows 0, 0.004 ms, db hits 0
-                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.184 ms, db hits 3; Missing index
--- ownership_loops: PROFILE 0 rows, engine 1.253 ms (parse 0.822, plan 0.138, execute 0.281), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+                               Projection [4 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                                 EagerAggregation [3 item(s), keys: target, parties, aggregation] est -; rows 0, 0.011 ms, db hits 0
+                                   Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 0, 0.003 ms, db hits 0
+                                     EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 0, 0.003 ms, db hits 0
+                                       Expand [(target)<-[:OWNS*1..6]-(reached), WHERE filter, strategy: FrontierNfa] est -; rows 0, 0.002 ms, db hits 0
+                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.094 ms, db hits 3; Missing index
+-- ownership_loops: PROFILE 0 rows, engine 0.598 ms (parse 0.400, plan 0.064, execute 0.129), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
    UnionAll [2 parts] est -; not profiled
-     ProduceResults [7 item(s)] est -; rows 0, 0.057 ms, db hits 0
-       EagerAggregation [6 item(s), keys: a, b, aggregation] est -; rows 0, 0.008 ms, db hits 0
-         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.080 ms, db hits 1; Missing index
-     ProduceResults [7 item(s)] est -; rows 0, 0.008 ms, db hits 0
-       EagerAggregation [9 item(s), keys: a, b, c, aggregation] est -; rows 0, 0.009 ms, db hits 0
-         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.077 ms, db hits 1
--- graph_edges: PROFILE 2 rows, engine 1.039 ms (parse 0.503, plan 0.070, execute 0.459), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Deprecated function
-   ProduceResults [9 item(s)] est -; rows 2, 0.261 ms, db hits 0
-     Projection [1 item(s), distinct] est -; rows 2, 0.020 ms, db hits 0
-       Unwind [AS r] est -; rows 2, 0.007 ms, db hits 0
-         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.137 ms, db hits 5; Missing index
+     ProduceResults [7 item(s)] est -; rows 0, 0.004 ms, db hits 0
+       EagerAggregation [6 item(s), keys: a, b, aggregation] est -; rows 0, 0.005 ms, db hits 0
+         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.042 ms, db hits 1; Missing index
+     ProduceResults [7 item(s)] est -; rows 0, 0.004 ms, db hits 0
+       EagerAggregation [9 item(s), keys: a, b, c, aggregation] est -; rows 0, 0.005 ms, db hits 0
+         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.042 ms, db hits 1
+-- graph_edges: PROFILE 2 rows, engine 0.465 ms (parse 0.253, plan 0.033, execute 0.176), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Deprecated function
+   ProduceResults [9 item(s)] est -; rows 2, 0.065 ms, db hits 0
+     Projection [1 item(s), distinct] est -; rows 2, 0.011 ms, db hits 0
+       Unwind [AS r] est -; rows 2, 0.004 ms, db hits 0
+         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.076 ms, db hits 5; Missing index
 
 == 01544410: 4 nodes loaded
--- effective_ownership: PROFILE 1 rows, engine 0.950 ms (parse 0.606, plan 0.080, execute 0.257), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
-   ProduceResults [6 item(s), ordered] est -; rows 1, 0.044 ms, db hits 0
-     EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.018 ms, db hits 0
-       Projection [3 item(s)] est -; rows 1, 0.040 ms, db hits 0
-         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.126 ms, db hits 3; Missing index
--- threshold_25: PROFILE 1 rows, engine 0.987 ms (parse 0.664, plan 0.085, execute 0.231), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
-   ProduceResults [6 item(s), ordered] est -; rows 1, 0.045 ms, db hits 0
-     Projection [4 item(s), WHERE filter] est -; rows 1, 0.017 ms, db hits 0
-       EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.013 ms, db hits 0
-         Projection [3 item(s)] est -; rows 1, 0.028 ms, db hits 0
-           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.101 ms, db hits 3; Missing index
--- ownership_chains: PROFILE 1 rows, engine 0.877 ms (parse 0.543, plan 0.077, execute 0.250), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
-   ProduceResults [10 item(s), ordered] est -; rows 1, 0.023 ms, db hits 0
-     Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.199 ms, db hits 3; Missing index
--- control_paths: PROFILE 0 rows, engine 0.381 ms (parse 0.235, plan 0.038, execute 0.104), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown relationship type
-   ProduceResults [9 item(s), ordered] est -; rows 0, 0.011 ms, db hits 0
-     Expand [(t:Company)<-[r:CONTROLS]-(c), strategy: MorselPipeline] est 1; rows 0, 0.075 ms, db hits 1; Missing index
--- witness: PROFILE 1 rows, engine 0.755 ms (parse 0.460, plan 0.070, execute 0.218), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
-   ProduceResults [4 item(s), ordered] est -; rows 1, 0.029 ms, db hits 0
-     EagerAggregation [3 item(s), keys: n, o, aggregation] est -; rows 1, 0.028 ms, db hits 0
-       Unwind [AS rid] est -; rows 1, 0.007 ms, db hits 0
-         Projection [3 item(s)] est -; rows 1, 0.008 ms, db hits 0
-           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.109 ms, db hits 3; Missing index
-             Projection [1 item(s)] est -; rows 1, 0.009 ms, db hits 0
--- incomplete_branches: PROFILE 1 rows, engine 0.814 ms (parse 0.459, plan 0.079, execute 0.271), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
-   EagerAggregation [8 item(s), keys: owner_id, owner_name, external, beyond_cap, flag_types, controlled, aggregation, ordered] est -; rows 1, 0.040 ms, db hits 0
-     Expand [p = (t:Company)<-[:OWNS*1..6]-(o:Company), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.204 ms, db hits 3; Missing index
--- ofac_50: PROFILE 0 rows, engine 6.797 ms (parse 4.669, plan 0.676, execute 1.404), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown relationship type
-   ProduceResults [8 item(s)] est -; rows 0, 0.007 ms, db hits 0
-     EagerAggregation [5 item(s), keys: target, lo_pct, hi_pct, blockers, aggregation] est -; rows 0, 0.013 ms, db hits 0
-       Optional(Expand) [(target)-[listing:LISTED_AS]->(:Sanctioned), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.011 ms, db hits 0
-         Projection [4 item(s)] est -; rows 0, 0.004 ms, db hits 0
-           EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.008 ms, db hits 0
-             Projection [8 item(s)] est -; rows 0, 0.007 ms, db hits 0
-               Projection [7 item(s), WHERE filter] est -; rows 0, 0.007 ms, db hits 0
-                 EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.012 ms, db hits 0
-                   Expand [(target)<-[r:OWNS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.017 ms, db hits 0
-                     Projection [5 item(s)] est -; rows 1, 0.016 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 1, 0.116 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 1, 0.115 ms, db hits 0
-                           Projection [5 item(s)] est -; rows 1, 0.117 ms, db hits 0
-                             Projection [5 item(s)] est -; rows 1, 0.110 ms, db hits 0
-                               Projection [5 item(s)] est -; rows 1, 0.109 ms, db hits 0
-                                 Projection [5 item(s)] est -; rows 1, 0.114 ms, db hits 0
-                                   Projection [5 item(s)] est -; rows 1, 0.118 ms, db hits 0
-                                     Projection [5 item(s)] est -; rows 1, 0.143 ms, db hits 0
-                                       Projection [5 item(s)] est -; rows 1, 0.020 ms, db hits 0
-                                         EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.066 ms, db hits 0
-                                           Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.032 ms, db hits 3
-                                             NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.044 ms, db hits 1; Missing index
-                                               EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.014 ms, db hits 0
-                                                 Expand [(:Sanctioned)<-[l:LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.068 ms, db hits 0
--- uk_owned_or_controlled: PROFILE 0 rows, engine 8.716 ms (parse 7.227, plan 0.954, execute 0.464), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
-   ProduceResults [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.011 ms, db hits 0
-       Optional(Expand) [(target)-[listing:UK_LISTED_AS]->(:UKDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.007 ms, db hits 0
-         EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 0, 0.006 ms, db hits 0
-           Projection [6 item(s)] est -; rows 0, 0.005 ms, db hits 0
-             Projection [6 item(s), WHERE filter] est -; rows 0, 0.006 ms, db hits 0
-               Projection [7 item(s)] est -; rows 0, 0.006 ms, db hits 0
-                 Projection [5 item(s)] est -; rows 0, 0.004 ms, db hits 0
-                   Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                     Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 0, 0.004 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 0, 0.004 ms, db hits 0
-                           Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                             Projection [5 item(s)] est -; rows 0, 0.004 ms, db hits 0
-                               Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                                 Projection [5 item(s)] est -; rows 0, 0.005 ms, db hits 0
-                                   Projection [5 item(s)] est -; rows 0, 0.006 ms, db hits 0
-                                     EagerAggregation [3 item(s), keys: blocker, target, aggregation] est -; rows 0, 0.024 ms, db hits 0
-                                       Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 0, 0.006 ms, db hits 0
-                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.075 ms, db hits 2; Missing index
-                                           Projection [1 item(s), distinct] est -; rows 1, 0.006 ms, db hits 0
-                                             Expand [(:UKDesignated)<-[l:UK_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.104 ms, db hits 2
--- eu_owned_or_controlled: PROFILE 0 rows, engine 9.654 ms (parse 6.780, plan 0.895, execute 1.910), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown relationship type, Unknown relationship type
-   ProduceResults [4 item(s)] est -; rows 0, 0.004 ms, db hits 0
-     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.011 ms, db hits 0
-       Optional(Expand) [(target)-[listing:EU_LISTED_AS]->(:EUDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.010 ms, db hits 0
-         EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.008 ms, db hits 0
-           Projection [9 item(s)] est -; rows 0, 0.007 ms, db hits 0
-             Projection [8 item(s), WHERE filter] est -; rows 0, 0.008 ms, db hits 0
-               EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.013 ms, db hits 0
-                 Expand [(target)<-[r:OWNS|:CONTROLS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.017 ms, db hits 0
-                   Projection [5 item(s)] est -; rows 1, 0.013 ms, db hits 0
-                     Projection [5 item(s)] est -; rows 1, 0.168 ms, db hits 0
-                       Projection [5 item(s)] est -; rows 1, 0.177 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 1, 0.166 ms, db hits 0
-                           Projection [5 item(s)] est -; rows 1, 0.167 ms, db hits 0
-                             Projection [5 item(s)] est -; rows 1, 0.169 ms, db hits 0
-                               Projection [5 item(s)] est -; rows 1, 0.175 ms, db hits 0
-                                 Projection [5 item(s)] est -; rows 1, 0.180 ms, db hits 0
-                                   Projection [5 item(s)] est -; rows 1, 0.221 ms, db hits 0
-                                     Projection [5 item(s)] est -; rows 1, 0.018 ms, db hits 0
-                                       EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.064 ms, db hits 0
-                                         Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.038 ms, db hits 3
-                                           NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.049 ms, db hits 1; Missing index
-                                             EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.016 ms, db hits 0
-                                               Expand [(:EUDesignated)<-[l:EU_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.059 ms, db hits 0
--- declared_parents: PROFILE 0 rows, engine 0.503 ms (parse 0.223, plan 0.039, execute 0.236), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
-   ProduceResults [8 item(s), ordered] est -; rows 0, 0.014 ms, db hits 0
-     Expand [(p:LegalEntity)-[r:CONSOLIDATES]->(e:LegalEntity)<-[:HAS_LEI]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.199 ms, db hits 0; Missing index
--- psc_flags: PROFILE 0 rows, engine 0.275 ms (parse 0.159, plan 0.029, execute 0.083), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
-   ProduceResults [5 item(s), ordered] est -; rows 0, 0.010 ms, db hits 0
-     Expand [(f:Flag)<-[h:HAS_FLAG]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.056 ms, db hits 0; Missing index
--- owners_on_designation_date: PROFILE 1 rows, engine 1.299 ms (parse 0.771, plan 0.101, execute 0.418), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
-   ProduceResults [5 item(s), ordered] est -; rows 1, 0.051 ms, db hits 0
-     EagerAggregation [4 item(s), keys: party, designation, listing, aggregation] est -; rows 1, 0.045 ms, db hits 0
-       Optional(Expand) [(target)<-[stake:OWNS|:OWNED]-(owner), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.068 ms, db hits 3
-         Expand [(party)-[listing:UK_LISTED_AS]->(designation:UKDesignated), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.083 ms, db hits 4
-           Projection [2 item(s), distinct] est -; rows 3, 0.006 ms, db hits 0
-             Expand [(target)<-[:OWNS|:OWNED*0..6]-(party), strategy: FrontierNfa] est -; rows 3, 0.078 ms, db hits 5
-               NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.050 ms, db hits 1; Missing index
--- one_designation_away: PROFILE 1 rows, engine 4.623 ms (parse 3.194, plan 0.418, execute 0.981), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown relationship type
-   ProduceResults [4 item(s), ordered, limit] est -; rows 1, 0.032 ms, db hits 0
-     Projection [2 item(s), WHERE filter] est -; rows 1, 0.027 ms, db hits 0
-       Projection [7 item(s)] est -; rows 1, 0.023 ms, db hits 0
-         Projection [7 item(s)] est -; rows 1, 0.023 ms, db hits 0
-           Projection [7 item(s)] est -; rows 1, 0.023 ms, db hits 0
-             Projection [7 item(s)] est -; rows 1, 0.023 ms, db hits 0
-               Projection [7 item(s)] est -; rows 1, 0.023 ms, db hits 0
-                 Projection [7 item(s)] est -; rows 1, 0.024 ms, db hits 0
-                   Projection [7 item(s)] est -; rows 1, 0.036 ms, db hits 0
-                     Projection [7 item(s)] est -; rows 1, 0.055 ms, db hits 0
-                       Projection [6 item(s)] est -; rows 1, 0.021 ms, db hits 0
-                         Projection [5 item(s)] est -; rows 1, 0.067 ms, db hits 2
-                           Projection [4 item(s), WHERE filter] est -; rows 1, 0.064 ms, db hits 1
-                             Unwind [AS party] est -; rows 1, 0.007 ms, db hits 0
-                               Projection [4 item(s)] est -; rows 1, 0.129 ms, db hits 3
-                                 EagerAggregation [3 item(s), keys: target, parties, aggregation] est -; rows 1, 0.058 ms, db hits 0
-                                   Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.028 ms, db hits 3
-                                     EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 1, 0.015 ms, db hits 0
-                                       Expand [(target)<-[:OWNS*1..6]-(reached), WHERE filter, strategy: FrontierNfa] est -; rows 1, 0.054 ms, db hits 3
-                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.139 ms, db hits 3; Missing index
--- ownership_loops: PROFILE 0 rows, engine 1.373 ms (parse 0.809, plan 0.137, execute 0.416), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+-- effective_ownership: PROFILE 1 rows, engine 0.537 ms (parse 0.273, plan 0.037, execute 0.223), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.024 ms, db hits 0
+     EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.079 ms, db hits 0
+       Projection [3 item(s)] est -; rows 1, 0.025 ms, db hits 0
+         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.076 ms, db hits 3; Missing index
+-- threshold_25: PROFILE 1 rows, engine 0.520 ms (parse 0.330, plan 0.043, execute 0.143), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.024 ms, db hits 0
+     Projection [4 item(s), WHERE filter] est -; rows 1, 0.010 ms, db hits 0
+       EagerAggregation [4 item(s), keys: o, aggregation] est -; rows 1, 0.007 ms, db hits 0
+         Projection [3 item(s)] est -; rows 1, 0.020 ms, db hits 0
+           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.065 ms, db hits 3; Missing index
+-- ownership_chains: PROFILE 1 rows, engine 0.440 ms (parse 0.261, plan 0.036, execute 0.138), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
+   ProduceResults [10 item(s), ordered] est -; rows 1, 0.013 ms, db hits 0
+     Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.110 ms, db hits 3; Missing index
+-- control_paths: PROFILE 0 rows, engine 0.192 ms (parse 0.113, plan 0.018, execute 0.059), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown relationship type
+   ProduceResults [9 item(s), ordered] est -; rows 0, 0.006 ms, db hits 0
+     Expand [(t:Company)<-[r:CONTROLS]-(c), strategy: MorselPipeline] est 1; rows 0, 0.043 ms, db hits 1; Missing index
+-- witness: PROFILE 1 rows, engine 0.371 ms (parse 0.213, plan 0.033, execute 0.122), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key
+   ProduceResults [4 item(s), ordered] est -; rows 1, 0.016 ms, db hits 0
+     EagerAggregation [3 item(s), keys: n, o, aggregation] est -; rows 1, 0.016 ms, db hits 0
+       Unwind [AS rid] est -; rows 1, 0.004 ms, db hits 0
+         Projection [3 item(s)] est -; rows 1, 0.004 ms, db hits 0
+           Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.060 ms, db hits 3; Missing index
+             Projection [1 item(s)] est -; rows 1, 0.005 ms, db hits 0
+-- incomplete_branches: PROFILE 1 rows, engine 0.473 ms (parse 0.252, plan 0.042, execute 0.175), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown relationship type, Unknown relationship type
+   EagerAggregation [8 item(s), keys: owner_id, owner_name, external, beyond_cap, flag_types, controlled, aggregation, ordered] est -; rows 1, 0.023 ms, db hits 0
+     Expand [p = (t:Company)<-[:OWNS*1..6]-(o:Company), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.133 ms, db hits 3; Missing index
+-- ofac_50: PROFILE 0 rows, engine 3.503 ms (parse 2.308, plan 0.331, execute 0.839), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown relationship type
+   ProduceResults [8 item(s)] est -; rows 0, 0.004 ms, db hits 0
+     EagerAggregation [5 item(s), keys: target, lo_pct, hi_pct, blockers, aggregation] est -; rows 0, 0.008 ms, db hits 0
+       Optional(Expand) [(target)-[listing:LISTED_AS]->(:Sanctioned), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.007 ms, db hits 0
+         Projection [4 item(s)] est -; rows 0, 0.002 ms, db hits 0
+           EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.005 ms, db hits 0
+             Projection [8 item(s)] est -; rows 0, 0.004 ms, db hits 0
+               Projection [7 item(s), WHERE filter] est -; rows 0, 0.004 ms, db hits 0
+                 EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.007 ms, db hits 0
+                   Expand [(target)<-[r:OWNS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.016 ms, db hits 0
+                     Projection [5 item(s)] est -; rows 1, 0.008 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 1, 0.065 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 1, 0.063 ms, db hits 0
+                           Projection [5 item(s)] est -; rows 1, 0.085 ms, db hits 0
+                             Projection [5 item(s)] est -; rows 1, 0.062 ms, db hits 0
+                               Projection [5 item(s)] est -; rows 1, 0.061 ms, db hits 0
+                                 Projection [5 item(s)] est -; rows 1, 0.073 ms, db hits 0
+                                   Projection [5 item(s)] est -; rows 1, 0.072 ms, db hits 0
+                                     Projection [5 item(s)] est -; rows 1, 0.085 ms, db hits 0
+                                       Projection [5 item(s)] est -; rows 1, 0.011 ms, db hits 0
+                                         EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.037 ms, db hits 0
+                                           Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.020 ms, db hits 3
+                                             NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.026 ms, db hits 1; Missing index
+                                               EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.009 ms, db hits 0
+                                                 Expand [(:Sanctioned)<-[l:LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.041 ms, db hits 0
+-- uk_owned_or_controlled: PROFILE 0 rows, engine 4.366 ms (parse 3.569, plan 0.464, execute 0.295), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
+   ProduceResults [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.006 ms, db hits 0
+       Optional(Expand) [(target)-[listing:UK_LISTED_AS]->(:UKDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.006 ms, db hits 0
+         EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 0, 0.003 ms, db hits 0
+           Projection [6 item(s)] est -; rows 0, 0.003 ms, db hits 0
+             Projection [6 item(s), WHERE filter] est -; rows 0, 0.003 ms, db hits 0
+               Projection [7 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                 Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                   Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                     Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                           Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                             Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                               Projection [5 item(s)] est -; rows 0, 0.002 ms, db hits 0
+                                 Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                                   Projection [5 item(s)] est -; rows 0, 0.003 ms, db hits 0
+                                     EagerAggregation [3 item(s), keys: blocker, target, aggregation] est -; rows 0, 0.016 ms, db hits 0
+                                       Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 0, 0.003 ms, db hits 0
+                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.045 ms, db hits 2; Missing index
+                                           Projection [1 item(s), distinct] est -; rows 1, 0.004 ms, db hits 0
+                                             Expand [(:UKDesignated)<-[l:UK_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.084 ms, db hits 2
+-- eu_owned_or_controlled: PROFILE 0 rows, engine 4.944 ms (parse 3.418, plan 0.465, execute 1.026), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown relationship type, Unknown relationship type
+   ProduceResults [4 item(s)] est -; rows 0, 0.002 ms, db hits 0
+     EagerAggregation [3 item(s), keys: target, blockers, aggregation] est -; rows 0, 0.006 ms, db hits 0
+       Optional(Expand) [(target)-[listing:EU_LISTED_AS]->(:EUDesignated), optional, WHERE filter, strategy: Walker] est -; rows 0, 0.005 ms, db hits 0
+         EagerAggregation [4 item(s), keys: target, aggregation] est -; rows 0, 0.004 ms, db hits 0
+           Projection [9 item(s)] est -; rows 0, 0.004 ms, db hits 0
+             Projection [8 item(s), WHERE filter] est -; rows 0, 0.004 ms, db hits 0
+               EagerAggregation [6 item(s), keys: listed, blocked_lo, blocked_hi, target, owner, aggregation] est -; rows 0, 0.007 ms, db hits 0
+                 Expand [(target)<-[r:OWNS|:CONTROLS]-(owner), WHERE filter, strategy: MorselPipeline] est -; rows 0, 0.009 ms, db hits 0
+                   Projection [5 item(s)] est -; rows 1, 0.007 ms, db hits 0
+                     Projection [5 item(s)] est -; rows 1, 0.086 ms, db hits 0
+                       Projection [5 item(s)] est -; rows 1, 0.088 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 1, 0.087 ms, db hits 0
+                           Projection [5 item(s)] est -; rows 1, 0.087 ms, db hits 0
+                             Projection [5 item(s)] est -; rows 1, 0.089 ms, db hits 0
+                               Projection [5 item(s)] est -; rows 1, 0.088 ms, db hits 0
+                                 Projection [5 item(s)] est -; rows 1, 0.091 ms, db hits 0
+                                   Projection [5 item(s)] est -; rows 1, 0.129 ms, db hits 0
+                                     Projection [5 item(s)] est -; rows 1, 0.010 ms, db hits 0
+                                       EagerAggregation [3 item(s), keys: listed, target, aggregation] est -; rows 1, 0.038 ms, db hits 0
+                                         Optional(Expand) [(target)<-[:OWNS|:CONTROLS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.022 ms, db hits 3
+                                           NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.033 ms, db hits 1; Missing index
+                                             EagerAggregation [1 item(s), aggregation] est -; rows 1, 0.010 ms, db hits 0
+                                               Expand [(:EUDesignated)<-[l:EU_LISTED_AS]-(blocker), WHERE filter, strategy: MorselPipeline] est 0; rows 0, 0.040 ms, db hits 0
+-- declared_parents: PROFILE 0 rows, engine 0.177 ms (parse 0.101, plan 0.018, execute 0.056), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type, Unknown relationship type
+   ProduceResults [8 item(s), ordered] est -; rows 0, 0.006 ms, db hits 0
+     Expand [(p:LegalEntity)-[r:CONSOLIDATES]->(e:LegalEntity)<-[:HAS_LEI]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.038 ms, db hits 0; Missing index
+-- psc_flags: PROFILE 0 rows, engine 0.126 ms (parse 0.072, plan 0.013, execute 0.039), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown property key, Unknown property key, Unknown relationship type
+   ProduceResults [5 item(s), ordered] est -; rows 0, 0.004 ms, db hits 0
+     Expand [(f:Flag)<-[h:HAS_FLAG]-(c:Company), strategy: MorselPipeline] est 0; rows 0, 0.026 ms, db hits 0; Missing index
+-- owners_on_designation_date: PROFILE 1 rows, engine 0.659 ms (parse 0.376, plan 0.048, execute 0.230), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
+   ProduceResults [6 item(s), ordered] est -; rows 1, 0.031 ms, db hits 0
+     EagerAggregation [4 item(s), keys: party, designation, listing, aggregation] est -; rows 1, 0.024 ms, db hits 0
+       Optional(Expand) [(target)<-[stake:OWNS|:OWNED]-(owner), optional, WHERE filter, strategy: Walker] est -; rows 1, 0.035 ms, db hits 3
+         Expand [(party)-[listing:UK_LISTED_AS]->(designation:UKDesignated), WHERE filter, strategy: MorselPipeline] est -; rows 1, 0.044 ms, db hits 4
+           Projection [2 item(s), distinct] est -; rows 3, 0.003 ms, db hits 0
+             Expand [(target)<-[:OWNS|:OWNED*0..6]-(party), strategy: FrontierNfa] est -; rows 3, 0.045 ms, db hits 5
+               NodeByLabelScan [(target:Company), strategy: MorselPipeline] est 1; rows 1, 0.028 ms, db hits 1; Missing index
+-- one_designation_away: PROFILE 1 rows, engine 2.573 ms (parse 1.637, plan 0.218, execute 0.702), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown label, Unknown property key, Unknown property key, Unknown relationship type
+   ProduceResults [4 item(s), ordered, limit] est -; rows 1, 0.049 ms, db hits 0
+     Projection [2 item(s), WHERE filter] est -; rows 1, 0.014 ms, db hits 0
+       Projection [7 item(s)] est -; rows 1, 0.011 ms, db hits 0
+         Projection [7 item(s)] est -; rows 1, 0.011 ms, db hits 0
+           Projection [7 item(s)] est -; rows 1, 0.011 ms, db hits 0
+             Projection [7 item(s)] est -; rows 1, 0.011 ms, db hits 0
+               Projection [7 item(s)] est -; rows 1, 0.012 ms, db hits 0
+                 Projection [7 item(s)] est -; rows 1, 0.013 ms, db hits 0
+                   Projection [7 item(s)] est -; rows 1, 0.019 ms, db hits 0
+                     Projection [7 item(s)] est -; rows 1, 0.118 ms, db hits 0
+                       Projection [6 item(s)] est -; rows 1, 0.011 ms, db hits 0
+                         Projection [5 item(s)] est -; rows 1, 0.034 ms, db hits 2
+                           Projection [4 item(s), WHERE filter] est -; rows 1, 0.036 ms, db hits 1
+                             Unwind [AS party] est -; rows 1, 0.004 ms, db hits 0
+                               Projection [4 item(s)] est -; rows 1, 0.070 ms, db hits 3
+                                 EagerAggregation [3 item(s), keys: target, parties, aggregation] est -; rows 1, 0.030 ms, db hits 0
+                                   Optional(Expand) [(target)<-[:OWNS*1..5]-(up:Company), optional, strategy: Walker] est -; rows 1, 0.015 ms, db hits 3
+                                     EagerAggregation [2 item(s), keys: target, aggregation] est -; rows 1, 0.009 ms, db hits 0
+                                       Expand [(target)<-[:OWNS*1..6]-(reached), WHERE filter, strategy: FrontierNfa] est -; rows 1, 0.079 ms, db hits 3
+                                         NodeByLabelScan [(target:Company), WHERE filter, strategy: MorselPipeline] est 1; rows 1, 0.086 ms, db hits 3; Missing index
+-- ownership_loops: PROFILE 0 rows, engine 0.689 ms (parse 0.401, plan 0.071, execute 0.212), plan cache miss; EXPLAIN plan returned: true; notices: Missing index
    UnionAll [2 parts] est -; not profiled
-     ProduceResults [7 item(s)] est -; rows 0, 0.008 ms, db hits 0
-       EagerAggregation [6 item(s), keys: a, b, aggregation] est -; rows 0, 0.009 ms, db hits 0
-         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.255 ms, db hits 4; Missing index
-     ProduceResults [7 item(s)] est -; rows 0, 0.007 ms, db hits 0
-       EagerAggregation [9 item(s), keys: a, b, c, aggregation] est -; rows 0, 0.009 ms, db hits 0
-         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.089 ms, db hits 4
--- graph_edges: PROFILE 1 rows, engine 0.869 ms (parse 0.522, plan 0.071, execute 0.268), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Deprecated function
-   ProduceResults [9 item(s)] est -; rows 1, 0.079 ms, db hits 0
-     Projection [1 item(s), distinct] est -; rows 1, 0.017 ms, db hits 0
-       Unwind [AS r] est -; rows 1, 0.006 ms, db hits 0
-         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.126 ms, db hits 3; Missing index
+     ProduceResults [7 item(s)] est -; rows 0, 0.004 ms, db hits 0
+       EagerAggregation [6 item(s), keys: a, b, aggregation] est -; rows 0, 0.004 ms, db hits 0
+         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.128 ms, db hits 4; Missing index
+     ProduceResults [7 item(s)] est -; rows 0, 0.004 ms, db hits 0
+       EagerAggregation [9 item(s), keys: a, b, c, aggregation] est -; rows 0, 0.005 ms, db hits 0
+         Expand [(a:Company)-[r1:OWNS]->(b:Company)-[r2:OWNS]->(c:Company)-[r3:OWNS]->(a), WHERE filter, strategy: MorselPipeline] est 1; rows 0, 0.046 ms, db hits 4
+-- graph_edges: PROFILE 1 rows, engine 0.389 ms (parse 0.235, plan 0.033, execute 0.118), plan cache miss; EXPLAIN plan returned: true; notices: Missing index, Unknown property key, Deprecated function
+   ProduceResults [9 item(s)] est -; rows 1, 0.038 ms, db hits 0
+     Projection [1 item(s), distinct] est -; rows 1, 0.007 ms, db hits 0
+       Unwind [AS r] est -; rows 1, 0.003 ms, db hits 0
+         Expand [p = (t:Company)<-[:OWNS*1..4]-(o), WHERE filter, strategy: FrontierNfa] est 1; rows 1, 0.054 ms, db hits 3; Missing index
 

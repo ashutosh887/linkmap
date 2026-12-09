@@ -1,0 +1,7 @@
+command: python3 scripts/common_name_guard.py --name-lead-only --database linkmap-lv.rl
+name lead rule: every person list match without birth month and year agreement (name_only or common_name) gets name_lead = true; no sanctions statement counts a name lead as a listed party, so a company held only through one gets no verdict, and the memo shows the lead to review
+person list edges by relationship, strength and name_lead:
+  EU_LISTED_AS name_only name_lead=true: 20
+  LISTED_AS dob_match name_lead=false: 2
+  LISTED_AS name_only name_lead=true: 9
+  UK_LISTED_AS name_only name_lead=true: 7

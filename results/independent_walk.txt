@@ -1,17 +1,18 @@
 independent walk of the raw Companies House PSC snapshot (33 zips) against linkmap.rl
 reads only data/raw/psc_snapshot_2026-12-01; the store supplies the strongly listed parties once and the comparison values
 corporate owners with a placeholder registration number (N/A, 00000000, ...) that is not a Companies House number are keyed on number + name + country of registration, as scripts/build_graph.py does
+corporate and legal-person owners filed with no registration number are kept only when their name key (~name~) is a strongly listed party, as scripts/unnumbered_owner_match.py does
 convention (OFAC FAQ 401, as scripts/ofac50.py): a company owned 50% or more in aggregate by blocked parties is blocked and its stakes count in full; fixpoint over the raw edges with no hop limit (the store stops at 6 OWNS hops), lo over companies blocked at the lower bounds, hi at the upper bounds, each capped at 100; compared: lo, hi and the number of blocked direct owners
-strongly listed parties from the store: 53 companies, 11 persons
-companies in the independent edge set: 931604; store Company nodes: 1013613
-current share-band corporate edges: 699401; person edges to strong persons: 15
-seed 20261201; sample 300 random companies plus 37 sanctions-verdict companies
+strongly listed parties from the store: 75 companies, 97 persons
+companies in the independent edge set: 931529; store Company nodes: 1014829
+current share-band corporate edges: 699402; person edges to strong persons: 117
+seed 20261201; sample 300 random companies plus 175 sanctions-verdict companies
 random sample agree: 300 of 300 (companies with a blocked direct owner: 0)
-verdict companies agree: 37 of 37 (companies with a blocked direct owner: 32)
-total agree: 337 of 337
-full store: companies with hi>=50, independent 32, store 32, agree 32 of 32
-independent walk: hi>=50 32, lo>=50 25; store: hi>=50 32, lo>=50 25
+verdict companies agree: 175 of 175 (companies with a blocked direct owner: 127)
+total agree: 475 of 475
+full store: companies with hi>=50, independent 127, store 127, agree 127 of 127
+independent walk: hi>=50 127, lo>=50 109; store: hi>=50 127, lo>=50 109
 single-number ofac_50.cypher spot check on 9 companies: 9 identical to the batched run
-every company with a stake held by a blocked party (any share): independent 32, store returned 32, disagreements 0
-disagreements: 0 in the 337 targets, 0 in the full store
-seconds: reading 41, total 93
+every company with a stake held by a blocked party (any share): independent 127, store returned 127, disagreements 0
+disagreements: 0 in the 475 targets, 0 in the full store
+seconds: reading 58, total 161

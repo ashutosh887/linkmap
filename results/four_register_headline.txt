@@ -2,9 +2,9 @@ OFAC 50% rule, confirmed blocked (lower bound of the aggregate stake 50% or more
 strict rule: [company-and-dob-matched-person-blockers]: blockers are listed companies and listed persons whose name and birth month and year match the register
 name-only leads: [all-blockers] minus strict: blocked only if a person matched by name alone is the listed person; the Estonian and Slovak data give no birth date for a person, and Latvia's only for old-format personal codes
 
-UK: 1,013,613 companies (schema_counts.json nodes.Company); confirmed blocked 25; possible only 7; name-only leads 0 (four_regime_counts.txt)
+UK: 1,014,829 companies (schema_counts.json nodes.Company); confirmed blocked 109; possible only 18; name-only leads 0 (four_regime_counts.txt)
 Latvia: 167,489 companies (lv_counts.txt Latvian-registered companies); confirmed blocked 2; possible only 0; name-only leads 6 (lv_four_regime_counts.txt)
 Estonia: 326,185 companies (ee_counts.txt Estonian-registered companies); confirmed blocked 0; possible only 0; name-only leads 32 (ee_four_regime_counts.txt)
 Slovakia: 398,079 companies (sk_counts.txt Slovak-registered companies); confirmed blocked 4; possible only 0; name-only leads 35 (sk_four_regime_counts.txt)
 
-four registers: 1,905,366 companies; confirmed blocked 31; possible only 7; name-only leads 73
+four registers: 1,906,582 companies; confirmed blocked 115; possible only 18; name-only leads 73

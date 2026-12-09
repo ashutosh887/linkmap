@@ -1,13 +1,13 @@
-parties that own a company with a share band: 643102
-parties whose designation alone would reach 50% (upper bound) in at least one company: 643070
-parties that would put 2 or more companies at a confirmed 50% or more: 217021
-parties that would put 10 or more companies at a confirmed 50% or more: 19548
+parties that own a company with a share band: 643940
+parties whose designation alone would reach 50% (upper bound) in at least one company: 643831
+parties that would put 2 or more companies at a confirmed 50% or more: 217201
+parties that would put 10 or more companies at a confirmed 50% or more: 19549
 convention (OFAC FAQ 401): the party alone is designated; a company it owns 50% or more of, directly or through companies so blocked, is blocked and its stakes count in full; lo from share-band lower bounds, hi from upper bounds; companies within 6 OWNS hops; counts exclude the party itself and ignore other listed parties (the what-if transaction adds those)
 1. Company CSC FINANCIAL SERVICES HOLDINGS LIMITED 10763268 (node 145712): 1708 confirmed, 1728 possible, 1728 reached
-2. Person Mr Andrew Simon Davis  (node 1020236): 1265 confirmed, 1269 possible, 1269 reached
+2. Person Mr Andrew Simon Davis  (node 1021459): 1265 confirmed, 1269 possible, 1269 reached
 3. Company HARKERS ASSOCIATES LIMITED 07343707 (node 331915): 1233 confirmed, 1233 possible, 1233 reached
-4. Person Mr Douglas John David Perkins  (node 1053217): 1100 confirmed, 1860 possible, 1860 reached
-5. Person Mrs Mary Lesley Perkins  (node 1053218): 1100 confirmed, 1860 possible, 1860 reached
+4. Person Mr Douglas John David Perkins  (node 1054540): 1100 confirmed, 1860 possible, 1860 reached
+5. Person Mrs Mary Lesley Perkins  (node 1054541): 1100 confirmed, 1860 possible, 1860 reached
 6. Company SPECSAVERS OPTICAL SUPERSTORES LIMITED 01721624 (node 94030): 1072 confirmed, 1831 possible, 1831 reached
 7. Company SPECSAVERS UK HOLDINGS LIMITED 10837649 (node 21037): 1058 confirmed, 1817 possible, 1817 reached
 8. Company CSC ITG HOLDINGS LIMITED 06263011 (node 156475): 855 confirmed, 858 possible, 858 reached
@@ -17,7 +17,7 @@ convention (OFAC FAQ 401): the party alone is designated; a company it owns 50% 
 12. Company CSC MANAGEMENT SERVICES (UK) LIMITED 03853947 (node 90564): 829 confirmed, 832 possible, 832 reached
 13. Company CSC CORPORATE SERVICES (LONDON) LIMITED 03920255 (node 154294): 817 confirmed, 819 possible, 819 reached
 14. Company FRASERS GROUP PLC 06035106 (node 38477): 666 confirmed, 775 possible, 775 reached
-15. Person Radovan Koljevic  (node 1098615): 651 confirmed, 661 possible, 661 reached
+15. Person Radovan Koljevic  (node 1100061): 651 confirmed, 661 possible, 661 reached
 16. Company Fd Secretarial Ltd 09361466 (node 469989): 650 confirmed, 651 possible, 651 reached
 17. Company OSTREA PARTICIPATIONS LIMITED 09438960 (node 189430): 632 confirmed, 634 possible, 634 reached
 18. Company HAMPDEN HOLDINGS LIMITED 03079558 (node 34563): 603 confirmed, 604 possible, 604 reached

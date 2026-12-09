@@ -10,17 +10,17 @@ Method
 - The batched statement in scripts/usefulness.py is a copy of queries/effective_ownership.cypher run for many companies at once. The script checks it against the unmodified queries/effective_ownership.cypher on a seeded sample of 300 companies; mismatches: 0.
 
 Population
-- Companies with a corporate-only PSC page: 460100
-- Of these with at least one corporate OWNS edge (a stake band): 423895
-- Measured: the full population, 460100 companies
-- Population sha256 (same format): ec9a052990ed724d4f1883b487e0dca1ed6ca332946d4a4edd9059d9e6168534
+- Companies with a corporate-only PSC page: 460103
+- Of these with at least one corporate OWNS edge (a stake band): 423898
+- Measured: the full population, 460103 companies
+- Population sha256 (same format): 44be6a5a253d6f9407c21324400d2fd17aa483be5e4f3930c0725609bab094f2
 
-Results (N = 460100)
+Results (N = 460103)
 Named natural person, confirmed (eff_lo >= 25): 124085 (26.97%)
 Possible only (eff_hi >= 25, no confirmed person): 115117 (25.02%)
 Confirmed or possible: 239202 (51.99%)
-No person found: 220898 (48.01%)
-  of which at least one chain exists but no Person reaches 25 at the upper bound (the chain ends at a company, or the person stake is below 25): 154435
+No person found: 220901 (48.01%)
+  of which at least one chain exists but no Person reaches 25 at the upper bound (the chain ends at a company, or the person stake is below 25): 154438
   of which no complete OWNS chain within 4 hops (control-only corporate PSC, a cycle, or a chain longer than 4): 66463
 
 What Companies House shows on these pages: 0 natural persons by construction of the population.
@@ -31,4 +31,4 @@ Limits
 - Bands, not exact stakes. Confirmed uses the lower bounds, so it is conservative.
 - This counts names LinkMap returns. It does not check them against an independent source; the live Companies House hand-check is a separate script.
 
-Runtime: 3008.8 s total, 2813.5 s for the measurement over 460100 companies.
+Runtime: 1888.5 s total, 1849.6 s for the measurement over 460103 companies.

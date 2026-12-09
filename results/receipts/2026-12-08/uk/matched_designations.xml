@@ -1,21 +1,145 @@
 <Designation>
-    <LastUpdated>16/10/2025</LastUpdated>
-    <DateDesignated>14/10/2025</DateDesignated>
-    <UniqueID>GHR0167</UniqueID>
-    <OFSIGroupID>17147</OFSIGroupID>
+    <LastUpdated>03/06/2026</LastUpdated>
+    <DateDesignated>27/03/2024</DateDesignated>
+    <UniqueID>CTD0003</UniqueID>
+    <OFSIGroupID>16458</OFSIGroupID>
     <Names>
       <Name>
-        <Name1>Zhongbiao</Name1>
-        <Name6>Zhu</Name6>
+        <Name1>Aozma</Name1>
+        <Name6>SULTANA</Name6>
         <NameType>Primary Name</NameType>
       </Name>
       <Name>
-        <Name1>Jack</Name1>
-        <Name6>Zhu</Name6>
+        <Name1>Aozma</Name1>
+        <Name6>QURESHI</Name6>
         <NameType>Alias</NameType>
       </Name>
     </Names>
-    <RegimeName>The Global Human Rights Sanctions Regulations 2020</RegimeName>
+    <RegimeName>The Counter-Terrorism (Sanctions) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>false</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>We have reasonable grounds to suspect that at least the following entities are owned or controlled by SULTANA and are therefore also subject to the asset freeze on SULTANA: Al-Qureshi Executives (company number 138086160) and the Aakhirah Ltd (company number 06850415). The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+We have reasonable grounds to suspect that Aozma SULTANA (“SULTANA”) is an involved person on the basis that SULTANA: 1. Has been involved in terrorist activity by: a. Making available funds and providing financial services for the purposes of terrorism by making available funds and providing financial services to “Gaza Now”, an organisation which promotes, encourages and supports Hamas and Palestinian Islamic Jihad, and to its founder Mustafa AYASH, and b. Supporting or assisting Mustafa AYASH, and Gaza Now, both persons whom it is reasonable to suspect SULTANA knew or believed were involved in promoting or encouraging terrorism; and 2. Is associated with persons who are or have been involved in terrorist activity, namely Mustafa AYASH, and Gaza Now. 
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine6>Uxbridge</AddressLine6>
+        <AddressCountry>United Kingdom</AddressCountry>
+      </Address>
+      <Address>
+        <AddressLine6>Luton</AddressLine6>
+        <AddressCountry>United Kingdom</AddressCountry>
+      </Address>
+      <Address>
+        <AddressLine6>Luton</AddressLine6>
+        <AddressCountry>United Kingdom</AddressCountry>
+      </Address>
+    </Addresses>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>30/10/1982</DOB>
+        </DOBs>
+        <PassportDetails>
+          <Passport>
+            <PassportNumber>523632616</PassportNumber>
+          </Passport>
+        </PassportDetails>
+        <Nationalities>
+          <Nationality>United Kingdom</Nationality>
+        </Nationalities>
+        <Genders>
+          <Gender>Female</Gender>
+        </Genders>
+        <BirthDetails>
+          <Location>
+            <TownOfBirth>Luton</TownOfBirth>
+            <CountryOfBirth>United Kingdom</CountryOfBirth>
+          </Location>
+        </BirthDetails>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>09/04/2025</LastUpdated>
+    <DateDesignated>26/04/2021</DateDesignated>
+    <UniqueID>GAC0015</UniqueID>
+    <OFSIGroupID>14097</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Ashraf</Name1>
+        <Name2>Said</Name2>
+        <Name3>Ahmed</Name3>
+        <Name4>Hussein</Name4>
+        <Name6>ALI</Name6>
+        <NameType>Primary name</NameType>
+      </Name>
+      <Name>
+        <Name1>Asharaf</Name1>
+        <Name2>Seed</Name2>
+        <Name3>Ahmed</Name3>
+        <Name6>ALI</Name6>
+        <NameType>Primary name variation</NameType>
+      </Name>
+      <Name>
+        <Name1>Ashiraf</Name1>
+        <Name2>Seed</Name2>
+        <Name3>Ahmed</Name3>
+        <Name6>ALI</Name6>
+        <NameType>Primary name variation</NameType>
+      </Name>
+      <Name>
+        <Name1>Ashraf</Name1>
+        <Name2>Hussein</Name2>
+        <Name6>ALI</Name6>
+        <NameType>Primary name variation</NameType>
+      </Name>
+      <Name>
+        <Name1>Ashraf</Name1>
+        <Name2>Sayed</Name2>
+        <Name6>ALI</Name6>
+        <NameType>Primary name variation</NameType>
+      </Name>
+      <Name>
+        <Name1>Ashraf</Name1>
+        <Name2>Seed</Name2>
+        <Name3>Ahmed</Name3>
+        <Name4>Hussein</Name4>
+        <Name6>ALI</Name6>
+        <NameType>Primary name variation</NameType>
+      </Name>
+      <Name>
+        <Name1>Ashraff</Name1>
+        <Name2>Seed</Name2>
+        <Name3>Ahmed</Name3>
+        <Name6>ALI</Name6>
+        <NameType>Primary name variation</NameType>
+      </Name>
+      <Name>
+        <Name6>Al-Cardinal</Name6>
+        <NameType>Alias</NameType>
+      </Name>
+    </Names>
+    <RegimeName>The Global Anti-Corruption Sanctions Regulations 2021</RegimeName>
     <IndividualEntityShip>Individual</IndividualEntityShip>
     <DesignationSource>UK</DesignationSource>
     <SanctionsImposed>Asset freeze|Travel Ban|Director Disqualification Sanction</SanctionsImposed>
@@ -36,38 +160,125 @@
       <TrustServicesSanctions>false</TrustServicesSanctions>
       <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
     </SanctionsImposedIndicators>
+    <OtherInformation>The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
     <UKStatementofReasons>
-There are reasonable grounds to suspect that ZHU Zhongbiao (“ZHU”) is an involved person within the meaning of the Global Human Rights Sanctions Regulations 2020 on the basis of the following ground: ZHU is or has been responsible for, engaging in, facilitating or providing support for human rights abuses. Specifically, ZHU is or has been involved in the operation of scam centres in Cambodia, including through the Jin Bei group of companies. The treatment of individuals in these scam centres amounts to a serious abuse of the right not to be subjected to cruel, inhumane or degrading treatment or punishment, and of the right to be free from slavery, not to be held in servitude or required to perform forced or compulsory labour.
-</UKStatementofReasons>
+Ashraf Seed Ahmed Hussein Ali, widely known as AL-CARDINAL, has been involved in serious corruption in South Sudan involving the misappropriation of state property to his benefit and the benefit of others. He has been the beneficiary of commitments from the State which constituted the improper diversion of significant amounts of government revenues and funds. His actions facilitated or provided support for serious corruption that has caused damage to South Sudan’s public finances and contributed to ongoing instability and conflict.</UKStatementofReasons>
     <Addresses>
       <Address>
-        <AddressLine1>Village 4</AddressLine1>
-        <AddressLine2>Sangkat 4</AddressLine2>
-        <AddressLine6>Preah Sihanouk City</AddressLine6>
-        <AddressCountry>Cambodia</AddressCountry>
+        <AddressLine6>Dubai</AddressLine6>
+        <AddressCountry>United Arab Emirates</AddressCountry>
       </Address>
     </Addresses>
     <IndividualDetails>
       <Individual>
         <DOBs>
-          <DOB>23/12/1981</DOB>
+          <DOB>01/01/1957</DOB>
+          <DOB>01/01/1957</DOB>
         </DOBs>
+        <PassportDetails>
+          <Passport>
+            <PassportNumber>B00018325</PassportNumber>
+          </Passport>
+        </PassportDetails>
         <Nationalities>
-          <Nationality>Cambodia</Nationality>
+          <Nationality>Sudan</Nationality>
+          <Nationality>South Sudan</Nationality>
         </Nationalities>
-        <NationalIdentifierDetails>
-          <NationalIdentifier>
-            <NationalIdentifierNumber>130216182</NationalIdentifierNumber>
-            <NationalIdentifierAdditionalInformation>Cambodia</NationalIdentifierAdditionalInformation>
-          </NationalIdentifier>
-        </NationalIdentifierDetails>
         <Positions>
-          <Position>Director of Jin Bei Group Company Limited</Position>
-          <Position>Director of Cambodian Heng Xin Real Estate Company Limited</Position>
+          <Position>Businessman</Position>
         </Positions>
         <Genders>
           <Gender>Male</Gender>
         </Genders>
+        <BirthDetails>
+          <Location>
+            <CountryOfBirth>Sudan</CountryOfBirth>
+          </Location>
+          <Location>
+            <CountryOfBirth>South Sudan</CountryOfBirth>
+          </Location>
+        </BirthDetails>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>09/04/2025</LastUpdated>
+    <DateDesignated>10/08/2023</DateDesignated>
+    <UniqueID>GAC0044</UniqueID>
+    <OFSIGroupID>16069</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Raja</Name1>
+        <Name6>Salameh</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name1>Raja</Name1>
+        <Name6>Salame</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>رجا سلامة </NameNonLatinScript>
+        <NonLatinScriptType>Arabic</NonLatinScriptType>
+        <NonLatinScriptLanguage>Arabic</NonLatinScriptLanguage>
+      </NonLatinName>
+      <NonLatinName>
+        <NameNonLatinScript>Raja Salamé</NameNonLatinScript>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Global Anti-Corruption Sanctions Regulations 2021</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+Raja SALAMEH is an involved person under the Global Anti-Corruption Sanctions Regulations 2021 on the basis that he has been involved in serious corruption. Specifically, he has been responsible for or engaged in serious corruption, has facilitated or provided support for serious corruption or has profited financially or obtained any other benefit from serious corruption given that he received benefit from funds worth over $300m improperly diverted, granted or allocated to a company owned by him from the Central Bank of Lebanon whilst his brother, Riad Salameh, was its Governor.
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Chalet C9601</AddressLine1>
+        <AddressLine2>Portemilio Resort</AddressLine2>
+        <AddressLine3>Kaslik</AddressLine3>
+        <AddressLine4>Keserwan-Jbeil</AddressLine4>
+        <AddressCountry>Lebanon</AddressCountry>
+      </Address>
+    </Addresses>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>15/08/1960</DOB>
+        </DOBs>
+        <Nationalities>
+          <Nationality>Lebanon</Nationality>
+        </Nationalities>
+        <Genders>
+          <Gender>Male</Gender>
+        </Genders>
+        <BirthDetails>
+          <Location>
+            <TownOfBirth>Antelias</TownOfBirth>
+            <CountryOfBirth>Lebanon</CountryOfBirth>
+          </Location>
+        </BirthDetails>
       </Individual>
     </IndividualDetails>
   </Designation>
@@ -394,6 +605,294 @@ National Iranian Oil Company Nederland is an involved person under the Iran (San
     </EmailAddresses>
   </Designation>
 <Designation>
+    <LastUpdated>03/11/2025</LastUpdated>
+    <DateDesignated>30/10/2025</DateDesignated>
+    <UniqueID>IRN0254</UniqueID>
+    <OFSIGroupID>17215</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Ali</Name1>
+        <Name2>Aliakbar</Name2>
+        <Name6>ANSARI</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name1>Ali</Name1>
+        <Name6>Ansari</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <RegimeName>The Iran (Sanctions) Regulations 2023</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <UKStatementofReasons>
+The Secretary of State considers that there are reasonable grounds to suspect that Ali Aliakbar ANSARI is an involved person under The Iran (Sanctions) Regulations 2023 on the basis of the following ground: 
+ 
+ANSARI has facilitated and provided support to hostile activity by the Government of Iran, namely providing economic resources to the IRGC and individuals who have undertaken activity which is intended to cause the destabilisation of the United Kingdom or any other country. 
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Villa Mdb Base 2</AddressLine1>
+        <AddressLine2>394 Emirates Hills Third</AddressLine2>
+        <AddressLine6>Dubai</AddressLine6>
+        <AddressPostalCode>PO Box 120058</AddressPostalCode>
+        <AddressCountry>United Arab Emirates</AddressCountry>
+      </Address>
+    </Addresses>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>26/12/1968</DOB>
+        </DOBs>
+        <PassportDetails>
+          <Passport>
+            <PassportNumber>B65348454</PassportNumber>
+            <PassportAdditionalInformation>Iran</PassportAdditionalInformation>
+          </Passport>
+          <Passport>
+            <PassportNumber>P41219058</PassportNumber>
+            <PassportAdditionalInformation>Iran</PassportAdditionalInformation>
+          </Passport>
+          <Passport>
+            <PassportNumber>L00017629 </PassportNumber>
+            <PassportAdditionalInformation>Cyprus</PassportAdditionalInformation>
+          </Passport>
+          <Passport>
+            <PassportNumber>RE003666</PassportNumber>
+            <PassportAdditionalInformation>St Kitts &amp; Nevis</PassportAdditionalInformation>
+          </Passport>
+        </PassportDetails>
+        <Nationalities>
+          <Nationality>Iran</Nationality>
+        </Nationalities>
+        <Genders>
+          <Gender>Male</Gender>
+        </Genders>
+        <BirthDetails>
+          <Location>
+            <TownOfBirth>Ghazvin</TownOfBirth>
+            <CountryOfBirth>Iran</CountryOfBirth>
+          </Location>
+        </BirthDetails>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>23/10/2025</LastUpdated>
+    <DateDesignated>03/03/2022</DateDesignated>
+    <UniqueID>RUS0266</UniqueID>
+    <OFSIGroupID>14210</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Alisher</Name1>
+        <Name2>Burkhanovich</Name2>
+        <Name6>USMANOV</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name1>Alisher</Name1>
+        <Name6>USMANOV</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>Алишер Бурханович УСМАНОВ</NameNonLatinScript>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Russia (Sanctions) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Trust Services Sanctions|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>true</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+The Secretary of State considers that there are reasonable grounds to suspect Alisher USMANOV (hereafter USMANOV) is an “involved person” under the Russia (Sanctions) (EU Exit) Regulations 2019 on the basis of the following grounds: 1) USMANOV is associated with a person who is and has been involved in destabilising Ukraine and undermining and threatening the territorial integrity, sovereignty and independence of Ukraine, namely Putin, including through obtaining a financial benefit and other material benefit from that person. 2) USMANOV has been involved in obtaining a benefit from or supporting the Government of Russia by owning or controlling USM Holdings which is itself and through its subsidiaries Metalloinvest and Megafon, carrying on business in sectors of strategic significance to the Government of Russia, namely the Russian extractives and information, communication and digital technologies sectors. 3) USMANOV is a member of USM Holdings, which is an involved person by virtue of its ownership and control of two persons; Metalloinvest which carries on business in sectors of strategic significance to the Government of Russia, namely the Russian extractives sector and Megafon which carries on business in sectors of strategic significance to the Government of Russia, namely the Russian information, communication and digital technologies sectors. The trust services sanctions were imposed on 21/03/2023.
+</UKStatementofReasons>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>09/09/1953</DOB>
+        </DOBs>
+        <Nationalities>
+          <Nationality>Russia</Nationality>
+        </Nationalities>
+        <Positions>
+          <Position>Founder of USM Holdings</Position>
+        </Positions>
+        <Genders>
+          <Gender>Male</Gender>
+        </Genders>
+        <BirthDetails>
+          <Location>
+            <TownOfBirth>Chust </TownOfBirth>
+            <CountryOfBirth>Uzbekistan</CountryOfBirth>
+          </Location>
+        </BirthDetails>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>09/04/2025</LastUpdated>
+    <DateDesignated>15/03/2022</DateDesignated>
+    <UniqueID>RUS0810</UniqueID>
+    <OFSIGroupID>14761</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Maria</Name1>
+        <Name2>Igorevna</Name2>
+        <Name6>SHUVALOVA</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>ШУВАЛОВА Мария Игоревна</NameNonLatinScript>
+        <NonLatinScriptType>Cyrillic</NonLatinScriptType>
+        <NonLatinScriptLanguage>Russian</NonLatinScriptLanguage>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Russia (Sanctions) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Trust Services Sanctions|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>true</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+Maria Igorevna SHUVALOVA is the daughter of Igor Ivanovich SHUVALOV (RUS0265), who has been designated by the UK since 3 March 2022, with whom she is closely associated and from whom she has obtained a financial benefit or other material benefit.
+ Igor Ivanovich SHUVALOV is Chairman of the Management Board at Vnesheconombank (hereafter referred to as VEB.RF). VEB.RF is a state corporation established by the Government of Russia to function as the national development bank, and is owned or controlled directly by the Government of Russia. It is therefore a Government of Russia-affiliated entity. Therefore, as a result of his position as Chairman of the Management Board at VEB.RF, SHUVALOV is working as a director or equivalent at a Government of Russia-affiliated entity, and is obtaining a benefit from or supporting the Government of Russia.  
+ The trust services sanctions were imposed on 21/03/2023.</UKStatementofReasons>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>04/08/1998</DOB>
+        </DOBs>
+        <Nationalities>
+          <Nationality>Russia</Nationality>
+        </Nationalities>
+        <Genders>
+          <Gender>Female</Gender>
+        </Genders>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
+    <LastUpdated>09/04/2025</LastUpdated>
+    <DateDesignated>16/06/2022</DateDesignated>
+    <UniqueID>RUS1468</UniqueID>
+    <OFSIGroupID>15406</OFSIGroupID>
+    <Names>
+      <Name>
+        <Name1>Alexey</Name1>
+        <Name2>Ivanovich</Name2>
+        <Name6>ISAYKIN</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+      <Name>
+        <Name1>Alexey</Name1>
+        <Name2>Ivanovich</Name2>
+        <Name6>ISAIKIN</Name6>
+        <NameType>Primary Name Variation</NameType>
+      </Name>
+    </Names>
+    <NonLatinNames>
+      <NonLatinName>
+        <NameNonLatinScript>Алексей Иванович Исайкин</NameNonLatinScript>
+        <NonLatinScriptType>Cyrillic</NonLatinScriptType>
+        <NonLatinScriptLanguage>Russian</NonLatinScriptLanguage>
+      </NonLatinName>
+    </NonLatinNames>
+    <RegimeName>The Russia (Sanctions) (EU Exit) Regulations 2019</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Trust Services Sanctions|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>true</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>The Director Disqualification Sanction was imposed on 09/04/2025.</OtherInformation>
+    <UKStatementofReasons>
+Alexey ISAYKIN is President and Board Member of Volga-Dnepr Group, a Russian transport company with significant air operations.  ISAYKIN is working as a Director (or equivalent) of a company carrying on business in a sector of strategic significance (the transport sector) to the Government of Russia, and therefore is or has been involved in obtaining a benefit from or supporting the Government of Russia.
+ The trust services sanctions were imposed on 21/03/2023.</UKStatementofReasons>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>09/09/1952</DOB>
+        </DOBs>
+        <Nationalities>
+          <Nationality>Russia</Nationality>
+          <Nationality>Cyprus</Nationality>
+        </Nationalities>
+        <Genders>
+          <Gender>Male</Gender>
+        </Genders>
+      </Individual>
+    </IndividualDetails>
+  </Designation>
+<Designation>
     <LastUpdated>09/04/2025</LastUpdated>
     <DateDesignated>08/11/2023</DateDesignated>
     <UniqueID>RUS2001</UniqueID>
@@ -511,4 +1010,108 @@ Nord Gold PLC is an involved person under the Russia (Sanctions) (EU Exit) Regul
     <Websites>
       <Website>www.nordgold.com</Website>
     </Websites>
+  </Designation>
+<Designation>
+    <LastUpdated>29/04/2026</LastUpdated>
+    <DateDesignated>05/02/2026</DateDesignated>
+    <UniqueID>SUD0029</UniqueID>
+    <UNReferenceNumber>SDi.014</UNReferenceNumber>
+    <Names>
+      <Name>
+        <Name1>Mateo</Name1>
+        <Name2>Andres</Name2>
+        <Name3>Duque</Name3>
+        <Name6>Botero</Name6>
+        <NameType>Primary Name</NameType>
+      </Name>
+    </Names>
+    <RegimeName>The Sudan (Sanctions) (EU Exit) Regulations 2020</RegimeName>
+    <IndividualEntityShip>Individual</IndividualEntityShip>
+    <DesignationSource>UK|UN</DesignationSource>
+    <SanctionsImposed>Asset freeze|Travel Ban|Director Disqualification Sanction</SanctionsImposed>
+    <SanctionsImposedIndicators>
+      <AssetFreeze>true</AssetFreeze>
+      <ArmsEmbargo>false</ArmsEmbargo>
+      <TargetedArmsEmbargo>false</TargetedArmsEmbargo>
+      <CharteringOfShips>false</CharteringOfShips>
+      <ClosureOfRepresentativeOffices>false</ClosureOfRepresentativeOffices>
+      <CrewServicingOfShipsAndAircraft>false</CrewServicingOfShipsAndAircraft>
+      <Deflag>false</Deflag>
+      <PreventionOfBusinessArrangements>false</PreventionOfBusinessArrangements>
+      <ProhibitionOfPortEntry>false</ProhibitionOfPortEntry>
+      <TravelBan>true</TravelBan>
+      <PreventionOfCharteringOfShips>false</PreventionOfCharteringOfShips>
+      <PreventionOfCharteringOfShipsAndAircraft>false</PreventionOfCharteringOfShipsAndAircraft>
+      <TechnicalAssistanceRelatedToAircraft>false</TechnicalAssistanceRelatedToAircraft>
+      <TrustServicesSanctions>false</TrustServicesSanctions>
+      <DirectorDisqualificationSanction>true</DirectorDisqualificationSanction>
+    </SanctionsImposedIndicators>
+    <OtherInformation>Mateo Andres Duque Botero was sanctioned by the UN on 28/04/2026 pursuant to paragraph 3 (c) of resolution 1591 (2005) on the following grounds: 
+
+Mateo Andres Duque Botero (Duque) is being designated for engaging in actions or policies that threaten the peace, security, or stability of Darfur.
+
+Duque plays a central role in financing former Colombian military personnel in Sudan.  He manages Maine Global Corp, which manages and disburses funds for Global Staffing (now Talent Bridge) and the company that hires Colombian military personnel, with the support of U.S.-based firms associated with Duque.  This includes processing payroll payments for Colombian fighters and serving as a foreign exchange intermediary, converting euros and Colombian pesos to U.S. dollars.  In 2024 and 2025, U.S.-based firms associated with Duque engaged in numerous wire transfers, totalling millions of U.S. dollars, with Maine Global Corp, Global Staffing, and the company hiring the Colombian fighters.
+
+Video and photographic evidence shows these Colombian fighters providing the Rapid Support Forces (RSF) with tactical and technical expertise, serving as infantry and artillerymen, drone pilots, vehicle operators, and instructors, with some even training children to fight in the RSF.    
+
+The Colombian fighters have participated in numerous battles across Sudan, including in its capital, Khartoum, as well as Omdurman, Kordofan, and El Fasher.
+
+Related listed individuals and entities: Alvaro Andres Quijano Becerra (SDi.012), Claudia Vivana Oliveros Forero (SDi.013).
+
+INTERPOL-UN Security Council Special Notice web link:https://www.interpol.int/en/How-wework/Notices/View-UN-Notices-Individuals click here</OtherInformation>
+    <UKStatementofReasons>
+The Secretary of State considers that there are reasonable grounds to suspect that Mateo Andres Duque Botero is an involved person under the Sudan (Sanctions) (EU Exit) Regulations 2020 because he is or has been responsible for action, policy or activity which threatens the peace, stability and security of Sudan namely through his involvement in enlisting Columbian mercenaries to fight alongside the RSF in areas of Sudan, including El Fasher.
+</UKStatementofReasons>
+    <Addresses>
+      <Address>
+        <AddressLine1>Calle</AddressLine1>
+        <AddressLine2>77 9 76</AddressLine2>
+        <AddressLine3>APT 302</AddressLine3>
+        <AddressLine6>Bogota</AddressLine6>
+        <AddressCountry>Colombia</AddressCountry>
+      </Address>
+    </Addresses>
+    <IndividualDetails>
+      <Individual>
+        <DOBs>
+          <DOB>01/04/1975</DOB>
+        </DOBs>
+        <PassportDetails>
+          <Passport>
+            <PassportNumber>AS272175</PassportNumber>
+            <PassportAdditionalInformation>expired 31 Mar. 2026</PassportAdditionalInformation>
+          </Passport>
+          <Passport>
+            <PassportNumber>BF868819</PassportNumber>
+            <PassportAdditionalInformation>Expires 1 Mar. 2035</PassportAdditionalInformation>
+          </Passport>
+          <Passport>
+            <PassportNumber>XDD789846</PassportNumber>
+          </Passport>
+        </PassportDetails>
+        <Nationalities>
+          <Nationality>Colombia</Nationality>
+          <Nationality>Colombia</Nationality>
+          <Nationality>Spain</Nationality>
+        </Nationalities>
+        <NationalIdentifierDetails>
+          <NationalIdentifier>
+            <NationalIdentifierNumber>79782423</NationalIdentifierNumber>
+            <NationalIdentifierAdditionalInformation>Colombia Cedula Number</NationalIdentifierAdditionalInformation>
+          </NationalIdentifier>
+        </NationalIdentifierDetails>
+        <Positions>
+          <Position>Director of Zeuz Global Ltd </Position>
+        </Positions>
+        <Genders>
+          <Gender>Male</Gender>
+        </Genders>
+        <BirthDetails>
+          <Location>
+            <TownOfBirth>Bogota</TownOfBirth>
+            <CountryOfBirth>Colombia</CountryOfBirth>
+          </Location>
+        </BirthDetails>
+      </Individual>
+    </IndividualDetails>
   </Designation>

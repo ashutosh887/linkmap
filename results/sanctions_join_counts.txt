@@ -1,48 +1,50 @@
-companies_named_from_registry: 722806
-companies_unnamed: 201955
+companies_held_by_a_listed_name: 1242
+companies_held_by_a_listed_name_outside_corporate_graph: 1225
+companies_named_from_registry: 723417
+companies_unnamed: 202651
 company_ambiguous_nodes: 3
-company_edges: 113
-company_nodes_matched: 110
+company_edges: 115
+company_nodes_matched: 112
 company_single_token_names: 36
-ofac_exact_id_edges: 46
-ofac_numbers_not_in_companies_house: 45
+ofac_exact_id_edges: 67
+ofac_numbers_not_in_companies_house: 24
 ofac_numbers_parsed: 91
-ofac_numbers_verified_in_companies_house: 46
-ofac_verified_numbers_added_as_companies: 35
-ofac_verified_numbers_already_in_store: 11
-person_ambiguous_nodes: 3
-person_common_name_nodes: 53
-person_edges: 110
-person_nodes_matched: 107
-person_skipped_single_token: 11
-uk_company_ambiguous_nodes: 6
-uk_company_edges: 59
-uk_company_nodes_matched: 53
-uk_company_single_token_names: 34
-uk_exact_id_edges: 11
-uk_numbers_not_in_companies_house: 5
+ofac_numbers_verified_in_companies_house: 67
+ofac_verified_numbers_added_as_companies: 17
+ofac_verified_numbers_already_in_store: 50
+person_ambiguous_nodes: 7
+person_common_name_nodes: 282
+person_edges: 422
+person_nodes_matched: 415
+person_skipped_single_token: 12
+uk_company_ambiguous_nodes: 7
+uk_company_edges: 63
+uk_company_nodes_matched: 56
+uk_company_single_token_names: 35
+uk_exact_id_edges: 12
+uk_numbers_not_in_companies_house: 4
 uk_numbers_parsed: 16
-uk_numbers_verified_in_companies_house: 11
-uk_person_ambiguous_nodes: 0
-uk_person_common_name_nodes: 24
-uk_person_edges: 46
-uk_person_nodes_matched: 46
-uk_person_skipped_single_token: 11
-uk_verified_numbers_added_as_companies: 8
-uk_verified_numbers_already_in_store: 3
-LISTED_AS Company exact_id: nodes 46, edges 46
-LISTED_AS Company strong_name: nodes 26, edges 26
-LISTED_AS Company weak_name: nodes 43, edges 45
+uk_numbers_verified_in_companies_house: 12
+uk_person_ambiguous_nodes: 4
+uk_person_common_name_nodes: 504
+uk_person_edges: 601
+uk_person_nodes_matched: 597
+uk_person_skipped_single_token: 12
+uk_verified_numbers_added_as_companies: 7
+uk_verified_numbers_already_in_store: 5
+LISTED_AS Company exact_id: nodes 67, edges 67
+LISTED_AS Company strong_name: nodes 28, edges 28
+LISTED_AS Company weak_name: nodes 44, edges 46
 LISTED_AS Person exact_id: nodes 0, edges 0
-LISTED_AS Person strong_name: nodes 11, edges 11
-LISTED_AS Person weak_name: nodes 8, edges 8
-UK_LISTED_AS Company exact_id: nodes 11, edges 11
-UK_LISTED_AS Company strong_name: nodes 6, edges 6
-UK_LISTED_AS Company weak_name: nodes 40, edges 45
+LISTED_AS Person strong_name: nodes 113, edges 113
+LISTED_AS Person weak_name: nodes 45, edges 45
+UK_LISTED_AS Company exact_id: nodes 12, edges 12
+UK_LISTED_AS Company strong_name: nodes 7, edges 7
+UK_LISTED_AS Company weak_name: nodes 42, edges 48
 UK_LISTED_AS Person exact_id: nodes 0, edges 0
-UK_LISTED_AS Person strong_name: nodes 9, edges 9
-UK_LISTED_AS Person weak_name: nodes 3, edges 3
-store LISTED_AS edges: 136
-store UK_LISTED_AS edges: 74
+UK_LISTED_AS Person strong_name: nodes 103, edges 103
+UK_LISTED_AS Person weak_name: nodes 239, edges 241
+store LISTED_AS edges: 299
+store UK_LISTED_AS edges: 411
 store Sanctioned nodes: 17717
 store UKDesignated nodes: 5764

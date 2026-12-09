@@ -1,0 +1,140 @@
+past-date replay of the UK owned-or-controlled test (OFSI general guidance 4.1), statement queries/uk_owned_or_controlled_all_as_of.cypher with $asof
+as of a date: a stake counts if it was notified on or before the date and had not ceased by it (OWNS, and OWNED for stakes that have since ended); a party counts as designated if its UK Sanctions List entry has designated_on on or before the date
+replay: for every date on which the UK designated a party this store matches strongly (registration number, or a unique name match with birth month and year for a person), the statement runs as of the day before and as of that day; the companies owned or controlled on the day and not the day before are the ones that designation reached
+scope: the Companies House PSC snapshot holds ended stakes only for companies tied to a listed party, and the register cannot show a stake that was never filed; UK only, because the OFAC SDN list carries no designation dates; 0 strongly matched UK-designated parties have no designated_on and are left out
+check: as of 2026-12-09, the as-of statement and queries/uk_owned_or_controlled_all.cypher agree on the owned-or-controlled set: yes (75 and 75 companies)
+designation dates replayed: 40, parties: 71
+companies owned or controlled from the day of a designation, not the day before: 84
+  already named by the UK list on the day: 1
+  named by the UK list later: 0
+  never named by the UK list: 83, of which on the OFAC or EU list by registration number: 5
+  owned or controlled on the day but not today (stake since ended or sold): 13
+
+per designation date: date | parties designated that day | companies reached | already named | named later | never named
+2011-03-17 | Libyan Investment Authority | 0 | 0 | 0 | 0
+2020-12-31 | ASHTON GLOBAL INVESTMENTS LTD, KINLOSS PROPERTY LTD, SABTINA LIMITED, Samer Foz | 0 | 0 | 0 | 0
+2021-04-26 | Mr Ashraf Hussein Ali, Mr Ashraf Seedahmed Hussein Ali | 2 | 0 | 0 | 2
+2021-08-09 | Mr Mikail Gutseriev | 1 | 0 | 0 | 1
+2022-03-03 | Mr Alisher Burkhanovich Usmanov | 1 | 0 | 0 | 1
+2022-03-10 | Mr Oleg Deripaska, Mr Roman Abramovich | 16 | 0 | 0 | 16
+2022-03-15 | Mikhail Fridman, Ms Maria Shuvalova | 1 | 0 | 0 | 1
+2022-03-24 | Jsc Russian Railways, Miss Polina Kovaleva, Mr Herman Gref | 4 | 0 | 0 | 4
+2022-03-31 | DJECO GROUP LP, OC400827, PHOTON PRO LLP | 0 | 0 | 0 | 0
+2022-04-06 | Dr Viatcheslav Kantor | 1 | 0 | 0 | 1
+2022-04-13 | Mr Pavel Ezubov, Ms Nigina Zairova | 4 | 0 | 0 | 4
+2022-04-14 | Mr David Davidovich | 1 | 0 | 0 | 1
+2022-04-21 | Ms Anzhelika Khan | 0 | 0 | 0 | 0
+2022-05-05 | EVRAZ PLC | 2 | 0 | 0 | 2
+2022-06-16 | Alexey Isaykin, Mr. Alexey Ivanovich Isaykin | 4 | 0 | 0 | 4
+2022-06-29 | Mr Said Gutseriev | 4 | 0 | 0 | 4
+2022-07-26 | Mr Sanjar Ismailov, Mr Sarvar Ismailov | 2 | 0 | 0 | 2
+2022-09-26 | Mr Dmitry Khotimskiy | 1 | 0 | 0 | 1
+2022-11-02 | Alexander Vladimirovich Frolov | 1 | 0 | 0 | 1
+2023-02-10 | Mr Delyan Peevski | 0 | 0 | 0 | 0
+2023-03-28 | Taher Al Kayali | 1 | 0 | 0 | 1
+2023-04-11 | CURZON SQUARE LIMITED, Mr Christodoulos Georgiou Vassiliades, Ms Oksana Marchenko | 1 | 0 | 0 | 1
+2023-08-08 | Anselm Oskar Schmucki | 0 | 0 | 0 | 0
+2023-08-10 | Mr Raja Salame, Ms Marianne Houwayek | 3 | 0 | 0 | 3
+2023-11-08 | Mrs Marina Aleksandrovna Mordashova, Nord Gold Plc | 4 | 1 | 0 | 3
+2023-12-06 | Miss Anna Okroyan | 1 | 0 | 0 | 1
+2024-03-27 | Miss Aozma Sultana, Mustafa Ayash | 3 | 0 | 0 | 3
+2024-11-21 | Isabel Dos Santos, Mr Denis Gorbunenko, Mr Dmytro Firtash, Mrs Lada Firtash, Ms Liga Lemberga | 5 | 0 | 0 | 5
+2025-02-24 | Mr Igor Vladimirovich Kim, Mr Michel Litvak | 2 | 0 | 0 | 2
+2025-05-09 | Tahir Garayev | 1 | 0 | 0 | 1
+2025-06-17 | Mr Vladimir Pristoupa, ROSNEFT MARINE (UK) LIMITED | 1 | 0 | 0 | 1
+2025-07-23 | Mr Hemin Ali Salih | 2 | 0 | 0 | 2
+2025-09-29 | 03503060, Bank Saderat Iran, Bank Tejarat, MELLI BANK PLC, NAFTIRAN INTERTRADE CO. (NICO) SARL, PERSIA INTERNATIONAL BANK PLC | 1 | 0 | 0 | 1
+2025-10-30 | Mr Ali Ansari | 3 | 0 | 0 | 3
+2025-12-04 | Mr Gurpreet Rehal, Mr Gurpreet Singh Rehal | 3 | 0 | 0 | 3
+2025-12-18 | Mr Murtaza Ali Lakhani | 3 | 0 | 0 | 3
+2026-02-05 | Claudia Viviana Oliveros Forero, Mateo Andres Duque Botero | 2 | 0 | 0 | 2
+2026-02-24 | Mr Igor Fishelev | 1 | 0 | 0 | 1
+2026-05-05 | M9 LOGISTICS LIMITED | 2 | 0 | 0 | 2
+2026-05-26 | EXMO EXCHANGE LTD. | 0 | 0 | 0 | 0
+
+companies: date | number | name | through | status | own UK designation | days later | today
+2021-04-26 | 08227698 | ALCARDINAL GENERAL TRADING LIMITED | Mr Ashraf Hussein Ali | never named by the UK list | - | - | owned or controlled today
+2021-04-26 | 12146985 | NABAH LTD | Mr Ashraf Seedahmed Hussein Ali | never named by the UK list | - | - | owned or controlled today
+2021-08-09 | 12526757 | SAFMAR GROUP (UK) LIMITED | Mr Mikail Gutseriev | never named by the UK list | - | - | owned or controlled today
+2022-03-03 | 13355537 | GRANTEDGE TRADING INVESTMENT LTD | Mr Alisher Burkhanovich Usmanov | never named by the UK list | - | - | owned or controlled today
+2022-03-10 | 00794322 | STAMFORD BRIDGE SECURITIES LTD. | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 01965149 | CHELSEA FOOTBALL CLUB LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 02450608 | CHELSEA LEISURE SERVICES LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 02536231 | CHELSEA FC HOLDINGS LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 02548823 | CHELSEA T.V. LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 02548831 | STAMFORD BRIDGE PROJECTS LTD | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 02737849 | THE HOTEL AT CHELSEA LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 02779831 | CHELSEA FC MERCHANDISING LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 03008949 | CHELSEA CAR PARKS LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 04125547 | UNDER THE BRIDGE LTD. | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 04784127 | FORDSTAM LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | owned or controlled today
+2022-03-10 | 05012671 | BASIC ELEMENT UK LIMITED | Mr Oleg Deripaska | never named by the UK list | - | - | owned or controlled today
+2022-03-10 | 05422091 | BLUE SPICE (FULHAM) LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | owned or controlled today
+2022-03-10 | 06937264 | CHELSEA LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | not owned or controlled today
+2022-03-10 | 11305710 | FORDSTAM DEVELOPMENTS LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | owned or controlled today
+2022-03-10 | 11630296 | CHELSEA DIGITAL VENTURES LIMITED | Mr Roman Abramovich | never named by the UK list | - | - | owned or controlled today
+2022-03-15 | 01862433 | REGIONAL PROPERTY DEVELOPMENTS LIMITED | Ms Maria Shuvalova | never named by the UK list | - | - | owned or controlled today
+2022-03-24 | 01544410 | CEVA GROUND LOGISTICS UK LIMITED | Jsc Russian Railways | never named by the UK list | - | - | not owned or controlled today
+2022-03-24 | 12140004 | PPK INVESTMENTS LIMITED | Miss Polina Kovaleva | never named by the UK list | - | - | owned or controlled today
+2022-03-24 | 13114849 | SBERCOIN LTD | Mr Herman Gref | never named by the UK list | - | - | owned or controlled today
+2022-03-24 | 13981376 | 13981376 | Jsc Russian Railways | never named by the UK list | - | - | not owned or controlled today
+2022-04-06 | 10582483 | KANTOR TRUSTEES | Dr Viatcheslav Kantor | never named by the UK list | - | - | owned or controlled today
+2022-04-13 | 04833150 | TERRA SERVICES LIMITED | Mr Pavel Ezubov | never named by the UK list | - | - | owned or controlled today
+2022-04-13 | 11831576 | REASHON LTD | Ms Nigina Zairova | never named by the UK list | - | - | owned or controlled today
+2022-04-13 | 11831709 | REASHON HOLDING LTD | Ms Nigina Zairova | never named by the UK list | - | - | owned or controlled today
+2022-04-13 | 12446775 | ATHLONE HOUSE LIMITED | Ms Nigina Zairova | never named by the UK list | - | - | owned or controlled today
+2022-04-14 | 04292843 | MHC (SERVICES) LIMITED | Mr David Davidovich | never named by the UK list | - | - | owned or controlled today
+2022-05-05 | 08311287 | EVRAZ NORTH AMERICA PLC | EVRAZ PLC | never named by the UK list | - | - | owned or controlled today
+2022-05-05 | 08336970 | VISCARIA 2 LIMITED | EVRAZ PLC | never named by the UK list | - | - | owned or controlled today
+2022-06-16 | 03818835 | VOLGA-DNEPR UK LTD. | Mr. Alexey Ivanovich Isaykin | never named by the UK list | - | - | owned or controlled today
+2022-06-16 | 09468908 | CARGOLOGICAIR LTD. | Alexey Isaykin | never named by the UK list | - | - | owned or controlled today
+2022-06-16 | 09605430 | Cargo Logic Holding Limited | Alexey Isaykin | never named by the UK list | - | - | owned or controlled today
+2022-06-16 | 09652290 | CARGO LOGIC MANAGEMENT LIMITED | Alexey Isaykin | never named by the UK list | - | - | owned or controlled today
+2022-06-29 | 07615172 | GLOBAL ENERGY KAZAKHSTAN LIMITED | Mr Said Gutseriev | never named by the UK list | - | - | owned or controlled today
+2022-06-29 | 09508471 | Gcm Caspian Sea Limited | Mr Said Gutseriev | never named by the UK list | - | - | owned or controlled today
+2022-06-29 | 09680616 | Gcm Caspian Holding Limited | Mr Said Gutseriev | never named by the UK list | - | - | owned or controlled today
+2022-06-29 | 13565926 | LARNABELL (UK) LIMITED | Mr Said Gutseriev | never named by the UK list | - | - | owned or controlled today
+2022-07-26 | 11157275 | SPART HOLDING LTD | Mr Sarvar Ismailov | never named by the UK list | - | - | owned or controlled today
+2022-07-26 | 12324818 | ISM ADVISORS LTD | Mr Sanjar Ismailov | never named by the UK list | - | - | owned or controlled today
+2022-09-26 | 08038774 | PAY ENGINE LIMITED | Mr Dmitry Khotimskiy | never named by the UK list | - | - | owned or controlled today
+2022-11-02 | 07044536 | TYROLESE (668) LIMITED | Alexander Vladimirovich Frolov | never named by the UK list | - | - | owned or controlled today
+2023-03-28 | 10651658 | NEPTUNUS OVERSEAS LIMITED | Taher Al Kayali | never named by the UK list | - | - | owned or controlled today
+2023-04-11 | 04445610 | INTERMAY MANAGEMENT LTD | Ms Oksana Marchenko | never named by the UK list | - | - | owned or controlled today
+2023-08-10 | 08905411 | WHITE RIVER PROPERTIES LIMITED | Mr Raja Salame | never named by the UK list | - | - | owned or controlled today
+2023-08-10 | 08928434 | BLACK RIVER PROPERTIES LIMITED | Mr Raja Salame | never named by the UK list | - | - | owned or controlled today
+2023-08-10 | 10473885 | LEMONTHREE LIMITED | Ms Marianne Houwayek | never named by the UK list | - | - | owned or controlled today
+2023-11-08 | 03818292 | CELTIC RESOURCES (CENTRAL ASIA) LIMITED | Mrs Marina Aleksandrovna Mordashova; Nord Gold Plc | never named by the UK list | - | - | owned or controlled today
+2023-11-08 | 05716547 | OPELOAK LTD | Mrs Marina Aleksandrovna Mordashova; Nord Gold Plc | never named by the UK list | - | - | owned or controlled today
+2023-11-08 | 10430636 | NORD GOLD (UK) LIMITED | Mrs Marina Aleksandrovna Mordashova; Nord Gold Plc | never named by the UK list | - | - | owned or controlled today
+2023-11-08 | 13287342 | Nord Gold Plc | Mrs Marina Aleksandrovna Mordashova | already named by the UK list on the day | 2023-11-08 | - | owned or controlled today
+2023-12-06 | 13094578 | GALACTIC MONARCHY LTD | Miss Anna Okroyan | never named by the UK list | - | - | owned or controlled today
+2024-03-27 | 06850415 | AAKHIRAH LIMITED | Miss Aozma Sultana | never named by the UK list | - | - | owned or controlled today
+2024-03-27 | 13808616 | AL-QURESHI EXECUTIVES | Miss Aozma Sultana | never named by the UK list | - | - | owned or controlled today
+2024-03-27 | 14698716 | GAZA NOW LIMITED | Mustafa Ayash | never named by the UK list | - | - | owned or controlled today
+2024-11-21 | 04153409 | VIA FILM (UK) LIMITED | Mr Dmytro Firtash | never named by the UK list | - | - | owned or controlled today
+2024-11-21 | 07745875 | UNION GF UK LTD | Mr Denis Gorbunenko | never named by the UK list | - | - | owned or controlled today
+2024-11-21 | 10565584 | AKASAKI EQUITY PARTNERS LIMITED | Isabel Dos Santos | never named by the UK list | - | - | owned or controlled today
+2024-11-21 | 14174885 | CBP PROPERTY SERVICES LTD | Mrs Lada Firtash | never named by the UK list | - | - | owned or controlled today
+2024-11-21 | SL028907 | FEDENA ENTERPRISES LP | Ms Liga Lemberga | never named by the UK list | - | - | owned or controlled today
+2025-02-24 | 05284678 | GS20PH SERVICE LIMITED | Mr Michel Litvak | never named by the UK list | - | - | owned or controlled today
+2025-02-24 | 08116652 | INFRACIS SERVICES LIMITED | Mr Michel Litvak | never named by the UK list | - | - | owned or controlled today
+2025-05-09 | 08157464 | LONGSTONE TRADE LTD | Tahir Garayev | never named by the UK list | - | - | owned or controlled today
+2025-06-17 | 07322173 | DODDINGTON VENTURES LIMITED | Mr Vladimir Pristoupa | never named by the UK list | - | - | owned or controlled today
+2025-07-23 | 09623686 | 4 SEASON F & V LTD | Mr Hemin Ali Salih | never named by the UK list | - | - | owned or controlled today
+2025-07-23 | 11605760 | FLAVOUR SHAWARMA LTD | Mr Hemin Ali Salih | never named by the UK list | - | - | owned or controlled today
+2025-09-29 | 01126618 | BANK SADERAT PLC | Bank Saderat Iran | never named by the UK list | - | - | owned or controlled today
+2025-10-30 | 06271520 | TAT INTERNATIONAL TRADING COMPANY LIMITED | Mr Ali Ansari | never named by the UK list | - | - | owned or controlled today
+2025-10-30 | 09098349 | A&A LEISURE LIMITED | Mr Ali Ansari | never named by the UK list | - | - | owned or controlled today
+2025-10-30 | 12360409 | VERITAS REALES INVESTMENT LIMITED | Mr Ali Ansari | never named by the UK list | - | - | owned or controlled today
+2025-12-04 | 13186040 | SAVINGPUNJABORG LTD | Mr Gurpreet Rehal | never named by the UK list | - | - | owned or controlled today
+2025-12-04 | 13892609 | SAVING PUNJAB CIC | Mr Gurpreet Singh Rehal | never named by the UK list | - | - | owned or controlled today
+2025-12-04 | 15662866 | WHITE HAWK CONSULTATIONS LTD | Mr Gurpreet Singh Rehal | never named by the UK list | - | - | owned or controlled today
+2025-12-18 | 09648525 | HEIR HILL LIMITED | Mr Murtaza Ali Lakhani | never named by the UK list | - | - | owned or controlled today
+2025-12-18 | 10450800 | MERCANTILE & MARITIME TRADING LTD | Mr Murtaza Ali Lakhani | never named by the UK list | - | - | owned or controlled today
+2025-12-18 | 11225452 | MMZ HOLDINGS UK LTD. | Mr Murtaza Ali Lakhani | never named by the UK list | - | - | owned or controlled today
+2026-02-05 | 16197847 | VAXXO GROUP LTD | Mateo Andres Duque Botero | never named by the UK list | - | - | owned or controlled today
+2026-02-05 | 16372808 | ZEUZ GLOBAL LTD | Claudia Viviana Oliveros Forero | never named by the UK list | - | - | owned or controlled today
+2026-02-24 | 06405444 | ARPACK UK LIMITED | Mr Igor Fishelev | never named by the UK list | - | - | owned or controlled today
+2026-05-05 | 01295372 | SELVIC SHIPPING SERVICES LIMITED | M9 LOGISTICS LIMITED | never named by the UK list | - | - | owned or controlled today
+2026-05-05 | 02831201 | SELVIC HANDLING & WAREHOUSING LIMITED | M9 LOGISTICS LIMITED | never named by the UK list | - | - | owned or controlled today
+seconds: 687

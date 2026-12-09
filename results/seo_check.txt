@@ -1,5 +1,5 @@
-LinkMap SEO and AEO check, web/dist, 2026-12-08T10:24:35.693Z
-Script: web/scripts/seo_check.mjs after npm --prefix web run build. 21 routes.
+LinkMap SEO and AEO check, web/dist, 2026-12-09T07:25:07.332Z
+Script: web/scripts/seo_check.mjs after npm --prefix web run build. 20 routes.
 
 PASS / title under 60 chars | 54: LinkMap: who owns a company, and do sanctions reach it
 PASS / description under 160 chars | 150
@@ -26,7 +26,7 @@ PASS / JSON-LD SoftwareSourceCode | WebSite,WebApplication,Dataset,SoftwareSourc
 PASS / FAQPage questions and answers are in the page text | 8 questions, 0 missing
 PASS / one h1 | 1
 PASS / descriptive h2 headings | 7
-PASS / internal links | 19
+PASS / internal links | 18
 PASS / lang en-GB
 PASS /screen title under 60 chars | 59: Screen a UK company for OFAC, UK and EU sanctions | LinkMap
 PASS /screen description under 160 chars | 156
@@ -50,32 +50,8 @@ PASS /screen JSON-LD BreadcrumbList | WebApplication,BreadcrumbList
 PASS /screen breadcrumb ends at this page
 PASS /screen one h1 | 1
 PASS /screen descriptive h2 headings | 2
-PASS /screen internal links | 19
+PASS /screen internal links | 18
 PASS /screen lang en-GB
-PASS /screen/13645992 title under 60 chars | 49: Zhong Yun LTD (13645992) screening memo | LinkMap
-PASS /screen/13645992 description under 160 chars | 155
-PASS /screen/13645992 canonical | https://trylinkmap.vercel.app/screen/13645992
-PASS /screen/13645992 og:title
-PASS /screen/13645992 og:description
-PASS /screen/13645992 og:url
-PASS /screen/13645992 og:image
-PASS /screen/13645992 og:type
-PASS /screen/13645992 og:site_name
-PASS /screen/13645992 twitter:card
-PASS /screen/13645992 twitter:title
-PASS /screen/13645992 twitter:description
-PASS /screen/13645992 twitter:image
-PASS /screen/13645992 og:image file is in dist | https://trylinkmap.vercel.app/og/screen-13645992.png
-PASS /screen/13645992 og:image is per route | https://trylinkmap.vercel.app/og/screen-13645992.png
-PASS /screen/13645992 og:url equals canonical
-PASS /screen/13645992 JSON-LD parses | 3 blocks
-PASS /screen/13645992 JSON-LD WebPage | WebPage,Dataset,BreadcrumbList
-PASS /screen/13645992 JSON-LD Dataset | WebPage,Dataset,BreadcrumbList
-PASS /screen/13645992 JSON-LD BreadcrumbList | WebPage,Dataset,BreadcrumbList
-PASS /screen/13645992 breadcrumb ends at this page
-PASS /screen/13645992 one h1 | 1
-PASS /screen/13645992 internal links | 13
-PASS /screen/13645992 lang en-GB
 PASS /screen/01965149 title under 60 chars | 55: Chelsea Football Club Limited (01965149) screening memo
 PASS /screen/01965149 description under 160 chars | 153
 PASS /screen/01965149 canonical | https://trylinkmap.vercel.app/screen/01965149
@@ -242,7 +218,7 @@ PASS /portfolio JSON-LD BreadcrumbList | WebApplication,BreadcrumbList
 PASS /portfolio breadcrumb ends at this page
 PASS /portfolio one h1 | 1
 PASS /portfolio descriptive h2 headings | 2
-PASS /portfolio internal links | 19
+PASS /portfolio internal links | 18
 PASS /portfolio lang en-GB
 PASS /what-if title under 60 chars | 44: What if one owner were designated? | LinkMap
 PASS /what-if description under 160 chars | 157
@@ -289,10 +265,10 @@ PASS /how-it-works JSON-LD Dataset | Dataset,SoftwareSourceCode,FAQPage,Breadcru
 PASS /how-it-works JSON-LD FAQPage | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
 PASS /how-it-works JSON-LD SoftwareSourceCode | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
 PASS /how-it-works JSON-LD BreadcrumbList | Dataset,SoftwareSourceCode,FAQPage,BreadcrumbList
-PASS /how-it-works FAQPage questions and answers are in the page text | 21 questions, 0 missing
+PASS /how-it-works FAQPage questions and answers are in the page text | 22 questions, 0 missing
 PASS /how-it-works breadcrumb ends at this page
 PASS /how-it-works one h1 | 1
-PASS /how-it-works descriptive h2 headings | 15
+PASS /how-it-works descriptive h2 headings | 16
 PASS /how-it-works internal links | 12
 PASS /how-it-works lang en-GB
 PASS /results title under 60 chars | 44: LinkMap results: each number with its script
@@ -369,7 +345,7 @@ PASS /judges descriptive h2 headings | 2
 PASS /judges internal links | 13
 PASS /judges lang en-GB
 PASS /cases/blocked-but-on-no-list title under 60 chars | 52: Blocked under the 50% rule, but on no list | LinkMap
-PASS /cases/blocked-but-on-no-list description under 160 chars | 156
+PASS /cases/blocked-but-on-no-list description under 160 chars | 157
 PASS /cases/blocked-but-on-no-list canonical | https://trylinkmap.vercel.app/cases/blocked-but-on-no-list
 PASS /cases/blocked-but-on-no-list og:title
 PASS /cases/blocked-but-on-no-list og:description
@@ -390,7 +366,7 @@ PASS /cases/blocked-but-on-no-list JSON-LD BreadcrumbList | Article,BreadcrumbLi
 PASS /cases/blocked-but-on-no-list breadcrumb ends at this page
 PASS /cases/blocked-but-on-no-list one h1 | 1
 PASS /cases/blocked-but-on-no-list descriptive h2 headings | 1
-PASS /cases/blocked-but-on-no-list internal links | 13
+PASS /cases/blocked-but-on-no-list internal links | 12
 PASS /cases/blocked-but-on-no-list lang en-GB
 PASS /cases/ownership-loop title under 60 chars | 47: Two companies that each own the other | LinkMap
 PASS /cases/ownership-loop description under 160 chars | 150
@@ -514,7 +490,6 @@ PASS /cases/what-one-designation-would-block internal links | 12
 PASS /cases/what-one-designation-would-block lang en-GB
 PASS unique title "LinkMap: who owns a company, and do sanc" | /
 PASS unique title "Screen a UK company for OFAC, UK and EU " | /screen
-PASS unique title "Zhong Yun LTD (13645992) screening memo " | /screen/13645992
 PASS unique title "Chelsea Football Club Limited (01965149)" | /screen/01965149
 PASS unique title "Dyson Technology Limited (01959090) scre" | /screen/01959090
 PASS unique title "Nord Gold PLC (13287342) screening memo " | /screen/13287342
@@ -535,7 +510,6 @@ PASS unique title "A parent that GLEIF declares and the reg" | /cases/parent-mis
 PASS unique title "What one designation would block | LinkM" | /cases/what-one-designation-would-block
 PASS unique description "Owners through chains on the UK, Latvia," | /
 PASS unique description "For compliance analysts: enter a Compani" | /screen
-PASS unique description "Blocked, on no list. HENG YU ZHU GROUP C" | /screen/13645992
 PASS unique description "Stake sold after designation. LinkMap wa" | /screen/01965149
 PASS unique description "Owned through a chain. The register page" | /screen/01959090
 PASS unique description "Listed, and owned by a listed person. Th" | /screen/13287342
@@ -548,33 +522,32 @@ PASS unique description "For Neo4j judges and analysts: how the P" | /how-it-wor
 PASS unique description "Every LinkMap number with the script tha" | /results
 PASS unique description "Real UK and Latvian companies where a li" | /cases
 PASS unique description "For Relate judges: each rubric line with" | /judges
-PASS unique description "Zhong Yun LTD is on no sanctions list, a" | /cases/blocked-but-on-no-list
+PASS unique description "Volga-Dnepr UK Ltd. is on no sanctions l" | /cases/blocked-but-on-no-list
 PASS unique description "John Lewis Partnership PLC and John Lewi" | /cases/ownership-loop
 PASS unique description "Aricom Treasury UK Limited gets no OFAC " | /cases/owned-under-eu-rules-only
 PASS unique description "SIA "SAHIN" is on no list. Its sole owne" | /cases/latvian-company-with-a-listed-owner
 PASS unique description "The PSC register stops below Loews Corpo" | /cases/parent-missing-from-the-register
 PASS unique description "If CSC Financial Services Holdings Limit" | /cases/what-one-designation-would-block
-PASS sitemap lists / with lastmod | 2026-12-08
-PASS sitemap lists /screen with lastmod | 2026-12-08
-PASS sitemap lists /screen/13645992 with lastmod | 2026-12-08
-PASS sitemap lists /screen/01965149 with lastmod | 2026-12-08
-PASS sitemap lists /screen/01959090 with lastmod | 2026-12-08
-PASS sitemap lists /screen/13287342 with lastmod | 2026-12-08
-PASS sitemap lists /screen/02772297 with lastmod | 2026-12-08
-PASS sitemap lists /screen/10695706 with lastmod | 2026-12-08
-PASS sitemap lists /screen/01672070 with lastmod | 2026-12-08
-PASS sitemap lists /portfolio with lastmod | 2026-12-08
-PASS sitemap lists /what-if with lastmod | 2026-12-08
-PASS sitemap lists /how-it-works with lastmod | 2026-12-08
-PASS sitemap lists /results with lastmod | 2026-12-08
-PASS sitemap lists /cases with lastmod | 2026-12-08
-PASS sitemap lists /judges with lastmod | 2026-12-08
-PASS sitemap lists /cases/blocked-but-on-no-list with lastmod | 2026-12-08
-PASS sitemap lists /cases/ownership-loop with lastmod | 2026-12-08
-PASS sitemap lists /cases/owned-under-eu-rules-only with lastmod | 2026-12-08
-PASS sitemap lists /cases/latvian-company-with-a-listed-owner with lastmod | 2026-12-08
-PASS sitemap lists /cases/parent-missing-from-the-register with lastmod | 2026-12-08
-PASS sitemap lists /cases/what-one-designation-would-block with lastmod | 2026-12-08
+PASS sitemap lists / with lastmod | 2026-12-09
+PASS sitemap lists /screen with lastmod | 2026-12-09
+PASS sitemap lists /screen/01965149 with lastmod | 2026-12-09
+PASS sitemap lists /screen/01959090 with lastmod | 2026-12-09
+PASS sitemap lists /screen/13287342 with lastmod | 2026-12-09
+PASS sitemap lists /screen/02772297 with lastmod | 2026-12-09
+PASS sitemap lists /screen/10695706 with lastmod | 2026-12-09
+PASS sitemap lists /screen/01672070 with lastmod | 2026-12-09
+PASS sitemap lists /portfolio with lastmod | 2026-12-09
+PASS sitemap lists /what-if with lastmod | 2026-12-09
+PASS sitemap lists /how-it-works with lastmod | 2026-12-09
+PASS sitemap lists /results with lastmod | 2026-12-09
+PASS sitemap lists /cases with lastmod | 2026-12-09
+PASS sitemap lists /judges with lastmod | 2026-12-09
+PASS sitemap lists /cases/blocked-but-on-no-list with lastmod | 2026-12-09
+PASS sitemap lists /cases/ownership-loop with lastmod | 2026-12-09
+PASS sitemap lists /cases/owned-under-eu-rules-only with lastmod | 2026-12-09
+PASS sitemap lists /cases/latvian-company-with-a-listed-owner with lastmod | 2026-12-09
+PASS sitemap lists /cases/parent-missing-from-the-register with lastmod | 2026-12-09
+PASS sitemap lists /cases/what-one-designation-would-block with lastmod | 2026-12-09
 PASS robots.txt allows *
 PASS robots.txt allows GPTBot
 PASS robots.txt allows ClaudeBot
@@ -584,7 +557,7 @@ PASS robots.txt names the sitemap
 PASS llms.txt starts with a title and summary
 PASS llms.txt links llms-full.txt
 PASS llms-full.txt carries the memo Cypher | 16 cypher blocks
-PASS llms-full.txt cites results files that exist | 52 cited, missing: none
+PASS llms-full.txt cites results files that exist | 53 cited, missing: none
 PASS llms.txt lists the cases | 6 cases
 PASS llms-full.txt has "## The data"
 PASS llms-full.txt has "## Measured results"
@@ -601,10 +574,6 @@ PASS /screen rendered title equals prerendered | Screen a UK company for OFAC, U
 PASS /screen rendered page has one h1 | 1
 PASS /screen rendered canonical | https://trylinkmap.vercel.app/screen
 PASS /screen rendered og:image is per route | https://trylinkmap.vercel.app/og/screen.png
-PASS /screen/13645992 rendered title equals prerendered | Zhong Yun LTD (13645992) screening memo | LinkMap
-PASS /screen/13645992 rendered page has one h1 | 1
-PASS /screen/13645992 rendered canonical | https://trylinkmap.vercel.app/screen/13645992
-PASS /screen/13645992 rendered og:image is per route | https://trylinkmap.vercel.app/og/screen-13645992.png
 PASS /screen/01965149 rendered title equals prerendered | Chelsea Football Club Limited (01965149) screening memo
 PASS /screen/01965149 rendered page has one h1 | 1
 PASS /screen/01965149 rendered canonical | https://trylinkmap.vercel.app/screen/01965149
@@ -678,4 +647,4 @@ PASS /cases/what-one-designation-would-block rendered page has one h1 | 1
 PASS /cases/what-one-designation-would-block rendered canonical | https://trylinkmap.vercel.app/cases/what-one-designation-would-block
 PASS /cases/what-one-designation-would-block rendered og:image is per route | https://trylinkmap.vercel.app/og/results.png
 
-676 passed, 0 failed
+645 passed, 0 failed

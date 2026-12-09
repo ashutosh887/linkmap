@@ -1,6 +1,6 @@
 command: python3 scripts/ee_counts.py
 store: data/work/linkmap-ee.rl
-queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from f87650f
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 7605d8e
 
 Store
   companies (all Company nodes): 331367
@@ -17,10 +17,7 @@ Store
   foreign corporate owners by country (top 12): FI 798, ? 445, US 368, LV 344, SE 292, LT 280, GB 253, DE 214, NL 184, CY 182, NO 169, CH 118
 
 Strong list edges (the blockers the queries use)
-  OFAC Person name_only: nodes 35, edges 35
   UK Company registration_number: nodes 1, edges 1
-  UK Person name_only: nodes 10, edges 10
-  EU Person name_only: nodes 15, edges 15
 
 Blocked under each regime (scripts/four_regimes.py functions on this store; full output results/ee_four_regime_counts.txt)
   [all-blockers] companies with a verdict under at least one regime: 54
@@ -58,12 +55,9 @@ Top examples (ordered: registration number, company name, person with birth mont
   example rows in total: 55; by basis: {"person name only (lead)": 55}
 
 UK 'more than 50%' check on exact percentages (Estonian edges carry pct; the UK query reads integer bands)
-  UK verdicts: 7; of which the exact holding is 50% or less: 0
+  UK verdicts: 7; of which the exact holding is 50% or less: 7
 
 Declared beneficial owners who match a list (BENEFICIAL_OWNER edges; Estonian BO means over 25% or control, so these are leads, not 50% verdicts)
-  OFAC name_only: persons 26, companies 31
-  UK name_only: persons 9, companies 11
-  EU name_only: persons 13, companies 19
 
 OFAC entries quoting a Estonia registration number: 11; present in this store (current register or a shareholder row): 0
   33855 IZIBITS OU 14407679: not in the current register or the shareholder file (not in the current register)

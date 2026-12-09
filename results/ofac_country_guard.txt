@@ -3,7 +3,7 @@ rule: a company on the UK register (not a foreign owner node) matched to an OFAC
 SDN entities with only non-UK addresses or registrations: 9962
 UK company name matches set to country_conflict: 37
 rule for foreign owner nodes (not on the UK register): a name match counts only when the full name, legal form included, equals the list name after case and punctuation are folded
-foreign owner name matches set to country_conflict: 19 of 26
+foreign owner name matches set to country_conflict: 20 of 27
 rule for list entries quoting a UK company number: a match by name alone is a different company, because the same number would have matched by registration number
 SDN entities quoting a UK company number: 76
 name matches to a different company number set to country_conflict: 3
@@ -60,6 +60,7 @@ foreign owner name matches set to country_conflict:
 305 109779  Spb  matched SDN 47548 OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SISTEMY PRAKTICHESKOI BEZOPASNOSTI
 305 10979  Spb  matched SDN 47548 OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SISTEMY PRAKTICHESKOI BEZOPASNOSTI
 BC1053173  Hollywood Vape Labs Inc.  matched SDN 45315 VALERIAN LABS DISTRIBUTION CORP.
+C39335  Ziba Leisure Limited  matched SDN 57960 SMART GLOBAL LIMITED
 HRB 20215  Atlas Holding Gmbh  matched SDN 28527 ATLAS HOLDING
 HRB 202288  Wagner Group Gmbh  matched SDN 22543 PRIVATE MILITARY COMPANY 'WAGNER'
 ICC20171219  Lpc Limited  matched SDN 36411 JOINT STOCK COMPANY LOYALTY PROGRAMS CENTER

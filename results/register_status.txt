@@ -1,0 +1,140 @@
+command: python3 scripts/register_status.py --database linkmap.rl
+register rule: a company with a verdict that is not in the Companies House register file the store was built from (BasicCompanyDataAsOneFile, live companies only) gets on_register = false and its name and status from its Companies House page; every count that says 'on the register' leaves it out
+source: https://find-and-update.company-information.service.gov.uk/company/<number>, read 2026-12-09; pages cached in data/work/ch_pages (0 fetched this run)
+companies with a verdict in results/four_regime_verdicts.tsv: 186
+of them not in the register file: 129; page read: 129; page unreadable: 0
+store companies now on_register = false: 136
+status on the page: Dissolved 128, Converted / Closed — Converted to PLC 1
+year dissolved: 2017 1, 2018 20, 2019 14, 2020 4, 2021 8, 2022 15, 2023 14, 2024 15, 2025 19, 2026 18
+OFAC blocked in results/four_regime_verdicts.tsv: 109; of them off the register: 81
+
+number | name | status on the Companies House page | verdicts
+01862433 | REGIONAL PROPERTY DEVELOPMENTS LIMITED | Dissolved on 21 May 2019 | OFAC blocked; UK owned or controlled
+03356589 | INTERCONTINENTAL TRAVEL NETWORK LIMITED | Dissolved on 28 August 2018 | OFAC blocked
+03818292 | CELTIC RESOURCES (CENTRAL ASIA) LIMITED | Dissolved on 4 August 2026 | OFAC blocked; UK owned or controlled; EU possibly owned
+04110179 | IRINVESTSHIP LIMITED | Dissolved on 2 July 2024 | OFAC blocked
+04375663 | CHELYABINSK COPPER COMPANY LIMITED | Dissolved on 8 October 2019 | OFAC blocked; EU possibly owned
+04445610 | INTERMAY MANAGEMENT LTD | Dissolved on 12 September 2023 | UK owned or controlled
+04651294 | CREW DEVELOPMENT LIMITED | Dissolved on 23 January 2018 | OFAC blocked; EU owned or controlled
+04833150 | TERRA SERVICES LIMITED | Dissolved on 27 May 2025 | UK owned or controlled
+04921104 | EUREKA MINING LIMITED | Dissolved on 24 December 2019 | OFAC blocked; EU possibly owned
+05012671 | BASIC ELEMENT UK LIMITED | Dissolved on 1 May 2018 | OFAC blocked; UK owned or controlled; EU owned or controlled
+05266884 | OVERSEAS TRADE FINANCE LIMITED | Dissolved on 13 December 2022 | OFAC blocked
+05422091 | BLUE SPICE (FULHAM) LIMITED | Dissolved on 24 February 2021 | UK owned or controlled; EU owned or controlled
+05716547 | OPELOAK LTD | Dissolved on 17 December 2024 | OFAC blocked; UK owned or controlled; EU possibly owned
+05925572 | CARBUNCLE BUSINESS COMPANY LIMITED | Dissolved on 20 February 2018 | OFAC blocked
+06271520 | TAT INTERNATIONAL TRADING COMPANY LIMITED | Dissolved on 28 May 2019 | OFAC blocked; UK owned or controlled
+06296371 | ARICOM TREASURY UK LIMITED | Dissolved on 16 January 2018 | EU owned or controlled
+06296526 | ARICOM FINANCE UK LIMITED | Dissolved on 16 January 2018 | EU owned or controlled
+06354088 | BTS INTERNATIONAL LTD. | Dissolved on 16 October 2018 | OFAC blocked
+06405444 | ARPACK UK LIMITED | Dissolved on 19 November 2024 | UK owned or controlled
+06528140 | ARICOM ROUBLES TREASURY UK LIMITED | Dissolved on 16 January 2018 | EU owned or controlled
+06716164 | ARICOM B LIMITED | Dissolved on 16 January 2018 | EU owned or controlled
+06716182 | ARICOM B FINANCE PLC | Dissolved on 16 January 2018 | EU owned or controlled
+06716227 | ARICOM SERVICES LIMITED | Dissolved on 16 January 2018 | EU owned or controlled
+06716259 | ARICOM B ROUBLES TREASURY LIMITED | Dissolved on 16 January 2018 | EU owned or controlled
+06850415 | AAKHIRAH LIMITED | Dissolved on 3 March 2026 | UK owned or controlled
+07322173 | DODDINGTON VENTURES LIMITED | Dissolved on 14 November 2023 | UK owned or controlled
+07615172 | GLOBAL ENERGY KAZAKHSTAN LIMITED | Dissolved on 6 February 2018 | UK owned or controlled
+07745875 | UNION GF UK LTD | Dissolved on 27 May 2025 | UK owned or controlled
+08038774 | PAY ENGINE LIMITED | Dissolved on 6 June 2023 | OFAC blocked; UK owned or controlled
+08116652 | INFRACIS SERVICES LIMITED | Dissolved on 11 May 2021 | UK owned or controlled
+08151958 | ELCOMTRADING LIMITED | Dissolved on 17 September 2019 | OFAC blocked
+08157464 | LONGSTONE TRADE LTD | Dissolved on 5 March 2019 | UK owned or controlled
+08227698 | ALCARDINAL GENERAL TRADING LIMITED | Dissolved on 7 December 2021 | OFAC blocked; UK owned or controlled
+08231927 | MALLAH SHIP MANAGEMENT CO LTD | Dissolved on 6 April 2021 | OFAC blocked
+08336970 | VISCARIA 2 LIMITED | Dissolved on 13 June 2017 | UK owned or controlled
+08431623 | BENTO MINERALS EUROPE LIMITED | Dissolved on 8 August 2023 | OFAC blocked; EU possibly owned
+08527079 | ADVANCED TECHNOLOGY COMPANY LONDON LTD | Dissolved on 5 November 2024 | OFAC blocked
+09094767 | BONUM CAPITAL (UK) LIMITED | Dissolved on 30 October 2018 | OFAC blocked
+09098349 | A&A LEISURE LIMITED | Dissolved on 30 January 2024 | UK owned or controlled
+09172709 | D7D CONSULTING LTD | Dissolved on 21 May 2019 | OFAC possibly blocked
+09213354 | MORJAN LIMITED | Dissolved on 18 February 2020 | OFAC possibly blocked; EU possibly owned
+09298925 | GOLD CLICK LIMITED | Dissolved on 27 March 2018 | OFAC blocked
+09371804 | VASSILIADES & CO (UK) LIMITED | Dissolved on 16 July 2024 | OFAC possibly blocked
+09375989 | TGR CORPORATE CONCIERGE LTD | Dissolved on 13 May 2025 | OFAC blocked
+09508471 | GCM CASPIAN SEA LIMITED | Dissolved on 6 February 2018 | UK owned or controlled
+09551744 | SHANGHAI RUILI HAIR CO., LTD | Dissolved on 4 June 2019 | OFAC blocked
+09605430 | CARGO LOGIC HOLDING LIMITED | Dissolved on 7 November 2023 | OFAC blocked; UK owned or controlled
+09652290 | CARGO LOGIC MANAGEMENT LIMITED | Dissolved on 13 June 2023 | UK owned or controlled
+09680616 | GCM CASPIAN HOLDING LIMITED | Dissolved on 6 February 2018 | UK owned or controlled
+09745038 | MERCURY OIL AND GAS INTERNATIONAL LTD | Dissolved on 24 June 2025 | OFAC blocked
+09959270 | GR8 HAND BAGS LTD | Dissolved on 20 August 2019 | OFAC blocked
+10268748 | ERJM LIMITED | Dissolved on 25 February 2025 | OFAC blocked
+10364424 | IMEXA INT. LIMITED | Dissolved on 23 October 2018 | OFAC possibly blocked
+10408075 | ATLANTEAN TECHNOLOGY LTD | Dissolved on 20 March 2018 | OFAC blocked
+10410781 | KINGSTON FRESH LTD | Dissolved on 15 April 2025 | OFAC blocked
+10429862 | PRAESIDIUM SECURITY CONSULTING LTD | Dissolved on 28 June 2022 | OFAC possibly blocked
+10430636 | NORD GOLD (UK) LIMITED | Dissolved on 25 February 2025 | OFAC blocked; UK owned or controlled; EU possibly owned
+10450800 | MERCANTILE & MARITIME TRADING LTD | Dissolved on 4 January 2022 | UK owned or controlled; EU owned or controlled
+10473885 | LEMONTHREE LIMITED | Dissolved on 21 June 2022 | OFAC possibly blocked; UK owned or controlled
+10516219 | PORT CONNECT (UK) LTD | Dissolved on 15 May 2018 | OFAC blocked
+10565584 | AKASAKI EQUITY PARTNERS LIMITED | Dissolved on 18 February 2020 | UK owned or controlled
+10582483 | KANTOR TRUSTEES | Dissolved on 30 July 2024 | UK owned or controlled
+10651658 | NEPTUNUS OVERSEAS LIMITED | Dissolved on 6 August 2019 | OFAC blocked; UK owned or controlled; EU owned or controlled
+10941603 | AL-BILAD FOR INVESTMENTS & FINANCE P.S.C LIMITED | Dissolved on 5 February 2019 | OFAC blocked
+11157275 | SPART HOLDING LTD | Dissolved on 16 April 2019 | UK owned or controlled
+11162431 | IVAN PIZZA UK LTD | Dissolved on 20 September 2022 | OFAC blocked
+11207847 | BSQRD LIMITED | Dissolved on 24 September 2019 | OFAC possibly blocked
+11225452 | MMZ HOLDINGS UK LTD. | Dissolved on 2 April 2024 | UK owned or controlled; EU owned or controlled
+11349695 | GLOBAL KINGPIN (IP HOLDCO) LIMITED | Dissolved on 15 October 2019 | OFAC blocked
+11605760 | FLAVOUR SHAWARMA LTD | Dissolved on 10 March 2020 | UK owned or controlled
+11751545 | OMAN FUEL TRADING LTD | Dissolved on 10 June 2025 | OFAC blocked
+11807077 | ANGLOSTANDARD INVESTMENT & FINANCE LTD | Dissolved on 29 June 2021 | OFAC possibly blocked
+11831576 | REASHON LTD | Dissolved on 9 May 2023 | UK owned or controlled
+11831709 | REASHON HOLDING LTD | Dissolved on 9 May 2023 | UK owned or controlled
+11887236 | ALEXANDRE ORLOFF LTD | Dissolved on 5 August 2025 | OFAC blocked
+12146985 | NABAH LTD | Dissolved on 23 March 2021 | OFAC blocked; UK owned or controlled
+12149841 | CK HUICHISON HOLDING CO., LTD | Dissolved on 11 January 2022 | OFAC blocked
+12310562 | VANESSA GROUP LIMITED | Dissolved on 22 April 2025 | OFAC blocked
+12324818 | ISM ADVISORS LTD | Dissolved on 7 March 2023 | UK owned or controlled
+12360409 | VERITAS REALES INVESTMENT LIMITED | Dissolved on 26 May 2026 | OFAC blocked; UK owned or controlled
+12446775 | ATHLONE HOUSE LIMITED | Dissolved on 21 October 2025 | UK owned or controlled
+12447296 | WASHINGTON TRADING LTD | Dissolved on 3 November 2020 | OFAC blocked
+12486053 | FOLLOW SOFT LTD | Dissolved on 7 September 2021 | OFAC blocked
+12526757 | SAFMAR GROUP (UK) LIMITED | Dissolved on 10 May 2022 | UK owned or controlled
+12647668 | SUNNING COMMERCE GROUP LTD | Dissolved on 20 December 2022 | OFAC blocked
+13094578 | GALACTIC MONARCHY LTD | Dissolved on 24 February 2026 | OFAC blocked; UK owned or controlled
+13114849 | SBERCOIN LTD | Dissolved on 21 June 2022 | OFAC blocked; UK owned or controlled; EU owned or controlled
+13172355 | BZ DIAMOND LTD | Dissolved on 20 September 2022 | OFAC blocked
+13186040 | SAVINGPUNJABORG LTD | Dissolved on 9 November 2021 | UK owned or controlled
+13287342 | NORD GOLD PLC | Dissolved on 21 January 2025 | OFAC blocked; UK owned or controlled; EU possibly owned
+13313724 | NIK GENERAL TRADING CO LTD | Dissolved on 12 September 2023 | OFAC blocked
+13355537 | GRANTEDGE TRADING INVESTMENT LTD | Dissolved on 11 January 2022 | OFAC blocked; UK owned or controlled
+13525095 | PETRO WHITE LTD | Dissolved on 27 December 2022 | OFAC blocked
+13597444 | AXIOMA CAPITAL LIMITED | Dissolved on 20 September 2022 | OFAC blocked
+13598180 | SUCCESS FOR YOU LIMITED | Dissolved on 15 February 2022 | EU owned or controlled
+13604253 | VASSILIADES LEGAL LIMITED | Dissolved on 5 May 2026 | OFAC blocked
+13765113 | LOTUS UNIVERSAL U.K. LIMITED | Dissolved on 9 January 2024 | OFAC blocked
+13791164 | AB GENERAL SERVICES LTD | Dissolved on 20 May 2025 | OFAC blocked
+13808616 | AL-QURESHI EXECUTIVES | Dissolved on 4 March 2025 | OFAC blocked; UK owned or controlled
+13824660 | NEW STAR PR LTD | Dissolved on 25 March 2025 | OFAC blocked
+13903046 | SYNTACORE UK LTD | Dissolved on 18 July 2023 | OFAC possibly blocked
+13917998 | 22 DIGITAL MARKET LTD | Dissolved on 14 June 2022 | OFAC blocked
+13944293 | PAD FILM LTD | Dissolved on 30 May 2023 | OFAC blocked
+14165580 | STRATTONVIEW PROPERTIES LIMITED | Dissolved on 18 November 2025 | OFAC blocked
+14174361 | QIANZA LTD | Dissolved on 28 July 2026 | OFAC blocked
+14174885 | CBP PROPERTY SERVICES LTD | Dissolved on 21 November 2023 | UK owned or controlled
+14309916 | BO XING LONDON LTD | Dissolved on 8 October 2024 | OFAC blocked
+14314220 | THE MOMENT FLOWERS LTD | Dissolved on 24 March 2026 | OFAC blocked
+14390870 | JOHH UK LIMITED | Dissolved on 5 March 2024 | OFAC blocked
+14698716 | GAZA NOW LIMITED | Dissolved on 11 July 2023 | OFAC possibly blocked; UK owned or controlled
+14754364 | SHIVA LONDON LIMITED | Dissolved on 29 September 2026 | OFAC blocked
+14857206 | CFS MANAGEMEN LTD | Dissolved on 27 August 2024 | OFAC blocked
+14857587 | FRACTAL SHIPPING UK LIMITED | Dissolved on 18 June 2024 | OFAC blocked
+14885203 | VNV MARINE LTD | Dissolved on 26 August 2025 | OFAC blocked
+14969000 | TDP MACHINERY LTD | Dissolved on 3 December 2024 | OFAC blocked
+14992620 | DTX WINNERS CLUB LIMITED | Dissolved on 29 September 2026 | OFAC blocked
+15025193 | WANJIANG LTD | Dissolved on 24 December 2024 | OFAC blocked
+15789438 | POKER WORLD LTD | Dissolved on 27 January 2026 | OFAC blocked
+15828824 | SERAC INVESTMENT LIMITED | Dissolved on 22 April 2025 | OFAC blocked
+16068295 | CLOUDSCAPE LONDON LIMITED | Dissolved on 23 December 2025 | OFAC blocked
+16177824 | FORTUNE NETWORK TECHNOLOGY LTD | Dissolved on 29 September 2026 | OFAC blocked
+16187338 | HALO NETWORK TECHNOLOGY LTD | Dissolved on 29 September 2026 | OFAC blocked
+16197847 | VAXXO GROUP LTD | Dissolved on 28 July 2026 | OFAC blocked; UK owned or controlled
+16222045 | BL HOSPITALITY LTD | Dissolved on 7 July 2026 | OFAC blocked
+16229981 | CUBAN TRADING UK LTD | Dissolved on 4 August 2026 | OFAC blocked
+16372808 | ZEUZ GLOBAL LTD | Dissolved on 27 October 2026 | OFAC possibly blocked; UK owned or controlled
+16474605 | AMON GLOBAL LTD | Dissolved on 19 May 2026 | OFAC possibly blocked
+16649099 | ROCKET SANDBOX LTD | Dissolved on 29 September 2026 | OFAC blocked
+SE000102 | NORD GOLD UK SOCIETAS | Converted / Closed — Converted to PLC | OFAC blocked; EU possibly owned

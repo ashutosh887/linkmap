@@ -1,23 +1,23 @@
-persons_with_vector: 328112
+persons_with_vector: 329139
 listed_names: 25931
 listed_individuals_with_dob_list: 10868
-vector search rows returned (top 10, birth month filter, score >= 0.9, that is cosine >= 0.8): 33
-before LISTED_AS person edges none: edges 167, persons 161
-before LISTED_AS person edges total: edges 167, persons 161
-before UK_LISTED_AS person edges none: edges 74, persons 73
-before UK_LISTED_AS person edges total: edges 74, persons 73
-labelled LISTED_AS person edges dob_conflict: edges 149, persons 143
-labelled LISTED_AS person edges dob_match: edges 14, persons 14
-labelled LISTED_AS person edges name_only: edges 4, persons 4
-labelled LISTED_AS person edges total: edges 167, persons 161
-labelled UK_LISTED_AS person edges dob_conflict: edges 63, persons 62
-labelled UK_LISTED_AS person edges dob_match: edges 8, persons 8
-labelled UK_LISTED_AS person edges name_only: edges 3, persons 3
-labelled UK_LISTED_AS person edges total: edges 74, persons 73
-after LISTED_AS person edges dob_match: edges 15, persons 15
-after LISTED_AS person edges name_only: edges 4, persons 4
-after LISTED_AS person edges total: edges 19, persons 19
-after UK_LISTED_AS person edges dob_match: edges 9, persons 9
-after UK_LISTED_AS person edges name_only: edges 3, persons 3
-after UK_LISTED_AS person edges total: edges 12, persons 12
-database bytes after compaction: 92684288
+vector search rows returned (top 10, birth month filter, score >= 0.9, that is cosine >= 0.8): 197
+before LISTED_AS person edges none: edges 477, persons 468
+before LISTED_AS person edges total: edges 477, persons 468
+before UK_LISTED_AS person edges none: edges 627, persons 622
+before UK_LISTED_AS person edges total: edges 627, persons 622
+labelled LISTED_AS person edges dob_conflict: edges 333, persons 325
+labelled LISTED_AS person edges dob_match: edges 85, persons 85
+labelled LISTED_AS person edges name_only: edges 59, persons 59
+labelled LISTED_AS person edges total: edges 477, persons 468
+labelled UK_LISTED_AS person edges dob_conflict: edges 290, persons 289
+labelled UK_LISTED_AS person edges dob_match: edges 40, persons 40
+labelled UK_LISTED_AS person edges name_only: edges 297, persons 295
+labelled UK_LISTED_AS person edges total: edges 627, persons 622
+after LISTED_AS person edges dob_match: edges 99, persons 99
+after LISTED_AS person edges name_only: edges 59, persons 59
+after LISTED_AS person edges total: edges 158, persons 158
+after UK_LISTED_AS person edges dob_match: edges 47, persons 47
+after UK_LISTED_AS person edges name_only: edges 297, persons 295
+after UK_LISTED_AS person edges total: edges 344, persons 342
+database bytes after compaction: 93319168

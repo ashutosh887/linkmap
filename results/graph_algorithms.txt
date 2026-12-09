@@ -1,19 +1,19 @@
 graph algorithms over the OWNS graph of linkmap.rl
-store: linkmap.rl sha256 7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9
-read: relate-db 1.5.0, read-only connection, one Cypher statement in 11 parameterised slices; algorithms: networkx 3.2.1
+store: linkmap.rl sha256 cf4a7734fc8e7846fefcb874f8cd844f4a8a0e6c8ac14660e8a7e793f2cfb2b0
+read: relate-db 1.5.0, read-only connection, one Cypher statement in 11 parameterised slices; algorithms: networkx 3.7
 Relate ships no algorithm library (no GDS procedures); the graph is read through the Python package and the algorithms run in process
-OWNS rows read: 1028623 in 10.9 s
-nodes: 1229661 (284017 Person, 945644 Company)
-distinct owner->company edges: 1027026
+OWNS rows read: 1029922 in 19.6 s
+nodes: 1231627 (284853 Person, 946774 Company)
+distinct owner->company edges: 1028325
 
 weakly connected components (ownership groups: companies and owners linked by any OWNS edge)
-  groups: 229824
+  groups: 230512
   largest group: 56244 nodes
-  groups with 2 nodes: 53740
-  groups with 10 or more nodes: 16131
+  groups with 2 nodes: 54148
+  groups with 10 or more nodes: 16138
   groups with 100 or more nodes: 317
-  groups containing a strongly listed party: 51
-  time: 2.0 s
+  groups containing a strongly listed party: 140
+  time: 2.4 s
 
 strongly connected components (ownership loops of any length; the Cypher loop query covers lengths 2 and 3)
   components with 2 or more nodes: 369
@@ -22,7 +22,7 @@ strongly connected components (ownership loops of any length; the Cypher loop qu
   companies in results/ownership_rings.tsv: 759
   of those found by SCC: 759
   nodes in a loop longer than 3 or in an SCC the 2- and 3-loop query does not list: 32
-  time: 3.3 s
+  time: 2.2 s
   components with 4 or more nodes (not reachable by the 2- and 3-loop Cypher):
     14 nodes: 00454826 CLARION EVENTS LIMITED; 05170380 CLARION EVENTS GROUP LIMITED; 05170525 CLARION EVENTS HOLDING LIMITED; 05170671 FINTRY 3 LIMITED; 06501933 CLARION UK MIDCO LIMITED; 06501939 CLARION ACQUISITION LIMITED; 06501951 CLARION UK HOLDCO LIMITED; 06501958 CLARION UK TOPCO LIMITED; 09359005 PSPA HOLDCO LIMITED; 09359116 PSPA LIMITED; 09369835 PSPA TOPCO LIMITED; 09370042 PSPA MIDCO LIMITED; 10026760 PSPA FINANCE LIMITED; 10866972 COMET BIDCO LIMITED
     5 nodes: 00893115 LEIGH PROPERTIES TRUSTEES LIMITED; 01288733 SAVECASTLE; 01288874 WADEFENN; 02080244 EAGERNASH; 02847547 ROGDIA
@@ -36,38 +36,38 @@ strongly connected components (ownership loops of any length; the Cypher loop qu
     cycles found: 10, sizes {14: 1, 5: 2, 4: 7}
     companies on such a cycle: 40; all inside an SCC of 4 or more: True
     SCC members of 4-or-more components on no simple cycle of 4 or more (their loops are 2 or 3 long): 4
-    time: 1.5 s
+    time: 3.0 s
 
 external owners whose registration number is a placeholder (no run of 3 digits or no non-zero digit, such as N/A, NONE, TBC, 00000000)
-  placeholder owner nodes: 3895, owning 4357 companies
-  placeholder nodes that own more than one company (distinct foreign owners merged on one number): 185
-  their OWNS edges: 647
+  placeholder owner nodes: 3897, owning 4361 companies
+  placeholder nodes that own more than one company (distinct foreign owners merged on one number): 186
+  their OWNS edges: 650
   placeholder nodes with an incoming OWNS edge (could join two unrelated chains): 0
-  largest: N/A~SOCIETY OR CORPORATION OF LLOYD S~ENGLAND (39), NOT APPLICABLE~BANK OF AMERICA CORPORATION~UNITED STATES OF AMERICA DELAWARE (25), 00000000~RELAYNE LTD~UNITED KINGDOM (24), N/A~LOUIS HACHETTE GROUP SA~FRANCE (22), N/A~LAGARD RE SA~FRANCE (17)
+  largest: N/A~SOCIETY OR CORPORATION OF LLOYD S~ENGLAND (39), NOT APPLICABLE~BANK OF AMERICA CORPORATION~UNITED STATES OF AMERICA DELAWARE (25), 00000000~RELAYNE LTD~UNITED KINGDOM (24), N/A~LOUIS HACHETTE GROUP SA~FRANCE (22), N/A~MARUBENI CORPORATION~JAPAN (17)
 
 PageRank on reversed OWNS edges, weighted by the lower stake bound (score flows from each company up to its owners)
   top 15 by score, placeholder-number owners left out, with the number of companies each reaches downstream
-   1. Company 10837649                                 SPECSAVERS UK HOLDINGS LIMITED                   score 0.000906 reaches 1817
-   2. Company 07343707                                 HARKERS ASSOCIATES LIMITED                       score 0.000852 reaches 1233
-   3. Company 09361466                                 Fd Secretarial Ltd                               score 0.000430 reaches 651
+   1. Company 10837649                                 SPECSAVERS UK HOLDINGS LIMITED                   score 0.000905 reaches 1817
+   2. Company 07343707                                 HARKERS ASSOCIATES LIMITED                       score 0.000850 reaches 1233
+   3. Company 09361466                                 Fd Secretarial Ltd                               score 0.000429 reaches 651
    4. Company 09438960                                 OSTREA PARTICIPATIONS LIMITED                    score 0.000422 reaches 634
    5. Company 10831084                                 CSC CORPORATE SERVICES (UK) LIMITED              score 0.000399 reaches 843
    6. Company 03920255                                 CSC CORPORATE SERVICES (LONDON) LIMITED          score 0.000351 reaches 819
    7. Company 03603617                                 NOMINA SERVICES LIMITED                          score 0.000322 reaches 466
-   8. Company 00122154                                 Iwg Plc                                          score 0.000322 reaches 485
+   8. Company 00122154                                 Iwg Plc                                          score 0.000321 reaches 485
    9. Company 07168188                                 Woodberry Secretarial Limited                    score 0.000275 reaches 416
   10. Company 05476134                                 HO2 MANAGEMENT LIMITED                           score 0.000248 reaches 519
-  11. Company 04141142                                 COMPANION CARE (SERVICES) LIMITED                score 0.000218 reaches 433
+  11. Company 04141142                                 COMPANION CARE (SERVICES) LIMITED                score 0.000217 reaches 433
   12. Company 07746795                                 INSPIRING VET CARE LIMITED                       score 0.000212 reaches 344
-  13. Company 02767493                                 FRS ESTATES LIMITED                              score 0.000210 reaches 318
-  14. Company 03018173                                 BDW TRADING LIMITED                              score 0.000201 reaches 297
+  13. Company 02767493                                 FRS ESTATES LIMITED                              score 0.000209 reaches 318
+  14. Company 03018173                                 BDW TRADING LIMITED                              score 0.000200 reaches 297
   15. Company 05583075                                 HPA SAS DIRECTOR LIMITED                         score 0.000179 reaches 259
-  time: 9.3 s
+  time: 5.2 s
 
 Louvain communities inside the largest ownership group (undirected, weight = lower stake bound, seed 7)
   communities: 308
-  largest community: 852 nodes
+  largest community: 849 nodes
   modularity: 0.9911
-  time: 1.7 s
+  time: 2.7 s
 
 top 200 groups: results/graph_algorithms_groups.tsv

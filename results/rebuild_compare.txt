@@ -1,0 +1,85 @@
+command: python3 scripts/rebuild_compare.py --before <committed results> --after results --old-store linkmap.rl --new-store data/work/rebuild2/linkmap.rl
+Relate by Neo4j Hackathon: LinkMap. Store rebuild, before and after
+before: the committed store (b12be0c7...) measured with the same scripts as after; after: scripts/rebuild_store.sh output
+every value is read from the named results file in each folder, or from a read-only query on each store
+sanctions-dependent results (ofac50, four regimes, OFAC and UK verdicts, independent walk, agent oracle, web parity, shards) are left out: scripts/ofac_country_guard.py changed OFAC matching after this rebuild, so they must be measured on the guarded store
+
+== store ==
+item | before | after | changed
+bytes | 101961728 | 101961728 | same
+sha256 | 7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9 | 7346cce0d3c3ba1e2f0c3a6b0e90f793a5540ba5d60a6bef294a76d74236b1c9 | same
+
+== nodes and relationships (results/schema_counts.json) ==
+kind | name | before | after | change
+nodes | Award | 60180 | 60180 | +0
+nodes | Buyer | 5405 | 5405 | +0
+nodes | Company | 1013613 | 1013613 | +0
+nodes | EUDesignated | 6303 | 6303 | +0
+nodes | Flag | 28 | 28 | +0
+nodes | LegalEntity | 11282 | 11282 | +0
+nodes | ListedName | 25931 | 25931 | +0
+nodes | Person | 328182 | 328182 | +0
+nodes | Sanctioned | 17717 | 17717 | +0
+nodes | UKDesignated | 5764 | 5764 | +0
+relationships | AWARDED | 60180 | 60180 | +0
+relationships | AWARDED_TO | 81176 | 81176 | +0
+relationships | CONSOLIDATES | 14671 | 14671 | +0
+relationships | CONTROLS | 175471 | 175471 | +0
+relationships | EU_LISTED_AS | 60 | 60 | +0
+relationships | HAS_FLAG | 23636 | 23636 | +0
+relationships | HAS_LEI | 9180 | 9180 | +0
+relationships | LISTED_AS | 138 | 138 | +0
+relationships | OWNED | 652 | 652 | +0
+relationships | OWNS | 1028623 | 1028623 | +0
+relationships | UK_LISTED_AS | 77 | 77 | +0
+
+== headline numbers ==
+group | number (file) | before | after | changed
+base graph | Company nodes (graph_counts.txt) | 1013613 | 1014823 | CHANGED
+base graph | external Company nodes (graph_counts.txt) | 290691 | 291398 | CHANGED
+base graph | Person nodes (graph_counts.txt) | 328182 | 329159 | CHANGED
+base graph | OWNS (graph_counts.txt) | 1028623 | 1029918 | CHANGED
+base graph | CONTROLS (graph_counts.txt) | 175471 | 175584 | CHANGED
+base graph | Person-OWNS-Company-OWNS-Company chain paths (graph_counts.txt) | 465892 | 465892 | same
+base graph | Company nodes with no name (graph_counts.txt) | 201946 | 202651 | CHANGED
+base graph | base store bytes after compaction (graph_counts.txt) | 93097984 | 93319168 | CHANGED
+register flags | HAS_FLAG edges (psc_flags_counts.txt) | 23636 | 23636 | same
+register flags | companies with a current flag (psc_flags_counts.txt) | 23437 | 23437 | same
+person matching | vector search rows returned (person_matching_build.txt) | 33 | 197 | CHANGED
+person matching | OFAC person edges after, total (person_matching_build.txt) | edges 19, persons 19 | edges 158, persons 158 | CHANGED
+person matching | UK person edges after, total (person_matching_build.txt) | edges 12, persons 12 | edges 344, persons 342 | CHANGED
+ceased stakes | OWNED edges (ceased_edges_counts.txt) | 652 | 780 | CHANGED
+ownership loops | pairs (A owns B and B owns A) (ownership_rings.txt) | 362 | 362 | same
+ownership loops | three-company loops (ownership_rings.txt) | 27 | 27 | same
+ownership loops | loops in all (the 389) (ownership_rings.txt) | 389 | 389 | same
+ownership loops | distinct companies in a loop (the 759) (ownership_rings.txt) | 759 | 759 | same
+ownership loops | loops with a trustee, nominee, custodian or EOT member (ownership_rings.txt) | 249 | 249 | same
+what-if | agree with a clean rollback (the 8 of 8) (what_if_check.txt) | 8 of 8 | 8 of 8 | same
+what-if | rank 2 party (what_if_check.txt) | Mr Andrew Simon Davis | Mr Andrew Simon Davis | same
+what-if | rank 2 companies at a confirmed 50% (what_if_check.txt) | 1265 | 1265 | same
+hold-out eval | candidate pool (eval_results.txt) | 10591 | 10591 | same
+hold-out eval | frozen set sha256 (eval_results.txt) | f35209dbfc737b37b910b63114784e4cfa60bac7b3dac2b69c5a5898379d5837 | f35209dbfc737b37b910b63114784e4cfa60bac7b3dac2b69c5a5898379d5837 | same
+hold-out eval | confirmed (the 158 of 500) (eval_results.txt) | 158 | 158 | same
+hold-out eval | possible only (eval_results.txt) | 342 | 342 | same
+hold-out eval | missed (eval_results.txt) | 0 | 0 | same
+usefulness | corporate-only companies (the 460,100) (usefulness.txt) | 460100 | 460100 | same
+usefulness | named person, confirmed (the 124,042) (usefulness.txt) | 124085 | 124085 | same
+usefulness | confirmed or possible (usefulness.txt) | 239202 | 239202 | same
+one designation away | companies reached by one designation (one_away_counts.txt) | 732920 | 732923 | CHANGED
+INCOMPLETE | companies INCOMPLETE by a branch (incomplete_counts.txt) | 298321 | 298147 | CHANGED
+INCOMPLETE | companies INCOMPLETE, branch or root rule (incomplete_counts.txt) | 432110 | 434278 | CHANGED
+INCOMPLETE | branch ends at an external company (incomplete_counts.txt) | 94007 | 93083 | CHANGED
+GLEIF layer | UK LEIs with a parent absent from the PSC chain (the 3,108) (gleif_layer_counts.txt) | 3101 | 3101 | same
+GLEIF layer | UK LEIs matched to a Company (gleif_layer_counts.txt) | 50080 | 50086 | CHANGED
+GLEIF layer | HAS_LEI and CONSOLIDATES (gleif_layer_counts.txt) | HAS_LEI edges: 9180; CONSOLIDATES edges: 14671 | HAS_LEI edges: 9180; CONSOLIDATES edges: 14671 | same
+extension | relate run linkmap against the base build (extension_counts.txt) | MATCH | MATCH | same
+contracts | awards and award-to-company links stored (contracts_import_rebuild.txt) | Award 60180, Buyer 5405, AWARDED 60180, AWARDED_TO 81176 | Award 60180, Buyer 5405, AWARDED 60180, AWARDED_TO 81176 | same
+headline rows: 39, changed: 16
+
+== store queries (read-only, same statement on both stores) ==
+query | before | after
+short letter-prefixed Company numbers (a register prefix and under 8 characters) | 0 | 0
+Company nodes keyed on placeholder number + name + country | 4424 | 4424
+companies owned or controlled by the bare placeholder numbers N/A, 00000000, NOT APPLICABLE, NA, NONE | 0 | 0
+largest number of companies under one external owner | 2192 | 2192
+awards whose supplier has an owner within 6 OWNS or CONTROLS hops (one statement, award to supplier to chain) | 53621 | 53621

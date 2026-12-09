@@ -2,32 +2,32 @@
   "seed": 887,
   "depth_cap": 4,
   "population": {
-    "population_size": 460100,
-    "with_corporate_owns": 423895
+    "population_size": 460103,
+    "with_corporate_owns": 423898
   },
   "sampling": {
     "sampled": false,
-    "description": "the full population, 460100 companies",
-    "population_sha256": "ec9a052990ed724d4f1883b487e0dca1ed6ca332946d4a4edd9059d9e6168534",
-    "sample_sha256": "ec9a052990ed724d4f1883b487e0dca1ed6ca332946d4a4edd9059d9e6168534"
+    "description": "the full population, 460103 companies",
+    "population_sha256": "44be6a5a253d6f9407c21324400d2fd17aa483be5e4f3930c0725609bab094f2",
+    "sample_sha256": "44be6a5a253d6f9407c21324400d2fd17aa483be5e4f3930c0725609bab094f2"
   },
   "equivalence_check": {
     "checked": 300,
     "mismatches": 0
   },
   "measured": {
-    "n": 460100,
+    "n": 460103,
     "confirmed": 124085,
     "confirmed_pct": 26.97,
     "possible_only": 115117,
     "possible_only_pct": 25.02,
     "confirmed_or_possible": 239202,
     "confirmed_or_possible_pct": 51.99,
-    "no_person_found": 220898,
+    "no_person_found": 220901,
     "no_person_found_pct": 48.01,
-    "no_person_found_but_chain_ends_at_company": 154435,
+    "no_person_found_but_chain_ends_at_company": 154438,
     "no_person_found_no_chain": 66463
   },
-  "measure_seconds": 2813.5,
-  "runtime_seconds": 3008.8
+  "measure_seconds": 1849.6,
+  "runtime_seconds": 1888.5
 }

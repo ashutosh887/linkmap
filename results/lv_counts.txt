@@ -1,6 +1,6 @@
 command: RELATE_MAX_ROWS=0 /tmp/lmvenv/bin/python scripts/lv_counts.py
 store: data/work/linkmap-lv.rl
-queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 35c0224
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 7605d8e
 
 Store
   companies (all Company nodes): 171791
@@ -18,12 +18,9 @@ Store
 Strong list edges (the blockers the queries use)
   OFAC Company name_only: nodes 1, edges 1
   OFAC Company registration_number: nodes 6, edges 6
-  OFAC Person dob_match: nodes 1, edges 1
-  OFAC Person name_only: nodes 7, edges 7
+  OFAC Person dob_match: nodes 2, edges 2
   UK Company name_only: nodes 1, edges 1
-  UK Person name_only: nodes 5, edges 5
   EU Company name_only: nodes 1, edges 1
-  EU Person name_only: nodes 12, edges 12
 
 Blocked under each regime (scripts/four_regimes.py on this store; full output results/lv_four_regime_counts.txt)
   [all-blockers] companies with a verdict under at least one regime: 26
@@ -61,13 +58,10 @@ Top examples (ordered: registration number, company name, person with birth mont
   example rows in total: 26; by basis: {"company name": 2, "person name only (lead)": 23, "registration number": 1}
 
 UK 'more than 50%' check on exact percentages (Latvian edges carry pct; the UK query reads integer bands)
-  UK verdicts: 7; of which the exact holding is 50% or less: 0
+  UK verdicts: 7; of which the exact holding is 50% or less: 6
 
 Declared beneficial owners who match a list (BENEFICIAL_OWNER edges; Latvian BO means over 25% or control, so these are leads, not 50% verdicts)
-  OFAC dob_match: persons 1, companies 4
-  OFAC name_only: persons 7, companies 8
-  UK name_only: persons 5, companies 11
-  EU name_only: persons 12, companies 13
+  OFAC dob_match: persons 2, companies 9
   OFAC dob_match: Aivars Lembergs (born 1953) = LEMBERGS, Aivars [GLOMAG]: 41203017621 Akciju sabiedrība "L.V.K."; 40003100234 SIA "INTER-RĪGA"; 41203064700 Sabiedrība ar ierobežotu atbildību "LIVEVO"; 41203000150 SIA "SEASTAR"
   OFAC dob_match: Pjotrs Avens (born 1955) = AVEN, Petr Olegovich [RUSSIA-EO14024]: 40103430647 Sabiedrība ar ierobežotu atbildību "Klauģu Muiža"; 40008302411 Fonds "Aven Foundation"; 40008128300 Pētera Avena labdarības fonds "Paaudze"; 45401009402 Sabiedrība ar ierobežotu atbildību "EZERMAĻU MEŽU ĪPAŠUMI"; 40203232159 Sabiedrība ar ierobežotu atbildību "KLAUĢU MUIŽA RE"
 

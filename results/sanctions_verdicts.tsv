@@ -1,38 +1,176 @@
 number	name	ofac_verdict	ofac_lo_pct	ofac_hi_pct	ofac_paths	uk_verdict	uk_control_basis	uk_paths
+00202231	LIBYA OIL SUDAN LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Libyan Investment Authority > LIBYA OIL SUDAN LIMITED
+00243842	OLA ENERGY ETHIOPIA LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Libyan Investment Authority > OLA ENERGY ETHIOPIA LIMITED
 01126618	BANK SADERAT PLC	blocked	75.00	100.00	Bank Saderat Iran > BANK SADERAT PLC	owned or controlled	right to appoint or remove directors	Bank Saderat Iran > BANK SADERAT PLC
 01295372	SELVIC SHIPPING SERVICES LIMITED	not blocked				owned or controlled	voting rights over 50%	M9 LOGISTICS LIMITED > SELVIC SHIPPING SERVICES LIMITED
 01517853	KALA LIMITED	blocked	75.00	100.00	National Iranian Oil Company > KALA LIMITED	not owned or controlled		
 01573317	KALA PENSION TRUST LIMITED	blocked	75.00	100.00	KALA LIMITED > KALA PENSION TRUST LIMITED	not owned or controlled		
+01862433	REGIONAL PROPERTY DEVELOPMENTS LIMITED	blocked	75.00	100.00	Ms Maria Shuvalova > REGIONAL PROPERTY DEVELOPMENTS LIMITED	owned or controlled	right to appoint or remove directors	Ms Maria Shuvalova > REGIONAL PROPERTY DEVELOPMENTS LIMITED
 02772297	NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED	blocked	75.00	100.00	National Iranian Oil Company > NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED	not owned or controlled		
+02803744	LIBYA OIL ERITREA LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Libyan Investment Authority > LIBYA OIL ERITREA LIMITED
 02824078	THE WILLETT HOTEL LIMITED	blocked	75.00	100.00	Mr Salim Ahmed Said > THE WILLETT HOTEL LIMITED	not owned or controlled		
 02831201	SELVIC HANDLING & WAREHOUSING LIMITED	not blocked				owned or controlled		M9 LOGISTICS LIMITED > SELVIC HANDLING & WAREHOUSING LIMITED
 02873779	ROBINBEST LIMITED	blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > ROBINBEST LIMITED	not owned or controlled		
-03356589		blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > 03356589	not owned or controlled		
-03818292		blocked	75.00	100.00	Nord Gold Plc > 03818292	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 03818292 | Nord Gold Plc > 03818292
+03356589	INTERCONTINENTAL TRAVEL NETWORK LIMITED	blocked	75.00	100.00	THE WILLETT HOTEL LIMITED > INTERCONTINENTAL TRAVEL NETWORK LIMITED	not owned or controlled		
+03818292	CELTIC RESOURCES (CENTRAL ASIA) LIMITED	blocked	75.00	100.00	Nord Gold Plc > CELTIC RESOURCES (CENTRAL ASIA) LIMITED	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > CELTIC RESOURCES (CENTRAL ASIA) LIMITED | Nord Gold Plc > CELTIC RESOURCES (CENTRAL ASIA) LIMITED
+03818835	VOLGA-DNEPR UK LTD.	blocked	75.00	100.00	Mr. Alexey Ivanovich Isaykin > VOLGA-DNEPR UK LTD.	owned or controlled	right to appoint or remove directors	Mr. Alexey Ivanovich Isaykin > VOLGA-DNEPR UK LTD.
+04092367	LEGAL INTELLIGENCE GROUP LIMITED	blocked	75.00	100.00	Mr Maxim Viktorov > LEGAL INTELLIGENCE GROUP LIMITED	not owned or controlled		
+04110179	IRINVESTSHIP LIMITED	blocked	75.00	100.00	Islamic Republic Of Iran Shipping Lines > IRINVESTSHIP LIMITED	not owned or controlled		
+04153409	VIA FILM (UK) LIMITED	not blocked				owned or controlled	significant influence or control	Mr Dmytro Firtash > VIA FILM (UK) LIMITED
 04218020	PERSIA INTERNATIONAL BANK PLC	possibly blocked	25.00	50.00	Bank Tejarat > PERSIA INTERNATIONAL BANK PLC	not owned or controlled		
-04735023	CRYSTAL CLOVER LTD	possibly blocked	0.00	100.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > CRYSTAL CLOVER LTD	not owned or controlled		
-05716547		blocked	75.00	100.00	Nord Gold Plc > 05716547	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 05716547 | Nord Gold Plc > 05716547
-06414048		possibly blocked	0.00	100.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED > 06414048	not owned or controlled		
+04292843	MHC (SERVICES) LIMITED	not blocked				owned or controlled		Mr David Davidovich > MHC (SERVICES) LIMITED
+04375663	CHELYABINSK COPPER COMPANY LIMITED	blocked	75.00	100.00	Kirill Mordashov > Nord Gold Se > CHELYABINSK COPPER COMPANY LIMITED | Mr Alexey Mordashov > Nord Gold Se > CHELYABINSK COPPER COMPANY LIMITED | Nikita Mordashov > Nord Gold Se > CHELYABINSK COPPER COMPANY LIMITED	not owned or controlled		
+04445610	INTERMAY MANAGEMENT LTD	not blocked				owned or controlled	right to appoint or remove directors	Ms Oksana Marchenko > INTERMAY MANAGEMENT LTD
+04651294	CREW DEVELOPMENT LIMITED	blocked	100.00	100.00	Mr Alexey Mordashov > CREW DEVELOPMENT LIMITED | Kirill Mordashov > Nord Gold Se > CREW DEVELOPMENT LIMITED | Mr Alexey Mordashov > Nord Gold Se > CREW DEVELOPMENT LIMITED | Nikita Mordashov > Nord Gold Se > CREW DEVELOPMENT LIMITED	not owned or controlled		
+04784127	FORDSTAM LIMITED	not blocked				owned or controlled		Mr Roman Abramovich > FORDSTAM LIMITED
+04833150	TERRA SERVICES LIMITED	not blocked				owned or controlled		Mr Pavel Ezubov > TERRA SERVICES LIMITED
+04921104	EUREKA MINING LIMITED	blocked	75.00	100.00	Kirill Mordashov > Nord Gold Se > EUREKA MINING LIMITED | Mr Alexey Mordashov > Nord Gold Se > EUREKA MINING LIMITED | Nikita Mordashov > Nord Gold Se > EUREKA MINING LIMITED	not owned or controlled		
+05012671	BASIC ELEMENT UK LIMITED	blocked	75.00	100.00	Mr Oleg Deripaska > BASIC ELEMENT UK LIMITED	owned or controlled	voting rights over 50%	Mr Oleg Deripaska > BASIC ELEMENT UK LIMITED
+05266884	OVERSEAS TRADE FINANCE LIMITED	blocked	75.00	100.00	Morteza Rajabieslami > OVERSEAS TRADE FINANCE LIMITED	not owned or controlled		
+05284678	GS20PH SERVICE LIMITED	not blocked				owned or controlled	significant influence or control	Mr Michel Litvak > GS20PH SERVICE LIMITED
+05422091	BLUE SPICE (FULHAM) LIMITED	not blocked				owned or controlled		Mr Roman Abramovich > FORDSTAM LIMITED > BLUE SPICE (FULHAM) LIMITED
+05716547	OPELOAK LTD	blocked	75.00	100.00	Nord Gold Plc > OPELOAK LTD	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > OPELOAK LTD | Nord Gold Plc > OPELOAK LTD
+05925572	CARBUNCLE BUSINESS COMPANY LIMITED	blocked	75.00	100.00	Xiaohong Ma > CARBUNCLE BUSINESS COMPANY LIMITED	not owned or controlled		
+06271520	TAT INTERNATIONAL TRADING COMPANY LIMITED	blocked	75.00	100.00	Mr Ali Ansari > TAT INTERNATIONAL TRADING COMPANY LIMITED	owned or controlled		Mr Ali Ansari > TAT INTERNATIONAL TRADING COMPANY LIMITED
+06354088	BTS INTERNATIONAL LTD.	blocked	75.00	100.00	Mr Kambiz Rostamian > BTS INTERNATIONAL LTD.	not owned or controlled		
+06405444	ARPACK UK LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Mr Igor Fishelev > ARPACK UK LIMITED
+06850415	AAKHIRAH LIMITED	not blocked				owned or controlled	significant influence or control	Miss Aozma Sultana > AAKHIRAH LIMITED
 06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	25.00	50.00	Mr John Anthony Fallon > MADE IN ITALY MOTORCYCLES LIMITED	not owned or controlled		
+07044536	TYROLESE (668) LIMITED	not blocked				owned or controlled	significant influence or control	Alexander Vladimirovich Frolov > TYROLESE (668) LIMITED
+07322173	DODDINGTON VENTURES LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Mr Vladimir Pristoupa > DODDINGTON VENTURES LIMITED
+07615172	GLOBAL ENERGY KAZAKHSTAN LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Mr Said Gutseriev > Gcm Caspian Holding Limited > Gcm Caspian Sea Limited > GLOBAL ENERGY KAZAKHSTAN LIMITED
+07745875	UNION GF UK LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Denis Gorbunenko > UNION GF UK LTD
+07796811	WORLDWIDE LPG LIMITED	blocked	75.00	100.00	Mr Meisam Emamjome > WORLDWIDE LPG LIMITED	not owned or controlled		
+08038774	PAY ENGINE LIMITED	blocked	75.00	100.00	Mr Dmitry Khotimskiy > PAY ENGINE LIMITED	owned or controlled		Mr Dmitry Khotimskiy > PAY ENGINE LIMITED
+08116652	INFRACIS SERVICES LIMITED	not blocked				owned or controlled	significant influence or control	Mr Michel Litvak > INFRACIS SERVICES LIMITED
+08151958	ELCOMTRADING LIMITED	blocked	75.00	100.00	Mr Vladimir Kulemekov > ELCOMTRADING LIMITED	not owned or controlled		
+08157464	LONGSTONE TRADE LTD	not blocked				owned or controlled		Tahir Garayev > LONGSTONE TRADE LTD
+08227698	ALCARDINAL GENERAL TRADING LIMITED	blocked	50.00	75.00	Mr Ashraf Hussein Ali > ALCARDINAL GENERAL TRADING LIMITED	owned or controlled		Mr Ashraf Hussein Ali > ALCARDINAL GENERAL TRADING LIMITED
+08231927	MALLAH SHIP MANAGEMENT CO LTD	blocked	75.00	100.00	Mr Abdul Jalil Mallah > MALLAH SHIP MANAGEMENT CO LTD	not owned or controlled		
 08311287	EVRAZ NORTH AMERICA PLC	not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC
-08336970		not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC > 08336970
-09728782	SUNTANG INTERNATIONAL LIMITED	possibly blocked	25.00	50.00	Mr Yi Li > SUNTANG INTERNATIONAL LIMITED	not owned or controlled		
-10430636		blocked	75.00	100.00	Nord Gold Plc > 10430636	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > 10430636 | Nord Gold Plc > 10430636
+08336970	VISCARIA 2 LIMITED	not blocked				owned or controlled	right to appoint or remove directors	EVRAZ PLC > EVRAZ NORTH AMERICA PLC > VISCARIA 2 LIMITED
+08431623	BENTO MINERALS EUROPE LIMITED	blocked	50.00	100.00	Mr Mkrtich Okroyan > BENTO MINERALS EUROPE LIMITED | Mrs Alla Fedorovna Baban > BENTO MINERALS EUROPE LIMITED	not owned or controlled		
+08527079	ADVANCED TECHNOLOGY COMPANY LONDON LTD	blocked	50.00	75.00	Tom Maria De Geetere > ADVANCED TECHNOLOGY COMPANY LONDON LTD	not owned or controlled		
+08905411	WHITE RIVER PROPERTIES LIMITED	blocked	75.00	100.00	Mr Raja Salame > WHITE RIVER PROPERTIES LIMITED	owned or controlled	right to appoint or remove directors	Mr Raja Salame > WHITE RIVER PROPERTIES LIMITED
+08928434	BLACK RIVER PROPERTIES LIMITED	blocked	75.00	100.00	Mr Raja Salame > BLACK RIVER PROPERTIES LIMITED	owned or controlled	right to appoint or remove directors	Mr Raja Salame > BLACK RIVER PROPERTIES LIMITED
+09094767	BONUM CAPITAL (UK) LIMITED	blocked	75.00	100.00	Mr Murat Aliev > BONUM CAPITAL (UK) LIMITED	not owned or controlled		
+09098349	A&A LEISURE LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Mr Ali Ansari > A&A LEISURE LIMITED
+09172709	D7D CONSULTING LTD	possibly blocked	25.00	50.00	Ms Dounia Ettaib > D7D CONSULTING LTD	not owned or controlled		
+09213354	MORJAN LIMITED	possibly blocked	25.00	50.00	Samer Foz > MORJAN LIMITED	not owned or controlled		
+09298925	GOLD CLICK LIMITED	blocked	75.00	100.00	Yunhe Wang > GOLD CLICK LIMITED	not owned or controlled		
+09314228	CYTO CORD MANAGEMENT LTD	blocked	50.00	75.00	Mr Valerii Copeichin > CYTO CORD MANAGEMENT LTD	not owned or controlled		
+09371804	VASSILIADES & CO (UK) LIMITED	possibly blocked	25.00	50.00	Mr Christodoulos Georgiou Vassiliades > VASSILIADES & CO (UK) LIMITED	not owned or controlled		
+09375989	TGR CORPORATE CONCIERGE LTD	blocked	75.00	100.00	Mr. Andrejs Carenoks > TGR CORPORATE CONCIERGE LTD	not owned or controlled		
+09468908	CARGOLOGICAIR LTD.	blocked	75.00	100.00	Alexey Isaykin > Cargo Logic Holding Limited > CARGOLOGICAIR LTD.	owned or controlled	right to appoint or remove directors	Alexey Isaykin > Cargo Logic Holding Limited > CARGOLOGICAIR LTD.
+09508471	Gcm Caspian Sea Limited	not blocked				owned or controlled	right to appoint or remove directors	Mr Said Gutseriev > Gcm Caspian Holding Limited > Gcm Caspian Sea Limited
+09551744	SHANGHAI RUILI HAIR CO., LTD	blocked	75.00	100.00	Mr Taotao Zhang > SHANGHAI RUILI HAIR CO., LTD	not owned or controlled		
+09605430	Cargo Logic Holding Limited	blocked	75.00	100.00	Alexey Isaykin > Cargo Logic Holding Limited	owned or controlled	right to appoint or remove directors	Alexey Isaykin > Cargo Logic Holding Limited
+09623686	4 SEASON F & V LTD	not blocked				owned or controlled		Mr Hemin Ali Salih > 4 SEASON F & V LTD
+09648525	HEIR HILL LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Mr Murtaza Ali Lakhani > HEIR HILL LIMITED
+09652290	CARGO LOGIC MANAGEMENT LIMITED	not blocked				owned or controlled	significant influence or control	Alexey Isaykin > CARGO LOGIC MANAGEMENT LIMITED
+09680616	Gcm Caspian Holding Limited	not blocked				owned or controlled	right to appoint or remove directors	Mr Said Gutseriev > Gcm Caspian Holding Limited
+09745038	MERCURY OIL AND GAS INTERNATIONAL LTD	blocked	75.00	100.00	Mr Mahmoud Madanipour > MERCURY OIL AND GAS INTERNATIONAL LTD	not owned or controlled		
+09959270	GR8 HAND BAGS LTD	blocked	75.00	100.00	Mr Matthew Simon Grimm > GR8 HAND BAGS LTD	not owned or controlled		
+10268748	ERJM LIMITED	blocked	75.00	100.00	Matthew Grimm > ERJM LIMITED	not owned or controlled		
+10355258	G NED LTD	blocked	75.00	100.00	Mr Delyan Peevski > G NED LTD	owned or controlled		Mr Delyan Peevski > G NED LTD
+10364424	IMEXA INT. LIMITED	possibly blocked	25.00	50.00	Mhd Amer Alchwiki > IMEXA INT. LIMITED	not owned or controlled		
+10408075	ATLANTEAN TECHNOLOGY LTD	blocked	75.00	100.00	Mr Lawrence Kanyuka Kingston > ATLANTEAN TECHNOLOGY LTD	not owned or controlled		
+10410781	KINGSTON FRESH LTD	blocked	75.00	100.00	Mr Lawrence Kanyuka Kingston > KINGSTON FRESH LTD	not owned or controlled		
+10429862	PRAESIDIUM SECURITY CONSULTING LTD	possibly blocked	25.00	50.00	Mr. Gianluca Tiepolo > PRAESIDIUM SECURITY CONSULTING LTD	not owned or controlled		
+10430636	NORD GOLD (UK) LIMITED	blocked	75.00	100.00	Nord Gold Plc > NORD GOLD (UK) LIMITED	owned or controlled	right to appoint or remove directors	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc > NORD GOLD (UK) LIMITED | Nord Gold Plc > NORD GOLD (UK) LIMITED
+10450800	MERCANTILE & MARITIME TRADING LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Murtaza Ali Lakhani > MERCANTILE & MARITIME TRADING LTD
+10473885	LEMONTHREE LIMITED	possibly blocked	25.00	50.00	Ms Marianne Houwayek > LEMONTHREE LIMITED	owned or controlled	right to appoint or remove directors	Ms Marianne Houwayek > LEMONTHREE LIMITED
+10516219	PORT CONNECT (UK) LTD	blocked	75.00	100.00	Mr Pedro Ortega Jones > PORT CONNECT (UK) LTD	not owned or controlled		
+10565584	AKASAKI EQUITY PARTNERS LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Isabel Dos Santos > AKASAKI EQUITY PARTNERS LIMITED
+10582483	KANTOR TRUSTEES	not blocked				owned or controlled	right to appoint or remove directors	Dr Viatcheslav Kantor > KANTOR TRUSTEES
+10651658	NEPTUNUS OVERSEAS LIMITED	blocked	75.00	100.00	Taher Al Kayali > NEPTUNUS OVERSEAS LIMITED	owned or controlled	voting rights over 50%	Taher Al Kayali > NEPTUNUS OVERSEAS LIMITED
 10695706	POLYUS FINANCE PLC	possibly blocked	25.00	50.00	"Joint Stock Company ""Polyus Krasnoyarsk"" > POLYUS FINANCE PLC"	not owned or controlled		
+10704222	INTERNATIONAL TRADING & LOGISTICS LTD	blocked	75.00	100.00	Mr. Andrejs Carenoks > INTERNATIONAL TRADING & LOGISTICS LTD	not owned or controlled		
+10797881	TOUGHTAC PROTECTION LTD	possibly blocked	25.00	50.00	Mr Waseem Pasha Tajammal > TOUGHTAC PROTECTION LTD	not owned or controlled		
+10941603	AL-BILAD FOR INVESTMENTS & FINANCE P.S.C LIMITED	blocked	75.00	100.00	Mr Aras Kareem > AL-BILAD FOR INVESTMENTS & FINANCE P.S.C LIMITED	not owned or controlled		
+11157275	SPART HOLDING LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Sarvar Ismailov > SPART HOLDING LTD
+11162431	IVAN PIZZA UK LTD	blocked	75.00	100.00	Mr. Mohammad Ebrahimi > IVAN PIZZA UK LTD	not owned or controlled		
+11207847	BSQRD LIMITED	possibly blocked	25.00	50.00	Wael Bazzi > BSQRD LIMITED	not owned or controlled		
+11225452	MMZ HOLDINGS UK LTD.	not blocked				owned or controlled	right to appoint or remove directors	Mr Murtaza Ali Lakhani > MMZ HOLDINGS UK LTD.
+11305710	FORDSTAM DEVELOPMENTS LIMITED	not blocked				owned or controlled		Mr Roman Abramovich > FORDSTAM LIMITED > FORDSTAM DEVELOPMENTS LIMITED
+11349695	GLOBAL KINGPIN (IP HOLDCO) LIMITED	blocked	50.00	100.00	Mr David Thackray > GLOBAL KINGPIN (IP HOLDCO) LIMITED | Mr Rokas Karpis > GLOBAL KINGPIN (IP HOLDCO) LIMITED	not owned or controlled		
+11605760	FLAVOUR SHAWARMA LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Hemin Ali Salih > FLAVOUR SHAWARMA LTD
+11630296	CHELSEA DIGITAL VENTURES LIMITED	not blocked				owned or controlled		Mr Roman Abramovich > CHELSEA DIGITAL VENTURES LIMITED
 11648866	SANOVO LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SANOVO LTD	not owned or controlled		
+11751545	OMAN FUEL TRADING LTD	blocked	75.00	100.00	Mr Mahmoud Madanipour > OMAN FUEL TRADING LTD	not owned or controlled		
+11764284	SSA DIGITAL LTD	blocked	75.00	100.00	Mr Mingming Wang > SSA DIGITAL LTD	not owned or controlled		
+11807077	ANGLOSTANDARD INVESTMENT & FINANCE LTD	possibly blocked	25.00	50.00	Mr Alexey Badikov > ANGLOSTANDARD INVESTMENT & FINANCE LTD	not owned or controlled		
+11831576	REASHON LTD	not blocked				owned or controlled	right to appoint or remove directors	Ms Nigina Zairova > REASHON LTD
+11831709	REASHON HOLDING LTD	not blocked				owned or controlled	right to appoint or remove directors	Ms Nigina Zairova > REASHON HOLDING LTD
+11887236	ALEXANDRE ORLOFF LTD	blocked	75.00	100.00	Mr Alexandre Orloff > ALEXANDRE ORLOFF LTD	not owned or controlled		
 12122640	TERRA COTTA WARRIORS ISLE OF DOGS LTD	blocked	75.00	100.00	Mr Ka On Kong > TERRA COTTA WARRIORS ISLE OF DOGS LTD	not owned or controlled		
+12140004	PPK INVESTMENTS LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Miss Polina Kovaleva > PPK INVESTMENTS LIMITED
+12146985	NABAH LTD	blocked	50.00	75.00	Mr Ashraf Seedahmed Hussein Ali > NABAH LTD	owned or controlled	voting rights over 50%	Mr Ashraf Seedahmed Hussein Ali > NABAH LTD
+12149841	CK HUICHISON HOLDING CO., LTD	blocked	75.00	100.00	Mr Pedram Pirouzan > CK HUICHISON HOLDING CO., LTD	not owned or controlled		
 12170407	LMJ TRADING LTD	possibly blocked	25.00	50.00	Mr John Anthony Fallon > LMJ TRADING LTD	not owned or controlled		
-12640220	PERKINS ESTATE AGENTS LIMITED	not blocked				owned or controlled	significant influence or control	Mr Ahmad Taheri > PERKINS ESTATE AGENTS LIMITED
+12310562	VANESSA GROUP LIMITED	blocked	75.00	100.00	Dr Fadi Gazogli > VANESSA GROUP LIMITED	not owned or controlled		
+12324818	ISM ADVISORS LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Sanjar Ismailov > ISM ADVISORS LTD
+12360409	VERITAS REALES INVESTMENT LIMITED	blocked	75.00	100.00	Mr Ali Ansari > VERITAS REALES INVESTMENT LIMITED	owned or controlled	right to appoint or remove directors	Mr Ali Ansari > VERITAS REALES INVESTMENT LIMITED
+12446775	ATHLONE HOUSE LIMITED	not blocked				owned or controlled	right to appoint or remove directors	Ms Nigina Zairova > ATHLONE HOUSE LIMITED
+12447296	WASHINGTON TRADING LTD	blocked	75.00	100.00	Ms Olga Maria Zepeda Esparza > WASHINGTON TRADING LTD	not owned or controlled		
+12486053	FOLLOW SOFT LTD	blocked	75.00	100.00	Mr Alireza Abedinejad > FOLLOW SOFT LTD	not owned or controlled		
+12526757	SAFMAR GROUP (UK) LIMITED	not blocked				owned or controlled	significant influence or control	Mr Mikail Gutseriev > SAFMAR GROUP (UK) LIMITED
+12647668	SUNNING COMMERCE GROUP LTD	blocked	75.00	100.00	Mr Hossein Mohammadrezaei > SUNNING COMMERCE GROUP LTD	not owned or controlled		
+13094578	GALACTIC MONARCHY LTD	blocked	75.00	100.00	Miss Anna Okroyan > GALACTIC MONARCHY LTD	owned or controlled	right to appoint or remove directors	Miss Anna Okroyan > GALACTIC MONARCHY LTD
 13114202	SHUQUN LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > SHUQUN LTD	not owned or controlled		
-13287342	Nord Gold Plc	blocked	50.00	75.00	Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc	owned or controlled		Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc
-13337949	HENG YU ZHU GROUP CO LTD	blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD	owned or controlled	voting rights over 50%	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD
-13636430		blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13636430
-13645992	ZHONG YUN LTD	blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD
-13648003		blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13648003
-13788264		blocked	75.00	100.00	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264	owned or controlled	right to appoint or remove directors	Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > 13788264
+13114849	SBERCOIN LTD	blocked	75.00	100.00	Mr Herman Gref > SBERCOIN LTD	owned or controlled	voting rights over 50%	Mr Herman Gref > SBERCOIN LTD
+13172355	BZ DIAMOND LTD	blocked	75.00	100.00	Solmaz Bani > BZ DIAMOND LTD	not owned or controlled		
+13186040	SAVINGPUNJABORG LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Gurpreet Rehal > SAVINGPUNJABORG LTD
+13287342	Nord Gold Plc	blocked	75.00	100.00	Mr Alexey Mordashov > Nord Gold Plc | Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc	owned or controlled		Mrs Marina Aleksandrovna Mordashova > Nord Gold Plc
+13313724	NIK GENERAL TRADING CO LTD	blocked	75.00	100.00	Mr Pedram Pirouzan > NIK GENERAL TRADING CO LTD	not owned or controlled		
+13355537	GRANTEDGE TRADING INVESTMENT LTD	blocked	50.00	75.00	Mr Alisher Burkhanovich Usmanov > GRANTEDGE TRADING INVESTMENT LTD	owned or controlled	right to appoint or remove directors	Mr Alisher Burkhanovich Usmanov > GRANTEDGE TRADING INVESTMENT LTD
+13525095	PETRO WHITE LTD	blocked	50.00	75.00	Morteza Rajabieslami > PETRO WHITE LTD	not owned or controlled		
+13565926	LARNABELL (UK) LIMITED	not blocked				owned or controlled	significant influence or control	Mr Said Gutseriev > LARNABELL (UK) LIMITED
+13597444	AXIOMA CAPITAL LIMITED	blocked	75.00	100.00	Mr Aleksandr Ntifo-Siao > AXIOMA CAPITAL LIMITED	not owned or controlled		
+13604253	VASSILIADES LEGAL LIMITED	blocked	50.00	75.00	Mr Giorgos Vassiliades > VASSILIADES LEGAL LIMITED	not owned or controlled		
+13765113	LOTUS UNIVERSAL U.K. LIMITED	blocked	75.00	100.00	Mr Seyed Badroddin Naiemaeimoosavi > LOTUS UNIVERSAL U.K. LIMITED	not owned or controlled		
+13791164	AB GENERAL SERVICES LTD	blocked	75.00	100.00	Mr. Andrejs Bradens > AB GENERAL SERVICES LTD	not owned or controlled		
+13808616	AL-QURESHI EXECUTIVES	blocked	75.00	100.00	Miss Aozma Sultana > AL-QURESHI EXECUTIVES	owned or controlled	right to appoint or remove directors	Miss Aozma Sultana > AL-QURESHI EXECUTIVES
+13824660	NEW STAR PR LTD	blocked	75.00	100.00	Mr Ka On Kong > NEW STAR PR LTD	not owned or controlled		
+13892609	SAVING PUNJAB CIC	not blocked				owned or controlled	right to appoint or remove directors	Mr Gurpreet Singh Rehal > SAVING PUNJAB CIC
+13903046	SYNTACORE UK LTD	possibly blocked	25.00	50.00	Mr Anton Cherepennikov > SYNTACORE UK LTD	not owned or controlled		
+13917998	22 DIGITAL MARKET LTD	blocked	75.00	100.00	Miss Elena Chirkinyan > 22 DIGITAL MARKET LTD	not owned or controlled		
+13944293	PAD FILM LTD	blocked	75.00	100.00	Mr Filipp Sergeevich Adonyev > PAD FILM LTD	not owned or controlled		
+14165580	STRATTONVIEW PROPERTIES LIMITED	blocked	75.00	100.00	Mr Seyed Badroddin Naiemaeimoosavi > STRATTONVIEW PROPERTIES LIMITED	not owned or controlled		
+14174361	QIANZA LTD	blocked	75.00	100.00	Janelyn Eusebio Emperador > QIANZA LTD	not owned or controlled		
+14174885	CBP PROPERTY SERVICES LTD	not blocked				owned or controlled	right to appoint or remove directors	Mrs Lada Firtash > CBP PROPERTY SERVICES LTD
 14278434	MINGMEN LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > MINGMEN LONDON LTD	not owned or controlled		
+14309916	BO XING LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > BO XING LONDON LTD	not owned or controlled		
+14314220	THE MOMENT FLOWERS LTD	blocked	75.00	100.00	Mr Ka On Kong > THE MOMENT FLOWERS LTD	not owned or controlled		
+14390870	JOHH UK LIMITED	blocked	75.00	100.00	Mr John Desmond Hanafin > JOHH UK LIMITED	not owned or controlled		
+14556993	RHEOWAX LTD	possibly blocked	25.00	50.00	Morteza Rajabieslami > RHEOWAX LTD	not owned or controlled		
 14575184	EAST LINK LONDON LTD	blocked	75.00	100.00	Mr Ka On Kong > EAST LINK LONDON LTD	not owned or controlled		
+14698716	GAZA NOW LIMITED	possibly blocked	25.00	50.00	Mustafa Ayash > GAZA NOW LIMITED	owned or controlled	right to appoint or remove directors	Mustafa Ayash > GAZA NOW LIMITED
+14751342	PACTUM LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > PACTUM LONDON LIMITED	not owned or controlled		
 14752579	CHASCA LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHASCA LONDON LIMITED	not owned or controlled		
+14754364	SHIVA LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > SHIVA LONDON LIMITED	not owned or controlled		
+14857206	CFS MANAGEMEN LTD	blocked	75.00	100.00	Mr. Andrejs Bradens > CFS MANAGEMEN LTD	not owned or controlled		
+14857587	FRACTAL SHIPPING UK LIMITED	blocked	75.00	100.00	Mr Mathieu Alain Michel Philippe > FRACTAL SHIPPING UK LIMITED	not owned or controlled		
+14885203	VNV MARINE LTD	blocked	75.00	100.00	Mr Vikrant Bhardwaj > VNV MARINE LTD	not owned or controlled		
+14969000	TDP MACHINERY LTD	blocked	75.00	100.00	Mr Xingbiao Shen > TDP MACHINERY LTD	not owned or controlled		
+14992620	DTX WINNERS CLUB LIMITED	blocked	75.00	100.00	Mr Ka On Kong > DTX WINNERS CLUB LIMITED	not owned or controlled		
+15025193	WANJIANG LTD	blocked	75.00	100.00	Mr Mingjing Wang > WANJIANG LTD	not owned or controlled		
 15217074	LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	blocked	75.00	100.00	Mr Ka On Kong > LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	not owned or controlled		
+15662866	WHITE HAWK CONSULTATIONS LTD	not blocked				owned or controlled	right to appoint or remove directors	Mr Gurpreet Singh Rehal > WHITE HAWK CONSULTATIONS LTD
+15738209	NIPPON ZAKKAYA LIMITED	blocked	75.00	100.00	Mr Ka On Kong > NIPPON ZAKKAYA LIMITED	not owned or controlled		
+15789438	POKER WORLD LTD	blocked	75.00	100.00	Mr Ka On Kong > POKER WORLD LTD	not owned or controlled		
 15817972	CHARCO CHARCO HOLBORN LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CHARCO CHARCO HOLBORN LIMITED	not owned or controlled		
+15828824	Serac Investment Limited	blocked	75.00	100.00	Mr Yves Demasure > Serac Investment Limited	not owned or controlled		
 15928462	CUCUMBER SWEET WAVES LTD	blocked	75.00	100.00	Mr Oscar Guillermo Juraidini Silva > CUCUMBER SWEET WAVES LTD	not owned or controlled		
+16068295	CLOUDSCAPE LONDON LIMITED	blocked	75.00	100.00	Mr Ka On Kong > CLOUDSCAPE LONDON LIMITED	not owned or controlled		
+16177824	FORTUNE NETWORK TECHNOLOGY LTD	blocked	75.00	100.00	Mr Ka On Kong > FORTUNE NETWORK TECHNOLOGY LTD	not owned or controlled		
+16187338	HALO NETWORK TECHNOLOGY LTD	blocked	75.00	100.00	Mr Ka On Kong > HALO NETWORK TECHNOLOGY LTD	not owned or controlled		
+16197847	VAXXO GROUP LTD	blocked	75.00	100.00	Mateo Andres Duque Botero > VAXXO GROUP LTD	owned or controlled	right to appoint or remove directors	Mateo Andres Duque Botero > VAXXO GROUP LTD
+16222045	BL HOSPITALITY LTD	blocked	75.00	100.00	Mr Brendon Luo > BL HOSPITALITY LTD	not owned or controlled		
+16229981	CUBAN TRADING UK LTD	blocked	75.00	100.00	Mr Ka On Kong > CUBAN TRADING UK LTD	not owned or controlled		
+16372808	ZEUZ GLOBAL LTD	possibly blocked	25.00	50.00	Claudia Viviana Oliveros Forero > ZEUZ GLOBAL LTD	owned or controlled	right to appoint or remove directors	Claudia Viviana Oliveros Forero > ZEUZ GLOBAL LTD
+16474605	AMON GLOBAL LTD	possibly blocked	25.00	50.00	Mr Mehmet Ozsuren > AMON GLOBAL LTD	not owned or controlled		
+16649099	ROCKET SANDBOX LTD	blocked	75.00	100.00	Mr Ka On Kong > ROCKET SANDBOX LTD	not owned or controlled		
+17049990	ATAVITA FOODS LTD	blocked	50.00	75.00	Mr Yusuf Ibrahimi > ATAVITA FOODS LTD	not owned or controlled		
+SE000102	Nord Gold Se	blocked	75.00	100.00	Kirill Mordashov > Nord Gold Se | Mr Alexey Mordashov > Nord Gold Se | Nikita Mordashov > Nord Gold Se	not owned or controlled		
+SL028907	FEDENA ENTERPRISES LP	not blocked				owned or controlled	significant influence or control	Ms Liga Lemberga > FEDENA ENTERPRISES LP

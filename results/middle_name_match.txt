@@ -1,0 +1,50 @@
+MIDDLE NAME: UK persons matched to a longer listed name only through first and last name, gated on a precise list birth date
+run: 2026-12-08 18:48:20 UTC; script scripts/middle_name_match.py --apply; database linkmap.rl
+middle-name rule: a UK person whose name has at least two tokens, equal to the first and last tokens of a longer listed individual name and a strict subset of its tokens (DELYAN PEEVSKI and DELYAN SLAVCHEV PEEVSKI), is matched to that entry only when the entry gives a precise birth date (day or month) and the PSC birth month and year fall inside it; the edge carries method 'outer-name+dob' and match_strength 'dob_match', or 'nationality_conflict' (a lead) when the PSC nationality and residence share no country with the list entry, as scripts/nationality_check.py rules; scripts/common_name_guard.py then runs over it like any other match
+persons with a birth month and year in the store: 329151
+new list edges: 56 (OFAC SDN 23, UK Sanctions List 17, EU consolidated list 16)
+persons gaining an edge: 40
+companies those persons hold a PSC stake or right in: 60
+  of which more than 50% (band top above 50) or board appointment: 50
+strength after the guards: common_name 1, dob_match 34, nationality_conflict 21
+companies held more than 50% or with board rights by a person whose edge stays dob_match: 21
+nationality against the list entry: AGREE 35, CONFLICT 21
+
+edges (listed entry; list; companies, band top, board right): persons are named only through the list entry they match, which is public
+edges set aside as leads (nationality conflict or common name) are counted above and not listed: the UK person is most likely not the listed party
+  ALEXEY ALEXANDROVICH MORDASHOV (EU consolidated list EU.7537.44, alias; candidates 1; nationality AGREE): SE000102 50, 13287342 50, 04651294 100 board
+  ELENA LEONIDOVNA ZHURAVLEVA (EU consolidated list EU.13429.60, alias; candidates 1; nationality AGREE): OC423685 control
+  GHEORGHE PETRU CAVCALIUC (EU consolidated list EU.10155.77; candidates 1; nationality AGREE): 16637103 100 board, 13598180 control board
+  HERMAN OSKAROVICH GREF (EU consolidated list EU.7889.11, alias; candidates 1; nationality AGREE): 13114849 100
+  MKRTICH OKROEVICH OKROYAN (EU consolidated list EU.10944.84, alias; candidates 1; nationality AGREE): 08431623 50
+  OLEG VLADIMIROVICH DERIPASKA (EU consolidated list EU.7890.86, alias; candidates 1; nationality AGREE): 05012671 100
+  ROMAN ARKADYEVICH ABRAMOVICH (EU consolidated list EU.7792.75, alias; candidates 1; nationality AGREE): 11630296 100, 04784127 100
+  ALEKSANDR EDVARDOVICH NTIFO SIAO (OFAC SDN 53076, alias; candidates 1; nationality AGREE): 13597444 100 board
+  ALEXEY ALEKSANDROVICH MORDASHOV (OFAC SDN 37499; candidates 1; nationality AGREE): SE000102 50, 13287342 50, 04651294 100 board
+  ALEXEY IVANOVICH ISAYKIN (OFAC SDN 50248; candidates 1; nationality AGREE): 09605430 100 board, 09652290 control
+  ANDREY GEORGIYEVICH ZAKHAROV (OFAC SDN 35025; candidates 1; nationality AGREE): OC400827 control
+  ANNA MKRTICHEVNA OKROYAN (OFAC SDN 45048; candidates 1; nationality AGREE): 13094578 100 board
+  ARAS HABIB KAREEM (OFAC SDN 24541; candidates 1; nationality AGREE): 10941603 100 board
+  DELYAN SLAVCHEV PEEVSKI (OFAC SDN 32059; candidates 1; nationality AGREE): 10355258 100
+  DMITRY VLADIMIROVICH KHOTIMSKIY (OFAC SDN 35976; candidates 1; nationality AGREE): 08038774 100
+  HERMAN OSKAROVICH GREF (OFAC SDN 34796; candidates 1; nationality AGREE): 13114849 100
+  KIRILL ALEKSEYEVICH MORDASHOV (OFAC SDN 37502; candidates 1; nationality AGREE): SE000102 50
+  MIKHAIL MARATOVICH FRIDMAN (OFAC SDN 44291; candidates 1; nationality AGREE): 
+  MURAT MAGOMEDOVICH ALIEV (OFAC SDN 38052; candidates 1; nationality AGREE): 09094767 100
+  NIKITA ALEKSEYEVICH MORDASHOV (OFAC SDN 37501; candidates 1; nationality AGREE): SE000102 50
+  OLEG VLADIMIROVICH DERIPASKA (OFAC SDN 24283; candidates 1; nationality AGREE): 05012671 100
+  PAVEL VIKTOROVICH AKIFEV (OFAC SDN 43316, alias; candidates 1; nationality AGREE): SL028900 control board
+  ALEXEY IVANOVICH ISAYKIN (UK Sanctions List RUS1468; candidates 1; nationality AGREE): 09605430 100 board, 09652290 control
+  ANNA MKRTICHEVNA OKROYAN (UK Sanctions List RUS2032; candidates 1; nationality AGREE): 13094578 100 board
+  DELYAN SLAVCHEV PEEVSKI (UK Sanctions List GAC0037; candidates 1; nationality AGREE): 10355258 100
+  DENIS VLADIMIROVICH GORBUNENKO (UK Sanctions List GAC0057; candidates 1; nationality AGREE): 07745875 100 board
+  DMITRY VLADIMIROVICH KHOTIMSKIY (UK Sanctions List RUS1582; candidates 1; nationality AGREE): 08038774 100
+  HERMAN OSKAROVICH GREF (UK Sanctions List RUS1057; candidates 1; nationality AGREE): 13114849 100
+  IGOR YAKOVLEVICH FISHELEV (UK Sanctions List RUS3412; candidates 1; nationality AGREE): 06405444 100 board
+  MIKAIL SAFARBEKOVICH GUTSERIEV (UK Sanctions List BEL0110; candidates 1; nationality AGREE): 12526757 control
+  OKSANA MYKHAYLIVNA MARCHENKO (UK Sanctions List RUS1818; candidates 1; nationality AGREE): 04445610 100 board
+  SAID MIKHAILOVICH GUTSERIEV (UK Sanctions List RUS1479; candidates 1; nationality AGREE): 09680616 100 board, 13565926 control
+  SANJAR ZUNNUROVICH ISMAILOV (UK Sanctions List RUS1541; candidates 1; nationality AGREE): 12324818 75 board
+  TAHER ABDUL KAREEM AL KAYALI (UK Sanctions List SYR0397; candidates 1; nationality AGREE): 10651658 100
+
+applied; method edges in the store now: EU_LISTED_AS 16, LISTED_AS 23, UK_LISTED_AS 17

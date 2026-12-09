@@ -1,15 +1,15 @@
-source store: linkmap_pre_expansion_3dec.rl
+source store: base.rl
 target store: data/work/expand/regimes.rl
-companies read: 1011235
-persons read: 328129
-eu: EUDesignated nodes 6303; EU_LISTED_AS edges 59; strong edges (blockers) 8
+companies read: 1014823
+persons read: 329159
+eu: EUDesignated nodes 6303; EU_LISTED_AS edges 447; strong edges (blockers) 70
     eu_companies_added_by_number=0
     eu_numbers_parsed=2
-    eu_person_edges_dropped_dob_conflict=34
+    eu_person_edges_dropped_dob_conflict=56
     store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=False: 15
-    store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=True: 32
+    store EU_LISTED_AS from Company match_strength=name_only exact_id=False country_conflict=True: 33
     store EU_LISTED_AS from Company match_strength=registration_number exact_id=True country_conflict=False: 2
-    store EU_LISTED_AS from Person match_strength=dob_match exact_id=False country_conflict=False: 1
-    store EU_LISTED_AS from Person match_strength=name_only exact_id=False country_conflict=False: 9
+    store EU_LISTED_AS from Person match_strength=dob_match exact_id=False country_conflict=False: 8
+    store EU_LISTED_AS from Person match_strength=name_only exact_id=False country_conflict=False: 389
 un: not loaded (--regimes eu)
-seconds: 18
+seconds: 15

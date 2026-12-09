@@ -1,6 +1,6 @@
 command: python3 scripts/sk_counts.py
 store: data/work/linkmap-sk.rl
-queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 35c0224
+queries: queries/ofac_50.cypher, queries/uk_owned_or_controlled.cypher, queries/eu_owned_or_controlled.cypher and their _all forms, unchanged, read from 7605d8e
 
 Store
   companies (all Company nodes): 411651
@@ -19,10 +19,7 @@ Store
 Strong list edges (the blockers the queries use)
   OFAC Company name_only: nodes 4, edges 4
   OFAC Company registration_number: nodes 8, edges 8
-  OFAC Person name_only: nodes 26, edges 26
-  UK Person name_only: nodes 5, edges 5
   EU Company name_only: nodes 1, edges 1
-  EU Person name_only: nodes 6, edges 6
 
 Blocked under each regime (scripts/four_regimes.py functions on this store; full output results/sk_four_regime_counts.txt)
   [all-blockers] companies with a verdict under at least one regime: 52
@@ -60,7 +57,7 @@ Top examples (ordered: registration number, company name, person with birth mont
   example rows in total: 54; by basis: {"company name": 9, "person name only (lead)": 45}
 
 UK 'more than 50%' check on exact percentages (Slovak edges carry pct; the UK query reads integer bands)
-  UK verdicts: 4; of which the exact holding is 50% or less: 0
+  UK verdicts: 4; of which the exact holding is 50% or less: 4
 
 Declared beneficial owners who match a list (BENEFICIAL_OWNER edges; Slovak BO means over 25% or control, so these are leads, not 50% verdicts)
 

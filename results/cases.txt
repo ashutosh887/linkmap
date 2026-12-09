@@ -1,16 +1,18 @@
 command: npm --prefix web run build && node web/scripts/build_cases.mjs
-date: 2026-12-03
+date: 2026-12-09
 writes web/src/data/cases.json, which the /cases pages and the landing hero read. Every value below is a line from a committed results file or a memo the built site computed.
 
-hero: Zhong Yun Ltd, 13645992
-  sanctions_verdicts.tsv: 13645992 | ZHONG YUN LTD | blocked | 75.00 | 100.00 | Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD | owned or controlled | right to appoint or remove directors | Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD > ZHONG YUN LTD
-  sanctions_verdicts.tsv: 13337949 | HENG YU ZHU GROUP CO LTD | blocked | 75.00 | 100.00 | Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD | owned or controlled | voting rights over 50% | Mr Zhongbiao Zhu > HENG YU ZHU GROUP CO LTD
-  person_matching.txt: OFAC SDN 55956 ZHU, Zhongbiao [DOB 23 Dec 1981] <- Mr Zhongbiao Zhu 12/1981 (name-only, same name, month and year agree)
+hero: facts/identity.json demo_company, VOLGA-DNEPR UK LTD., 03818835
+  sanctions_verdicts.tsv: 03818835 | VOLGA-DNEPR UK LTD. | blocked | 75.00 | 100.00 | Mr. Alexey Ivanovich Isaykin > VOLGA-DNEPR UK LTD. | owned or controlled | right to appoint or remove directors | Mr. Alexey Ivanovich Isaykin > VOLGA-DNEPR UK LTD.
+  four_regime_verdicts.tsv: 03818835 | VOLGA-DNEPR UK LTD. | blocked | owned or controlled | not owned or controlled | not owned or controlled | false | false | false | false
+  support_set.txt: 10. VOLGA-DNEPR UK LTD. (03818835): aggregate 75.00% to 100.00%
+  support_set.txt: - Mr. Alexey Ivanovich Isaykin -> VOLGA-DNEPR UK LTD. (03818835), band 75-100%, source:
+  support_set.txt: - Mr. Alexey Ivanovich Isaykin -> OFAC SDN 50248 ISAYKIN, Alexey Ivanovich [RUSSIA-EO14024], list match: name-only (dob_match)
 
 case: list lookup against the graph
-  ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed and directly listed: 16
-  ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed (lo>=50): 25
-  ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed, blocked but on no list: 9
+  ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed and directly listed: 34
+  ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed (lo>=50): 109
+  ofac50_counts.txt: company-and-dob-matched-person-blockers confirmed, blocked but on no list: 75
 
 case: ownership loop
   ownership_rings.txt: 1. 00238937 00481406  JOHN LEWIS PARTNERSHIP PLC | JOHN LEWIS PARTNERSHIP TRUST LIMITED
@@ -22,8 +24,8 @@ case: ownership loop
 
 case: EU only
   four_regime_verdicts.tsv: 06296371 | Aricom Treasury Uk Limited | not blocked | not owned or controlled | owned or controlled | not owned or controlled | false | false | false | false
-  four_regime_counts.txt: [all-blockers] EU owned or controlled with no verdict under OFAC, UK or UN: 12
-  four_regime_counts.txt: [all-blockers] EU owned or controlled: 12;
+  four_regime_counts.txt: [all-blockers] EU owned or controlled with no verdict under OFAC, UK or UN: 11
+  four_regime_counts.txt: [all-blockers] EU owned or controlled: 22;
 
 case: Latvia
   lv_counts.txt: OFAC | 40103836713 SIA "SAHIN" | blocker Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" (registration number) | 100.0% | Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" -> SIA "SAHIN"
@@ -34,25 +36,27 @@ case: GLEIF parent the PSC register does not show
   gleif_join.txt: 1. CNA INSURANCE COMPANY LIMITED, company 00000950, LEI 2138005IN7V37NDR3H65
       GLEIF ULTIMATE_PARENT: LOEWS CORPORATION (R8V1FN4M5ITGZOG7BS19, US, registration authority RA000602 id 733122)
       PSC register owner: Company CNA EUROPE HOLDINGS LIMITED 03526047, OWNS 75-100%
-  gleif_layer_counts.txt: matched UK LEIs with at least one GLEIF parent absent from their PSC chain (8 hops, OWNS or CONTROLS): 3108
+  gleif_layer_counts.txt: matched UK LEIs with at least one GLEIF parent absent from their PSC chain (8 hops, OWNS or CONTROLS): 3101
   gleif_layer_counts.txt: matched UK LEIs with a GLEIF parent: 7978
-  gleif_layer_counts.txt: distinct absent parents: 1786; registered outside Companies House: 1435
+  gleif_layer_counts.txt: distinct absent parents: 1787; registered outside Companies House: 1436
 
 case: what if one owner were designated
-  designation_impact.txt: 1. Company CSC FINANCIAL SERVICES HOLDINGS LIMITED 10763268 (node 145288): 1708 confirmed, 1728 possible
+  designation_impact.txt: 1. Company CSC FINANCIAL SERVICES HOLDINGS LIMITED 10763268 (node 145712): 1708 confirmed, 1728 possible
   what_if_check.txt: 1. CSC FINANCIAL SERVICES HOLDINGS LIMITED: ranking 1708, transaction 1708, rollback clean True
   what_if_check.txt: agree with a clean rollback: 8 of 8
   what_if_check.txt: agree with a clean rollback: 8 of 8
-  designation_impact.txt: parties that own a company with a share band: 640983
+  designation_impact.txt: parties that own a company with a share band: 643940
 
 live memos, read from the built site (Relate WASM on the shards)
-  /screen/13645992: OFAC Blocked; UK Owned or controlled; EU Not owned or controlled; owners Mr Zhongbiao Zhu 56.25-100%; loops 0; declared parents 0
+  /screen/03818835: OFAC Blocked; UK Owned or controlled; EU Not owned or controlled; owners Mr. Alexey Ivanovich Isaykin 75-100%; loops 0; declared parents 0
   /screen/00238937: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Not owned or controlled in what the screen could see; owners none; loops 1; declared parents 0
   /screen/06296371: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Owned or controlled; owners PETROPAVLOVSK PLC 56.25-100%; loops 0; declared parents 0
   /screen/00000950: OFAC Not blocked in what the screen could see; UK Not owned or controlled in what the screen could see; EU Not owned or controlled in what the screen could see; owners Cna Financial Corporation 56.25-100%; loops 0; declared parents 2
   /lv/40103836713: OFAC blockers Sabiedrība ar ierobežotu atbildību "FALCON INTERNATIONAL" 100-100%; owners 1
 
 checks
+  PASS hero is the demo company and OFAC blocked
+  PASS hero is on no list itself
   PASS hero effective stake equals the live memo
   PASS EU-only company has an EU blocker in the live memo
   PASS loop company shows a loop in the live memo

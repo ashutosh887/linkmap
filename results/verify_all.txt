@@ -1,4 +1,4 @@
-verify_all: LinkMap, 2026-12-04T08:36:07Z, python=/Users/ashutosh887/Desktop/ashutosh887/linkmap/data/work/venv/bin/python, relate=Relate v1.5.0, full=0
+verify_all: LinkMap, 2026-12-04T08:36:07Z, python=data/work/venv/bin/python, relate=Relate v1.5.0, full=0
 PASS relate installed (0s)
 PASS store opens read-only (13s)
 PASS store sha256 matches results/store_info.json (1s)
@@ -28,7 +28,7 @@ FAIL interaction_check (40s, exit 1)
      Call log:
      [2m  - waiting for getByRole('tab').first()[22m
      
-         at /Users/ashutosh887/Desktop/ashutosh887/linkmap/web/scripts/interaction_check.mjs:97:23 {
+         at web/scripts/interaction_check.mjs:97:23 {
        log: [ "  - waiting for getByRole('tab').first()" ],
        name: 'TimeoutError'
      }

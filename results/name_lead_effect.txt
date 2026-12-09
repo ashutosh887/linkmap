@@ -1,0 +1,20 @@
+command: python3 scripts/name_lead_effect.py
+what changed: scripts/common_name_guard.py sets name_lead = true on every person list match without birth month and year agreement; scripts/nationality_check.py then turns a dob_match whose register nationality and residence share no country with the list entry into match_strength 'nationality_conflict' with name_lead = true; every sanctions statement leaves a name lead out of the listed parties; scripts/middle_name_match.py then adds a match where the register name is the first and last name of a longer listed name and the list's precise birth date agrees, under the same two guards; scripts/unnumbered_owner_match.py last adds a corporate or legal-person owner filed with no registration number whose name is a listed entity's primary name
+stores: before = linkmap_rebuild2_unguarded.rl (no name_lead); name rule = linkmap_pre_nationality_8dec.rl; nationality rule = linkmap_pre_middle_9dec.rl; middle-name rule = linkmap_pre_unnumbered_9dec.rl; after = linkmap.rl (all four)
+statement: scripts/ofac50.py --all on each store, the same code
+
+scope | count | before | name rule | nationality rule | middle-name rule | unnumbered owners
+all-blockers | confirmed (lo>=50) | 131 | 103 | 94 | 108 | 109
+all-blockers | confirmed and directly listed | 34 | 34 | 34 | 34 | 34
+all-blockers | confirmed, blocked but on no list | 97 | 69 | 60 | 74 | 75
+all-blockers | possible only (lo<50, hi>=50) | 27 | 18 | 18 | 18 | 18
+company-and-dob-matched-person-blockers | confirmed (lo>=50) | 103 | 103 | 94 | 108 | 109
+company-and-dob-matched-person-blockers | confirmed and directly listed | 34 | 34 | 34 | 34 | 34
+company-and-dob-matched-person-blockers | confirmed, blocked but on no list | 69 | 69 | 60 | 74 | 75
+company-and-dob-matched-person-blockers | possible only (lo<50, hi>=50) | 18 | 18 | 18 | 18 | 18
+
+UK companies confirmed blocked only through a person matched by name alone, no longer given a verdict: 28
+UK companies confirmed blocked only through a person whose nationality and residence differ from the list, no longer given a verdict: 9
+UK companies newly confirmed blocked through a middle-name match with an agreeing birth date: 14
+UK companies newly confirmed blocked through a listed owner filed with no registration number: 1
+all-blockers equals the strict scope after all four rules: True

@@ -1,52 +1,187 @@
 number	name	ofac_verdict	uk_verdict	eu_verdict	un_verdict	ofac_directly_listed	uk_directly_listed	eu_directly_listed	un_directly_listed
+00202231	LIBYA OIL SUDAN LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+00243842	OLA ENERGY ETHIOPIA LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 01126618	BANK SADERAT PLC	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 01295372	SELVIC SHIPPING SERVICES LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 01517853	KALA LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 01573317	KALA PENSION TRUST LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+01862433	REGIONAL PROPERTY DEVELOPMENTS LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 02772297	NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+02803744	LIBYA OIL ERITREA LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 02824078	THE WILLETT HOTEL LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 02831201	SELVIC HANDLING & WAREHOUSING LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 02873779	ROBINBEST LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-03356589		blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-03818292		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+03356589	INTERCONTINENTAL TRAVEL NETWORK LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+03818292	CELTIC RESOURCES (CENTRAL ASIA) LIMITED	blocked	owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+03818835	VOLGA-DNEPR UK LTD.	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+04092367	LEGAL INTELLIGENCE GROUP LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+04110179	IRINVESTSHIP LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+04128772	MNS LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+04153409	VIA FILM (UK) LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 04218020	PERSIA INTERNATIONAL BANK PLC	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-04735023	CRYSTAL CLOVER LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-05716547		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+04292843	MHC (SERVICES) LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+04375663	CHELYABINSK COPPER COMPANY LIMITED	blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+04445610	INTERMAY MANAGEMENT LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+04651294	CREW DEVELOPMENT LIMITED	blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+04784127	FORDSTAM LIMITED	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+04833150	TERRA SERVICES LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+04921104	EUREKA MINING LIMITED	blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+05012671	BASIC ELEMENT UK LIMITED	blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+05266884	OVERSEAS TRADE FINANCE LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+05284678	GS20PH SERVICE LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+05422091	BLUE SPICE (FULHAM) LIMITED	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+05716547	OPELOAK LTD	blocked	owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+05925572	CARBUNCLE BUSINESS COMPANY LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+06271520	TAT INTERNATIONAL TRADING COMPANY LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 06296371	Aricom Treasury Uk Limited	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06296526	Aricom Finance Uk Limited	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-06414048		possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-06528140		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-06716164		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+06354088	BTS INTERNATIONAL LTD.	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+06405444	ARPACK UK LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+06528140	ARICOM ROUBLES TREASURY UK LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+06716164	ARICOM B LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 06716182	Aricom B Finance Plc	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-06716227		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-06716259		not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+06716227	ARICOM SERVICES LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+06716259	ARICOM B ROUBLES TREASURY LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+06850415	AAKHIRAH LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 06991327	MADE IN ITALY MOTORCYCLES LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+07044536	TYROLESE (668) LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+07322173	DODDINGTON VENTURES LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+07615172	GLOBAL ENERGY KAZAKHSTAN LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+07745875	UNION GF UK LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+07796811	WORLDWIDE LPG LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+08038774	PAY ENGINE LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08116652	INFRACIS SERVICES LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08151958	ELCOMTRADING LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08157464	LONGSTONE TRADE LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08227698	ALCARDINAL GENERAL TRADING LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+08231927	MALLAH SHIP MANAGEMENT CO LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 08311287	EVRAZ NORTH AMERICA PLC	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-08336970		not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-08343277	Lc New Vision Limited	not blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
-08343873		not blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
-09728782	SUNTANG INTERNATIONAL LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-10430636		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08336970	VISCARIA 2 LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08431623	BENTO MINERALS EUROPE LIMITED	blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+08527079	ADVANCED TECHNOLOGY COMPANY LONDON LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08905411	WHITE RIVER PROPERTIES LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+08928434	BLACK RIVER PROPERTIES LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09094767	BONUM CAPITAL (UK) LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09098349	A&A LEISURE LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09172709	D7D CONSULTING LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09213354	MORJAN LIMITED	possibly blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+09298925	GOLD CLICK LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09314228	CYTO CORD MANAGEMENT LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09371804	VASSILIADES & CO (UK) LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+09375989	TGR CORPORATE CONCIERGE LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+09468908	CARGOLOGICAIR LTD.	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09508471	Gcm Caspian Sea Limited	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09551744	SHANGHAI RUILI HAIR CO., LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09605430	Cargo Logic Holding Limited	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09623686	4 SEASON F & V LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09648525	HEIR HILL LIMITED	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+09652290	CARGO LOGIC MANAGEMENT LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09680616	Gcm Caspian Holding Limited	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+09745038	MERCURY OIL AND GAS INTERNATIONAL LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+09959270	GR8 HAND BAGS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10268748	ERJM LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10355258	G NED LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10364424	IMEXA INT. LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10408075	ATLANTEAN TECHNOLOGY LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10410781	KINGSTON FRESH LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+10429862	PRAESIDIUM SECURITY CONSULTING LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10430636	NORD GOLD (UK) LIMITED	blocked	owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+10450800	MERCANTILE & MARITIME TRADING LTD	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+10473885	LEMONTHREE LIMITED	possibly blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10516219	PORT CONNECT (UK) LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10565584	AKASAKI EQUITY PARTNERS LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10582483	KANTOR TRUSTEES	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10651658	NEPTUNUS OVERSEAS LIMITED	blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 10695706	POLYUS FINANCE PLC	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10704222	INTERNATIONAL TRADING & LOGISTICS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10797881	TOUGHTAC PROTECTION LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+10941603	AL-BILAD FOR INVESTMENTS & FINANCE P.S.C LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11157275	SPART HOLDING LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11162431	IVAN PIZZA UK LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11207847	BSQRD LIMITED	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+11225452	MMZ HOLDINGS UK LTD.	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+11305710	FORDSTAM DEVELOPMENTS LIMITED	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+11349695	GLOBAL KINGPIN (IP HOLDCO) LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11605760	FLAVOUR SHAWARMA LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11630296	CHELSEA DIGITAL VENTURES LIMITED	not blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
 11648866	SANOVO LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+11751545	OMAN FUEL TRADING LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+11764284	SSA DIGITAL LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11807077	ANGLOSTANDARD INVESTMENT & FINANCE LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11831576	REASHON LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11831709	REASHON HOLDING LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+11887236	ALEXANDRE ORLOFF LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
 12122640	TERRA COTTA WARRIORS ISLE OF DOGS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+12140004	PPK INVESTMENTS LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12146985	NABAH LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+12149841	CK HUICHISON HOLDING CO., LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 12170407	LMJ TRADING LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-12640220	PERKINS ESTATE AGENTS LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12310562	VANESSA GROUP LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+12324818	ISM ADVISORS LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12360409	VERITAS REALES INVESTMENT LIMITED	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12446775	ATHLONE HOUSE LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12447296	WASHINGTON TRADING LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+12486053	FOLLOW SOFT LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12526757	SAFMAR GROUP (UK) LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+12647668	SUNNING COMMERCE GROUP LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13094578	GALACTIC MONARCHY LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 13114202	SHUQUN LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-13287342	Nord Gold Plc	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	true	false	false
-13337949	HENG YU ZHU GROUP CO LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13636430		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13645992	ZHONG YUN LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13648003		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13788264		blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
-13942742	ZAFAR IQBAL HOLDINGS LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+13114849	SBERCOIN LTD	blocked	owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+13172355	BZ DIAMOND LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13186040	SAVINGPUNJABORG LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13287342	Nord Gold Plc	blocked	owned or controlled	possibly owned	not owned or controlled	true	true	false	false
+13313724	NIK GENERAL TRADING CO LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13355537	GRANTEDGE TRADING INVESTMENT LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13525095	PETRO WHITE LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13565926	LARNABELL (UK) LIMITED	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13597444	AXIOMA CAPITAL LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13598180	SUCCESS FOR YOU LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+13604253	VASSILIADES LEGAL LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13765113	LOTUS UNIVERSAL U.K. LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13791164	AB GENERAL SERVICES LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13808616	AL-QURESHI EXECUTIVES	blocked	owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+13824660	NEW STAR PR LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13892609	SAVING PUNJAB CIC	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13903046	SYNTACORE UK LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13917998	22 DIGITAL MARKET LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+13944293	PAD FILM LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14165580	STRATTONVIEW PROPERTIES LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14174361	QIANZA LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+14174885	CBP PROPERTY SERVICES LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 14278434	MINGMEN LONDON LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+14309916	BO XING LONDON LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14314220	THE MOMENT FLOWERS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14390870	JOHH UK LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14556993	RHEOWAX LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 14575184	EAST LINK LONDON LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-14730199	AAGRAH SALTAIRE LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+14698716	GAZA NOW LIMITED	possibly blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14751342	PACTUM LONDON LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 14752579	CHASCA LONDON LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+14754364	SHIVA LONDON LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14857206	CFS MANAGEMEN LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14857587	FRACTAL SHIPPING UK LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14885203	VNV MARINE LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14969000	TDP MACHINERY LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+14992620	DTX WINNERS CLUB LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+15025193	WANJIANG LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15217074	LUFFA TECHNOLOGY NETWORK COMPANY LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
-15634799	AZIZ & BEGUM PROPERTIES LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-15645910	G3 GROUP PROPERTIES LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
-15652979	G7 GROUP PROPERTIES LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+15662866	WHITE HAWK CONSULTATIONS LTD	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+15738209	NIPPON ZAKKAYA LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+15789438	POKER WORLD LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15817972	CHARCO CHARCO HOLBORN LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+15828824	Serac Investment Limited	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
 15928462	CUCUMBER SWEET WAVES LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+16068295	CLOUDSCAPE LONDON LIMITED	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+16177824	FORTUNE NETWORK TECHNOLOGY LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+16187338	HALO NETWORK TECHNOLOGY LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+16197847	VAXXO GROUP LTD	blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+16222045	BL HOSPITALITY LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+16229981	CUBAN TRADING UK LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+16372808	ZEUZ GLOBAL LTD	possibly blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+16474605	AMON GLOBAL LTD	possibly blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+16517147	MNS PROPERTY MANAGEMENT LIMITED	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+16637103	ELITE LONDON CLUB LTD	not blocked	not owned or controlled	owned or controlled	not owned or controlled	false	false	false	false
+16649099	ROCKET SANDBOX LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	true	false	false	false
+17049990	ATAVITA FOODS LTD	blocked	not owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false
+SE000102	Nord Gold Se	blocked	not owned or controlled	possibly owned	not owned or controlled	false	false	false	false
+SL028907	FEDENA ENTERPRISES LP	not blocked	owned or controlled	not owned or controlled	not owned or controlled	false	false	false	false

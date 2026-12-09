@@ -1,0 +1,13 @@
+UNNUMBERED OWNERS: state and corporate owners filed without a registration number, matched to a listed entity's primary name
+run: 2026-12-08 20:13:51 UTC; script scripts/unnumbered_owner_match.py --apply; database linkmap.rl
+unnumbered owner rule: build_graph.py keeps a corporate or legal-person PSC only when it gives a registration number, so a state body filed with none (the Libyan Investment Authority, a ministry) and the companies it alone owns never enter the store. This step adds such an owner, keyed like a placeholder owner (number~name~country), only when its normalised name of 2 or more words equals a listed entity's primary name (not an alias) on the OFAC SDN, UK or EU list, with exactly one candidate on that list: the same strict test the store applies to company names. It adds the owner's live PSC stake or right, the owned company, and the list edge.
+live PSC rows matched: 4; owners: 2; companies: 4
+names whose only list matches are aliases, or with more than one candidate, are left out (a 'MINISTRY OF DEFENCE' alias matched two UK companies owned by the UK's own ministry)
+
+owner | list entries | company | name on the register snapshot | band | board right
+  ISLAMIC REPUBLIC OF IRAN SHIPPING LINES | LISTED_AS 25396 | 04110179 | not in the register snapshot | 75-100% | yes
+  LIBYAN INVESTMENT AUTHORITY | UK_LISTED_AS LIB0038 | 00202231 | LIBYA OIL SUDAN LIMITED | 75-100% | yes
+  LIBYAN INVESTMENT AUTHORITY | UK_LISTED_AS LIB0038 | 00243842 | OLA ENERGY ETHIOPIA LIMITED | 75-100% | yes
+  LIBYAN INVESTMENT AUTHORITY | UK_LISTED_AS LIB0038 | 02803744 | LIBYA OIL ERITREA LIMITED | 75-100% | yes
+
+applied: Islamic Republic Of Iran Shipping Lines LISTED_AS 1, Libyan Investment Authority UK_LISTED_AS 3

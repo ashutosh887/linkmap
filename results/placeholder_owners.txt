@@ -13,15 +13,9 @@ keyed on number + name + country of registration: 6150 owners, 0 merge two or mo
   number 'NOT KNOWN': 82 different names under one key
   number 'ENGLAND': 68 different names under one key
   number 'UNKNOWN': 66 different names under one key
-before (linkmap.rl): external Company nodes 288422; with a placeholder number 1743; of those owning or controlling 2 or more companies 147, on 3458 edges
-  before largest: 'N/A' 'Pleasington Golf Club' owns or controls 1269 companies
-  before largest: '00000000' 'Pitney Bowes Inc' owns or controls 502 companies
-  before largest: 'NOT APPLICABLE' 'The Chelmsford Club ( Assocated)' owns or controls 331 companies
-  before largest: 'NA' 'Cofco International Netherlands B.V.' owns or controls 150 companies
-  before largest: '.' 'Pan Pacific Logistics Holding Ltd' owns or controls 126 companies
-after (linkmap.rl): external Company nodes 291104; with a placeholder number 4425; of those owning or controlling 2 or more companies 242, on 869 edges
-  after largest: 'N/A~SOCIETY OR CORPORATION OF LLOYD S~ENGLAND' "Society Or Corporation Of Lloyd's" owns or controls 40 companies
-  after largest: 'NOT APPLICABLE~BANK OF AMERICA CORPORATION~UNITED STATES OF AMERICA DELAWARE' 'Bank Of America Corporation' owns or controls 26 companies
-  after largest: '00000000~RELAYNE LTD~UNITED KINGDOM' 'Relayne Ltd' owns or controls 24 companies
-  after largest: 'CS~AXA SA~FRANCE' 'Axa Sa' owns or controls 23 companies
-  after largest: 'N/A~LOUIS HACHETTE GROUP SA~FRANCE' 'Louis Hachette Group Sa' owns or controls 22 companies
+before (linkmap.rl): external Company nodes 291401; with a placeholder number 4427; of those owning or controlling 2 or more companies 243, on 872 edges
+  before largest: 'N/A~SOCIETY OR CORPORATION OF LLOYD S~ENGLAND' "Society Or Corporation Of Lloyd's" owns or controls 40 companies
+  before largest: 'NOT APPLICABLE~BANK OF AMERICA CORPORATION~UNITED STATES OF AMERICA DELAWARE' 'Bank Of America Corporation' owns or controls 26 companies
+  before largest: '00000000~RELAYNE LTD~UNITED KINGDOM' 'Relayne Ltd' owns or controls 24 companies
+  before largest: 'CS~AXA SA~FRANCE' 'Axa Sa' owns or controls 23 companies
+  before largest: 'N/A~LOUIS HACHETTE GROUP SA~FRANCE' 'Louis Hachette Group Sa' owns or controls 22 companies

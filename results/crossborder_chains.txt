@@ -131,4 +131,4 @@ UK PSC rows naming one of the countries with a number not in its register, first
   10823407 owned by Payqin Oü (14933632, Estonia)
   11379211 owned by Liquidbit Ou (14416537, Estonia)
   06813720 owned by Sia Skonto Plan Ltd. (4000307961, Latvia)
-seconds: 121
+seconds: 101

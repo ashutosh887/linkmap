@@ -1,40 +1,55 @@
 rule: OFAC 50 Percent Rule: entities owned 50 percent or more, in the aggregate, directly or indirectly, by one or more blocked persons are themselves blocked.
 source: https://ofac.treasury.gov/faqs/topic/1521
 convention (OFAC FAQ 401): a company owned 50% or more in aggregate by blocked parties is itself blocked, and its own stakes then count in full; aggregate = sum of the stakes held directly by blocked parties, lo from the share-band lower bounds over companies blocked at the lower bounds, hi from the upper bounds; up to 6 OWNS hops; aggregate lo and hi each capped at 100; tests/ofac_faq401_fixture checks FAQ 398, 399 and 401
-weak-match rule: strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, not via alias only, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops
-listed nodes Company: 116
-listed nodes Person: 19
-strongly listed nodes Company: 53
-strongly listed nodes Person: 11
-of which listed by exact registration number Company: 46
-weakly listed nodes (excluded) Company: 64
-weakly listed nodes (excluded) Person: 8
-all-blockers companies with aggregate hi>=50 (confirmed or possible): 32
-all-blockers confirmed (lo>=50): 25
-all-blockers possible only (lo<50, hi>=50): 7
-all-blockers confirmed and directly listed: 16
-all-blockers confirmed, blocked but on no list: 9
-all-blockers possible only, on no list: 4
-all-blockers blocked-or-possible but on no list: 13
-all-blockers aggregate lo at the 100 cap: 0
-all-blockers aggregate hi at the 100 cap: 26
-company-blockers-only companies with aggregate hi>=50 (confirmed or possible): 11
-company-blockers-only confirmed (lo>=50): 9
+weak-match rule: strong listing = exact registration-number match, or exact normalised-name match with exactly 1 SDN candidate, not via alias only unless the birth month and year also match, and a normalised name of 2 or more tokens; weak listings are not used as blockers or chain stops
+listed nodes Company: 139
+listed nodes Person: 181
+strongly listed nodes Company: 75
+strongly listed nodes Person: 97
+of which listed by exact registration number Company: 67
+weakly listed nodes (excluded) Company: 65
+weakly listed nodes (excluded) Person: 84
+dissolved companies with a verdict (on_register = false, scripts/register_status.py): 136
+all-blockers companies with aggregate hi>=50 (confirmed or possible): 127
+all-blockers confirmed (lo>=50): 109
+all-blockers possible only (lo<50, hi>=50): 18
+all-blockers confirmed and directly listed: 34
+all-blockers confirmed, blocked but on no list: 75
+all-blockers confirmed and still on the register (not dissolved): 28
+all-blockers confirmed, on the register and directly listed: 17
+all-blockers confirmed, on the register, blocked but on no list: 11
+all-blockers confirmed but dissolved (on_register = false): 81
+all-blockers possible only, on no list: 13
+all-blockers blocked-or-possible but on no list: 88
+all-blockers aggregate lo at the 100 cap: 1
+all-blockers aggregate hi at the 100 cap: 101
+company-blockers-only companies with aggregate hi>=50 (confirmed or possible): 12
+company-blockers-only confirmed (lo>=50): 10
 company-blockers-only possible only (lo<50, hi>=50): 2
 company-blockers-only confirmed and directly listed: 5
-company-blockers-only confirmed, blocked but on no list: 4
+company-blockers-only confirmed, blocked but on no list: 5
+company-blockers-only confirmed and still on the register (not dissolved): 5
+company-blockers-only confirmed, on the register and directly listed: 5
+company-blockers-only confirmed, on the register, blocked but on no list: 0
+company-blockers-only confirmed but dissolved (on_register = false): 5
 company-blockers-only possible only, on no list: 1
-company-blockers-only blocked-or-possible but on no list: 5
+company-blockers-only blocked-or-possible but on no list: 6
 company-blockers-only aggregate lo at the 100 cap: 0
-company-blockers-only aggregate hi at the 100 cap: 9
-company-and-dob-matched-person-blockers companies with aggregate hi>=50 (confirmed or possible): 32
-company-and-dob-matched-person-blockers confirmed (lo>=50): 25
-company-and-dob-matched-person-blockers possible only (lo<50, hi>=50): 7
-company-and-dob-matched-person-blockers confirmed and directly listed: 16
-company-and-dob-matched-person-blockers confirmed, blocked but on no list: 9
-company-and-dob-matched-person-blockers possible only, on no list: 4
-company-and-dob-matched-person-blockers blocked-or-possible but on no list: 13
-company-and-dob-matched-person-blockers aggregate lo at the 100 cap: 0
-company-and-dob-matched-person-blockers aggregate hi at the 100 cap: 26
-listed Person nodes by match_strength dob_match: 15
-listed Person nodes by match_strength name_only: 4
+company-blockers-only aggregate hi at the 100 cap: 10
+company-and-dob-matched-person-blockers companies with aggregate hi>=50 (confirmed or possible): 127
+company-and-dob-matched-person-blockers confirmed (lo>=50): 109
+company-and-dob-matched-person-blockers possible only (lo<50, hi>=50): 18
+company-and-dob-matched-person-blockers confirmed and directly listed: 34
+company-and-dob-matched-person-blockers confirmed, blocked but on no list: 75
+company-and-dob-matched-person-blockers confirmed and still on the register (not dissolved): 28
+company-and-dob-matched-person-blockers confirmed, on the register and directly listed: 17
+company-and-dob-matched-person-blockers confirmed, on the register, blocked but on no list: 11
+company-and-dob-matched-person-blockers confirmed but dissolved (on_register = false): 81
+company-and-dob-matched-person-blockers possible only, on no list: 13
+company-and-dob-matched-person-blockers blocked-or-possible but on no list: 88
+company-and-dob-matched-person-blockers aggregate lo at the 100 cap: 1
+company-and-dob-matched-person-blockers aggregate hi at the 100 cap: 101
+listed Person nodes by match_strength common_name: 15
+listed Person nodes by match_strength dob_match: 97
+listed Person nodes by match_strength name_only: 59
+listed Person nodes by match_strength nationality_conflict: 10

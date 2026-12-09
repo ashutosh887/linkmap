@@ -2,12 +2,12 @@
   "nodes": {
     "Award": 60180,
     "Buyer": 5405,
-    "Company": 1013613,
+    "Company": 1014829,
     "EUDesignated": 6303,
     "Flag": 28,
     "LegalEntity": 11282,
     "ListedName": 25931,
-    "Person": 328182,
+    "Person": 329159,
     "Sanctioned": 17717,
     "UKDesignated": 5764
   },
@@ -15,13 +15,13 @@
     "AWARDED": 60180,
     "AWARDED_TO": 81176,
     "CONSOLIDATES": 14671,
-    "CONTROLS": 175471,
-    "EU_LISTED_AS": 60,
+    "CONTROLS": 175584,
+    "EU_LISTED_AS": 463,
     "HAS_FLAG": 23636,
     "HAS_LEI": 9180,
-    "LISTED_AS": 138,
-    "OWNED": 652,
-    "OWNS": 1028623,
-    "UK_LISTED_AS": 77
+    "LISTED_AS": 323,
+    "OWNED": 780,
+    "OWNS": 1029922,
+    "UK_LISTED_AS": 431
   }
 }

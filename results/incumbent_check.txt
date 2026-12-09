@@ -1,0 +1,217 @@
+INCUMBENT: does OpenSanctions, the free tool an analyst uses today, already flag the UK companies LinkMap finds blocked under the OFAC 50 Percent Rule?
+run: 2026-12-09 06:46:10 UTC; script scripts/incumbent_check.py
+OpenSanctions collection: OpenSanctions Default (default), version 20261208065437-ohl, updated 2026-12-08T06:54:37, 3970397 entities, 1260783 targets
+index: https://data.opensanctions.org/datasets/latest/default/index.json
+file: https://data.opensanctions.org/artifacts/default/20261208065437-ohl/entities.ftm.json (2616453393 bytes, 3970397 lines, sha256 c1189f25998d6ebd2b5fe99c483859d5b22a2371eb3a469ca0cd6e6a0826c7cf)
+UK PSC enrichment in the collection: True (UK Companies House People with Significant Control, version 20261207103933-nmi, 1113 entities)
+graph topics in the collection: True (Graph-based entity tagging, version 20261208064035-hai, 93241 entities)
+licence: Creative Commons 4.0 Attribution NonCommercial (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/), as stated on https://www.opensanctions.org/licensing/: confirmed; non-commercial use only, attribution to OpenSanctions required
+scanned: 369152 company-like entities (Company 238934, LegalEntity 63341, Organization 66825, PublicBody 52), 212231 Ownership relations, 56353 entities with topic 'sanction'
+
+LinkMap sets (recomputed from results/support_set.txt, checked against results/ofac50_counts.txt and results/four_regime_verdicts.tsv):
+  confirmed in results/support_set.txt, recomputed (its cross-check line): 109 (expected 109)
+  strict confirmed (results/ofac50_counts.txt): 109 (expected 109)
+  strict directly listed (results/ofac50_counts.txt): 34 (expected 34)
+  strict on no list (results/ofac50_counts.txt): 75 (expected 75)
+  strict set equal to the blocked rows of results/four_regime_verdicts.tsv: 1 (expected 1)
+  directly listed flags equal to results/four_regime_verdicts.tsv: 1 (expected 1)
+  results/ofac50_counts.txt all-blockers confirmed now reads 109
+  the 28 name-only leads (blocked only through a person matched to the SDN list by name alone): from data/work/opensanctions/name_leads_28.tsv, frozen from results/support_set.txt as it stood at 18:41 on 8 Dec (131 confirmed under all-blockers); results/support_set.txt and results/ofac50_counts.txt were rerun at 19:13-19:17 under the name-lead rule and now confirm only the strict set, so no results file lists the leads any more
+
+OpenSanctions status per company, strongest first over every matched entity:
+  sanctioned: the entity carries topic 'sanction' (on a sanctions list OpenSanctions collects, any country)
+  controlled (topic sanction.control): OpenSanctions' graph tagging (ann_graph_topics) marks it owned by a sanctioned or sanction.control entity, down the full chain, regardless of the size of the stake
+  linked (topic sanction.linked): one relationship (ownership, directorship, family and others) from a sanctioned entity
+  linked (ownership edge only, no topic): no topic, but OpenSanctions' Ownership relations lead from it to a 'sanction' entity within 6 hops
+  in OpenSanctions, not flagged: matched, none of the above
+  not in OpenSanctions: no entity matched
+match: by UK company number first (registrationNumber or idNumber on an entity with jurisdiction or country gb, or an oc-companies-gb-, Companies House or OpenCorporates GB reference); by exact normalised name second, weaker, used only where the number found nothing flagged
+
+counts, matched by UK company number:
+  strict 109 (confirmed blocked, strict rule): 109 | flagged sanctioned 39 (from us_ofac_sdn 36) | flagged linked to a sanctioned owner 8 (sanction.control 8, sanction.linked only 0, ownership edge only 0) | not flagged 62 (in OpenSanctions 0, absent 62)
+    of which directly listed on the OFAC SDN list: 34 | flagged sanctioned 34 (from us_ofac_sdn 34) | flagged linked to a sanctioned owner 0 (sanction.control 0, sanction.linked only 0, ownership edge only 0) | not flagged 0 (in OpenSanctions 0, absent 0)
+    of which on no list (blocked only through ownership): 75 | flagged sanctioned 5 (from us_ofac_sdn 2) | flagged linked to a sanctioned owner 8 (sanction.control 8, sanction.linked only 0, ownership edge only 0) | not flagged 62 (in OpenSanctions 0, absent 62)
+  name-only leads (28, confirmed only under the all-blockers rule): 28 | flagged sanctioned 0 (from us_ofac_sdn 0) | flagged linked to a sanctioned owner 2 (sanction.control 2, sanction.linked only 0, ownership edge only 0) | not flagged 26 (in OpenSanctions 0, absent 26)
+
+counts, matched by exact normalised name only (weaker):
+  strict 109 (confirmed blocked, strict rule): 109 | flagged sanctioned 40 (from us_ofac_sdn 37) | flagged linked to a sanctioned owner 8 (sanction.control 8, sanction.linked only 0, ownership edge only 0) | not flagged 61 (in OpenSanctions 0, absent 61)
+    of which directly listed on the OFAC SDN list: 34 | flagged sanctioned 34 (from us_ofac_sdn 34) | flagged linked to a sanctioned owner 0 (sanction.control 0, sanction.linked only 0, ownership edge only 0) | not flagged 0 (in OpenSanctions 0, absent 0)
+    of which on no list (blocked only through ownership): 75 | flagged sanctioned 6 (from us_ofac_sdn 3) | flagged linked to a sanctioned owner 8 (sanction.control 8, sanction.linked only 0, ownership edge only 0) | not flagged 61 (in OpenSanctions 0, absent 61)
+  name-only leads (28, confirmed only under the all-blockers rule): 28 | flagged sanctioned 0 (from us_ofac_sdn 0) | flagged linked to a sanctioned owner 2 (sanction.control 2, sanction.linked only 0, ownership edge only 0) | not flagged 4 (in OpenSanctions 0, absent 4) | no name in LinkMap results 22
+
+counts, combined (number, then name):
+  strict 109 (confirmed blocked, strict rule): 109 | flagged sanctioned 40 (from us_ofac_sdn 37) | flagged linked to a sanctioned owner 8 (sanction.control 8, sanction.linked only 0, ownership edge only 0) | not flagged 61 (in OpenSanctions 0, absent 61)
+    of which directly listed on the OFAC SDN list: 34 | flagged sanctioned 34 (from us_ofac_sdn 34) | flagged linked to a sanctioned owner 0 (sanction.control 0, sanction.linked only 0, ownership edge only 0) | not flagged 0 (in OpenSanctions 0, absent 0)
+    of which on no list (blocked only through ownership): 75 | flagged sanctioned 6 (from us_ofac_sdn 3) | flagged linked to a sanctioned owner 8 (sanction.control 8, sanction.linked only 0, ownership edge only 0) | not flagged 61 (in OpenSanctions 0, absent 61)
+  name-only leads (28, confirmed only under the all-blockers rule): 28 | flagged sanctioned 0 (from us_ofac_sdn 0) | flagged linked to a sanctioned owner 2 (sanction.control 2, sanction.linked only 0, ownership edge only 0) | not flagged 26 (in OpenSanctions 0, absent 26)
+
+OpenSanctions sources of the companies it flags sanctioned (combined), companies per dataset:
+  strict 109 (confirmed blocked, strict rule): us_trade_csl 37, us_ofac_sdn 37, opencorporates 35, ext_us_ofac_press_releases 27, permid 24, us_sam_exclusions 21, ext_gb_coh_psc 20, tw_shtc 8, ua_nsdc_sanctions 6, ua_war_sanctions 5, ext_gleif 4, ann_graph_topics 4, gb_coh_disqualified 3, gb_fcdo_sanctions 3, ca_dfatd_sema_sanctions 2, ext_ru_egrul 2, be_fod_sanctions 1, fr_tresor_gels_avoir 1, eu_fsf 1, eu_journal_sanctions 1, mc_fund_freezes 1, ch_seco_sanctions 1, ext_iso9362_bic 1, ext_icij_offshoreleaks 1
+    of which directly listed on the OFAC SDN list: us_ofac_sdn 34, us_trade_csl 34, opencorporates 33, ext_us_ofac_press_releases 26, permid 21, us_sam_exclusions 18, ext_gb_coh_psc 17, tw_shtc 8, ua_war_sanctions 4, ann_graph_topics 3, gb_coh_disqualified 2, gb_fcdo_sanctions 2, ua_nsdc_sanctions 2, ext_gleif 2, ca_dfatd_sema_sanctions 1, ext_ru_egrul 1, ext_iso9362_bic 1, be_fod_sanctions 1, fr_tresor_gels_avoir 1, eu_fsf 1, eu_journal_sanctions 1, mc_fund_freezes 1, ch_seco_sanctions 1
+    of which on no list (blocked only through ownership): ua_nsdc_sanctions 4, permid 3, us_sam_exclusions 3, us_trade_csl 3, us_ofac_sdn 3, ext_gb_coh_psc 3, opencorporates 2, ext_gleif 2, ca_dfatd_sema_sanctions 1, gb_coh_disqualified 1, gb_fcdo_sanctions 1, ua_war_sanctions 1, ext_ru_egrul 1, ann_graph_topics 1, ext_icij_offshoreleaks 1, ext_us_ofac_press_releases 1
+  name-only leads (28, confirmed only under the all-blockers rule): none
+
+on no list in LinkMap, but OpenSanctions has the company itself from us_ofac_sdn: 3 (04110179 London irinvest ship company, 10268748 Erjm Limited, SE000102 Nord Gold PLC); LinkMap's direct-listing match missed it, its 50% verdict still blocks it
+
+raw-text check over every line of the file: of the 87 companies not in OpenSanctions, 32 have their company number (leading zeros optional) as a token anywhere; 32 of them only inside a referent id 'gb-coh-psc-<number>-...' on another entity's record, with lines elsewhere 0
+  such a referent means OpenSanctions matched a PSC filing on that company to the entity carrying it (the owner) and merged it in, but it holds no entity for the company and no Ownership relation to it, so a search or screening of the company returns nothing
+  strict 109 (confirmed blocked, strict rule): not in OpenSanctions 61; of which number seen only in a PSC referent on another record 30; on a record with topic 'sanction' 30
+    of which directly listed on the OFAC SDN list: not in OpenSanctions 0; of which number seen only in a PSC referent on another record 0; on a record with topic 'sanction' 0
+    of which on no list (blocked only through ownership): not in OpenSanctions 61; of which number seen only in a PSC referent on another record 30; on a record with topic 'sanction' 30
+  name-only leads (28, confirmed only under the all-blockers rule): not in OpenSanctions 26; of which number seen only in a PSC referent on another record 2; on a record with topic 'sanction' 2
+
+companies OpenSanctions does not flag, whose OFAC-listed owner (the SDN entries their verdict rests on) OpenSanctions does hold (referent ofac-<ent_num>):
+  strict 109 (confirmed blocked, strict rule): not flagged 61; of which the support facts name an SDN entry 61; every such SDN entry held by OpenSanctions 61
+    of which directly listed on the OFAC SDN list: not flagged 0; of which the support facts name an SDN entry 0; every such SDN entry held by OpenSanctions 0
+    of which on no list (blocked only through ownership): not flagged 61; of which the support facts name an SDN entry 61; every such SDN entry held by OpenSanctions 61
+  name-only leads (28, confirmed only under the all-blockers rule): not flagged 26; support facts not in today's results/support_set.txt
+
+headline: of the strict 109, OpenSanctions flags 40 as sanctioned and 8 as linked to a sanctioned owner, and does not flag 61; of the 75 on no list, it flags 6 as sanctioned, 8 as linked (8 sanction.control), and misses 61 (61 not in OpenSanctions at all); for 30 of those 61, OpenSanctions' record of the sanctioned owner carries the company's PSC filing as a referent id, with no company entity, flag or Ownership relation; of the 28 name-only leads, sanctioned 0, linked 2, not flagged 26
+
+limitations:
+  OpenSanctions does not apply the OFAC 50 Percent Rule: sanction.control fires on any stake from a sanctioned owner, however small, and never sums the stakes of several blocked owners; a sanction.control flag is a link, not a blocked verdict, and it can over-flag as well as miss
+  OpenSanctions loads UK PSC data only around entities it already holds (ext_gb_coh_psc keeps a small set), so a company it does not hold can still have its owner in OpenSanctions; a company absent here gets no hit when screened in OpenSanctions
+  'sanctioned' covers every list OpenSanctions collects (OFAC, UK, EU, UN, Ukraine and others), not OFAC alone; the sources line and the per-company table name the datasets
+  the owner OpenSanctions links a company to need not be the owner LinkMap's verdict rests on; the per-company detail prints OpenSanctions' own owner path where its Ownership relations reach a sanctioned entity
+  name matching uses only the names in results/four_regime_verdicts.tsv and results/support_set.txt; companies without a name there are matched by number only
+  the LinkMap sets are recomputed from results/support_set.txt (the facts each confirmed verdict rests on) and checked against results/ofac50_counts.txt; the store was not opened
+  one snapshot: OpenSanctions 20261208065437-ohl against the LinkMap results files as read at the run time above
+
+per company: number | name | LinkMap verdict | OpenSanctions status | matched by | OpenSanctions detail
+01126618 | BANK SADERAT PLC | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | IRAN OVERSEAS INVESTMENT BANK LIMITED [NK-276gB7L8sFEhctkuEpZsus]; topics sanction,export.control,fin.bank,debarment; datasets permid,us_sam_exclusions,us_trade_csl,opencorporates,ext_gb_coh_psc,us_ofac_sdn,tw_shtc,ext_gleif,ext_iso9362_bic
+01517853 | KALA LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Kala Limited [NK-gUjuBgnNv6z5JLmdjXJH5L]; topics sanction,export.control.linked,debarment; datasets permid,ext_gb_coh_psc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,ann_graph_topics; 2 name candidates
+01573317 | KALA PENSION TRUST LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | KALA PENSION TRUST LIMITED [NK-KuCe87jaebpv2dJHcGcUTn]; topics sanction,export.control.linked,debarment; datasets permid,ext_gb_coh_psc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ann_graph_topics
+02772297 | NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED [NK-j2v7NyeJVUgQgV3mPCsQDr]; topics sanction,export.control.linked,corp.disqual,debarment; datasets permid,us_sam_exclusions,gb_coh_disqualified,opencorporates,be_fod_sanctions,ann_graph_topics,fr_tresor_gels_avoir,eu_fsf,eu_journal_sanctions,ua_war_sanctions,us_trade_csl,gb_fcdo_sanctions,mc_fund_freezes,ext_gb_coh_psc,ch_seco_sanctions,us_ofac_sdn
+02824078 | THE WILLETT HOTEL LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | The Willett Hotel Limited [NK-GE8eBqF4dBEA2zifoecjjy]; topics sanction,debarment; datasets permid,ext_gb_coh_psc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases; 2 name candidates
+02873779 | ROBINBEST LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Robinbest Limited [NK-mnHfGMJ3NH45svpU3doUfh]; topics sanction,debarment; datasets permid,ext_gb_coh_psc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+04092367 | LEGAL INTELLIGENCE GROUP LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Legal Intelligence Group Limited [NK-Z5Tw9fZGrmGwYCP8wjzFq4]; topics sanction,export.control,debarment; datasets permid,us_sam_exclusions,us_trade_csl,opencorporates,ext_gb_coh_psc,us_ofac_sdn,ua_nsdc_sanctions,tw_shtc,ua_war_sanctions
+07796811 | WORLDWIDE LPG LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Worldwide LPG Limited [NK-kfgYER4MHRsHPaY2DXLYyV]; topics sanction,debarment; datasets permid,ext_gb_coh_psc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+08227698 | ALCARDINAL GENERAL TRADING LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Alcardinal General Trading Limited [NK-RQsEVJcEWitMkTyuosfeT3]; topics sanction,debarment; datasets us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+09375989 | TGR CORPORATE CONCIERGE LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | TGR Corporate Concierge LTD [NK-mAbxoCuJ6YLmR84rav9pni]; topics sanction,debarment; datasets permid,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+09745038 | MERCURY OIL AND GAS INTERNATIONAL LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Mobin Holding Limited [NK-Dyi4n5TvN8zobRxa4rLTcE]; topics sanction,export.control,debarment; datasets permid,tw_shtc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+10410781 | KINGSTON FRESH LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Kingston Fresh LTD [NK-5XpfZPL34jhZCoQb25fP8Z]; topics sanction,debarment; datasets permid,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates
+11648866 | SANOVO LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Sanovo LTD [NK-mvZLviLwE3SXthcNXYaVDf]; topics sanction; datasets ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+11751545 | OMAN FUEL TRADING LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Oman Fuel Trading Ltd [NK-7PHLZFZBvVCwxNh8fd8cJU]; topics sanction,export.control,debarment; datasets permid,tw_shtc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+11887236 | ALEXANDRE ORLOFF LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Alexandre Orloff Ltd [NK-jtNb3ne9pWZ7dTM2Fy3Vjn]; topics sanction,export.control; datasets permid,tw_shtc,us_ofac_sdn,us_trade_csl,ua_war_sanctions,opencorporates
+12122640 | TERRA COTTA WARRIORS ISLE OF DOGS LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Terra Cotta Warriors Isle of Dogs Ltd [NK-ZcgV326n73MzFc9NtphpTT]; topics sanction; datasets permid,ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+12146985 | NABAH LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Nabah LTD [NK-HMV7uVhqgndoefXVf6rFUY]; topics sanction,debarment; datasets permid,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+12310562 | VANESSA GROUP LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Vanessa Group Limited [NK-fbKsLuMht3Kqc3wRTAHv3a]; topics sanction,export.control,debarment; datasets permid,tw_shtc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+12447296 | WASHINGTON TRADING LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | WASHINGTON TRADING LTD [NK-9GtMiA9RJ7bir5m4oLqrEW]; topics sanction,debarment; datasets permid,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+13114202 | SHUQUN LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Shuqun LTD [NK-FYTmmBZCQtB6efD4ToitNS]; topics sanction; datasets permid,ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+13287342 | Nord Gold Plc | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Nord Gold PLC [NK-kUFynAQLrnwv8xGnPRs8ZC]; topics corp.disqual,sanction,debarment; datasets permid,us_sam_exclusions,us_trade_csl,ca_dfatd_sema_sanctions,gb_coh_disqualified,opencorporates,gb_fcdo_sanctions,us_ofac_sdn,ua_nsdc_sanctions,ext_gleif,ua_war_sanctions,ext_ru_egrul
+13808616 | AL-QURESHI EXECUTIVES | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Al-Qureshi Executives [NK-CjZhosiNznRUgyfjgz9qQp]; topics sanction,export.control,debarment; datasets permid,tw_shtc,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+14174361 | QIANZA LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Qianza LTD [NK-bQWwKKTm4c4jMyboNnfGTd]; topics sanction; datasets permid,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+14278434 | MINGMEN LONDON LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Mingmen London Ltd [NK-9gswdoVZ6LxDAedhdC29um]; topics sanction; datasets ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+14575184 | EAST LINK LONDON LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | East Link London Ltd [NK-3HwrxYmgiLjjZrCBbyVdms]; topics sanction; datasets ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+14752579 | CHASCA LONDON LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Chasca London Limited [NK-5x7HvbZBP5pYGpyxH74eEm]; topics sanction; datasets ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+14992620 | DTX WINNERS CLUB LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | DTX Winners Club Limited [NK-mForGHdLwdxFhcGiF42MTF]; topics sanction; datasets us_trade_csl,opencorporates,us_ofac_sdn,ext_us_ofac_press_releases
+15217074 | LUFFA TECHNOLOGY NETWORK COMPANY LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Luffa Technology Network Company Limited [NK-FjpxyfPdboioaxvKfb27Fd]; topics sanction; datasets ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+15817972 | CHARCO CHARCO HOLBORN LIMITED | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Charco Charco Holborn Limited [NK-9b9GoX5qwqMswGtJcVYFcE]; topics sanction; datasets ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+15928462 | CUCUMBER SWEET WAVES LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Cucumber Sweet Waves Ltd [NK-himrUeZsqHtv6fNnCand9C]; topics sanction,export.control; datasets tw_shtc,ext_gb_coh_psc,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+16177824 | FORTUNE NETWORK TECHNOLOGY LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Fortune Network Technology Ltd [NK-fuFBYqjKijJPja77voqXHF]; topics sanction; datasets us_trade_csl,opencorporates,us_ofac_sdn,ext_us_ofac_press_releases
+16187338 | HALO NETWORK TECHNOLOGY LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Halo Network Technology Ltd [NK-hi2azmT7QP9NKze3J2yG7V]; topics sanction; datasets us_trade_csl,opencorporates,us_ofac_sdn,ext_us_ofac_press_releases
+16229981 | CUBAN TRADING UK LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Cuban Trading UK Ltd [NK-dMPtYjyYAq2MJtiJdtAudR]; topics sanction; datasets us_trade_csl,opencorporates,us_ofac_sdn,ext_us_ofac_press_releases
+16649099 | ROCKET SANDBOX LTD | blocked (strict, directly listed) | sanctioned | registrationNumber (jurisdiction gb) | Rocket Sandbox Ltd [NK-78w83orTcETQ6uXHu9TXxp]; topics sanction; datasets us_trade_csl,opencorporates,us_ofac_sdn,ext_us_ofac_press_releases
+01862433 | REGIONAL PROPERTY DEVELOPMENTS LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+03356589 | INTERCONTINENTAL TRAVEL NETWORK LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+03818292 | CELTIC RESOURCES (CENTRAL ASIA) LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Nord Gold PLC [Company NK-kUFynAQLrnwv8xGnPRs8ZC; topics corp.disqual,sanction,debarment]
+03818835 | VOLGA-DNEPR UK LTD. | blocked (strict, on no list) | sanctioned | registrationNumber (jurisdiction gb) | VOLGA-DNEPR UK LTD. [NK-E7CGZWpKefWVmb6gM9YbWA]; topics sanction,export.control.linked; datasets ann_graph_topics,ext_gb_coh_psc,ua_nsdc_sanctions,ext_icij_offshoreleaks
+04110179 | IRINVESTSHIP LIMITED | blocked (strict, on no list) | sanctioned | registrationNumber (jurisdiction gb) | London irinvest ship company [NK-j3hUBDcgoKwB7zRwTchNRA]; topics sanction,debarment; datasets permid,us_ofac_sdn,us_sam_exclusions,us_trade_csl
+04375663 | CHELYABINSK COPPER COMPANY LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+04651294 | CREW DEVELOPMENT LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+04921104 | EUREKA MINING LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+05012671 | BASIC ELEMENT UK LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Oleg Deripaska [Person Q315514; topics sanction,debarment,corp.disqual,reg.action,role.rca,role.oligarch,poi]
+05266884 | OVERSEAS TRADE FINANCE LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Mr Morteza Rajabieslami [Person NK-4mQUSSqdJh5K4JUmWfkwLz; topics sanction,debarment]
+05716547 | OPELOAK LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Alexey Alexandrovits Mordaschov [Person Q1395387; topics sanction,role.oligarch,poi,debarment]; Nord Gold PLC [Company NK-kUFynAQLrnwv8xGnPRs8ZC; topics corp.disqual,sanction,debarment]
+05925572 | CARBUNCLE BUSINESS COMPANY LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+06271520 | TAT INTERNATIONAL TRADING COMPANY LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+06354088 | BTS INTERNATIONAL LTD. | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Kambiz Rostamian [Person NK-khxGRBpFeY72bvbhWeMz7A; topics sanction,export.control,debarment]
+08038774 | PAY ENGINE LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+08151958 | ELCOMTRADING LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Vladimir Kulemekov [Person NK-cZVMbGjTKz56gnmoEAVvW5; topics sanction,debarment]
+08231927 | MALLAH SHIP MANAGEMENT CO LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+08431623 | BENTO MINERALS EUROPE LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+08527079 | ADVANCED TECHNOLOGY COMPANY LONDON LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+08905411 | WHITE RIVER PROPERTIES LIMITED | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | WHITE RIVER PROPERTIES LIMITED [oc-companies-gb-08905411]; topics sanction.control,sanction.linked; datasets ann_graph_topics,ext_gb_coh_psc; OpenSanctions owner path Raja Salameh (75–100%)
+08928434 | BLACK RIVER PROPERTIES LIMITED | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | BLACK RIVER PROPERTIES LIMITED [oc-companies-gb-08928434]; topics sanction.control,sanction.linked; datasets ann_graph_topics,ext_gb_coh_psc; OpenSanctions owner path Raja Salameh (75–100%)
+09094767 | BONUM CAPITAL (UK) LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Murat Magomedovich Aliev [Person NK-eifzKJW8dVoixeZim6zFRy; topics sanction,debarment]
+09298925 | GOLD CLICK LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Yunhe Wang [Person NK-K9jUVNeYEjGNmjk3pQBf4v; topics sanction,debarment]
+09314228 | CYTO CORD MANAGEMENT LTD | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | CYTO CORD MANAGEMENT LTD [oc-companies-gb-09314228]; topics sanction.control,export.control.linked,sanction.linked; datasets ann_graph_topics,ext_gb_coh_psc; OpenSanctions owner path Valerii Copeichin (50–75%)
+09468908 | CARGOLOGICAIR LTD. | blocked (strict, on no list) | sanctioned | registrationNumber (jurisdiction gb) | CargoLogicAir Ltd. [NK-azc3Q5shw5aw4jRkGCrR3u]; topics sanction; datasets ext_gleif,ext_gb_coh_psc,ua_nsdc_sanctions
+09551744 | SHANGHAI RUILI HAIR CO., LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Taotao Zhang [Person NK-mrzDvAvBHtTtb4sxzYoDr2; topics sanction,debarment]
+09605430 | Cargo Logic Holding Limited | blocked (strict, on no list) | sanctioned | registrationNumber (jurisdiction gb) | Cargo Logic Holding Limited [NK-JhLqJ4gJG8STUXuNcVivuX]; topics sanction; datasets ext_gb_coh_psc,ua_nsdc_sanctions
+09959270 | GR8 HAND BAGS LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Matthew Simon Grimm [Person NK-FHcp7g2KzXPws9xwyQ3iNU; topics sanction,debarment]
+10268748 | ERJM LIMITED | blocked (strict, on no list) | sanctioned | Companies House or OpenCorporates GB reference | Erjm Limited [NK-khWcJLdBgFBCHhyXjhuvNA]; topics sanction,debarment; datasets permid,us_sam_exclusions,us_ofac_sdn,us_trade_csl,opencorporates,ext_us_ofac_press_releases
+10355258 | G NED LTD | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | G NED LTD [oc-companies-gb-10355258]; topics sanction.control,sanction.linked; datasets ext_gb_coh_psc,ann_graph_topics; OpenSanctions owner path Delyan Peevski (75–100%)
+10408075 | ATLANTEAN TECHNOLOGY LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Lawrence Kanyuka Kingston [Person NK-kF4DiBuTr5xyyXzHz76Lfm; topics sanction,debarment]
+10430636 | NORD GOLD (UK) LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Nord Gold PLC [Company NK-kUFynAQLrnwv8xGnPRs8ZC; topics corp.disqual,sanction,debarment]
+10516219 | PORT CONNECT (UK) LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+10651658 | NEPTUNUS OVERSEAS LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Taher Abdul Kareem KAYYALI [Person NK-i93UcqRKkfhryG3SXSyBJy; topics sanction,corp.disqual,debarment]
+10704222 | INTERNATIONAL TRADING & LOGISTICS LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+10941603 | AL-BILAD FOR INVESTMENTS & FINANCE P.S.C LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+11162431 | IVAN PIZZA UK LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+11349695 | GLOBAL KINGPIN (IP HOLDCO) LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Rokas Karpavicius [Person NK-KBFbwPtEg88kXvs6dpYnTk; topics sanction,debarment]
+11764284 | SSA DIGITAL LTD | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | SSA DIGITAL LTD [oc-companies-gb-11764284]; topics sanction.control,sanction.linked; datasets ann_graph_topics,ext_gb_coh_psc; OpenSanctions owner path Mingming Wang (75–100%)
+12149841 | CK HUICHISON HOLDING CO., LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Pedram Pirouzan [Person NK-3pdhocPVNxUMSvsVBUE2qb; topics sanction]
+12360409 | VERITAS REALES INVESTMENT LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+12486053 | FOLLOW SOFT LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+12647668 | SUNNING COMMERCE GROUP LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Hossein Mohammad Rezaei [Person NK-PdzhrLGjeSe57WN3uiZt6w; topics sanction]
+13094578 | GALACTIC MONARCHY LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13114849 | SBERCOIN LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13172355 | BZ DIAMOND LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Solmaz Bani [Person NK-6zjaJdMf2SVvNxCU4Jghqv; topics sanction,export.control]
+13313724 | NIK GENERAL TRADING CO LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13355537 | GRANTEDGE TRADING INVESTMENT LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13525095 | PETRO WHITE LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Mr Morteza Rajabieslami [Person NK-4mQUSSqdJh5K4JUmWfkwLz; topics sanction,debarment]
+13597444 | AXIOMA CAPITAL LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+13604253 | VASSILIADES LEGAL LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Giorgos VASILIADIS [Person NK-WdA9CBhp7MDnrVfu3T9JZ3; topics sanction,debarment]
+13765113 | LOTUS UNIVERSAL U.K. LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+13791164 | AB GENERAL SERVICES LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13824660 | NEW STAR PR LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13917998 | 22 DIGITAL MARKET LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+13944293 | PAD FILM LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: ADONEV Philipp [Person NK-DGCbS7Pumsc4LmGyqAuQWY; topics sanction,debarment]
+14165580 | STRATTONVIEW PROPERTIES LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Seyed Naiemaei Badroddin Moosavi [Person NK-iWNA2SJZ3BeHf77DrnzMNq; topics sanction,export.control,crime.terror]
+14309916 | BO XING LONDON LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+14314220 | THE MOMENT FLOWERS LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+14390870 | JOHH UK LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: HANAFIN John Desmond [Person NK-J8jgkCHwfHRENRciqufrY6; topics sanction,debarment]
+14751342 | PACTUM LONDON LIMITED | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | PACTUM LONDON LIMITED [oc-companies-gb-14751342]; topics sanction.control,sanction.linked; datasets ext_gb_coh_psc,ann_graph_topics; OpenSanctions owner path Mr Ka On Kong (75–100%)
+14754364 | SHIVA LONDON LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Mr Ka On Kong [Person Q140626771; topics sanction]
+14857206 | CFS MANAGEMEN LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+14857587 | FRACTAL SHIPPING UK LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Mathieu Alain Michel Philippe [Person NK-j2eLR9ZSZ3a2EJBdVeCpEo; topics sanction,debarment]
+14885203 | VNV MARINE LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Vikrant BHARDWAJ [Person NK-Bj5ZTUSxJ5YjuxTYBzd9hh; topics sanction,debarment]
+14969000 | TDP MACHINERY LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Shen Xingbiao [Person NK-2dp9PBREqXGC4E7XWHVvM7; topics sanction,debarment]
+15025193 | WANJIANG LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Mingjing Wang [Person NK-WmShtoC2JzeHnn8WdpqBmb; topics sanction,debarment]
+15738209 | NIPPON ZAKKAYA LIMITED | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | NIPPON ZAKKAYA LIMITED [oc-companies-gb-15738209]; topics sanction.control,sanction.linked; datasets ann_graph_topics,ext_gb_coh_psc; OpenSanctions owner path Mr Ka On Kong (75–100%)
+15789438 | POKER WORLD LTD | blocked (strict, on no list) | not in OpenSanctions | none | 
+15828824 | Serac Investment Limited | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Leon Agnes Yves Demasure [Person NK-ARrREyucoC7fRzuDPxvReZ; topics sanction,debarment]
+16068295 | CLOUDSCAPE LONDON LIMITED | blocked (strict, on no list) | not in OpenSanctions | none | 
+16197847 | VAXXO GROUP LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Mateo Andres Duque Botero [Person NK-bA3g7zcBuv3yVVAAWCfA8t; topics sanction,export.control,corp.disqual,debarment]
+16222045 | BL HOSPITALITY LTD | blocked (strict, on no list) | not in OpenSanctions | none | company number seen only in PSC referent on: Brendon Luo [Person NK-fPGRHj8py6NJa2BuiZLBLK; topics sanction]
+17049990 | ATAVITA FOODS LTD | blocked (strict, on no list) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | ATAVITA FOODS LTD [oc-companies-gb-17049990]; topics sanction.control,export.control.linked,sanction.linked; datasets ann_graph_topics,ext_gb_coh_psc; OpenSanctions owner path Mr Yusuf Ibrahimi (50–75%)
+SE000102 | Nord Gold Se | blocked (strict, on no list) | sanctioned | exact normalised name (no number match flagged) | Nord Gold PLC [NK-kUFynAQLrnwv8xGnPRs8ZC]; topics corp.disqual,sanction,debarment; datasets permid,us_sam_exclusions,us_trade_csl,ca_dfatd_sema_sanctions,gb_coh_disqualified,opencorporates,gb_fcdo_sanctions,us_ofac_sdn,ua_nsdc_sanctions,ext_gleif,ua_war_sanctions,ext_ru_egrul
+08892983 | MTP GAS LIMITED | blocked (name-only lead) | not in OpenSanctions | none | 
+10260973 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+11153481 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+11450121 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+11481167 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+12518487 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+13167619 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+13559391 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+13621108 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+13682896 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+13793680 | DSRR LIMITED | blocked (name-only lead) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | DSRR LIMITED [oc-companies-gb-13793680]; topics sanction.control,sanction.linked; datasets ext_gb_coh_psc,ann_graph_topics; OpenSanctions owner path Jian Yang (75–100%)
+14061058 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+14253747 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+14451512 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+14452429 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+14712300 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | company number seen only in PSC referent on: Jian Yang [Person NK-d5soduLQ3HdCdjvGSHe6cf; topics sanction,debarment]
+14868249 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+15189878 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | company number seen only in PSC referent on: Abdul Saboor [Person NK-hedZqp5zDVqAqmZLNN7mGk; topics sanction,export.control]
+15505758 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+15532549 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+15724261 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+15842968 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+15848456 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+16432548 | (no name in results) | blocked (name-only lead) | not in OpenSanctions | none | 
+16660813 | 338 TRAVEL LTD | blocked (name-only lead) | controlled (topic sanction.control) | registrationNumber (jurisdiction gb) | 338 TRAVEL LTD [oc-companies-gb-16660813]; topics sanction.control,export.control.linked,sanction.linked; datasets ext_gb_coh_psc,ann_graph_topics; OpenSanctions owner path Abdul Saboor (75–100%)
+16758672 | CANOVA TECH LIMITED | blocked (name-only lead) | not in OpenSanctions | none | 
+17326203 | AASK MEDICAL LIMITED | blocked (name-only lead) | not in OpenSanctions | none | 
+17463315 | LUMÉRA BEAUTY & AESTHETICS LTD | blocked (name-only lead) | not in OpenSanctions | none | 

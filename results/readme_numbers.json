@@ -1,6 +1,6 @@
 {
-  "checks": 41,
-  "claims": 58,
+  "checks": 47,
+  "claims": 70,
   "disagreements": [],
   "numbers": [
     {
@@ -9,23 +9,23 @@
         "results/ofac50_counts.txt"
       ],
       "values": {
-        "blocked": "25",
-        "listed": "16",
-        "no_list": "9",
-        "company_blocked": "9",
+        "blocked": "109",
+        "listed": "34",
+        "no_list": "75",
+        "company_blocked": "10",
         "company_listed": "5"
       },
       "claims": [
         {
-          "readme_text": "25 UK companies are blocked under the OFAC 50% rule. 9 of them are on no list, so a list lookup finds 16 (`results/ofac50_counts.txt`)",
+          "readme_text": "109 UK companies are blocked under the OFAC 50% rule. 75 of them are on no list, so a list lookup finds 34 (`results/ofac50_counts.txt`)",
           "in_readme": true
         },
         {
-          "readme_text": "| UK companies blocked under the OFAC 50% rule | 25, of which a list lookup finds 16 (through listed companies only: 9, of which 5) |",
+          "readme_text": "| UK companies blocked under the OFAC 50% rule | 109, of which a list lookup finds 34 (through listed companies only: 10, of which 5) |",
           "in_readme": true
         },
         {
-          "readme_text": "A list lookup finds 16 of the 25 because those 16 are listed themselves. The other 9 are blocked and on no list.",
+          "readme_text": "A list lookup finds 34 of the 109 because those 34 are listed themselves. The other 75 are blocked and on no list.",
           "in_readme": true
         }
       ]
@@ -51,7 +51,7 @@
           "in_readme": true
         },
         {
-          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock) | 59 against 42 |",
+          "readme_text": "(DeepSeek V3.2 on Amazon Bedrock; run on the 3 Dec store, see [The A/B](#the-ab-one-model-with-and-without-the-graph)) | 59 against 42 |",
           "in_readme": true
         }
       ]
@@ -142,19 +142,19 @@
         "results/sanctions_verdict_counts.txt"
       ],
       "values": {
-        "verdicts": "37",
-        "ofac_not_uk": "15",
-        "both": "10",
-        "uk_only": "5",
-        "company_ofac_not_uk": "5"
+        "verdicts": "175",
+        "ofac_not_uk": "85",
+        "both": "24",
+        "uk_only": "51",
+        "company_ofac_not_uk": "6"
       },
       "claims": [
         {
-          "readme_text": "| 15 of 37 (5 of 15 counting listed companies only) |",
+          "readme_text": "| 85 of 175 (6 of 85 counting listed companies only) |",
           "in_readme": true
         },
         {
-          "readme_text": "37 companies have a verdict under OFAC or the UK test: 15 OFAC blocked and not owned or controlled under the UK test, 10 both, 5 UK only",
+          "readme_text": "175 companies have a verdict under OFAC or the UK test: 85 OFAC blocked and not owned or controlled under the UK test, 24 both, 51 UK only",
           "in_readme": true
         }
       ]
@@ -165,29 +165,32 @@
         "results/four_regime_counts.txt"
       ],
       "values": {
-        "any": "51",
-        "ofac": "25",
-        "uk": "15",
-        "eu": "12",
-        "eu_only": "12",
+        "any": "186",
+        "ofac": "109",
+        "uk": "75",
+        "eu": "22",
+        "eu_only": "11",
         "disagree": "0",
-        "disagree_2": "42",
-        "ofac_only": "15",
-        "ofac_uk": "10",
-        "uk_only": "5",
-        "eu_pattern": "12"
+        "disagree_2": "171",
+        "ofac_only": "84",
+        "ofac_uk": "21",
+        "uk_only": "44",
+        "eu_pattern": "11",
+        "uk_eu": "7",
+        "all_three": "3",
+        "ofac_eu": "1"
       },
       "claims": [
         {
-          "readme_text": "| UK companies owned or controlled under the EU test with no OFAC or UK verdict | 12 |",
+          "readme_text": "| UK companies owned or controlled under the EU test with no OFAC or UK verdict | 11 |",
           "in_readme": true
         },
         {
-          "readme_text": "51 companies have a verdict under at least one of OFAC, UK and EU, with every person lead counted: 25 OFAC blocked, 15 UK owned or controlled, 12 EU owned or controlled.",
+          "readme_text": "186 companies have a verdict under at least one of OFAC, UK and EU: 109 OFAC blocked, 75 UK owned or controlled, 22 EU owned or controlled. 3 have a verdict under all three",
           "in_readme": true
         },
         {
-          "readme_text": "51 UK companies have a verdict under the OFAC, UK or EU rule, and the regimes disagree on 42 of them: 15 are blocked under OFAC only, 10 under OFAC and the UK test, 5 under the UK test only, 12 under the EU test only, and none under all three (`results/four_regime_counts.txt`)",
+          "readme_text": "186 UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three.",
           "in_readme": true
         }
       ]
@@ -198,24 +201,24 @@
         "results/graph_counts.txt"
       ],
       "values": {
-        "companies": "1013613",
-        "external": "290691"
+        "companies": "1014823",
+        "external": "291398"
       },
       "claims": [
         {
-          "readme_text": "Search any of the 1,013,613 UK companies from the home page",
+          "readme_text": "Search any of the 1,014,823 UK companies from the home page",
           "in_readme": true
         },
         {
-          "readme_text": "The whole UK graph (1,013,613 companies)",
+          "readme_text": "The whole UK graph (1,014,823 companies)",
           "in_readme": true
         },
         {
-          "readme_text": "| Company | 1,013,613 |",
+          "readme_text": "| Company | 1,014,823 |",
           "in_readme": true
         },
         {
-          "readme_text": "Of the 1,013,613 Company nodes, 290,691 are foreign or unresolved owners",
+          "readme_text": "Of the 1,014,823 Company nodes, 291,398 are foreign or unresolved owners",
           "in_readme": true
         }
       ]
@@ -264,13 +267,13 @@
         "results/usefulness.txt"
       ],
       "values": {
-        "population": "460100",
+        "population": "460103",
         "confirmed": "124085",
         "confirmed_2": "26.97"
       },
       "claims": [
         {
-          "readme_text": "| 124,085 of 460,100 (26.97%) |",
+          "readme_text": "| 124,085 of 460,103 (26.97%) |",
           "in_readme": true
         }
       ]
@@ -281,11 +284,11 @@
         "results/memo_timing.txt"
       ],
       "values": {
-        "median": "15.1"
+        "median": "31.2"
       },
       "claims": [
         {
-          "readme_text": "| 15.1 ms |",
+          "readme_text": "| 31.2 ms |",
           "in_readme": true
         }
       ]
@@ -296,11 +299,11 @@
         "results/store_info.json"
       ],
       "values": {
-        "bytes": "101961728"
+        "bytes": "102264832"
       },
       "claims": [
         {
-          "readme_text": "| Store size | 101,961,728 bytes |",
+          "readme_text": "| Store size | 102,264,832 bytes |",
           "in_readme": true
         }
       ]
@@ -360,12 +363,12 @@
         "results/independent_walk.txt"
       ],
       "values": {
-        "agree": "337",
-        "agree_2": "337"
+        "agree": "475",
+        "agree_2": "475"
       },
       "claims": [
         {
-          "readme_text": "| Independent plain-Python walk agrees with the store | 337 of 337 companies |",
+          "readme_text": "| Independent plain-Python walk agrees with the store | 475 of 475 companies |",
           "in_readme": true
         }
       ]
@@ -496,12 +499,12 @@
         "results/incomplete_counts.txt"
       ],
       "values": {
-        "incomplete": "434278",
-        "incomplete_2": "42.84"
+        "incomplete": "434370",
+        "incomplete_2": "42.80"
       },
       "claims": [
         {
-          "readme_text": "| Companies labelled INCOMPLETE | 434,278 (42.84%) |",
+          "readme_text": "| Companies labelled INCOMPLETE | 434,370 (42.80%) |",
           "in_readme": true
         }
       ]
@@ -528,12 +531,12 @@
         "results/one_away_counts.txt"
       ],
       "values": {
-        "shown": "732893",
+        "shown": "733781",
         "shown_2": "72.31"
       },
       "claims": [
         {
-          "readme_text": "| Companies with a One designation away section | 732,893 (72.31%) |",
+          "readme_text": "| Companies with a One designation away section | 733,781 (72.31%) |",
           "in_readme": true
         }
       ]
@@ -592,12 +595,12 @@
         "results/cypher_gate.txt"
       ],
       "values": {
-        "passed": "51",
-        "passed_2": "51"
+        "passed": "53",
+        "passed_2": "53"
       },
       "claims": [
         {
-          "readme_text": "| Cypher gate, statements and recipes | 51 of 51 |",
+          "readme_text": "| Cypher gate, statements and recipes | 53 of 53 |",
           "in_readme": true
         }
       ]
@@ -723,12 +726,12 @@
         "results/web_link_check.txt"
       ],
       "values": {
-        "links": "77",
-        "links_2": "77"
+        "links": "100",
+        "links_2": "100"
       },
       "claims": [
         {
-          "readme_text": "| Linked repo paths and routes that exist | 77 of 77 |",
+          "readme_text": "| Linked repo paths and routes that exist | 100 of 100 |",
           "in_readme": true
         }
       ]
@@ -779,6 +782,145 @@
       "claims": [
         {
           "readme_text": "(performance, accessibility, best practices, SEO) | 100, 100, 100, 100 |",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Ended-stake parity",
+      "sources": [
+        "results/ceased_chain_parity.txt"
+      ],
+      "values": {
+        "agree": "569",
+        "agree_2": "569"
+      },
+      "claims": [
+        {
+          "readme_text": "| Owners on the designation date, page against CLI, every company whose chain crosses an ended stake | 569 of 569 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "For every one of the 569 companies whose chain crosses an ended stake, the page and the CLI give the same owners on the designation date: 569 of 569",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Set a record aside",
+      "sources": [
+        "results/setaside_check.txt"
+      ],
+      "values": {
+        "agree": "109",
+        "agree_2": "109"
+      },
+      "claims": [
+        {
+          "readme_text": "against the support set | 109 of 109 blocked companies |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "(109 of 109, `scripts/setaside_check.mjs`",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Memo plans",
+      "sources": [
+        "results/memo_plans.txt"
+      ],
+      "values": {
+        "explain": "45",
+        "explain_2": "45",
+        "profile": "45",
+        "profile_2": "45"
+      },
+      "claims": [
+        {
+          "readme_text": "run in the page | 45 of 45 |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "45 of 45 statements on three companies return a plan and a profile",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "SQL baseline",
+      "sources": [
+        "results/sql_baseline.txt"
+      ],
+      "values": {
+        "relate": "109",
+        "relate_2": "127",
+        "sqlite_unrolled": "109",
+        "sqlite_unrolled_2": "127",
+        "sqlite_fixpoint": "109",
+        "sqlite_fixpoint_2": "127",
+        "duckdb_unrolled": "109",
+        "duckdb_unrolled_2": "127",
+        "duckdb_key": "109",
+        "duckdb_key_2": "127"
+      },
+      "claims": [
+        {
+          "readme_text": "| 109 blocked in every SQL form, the same companies as Relate |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "SQLite and DuckDB find the same 109 blocked companies and the same 127 at an upper bound of 50% or more as Relate",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Mutation test",
+      "sources": [
+        "results/mutation_check.txt"
+      ],
+      "values": {
+        "agree": "19618",
+        "agree_2": "19642",
+        "bound": "24",
+        "bound_2": "24",
+        "unexplained": "0"
+      },
+      "claims": [
+        {
+          "readme_text": "| 19,618 of 19,642; the other 24 sit deeper than the statement's 6 hops |",
+          "in_readme": true
+        },
+        {
+          "readme_text": "They agree on 19,618 of 19,642 controls and mutants. All 24 others",
+          "in_readme": true
+        },
+        {
+          "readme_text": "and cut to the same bound the walk agrees on all 24 (`results/mutation_check.txt`)",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "Citation check",
+      "sources": [
+        "results/citecheck.txt"
+      ],
+      "values": {
+        "graph": "500",
+        "graph_2": "500",
+        "graph_3": "494",
+        "graph_4": "98.8",
+        "flat": "317",
+        "flat_2": "315",
+        "flat_3": "307",
+        "flat_4": "96.8"
+      },
+      "claims": [
+        {
+          "readme_text": "With LinkMap, both models cited 500 records: 500 resolve and 494 say what was claimed (98.8%). Without it, 317: 315 resolve and 307 say what was claimed (96.8%).",
           "in_readme": true
         }
       ]
