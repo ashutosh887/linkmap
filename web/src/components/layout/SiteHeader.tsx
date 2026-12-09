@@ -13,7 +13,7 @@ const MobileMenu = lazy(() => import('./MobileMenu'));
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors duration-150',
+    'inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 lg:px-3',
     isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
   );
 
@@ -29,7 +29,7 @@ export function SiteHeader() {
   const [requested, setRequested] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className={cn(CONTAINER, 'flex h-16 items-center justify-between gap-6')}>
+      <div className={cn(CONTAINER, 'flex h-16 items-center justify-between gap-4 lg:gap-6')}>
         <Link to="/" className="-mx-1 inline-flex min-h-11 min-w-11 items-center rounded-md px-1 text-foreground" aria-label="LinkMap home">
           <Wordmark />
         </Link>
@@ -44,7 +44,7 @@ export function SiteHeader() {
           <a href={site.repoUrl} aria-label="LinkMap on GitHub" className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'text-muted-foreground hover:text-foreground')}>
             <GithubMark className="size-5" />
           </a>
-          <Link to="/screen" className={cn(buttonVariants({ size: 'sm' }), 'min-h-11 px-4')}>
+          <Link to="/screen" className={cn(buttonVariants({ size: 'sm' }), 'min-h-11 px-4 max-lg:hidden')}>
             Screen a company
           </Link>
         </div>

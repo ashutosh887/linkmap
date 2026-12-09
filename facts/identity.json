@@ -1,0 +1,42 @@
+{
+  "name": "LinkMap",
+  "tagline": "Who owns a company, and do sanctions reach it",
+  "github_description": "Finds companies the OFAC 50% rule and the UK and EU tests block through ownership chains, when no list names them. UK, Latvia, Estonia and Slovakia registers, each a Relate store; in other countries, companies with an LEI through their declared GLEIF parents.",
+  "live_url": "https://trylinkmap.vercel.app",
+  "repo_url": "https://github.com/ashutosh887/linkmap",
+  "topics": [
+    "aml",
+    "beneficial-ownership",
+    "companies-house",
+    "compliance",
+    "cypher",
+    "eu-sanctions",
+    "gleif",
+    "graph-data-science",
+    "graph-database",
+    "kyc",
+    "lei",
+    "mcp",
+    "neo4j",
+    "ofac",
+    "ownership-graph",
+    "relate",
+    "relate-neo4j-hackathon",
+    "sanctions",
+    "sanctions-screening",
+    "webassembly"
+  ],
+  "hackathon": "Relate by Neo4j Hackathon",
+  "licence": "MIT",
+  "disclaimer": "Not legal advice. LinkMap gives a compliance analyst leads to review, and you can re-run every line.",
+  "relate_note": "Built on Relate, the embedded Cypher graph database.",
+  "store_url": "https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl",
+  "demo_company": {
+    "number": "03818835",
+    "name": "VOLGA-DNEPR UK LTD."
+  },
+  "forbidden_phrases": [
+    "worldwide",
+    "OpenSanctions misses"
+  ]
+}

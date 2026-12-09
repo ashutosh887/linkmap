@@ -2,6 +2,7 @@ import { describeEu, describeOfac, describeUk, designationView, euView, ofacView
 import { incompleteCount } from '@/engine/incomplete';
 import { band, keepDate } from '@/lib/format';
 import type { Memo } from '@/engine/types';
+import { formatCompanyName } from '@/lib/companyName';
 import { OFAC_WORDS, UK_WORDS } from './helpers';
 
 const NOT_LOADED_WORD = 'Not loaded';
@@ -40,6 +41,12 @@ export function designationFindings(memo: Memo): { lines: string[]; divestments:
   for (const party of designationView(memo.onDesignationDate)) {
     for (const owner of party.owners) {
       if (owner.lo == null || owner.hi == null) continue;
+      if (party.lead) {
+        const holder = owner.name === party.party ? 'It' : formatCompanyName(owner.name);
+        const after = owner.ceasedOn ? `; the stake ended ${keepDate(owner.ceasedOn)}` : ' and still holds it';
+        lines.push(`A lead, not a designation: ${formatCompanyName(party.party)} shares a name with the UK list entry ${party.designation} (${party.strengthWords}). ${holder} held ${band(owner.lo, owner.hi)} on that entry's designation date (${keepDate(party.designatedOn)})${after}.`);
+        continue;
+      }
       const holder = owner.name === party.party ? 'A UK-designated owner' : `An owner of the UK-designated ${party.party}`;
       const held = `${holder} held ${band(owner.lo, owner.hi)} on the designation date (${keepDate(party.designatedOn)})`;
       if (!owner.ceasedOn) {

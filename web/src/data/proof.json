@@ -1,7 +1,103 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "ofacModified": "2026-12-07",
  "companies": {
+  "10268748": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10268748"
+    },
+    {
+     "kind": "ofac",
+     "entry": "39593"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Matthew Grimm",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10355258": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10355258"
+    },
+    {
+     "kind": "ofac",
+     "entry": "32059"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Delyan Peevski",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10408075": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10408075"
+    },
+    {
+     "kind": "ofac",
+     "entry": "49760"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Lawrence Kanyuka Kingston",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10410781": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10410781"
+    },
+    {
+     "kind": "ofac",
+     "entry": "49760"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Lawrence Kanyuka Kingston",
+      "still": true
+     }
+    ]
+   }
+  },
   "10430636": {
    "records": 2,
    "deciding": [
@@ -17,6 +113,162 @@
     "listed": [
      {
       "party": "Nord Gold Plc",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10516219": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10516219"
+    },
+    {
+     "kind": "ofac",
+     "entry": "58961"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Pedro Ortega Jones",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10651658": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10651658"
+    },
+    {
+     "kind": "ofac",
+     "entry": "48306"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Taher Al Kayali",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10704222": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10704222"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52075"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr. Andrejs Carenoks",
+      "still": true
+     }
+    ]
+   }
+  },
+  "10941603": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "10941603"
+    },
+    {
+     "kind": "ofac",
+     "entry": "24541"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Aras Kareem",
+      "still": true
+     }
+    ]
+   }
+  },
+  "11162431": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "11162431"
+    },
+    {
+     "kind": "ofac",
+     "entry": "26543"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr. Mohammad Ebrahimi",
+      "still": true
+     }
+    ]
+   }
+  },
+  "11349695": {
+   "records": 4,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "11349695"
+    },
+    {
+     "kind": "psc",
+     "company": "11349695"
+    },
+    {
+     "kind": "ofac",
+     "entry": "51400"
+    },
+    {
+     "kind": "ofac",
+     "entry": "51413"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr David Thackray",
+      "still": true
+     },
+     {
+      "party": "Mr Rokas Karpis",
       "still": true
      }
     ]
@@ -46,6 +298,78 @@
     ]
    }
   },
+  "11751545": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "11751545"
+    },
+    {
+     "kind": "ofac",
+     "entry": "29623"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Mahmoud Madanipour",
+      "still": true
+     }
+    ]
+   }
+  },
+  "11764284": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "11764284"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45404"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Mingming Wang",
+      "still": true
+     }
+    ]
+   }
+  },
+  "11887236": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "11887236"
+    },
+    {
+     "kind": "ofac",
+     "entry": "49828"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Alexandre Orloff",
+      "still": true
+     }
+    ]
+   }
+  },
   "12122640": {
    "records": 2,
    "deciding": [
@@ -65,6 +389,198 @@
     "listed": [
      {
       "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12146985": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12146985"
+    },
+    {
+     "kind": "ofac",
+     "entry": "27590"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ashraf Seedahmed Hussein Ali",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12149841": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12149841"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57493"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Pedram Pirouzan",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12310562": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12310562"
+    },
+    {
+     "kind": "ofac",
+     "entry": "46871"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Dr Fadi Gazogli",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12360409": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12360409"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57957"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ali Ansari",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12447296": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12447296"
+    },
+    {
+     "kind": "ofac",
+     "entry": "28928"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Ms Olga Maria Zepeda Esparza",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12486053": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12486053"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45065"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Alireza Abedinejad",
+      "still": true
+     }
+    ]
+   }
+  },
+  "12647668": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "12647668"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57494"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Hossein Mohammadrezaei",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13094578": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13094578"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45048"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Miss Anna Okroyan",
       "still": true
      }
     ]
@@ -94,8 +610,56 @@
     ]
    }
   },
-  "13287342": {
+  "13114849": {
    "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13114849"
+    },
+    {
+     "kind": "ofac",
+     "entry": "34796"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Herman Gref",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13172355": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13172355"
+    },
+    {
+     "kind": "ofac",
+     "entry": "58188"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Solmaz Bani",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13287342": {
+   "records": 4,
    "deciding": [
     {
      "kind": "psc",
@@ -107,10 +671,14 @@
     }
    ],
    "live": {
-    "hops": 1,
-    "matching": 1,
+    "hops": 2,
+    "matching": 2,
     "intact": true,
     "listed": [
+     {
+      "party": "Mr Alexey Mordashov",
+      "still": true
+     },
      {
       "party": "Mrs Marina Aleksandrovna Mordashova",
       "still": true
@@ -118,16 +686,16 @@
     ]
    }
   },
-  "13337949": {
+  "13313724": {
    "records": 2,
    "deciding": [
     {
      "kind": "psc",
-     "company": "13337949"
+     "company": "13313724"
     },
     {
      "kind": "ofac",
-     "entry": "55956"
+     "entry": "57493"
     }
    ],
    "live": {
@@ -136,119 +704,295 @@
     "intact": true,
     "listed": [
      {
-      "party": "Mr Zhongbiao Zhu",
+      "party": "Mr Pedram Pirouzan",
       "still": true
      }
     ]
    }
   },
-  "13636430": {
-   "records": 3,
+  "13355537": {
+   "records": 2,
    "deciding": [
     {
      "kind": "psc",
-     "company": "13337949"
-    },
-    {
-     "kind": "psc",
-     "company": "13636430"
+     "company": "13355537"
     },
     {
      "kind": "ofac",
-     "entry": "55956"
+     "entry": "35283"
     }
    ],
    "live": {
-    "hops": 2,
-    "matching": 2,
+    "hops": 1,
+    "matching": 1,
     "intact": true,
     "listed": [
      {
-      "party": "Mr Zhongbiao Zhu",
+      "party": "Mr Alisher Burkhanovich Usmanov",
       "still": true
      }
     ]
    }
   },
-  "13645992": {
-   "records": 3,
+  "13525095": {
+   "records": 2,
    "deciding": [
     {
      "kind": "psc",
-     "company": "13337949"
-    },
-    {
-     "kind": "psc",
-     "company": "13645992"
+     "company": "13525095"
     },
     {
      "kind": "ofac",
-     "entry": "55956"
+     "entry": "37920"
     }
    ],
    "live": {
-    "hops": 2,
-    "matching": 2,
+    "hops": 1,
+    "matching": 1,
     "intact": true,
     "listed": [
      {
-      "party": "Mr Zhongbiao Zhu",
+      "party": "Morteza Rajabieslami",
       "still": true
      }
     ]
    }
   },
-  "13648003": {
-   "records": 3,
+  "13597444": {
+   "records": 2,
    "deciding": [
     {
      "kind": "psc",
-     "company": "13337949"
-    },
-    {
-     "kind": "psc",
-     "company": "13648003"
+     "company": "13597444"
     },
     {
      "kind": "ofac",
-     "entry": "55956"
+     "entry": "53076"
     }
    ],
    "live": {
-    "hops": 2,
-    "matching": 2,
+    "hops": 1,
+    "matching": 1,
     "intact": true,
     "listed": [
      {
-      "party": "Mr Zhongbiao Zhu",
+      "party": "Mr Aleksandr Ntifo-Siao",
       "still": true
      }
     ]
    }
   },
-  "13788264": {
-   "records": 3,
+  "13604253": {
+   "records": 2,
    "deciding": [
     {
      "kind": "psc",
-     "company": "13337949"
-    },
-    {
-     "kind": "psc",
-     "company": "13788264"
+     "company": "13604253"
     },
     {
      "kind": "ofac",
-     "entry": "55956"
+     "entry": "42067"
     }
    ],
    "live": {
-    "hops": 2,
-    "matching": 2,
+    "hops": 1,
+    "matching": 1,
     "intact": true,
     "listed": [
      {
-      "party": "Mr Zhongbiao Zhu",
+      "party": "Mr Giorgos Vassiliades",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13765113": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13765113"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57075"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Seyed Badroddin Naiemaeimoosavi",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13791164": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13791164"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52075"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr. Andrejs Bradens",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13808616": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13808616"
+    },
+    {
+     "kind": "ofac",
+     "entry": "48185"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Miss Aozma Sultana",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13824660": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13824660"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13917998": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13917998"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52074"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Miss Elena Chirkinyan",
+      "still": true
+     }
+    ]
+   }
+  },
+  "13944293": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "13944293"
+    },
+    {
+     "kind": "ofac",
+     "entry": "40564"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Filipp Sergeevich Adonyev",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14165580": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14165580"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57075"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Seyed Badroddin Naiemaeimoosavi",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14174361": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14174361"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57175"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Janelyn Eusebio Emperador",
       "still": true
      }
     ]
@@ -278,12 +1022,108 @@
     ]
    }
   },
+  "14309916": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14309916"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14314220": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14314220"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14390870": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14390870"
+    },
+    {
+     "kind": "ofac",
+     "entry": "43085"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr John Desmond Hanafin",
+      "still": true
+     }
+    ]
+   }
+  },
   "14575184": {
    "records": 2,
    "deciding": [
     {
      "kind": "psc",
      "company": "14575184"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14751342": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14751342"
     },
     {
      "kind": "ofac",
@@ -326,12 +1166,228 @@
     ]
    }
   },
+  "14754364": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14754364"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14857206": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14857206"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52075"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr. Andrejs Bradens",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14857587": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14857587"
+    },
+    {
+     "kind": "ofac",
+     "entry": "54884"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Mathieu Alain Michel Philippe",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14885203": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14885203"
+    },
+    {
+     "kind": "ofac",
+     "entry": "54683"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Vikrant Bhardwaj",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14969000": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14969000"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45312"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Xingbiao Shen",
+      "still": true
+     }
+    ]
+   }
+  },
+  "14992620": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "14992620"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "15025193": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15025193"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45410"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Mingjing Wang",
+      "still": true
+     }
+    ]
+   }
+  },
   "15217074": {
    "records": 2,
    "deciding": [
     {
      "kind": "psc",
      "company": "15217074"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "15738209": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15738209"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "15789438": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15789438"
     },
     {
      "kind": "ofac",
@@ -374,6 +1430,30 @@
     ]
    }
   },
+  "15828824": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "15828824"
+    },
+    {
+     "kind": "ofac",
+     "entry": "54898"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Yves Demasure",
+      "still": true
+     }
+    ]
+   }
+  },
   "15928462": {
    "records": 2,
    "deciding": [
@@ -393,6 +1473,198 @@
     "listed": [
      {
       "party": "Mr Oscar Guillermo Juraidini Silva",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16068295": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16068295"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16177824": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16177824"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16187338": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16187338"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16197847": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16197847"
+    },
+    {
+     "kind": "ofac",
+     "entry": "56541"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mateo Andres Duque Botero",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16222045": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16222045"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57522"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Brendon Luo",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16229981": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16229981"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "16649099": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "16649099"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57850"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ka On Kong",
+      "still": true
+     }
+    ]
+   }
+  },
+  "17049990": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "17049990"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57696"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Yusuf Ibrahimi",
       "still": true
      }
     ]
@@ -461,6 +1733,30 @@
     "listed": [
      {
       "party": "KALA LIMITED",
+      "still": true
+     }
+    ]
+   }
+  },
+  "01862433": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "01862433"
+    },
+    {
+     "kind": "ofac",
+     "entry": "35323"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Ms Maria Shuvalova",
       "still": true
      }
     ]
@@ -574,6 +1870,205 @@
     ]
    }
   },
+  "03818835": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "03818835"
+    },
+    {
+     "kind": "ofac",
+     "entry": "50248"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr. Alexey Ivanovich Isaykin",
+      "still": true
+     }
+    ]
+   }
+  },
+  "04092367": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "04092367"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52181"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Maxim Viktorov",
+      "still": true
+     }
+    ]
+   }
+  },
+  "04110179": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "04110179"
+    },
+    {
+     "kind": "ofac",
+     "entry": "25396"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Islamic Republic Of Iran Shipping Lines",
+      "still": true
+     }
+    ]
+   }
+  },
+  "04375663": {
+   "records": 7,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "04375663"
+    }
+   ],
+   "live": {
+    "hops": 4,
+    "matching": 4,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Alexey Mordashov",
+      "still": true
+     },
+     {
+      "party": "Kirill Mordashov",
+      "still": true
+     },
+     {
+      "party": "Nikita Mordashov",
+      "still": true
+     }
+    ]
+   }
+  },
+  "04651294": {
+   "records": 8,
+   "deciding": [],
+   "live": {
+    "hops": 5,
+    "matching": 5,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Alexey Mordashov",
+      "still": true
+     },
+     {
+      "party": "Kirill Mordashov",
+      "still": true
+     },
+     {
+      "party": "Nikita Mordashov",
+      "still": true
+     }
+    ]
+   }
+  },
+  "04921104": {
+   "records": 7,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "04921104"
+    }
+   ],
+   "live": {
+    "hops": 4,
+    "matching": 4,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Alexey Mordashov",
+      "still": true
+     },
+     {
+      "party": "Kirill Mordashov",
+      "still": true
+     },
+     {
+      "party": "Nikita Mordashov",
+      "still": true
+     }
+    ]
+   }
+  },
+  "05012671": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "05012671"
+    },
+    {
+     "kind": "ofac",
+     "entry": "24283"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Oleg Deripaska",
+      "still": true
+     }
+    ]
+   }
+  },
+  "05266884": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "05266884"
+    },
+    {
+     "kind": "ofac",
+     "entry": "37920"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Morteza Rajabieslami",
+      "still": true
+     }
+    ]
+   }
+  },
   "05716547": {
    "records": 2,
    "deciding": [
@@ -589,6 +2084,549 @@
     "listed": [
      {
       "party": "Nord Gold Plc",
+      "still": true
+     }
+    ]
+   }
+  },
+  "05925572": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "05925572"
+    },
+    {
+     "kind": "ofac",
+     "entry": "20565"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Xiaohong Ma",
+      "still": true
+     }
+    ]
+   }
+  },
+  "06271520": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "06271520"
+    },
+    {
+     "kind": "ofac",
+     "entry": "57957"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ali Ansari",
+      "still": true
+     }
+    ]
+   }
+  },
+  "06354088": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "06354088"
+    },
+    {
+     "kind": "ofac",
+     "entry": "21555"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Kambiz Rostamian",
+      "still": true
+     }
+    ]
+   }
+  },
+  "07796811": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "07796811"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52498"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Meisam Emamjome",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08038774": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08038774"
+    },
+    {
+     "kind": "ofac",
+     "entry": "35976"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Dmitry Khotimskiy",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08151958": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08151958"
+    },
+    {
+     "kind": "ofac",
+     "entry": "46812"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Vladimir Kulemekov",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08227698": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08227698"
+    },
+    {
+     "kind": "ofac",
+     "entry": "27590"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Ashraf Hussein Ali",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08231927": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08231927"
+    },
+    {
+     "kind": "ofac",
+     "entry": "32178"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Abdul Jalil Mallah",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08431623": {
+   "records": 4,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08431623"
+    },
+    {
+     "kind": "psc",
+     "company": "08431623"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45044"
+    },
+    {
+     "kind": "ofac",
+     "entry": "45046"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mrs Alla Fedorovna Baban",
+      "still": true
+     },
+     {
+      "party": "Mr Mkrtich Okroyan",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08527079": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08527079"
+    },
+    {
+     "kind": "ofac",
+     "entry": "46813"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Tom Maria De Geetere",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08905411": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08905411"
+    },
+    {
+     "kind": "ofac",
+     "entry": "44581"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Raja Salame",
+      "still": true
+     }
+    ]
+   }
+  },
+  "08928434": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "08928434"
+    },
+    {
+     "kind": "ofac",
+     "entry": "44581"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Raja Salame",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09094767": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09094767"
+    },
+    {
+     "kind": "ofac",
+     "entry": "38052"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Murat Aliev",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09298925": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09298925"
+    },
+    {
+     "kind": "ofac",
+     "entry": "43421"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Yunhe Wang",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09314228": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09314228"
+    },
+    {
+     "kind": "ofac",
+     "entry": "47726"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Valerii Copeichin",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09375989": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09375989"
+    },
+    {
+     "kind": "ofac",
+     "entry": "52075"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr. Andrejs Carenoks",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09468908": {
+   "records": 3,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09605430"
+    },
+    {
+     "kind": "psc",
+     "company": "09468908"
+    },
+    {
+     "kind": "ofac",
+     "entry": "50248"
+    }
+   ],
+   "live": {
+    "hops": 2,
+    "matching": 2,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Alexey Isaykin",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09551744": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09551744"
+    },
+    {
+     "kind": "ofac",
+     "entry": "27988"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Taotao Zhang",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09605430": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09605430"
+    },
+    {
+     "kind": "ofac",
+     "entry": "50248"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Alexey Isaykin",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09745038": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09745038"
+    },
+    {
+     "kind": "ofac",
+     "entry": "29623"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Mahmoud Madanipour",
+      "still": true
+     }
+    ]
+   }
+  },
+  "09959270": {
+   "records": 2,
+   "deciding": [
+    {
+     "kind": "psc",
+     "company": "09959270"
+    },
+    {
+     "kind": "ofac",
+     "entry": "39593"
+    }
+   ],
+   "live": {
+    "hops": 1,
+    "matching": 1,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Matthew Simon Grimm",
+      "still": true
+     }
+    ]
+   }
+  },
+  "SE000102": {
+   "records": 6,
+   "deciding": [],
+   "live": {
+    "hops": 3,
+    "matching": 3,
+    "intact": true,
+    "listed": [
+     {
+      "party": "Mr Alexey Mordashov",
+      "still": true
+     },
+     {
+      "party": "Kirill Mordashov",
+      "still": true
+     },
+     {
+      "party": "Nikita Mordashov",
       "still": true
      }
     ]

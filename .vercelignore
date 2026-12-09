@@ -72,3 +72,10 @@ web/public/linkmap-web.json.gz
 !results/mutation_check.txt
 !results/citecheck.txt
 !results/ci_gate_example.txt
+!results/asof_replay.txt
+!results/console_guard_check.txt
+!results/facts.json
+!results/name_lead_effect.txt
+!results/opensanctions_control_check.txt
+!facts
+!facts/identity.json

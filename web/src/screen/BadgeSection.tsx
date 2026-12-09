@@ -69,7 +69,7 @@ export function BadgeSection({ memo, rulings }: { memo: Memo; rulings: Rulings }
       <p role="status" className="mt-2 min-h-5 text-sm">{status}</p>
       <Accordion className="mt-2 max-w-prose">
         <AccordionItem value="notes" className="border-0">
-          <AccordionTrigger className="py-2 font-sans text-sm">Limits of the badge</AccordionTrigger>
+          <AccordionTrigger className="min-h-11 py-2 font-sans text-sm">Limits of the badge</AccordionTrigger>
           <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
             A later designation or register change is not reflected, so treat an old badge as stale. It links to /screen/{memo.number}. A screening lead, not legal advice. When the memo is INCOMPLETE the badge shows its results in amber. GitHub strips inline data images from README files: download the SVG and commit it there. The HTML snippet works wherever inline images are allowed.
           </AccordionContent>

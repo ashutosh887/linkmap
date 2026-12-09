@@ -1,10 +1,14 @@
-import { caseStudies } from './cases';
+import { caseStudies, heroChain } from './cases';
+import { DEMO_COMPANY } from './demo';
+import { band } from '../lib/format';
 import {
-  agentAb, agentAbStore, ceasedParity, ciGate, citecheck, footprint, forecast, interactionLive, liveParity, liveSource, liveTiming, mcpQuestions, memoPlans,
-  mutation, of, ofac50, readmeCheck, receipts, regimes, setAside, sqlBaseline, upstream, whatIf,
+  agentAb, agentAbStore, asOf, ceasedParity, ciGate, citecheck, consoleGuard, controlFlags, footprint, forecast, interactionLive, liveParity, liveSource, liveTiming, mcpQuestions, memoPlans,
+  formatInteger, mutation, nameRules, of, ofac50, readmeCheck, receipts, regimes, setAside, sqlBaseline, upstream, whatIf,
 } from './measured';
 
 const coldSeconds = (liveTiming.coldMs / 1000).toFixed(1);
+const demoVia = heroChain.links.length > 1 ? ', and neither is the company that owns it' : '';
+const demoHolds = heroChain.links.length > 1 ? 'of the parent' : 'of it';
 
 export type Evidence =
   | { kind: 'file'; file: string }
@@ -32,7 +36,7 @@ export interface WalkStep {
   evidence: Evidence;
 }
 
-export const DEMO_COMPANY = '13645992';
+export { DEMO_COMPANY };
 const memo = `/screen/${DEMO_COMPANY}`;
 
 export const rubric: RubricLine[] = [
@@ -45,6 +49,7 @@ export const rubric: RubricLine[] = [
       { text: `${upstream.filed} issues filed against Relate itself: ${upstream.merged} fixed on main by the maintainers, ${upstream.posted} with our fix as a tested diff.`, evidence: { kind: 'file', file: 'results/relate_upstream.txt' } },
       { text: `An agent on relate serve --mcp --read-only --safe answers ${mcpQuestions} analyst questions in its own Cypher, and Relate refuses its write and its unbounded read.`, evidence: { kind: 'file', file: 'results/mcp_transcript.txt' } },
       { text: `Relate's own EXPLAIN and PROFILE for every memo statement, live in the page: Profile every memo statement shows rows, engine time, DB hits and Relate's notices. A check returned a plan for ${memoPlans.explained} of ${memoPlans.statements}.`, evidence: { kind: 'page', to: `${memo}#cypher`, label: 'The queries behind a memo' } },
+      { text: `The memo console runs any Cypher read-only: it asks Relate's EXPLAIN for the plan and refuses a write operator. ${consoleGuard.falseAllows} of ${consoleGuard.writes} writes got through, and the tab's store changed after ${consoleGuard.storeChanged} of ${consoleGuard.statements} statements.`, evidence: { kind: 'file', file: 'results/console_guard_check.txt' } },
       { text: 'Each Relate surface the memo uses, with the Cypher behind it and how to open the store in Neo4j or an agent.', evidence: { kind: 'page', to: '/how-it-works', label: 'How it works' } },
     ],
     run: 'relate --database ./linkmap.rl --read-only "MATCH (c:Company) RETURN count(c) AS companies"',
@@ -71,6 +76,9 @@ export const rubric: RubricLine[] = [
       { text: `${ofac50.confirmed} UK companies are blocked under the OFAC 50% rule. ${ofac50.unlisted} of them are on no list, so a list lookup finds ${ofac50.listed}.`, evidence: { kind: 'file', file: 'results/ofac50_counts.txt' } },
       { text: `On ${agentAb.questions} frozen questions, DeepSeek V3.2 answered ${agentAb.graph} right with LinkMap's graph tools and ${agentAb.flat} without them, in a paired test. The transcripts are from the 3 Dec store: ${agentAbStore.changed.length} of its ${agentAbStore.verdictQuestions} verdict questions have a different answer today.`, evidence: { kind: 'file', file: 'results/agent_ab_stats.txt' } },
       { text: `With no model call, ${citecheck.graph.says} of the ${citecheck.graph.cited} records the graph-arm answers cite say what the answer claims (${citecheck.graph.pct}); ${citecheck.flat.says} of ${citecheck.flat.cited} without LinkMap.`, evidence: { kind: 'file', file: 'results/citecheck.txt' } },
+      { text: `On the day the UK designated a party, ${formatInteger(asOf.reached)} companies became owned or controlled through it, and the UK list named ${asOf.namedOnTheDay} of them. Chelsea FC: owned or controlled on 10 March 2022, not the day before, not today.`, evidence: { kind: 'page', to: '/screen/01965149#as-of', label: 'Chelsea FC on a past date' } },
+      { text: `OpenSanctions tags ${controlFlags.total} UK companies as controlled by a sanctioned party, at any stake. LinkMap agrees on ${controlFlags.agrees}; ${controlFlags.outside} rest on owners on none of the OFAC, UK, EU or UN lists, and ${controlFlags.nameOnly} on a name the list's own birth date contradicts or cannot confirm. A flag is a lead; LinkMap gives the verdict.`, evidence: { kind: 'file', file: 'results/opensanctions_control_check.txt' } },
+      { text: `The same comparison found companies LinkMap missed: a register name that is the first and last name of a longer listed name, with the list's birth date agreeing. Matching those added ${nameRules.middleName} blocked companies, Nord Gold and Basic Element UK among them.`, evidence: { kind: 'file', file: 'results/name_lead_effect.txt' } },
       { text: `A CI gate: scripts/ci_gate.py exits ${ciGate.blockedExit} when a company on a counterparty list is blocked, and examples/ci-gate.yml fails the pull request.`, evidence: { kind: 'file', file: 'examples/ci-gate.yml' } },
       { text: `${caseStudies.length} real companies where a list lookup or a register page gives the wrong answer, each with its memo.`, evidence: { kind: 'page', to: '/cases', label: 'Cases' } },
     ],
@@ -108,14 +116,14 @@ export const walkthrough: WalkStep[] = [
     start: '0:00',
     seconds: 10,
     title: 'Open a blocked memo',
-    body: `Zhong Yun Ltd is on no list, and neither is the company that owns it. The summary gives the OFAC, UK and EU verdicts. The memo opened in ${coldSeconds} s on a cold load of the live site.`,
+    body: `${heroChain.name} is on no list${demoVia}. The summary gives the OFAC, UK and EU verdicts. The memo opened in ${coldSeconds} s on a cold load of the live site.`,
     evidence: { kind: 'page', to: memo, label: `Memo ${DEMO_COMPANY}` },
   },
   {
     start: '0:10',
     seconds: 15,
     title: 'Read the chain',
-    body: 'Mr Zhongbiao Zhu holds 75-100% of the parent, and his name and birth month and year match an OFAC entry. Select an owner in the graph to see the share bands multiplied along each hop.',
+    body: `${heroChain.owner} holds ${band(heroChain.links[0]?.lo ?? 0, heroChain.links[0]?.hi ?? 0)} ${demoHolds}, and the ${heroChain.matchedBy} match ${heroChain.entry}. Select the owner in the graph to see the band on each hop of its chain.`,
     evidence: { kind: 'page', to: `${memo}#graph`, label: 'The ownership graph' },
   },
   {

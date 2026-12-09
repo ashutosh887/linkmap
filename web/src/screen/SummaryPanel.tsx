@@ -38,7 +38,7 @@ export function SummaryPanel({ memo, rulings }: { memo: Memo; rulings: Rulings }
           </h2>
           {named ? null : (
             <p className="unnamed mt-2 text-sm text-muted-foreground">
-              Name not in the 1 Dec snapshot; <a href={`${REGISTER}${encodeURIComponent(memo.number)}`} className="link">see Companies House</a>.
+              Name not in the register snapshot; <a href={`${REGISTER}${encodeURIComponent(memo.number)}`} className="link">see Companies House</a>.
             </p>
           )}
           <p className="status-line mt-3 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">

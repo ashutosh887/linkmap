@@ -32,24 +32,56 @@ const band = (text) => {
 
 const section = (title) => log.push('', title);
 
-section('hero: Zhong Yun Ltd, 13645992');
-const zhongYun = tsvRow('sanctions_verdicts.tsv', '13645992');
-const hengYuZhu = tsvRow('sanctions_verdicts.tsv', '13337949');
-const [zhuMatch] = grab('person_matching.txt', /^ {2}OFAC SDN \d+ ZHU, Zhongbiao .*$/m);
-const zhuName = hengYuZhu.ofac_paths.split(' > ')[0];
+const demo = JSON.parse(readFileSync(join(web, '..', 'facts', 'identity.json'), 'utf8')).demo_company;
+section(`hero: facts/identity.json demo_company, ${demo.name}, ${demo.number}`);
+const demoRow = tsvRow('sanctions_verdicts.tsv', demo.number);
+const demoRegimes = tsvRow('four_regime_verdicts.tsv', demo.number);
+const supportBlock = read('support_set.txt').split(/\n(?=\d+\. )/).find((block) => block.includes(`(${demo.number}): aggregate`));
+if (!supportBlock) throw new Error(`support_set.txt has no entry for ${demo.number}`);
+note('support_set.txt', supportBlock.split('\n')[0]);
+const party = (text) => {
+  const [, name, id] = text.match(/^(.*?)(?: \(([^()]*)\))?$/);
+  return { name, id };
+};
+const holdings = [...supportBlock.matchAll(/^ {3}[-+] (.+?) -> (.+?) \((\w+)\), band (\d+)-(\d+)%, source:/gm)].map(([line, owner, to, toNumber, lo, hi]) => {
+  note('support_set.txt', line);
+  return { ownerText: owner, owner: party(owner), to, toNumber, lo: Number(lo), hi: Number(hi) };
+});
+const listings = [...supportBlock.matchAll(/^ {3}[-+] (.+?) -> (OFAC SDN \d+ [^[]+?) \[.*list match: \S+ \((\w+)\)/gm)].map(([line, owner, entry, strength]) => {
+  note('support_set.txt', line);
+  return { owner, entry, strength };
+});
+const chainUp = (number, seen) => {
+  for (const holding of holdings.filter((item) => item.toNumber === number)) {
+    const listing = listings.find((item) => item.owner === holding.ownerText);
+    if (listing) return { links: [holding], listing };
+    if (holding.owner.id && !seen.has(holding.owner.id)) {
+      const above = chainUp(holding.owner.id, new Set([...seen, holding.owner.id]));
+      if (above) return { links: [...above.links, holding], listing: above.listing };
+    }
+  }
+  return null;
+};
+const heroChain = chainUp(demo.number, new Set([demo.number]));
+if (!heroChain) throw new Error(`support_set.txt: no chain from ${demo.number} up to a listed party`);
+const demoStatus = read('register_status.txt').match(new RegExp(`^${demo.number} \\| [^|]+ \\| ([^|]+?) \\|`, 'm'));
+if (demoStatus) note('register_status.txt', demoStatus[0]);
+const heroOwner = heroChain.links[0].owner.name;
 const hero = {
-  number: '13645992',
-  name: zhongYun.name,
-  links: [
-    { from: zhuName, fromKind: 'Person', to: hengYuZhu.name, toNumber: '13337949', lo: Number(hengYuZhu.ofac_lo_pct), hi: Number(hengYuZhu.ofac_hi_pct) },
-    { from: hengYuZhu.name, fromKind: 'Company', to: zhongYun.name, toNumber: '13645992', lo: Number(zhongYun.ofac_lo_pct), hi: Number(zhongYun.ofac_hi_pct) },
-  ],
-  listed: { name: zhuName, directly: true },
-  effective: { owner: zhuName, lo: (Number(hengYuZhu.ofac_lo_pct) * Number(zhongYun.ofac_lo_pct)) / 100, hi: (Number(hengYuZhu.ofac_hi_pct) * Number(zhongYun.ofac_hi_pct)) / 100, verdict: 'confirmed' },
-  ofac: zhongYun.ofac_verdict,
-  uk: zhongYun.uk_verdict,
-  personMatch: /month and year agree/.test(zhuMatch) ? 'name and birth month and year agree' : 'name only',
-  sources: ['results/sanctions_verdicts.tsv', 'results/person_matching.txt'],
+  number: demo.number,
+  name: demoRow.name,
+  links: heroChain.links.map((link) => ({ from: link.owner.name, fromKind: link.owner.id ? 'Company' : 'Person', to: link.to, toNumber: link.toNumber, lo: link.lo, hi: link.hi })),
+  listed: { name: heroOwner, entry: heroChain.listing.entry.trim(), dobMatch: heroChain.listing.strength === 'dob_match' },
+  effective: {
+    owner: heroOwner,
+    lo: heroChain.links.reduce((share, link) => (share * link.lo) / 100, 100),
+    hi: heroChain.links.reduce((share, link) => (share * link.hi) / 100, 100),
+    verdict: 'confirmed',
+  },
+  ofac: demoRow.ofac_verdict,
+  onList: Object.entries(demoRegimes).some(([key, value]) => key.endsWith('_directly_listed') && value === 'true'),
+  status: demoStatus ? demoStatus[1] : '',
+  sources: ['facts/identity.json', 'results/sanctions_verdicts.tsv', 'results/four_regime_verdicts.tsv', 'results/support_set.txt', 'results/register_status.txt'],
 };
 
 section('case: list lookup against the graph');
@@ -151,7 +183,7 @@ const chainsOf = (memo) => memo.owners.map((owner) => ({
   chains: owner.chains.map((chain) => ({ path: chain.path, lo: chain.lo_stakes, hi: chain.hi_stakes, chainLo: chain.chain_lo, chainHi: chain.chain_hi })),
 }));
 const live = {};
-for (const company of ['13645992', loopA, euOnly.number, gleif.number]) {
+for (const company of [hero.number, loopA, euOnly.number, gleif.number]) {
   const memo = await memoJson(company);
   live[company] = {
     name: memo.company.name,
@@ -179,7 +211,9 @@ await browser.close();
 server.close();
 
 const checks = [
-  ['hero effective stake equals the live memo', live['13645992'].owners.some((owner) => owner.name === hero.effective.owner && owner.lo === hero.effective.lo && owner.hi === hero.effective.hi)],
+  ['hero is the demo company and OFAC blocked', hero.name === demo.name && hero.ofac === 'blocked' && /^blocked$/i.test(live[hero.number].rulings.ofac)],
+  ['hero is on no list itself', !hero.onList],
+  ['hero effective stake equals the live memo', live[hero.number].owners.some((owner) => owner.name === hero.effective.owner && owner.lo === hero.effective.lo && owner.hi === hero.effective.hi)],
   ['EU-only company has an EU blocker in the live memo', live[euOnly.number].eu.length > 0],
   ['loop company shows a loop in the live memo', live[loopA].loops.length > 0],
   ['GLEIF case shows a declared parent in the live memo', live[gleif.number].declaredParents.some((row) => row.parent_lei === gleif.parentLei)],

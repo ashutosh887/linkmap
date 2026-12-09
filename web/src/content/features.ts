@@ -1,8 +1,9 @@
 import type { Feature } from './types';
+import { DEMO_COMPANY } from './demo';
 import {
   badge, bolt, extension, flags, formatInteger, holdout, incomplete, independentWalk, liveParity, loops, mcpQuestions, memoTiming, of,
   oneAway, personMatching, portfolioCheck, savedQueries, shardStats, transfers, usefulness, verdicts, whatIf, ciGate, memoPlans, mutation,
-  setAside, sqlBaseline,
+  setAside, sqlBaseline, asOf,
 } from './measured';
 
 const scope = verdicts.companies;
@@ -99,18 +100,29 @@ export const features = [
     title: 'Set a record aside',
     body: 'On a blocked memo, set any ownership record or list match aside and Relate reruns the OFAC 50% rule in your tab without it. You see at once whether the company stays blocked, and which single records the block rests on. The loaded copy never changes.',
     icon: 'scale',
-    to: '/screen/13645992#set-aside',
+    to: `/screen/${DEMO_COMPANY}#set-aside`,
     action: 'Set a record aside',
     relateFeature: 'A scratch Relate WASM database rebuilt without the record, then queries/ofac_50.cypher rerun',
     measured: { value: `${setAside.agree} of ${setAside.total}`, label: `blocked companies where the records that unblock it alone match the support set; ${setAside.offered} records tried one at a time` },
     source: { script: 'scripts/setaside_check.mjs', file: 'results/setaside_check.txt' },
   },
   {
+    id: 'as-of',
+    title: 'The verdict on a past date',
+    body: `Pick a date and the UK test runs on the graph as it stood that day: only stakes filed by then and not yet ended, and only parties designated by then. Chelsea FC reads not owned or controlled on 9 March 2022, owned or controlled through Fordstam on 10 March, the day the UK designated Roman Abramovich, and not owned or controlled today.`,
+    icon: 'scale',
+    to: '/screen/01965149#as-of',
+    action: 'Open Chelsea FC on 10 March 2022',
+    relateFeature: 'queries/uk_owned_or_controlled_as_of.cypher with $asof, run on the engine in your tab',
+    measured: { value: formatInteger(asOf.reached), label: `companies the UK test reached on the day of a designation; the UK list named ${asOf.namedOnTheDay} of them that day and ${asOf.neverNamed} never` },
+    source: { script: 'scripts/asof_replay.py', file: 'results/asof_replay.txt' },
+  },
+  {
     id: 'relate-plan',
     title: "Relate's own plan for every memo statement",
     body: `Explain and Profile any memo statement in the page, or profile all ${memoPlans.perCompany} at once: rows, engine time and DB hits per operator, with Relate's own notices such as a missing index. It runs live on the engine in your tab.`,
     icon: 'terminal',
-    to: '/screen/13645992#cypher',
+    to: `/screen/${DEMO_COMPANY}#cypher`,
     action: 'Profile a memo',
     relateFeature: 'EXPLAIN and PROFILE in @relate/relate-wasm, with plan notices',
     measured: { value: `${memoPlans.explained} of ${memoPlans.statements}`, label: `memo statements where Relate returned its plan, over ${memoPlans.companies.length} companies` },
@@ -153,7 +165,7 @@ export const features = [
     title: 'A verdict badge to embed',
     body: 'Each memo makes a small SVG badge with the OFAC and UK verdicts, plus INCOMPLETE when it applies. Copy it as Markdown or HTML, or download it. The badge links back to the memo.',
     icon: 'file',
-    to: '/screen/13645992',
+    to: `/screen/${DEMO_COMPANY}`,
     relateFeature: 'Built in the tab from the verdicts the memo Cypher returned',
     measured: { value: `${badge.passed} of ${badge.total}`, label: 'example memos where the badge, its text and the copied Markdown and HTML check out' },
     source: { script: 'web/scripts/badge_check.mjs', file: 'results/badge_check.txt' },
@@ -217,7 +229,7 @@ export const features = [
     title: 'A 60-second tour',
     body: 'Six steps through one memo: the verdict, the ownership chain, the regimes, register flags, ownership loops and the console.',
     icon: 'search',
-    to: '/screen/13645992?tour=1',
+    to: `/screen/${DEMO_COMPANY}?tour=1`,
     action: 'Take the tour',
   },
   {

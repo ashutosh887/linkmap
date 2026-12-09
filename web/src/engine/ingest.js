@@ -1,11 +1,11 @@
 const BATCH = 5000;
 const OWN_FIELDS = 'shares_lo: r[2], shares_hi: r[3], voting_lo: r[4], voting_hi: r[5], appoints: r[6], influence: r[7], notified_on: r[8]';
 const OWNED_FIELDS = `${OWN_FIELDS}, ceased_on: r[9]`;
-const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], candidates: r[5], alias_only: r[6], exact_id: r[7], match_strength: r[8]';
-const EU_LISTED_FIELDS = `${LISTED_FIELDS}, country_conflict: r[9]`;
+const LISTED_FIELDS = 'method: r[2], normalised_name: r[3], confidence: r[4], candidates: r[5], alias_only: r[6], exact_id: r[7], match_strength: r[8], name_lead: r[9]';
+const EU_LISTED_FIELDS = `${LISTED_FIELDS}, country_conflict: r[10]`;
 const ROW_WIDTHS = {
-  ukdesignated: 8, eudesignated: 5, legal_entities: 5, eu_listed_person: 10, eu_listed_company: 10, consolidates: 4, owned_person: 10, owned_company: 10,
-  listed_person: 10, listed_company: 10, uk_listed_person: 9, uk_listed_company: 9,
+  ukdesignated: 8, eudesignated: 5, legal_entities: 5, eu_listed_person: 11, eu_listed_company: 11, consolidates: 4, owned_person: 10, owned_company: 10,
+  listed_person: 11, listed_company: 11, uk_listed_person: 10, uk_listed_company: 10,
 };
 
 const NODE_STATEMENTS = [

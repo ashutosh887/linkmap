@@ -199,6 +199,7 @@ export interface DesignationRow {
   designation: string;
   designated_on: string;
   strength: string;
+  match_strength?: string | null;
   owners: (DesignationOwnerRow | null)[];
 }
 
@@ -223,6 +224,7 @@ export interface Listing {
   exact_id: boolean;
   kind: 'Person' | 'Company';
   match_strength: string | null;
+  name_lead?: boolean;
 }
 
 export interface Owner {

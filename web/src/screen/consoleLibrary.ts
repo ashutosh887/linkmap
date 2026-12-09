@@ -4,6 +4,7 @@ import ownershipRings from '../../../queries/ownership_rings.cypher?raw';
 import ofac50All from '../../../queries/ofac_50_all.cypher?raw';
 import ukOwnedOrControlledAll from '../../../queries/uk_owned_or_controlled_all.cypher?raw';
 import setAsideRecords from '@/engine/setaside_records.cypher?raw';
+import { DEMO_COMPANY } from '@/content/demo';
 import { SOURCES, STATEMENTS, ranStatement, type StatementName } from '@/engine/memo';
 
 export type ParamValue = string | number;
@@ -81,7 +82,7 @@ const extraQueries: LibraryQuery[] = [
     defaults: {},
     group: 'repo',
     scope: 'company',
-    checkedOn: '13645992',
+    checkedOn: DEMO_COMPANY,
   },
   {
     id: 'ofac_50_all',

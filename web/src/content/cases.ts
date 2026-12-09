@@ -48,9 +48,12 @@ const shortWord = (word: string) => word.replace(/ in what the screen could see$
 const rulingsOf = (memo: { rulings: { ofac: string; uk: string; eu: string } }): CaseRuling[] =>
   (['ofac', 'uk', 'eu'] as const).map((key) => ({ regime: key.toUpperCase() as CaseRuling['regime'], word: shortWord(memo.rulings[key]), tone: toneOf(shortWord(memo.rulings[key])) }));
 
-const heroMemo = live['13645992'];
-const [toHolding, toHero] = hero.links as [(typeof hero.links)[number], (typeof hero.links)[number]];
-if (!toHolding || !toHero) throw new Error('cases.json hero needs two links');
+const heroMemo = live[hero.number as keyof typeof live] as (typeof live)['06296371'];
+if (!heroMemo || !hero.links.length) throw new Error('cases.json hero needs its live memo and at least one link');
+const heroVia = hero.links.slice(1).map((link) => name(link.from));
+const heroMatchedBy = hero.listed.dobMatch ? 'name and birth month and year' : 'name';
+const heroHoldings = hero.links.map((link, index) => `${index ? 'which holds' : 'holds'} ${band(link.lo, link.hi)} of ${name(link.to)}`).join(', ');
+const heroStatus = hero.status ? ` Companies House lists it as ${hero.status.charAt(0).toLowerCase()}${hero.status.slice(1)}, and its owner record is still on the register.` : '';
 const { listLookup, loop, euOnly, latvia, gleif, whatIf } = cases;
 const loopMemo = live[loop.numbers[0] as keyof typeof live] as (typeof live)['00238937'];
 const euMemo = live['06296371'];
@@ -66,14 +69,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'blocked-but-on-no-list',
     title: 'Blocked under the 50% rule, but on no list',
-    summary: `${name(hero.name)} is on no sanctions list, and neither is the company that owns it. The person at the top matches a list entry, so the OFAC 50% rule blocks it.`,
+    summary: `${name(hero.name)} is on no sanctions list${heroVia.length ? ', and neither is the company that owns it' : ''}. The ${heroMatchedBy} of its owner ${heroVia.length ? 'at the top of the chain ' : ''}match an OFAC entry, so the OFAC 50% rule blocks it.`,
     topic: 'OFAC 50% rule',
     subject: { name: name(hero.name), id: hero.number, idLabel: 'Company' },
     body: [
-      `${name(hero.name)} (${hero.number}) is on no list. ${name(toHero.from)} holds ${band(toHero.lo, toHero.hi)} of it and is on no list either. ${hero.effective.owner} holds ${band(toHolding.lo, toHolding.hi)} of ${name(toHolding.to)}, and his ${hero.personMatch} with the OFAC entry for him, which gives him ${band(hero.effective.lo, hero.effective.hi)} of ${name(hero.name)} through the chain. The OFAC 50% rule blocks both companies.`,
-      `A list lookup finds ${listLookup.listed} of the ${listLookup.confirmed} UK companies the rule blocks. The other ${listLookup.unlisted} are on no list, and the only way to find them is to follow the register up through the companies that own them. A person match is a match to review, never an identity.`,
+      `${name(hero.name)} (${hero.number}) is on no list${heroVia.length ? `, and neither is ${heroVia.join(' or ')}` : ''}. On the register, ${hero.effective.owner} ${heroHoldings}${heroHoldings.endsWith('.') ? '' : '.'} The ${heroMatchedBy} match the entry ${hero.listed.entry}${heroVia.length ? `, which gives ${band(hero.effective.lo, hero.effective.hi)} of ${name(hero.name)} through the chain` : ''}, so the OFAC 50% rule blocks it.${heroStatus}`,
+      `A list lookup finds ${listLookup.listed} of the ${listLookup.confirmed} UK companies the rule blocks. The other ${listLookup.unlisted} are on no list, and the only way to find them is to follow the register up through the owners on it. A person match is a match to review, never an identity.`,
     ],
-    chain: { path: [hero.effective.owner, toHolding.to, toHero.to], lo: [toHolding.lo, toHero.lo], hi: [toHolding.hi, toHero.hi], listed: [hero.effective.owner], listedOn: 'OFAC', firstIsPerson: true },
+    chain: { path: [hero.effective.owner, ...hero.links.map((link) => link.to)], lo: hero.links.map((link) => link.lo), hi: hero.links.map((link) => link.hi), listed: [hero.effective.owner], listedOn: 'OFAC', firstIsPerson: hero.links[0]?.fromKind === 'Person' },
     chainCaption: `${hero.effective.owner}'s share through the chain: ${band(hero.effective.lo, hero.effective.hi)}.`,
     rulings: rulingsOf(heroMemo),
     facts: [
@@ -197,9 +200,13 @@ export const heroChain = {
   owner: hero.effective.owner,
   links: hero.links.map((link) => ({ ...link, from: name(link.from), to: name(link.to) })),
   listed: name(hero.listed.name),
+  entry: hero.listed.entry,
+  matchedBy: heroMatchedBy,
+  status: hero.status,
   effective: { lo: hero.effective.lo, hi: hero.effective.hi },
   ofac: shortWord(heroMemo.rulings.ofac),
   uk: shortWord(heroMemo.rulings.uk),
+  eu: shortWord(heroMemo.rulings.eu),
 };
 
 export const caseMeta = (slug: string): RouteMeta => {

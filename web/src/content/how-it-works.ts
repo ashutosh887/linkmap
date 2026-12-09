@@ -1,5 +1,5 @@
 import type { HowItWorksSection } from './types';
-import { ceasedParity, ciGate, formatInteger, memoPlans, mutation, of, setAside, sqlBaseline } from './measured';
+import { asOf, ceasedParity, ciGate, formatInteger, memoPlans, mutation, of, setAside, sqlBaseline } from './measured';
 
 export const howItWorks = [
   {
@@ -10,7 +10,7 @@ export const howItWorks = [
   {
     id: 'match',
     title: 'Match companies to the lists',
-    paragraphs: ['LinkMap joins a company to a list entry by exact registration number when the entry has one that exists in Companies House data. Otherwise it joins by an exact normalised name with a single candidate, of at least two tokens, not through an alias alone. Weaker name matches stay in the store, marked weak, and never count as a listed party.'],
+    paragraphs: ['LinkMap joins a company to a list entry by exact registration number when the entry has one that exists in Companies House data. Otherwise it joins by an exact normalised name with a single candidate, of at least two tokens, not through an alias alone. A person counts only when the birth month and year on the list also agree with the register, and the name is not so common in the register that a shared month is likely. A person matched by name alone is a lead to review and never gives a verdict. Weaker name matches stay in the store, marked weak, and never count as a listed party.'],
   },
   {
     id: 'chains',
@@ -34,6 +34,14 @@ export const howItWorks = [
     paragraphs: [
       'A blocked memo lists the records its block rests on: every ownership record on a chain of up to 6 hops from a strongly listed party, and each such party\'s OFAC list match. Set one aside and the page rebuilds the loaded graph without it in a scratch Relate database in the tab, reruns queries/ofac_50.cypher and says whether the company stays blocked. Nothing is written to the loaded copy.',
       `A check runs this for every blocked company through the page's own worker: for ${setAside.agree} of ${setAside.total}, the records that unblock the company alone are exactly the critical records in results/support_set.txt (results/setaside_check.txt).`,
+    ],
+  },
+  {
+    id: 'as-of',
+    title: 'Run the verdict on a past date',
+    paragraphs: [
+      'queries/uk_owned_or_controlled_as_of.cypher takes a date. A stake counts if Companies House was notified of it on or before that date and it had not ended by then; ended stakes stay in the store as OWNED for companies tied to a listed party. A party counts if its UK Sanctions List entry was designated on or before that date. The memo runs it in the tab for the day before and the day of each designation, today, or any date you type.',
+      `scripts/asof_replay.py runs it for all ${asOf.dates} designation dates: ${formatInteger(asOf.reached)} companies became owned or controlled on the day, and the UK list named ${asOf.namedOnTheDay} of them that day. On today's date it returns the same ${asOf.todayCompanies} companies as the current statement (results/asof_replay.txt). UK only, because the OFAC list carries no designation dates.`,
     ],
   },
   {

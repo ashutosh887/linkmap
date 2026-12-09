@@ -68,7 +68,7 @@ const parseDesignation = (lines) => {
   const section = rest.slice(0, rest.findIndex((line) => line.startsWith('Control paths')));
   const parties = [];
   for (const line of section) {
-    const party = line.match(/^ {4}(\S.*) designated (\S+) \((.*)\)$/);
+    const party = line.match(/^ {4}(\S.*?)(?: shares a name with the UK list entry .*?,)? designated (\S+) \((.*)\)$/);
     if (party) {
       parties.push({ party: party[1], designated_on: party[2], strength: party[3], owners: [] });
       continue;
@@ -195,7 +195,7 @@ for (const width of [390, 1280]) {
     link: document.querySelector('.unnamed a')?.href,
     status: document.querySelector('.status-line').textContent,
   }));
-  record(`${width}: unnamed company headline`, unnamed.headline === 'Company 03356589' && unnamed.note === 'Name not in the 1 Dec snapshot; see Companies House.' && unnamed.link === 'https://find-and-update.company-information.service.gov.uk/company/03356589' && !/unknown/i.test(unnamed.status), JSON.stringify(unnamed));
+  record(`${width}: a company off the register shows its Companies House name`, /intercontinental travel network/i.test(unnamed.headline) && !unnamed.note && !/unknown/i.test(unnamed.status), JSON.stringify(unnamed));
   const unnamedValues = await pageValues(page);
   record(`${width}: 03356589 screening values match memo.py`, canonical(withoutPageOnly(unnamedValues.screening)) === canonical(expected['03356589'].screening));
   record(`${width}: memo says how many nodes were pulled`, /Pulled \d+ nodes? for this memo/.test(await page.locator('.pulled').innerText()), await page.locator('.pulled').innerText());

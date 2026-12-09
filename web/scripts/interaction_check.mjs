@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
+const demoCompany = JSON.parse(readFileSync(join(web, '..', 'facts', 'identity.json'), 'utf8')).demo_company.number;
 const live = process.env.LINKMAP_URL;
 const server = live ? null : await serve([['/', process.env.LINKMAP_DIST ?? join(web, 'dist')]]);
 const base = live ?? `http://127.0.0.1:${server.address().port}/`;
@@ -327,7 +328,7 @@ for (const width of [390, 1280]) {
     await page.evaluate(() => localStorage.removeItem('linkmap.tour.dismissed'));
     await page.waitForTimeout(400);
     await page.locator('[data-testid="tour-start"]').first().click();
-    await page.waitForURL(/\/screen\/13645992/);
+    await page.waitForURL(new RegExp(`/screen/${demoCompany}`));
     await ready(page);
     const tour = page.locator('[data-testid="tour"]');
     await tour.waitFor({ timeout: 60000 });
@@ -358,18 +359,18 @@ for (const width of [390, 1280]) {
 
   await step(11, async () => {
     const proof = JSON.parse(readFileSync(join(web, 'src', 'data', 'proof.json'), 'utf8'));
-    const page = await open('/screen/13645992');
+    const page = await open(`/screen/${demoCompany}`);
     await ready(page);
     await page.waitForSelector('[data-testid="proof-support"]');
     const support = await page.locator('[data-testid="proof-support"]').innerText();
-    const records = proof.companies['13645992'].records;
-    check(`${tag} blocked memo says what the block rests on`, support.startsWith(`Rests on ${records} records;`) && support.includes('13645992'), support);
+    const records = proof.companies[demoCompany].records;
+    check(`${tag} blocked memo says what the block rests on`, support.startsWith(`Rests on ${records} records;`) && support.includes(demoCompany), support);
     const liveLine = await page.locator('[data-testid="proof-live"]').innerText();
     check(`${tag} blocked memo says it was checked live`, /^Checked live on \d{1,2} \w{3}: .*chain is intact\.$/.test(liveLine), liveLine);
     await page.goto(`${base}screen/01544410`);
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
-    check(`${tag} memo outside the 25 shows no proof lines`, (await page.locator('[data-testid^="proof-"]').count()) === 0);
+    check(`${tag} memo outside the ${Object.keys(proof.companies).length} shows no proof lines`, (await page.locator('[data-testid^="proof-"]').count()) === 0);
     await page.close();
   });
 
@@ -377,7 +378,7 @@ for (const width of [390, 1280]) {
 
   await step(12, async () => {
     const checkFile = readFileSync(join(web, '..', 'results', 'setaside_check.txt'), 'utf8');
-    for (const number of ['02873779', '13645992']) {
+    for (const number of ['02873779', demoCompany]) {
       const expected = checkFile.match(new RegExp(`^AGREE .*\\(?${number}\\)?: page offers (\\d+) records, (\\d+) unblock it alone`, 'm'));
       const page = await open(`/screen/${number}`);
       await ready(page);
@@ -450,7 +451,7 @@ for (const width of [390, 1280]) {
   });
 
   await step(14, async () => {
-    const page = await open('/screen/13645992');
+    const page = await open(`/screen/${demoCompany}`);
     await ready(page);
     await page.waitForSelector('[data-testid="company-number"]');
     check(`${tag} the queries section offers Relate's plan before the console opens`, (await page.locator('#cypher [data-testid="cypher-profile-all"]').isVisible()) && (await page.locator('[data-testid="console"]').count()) === 0);
@@ -465,6 +466,50 @@ for (const width of [390, 1280]) {
     check(`${tag} Explain on a statement line loads it in the console and shows the plan`, (await page.locator('[data-testid="console-plan-row"]').count()) > 0);
     check(`${tag} queries section with plan buttons fits ${width} px`, await fitsWidth(page));
     await page.close();
+  });
+
+  await step(15, async () => {
+    const page = await open('/screen/01965149');
+    await ready(page);
+    await page.waitForSelector('[data-testid="as-of-pick"]', { timeout: 60000 });
+    const verdictOn = async (day) => {
+      await page.locator(`[data-testid="as-of-pick"][data-day="${day}"]`).first().click();
+      await page.waitForFunction((wanted) => window.__linkmap?.lastAsOf?.asof === wanted && document.querySelector('[data-testid="as-of-word"]'), day, { timeout: 30000 });
+      return page.locator('[data-testid="as-of-word"]').innerText();
+    };
+    const before = await verdictOn('2022-03-09');
+    check(`${tag} Chelsea FC on 9 Mar 2022, the day before Abramovich's designation: not owned or controlled`, before === 'Not owned or controlled', before);
+    const on = await verdictOn('2022-03-10');
+    const lines = await page.locator('[data-testid="as-of-result"] li').allInnerTexts();
+    check(`${tag} Chelsea FC on 10 Mar 2022: owned or controlled through Fordstam`, on === 'Owned or controlled' && lines.some((line) => line.includes('Abramovich') && /fordstam/i.test(line)), `${on}; ${lines.join(' | ')}`);
+    const todayPick = await page.locator('[data-testid="as-of-pick"]').last().getAttribute('data-day');
+    const now = await verdictOn(todayPick);
+    check(`${tag} Chelsea FC today: not owned or controlled`, now === 'Not owned or controlled', now);
+    await page.locator('[data-testid="as-of-date"]').fill('2022-03-10');
+    await page.locator('[data-testid="as-of-run"]').click();
+    await page.waitForFunction(() => window.__linkmap?.lastAsOf?.asof === '2022-03-10');
+    check(`${tag} any date typed in runs the same statement`, (await page.locator('[data-testid="as-of-word"]').innerText()) === 'Owned or controlled');
+    check(`${tag} past-date panel fits ${width} px`, await fitsWidth(page));
+    await page.close();
+  });
+
+  await step(16, async () => {
+    const conflict = readFileSync(join(web, '..', 'results', 'nationality_check.txt'), 'utf8').match(/^ {2}companies resting only on CONFLICT persons: (.+)$/m);
+    check(`${tag} nationality_check.txt lists the companies resting only on a nationality-conflict lead`, !!conflict);
+    let worded = 0;
+    for (const number of conflict ? conflict[1].split(', ') : []) {
+      const page = await open(`/screen/${number}`);
+      await ready(page);
+      await page.waitForSelector('[data-testid="company-number"]');
+      const leadParties = await page.$$eval('ul.designated > li', (items) => items.filter((item) => item.querySelector('[data-testid="designation-lead"]')).map((item) => JSON.parse(item.dataset.values).party));
+      const weakParties = await page.$$eval('ul.designated > li', (items) => items.map((item) => JSON.parse(item.dataset.values)).filter((values) => values.strength === 'weak name match').map((values) => values.party));
+      const body = await page.locator('body').innerText();
+      const named = weakParties.filter((party) => body.includes(`UK-designated ${party}`) || body.includes(`Day ${party} was designated`));
+      check(`${tag} ${number} a nationality-conflict lead is never shown as a designated person`, named.length === 0 && leadParties.length === weakParties.length, `${weakParties.length} weak, ${leadParties.length} worded as leads; named as designated: ${named.join(', ') || 'none'}`);
+      worded += leadParties.length;
+      await page.close();
+    }
+    check(`${tag} the conflict memos word at least one designation-date party as a lead`, worded > 0, String(worded));
   });
 
   for (const route of ['/portfolio', '/what-if']) {

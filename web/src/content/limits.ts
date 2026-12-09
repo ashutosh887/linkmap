@@ -2,6 +2,7 @@ import type { Limit } from './types';
 import {
   ceasedEdges, extension, formatInteger, holdout, incomplete, liveChains, liveLoops, liveTiming, loops, oneAway, personMatching, sanctionsJoin,
   searchTiming, shardStats, usefulness, whatIf,
+  store,
 } from './measured';
 
 const seconds = (ms: number): string => `${(ms / 1000).toFixed(1)} s`;
@@ -24,7 +25,7 @@ export const limits = [
   { title: 'Ownership loops are leads to review', body: `The store cannot tell an employee trust from a filing error, and the live check covers ${liveLoops.total} of ${formatInteger(loops.total)} loops.`, source: 'results/rings_handcheck_live.txt' },
   { title: 'The what-if ranking ignores stakes held through other listed parties', body: `The ranking counts what one designation alone reaches. The transaction also counts stakes held through other listed parties, and it agrees with the ranking for ${whatIf.agree} of ${whatIf.total} top parties. The ranking measures how much a party holds, not how likely it is to be designated.`, source: 'results/what_if_check.txt' },
   { title: 'We tested the Neo4j push on one case', body: 'The round trip covers the 02873779 closure on Neo4j Community in Docker. A whole-store push, Aura and vector properties are untested.', source: 'results/neo4j_roundtrip.txt' },
-  { title: 'Snapshot, not real-time', body: 'Everything is as of 2026-12-01, and the store does not update.' },
+  { title: 'Snapshot, not real-time', body: `The register and the lists in the store are as of ${store.snapshot}, and nothing updates on its own. Every blocked chain was rechecked against the live Companies House pages and the current OFAC and UK lists on ${store.liveChecked}.` },
   { title: 'Browsers', body: `We tested the site in headless Chromium only. A cold load took ${formatInteger(liveTiming.coldMs)} ms from navigation to the first memo. With the CDN warm, opening a company took a median ${formatInteger(liveTiming.openMedian)} ms, shard fetch included. Other browsers are untested.`, source: 'results/web_api_timing.txt' },
   { title: 'Not legal advice', body: 'A screening memo is a list of leads for a compliance analyst. It is not a sanctions determination.' },
 ] satisfies Limit[];

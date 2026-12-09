@@ -1,6 +1,4 @@
 export const TOUR_DISMISSED_KEY = 'linkmap.tour.dismissed';
-export const TOUR_COMPANY = '13645992';
-export const TOUR_PATH = `/screen/${TOUR_COMPANY}?tour=1`;
 
 export interface TourStep {
   target: string;
@@ -17,7 +15,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: '#graph',
     title: 'The ownership chain',
-    body: 'Every ownership chain from an owner down to this company, drawn from the register. Select an owner to highlight its chains and see the bands multiplied along each hop.',
+    body: 'Every ownership chain from an owner down to this company, drawn from the register. Select an owner to highlight its chains and the band on each hop; over more than one hop the bands are multiplied.',
   },
   {
     target: '#ruling',

@@ -22,6 +22,7 @@ export interface Diagnostics {
   lastMarkdown?: string;
   lastWhatIf?: unknown;
   lastSetAside?: unknown;
+  lastAsOf?: unknown;
   lastJson?: string;
   lastFilingNote?: string;
   lastError?: string;

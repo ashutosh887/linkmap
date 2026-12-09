@@ -31,7 +31,7 @@ export function CypherSection({ memo, onAsk }: { memo: Memo; onAsk: (ask: Consol
       <Accordion multiple className="rounded-lg border px-4">
         {names.map((name) => (
           <AccordionItem key={name} value={name}>
-            <AccordionTrigger className="font-mono text-sm">
+            <AccordionTrigger className="min-h-11 font-mono text-sm">
               <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-3">
                 <span className="break-all">{name}</span>
                 <span className="font-sans font-normal break-words text-muted-foreground">{SOURCES[name]}, {(memo.timings[name] ?? 0).toFixed(1)} ms</span>

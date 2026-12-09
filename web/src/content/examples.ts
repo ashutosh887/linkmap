@@ -1,7 +1,20 @@
 import type { ExampleCompany } from './types';
+import { heroChain } from './cases';
+import { band } from '../lib/format';
+
+const demoHolding = heroChain.links.map((link, index) => `${index ? 'which holds' : `${link.from} holds`} ${band(link.lo, link.hi)} of ${index === heroChain.links.length - 1 ? 'it' : link.to}`).join(', ');
+const demoStatus = heroChain.status ? ` Companies House lists it as ${heroChain.status.charAt(0).toLowerCase()}${heroChain.status.slice(1)}.` : '';
+const [demoUk, demoEu] = [heroChain.uk.toLowerCase(), heroChain.eu.toLowerCase()];
+const demoRegimes = demoUk === demoEu ? `The UK and EU tests both read ${demoUk}.` : `The UK test reads ${demoUk} and the EU test ${demoEu}.`;
+const demo = {
+  number: heroChain.number,
+  name: heroChain.name,
+  outcome: `On no list, yet blocked by OFAC: ${heroChain.owner} holds ${band(heroChain.effective.lo, heroChain.effective.hi)} and matches an OFAC entry.`,
+  story: `The company is on no list. ${demoHolding}, and the ${heroChain.matchedBy} match ${heroChain.entry}, so the OFAC 50% rule blocks it. ${demoRegimes}${demoStatus} A match to review, never an identity.`,
+};
 
 export const heroExamples = [
-  { number: '13645992', name: 'Zhong Yun LTD', outcome: 'Blocked by OFAC through two owners. Neither company is on a list.' },
+  { number: demo.number, name: demo.name, outcome: demo.outcome },
   { number: '01965149', name: 'Chelsea Football Club Limited', outcome: "Roman Abramovich's company held it until 81 days after the UK listed him." },
   { number: '01959090', name: 'Dyson Technology Limited', outcome: 'The register names a company. LinkMap walks two more up to Sir James Dyson.' },
 ] as const;
@@ -13,5 +26,5 @@ export const examples = [
   { number: '02772297', name: 'NIOC International Affairs (London)', chip: 'Owned by a listed company', story: 'National Iranian Oil Company holds 75-100% and is on the OFAC list, so the 50% rule blocks the London company through its parent as well as by its own listing.' },
   { number: '10695706', name: 'Polyus Finance PLC', chip: 'Possibly blocked', story: 'Joint Stock Company "Polyus Krasnoyarsk" is on the OFAC list and holds 25-50%. The register gives a band, so the confirmed stake is 25% and only the upper bound reaches 50%: possibly blocked, for an analyst to review.' },
   { number: '01672070', name: 'Jaguar Land Rover Limited', chip: 'Foreign parent, through its LEI', story: 'The register chain stops at JAGUAR LAND ROVER HOLDINGS LIMITED, so the memo says INCOMPLETE. Through the LEI, GLEIF names TATA MOTORS PASSENGER VEHICLES LIMITED in India as the ultimate parent, shown as a control path, never a share.' },
-  { number: '13645992', name: 'Zhong Yun LTD', chip: 'Blocked, on no list', story: 'HENG YU ZHU GROUP CO LTD holds 75-100% and is on no list. Mr Zhongbiao Zhu holds 75-100% of it, and his name and birth month and year match an OFAC entry, so both companies are blocked under the 50% rule. A match to review, never an identity.' },
+  { number: demo.number, name: demo.name, chip: 'Blocked, on no list', story: demo.story },
 ] satisfies ExampleCompany[];

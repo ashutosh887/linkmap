@@ -70,4 +70,4 @@ export const steps = [
   },
 ] as const;
 
-export const LANDING_FEATURES = ['two-laws', 'chains', 'set-aside', 'relate-plan', 'ci-gate', 'sql-baseline', 'mutation-test', 'portfolio', 'what-if'] as const;
+export const LANDING_FEATURES = ['two-laws', 'chains', 'as-of', 'set-aside', 'relate-plan', 'ci-gate', 'sql-baseline', 'mutation-test', 'portfolio', 'what-if'] as const;

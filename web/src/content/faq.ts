@@ -1,7 +1,8 @@
 import type { FaqItem } from './types';
 import {
-  agentAb, ciGate, citecheck, formatInteger, incomplete, memoPlans, memoTiming, mutation, of, ofac50, oneAway, portfolioCheck, savedQueries, setAside,
+  agentAb, asOf, ciGate, citecheck, formatInteger, incomplete, memoPlans, memoTiming, mutation, of, ofac50, oneAway, portfolioCheck, savedQueries, setAside,
   shardStats, sqlBaseline, verdicts, whatIf,
+  store,
 } from './measured';
 import { abStoreNote } from './results';
 
@@ -73,6 +74,10 @@ export const faq = [
     answer: `On a blocked memo, set that record aside. The page rebuilds the graph in your tab without it, reruns the OFAC 50% rule and says whether the company stays blocked. For ${setAside.agree} of ${setAside.total} blocked companies, the records that unblock a company alone are exactly the critical records in results/support_set.txt (results/setaside_check.txt). Across the whole rule, a mutation test alters ownership records in ${mutation.kinds} ways and compares Relate with a plain Python walk: they agree on ${of({ matched: mutation.agree, total: mutation.total })}, and the ${mutation.disagree} others sit deeper than the statement's ${mutation.hops} hops (results/mutation_check.txt).`,
   },
   {
+    question: 'Was this company owned or controlled by a designated party on a past date?',
+    answer: `On any memo with a UK-designated party in its graph, "Verdict on a past date" runs the UK test on the graph as it stood on a date you pick: stakes filed by then and not yet ended, parties designated by then. Chelsea FC reads owned or controlled on 10 March 2022, the day the UK designated Roman Abramovich, and not the day before or today. Over all ${asOf.dates} designation dates, ${formatInteger(asOf.reached)} companies became owned or controlled on the day and the UK list named ${asOf.namedOnTheDay} of them (results/asof_replay.txt). UK only: the OFAC list carries no designation dates.`,
+  },
+  {
     question: 'Can I see how Relate runs the memo queries?',
     answer: `Yes. In "The queries behind this memo", Profile every memo statement runs PROFILE on all ${memoPlans.perCompany} statements on the engine in your tab, with rows, engine time and DB hits per operator and Relate's notices. Explain and Profile also work on any single statement in the console. A check returned a plan for ${memoPlans.explained} of ${memoPlans.statements} statements over ${memoPlans.companies.length} companies (results/memo_plans.txt).`,
   },
@@ -90,6 +95,6 @@ export const faq = [
   },
   {
     question: 'What are the limits?',
-    answer: 'The data is a snapshot of 1 December 2026 and is not real-time. Stakes are bands. A foreign parent ends a chain because the UK register has no entry above it. Designation dates cover the UK list only. Person matches are leads or matches to review, never identities. The results page lists every limit.',
+    answer: `The register and lists are a snapshot of ${store.snapshot}, rechecked for every blocked chain on ${store.liveChecked}, and not real-time. Stakes are bands. A foreign parent ends a chain because the UK register has no entry above it. Designation dates cover the UK list only. Person matches are leads or matches to review, never identities. The results page lists every limit.`,
   },
 ] satisfies FaqItem[];

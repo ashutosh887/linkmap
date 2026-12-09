@@ -14,7 +14,7 @@ export function DesignationSection({ memo }: { memo: Memo }) {
     <MemoSection
       id="designation"
       title="Owners on the designation date"
-      lede="Who held a stake in each UK-designated party on the day the UK listed it. A stake that ended later is a timing lead to review, not a finding of evasion."
+      lede="Who held a stake in each UK-designated party on the day the UK listed it. A stake that ended later is a timing lead to review, not a finding of evasion. A party that only shares a name with a list entry is shown as a lead."
     >
       <ul data-testid="designated" className="designated space-y-10">
         {parties.map((party) => (
@@ -29,7 +29,9 @@ export function DesignationSection({ memo }: { memo: Memo }) {
           >
             <h3 className="text-lg font-semibold">
               {formatCompanyName(party.party)}
-              <span className="block text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>
+              {party.lead
+                ? <span data-testid="designation-lead" className="block text-sm font-normal text-muted-foreground">shares a name with the UK list entry {party.designation}, designated {keepDate(party.designatedOn)}: {party.strengthWords}. A lead, not a designated person.</span>
+                : <span className="block text-sm font-normal text-muted-foreground">designated {keepDate(party.designatedOn)}, {party.strengthWords}</span>}
             </h3>
             {party.owners.length ? (
               <Table className="holders mt-3">

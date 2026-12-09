@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
 
 permissions:
   contents: read
@@ -12,6 +14,20 @@ env:
   DO_NOT_TRACK: "1"
 
 jobs:
+  live-sync:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: GitHub About, the live site and the store download agree with the repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync_check.py --source-only --remote --live --output "$RUNNER_TEMP/sync_check.txt"
+
   typecheck:
     runs-on: ubuntu-24.04
     defaults:
@@ -37,10 +53,16 @@ jobs:
           python-version: "3.12"
       - name: README numbers against results/
         run: python scripts/readme_numbers.py --output "$RUNNER_TEMP/readme_numbers.json"
+      - name: README, Devpost text and site sources agree with results/ and facts/identity.json
+        run: python scripts/sync_check.py --source-only --output "$RUNNER_TEMP/sync_check.txt"
       - name: A/B intervals and paired tests from the committed transcripts
         run: |
           python scripts/agent_ab_stats.py --output "$RUNNER_TEMP/agent_ab_stats.txt"
           diff results/agent_ab_stats.txt "$RUNNER_TEMP/agent_ab_stats.txt"
+      - name: A/B transcripts re-scored against today's answer key and store verdicts, no model calls
+        run: |
+          python scripts/agent_ab_rescore.py --output "$RUNNER_TEMP/agent_ab_rescore.txt"
+          diff results/agent_ab_rescore.txt "$RUNNER_TEMP/agent_ab_rescore.txt"
 
   explain-gate:
     strategy:
@@ -102,15 +124,14 @@ jobs:
         run: git config --global core.autocrlf false
       - uses: actions/checkout@v7
       - id: store
-        name: Check that the committed store is in the checkout
+        name: Download the store from CloudFront and check its sha256
         run: |
-          if [ -f linkmap.rl ]; then
-            echo "present=yes" >> "$GITHUB_OUTPUT"
-            ls -l linkmap*.rl
-          else
-            echo "present=no" >> "$GITHUB_OUTPUT"
-            echo "::notice::linkmap.rl is not in this checkout, store checks skipped"
-          fi
+          curl -fSL --retry 3 -o linkmap.rl https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl
+          want=$(python3 -c "import json; print(json.load(open('results/store_info.json'))['sha256'])")
+          got=$( (sha256sum linkmap.rl 2>/dev/null || shasum -a 256 linkmap.rl) | cut -d' ' -f1)
+          [ "$got" = "$want" ] || { echo "::error::linkmap.rl sha256 $got, results/store_info.json says $want"; exit 1; }
+          echo "present=yes" >> "$GITHUB_OUTPUT"
+          ls -l linkmap*.rl
       - if: steps.store.outputs.present == 'yes' && runner.os != 'Windows'
         name: Install relate with the official script
         run: |
@@ -134,6 +155,13 @@ jobs:
       - if: steps.store.outputs.present == 'yes'
         name: EXPLAIN every statement in queries/ on the committed stores
         run: python scripts/explain_gate.py --output "$RUNNER_TEMP/explain_gate_store.txt"
+      - if: steps.store.outputs.present == 'yes' && runner.os != 'Windows'
+        name: Fresh clone, the README's first command, then the OFAC headline from the committed store
+        run: |
+          ./setup.sh 01965149 | tee "$RUNNER_TEMP/setup.txt"
+          grep -q "^companies in store: $(python -c 'import json; print(json.load(open("results/schema_counts.json"))["nodes"]["Company"])')$" "$RUNNER_TEMP/setup.txt"
+          python scripts/ofac50.py --all --counts-file "$RUNNER_TEMP/ofac50_counts.txt" --weak-file "$RUNNER_TEMP/sanctions_weak_matches.txt"
+          diff results/ofac50_counts.txt "$RUNNER_TEMP/ofac50_counts.txt"
       - if: steps.store.outputs.present == 'yes' && runner.os != 'Windows'
         name: Cypher gate over queries and agent recipes
         run: |

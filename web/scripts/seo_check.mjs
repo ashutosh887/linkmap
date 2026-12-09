@@ -6,7 +6,7 @@ import { serve } from './serve.mjs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
-const dist = join(web, 'dist');
+const dist = process.env.LINKMAP_DIST ?? join(web, 'dist');
 const ORIGIN = 'https://trylinkmap.vercel.app';
 const examples = [...new Set([...readFileSync(join(web, 'src', 'content', 'examples.ts'), 'utf8').matchAll(/number: '(\w{8})'/g)].map((match) => match[1]))];
 
@@ -146,6 +146,6 @@ await browser.close();
 server.close();
 
 const report = [`LinkMap SEO and AEO check, web/dist, ${new Date().toISOString()}`, `Script: web/scripts/seo_check.mjs after npm --prefix web run build. ${routes.length} routes.`, '', ...lines, '', `${passed} passed, ${failed} failed`, ''].join('\n');
-writeFileSync(join(repo, 'results', 'seo_check.txt'), report);
+writeFileSync(process.env.LINKMAP_SEO_OUT ?? join(repo, 'results', 'seo_check.txt'), report);
 process.stdout.write(report.split('\n').filter((line) => !line.startsWith('PASS')).join('\n'));
 process.exit(failed ? 1 : 0);

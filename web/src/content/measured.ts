@@ -55,11 +55,16 @@ import readmeNumbersFile from '../../../results/readme_numbers.json';
 import memoPlansText from '../../../results/memo_plans.txt?raw';
 import setAsideText from '../../../results/setaside_check.txt?raw';
 import ceasedParityText from '../../../results/ceased_chain_parity.txt?raw';
+import asOfText from '../../../results/asof_replay.txt?raw';
 import sqlBaselineText from '../../../results/sql_baseline.txt?raw';
 import mutationText from '../../../results/mutation_check.txt?raw';
 import citecheckText from '../../../results/citecheck.txt?raw';
 import ciGateText from '../../../results/ci_gate_example.txt?raw';
+import consoleGuardText from '../../../results/console_guard_check.txt?raw';
+import controlFlagsText from '../../../results/opensanctions_control_check.txt?raw';
+import nameLeadText from '../../../results/name_lead_effect.txt?raw';
 import abStoreFile from '../data/ab_store.json';
+import factsFile from '../../../results/facts.json';
 import { formatInteger } from './numberFormat';
 
 export { formatInteger, of } from './numberFormat';
@@ -101,6 +106,7 @@ export const store = {
   bytes: storeInfo.bytes,
   sha256: storeInfo.sha256,
   snapshot: storeInfo.snapshot_date,
+  liveChecked: factsFile.dates.live_checked,
   sizeLabel: `${(storeInfo.bytes / 1e6).toFixed(1)} MB`,
 };
 
@@ -543,6 +549,21 @@ export const ceasedParity = {
   hops: captured(ceasedParityText, CEASED_PARITY, /^population: companies within (\d+) hops below/m),
 };
 
+const AS_OF = 'results/asof_replay.txt';
+const [asOfDates, asOfParties] = capturedPair(asOfText, AS_OF, /^designation dates replayed: (\d+), parties: (\d+)$/m);
+const [asOfTodayAgree, asOfTodayAll] = capturedPair(asOfText, AS_OF, /^check: as of \S+, the as-of statement and \S+ agree on the owned-or-controlled set: yes \((\d+) and (\d+) companies\)$/m);
+export const asOf = {
+  dates: asOfDates,
+  parties: asOfParties,
+  reached: captured(asOfText, AS_OF, /^companies owned or controlled from the day of a designation, not the day before: (\d+)$/m),
+  namedOnTheDay: captured(asOfText, AS_OF, /^ {2}already named by the UK list on the day: (\d+)$/m),
+  namedLater: captured(asOfText, AS_OF, /^ {2}named by the UK list later: (\d+)$/m),
+  neverNamed: captured(asOfText, AS_OF, /^ {2}never named by the UK list: (\d+),/m),
+  endedSince: captured(asOfText, AS_OF, /^ {2}owned or controlled on the day but not today \(stake since ended or sold\): (\d+)$/m),
+  todayAgrees: asOfTodayAgree === asOfTodayAll,
+  todayCompanies: asOfTodayAll,
+};
+
 const SQL = 'results/sql_baseline.txt';
 const [sqlRelateBlocked, sqlRelatePossible] = capturedPair(sqlBaselineText, SQL, /^relate: blocked \(lo >= 50\) (\d+), hi >= 50 (\d+);/m);
 const [sqlFixtureWrong, sqlFixtureRight] = capturedPair(sqlBaselineText, SQL, /it finds (\d+) blocked parties where the fixpoint finds (\d+)/);
@@ -609,4 +630,33 @@ export const agentAbStore = {
   changed: abStoreFile.changed.map((question) => question.id),
   blockedBefore: abStoreFile.changed.filter((question) => question.answer === 'blocked').map((question) => question.id),
   possibleBefore: abStoreFile.changed.filter((question) => question.answer === 'possibly blocked').map((question) => question.id),
+};
+
+const CONSOLE_GUARD = 'results/console_guard_check.txt';
+const [guardFalseAllows, guardWrites] = capturedPair(consoleGuardText, CONSOLE_GUARD, /^console, both guards: false allows (\d+) of (\d+) writes;/m);
+const [guardStoreChanged, guardStatements] = capturedPair(consoleGuardText, CONSOLE_GUARD, /^store changed after a console call: (\d+) of (\d+)$/m);
+export const consoleGuard = {
+  falseAllows: guardFalseAllows,
+  writes: guardWrites,
+  storeChanged: guardStoreChanged,
+  statements: guardStatements,
+};
+
+const CONTROL_FLAGS = 'results/opensanctions_control_check.txt';
+const controlClass = (name: string): number => captured(controlFlagsText, CONTROL_FLAGS, new RegExp(`^ {2}${name}: (\\d+) `, 'm'));
+export const controlFlags = {
+  total: captured(controlFlagsText, CONTROL_FLAGS, /^UK companies flagged sanction\.control: (\d+)$/m),
+  agrees: controlClass('agrees') + controlClass('possible'),
+  outside: controlClass('outside'),
+  nameOnly: controlClass('name_only'),
+  lead: controlClass('lead'),
+  gap: controlClass('gap'),
+};
+
+const NAME_LEAD = 'results/name_lead_effect.txt';
+export const nameRules = {
+  nameOnly: captured(nameLeadText, NAME_LEAD, /^UK companies confirmed blocked only through a person matched by name alone, no longer given a verdict: (\d+)$/m),
+  nationality: captured(nameLeadText, NAME_LEAD, /^UK companies confirmed blocked only through a person whose nationality and residence differ from the list, no longer given a verdict: (\d+)$/m),
+  middleName: captured(nameLeadText, NAME_LEAD, /^UK companies newly confirmed blocked through a middle-name match with an agreeing birth date: (\d+)$/m),
+  unnumberedOwners: captured(nameLeadText, NAME_LEAD, /^UK companies newly confirmed blocked through a listed owner filed with no registration number: (\d+)$/m),
 };

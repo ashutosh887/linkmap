@@ -225,12 +225,24 @@ const STRENGTH_WORDS: Record<string, string> = {
   'weak name match': 'name match only, a lead to verify',
 };
 
+export const MATCH_STRENGTH_WORDS: Record<string, string> = {
+  registration_number: 'matched by registration number',
+  dob_match: 'name and birth month/year match',
+  name_only: 'name match',
+  dob_conflict: 'name match, birth month/year differs',
+  common_name: 'name and birth month/year match, but many holders share that name',
+  nationality_conflict: 'name and birth month/year match, but their nationality and residence differ from the list',
+};
+
+export const matchStrengthWords = (strength: string | null | undefined) => (strength ? MATCH_STRENGTH_WORDS[strength] ?? strength.replaceAll('_', ' ') : '');
+
 export interface DesignatedParty {
   party: string;
   designation: string;
   designatedOn: string;
   strength: string;
   strengthWords: string;
+  lead: boolean;
   owners: { name: string; kind: string; lo: number | null; hi: number | null; notifiedOn: string | null; ceasedOn: string | null }[];
 }
 
@@ -242,7 +254,8 @@ export function designationView(rows: DesignationRow[]): DesignatedParty[] {
       designation: row.designation,
       designatedOn: row.designated_on,
       strength: row.strength,
-      strengthWords: STRENGTH_WORDS[row.strength] ?? row.strength,
+      strengthWords: row.strength === 'weak name match' && row.match_strength ? matchStrengthWords(row.match_strength) : STRENGTH_WORDS[row.strength] ?? row.strength,
+      lead: row.strength === 'weak name match',
       owners: owners.map((owner) => ({
         name: owner.name, kind: owner.kind, lo: owner.shares_lo, hi: owner.shares_hi,
         notifiedOn: owner.notified_on ?? null, ceasedOn: owner.ceased_on ?? null,

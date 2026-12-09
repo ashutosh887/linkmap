@@ -154,16 +154,101 @@ const withoutLiterals = (statement) => statement
 const PLAN_PREFIX = /^\s*(EXPLAIN|PROFILE)\b/i;
 const PREFIX_OF = { explain: 'EXPLAIN', profile: 'PROFILE' };
 
-function consoleRun({ statement, params, mode = 'run' }) {
+const WRITE_OPERATOR = /^(Create|Merge|Set|Remove|Delete|DetachDelete|Drop|Foreach|LoadCSV)/;
+const OPAQUE_OPERATOR = 'CallSubquery';
+const READ_PROCEDURE_MODES = new Set(['READ', 'DBMS']);
+let procedureModes;
+
+const planNodes = (node) => [node, ...(node.children ?? []).flatMap(planNodes)];
+
+function procedureMode(name) {
+  procedureModes ??= new Map(execute('SHOW PROCEDURES').rows.map((row) => [row.name, row.mode]));
+  return procedureModes.get(name) ?? 'UNKNOWN';
+}
+
+function planWrite({ operator, details }) {
+  if (WRITE_OPERATOR.test(operator)) return details ? `${operator} ${details}` : operator;
+  if (operator === 'Catalog' && !/^SHOW\b/i.test(details)) return `Catalog ${details}`;
+  if (operator !== 'ProcedureCall') return null;
+  const name = details.replace(/\(.*$/, '');
+  const mode = procedureMode(name);
+  return READ_PROCEDURE_MODES.has(mode) ? null : `ProcedureCall ${name} (${mode} mode)`;
+}
+
+function explainedPlan(body, params) {
+  const nodes = planNodes(execute(`EXPLAIN ${body}`, params).plan.root);
+  return { writes: [...new Set(nodes.map(planWrite).filter(Boolean))], opaque: nodes.some((node) => node.operator === OPAQUE_OPERATOR) };
+}
+
+const changesOf = (stats) => Object.entries(stats ?? {}).filter(([, count]) => count > 0).map(([counter, count]) => `${counter.replace(/_/g, ' ')} ${count}`);
+
+function dryRun(ran, params) {
+  if (!openedPayload) throw new Error('Read-only console: no company is loaded to copy for a dry run, so it was not run.');
+  const scratch = new relate.RelateDb();
+  try {
+    ingest((text, values) => executeOn(scratch, text, values), openedPayload);
+    const envelope = executeOn(scratch, ran, params);
+    return { envelope, changes: changesOf(envelope.stats) };
+  } finally {
+    scratch.free();
+  }
+}
+
+function screenConsole(statement, params, mode) {
   const bare = withoutLiterals(statement);
-  const write = bare.match(WRITE_CLAUSE);
-  if (write) throw new Error(`Read-only console: ${write[1].toUpperCase()} would change the store, so it was not run. Use MATCH, WITH, UNWIND, CALL subqueries and RETURN.`);
-  if (/;\s*\S/.test(bare)) throw new Error('Run one statement at a time.');
+  const clause = bare.match(WRITE_CLAUSE)?.[1]?.toUpperCase() ?? null;
+  const single = !/;\s*\S/.test(bare);
   const trimmed = statement.trim().replace(/;\s*$/, '');
   const typed = bare.match(PLAN_PREFIX)?.[1]?.toLowerCase();
+  const runMode = typed ?? mode;
   const ran = (typed || mode === 'run') ? trimmed : `${PREFIX_OF[mode]} ${trimmed}`;
+  let plan = null;
+  let planError = null;
+  if (single) {
+    try {
+      plan = explainedPlan(typed ? trimmed.replace(PLAN_PREFIX, '') : trimmed, params);
+    } catch (error) {
+      planError = error;
+    }
+  }
+  let dry = null;
+  if (plan?.opaque && !plan.writes.length && runMode !== 'explain') {
+    try {
+      dry = dryRun(ran, params);
+    } catch (error) {
+      planError = error;
+    }
+  }
+  const planRefusal = plan?.writes.length
+    ? `the plan guard (Relate's EXPLAIN plan has ${plan.writes.join(', ')})`
+    : dry?.changes.length ? `the plan guard (Relate's plan does not show inside CALL, and a dry run on a scratch copy of this company's graph counted ${dry.changes.join(', ')})` : null;
+  const textRefusal = clause ? `the text guard (${clause} in the statement text)` : null;
+  return { ran, typed, single, plan, planError, dry, planRefusal, textRefusal };
+}
+
+function consoleGuards({ statement, params, mode = 'run' }) {
+  const screened = screenConsole(statement, params, mode);
+  return {
+    plan: screened.planRefusal ? 'refuse' : screened.planError ? 'error' : 'allow',
+    planWrites: screened.plan?.writes ?? [],
+    opaque: screened.plan?.opaque ?? false,
+    dryRunChanges: screened.dry ? screened.dry.changes : null,
+    planError: screened.planError ? String(screened.planError.message ?? screened.planError) : null,
+    text: screened.textRefusal ? 'refuse' : 'allow',
+    planRefusal: screened.planRefusal,
+    textRefusal: screened.textRefusal,
+  };
+}
+
+function consoleRun({ statement, params, mode = 'run' }) {
+  const screened = screenConsole(statement, params, mode);
+  const refusals = [screened.planRefusal, screened.textRefusal].filter(Boolean);
+  if (refusals.length) throw new Error(`Read-only console: refused by ${refusals.join(' and by ')}. It would change the store, so it was not run. Use MATCH, WITH, UNWIND, CALL subqueries and RETURN.`);
+  if (!screened.single) throw new Error('Run one statement at a time.');
+  if (screened.planError) throw screened.planError;
+  const { ran, typed } = screened;
   const started = performance.now();
-  const envelope = execute(ran, params);
+  const envelope = screened.dry ? screened.dry.envelope : execute(ran, params);
   const rows = envelope.rows ?? [];
   return {
     rows: rows.slice(0, CONSOLE_ROW_CAP),
@@ -235,6 +320,8 @@ self.onmessage = async (event) => {
       send({ id: message.id, result: await openCompany(message) });
     } else if (message.op === 'console') {
       send({ id: message.id, result: consoleRun(message) });
+    } else if (message.op === 'guards') {
+      send({ id: message.id, result: consoleGuards(message) });
     } else if (message.op === 'setaside') {
       send({ id: message.id, result: setAside(message) });
     } else if (message.op === 'whatif') {

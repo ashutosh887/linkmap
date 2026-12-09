@@ -16,7 +16,7 @@ import { comparisons, LANDING_FEATURES, surfaces } from '@/content/landing';
 import { heroExamples } from '@/content/examples';
 import { formatInteger, schemaCountsMeasured, store } from '@/content/measured';
 import { ROUTES } from '@/lib/routes';
-import { TOUR_PATH } from '@/tour/steps';
+import { TOUR_PATH } from '@/tour/path';
 import { cn } from '@/lib/utils';
 
 function SearchBox({ id, label }: { id: string; label: string }) {

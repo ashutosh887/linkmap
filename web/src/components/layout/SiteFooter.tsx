@@ -47,7 +47,7 @@ export function SiteFooter() {
             <Wordmark />
           </Link>
           <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer}</p>
-          <p className="num mt-3 text-sm text-muted-foreground">Register snapshot of {store.snapshot}. {site.hackathon} entry.</p>
+          <p className="num mt-3 text-sm text-muted-foreground">Register snapshot of {store.snapshot}; every blocked chain rechecked against the live register and lists on {store.liveChecked}. {site.hackathon} entry.</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 sm:gap-x-16">
           {GROUPS.map((group) => (

@@ -1,4 +1,5 @@
 import type { DataSource } from './types';
+import { store } from './measured';
 
 const ogl = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
 
@@ -10,7 +11,7 @@ export const dataSources = [
     url: 'https://download.companieshouse.gov.uk/en_pscdata.html',
     licence: 'Open Government Licence v3.0',
     licenceUrl: ogl,
-    snapshot: '2026-12-01',
+    snapshot: store.snapshot,
     usedFor: 'Ownership, control, statements, super-secure records and exemptions, including ceased owners.',
   },
   {
@@ -30,7 +31,7 @@ export const dataSources = [
     url: 'https://sanctionslistservice.ofac.treas.gov/',
     licence: 'US government work, public domain',
     licenceUrl: 'https://sanctionslistservice.ofac.treas.gov/',
-    snapshot: 'Downloaded 2026-12-01',
+    snapshot: `Downloaded ${store.snapshot}`,
     usedFor: 'Listed parties for the OFAC 50% rule.',
   },
   {

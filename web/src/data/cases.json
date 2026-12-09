@@ -1,48 +1,44 @@
 {
  "hero": {
-  "number": "13645992",
-  "name": "ZHONG YUN LTD",
+  "number": "03818835",
+  "name": "VOLGA-DNEPR UK LTD.",
   "links": [
    {
-    "from": "Mr Zhongbiao Zhu",
+    "from": "Mr. Alexey Ivanovich Isaykin",
     "fromKind": "Person",
-    "to": "HENG YU ZHU GROUP CO LTD",
-    "toNumber": "13337949",
-    "lo": 75,
-    "hi": 100
-   },
-   {
-    "from": "HENG YU ZHU GROUP CO LTD",
-    "fromKind": "Company",
-    "to": "ZHONG YUN LTD",
-    "toNumber": "13645992",
+    "to": "VOLGA-DNEPR UK LTD.",
+    "toNumber": "03818835",
     "lo": 75,
     "hi": 100
    }
   ],
   "listed": {
-   "name": "Mr Zhongbiao Zhu",
-   "directly": true
+   "name": "Mr. Alexey Ivanovich Isaykin",
+   "entry": "OFAC SDN 50248 ISAYKIN, Alexey Ivanovich",
+   "dobMatch": true
   },
   "effective": {
-   "owner": "Mr Zhongbiao Zhu",
-   "lo": 56.25,
+   "owner": "Mr. Alexey Ivanovich Isaykin",
+   "lo": 75,
    "hi": 100,
    "verdict": "confirmed"
   },
   "ofac": "blocked",
-  "uk": "owned or controlled",
-  "personMatch": "name and birth month and year agree",
+  "onList": false,
+  "status": "",
   "sources": [
+   "facts/identity.json",
    "results/sanctions_verdicts.tsv",
-   "results/person_matching.txt"
+   "results/four_regime_verdicts.tsv",
+   "results/support_set.txt",
+   "results/register_status.txt"
   ]
  },
  "cases": {
   "listLookup": {
-   "listed": 16,
-   "confirmed": 25,
-   "unlisted": 9
+   "listed": 34,
+   "confirmed": 109,
+   "unlisted": 75
   },
   "loop": {
    "numbers": [
@@ -79,8 +75,8 @@
     "uk": "not owned or controlled",
     "eu": "owned or controlled"
    },
-   "euOnlyCompanies": 12,
-   "euOwned": 12
+   "euOnlyCompanies": 11,
+   "euOwned": 22
   },
   "latvia": {
    "regcode": "40103836713",
@@ -109,9 +105,9 @@
     "lo": 75,
     "hi": 100
    },
-   "absent": 3108,
+   "absent": 3101,
    "withParent": 7978,
-   "outside": 1435
+   "outside": 1436
   },
   "whatIf": {
    "party": "CSC FINANCIAL SERVICES HOLDINGS LIMITED",
@@ -121,12 +117,12 @@
    "transaction": 1708,
    "agreed": 8,
    "checked": 8,
-   "parties": 640983
+   "parties": 643940
   }
  },
  "live": {
-  "13645992": {
-   "name": "ZHONG YUN LTD",
+  "03818835": {
+   "name": "VOLGA-DNEPR UK LTD.",
    "rulings": {
     "ofac": "Blocked",
     "uk": "Owned or controlled",
@@ -134,26 +130,23 @@
    },
    "owners": [
     {
-     "name": "Mr Zhongbiao Zhu",
+     "name": "Mr. Alexey Ivanovich Isaykin",
      "type": "Person",
-     "lo": 56.25,
+     "lo": 75,
      "hi": 100,
      "chains": [
       {
        "path": [
-        "Mr Zhongbiao Zhu",
-        "HENG YU ZHU GROUP CO LTD",
-        "ZHONG YUN LTD"
+        "Mr. Alexey Ivanovich Isaykin",
+        "VOLGA-DNEPR UK LTD."
        ],
        "lo": [
-        75,
         75
        ],
        "hi": [
-        100,
         100
        ],
-       "chainLo": 56.25,
+       "chainLo": 75,
        "chainHi": 100
       }
      ]

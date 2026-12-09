@@ -4,6 +4,7 @@ import { BadgeSection } from './BadgeSection';
 import { OneAwaySection } from './OneAwaySection';
 import { WhatIfSection } from './WhatIfSection';
 import { SetAsideSection } from './SetAsideSection';
+import { AsOfSection } from './AsOfSection';
 import { ControlsSection, DeclaredParentsSection, DesignationSection, FlagsSection, NothingFoundSection } from './DetailSections';
 import { CypherSection } from './CypherSection';
 import { ConsoleSection } from './ConsoleSection';
@@ -26,6 +27,7 @@ export function MemoView({ memo }: { memo: Memo }) {
       <RulingSection memo={memo} rulings={rulings} />
       <OwnersSection memo={memo} selectedId={selectedId} onSelect={setSelectedId} />
       <DesignationSection memo={memo} />
+      <AsOfSection memo={memo} />
       <ControlsSection memo={memo} />
       <DeclaredParentsSection memo={memo} />
       <FlagsSection memo={memo} />

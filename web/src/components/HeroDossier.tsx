@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from 'lucide-react';
 import { Stamp } from '@/components/Pill';
@@ -45,8 +46,10 @@ function Hop({ lo, hi }: { lo: number; hi: number }) {
 }
 
 export function HeroDossier() {
-  const [first, second] = heroChain.links;
-  if (!first || !second) return null;
+  const { links } = heroChain;
+  const [first] = links;
+  if (!first) return null;
+  const spoken = links.map((link, index) => `${index ? 'which holds' : `${link.from} holds`} ${band(link.lo, link.hi)} of ${link.to}`).join(', ');
   return (
     <figure aria-label={`Screening memo for ${heroChain.name}`} className="min-w-0">
       <Card className="gap-0 py-0 shadow-xl shadow-foreground/5">
@@ -59,12 +62,16 @@ export function HeroDossier() {
             <p className="text-xl font-semibold tracking-tight">{heroChain.name}</p>
             <p className="num text-sm text-muted-foreground">Company {heroChain.number}</p>
           </div>
-          <ol aria-label={`Ownership chain: ${first.from} holds ${band(first.lo, first.hi)} of ${first.to}, which holds ${band(second.lo, second.hi)} of ${second.to}. ${first.from} matches an OFAC entry by name and birth month and year.`}>
-            <Node marker="listed" title={first.from} meta={`${first.fromKind}, matches an OFAC entry by name and birth date`} />
-            <Hop lo={first.lo} hi={first.hi} />
-            <Node marker="company" title={first.to} meta={`Company ${first.toNumber}, on no list`} />
-            <Hop lo={second.lo} hi={second.hi} />
-            <Node marker="target" title={second.to} meta="The company screened" last />
+          <ol aria-label={`Ownership chain: ${spoken}. ${first.from} matches an OFAC entry by ${heroChain.matchedBy}.`}>
+            <Node marker="listed" title={first.from} meta={`${first.fromKind}, matches an OFAC entry by ${heroChain.matchedBy}`} />
+            {links.map((link, index) => (
+              <Fragment key={`${link.toNumber}-${index}`}>
+                <Hop lo={link.lo} hi={link.hi} />
+                {index < links.length - 1
+                  ? <Node marker="company" title={link.to} meta={`Company ${link.toNumber}, on no list`} />
+                  : <Node marker="target" title={link.to} meta="The company screened, on no list" last />}
+              </Fragment>
+            ))}
           </ol>
           <Separator />
           <p className="num flex flex-wrap items-baseline justify-between gap-x-3 text-sm">

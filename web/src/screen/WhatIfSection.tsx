@@ -75,7 +75,7 @@ export function WhatIfSection({ memo }: { memo: Memo }) {
       id="what-if-memo"
       testId="what-if-memo"
       title="What if one owner were designated?"
-      lede={<>Pick an owner. LinkMap designates it in this tab's copy of the graph, reruns the OFAC 50 Percent Rule, then removes the designation and checks the copy is unchanged. A thought experiment, not a prediction. The <Link to="/what-if" className="link">what-if page</Link> runs it on the whole register.</>}
+      lede={<>Pick an owner. LinkMap designates it in this tab's copy of the graph, reruns the OFAC 50 Percent Rule, then removes the designation and checks the copy is unchanged. A thought experiment, not a prediction. The <Link to="/what-if" className="link inline-flex min-h-11 items-center">what-if page</Link> runs it on the whole register.</>}
     >
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">

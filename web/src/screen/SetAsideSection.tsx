@@ -9,7 +9,7 @@ import { ranStatement } from '@/engine/memo';
 import recordsStatement from '@/engine/setaside_records.cypher?raw';
 import { recordKey } from '@/engine/setaside.js';
 import type { Memo, OfacRow } from '@/engine/types';
-import { ofacView } from '@/engine/verdicts';
+import { matchStrengthWords, ofacView } from '@/engine/verdicts';
 import { band, keepDate } from '@/lib/format';
 import { MemoSection } from './MemoSection';
 import { outcomeOf } from './WhatIfSection';
@@ -34,11 +34,7 @@ interface Offered {
   row: RecordRow;
 }
 
-const STRENGTH_WORDS: Record<string, string> = {
-  registration_number: 'matched by registration number',
-  dob_match: 'name and birth month/year match',
-  name_only: 'name match',
-};
+const CONFIRMED_STRENGTHS = new Set(['registration_number', 'dob_match']);
 
 const offeredOf = (row: RecordRow): Offered => {
   const record: SetAsideRecord = { kind: row.kind, from: row.from_id, to: row.to_id, notifiedOn: row.notified_on };
@@ -50,12 +46,12 @@ const ownedLabel = (row: RecordRow) => (row.to_name === row.to_id ? row.to_id : 
 const recordLine = (row: RecordRow) =>
   row.kind === 'ownership'
     ? `${row.from_name} holds ${row.shares_lo != null && row.shares_hi != null ? band(row.shares_lo, row.shares_hi) : 'an unstated share'} of ${ownedLabel(row)}`
-    : `${row.from_name} matches OFAC SDN ${row.to_id}, ${row.to_name}`;
+    : `${row.from_name} ${row.match_strength && !CONFIRMED_STRENGTHS.has(row.match_strength) ? 'shares a name with' : 'matches'} OFAC SDN ${row.to_id}, ${row.to_name}`;
 
 const recordSource = (row: RecordRow) =>
   row.kind === 'ownership'
     ? `PSC statement on ${row.to_id}${row.notified_on ? `, notified ${keepDate(row.notified_on)}` : ''}`
-    : [row.programs ? `programs ${row.programs}` : '', row.match_strength ? (STRENGTH_WORDS[row.match_strength] ?? row.match_strength.replaceAll('_', ' ')) : ''].filter(Boolean).join('; ');
+    : [row.programs ? `programs ${row.programs}` : '', matchStrengthWords(row.match_strength)].filter(Boolean).join('; ');
 
 const byChain = (target: string) => (a: RecordRow, b: RecordRow) => {
   const rank = (row: RecordRow) => (row.kind === 'listing' ? 2 : row.to_id === target ? 0 : 1);

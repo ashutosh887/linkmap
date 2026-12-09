@@ -26,7 +26,7 @@ function RegimeRow({ regime, title, subtitle, ruling, ruleUrl, directNote }: Row
     >
       <div>
         <h3 className="text-base font-semibold">{title}</h3>
-        <a href={ruleUrl} className="link inline-flex min-h-11 items-center text-sm text-muted-foreground md:min-h-0">{subtitle}</a>
+        <a href={ruleUrl} className="link inline-flex min-h-11 items-center text-sm text-muted-foreground">{subtitle}</a>
       </div>
       <div
         data-testid={`regime-${regime}`}

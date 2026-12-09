@@ -3,7 +3,8 @@ import { CompassIcon } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { TOUR_PATH, tourDismissed } from './steps';
+import { TOUR_PATH } from './path';
+import { tourDismissed } from './steps';
 
 const Tour = lazy(() => import('./Tour'));
 

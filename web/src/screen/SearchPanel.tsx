@@ -89,7 +89,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
           <label htmlFor="query" className={compact ? 'sr-only' : 'mb-2 block text-sm font-medium'}>Company number or name</label>
           <p id="query-hint" className="sr-only">A number such as 01965149 or SC123456, or the first words of the name.</p>
           <Command shouldFilter={false} className="overflow-visible rounded-none! bg-transparent p-0" loop>
-            <InputGroup className={compact ? 'h-11 bg-background' : 'h-14 rounded-lg bg-background shadow-xs'}>
+            <InputGroup className={compact ? 'h-13 bg-background' : 'h-14 rounded-lg bg-background shadow-xs'}>
               <InputGroupAddon>
                 <SearchIcon />
               </InputGroupAddon>
@@ -104,7 +104,7 @@ export function SearchPanel({ query, onQueryChange, onSubmit, onOpen, onEveryWor
                 className="text-base md:text-base"
               />
               <InputGroupAddon align="inline-end">
-                <InputGroupButton id="search-button" data-testid="search-button" type="submit" variant="default" size="sm" className={compact ? 'h-8 px-4' : 'h-11 rounded-md px-5'}>
+                <InputGroupButton id="search-button" data-testid="search-button" type="submit" variant="default" size="sm" className={compact ? 'h-11 rounded-md px-4' : 'h-11 rounded-md px-5'}>
                   Screen
                 </InputGroupButton>
               </InputGroupAddon>
