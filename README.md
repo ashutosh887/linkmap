@@ -43,7 +43,7 @@ Open it at [trylinkmap.vercel.app](https://trylinkmap.vercel.app), with no insta
 
 Search any of the 1,014,829 UK companies from the home page (`results/schema_counts.json`), or paste an LEI for a company elsewhere.
 
-**In a cloud terminal, with nothing to install.** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ashutosh887/linkmap?quickstart=1). The container (`.devcontainer/`) installs Relate with the official script, opens the store and prints a first memo before the terminal appears, then lists the next commands, the MCP entry included. It runs Ubuntu 24.04 because the arm64 binary of Relate v1.5.0 needs glibc 2.39, above the 2.35 the amd64 one needs. On Debian 12 that binary installs but does not start. Relate main now gates the arm64 build at 2.35. GitHub bills a codespace to the account that opens it.
+**In a cloud terminal, with nothing to install.** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ashutosh887/linkmap?quickstart=1). The container (`.devcontainer/`) installs Relate with the official script, opens the store and prints a first memo before the terminal appears, then lists the next commands, the MCP entry included. GitHub bills a codespace to the account that opens it.
 
 **On your machine, one command after the clone.**
 
