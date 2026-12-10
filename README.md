@@ -188,7 +188,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 - **Against SQL.** The same walk as recursive SQL in SQLite and DuckDB finds the same 109 blocked companies as Relate (`results/sql_baseline.txt`).
 - **Page against CLI.** On today's store and the live site, page memos equal the CLI memo for 200 of 200 random companies, 186 of 186 with a verdict and 759 of 759 in an ownership loop (`results/web_api_parity.txt`).
 - **Gates.** The Cypher gate passes 53 of 53 statements and recipes and rejects 3 of 3 negative controls (`results/cypher_gate.txt`).
-- **CI.** `.github/workflows/ci.yml` runs the EXPLAIN gate and a store smoke test on Ubuntu and Windows on every push, the list-diff test on Ubuntu, and macOS on request ([CI](#ci)).
+- **CI.** `.github/workflows/ci.yml` runs the EXPLAIN gate and a store smoke test on Ubuntu and Windows on every push and the list-diff test on Ubuntu; `live.yml` checks the live site daily and `macos.yml` runs the same checks on macOS on request ([CI](#ci)).
 
 ## Detail, by topic
 
@@ -978,7 +978,7 @@ Lists on 10 Dec, parsed with the store's own parsers: the OFAC SDN gained 33 ent
 
 ### Why there is no daily CI job
 
-The diff itself runs anywhere, but the matching and the screens need the 102 MB store and relate-db. The scheduled `live-sync` job has neither and runs in under five minutes. The diff runs as a local daily command instead. The made-up-store test runs in CI on every push.
+The diff itself runs anywhere, but the matching and the screens need the 102 MB store and relate-db. The scheduled `live-sync` job in `live.yml` has neither and runs in under five minutes. The diff runs as a local daily command instead. The made-up-store test runs in CI on every push.
 
 ## Query without cloning
 
@@ -1293,7 +1293,9 @@ python3 scripts/rule_fixture_check.py --fixture tests/blind/cases.json --store d
 
 ### CI
 
-`.github/workflows/ci.yml` runs three jobs with `DO_NOT_TRACK=1`: `typecheck` (web `npx tsc -b --noEmit`), `explain-gate` (Relate from the official install script, the schema fixtures from `scripts/relate_fixture.sh`, then the EXPLAIN gate on them) and `store-smoke` (downloads `linkmap.rl` from CloudFront and fails on a sha256 mismatch, then a read-only count, the EXPLAIN gate on the committed stores and the Cypher gate). The last two run on Ubuntu 24.04 and Windows Server 2025 on every push, each with Relate's own install script, and on macOS 15 too when the workflow is started by hand (Actions, ci, Run workflow). The install script has given Relate v1.6.0 since 8 Dec, and the [CI run of 9 Dec](https://github.com/ashutosh887/linkmap/actions/runs/48254536105) passed `store-smoke` and `explain-gate` with it on Ubuntu and Windows; on 8 Dec GitHub could not start a macOS runner for three pushes, so macOS runs only on request. The Cypher gate is skipped on Windows, where its recipe shim does not run.
+`.github/workflows/ci.yml` runs four jobs on every push with `DO_NOT_TRACK=1`: `typecheck` (web `npx tsc -b --noEmit`), `readme-numbers` (README, Devpost text and site sources against `results/`), `explain-gate` (Relate from the official install script, the schema fixtures from `scripts/relate_fixture.sh`, then the EXPLAIN gate on them) and `store-smoke` (downloads `linkmap.rl` from CloudFront and fails on a sha256 mismatch, then a read-only count, the EXPLAIN gate on the committed stores and the Cypher gate). The last two run on Ubuntu 24.04 and Windows Server 2025, each with Relate's own install script. The install script has given Relate v1.6.0 since 8 Dec, and the [CI run of 9 Dec](https://github.com/ashutosh887/linkmap/actions/runs/48254536105) passed `store-smoke` and `explain-gate` with it on Ubuntu and Windows. The Cypher gate is skipped on Windows, where its recipe shim does not run.
+
+Two more workflows run apart from pushes, so a push shows only the checks it runs. `live.yml` runs daily at 03:30 UTC and by hand: it builds the site and checks that the GitHub About text, the live site and the store download agree with the repo. `macos.yml` runs the same `ci.yml` on macOS 15 when started by hand (Actions, macos, Run workflow); it is kept off pushes because on 8 Dec GitHub could not start a macOS runner for three pushes, and again on 10 Dec.
 
 ## Reproduce
 

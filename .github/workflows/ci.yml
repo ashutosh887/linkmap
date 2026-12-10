@@ -3,9 +3,11 @@ name: ci
 on:
   push:
   pull_request:
-  workflow_dispatch:
-  schedule:
-    - cron: "30 3 * * *"
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        default: '["ubuntu-24.04","windows-2025"]'
 
 permissions:
   contents: read
@@ -14,28 +16,6 @@ env:
   DO_NOT_TRACK: "1"
 
 jobs:
-  live-sync:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - name: Build the site the live one is compared with
-        working-directory: web
-        run: npm ci && npm run build
-      - name: GitHub About, the live site and the store download agree with the repo
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/sync_check.py --source-only --remote --live --output "$RUNNER_TEMP/sync_check.txt"
-
   typecheck:
     runs-on: ubuntu-24.04
     defaults:
@@ -76,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","macos-15","windows-2025"]' || '["ubuntu-24.04","windows-2025"]') }}
+        os: ${{ fromJSON(inputs.os || '["ubuntu-24.04","windows-2025"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     defaults:
@@ -124,7 +104,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","macos-15","windows-2025"]' || '["ubuntu-24.04","windows-2025"]') }}
+        os: ${{ fromJSON(inputs.os || '["ubuntu-24.04","windows-2025"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
