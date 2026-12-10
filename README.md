@@ -2,6 +2,8 @@
 
 LinkMap tells a compliance analyst, a sanctions lawyer or a journalist who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it.
 
+**Try it:** [trylinkmap.vercel.app](https://trylinkmap.vercel.app) in the browser with nothing to install, a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1), or [`./setup.sh`](#setup-and-run) after a shallow clone. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [/judges](https://trylinkmap.vercel.app/judges).
+
 **The register page names a company. LinkMap names the person.** For 460,103 UK companies, the Companies House page lists only other companies as owners. LinkMap follows the ownership chains above them, in one Relate store of 1,014,829 companies, and names a person holding 25% or more, confirmed, for 124,085 of them (`scripts/usefulness.py`, `results/usefulness.txt`, `results/schema_counts.json`). The answer is a screening memo, and every line of it is a Cypher statement you can run again.
 
 **Two hops, and the rules disagree.** [FORDSTAM DEVELOPMENTS LIMITED (11305710)](https://trylinkmap.vercel.app/screen/11305710) is on no list, and its register page names one owner, Fordstam Limited. Above Fordstam Limited is a person whose name and birth month and year match the UK and EU list entries for Roman Abramovich, holding 75-100%. So the UK and EU tests find Fordstam Developments owned or controlled. The US never listed him, so the OFAC rule does not block it (`results/sanctions_verdicts.tsv`, `results/four_regime_verdicts.tsv`). A name match is a lead to review, never an identity.
@@ -13,21 +15,13 @@ flowchart LR
   C -.- V["held 56.25-100% through the chain<br/>OFAC: not blocked<br/>UK: owned or controlled<br/>EU: owned or controlled"]
 ```
 
-**The lists will never name them.** OFSI does not list a company because a designated person owns or controls it; the asset freeze covers it without a list entry. Since 2021, UK designations have reached 84 UK companies through their owners. The UK list has named 1 of them. The other 83 are still unnamed a median 4.4 years later, and 70 of those are still owned or controlled today (`scripts/list_catchup.py`, `results/list_catchup.txt`). Only a screen of who owns each company finds them; the list never will.
+**The UK list does not catch up.** OFSI does not list a company because a designated person owns or controls it; the asset freeze covers it without a list entry. Since 2021, UK designations have reached 84 UK companies through their owners. The UK list has named 1 of them. The other 83 are still unnamed a median 4.4 years later, and 70 of those are still owned or controlled today (`scripts/list_catchup.py`, `results/list_catchup.txt`). 5 of the 83 are on the OFAC or EU list by registration number; for the rest, a screen of who owns each company is the way to find them.
+
+**The three regimes give different answers for the same company.** 186 UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three. The other 15 have only a possible verdict (`results/four_regime_counts.txt`). Fordstam Developments above is one of the 7 the UK and EU tests reach and OFAC does not.
 
 [![The live screening memo for FORDSTAM DEVELOPMENTS LIMITED (11305710): owned or controlled under the UK and EU tests, two hops up through Fordstam Limited](assets/readme/linkmap-memo-11305710.png)](https://trylinkmap.vercel.app/screen/11305710)
 
-Open it at [trylinkmap.vercel.app](https://trylinkmap.vercel.app), with no install, or run `./setup.sh` after the clone. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [the /judges page](https://trylinkmap.vercel.app/judges). Everything else is further down this page ([detail, by topic](#detail-by-topic)).
-
-## The headline
-
-- 109 UK companies are blocked under the OFAC 50% rule. 75 of them are on no list, so a list lookup finds 34 (`results/ofac50_counts.txt`). The listed party behind each of those 75 sits above it in the chain. It is a listed company or state body, or a person whose name and birth month and year match a list entry (`results/ofac50_counts.txt`).
-- Of the 109, 28 are still on the Companies House register and 81 are dissolved, and 11 of the 28 on the register are on no list (`results/ofac50_counts.txt`, `scripts/register_status.py`). Of the 28 still on the register, 19 are active, 7 have a proposal to strike off, and 2 are in administration or liquidation (`results/direct_owner_screen.txt`).
-- **What a direct-owner screen would catch.** A listed party is among the direct owners of 72 of those 75, so a screen of each company's direct owners would flag them too. The other 3 are found only through a chain of companies, and each of those chains runs through a middle company that has since been dissolved or converted, so those 3 rest on register records nobody updated (`scripts/direct_owner_screen.py`, `results/direct_owner_screen.txt`). The chain is what tells the screener whose stake to check; for the companies counted above, it is the only way to name the person (`results/usefulness.txt`).
-
-**On matching people by name.** A person counts as a listed party only when the name and the birth month and year match a list entry and the nationality and residence on the register do not contradict it; 10 listed Person nodes failed that country check and count as leads only (`scripts/nationality_check.py`, `results/ofac50_counts.txt`). Of 19 kept matches checked by hand against the list text, 17 stand, 89.5% with a 95% interval of 69% to 97% (`scripts/hand_check_stats.py`, `results/hand_check_stats.txt`). With listed companies alone as blockers, 10 companies are blocked (`results/ofac50_counts.txt`). Each match is a lead to review, never an identity.
-
-**The three regimes give different answers for the same company.** 186 UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three. The other 15 have only a possible verdict (`results/four_regime_counts.txt`).
+Everything else is further down this page ([detail, by topic](#detail-by-topic)).
 
 ## Five minutes for judges
 
@@ -53,7 +47,7 @@ git clone --depth 1 https://github.com/ashutosh887/linkmap.git && cd linkmap
 ./setup.sh 03818835
 ```
 
-`setup.sh [company_number]` checks `relate` and `python3`, downloads `linkmap.rl` from CloudFront if it is missing and checks its sha256 against `results/store_info.json`, opens it read-only, prints the company count and then the memo for the number, or for the demo company in `facts/identity.json` (VOLGA-DNEPR UK LTD.) when none is given. A shallow clone is a fraction of the full history; most of it is the Latvian, Estonian, Slovak and global stores, and the UK store downloads separately. You need `git`, `python3` and Relate. Node is only for the web checks, and `pip install relate-db` only for the what-if scripts.
+`setup.sh [company_number]` checks `relate` and `python3`, downloads `linkmap.rl` from CloudFront if it is missing and checks its sha256 against `results/store_info.json`, opens it read-only, prints the company count and then the memo for the number, or for the demo company in `facts/identity.json` (VOLGA-DNEPR UK LTD.) when none is given. On 10 Dec here, the shallow clone took 134 s and holds 327 MB, most of it the Latvian, Estonian, Slovak and global stores, and `./setup.sh` took 48 s, the UK store download included (`results/fresh_clone.txt`). You need `git`, `python3` and Relate. Node is only for the web checks, and `pip install relate-db` only for the what-if scripts.
 
 **One Cypher statement, the whole chain.** After `./setup.sh`, this walks up to four ownership hops from Fordstam Developments to a person linked to a UK list entry (`scripts/two_hop_path.sh`, `results/two_hop_path.txt`):
 
@@ -82,6 +76,16 @@ The install script has given Relate v1.6.0 since 8 Dec. LinkMap was built on v1.
 | Find a company by name | `python3 scripts/search.py "selvic shipping" --pick 1` |
 | Let an agent query the graph | [The Investigator and MCP](#the-investigator-and-mcp) |
 | Open the store in Neo4j Browser | [Neo4j Browser](#neo4j-browser) |
+
+## The OFAC 50% counts, stated plainly
+
+- 109 UK companies are blocked under the OFAC 50% rule. 75 of them are on no list, so a list lookup finds 34 (`results/ofac50_counts.txt`). The listed party behind each of those 75 sits above it in the chain. It is a listed company or state body, or a person whose name and birth month and year match a list entry (`results/ofac50_counts.txt`).
+- Of the 109, 28 are still on the Companies House register and 81 are dissolved, and 11 of the 28 on the register are on no list (`results/ofac50_counts.txt`, `scripts/register_status.py`). Of the 28 still on the register, 19 are active, 7 have a proposal to strike off, and 2 are in administration or liquidation (`results/direct_owner_screen.txt`).
+- **What a direct-owner screen would catch.** A listed party is among the direct owners of 72 of those 75, so a screen of each company's direct owners would flag them too. The other 3 are found only through a chain of companies, and each of those chains runs through a middle company that has since been dissolved or converted, so those 3 rest on register records nobody updated (`scripts/direct_owner_screen.py`, `results/direct_owner_screen.txt`). The chain is what tells the screener whose stake to check; for the companies counted above, it is the only way to name the person (`results/usefulness.txt`).
+
+**On matching people by name.** A person counts as a listed party only when the name and the birth month and year match a list entry and the nationality and residence on the register do not contradict it; 10 listed Person nodes failed that country check and count as leads only (`scripts/nationality_check.py`, `results/ofac50_counts.txt`). Of 19 kept matches checked by hand against the list text, 17 stand, 89.5% with a 95% interval of 69% to 97% (`scripts/hand_check_stats.py`, `results/hand_check_stats.txt`). With listed companies alone as blockers, 10 companies are blocked (`results/ofac50_counts.txt`). Each match is a lead to review, never an identity.
+
+
 
 ## More behind the headline
 
@@ -120,7 +124,7 @@ The same table, with a 60-second walkthrough, is at [trylinkmap.vercel.app/judge
 | Relate and connected context | Every answer is a path. The memo walks `OWNS*1..4` up to the people at the top, multiplies the bands along each chain, replays the UK test as of each designation date over ended stakes, and runs "what if this party were listed" in a rolled-back transaction. The relationships carry the verdict: the 109 rest on 192 stored relationships, and the page lets you set any of them aside ([One Cypher statement](#setup-and-run), `results/support_set.txt`). [How it uses Relate](#how-it-uses-relate) finds 30 of 31 Relate feature families in the code, each with its file and line (`results/relate_footprint.txt`). [Testing Relate itself](#testing-relate-itself) has the 5 issues we filed upstream. The maintainers merged fixes for 4, and Relate v1.6.0 ships 3 of them (`results/relate_upstream.txt`). Every memo's console shows Relate's own EXPLAIN and PROFILE. [Against SQL](#against-sql) runs the same walk in SQLite and DuckDB and shows what SQL needed | `./scripts/two_hop_path.sh` |
 | Functionality | The live page needs no install: open [trylinkmap.vercel.app/screen/03818835](https://trylinkmap.vercel.app/screen/03818835). The CLI prints the same memo, and so does a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1) with nothing installed. Set any record aside and the verdict recomputes. An independent walk checks 19,642 controls and mutants of real ownership records. On 30 ownership cases written blind from the OFAC, OFSI and EU guidance, the rule code has 0 disagreements ([Blind rule test](#blind-rule-test)) | `./setup.sh 03818835` |
 | Usefulness | For 124,085 UK companies whose register page names only companies, the chain names a person (`results/usefulness.txt`). The UK list has named 1 of the 84 companies its designations reached through owners since 2021 (`results/list_catchup.txt`). A list lookup misses 75 of the 109 OFAC-blocked companies (`results/ofac50_counts.txt`). [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools): an agent with and without LinkMap's graph tools | `python3 scripts/agent_ab_stats.py` |
-| Documentation and reproducibility | [Reproduce](#reproduce). CI reads every checked number in the README against `results/` | `python3 scripts/readme_numbers.py` |
+| Documentation and reproducibility | [Reproduce](#reproduce). On every push CI reads 75 README statements against `results/` and fails on any disagreement | `python3 scripts/readme_numbers.py` |
 | Creativity | [The three regimes](#the-three-regimes) disagree on the same company. [The designation what-if](#the-designation-what-if) asks what one new listing would reach | [trylinkmap.vercel.app/what-if](https://trylinkmap.vercel.app/what-if) |
 
 ## Use case
@@ -180,7 +184,7 @@ A script in `scripts/` writes each number to `results/`, and each results file s
 - **Against SQL.** The same walk as recursive SQL in SQLite and DuckDB finds the same 109 blocked companies as Relate (`results/sql_baseline.txt`).
 - **Page against CLI.** On today's store and the live site, page memos equal the CLI memo for 200 of 200 random companies, 186 of 186 with a verdict and 759 of 759 in an ownership loop (`results/web_api_parity.txt`).
 - **Gates.** The Cypher gate passes 53 of 53 statements and recipes and rejects 3 of 3 negative controls (`results/cypher_gate.txt`).
-- **CI.** `.github/workflows/ci.yml` runs the EXPLAIN gate, a store smoke test and the Cypher gate on Ubuntu and Windows on every push, and on macOS on request ([CI](#ci)).
+- **CI.** `.github/workflows/ci.yml` runs the EXPLAIN gate and a store smoke test on Ubuntu and Windows on every push, the list-diff test on Ubuntu, and macOS on request ([CI](#ci)).
 
 ## Detail, by topic
 
@@ -301,7 +305,7 @@ The UN list is not in the committed store, because its terms forbid redistributi
 
 ### Witness
 
-Each stake on the memo carries `k of N`: the ownership relationships the stake rests on, out of all 1,205,506 ownership edges. Counting N takes 1010.4 ms once per store (`results/memo_timing.txt`). `queries/witness.cypher` re-runs it.
+Each stake on the memo carries `k of N`: the ownership relationships the stake rests on, out of all 1,205,506 ownership and control edges (`OWNS` and `CONTROLS`, `results/schema_counts.json`). Counting N takes 1010.4 ms once per store (`results/memo_timing.txt`). `queries/witness.cypher` re-runs it.
 
 ### INCOMPLETE
 
@@ -329,7 +333,7 @@ A `dob_match` is a match to review, shown as "name + DOB month/year match, to re
 
 ### Owners on the designation date
 
-The register keeps ended stakes. `scripts/transfers.py` adds 780 of them as `OWNED` edges, for companies that are listed, owned by a listed party, or that had a listed owner (`results/ceased_edges_counts.txt`). All 5,764 UK designations carry their `designated_on` date. The memo prints "Owners on the designation date", and `queries/post_designation_transfers.cypher` finds designated owners whose stake ended after designation. `results/post_designation_transfers.txt` counts 10 cases at any lag, 1 within 30 days, and 2 within 90 and within 180 days. The memo calls each a divestment to review, because many divestments are legitimate and some are required.
+The register keeps ended stakes. `scripts/transfers.py` adds 780 of them as `OWNED` edges, for companies that are listed, owned by a listed party, or that had a listed owner (`results/ceased_edges_counts.txt`). All 5,764 UK designations carry their `designated_on` date. The memo prints "Owners on the designation date", and `queries/post_designation_transfers.cypher` finds designated owners whose stake ended after designation. `results/post_designation_transfers.txt` counts 10 cases at any lag, 1 within 30 days, and 2 within 90 and within 180 days. The memo calls each a divestment to review, because many divestments are legitimate and some are required. Most of the 10 rest on weak name matches to common names, so they are leads, not identities (`results/post_designation_transfers.txt`).
 
 Example: CEVA GROUND LOGISTICS UK LIMITED (01544410). JSC Russian Railways held 75-100% from 6 April 2016, the UK designated it on 24 March 2022, and its stake ended on 7 April 2022, 14 days later. CMA CGM S.A. was notified as the 75-100% owner on 6 April 2022. The live Companies House PSC pages confirm the dates for 9 of 9 cases in the frozen set (`evals/transfers_live_set.csv`, checked 2026-12-02). That check covers dates and PSC status only.
 
@@ -452,7 +456,7 @@ The first design ran `relate` and `linkmap.rl` in a Vercel Python function. Verc
 - **Badge.** Each memo builds an SVG badge in the tab with the company number, the OFAC ruling, the UK ruling, and INCOMPLETE when it applies, with Copy HTML, Copy Markdown and Download SVG buttons. The snippets carry the badge as a data URL, so it needs no server; GitHub strips inline data images from READMEs, so on GitHub download the SVG and commit it. 5 of 5 example memos pass `web/scripts/badge_check.mjs` (`results/badge_check.txt`).
 - **Open in.** `/how-it-works#open-in` has the Bolt and MCP steps from [Neo4j Browser, drivers, GDS and Aura](#neo4j-browser-drivers-gds-and-aura) and [The Investigator and MCP](#the-investigator-and-mcp).
 - **Relate's own plan.** The console has Explain and Profile beside Run. Each run shows Relate's plan tree with rows, time and DB hits per operator, the parse, plan and execute times, and Relate's notices with their remedies. "Profile every memo statement" runs PROFILE on all 15 statements the memo ran. `scripts/memo_plans.mjs` runs the page's worker in Node: 45 of 45 statements on three companies return a plan and a profile (`results/memo_plans.txt`).
-- **Set a record aside.** On a blocked or possibly blocked memo, each ownership record and list match on a chain from a listed party can be set aside, alone or several at once. The tab rebuilds the graph without them in a scratch Relate database, reruns `queries/ofac_50.cypher` and shows the verdict before and after; the loaded graph never changes. For each of the 109 blocked companies, the records that unblock it alone are exactly those its support set lists (109 of 109, `scripts/setaside_check.mjs`, `results/setaside_check.txt`): 263 records offered, 211 of them unblock a company alone, and the loaded copy is unchanged after every set-aside.
+- **Set a record aside.** On a blocked or possibly blocked memo, each ownership record and list match on a chain from a listed party can be set aside, alone or several at once. The tab rebuilds the graph without them in a scratch Relate database, reruns `queries/ofac_50.cypher` and shows the verdict before and after; the loaded graph never changes. For each of the 109 blocked companies, the records that unblock it alone are exactly those its support set lists (109 of 109, `scripts/setaside_check.mjs`, `results/setaside_check.txt`): 263 records offered across the 109 memos (the 192 distinct relationships above, many shared by several companies), 211 of them unblock a company alone, and the loaded copy is unchanged after every set-aside.
 - **Ended stakes.** A shard follows owners through ended stakes too, as the CLI's `OWNS|OWNED` walk does, so a memo shows a listed person behind a former owner (Chelsea Football Club Limited: FORDSTAM LIMITED, whose owner matches the UK entry for Roman Abramovich, held 75-100% until 81 days after that designation).
   For every one of the 569 companies whose chain crosses an ended stake, the page and the CLI give the same owners on the designation date: 569 of 569 (`scripts/ceased_chain_parity.mjs`, `results/ceased_chain_parity.txt`).
 
@@ -524,7 +528,7 @@ A list lookup finds 34 of the 109 because those 34 are listed themselves. The ot
 - **Usefulness.** For 460,103 companies whose register page shows only corporate owners, LinkMap names a natural person at 25% or more, confirmed, for 124,085 (26.97%), and with possible matches for 239,202 (51.99%). The register page names no person for any of them, which is how we chose the population. Script `scripts/usefulness.py`, output `results/usefulness.txt` and `results/usefulness.json`. A check of the batched statement against `queries/effective_ownership.cypher` on 300 companies found 0 mismatches.
 - **Memo timing.** 15 statements in 31.2 ms median (min 28.2, max 42.7) over 50 random companies, seed 887: 6 ownership statements (including the witness and INCOMPLETE branches) and 9 screening statements (register flags, OFAC, UK, EU, UN, designation-date owners, one designation away, declared parents and the loaded-lists check). The ownership loop statement is not timed. Script `scripts/time_memos.py`, output `results/memo_timing.txt`.
 - **Store.** 102,264,832 bytes (`results/store_info.json`), under GitHub's 100 MiB file limit, with the public contract awards now inside it. `scripts/build_graph.py` writes node and relationship counts to `results/graph_counts.txt`.
-- **Live check.** On 2026-12-03, 20 of 20 seeded chains still stood on the live Companies House pages (`scripts/handcheck_live_select.py`, `scripts/handcheck_live_check.py`, set checksum in `evals/handcheck_live_set.sha256`). That check confirms the register chain, not the list match at its top. The country guard, added after it, rejects the list match behind 18 of the 20: the owner shares a name with an SDN entry registered in another country or under another company number. The 2 that stay blocked are on the register as checked. This is why the 3 Dec headline count fell from 28 to 25.
+- **Live check.** On 2026-12-03, 20 of 20 seeded chains still stood on the live Companies House pages (`scripts/handcheck_live_select.py`, `scripts/handcheck_live_check.py`, set checksum in `evals/handcheck_live_set.sha256`). That check confirms the register chain, not the list match at its top. The country guard, added after it, rejects the list match behind 18 of the 20: the owner shares a name with an SDN entry registered in another country or under another company number. The 2 that stay blocked are on the register as checked.
 - **Two laws.** 175 companies have a verdict under OFAC or the UK test: 85 OFAC blocked and not owned or controlled under the UK test, 24 both, 51 UK only (48 not blocked by OFAC and 3 possibly blocked), and 15 possibly blocked by OFAC with no UK verdict. 12 are OFAC blocked only because two or more blockers' stakes add up, which the UK test never does. Counting listed companies only, 19 have a verdict: 6 OFAC blocked and not UK owned or controlled, 4 both, 7 UK only and 2 possibly blocked. Script `scripts/sanctions_verdicts.py`, output `results/sanctions_verdict_counts.txt` and `results/sanctions_verdicts.tsv`.
 - **Four regimes.** 186 companies have a verdict under at least one of OFAC, UK and EU: 109 OFAC blocked, 75 UK owned or controlled, 22 EU owned or controlled. 3 have a verdict under all three: BASIC ELEMENT UK LIMITED, NEPTUNUS OVERSEAS LIMITED and SBERCOIN LTD. 11 are EU only, among them the UK subsidiaries of Petropavlovsk PLC. Script `scripts/four_regimes.py`, output `results/four_regime_counts.txt` and `results/four_regime_verdicts.tsv`.
 - **INCOMPLETE.** 434,370 of 1,014,829 companies (42.80%). 298,151 (29.38%) have a branch within 6 hops that ends at an owner with no ownership record, or at the 6-hop limit; 93,087 of those branches end at a company outside the UK register data. The root rule adds 136,312 more: 535 with an owner unknown or unconfirmed statement, 79,947 with only a control record and no ownership stake, and 55,830 with no owner and no register statement. Script `scripts/incomplete_counts.py`, output `results/incomplete_counts.txt`. CLI and page agree on the label and on One designation away for 337 of 337 sampled companies (`scripts/incomplete_parity.py`, `results/incomplete_parity.txt`).
@@ -534,7 +538,7 @@ A list lookup finds 34 of the 109 because those 34 are listed themselves. The ot
 - **SDN numbers.** Of 91 UK company numbers in SDN entries, 46 exist in Companies House and LinkMap joins them by exact number; it counts the other 45 without joining them. 5 of 16 UK list numbers do not exist either (`results/sanctions_join_counts.txt`).
 - **Web parity.** On the live site, page memos match `scripts/memo.py` for 200 of 200 random companies, 186 of 186 with a verdict and 759 of 759 in an ownership loop, comparing screening values, not sentences: owners with bands, verdicts, chains, witness counts, the OFAC, UK and EU rows, GLEIF declared parents, flags and control paths. Script `scripts/web_api_parity.py`, on the live site (`results/web_api_parity.txt`) and locally (`results/web_api_parity_local.txt`).
 - **Name search.** Browser search reaches recall@1 of 99.5% against 21.0% for prefix only on 200 queries, and 99.0% against 21.5% on a held-out seed (`scripts/name_search_eval.mjs`, `results/name_search_eval.txt`). CLI search for "selvic shipping" takes a median 3,235 ms of query time and 14,724 ms wall (`scripts/time_search.py`, `results/search_timing.txt`).
-- **Site.** Lighthouse mobile emulation gives `/` and `/screen/06296371` 100 on all four categories (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The interaction check passes 925 of 925 checks on the live site at 390 and 1280 px (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`). Every console check passes (`web/scripts/console_check.mjs`, `results/console_check.txt`), and 100 of 100 repo paths and routes linked from the site exist (`web/scripts/link_check.mjs`, `results/web_link_check.txt`).
+- **Site.** Lighthouse mobile emulation gives `/` and `/screen/06296371` 100 on all four categories (`results/lighthouse.txt`, a local `npx lighthouse` run; the file records the settings). The interaction check passes 925 of 925 checks on the live site at 390 and 1280 px (`web/scripts/interaction_check.mjs`, `results/web_interaction_check_live.txt`), and unknown addresses return 404 (`web/scripts/status_check.sh`, `results/web_status_codes.txt`). Every console check passes (`web/scripts/console_check.mjs`, `results/console_check.txt`), and 106 of 106 repo paths and routes linked from the site exist (`web/scripts/link_check.mjs`, `results/web_link_check.txt`).
 - **Agent pack.** 53 of 53 statements and recipes pass the Cypher gate, and it rejects 3 of 3 negative controls (`scripts/cypher_gate.py`, `results/cypher_gate.txt`). 10 of 10 recipes in `agent/SKILL.md` return the row counts they state (`scripts/agent_pack_check.py`, `results/agent_pack_check.txt`).
 - **Agent A/B in detail.** DeepSeek with the graph: 41 of 42 positives, 18 of 18 negatives, 11 of 11 sanctions verdicts two or more hops from a listed party, 60 of 60 answers cited. Without it: 28 of 42 positives, 17 of 18 negatives, 7 of 11 at two or more hops. Transcripts in `results/agent_ab/deepseek.v3.2/`.
 - **Evaluation budget.** `scripts/budget_sweep.py` ran all 20 memo statements on the 6,313 hardest companies of `linkmap.rl` as built before the 4 Dec rebuild (most owners, longest chains, all 78 with a verdict on that build) and the one-designation-away statement on every one of 171,791 Latvian companies. Before the rewrite of `queries/one_designation_away.cypher`, two Latvian companies hit Relate's evaluation budget; after it none do, and every row is identical where the old statement finished (`results/budget_sweep.txt`).
@@ -1067,6 +1071,8 @@ An amended Contracts Finder notice can keep an earlier award in the OCDS record 
 | From 2023, no titles, no names | 75,922 | 6,442 | 100,611 | 103,026,688 bytes | 8,970,240 (9.5%) |
 | From 2024, no titles, no names | 60,179 | 5,406 | 81,168 | 101,556,224 bytes | 7,499,776 (8.0%) |
 
+The store in use was built from the last variant and holds 60,180 awards, 5,405 buyers and 81,176 `AWARDED_TO` (`results/schema_counts.json`); the survey rows were measured before that build.
+
 GitHub refuses files over 100 MiB (104,857,600 bytes), so only the two "from" variants fit (`results/contracts_import*.txt`).
 
 </details>
@@ -1114,7 +1120,7 @@ Relate has no algorithm library, so `scripts/graph_algorithms.py` reads the 1,02
 - Strongly connected components contain all 759 loop companies from the Cypher loop query, plus 32 in loops of 4 to 14 companies that the 2- and 3-company query misses. The largest holds 14 Clarion Events and PSPA holding companies, and `queries/ownership_loops_long.cypher` confirms it in Cypher.
 - 3,897 foreign owner nodes, owning 4,361 companies, carry a placeholder registration number such as NONE, N/A or 00000000. The builder keys each on number, name and country of registration, so the largest is Society or Corporation of Lloyd's with 39 companies, and none has an incoming edge (`results/graph_algorithms.txt`). Keyed that way, no key holds two different owner names (`results/placeholder_owners.txt`).
 
-`scripts/bolt/neo4j_gds.py` pushes two scopes to Neo4j Community with the free GDS plugin: the 791 companies on an ownership loop and the largest ownership group (66,543 nodes on the build before the 4 Dec rebuild, which `results/neo4j_gds.txt` records). `gds.scc` returns the same 369 loops as networkx on the whole store, and the `gds.pageRank` top 10 matches networkx in order (`results/neo4j_gds.txt`).
+`scripts/bolt/neo4j_gds.py` pushes two scopes to Neo4j Community with the free GDS plugin: the 791 companies on an ownership loop and the largest ownership group (66,543 nodes on the build before the 4 Dec rebuild, which `results/neo4j_gds.txt` records). `gds.scc` returns the same 369 strongly connected components as networkx on that build's whole store (a component can hold more than one of the loops counted in `results/ownership_rings.txt`), and the `gds.pageRank` top 10 matches networkx in order (`results/neo4j_gds.txt`).
 
 `notebooks/linkmap_tour.ipynb` runs the same steps through the Python client and draws the paths with `neo4j-viz` (`results/notebook_check.txt`). Run `pip install -r notebooks/requirements.txt`, then `jupyter lab notebooks/linkmap_tour.ipynb`.
 
@@ -1176,18 +1182,19 @@ UK companies and their owners, past owners with the date their stake ended, the 
 
 | Nodes | Count | Relationships | Count |
 |---|---|---|---|
-| Company | 1,014,823 | `OWNS` (with `shares_lo`, `shares_hi`) | 1,029,918 |
+| Company | 1,014,829 | `OWNS` (with `shares_lo`, `shares_hi`) | 1,029,922 |
 | Person | 329,159 | `OWNED` (ended stakes, with `notified_on`, `ceased_on`) | 780 |
 | Sanctioned (OFAC SDN) | 17,717 | `CONTROLS` (control kinds) | 175,584 |
-| UKDesignated (UK Sanctions List, with `designated_on`) | 5,764 | `LISTED_AS` | 299 |
-| EUDesignated (EU consolidated list) | 6,303 | `UK_LISTED_AS` | 411 |
-| ListedName (one per listed name or alias of an individual, with a vector) | 25,931 | `EU_LISTED_AS` | 447 |
+| UKDesignated (UK Sanctions List, with `designated_on`) | 5,764 | `LISTED_AS` | 323 |
+| EUDesignated (EU consolidated list) | 6,303 | `UK_LISTED_AS` | 431 |
+| ListedName (one per listed name or alias of an individual, with a vector) | 25,931 | `EU_LISTED_AS` | 463 |
 | LegalEntity (GLEIF) | 11,282 | `HAS_LEI`, `CONSOLIDATES` | 9,180, 14,671 |
 | Flag (register statements, exemptions) | 28 | `HAS_FLAG` | 23,636 |
+| Award, Buyer (UK public contracts) | 60,180, 5,405 | `AWARDED`, `AWARDED_TO` | 60,180, 81,176 |
 
-Of the 1,014,823 Company nodes, 291,398 are foreign or unresolved owners (`results/graph_counts.txt`).
+Counts from the store in use (`results/schema_counts.json`). On the 8 Dec build, 291,398 of 1,014,823 Company nodes were foreign or unresolved owners (`results/graph_counts.txt`).
 
-These counts are from the 8 Dec build. The store in use adds the 9 Dec list matches for middle names and for owners filed with no registration number: 1,014,829 companies, 1,029,922 `OWNS`, 323 `LISTED_AS`, 431 `UK_LISTED_AS` and 463 `EU_LISTED_AS` (`results/schema_counts.json`).
+
 
 ### Relate limits LinkMap works around
 
@@ -1286,7 +1293,7 @@ python3 scripts/rule_fixture_check.py --fixture tests/blind/cases.json --store d
 
 ## Reproduce
 
-**Two minutes to the first result.**
+**About three minutes to the first result** (on 10 Dec here: shallow clone 134 s, `./setup.sh` 48 s with the store download, `results/fresh_clone.txt`).
 
 ```
 curl -sSfL https://relatedb.ai/install.sh | bash

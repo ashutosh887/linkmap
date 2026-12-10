@@ -150,15 +150,15 @@ CHECKS = [
         "source": "graph_counts.txt",
         "values": {"companies": r"^nodes Company: (\d+)$", "external": r"^nodes Company external=true: (\d+)$"},
         "claims": [
-            "| Company | {companies} |",
-            "Of the {companies} Company nodes, {external} are foreign or unresolved owners",
+            "On the 8 Dec build, {external} of {companies} Company nodes were foreign or unresolved owners",
         ],
     },
     {
         "name": "UK companies in the store in use",
         "source": "schema_counts.json",
-        "values": {"companies": r'"Company": (\d+),'},
+        "values": {"companies": r'"Company": (\d+),', "owns": r'"OWNS": (\d+),'},
         "claims": [
+            "| Company | {companies} | `OWNS` (with `shares_lo`, `shares_hi`) | {owns} |",
             "Search any of the {companies} UK companies from the home page (`results/schema_counts.json`)",
             "The whole UK graph ({companies} companies)",
         ],
