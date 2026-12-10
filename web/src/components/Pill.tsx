@@ -10,7 +10,7 @@ export const TONE: Record<PillTone, string> = {
   neutral: 'border-border bg-background text-foreground',
   blocked: 'border-danger/20 bg-danger-soft text-danger',
   possible: 'border-caution/25 bg-caution-soft text-caution',
-  clear: 'border-success/20 bg-success-soft text-success',
+  clear: 'border-border bg-muted text-foreground',
 };
 
 interface PillProps {

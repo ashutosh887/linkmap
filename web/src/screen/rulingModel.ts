@@ -48,17 +48,19 @@ export function designationFindings(memo: Memo): { lines: string[]; divestments:
         lines.push(`A lead, not a designation: ${formatCompanyName(party.party)} shares a name with the UK list entry ${party.designation} (${party.strengthWords}). ${holder} held ${band(owner.lo, owner.hi)} on that entry's designation date (${keepDate(party.designatedOn)})${after}.`);
         continue;
       }
-      const holder = owner.name === party.party ? 'A UK-designated owner' : `An owner of the UK-designated ${party.party}`;
-      const held = `${holder} held ${band(owner.lo, owner.hi)} on the designation date (${keepDate(party.designatedOn)})`;
+      const matched = `${formatCompanyName(party.party)}, ${party.strengthWords} to the UK list entry ${party.designation}`;
+      const direct = owner.name === party.party;
+      const held = `${direct ? matched + ',' : formatCompanyName(owner.name)} held ${band(owner.lo, owner.hi)} on the designation date (${keepDate(party.designatedOn)})`;
+      const above = direct ? '' : ` Above it is ${matched}.`;
       if (!owner.ceasedOn) {
-        lines.push(`${held} and still holds it.`);
+        lines.push(`${held} and still holds it.${above}`);
         continue;
       }
       const days = daysBetween(party.designatedOn, owner.ceasedOn);
       if (days == null) continue;
       divestments += 1;
       const timing = days === 0 ? 'on the same day' : days > 0 ? `${plural(days, 'day')} later` : `${plural(-days, 'day')} earlier`;
-      lines.push(`${held}; the stake ended ${timing}.${days >= 0 ? ' Divestment to review.' : ''}`);
+      lines.push(`${held}; the stake ended ${timing}.${above}${days >= 0 ? ' Divestment to review.' : ''}`);
     }
   }
   return { lines, divestments };
