@@ -3,7 +3,7 @@ import { DEMO_COMPANY } from './demo';
 import { band } from '../lib/format';
 import {
   agentAb, agentAbStore, asOf, ceasedParity, ciGate, citecheck, consoleGuard, controlFlags, footprint, forecast, interactionLive, liveParity, liveSource, liveTiming, mcpQuestions, memoPlans,
-  blindCheck, formatInteger, mutation, nameRules, of, ofac50, readmeCheck, receipts, regimes, setAside, sqlBaseline, upstream, whatIf,
+  blindCheck, formatInteger, listCatchup, mutation, nameRules, of, ofac50, readmeCheck, receipts, regimes, setAside, sqlBaseline, upstream, usefulness, whatIf,
 } from './measured';
 
 const coldSeconds = (liveTiming.coldMs / 1000).toFixed(1);
@@ -73,6 +73,8 @@ export const rubric: RubricLine[] = [
     criterion: 'Usefulness',
     points: 20,
     claims: [
+      { text: `For ${formatInteger(usefulness.population)} UK companies the register page names only other companies as owners. LinkMap follows the chains and names a person holding 25% or more, confirmed, for ${formatInteger(usefulness.confirmed)} of them.`, evidence: { kind: 'file', file: 'results/usefulness.txt' } },
+      { text: `OFSI does not list a company because a designated person owns or controls it. Since 2021, UK designations reached ${listCatchup.reached} companies through their owners; the UK list has named ${listCatchup.named}. The other ${listCatchup.never} are still unnamed a median ${listCatchup.medianYears} years later, and ${listCatchup.stillOwned} of them are still owned or controlled today.`, evidence: { kind: 'file', file: 'results/list_catchup.txt' } },
       { text: `The OFAC 50% rule blocks ${ofac50.confirmed} UK companies. Of those, ${ofac50.unlisted} are on no list, so a list lookup finds ${ofac50.listed}.`, evidence: { kind: 'file', file: 'results/ofac50_counts.txt' } },
       { text: `On ${agentAb.questions} frozen questions, DeepSeek V3.2 answered ${agentAb.graph} right with LinkMap's graph tools and ${agentAb.flat} without them, in a paired test. ${agentAbStore.changed.length ? `${agentAbStore.changed.length} of its ${agentAbStore.verdictQuestions} sanctions questions have a different answer today.` : `All ${agentAbStore.verdictQuestions} of its sanctions questions have the same answer in today's store.`}`, evidence: { kind: 'file', file: 'results/agent_ab_stats.txt' } },
       { text: `With no model call, ${citecheck.graph.says} of the ${citecheck.graph.cited} records the graph-arm answers cite say what the answer claims (${citecheck.graph.pct}); ${citecheck.flat.says} of ${citecheck.flat.cited} without LinkMap.`, evidence: { kind: 'file', file: 'results/citecheck.txt' } },
