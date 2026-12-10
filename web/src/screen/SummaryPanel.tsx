@@ -29,7 +29,7 @@ const joinNames = (names: string[]) => (names.length < 2 ? names.join('') : `${n
 function DesignationDayLine({ answer }: { answer: DesignationDayAnswer }) {
   return (
     <p data-testid="as-of-headline" data-day={answer.asof} className="mt-4 max-w-[64ch] text-sm leading-relaxed">
-      <span className="font-medium">On {longDate(answer.asof)}, the day the UK designated {joinNames(answer.parties)}: owned or controlled, {answer.holdings.join('; ')}.</span>{' '}
+      <span className="font-medium">On {longDate(answer.asof)}, the day the UK designated the list entry matched to {joinNames(answer.parties)}: owned or controlled, {answer.holdings.join('; ')}.</span>{' '}
       <a href="#as-of" className="link whitespace-nowrap">Replay any date</a>
     </p>
   );
