@@ -12,6 +12,7 @@ PACKAGE = ROOT / "extension" / "linkmap"
 SOURCE = ROOT / "extension" / "src" / "__main__.py"
 BUNDLED = [ROOT / "scripts" / "build_graph.py", ROOT / "scripts" / "build_sanctions.py",
            ROOT / "scripts" / "person_matching.py", ROOT / "scripts" / "transfers.py",
+           ROOT / "scripts" / "placeholder_numbers.py",
            ROOT / "scripts" / "create_indexes.cypher"]
 PLATFORMS = ("darwin-arm64", "darwin-amd64", "linux-amd64", "linux-arm64")
 
