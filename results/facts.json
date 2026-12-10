@@ -2,7 +2,7 @@
   "identity": {
     "name": "LinkMap",
     "tagline": "Who owns a company, and do sanctions reach it",
-    "github_description": "Finds companies the OFAC 50% rule and the UK and EU tests block through ownership chains, when no list names them. UK, Latvia, Estonia and Slovakia registers, each a Relate store; in other countries, companies with an LEI through their declared GLEIF parents.",
+    "github_description": "Who owns a company, and do sanctions reach it. LinkMap follows ownership chains to the person behind a company and runs the US OFAC 50% rule and the UK and EU tests, even when no list names the company. UK, Latvian, Estonian and Slovak registers on Relate; elsewhere, companies with an LEI through their declared parents.",
     "live_url": "https://trylinkmap.vercel.app",
     "repo_url": "https://github.com/ashutosh887/linkmap",
     "topics": [
