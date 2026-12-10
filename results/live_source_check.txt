@@ -1,17 +1,17 @@
 LinkMap live source check: every hop behind the UK companies blocked under the OFAC 50% rule, against the live public sources
-run finished: 2026-12-09 06:37:23 UTC; run time 1919 s; 0 fresh requests, 111 served from the cache
+run finished: 2026-12-10 03:36:06 UTC; run time 1266 s; 111 fresh requests, 0 served from the cache
 store: linkmap.rl (UK PSC snapshot 2026-12-01), read-only with ~/.local/bin/relate
 companies: 109, the 'all-blockers confirmed (lo>=50)' set of results/ofac50_counts.txt, chains from queries/ofac_50.cypher
 source 1: Companies House register, https://find-and-update.company-information.service.gov.uk/company/<number>/persons-with-significant-control, at most 1 request per second
-source 2: OFAC SDN list, https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.csv, HTTP 200, fetched 2026-12-08 13:11:33 UTC, Last-Modified Mon, 07 Dec 2026 15:02:08 GMT, 19567 entries
-source 3: UK Sanctions List, https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml, HTTP 200, fetched 2026-12-08 13:11:39 UTC, Last-Modified Mon, 07 Dec 2026 10:00:08 GMT, DateGenerated 07/12/2026, 6475 designations
+source 2: OFAC SDN list, https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.csv, HTTP 200, fetched 2026-12-10 03:15:15 UTC, Last-Modified Wed, 09 Dec 2026 15:05:04 GMT, 19633 entries
+source 3: UK Sanctions List, https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml, HTTP 200, fetched 2026-12-10 03:16:28 UTC, Last-Modified Wed, 09 Dec 2026 11:03:44 GMT, DateGenerated 09/12/2026, 6475 designations
 hop statuses: match = the owner is an active PSC with the stored share band; changed = active with a different band; ceased = the owner's PSC entry is ceased; not found = no entry for the owner on the live register
 chain intact today = every hop matches and every listed party at the top of a chain is still on the current OFAC SDN list
-receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78affee8e472e0a2d9560d118e9a5a63e0b83722cdbc6c3ae; 111 files, 4319 KB: every Companies House page compared, saved whole, plus the OFAC SDN rows (72 of 72 found) and UK designations (20 of 20 found) used, cut byte for byte from responses whose full SHA-256 the manifest records
+receipts: results/receipts/2026-12-10/manifest.json, sha256 c935e9267351f1426d4674d3f4d406794cb6f5f216dea1ccbd6588ab39379e93; 111 files, 4319 KB: every Companies House page compared, saved whole, plus the OFAC SDN rows (72 of 72 found) and UK designations (20 of 20 found) used, cut byte for byte from responses whose full SHA-256 the manifest records
 
 04651294  CREW DEVELOPMENT LIMITED  directly listed: no  stored OFAC aggregate 100.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/04651294/persons-with-significant-control (HTTP 200, fetched 2026-12-09 03:57:09 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/04651294.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/04651294/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:17:13 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/04651294.html
   chain: Mr Alexey Mordashov > 04651294
   chain: Mr Alexey Mordashov > Nord Gold Se > 04651294
   chain: Kirill Mordashov > Nord Gold Se > 04651294
@@ -38,8 +38,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 01126618  BANK SADERAT PLC  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/01126618/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:11:54 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/01126618.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/01126618/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:17:24 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/01126618.html
   chain: Bank Saderat Iran > 01126618
     hop Bank Saderat Iran (N/A~BANK SADERAT IRAN~IRAN) -> 01126618: stored 75-100%, live 75-100%: match
       live entry: Bank Saderat Iran [Active, reg N/A, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -49,8 +49,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 01517853  KALA LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/01517853/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:12:05 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/01517853.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/01517853/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:17:36 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/01517853.html
   chain: National Iranian Oil Company > 01517853
     hop National Iranian Oil Company (00001863) -> 01517853: stored 75-100%, live 75-100%: match
       live entry: National Iranian Oil Company [Active, reg 1863, notified 6 April 2016] Ownership of shares – 75% or more
@@ -61,8 +61,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 01573317  KALA PENSION TRUST LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/01573317/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:12:16 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/01573317.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/01573317/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:17:47 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/01573317.html
   chain: KALA LIMITED > 01573317
     hop KALA LIMITED (01517853) -> 01573317: stored 75-100%, live 75-100%: match
       live entry: Kala Limited [Active, reg 01517853, notified 6 April 2016] Ownership of shares – 75% or more
@@ -72,8 +72,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 01862433  REGIONAL PROPERTY DEVELOPMENTS LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/01862433/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:12:29 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/01862433.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/01862433/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:17:59 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/01862433.html
   chain: Ms Maria Shuvalova > 01862433
     hop Ms Maria Shuvalova -> 01862433: stored 75-100%, live 75-100%: match
       live entry: Ms Maria Shuvalova [no tag, listed as current, born 08/1998, notified 11 April 2017] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -83,8 +83,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 02772297  NIOC INTERNATIONAL AFFAIRS (LONDON) LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/02772297/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:12:42 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/02772297.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/02772297/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:18:09 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/02772297.html
   chain: National Iranian Oil Company > 02772297
     hop National Iranian Oil Company (NOT APPLICABLE~NATIONAL IRANIAN OIL COMPANY~IRAN) -> 02772297: stored 75-100%, live 75-100%: match
       live entry: National Iranian Oil Company [Active, reg Not Applicable, notified 6 April 2016] Ownership of shares – 75% or more
@@ -95,8 +95,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 02824078  THE WILLETT HOTEL LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/02824078/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:12:54 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/02824078.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/02824078/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:18:20 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/02824078.html
   chain: Mr Salim Ahmed Said > 02824078
     hop Mr Salim Ahmed Said -> 02824078: stored 75-100%, live 75-100%: match
       live entry: Mr Salim Ahmed Said [Active, born 12/1977, notified 7 September 2018] Ownership of shares – 75% or more
@@ -106,8 +106,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 02873779  ROBINBEST LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/02873779/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:13:08 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/02873779.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/02873779/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:18:30 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/02873779.html
   chain: THE WILLETT HOTEL LIMITED > 02873779
     hop THE WILLETT HOTEL LIMITED (02824078) -> 02873779: stored 75-100%, live 75-100%: match
       live entry: The Willett Hotel Ltd [Active, reg 02824078, notified 19 November 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -117,8 +117,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 03356589  INTERCONTINENTAL TRAVEL NETWORK LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/03356589/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:13:20 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/03356589.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/03356589/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:18:41 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/03356589.html
   chain: THE WILLETT HOTEL LIMITED > 03356589
     hop THE WILLETT HOTEL LIMITED (02824078) -> 03356589: stored 75-100%, live 75-100%: match
       live entry: Willett Hotel Ltd [no tag, listed as current, reg 02824078, notified 21 April 2017] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -128,8 +128,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 03818292  CELTIC RESOURCES (CENTRAL ASIA) LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/03818292/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:13:31 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/03818292.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/03818292/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:18:52 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/03818292.html
   chain: Nord Gold Plc > 03818292
     hop Nord Gold Plc (13287342) -> 03818292: stored 75-100%, live 75-100%: match
       live entry: Nord Gold Plc [no tag, listed as current, reg 13287342, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -139,8 +139,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 03818835  VOLGA-DNEPR UK LTD.  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/03818835/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:13:44 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/03818835.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/03818835/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:19:03 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/03818835.html
   chain: Mr. Alexey Ivanovich Isaykin > 03818835
     hop Mr. Alexey Ivanovich Isaykin -> 03818835: stored 75-100%, live 75-100%: match
       live entry: Mr. Alexey Ivanovich Isaykin [Active, born 09/1952, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -150,8 +150,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 04092367  LEGAL INTELLIGENCE GROUP LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/04092367/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:13:57 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/04092367.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/04092367/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:19:13 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/04092367.html
   chain: Mr Maxim Viktorov > 04092367
     hop Mr Maxim Viktorov -> 04092367: stored 75-100%, live 75-100%: match
       live entry: Mr Maxim Viktorov [Active, born 06/1972, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -161,8 +161,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 04110179  IRINVESTSHIP LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/04110179/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:00:39 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/04110179.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/04110179/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:19:24 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/04110179.html
   chain: Islamic Republic Of Iran Shipping Lines > 04110179
     hop Islamic Republic Of Iran Shipping Lines (~ISLAMIC REPUBLIC OF IRAN SHIPPING LINES~) -> 04110179: stored 75-100%, live 75-100%: match
       live entry: Islamic Republic Of Iran Shipping Lines [no tag, listed as current, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -172,8 +172,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 04375663  CHELYABINSK COPPER COMPANY LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/04375663/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:00:57 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/04375663.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/04375663/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:19:34 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/04375663.html
   chain: Mr Alexey Mordashov > Nord Gold Se > 04375663
   chain: Kirill Mordashov > Nord Gold Se > 04375663
   chain: Nikita Mordashov > Nord Gold Se > 04375663
@@ -197,8 +197,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 04921104  EUREKA MINING LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/04921104/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:01:14 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/04921104.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/04921104/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:19:45 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/04921104.html
   chain: Mr Alexey Mordashov > Nord Gold Se > 04921104
   chain: Kirill Mordashov > Nord Gold Se > 04921104
   chain: Nikita Mordashov > Nord Gold Se > 04921104
@@ -222,8 +222,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 05012671  BASIC ELEMENT UK LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/05012671/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:01:31 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/05012671.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/05012671/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:19:55 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/05012671.html
   chain: Mr Oleg Deripaska > 05012671
     hop Mr Oleg Deripaska -> 05012671: stored 75-100%, live 75-100%: match
       live entry: Mr Oleg Deripaska [no tag, listed as current, born 01/1968, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -233,8 +233,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 05266884  OVERSEAS TRADE FINANCE LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/05266884/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:14:12 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/05266884.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/05266884/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:20:05 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/05266884.html
   chain: Morteza Rajabieslami > 05266884
     hop Morteza Rajabieslami -> 05266884: stored 75-100%, live 75-100%: match
       live entry: Morteza Rajabieslami [no tag, listed as current, born 07/1969, notified 6 April 2016] Ownership of shares – 75% or more
@@ -244,8 +244,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 05716547  OPELOAK LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/05716547/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:14:26 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/05716547.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/05716547/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:20:15 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/05716547.html
   chain: Nord Gold Plc > 05716547
     hop Nord Gold Plc (13287342) -> 05716547: stored 75-100%, live 75-100%: match
       live entry: Nord Gold Plc [no tag, listed as current, reg 13287342, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -255,8 +255,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 05925572  CARBUNCLE BUSINESS COMPANY LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/05925572/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:14:37 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/05925572.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/05925572/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:20:27 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/05925572.html
   chain: Xiaohong Ma > 05925572
     hop Xiaohong Ma -> 05925572: stored 75-100%, live 75-100%: match
       live entry: Xiaohong Ma [no tag, listed as current, born 12/1971, notified 11 September 2016] Ownership of shares – 75% or more
@@ -266,8 +266,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 06271520  TAT INTERNATIONAL TRADING COMPANY LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/06271520/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:14:48 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/06271520.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/06271520/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:20:37 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/06271520.html
   chain: Mr Ali Ansari > 06271520
     hop Mr Ali Ansari -> 06271520: stored 75-100%, live 75-100%: match
       live entry: Mr Ali Ansari [no tag, listed as current, born 12/1968, notified 6 April 2016] Ownership of shares – 75% or more
@@ -277,8 +277,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 06354088  BTS INTERNATIONAL LTD.  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/06354088/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:15:00 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/06354088.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/06354088/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:20:47 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/06354088.html
   chain: Mr Kambiz Rostamian > 06354088
     hop Mr Kambiz Rostamian -> 06354088: stored 75-100%, live 75-100%: match
       live entry: Mr Kambiz Rostamian [no tag, listed as current, born 08/1960, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of shares – 75% or more as a member of a firm; Right to appoint or remove directors with control over the trustees of a trust
@@ -288,8 +288,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 07796811  WORLDWIDE LPG LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/07796811/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:15:11 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/07796811.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/07796811/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:20:57 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/07796811.html
   chain: Mr Meisam Emamjome > 07796811
     hop Mr Meisam Emamjome -> 07796811: stored 75-100%, live 75-100%: match
       live entry: Mr Meisam Emamjome [Active, born 02/1980, notified 6 March 2017] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -299,8 +299,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 08038774  PAY ENGINE LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08038774/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:03:28 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08038774.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08038774/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:21:08 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08038774.html
   chain: Mr Dmitry Khotimskiy > 08038774
     hop Mr Dmitry Khotimskiy -> 08038774: stored 75-100%, live 75-100%: match
       live entry: Mr Dmitry Khotimskiy [no tag, listed as current, born 06/1973, notified 21 October 2021] Ownership of shares – 75% or more
@@ -310,8 +310,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 08151958  ELCOMTRADING LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08151958/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:15:22 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08151958.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08151958/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:21:18 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08151958.html
   chain: Mr Vladimir Kulemekov > 08151958
     hop Mr Vladimir Kulemekov -> 08151958: stored 75-100%, live 75-100%: match
       live entry: Mr Vladimir Kulemekov [no tag, listed as current, born 03/1946, notified 9 April 2016] Ownership of shares – 75% or more
@@ -321,8 +321,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 08231927  MALLAH SHIP MANAGEMENT CO LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08231927/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:15:35 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08231927.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08231927/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:21:28 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08231927.html
   chain: Mr Abdul Jalil Mallah > 08231927
     hop Mr Abdul Jalil Mallah -> 08231927: stored 75-100%, live 75-100%: match
       live entry: Mr Abdul Jalil Mallah [no tag, listed as current, born 01/1975, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -332,8 +332,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 08905411  WHITE RIVER PROPERTIES LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08905411/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:16:00 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08905411.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08905411/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:21:39 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08905411.html
   chain: Mr Raja Salame > 08905411
     hop Mr Raja Salame -> 08905411: stored 75-100%, live 75-100%: match
       live entry: Raja Salame [Active, born 08/1960, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -343,8 +343,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 08928434  BLACK RIVER PROPERTIES LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08928434/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:16:12 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08928434.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08928434/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:21:49 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08928434.html
   chain: Mr Raja Salame > 08928434
     hop Mr Raja Salame -> 08928434: stored 75-100%, live 75-100%: match
       live entry: Mr Raja Salame [Active, born 08/1960, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -354,8 +354,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09094767  BONUM CAPITAL (UK) LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09094767/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:04:51 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09094767.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09094767/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:21:59 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09094767.html
   chain: Mr Murat Aliev > 09094767
     hop Mr Murat Aliev -> 09094767: stored 75-100%, live 75-100%: match
       live entry: Mr Murat Aliev [no tag, listed as current, born 05/1979, notified 6 April 2016] Ownership of shares – 75% or more
@@ -365,8 +365,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09298925  GOLD CLICK LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09298925/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:16:26 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09298925.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09298925/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:22:09 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09298925.html
   chain: Yunhe Wang > 09298925
     hop Yunhe Wang -> 09298925: stored 75-100%, live 75-100%: match
       live entry: Yunhe Wang [no tag, listed as current, born 10/1988, notified 20 October 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -376,8 +376,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09375989  TGR CORPORATE CONCIERGE LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09375989/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:16:37 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09375989.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09375989/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:22:20 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09375989.html
   chain: Mr. Andrejs Carenoks > 09375989
     hop Mr. Andrejs Carenoks -> 09375989: stored 75-100%, live 75-100%: match
       live entry: Mr Andrejs Carenoks [no tag, listed as current, born 09/1962, notified 24 April 2017] Ownership of shares – 75% or more
@@ -387,8 +387,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09468908  CARGOLOGICAIR LTD.  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09468908/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:05:51 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09468908.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09468908/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:22:30 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09468908.html
   chain: Alexey Isaykin > Cargo Logic Holding Limited > 09468908
     hop Alexey Isaykin -> 09605430: stored 75-100%, live 75-100%: match
       live entry: Alexey Isaykin [no tag, listed as current, born 09/1952, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -400,8 +400,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09551744  SHANGHAI RUILI HAIR CO., LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09551744/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:16:49 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09551744.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09551744/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:22:46 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09551744.html
   chain: Mr Taotao Zhang > 09551744
     hop Mr Taotao Zhang -> 09551744: stored 75-100%, live 75-100%: match
       live entry: Mr Taotao Zhang [no tag, listed as current, born 02/1988, notified 2 March 2017] Ownership of shares – 75% or more
@@ -411,8 +411,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09605430  Cargo Logic Holding Limited  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09605430/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:05:42 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09605430.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09605430/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:22:36 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09605430.html
   chain: Alexey Isaykin > 09605430
     hop Alexey Isaykin -> 09605430: stored 75-100%, live 75-100%: match
       live entry: Alexey Isaykin [no tag, listed as current, born 09/1952, notified 6 April 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -422,8 +422,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09745038  MERCURY OIL AND GAS INTERNATIONAL LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09745038/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:17:01 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09745038.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09745038/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:23:01 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09745038.html
   chain: Mr Mahmoud Madanipour > 09745038
     hop Mr Mahmoud Madanipour -> 09745038: stored 75-100%, live 75-100%: match
       live entry: Mr Mahmoud Madanipour [no tag, listed as current, born 07/1978, notified 6 April 2016] Ownership of shares – 75% or more
@@ -433,8 +433,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 09959270  GR8 HAND BAGS LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09959270/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:17:12 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09959270.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09959270/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:23:12 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09959270.html
   chain: Mr Matthew Simon Grimm > 09959270
     hop Mr Matthew Simon Grimm -> 09959270: stored 75-100%, live 75-100%: match
       live entry: Mr Matthew Simon Grimm [no tag, listed as current, born 09/1974, notified 6 April 2016] Ownership of shares – 75% or more
@@ -444,8 +444,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10268748  ERJM LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10268748/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:17:37 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10268748.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10268748/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:23:22 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10268748.html
   chain: Matthew Grimm > 10268748
     hop Matthew Grimm -> 10268748: stored 75-100%, live 75-100%: match
       live entry: Matthew Grimm [no tag, listed as current, born 09/1974, notified 8 July 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors; Has significant influence or control
@@ -455,8 +455,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10355258  G NED LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10355258/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:07:22 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10355258.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10355258/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:23:35 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10355258.html
   chain: Mr Delyan Peevski > 10355258
     hop Mr Delyan Peevski -> 10355258: stored 75-100%, live 75-100%: match
       live entry: Mr Delyan Peevski [Active, born 07/1980, notified 3 June 2024] Ownership of shares – 75% or more
@@ -466,8 +466,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10408075  ATLANTEAN TECHNOLOGY LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10408075/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:17:49 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10408075.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10408075/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:23:45 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10408075.html
   chain: Mr Lawrence Kanyuka Kingston > 10408075
     hop Mr Lawrence Kanyuka Kingston -> 10408075: stored 75-100%, live 75-100%: match
       live entry: Mr Lawrence Kanyuka Kingston [no tag, listed as current, born 07/1970, notified 3 October 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors; Has significant influence or control
@@ -477,8 +477,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10410781  KINGSTON FRESH LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10410781/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:18:03 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10410781.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10410781/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:23:55 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10410781.html
   chain: Mr Lawrence Kanyuka Kingston > 10410781
     hop Mr Lawrence Kanyuka Kingston -> 10410781: stored 75-100%, live 75-100%: match
       live entry: Mr Lawrence Kanyuka Kingston [no tag, listed as current, born 07/1970, notified 5 October 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors; Has significant influence or control
@@ -488,8 +488,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10430636  NORD GOLD (UK) LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10430636/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:18:15 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10430636.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10430636/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:24:06 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10430636.html
   chain: Nord Gold Plc > 10430636
     hop Nord Gold Plc (13287342) -> 10430636: stored 75-100%, live 75-100%: match
       live entry: Nord Gold Plc [no tag, listed as current, reg 13287342, notified 17 October 2016] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -499,8 +499,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10516219  PORT CONNECT (UK) LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10516219/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:18:27 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10516219.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10516219/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:24:16 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10516219.html
   chain: Mr Pedro Ortega Jones > 10516219
     hop Mr Pedro Ortega Jones -> 10516219: stored 75-100%, live 75-100%: match
       live entry: Mr Pedro Ortega Jones [no tag, listed as current, born 01/1976, notified 8 December 2016] Ownership of shares – 75% or more
@@ -510,8 +510,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10651658  NEPTUNUS OVERSEAS LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10651658/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:18:39 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10651658.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10651658/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:24:26 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10651658.html
   chain: Taher Al Kayali > 10651658
     hop Taher Al Kayali -> 10651658: stored 75-100%, live 75-100%: match
       live entry: Taher Al Kayali [no tag, listed as current, born 07/1960, notified 4 March 2017] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -521,8 +521,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10704222  INTERNATIONAL TRADING & LOGISTICS LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10704222/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:18:50 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10704222.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10704222/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:24:37 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10704222.html
   chain: Mr. Andrejs Carenoks > 10704222
     hop Mr. Andrejs Carenoks -> 10704222: stored 75-100%, live 75-100%: match
       live entry: Mr Andrejs Carenoks [Active, born 09/1962, notified 3 April 2017] Ownership of shares – 75% or more
@@ -532,8 +532,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 10941603  AL-BILAD FOR INVESTMENTS & FINANCE P.S.C LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/10941603/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:09:18 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/10941603.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/10941603/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:24:47 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/10941603.html
   chain: Mr Aras Kareem > 10941603
     hop Mr Aras Kareem -> 10941603: stored 75-100%, live 75-100%: match
       live entry: Mr Aras Kareem [no tag, listed as current, born 08/1967, notified 1 September 2017] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -543,8 +543,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 11162431  IVAN PIZZA UK LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/11162431/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:19:14 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/11162431.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/11162431/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:24:57 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/11162431.html
   chain: Mr. Mohammad Ebrahimi > 11162431
     hop Mr. Mohammad Ebrahimi -> 11162431: stored 75-100%, live 75-100%: match
       live entry: Mr. Mohammad Ebrahimi [no tag, listed as current, born 03/1973, notified 22 January 2018] Ownership of shares – 75% or more
@@ -554,8 +554,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 11648866  SANOVO LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/11648866/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:19:49 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/11648866.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/11648866/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:25:08 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/11648866.html
   chain: Janelyn Eusebio Emperador > 11648866
     hop Janelyn Eusebio Emperador -> 11648866: stored 75-100%, live 75-100%: match
       live entry: Janelyn Eusebio Emperador [Active, born 06/1984, notified 14 June 2022] Ownership of shares – 75% or more
@@ -565,8 +565,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 11751545  OMAN FUEL TRADING LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/11751545/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:20:01 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/11751545.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/11751545/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:25:19 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/11751545.html
   chain: Mr Mahmoud Madanipour > 11751545
     hop Mr Mahmoud Madanipour -> 11751545: stored 75-100%, live 75-100%: match
       live entry: Mr Mahmoud Madanipour [no tag, listed as current, born 07/1978, notified 7 January 2019] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -576,8 +576,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 11764284  SSA DIGITAL LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/11764284/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:20:14 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/11764284.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/11764284/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:25:29 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/11764284.html
   chain: Mr Mingming Wang > 11764284
     hop Mr Mingming Wang -> 11764284: stored 75-100%, live 75-100%: match
       live entry: Mr Mingming Wang [Active, born 03/1989, notified 14 January 2019] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -587,8 +587,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 11887236  ALEXANDRE ORLOFF LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/11887236/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:20:25 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/11887236.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/11887236/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:25:39 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/11887236.html
   chain: Mr Alexandre Orloff > 11887236
     hop Mr Alexandre Orloff -> 11887236: stored 75-100%, live 75-100%: match
       live entry: Mr Alexandre Orloff [no tag, listed as current, born 07/1969, notified 18 March 2019] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -598,8 +598,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12122640  TERRA COTTA WARRIORS ISLE OF DOGS LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12122640/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:20:38 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12122640.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12122640/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:25:50 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12122640.html
   chain: Mr Ka On Kong > 12122640
     hop Mr Ka On Kong -> 12122640: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 23 August 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -609,8 +609,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12149841  CK HUICHISON HOLDING CO., LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12149841/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:20:49 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12149841.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12149841/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:26:00 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12149841.html
   chain: Mr Pedram Pirouzan > 12149841
     hop Mr Pedram Pirouzan -> 12149841: stored 75-100%, live 75-100%: match
       live entry: Mr Pedram Pirouzan [no tag, listed as current, born 02/1986, notified 15 October 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -620,8 +620,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12310562  VANESSA GROUP LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12310562/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:21:01 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12310562.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12310562/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:26:11 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12310562.html
   chain: Dr Fadi Gazogli > 12310562
     hop Dr Fadi Gazogli -> 12310562: stored 75-100%, live 75-100%: match
       live entry: Dr Fadi Gazogli [no tag, listed as current, born 05/1975, notified 12 November 2019] Ownership of shares – 75% or more
@@ -631,8 +631,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12360409  VERITAS REALES INVESTMENT LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12360409/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:21:12 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12360409.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12360409/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:26:21 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12360409.html
   chain: Mr Ali Ansari > 12360409
     hop Mr Ali Ansari -> 12360409: stored 75-100%, live 75-100%: match
       live entry: Mr Ali Ansari [no tag, listed as current, born 12/1968, notified 31 August 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -642,8 +642,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12447296  WASHINGTON TRADING LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12447296/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:21:24 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12447296.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12447296/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:26:31 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12447296.html
   chain: Ms Olga Maria Zepeda Esparza > 12447296
     hop Ms Olga Maria Zepeda Esparza -> 12447296: stored 75-100%, live 75-100%: match
       live entry: Ms Olga Maria Zepeda Esparza [no tag, listed as current, born 07/1996, notified 6 February 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -653,8 +653,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12486053  FOLLOW SOFT LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12486053/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:21:35 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12486053.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12486053/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:26:42 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12486053.html
   chain: Mr Alireza Abedinejad > 12486053
     hop Mr Alireza Abedinejad -> 12486053: stored 75-100%, live 75-100%: match
       live entry: Mr Alireza Abedinejad [no tag, listed as current, born 04/1974, notified 26 February 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -664,8 +664,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 12647668  SUNNING COMMERCE GROUP LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12647668/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:21:59 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12647668.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12647668/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:26:53 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12647668.html
   chain: Mr Hossein Mohammadrezaei > 12647668
     hop Mr Hossein Mohammadrezaei -> 12647668: stored 75-100%, live 75-100%: match
       live entry: Mr Hossein Mohammadrezaei [no tag, listed as current, born 09/1985, notified 5 June 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -675,8 +675,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13094578  GALACTIC MONARCHY LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13094578/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:12:52 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13094578.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13094578/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:27:03 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13094578.html
   chain: Miss Anna Okroyan > 13094578
     hop Miss Anna Okroyan -> 13094578: stored 75-100%, live 75-100%: match
       live entry: Miss Anna Okroyan [no tag, listed as current, born 02/1994, notified 22 December 2020] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -686,8 +686,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13114202  SHUQUN LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13114202/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:22:13 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13114202.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13114202/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:27:13 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13114202.html
   chain: Janelyn Eusebio Emperador > 13114202
     hop Janelyn Eusebio Emperador -> 13114202: stored 75-100%, live 75-100%: match
       live entry: Ms Janelyn Eusebio Emperador [Active, born 06/1984, notified 13 June 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -697,8 +697,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13114849  SBERCOIN LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13114849/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:13:26 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13114849.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13114849/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:27:24 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13114849.html
   chain: Mr Herman Gref > 13114849
     hop Mr Herman Gref -> 13114849: stored 75-100%, live 75-100%: match
       live entry: Mr Herman Gref [no tag, listed as current, born 02/1964, notified 5 January 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -708,8 +708,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13172355  BZ DIAMOND LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13172355/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:22:39 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13172355.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13172355/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:27:35 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13172355.html
   chain: Solmaz Bani > 13172355
     hop Solmaz Bani -> 13172355: stored 75-100%, live 75-100%: match
       live entry: Solmaz Bani [no tag, listed as current, born 02/1983, notified 2 February 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -719,8 +719,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13287342  Nord Gold Plc  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13287342/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:52:30 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13287342.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13287342/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:27:45 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13287342.html
   chain: Mr Alexey Mordashov > 13287342
   chain: Mrs Marina Aleksandrovna Mordashova > 13287342
     hop Mr Alexey Mordashov -> 13287342: stored 25-50%, live 25-50%: match
@@ -736,8 +736,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13313724  NIK GENERAL TRADING CO LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13313724/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:22:53 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13313724.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13313724/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:27:56 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13313724.html
   chain: Mr Pedram Pirouzan > 13313724
     hop Mr Pedram Pirouzan -> 13313724: stored 75-100%, live 75-100%: match
       live entry: Mr Pedram Pirouzan [no tag, listed as current, born 02/1986, notified 6 April 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -747,8 +747,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13597444  AXIOMA CAPITAL LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13597444/persons-with-significant-control (HTTP 200, fetched 2026-12-09 04:14:32 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13597444.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13597444/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:28:06 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13597444.html
   chain: Mr Aleksandr Ntifo-Siao > 13597444
     hop Mr Aleksandr Ntifo-Siao -> 13597444: stored 75-100%, live 75-100%: match
       live entry: Mr Aleksandr Ntifo-Siao [no tag, listed as current, born 05/1984, notified 1 September 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -758,8 +758,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13765113  LOTUS UNIVERSAL U.K. LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13765113/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:24:29 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13765113.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13765113/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:28:17 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13765113.html
   chain: Mr Seyed Badroddin Naiemaeimoosavi > 13765113
     hop Mr Seyed Badroddin Naiemaeimoosavi -> 13765113: stored 75-100%, live 75-100%: match
       live entry: Mr Seyed Badroddin Naiemaeimoosavi [no tag, listed as current, born 01/1977, notified 25 November 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -769,8 +769,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13791164  AB GENERAL SERVICES LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13791164/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:24:51 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13791164.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13791164/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:28:27 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13791164.html
   chain: Mr. Andrejs Bradens > 13791164
     hop Mr. Andrejs Bradens -> 13791164: stored 75-100%, live 75-100%: match
       live entry: Mr Andrejs Bradens [no tag, listed as current, born 09/1962, notified 9 December 2021] Ownership of shares – 75% or more
@@ -780,8 +780,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13808616  AL-QURESHI EXECUTIVES  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13808616/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:25:17 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13808616.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13808616/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:28:37 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13808616.html
   chain: Miss Aozma Sultana > 13808616
     hop Miss Aozma Sultana -> 13808616: stored 75-100%, live 75-100%: match
       live entry: Miss Aozma Sultana [no tag, listed as current, born 10/1982, notified 20 December 2021] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors; Has significant influence or control as a member of a firm
@@ -791,8 +791,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13824660  NEW STAR PR LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13824660/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:25:29 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13824660.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13824660/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:28:48 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13824660.html
   chain: Mr Ka On Kong > 13824660
     hop Mr Ka On Kong -> 13824660: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 2 January 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -802,8 +802,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13917998  22 DIGITAL MARKET LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13917998/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:25:41 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13917998.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13917998/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:28:58 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13917998.html
   chain: Miss Elena Chirkinyan > 13917998
     hop Miss Elena Chirkinyan -> 13917998: stored 75-100%, live 75-100%: match
       live entry: Miss Elena Chirkinyan [no tag, listed as current, born 08/1988, notified 15 February 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -813,8 +813,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 13944293  PAD FILM LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13944293/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:25:53 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13944293.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13944293/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:29:09 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13944293.html
   chain: Mr Filipp Sergeevich Adonyev > 13944293
     hop Mr Filipp Sergeevich Adonyev -> 13944293: stored 75-100%, live 75-100%: match
       live entry: Mr Filipp Sergeevich Adonyev [no tag, listed as current, born 11/1997, notified 28 February 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -824,8 +824,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14165580  STRATTONVIEW PROPERTIES LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14165580/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:26:15 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14165580.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14165580/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:29:19 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14165580.html
   chain: Mr Seyed Badroddin Naiemaeimoosavi > 14165580
     hop Mr Seyed Badroddin Naiemaeimoosavi -> 14165580: stored 75-100%, live 75-100%: match
       live entry: Mr Seyed Badroddin Naiemaeimoosavi [no tag, listed as current, born 01/1977, notified 10 June 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -835,8 +835,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14174361  QIANZA LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14174361/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:26:27 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14174361.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14174361/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:29:29 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14174361.html
   chain: Janelyn Eusebio Emperador > 14174361
     hop Janelyn Eusebio Emperador -> 14174361: stored 75-100%, live 75-100%: match
       live entry: Janelyn Eusebio Emperador [no tag, listed as current, born 06/1984, notified 15 June 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -846,8 +846,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14278434  MINGMEN LONDON LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14278434/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:26:50 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14278434.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14278434/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:29:40 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14278434.html
   chain: Mr Ka On Kong > 14278434
     hop Mr Ka On Kong -> 14278434: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 5 August 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -857,8 +857,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14309916  BO XING LONDON LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14309916/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:27:01 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14309916.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14309916/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:29:50 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14309916.html
   chain: Mr Ka On Kong > 14309916
     hop Mr Ka On Kong -> 14309916: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 22 August 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -868,8 +868,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14314220  THE MOMENT FLOWERS LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14314220/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:27:24 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14314220.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14314220/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:30:01 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14314220.html
   chain: Mr Ka On Kong > 14314220
     hop Mr Ka On Kong -> 14314220: stored 75-100%, live 75-100%: match
       live entry: Ka On Kong [no tag, listed as current, born 06/1983, notified 8 November 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -879,8 +879,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14390870  JOHH UK LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14390870/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:27:36 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14390870.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14390870/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:30:12 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14390870.html
   chain: Mr John Desmond Hanafin > 14390870
     hop Mr John Desmond Hanafin -> 14390870: stored 75-100%, live 75-100%: match
       live entry: Mr John Desmond Hanafin [no tag, listed as current, born 07/1974, notified 1 October 2022] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -890,8 +890,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14575184  EAST LINK LONDON LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14575184/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:28:18 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14575184.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14575184/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:30:22 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14575184.html
   chain: Mr Ka On Kong > 14575184
     hop Mr Ka On Kong -> 14575184: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 21 February 2024] Ownership of shares – 75% or more
@@ -901,8 +901,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14751342  PACTUM LONDON LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14751342/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:28:42 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14751342.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14751342/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:30:32 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14751342.html
   chain: Mr Ka On Kong > 14751342
     hop Mr Ka On Kong -> 14751342: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 21 February 2024] Ownership of shares – 75% or more
@@ -912,8 +912,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14752579  CHASCA LONDON LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14752579/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:28:53 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14752579.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14752579/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:30:42 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14752579.html
   chain: Mr Ka On Kong > 14752579
     hop Mr Ka On Kong -> 14752579: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 23 March 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -923,8 +923,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14754364  SHIVA LONDON LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14754364/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:29:05 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14754364.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14754364/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:30:54 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14754364.html
   chain: Mr Ka On Kong > 14754364
     hop Mr Ka On Kong -> 14754364: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 24 March 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -934,8 +934,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14857206  CFS MANAGEMEN LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14857206/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:29:16 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14857206.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14857206/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:31:05 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14857206.html
   chain: Mr. Andrejs Bradens > 14857206
     hop Mr. Andrejs Bradens -> 14857206: stored 75-100%, live 75-100%: match
       live entry: Mr. Andrejs Bradens [no tag, listed as current, born 09/1962, notified 9 May 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -945,8 +945,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14857587  FRACTAL SHIPPING UK LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14857587/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:29:27 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14857587.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14857587/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:31:15 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14857587.html
   chain: Mr Mathieu Alain Michel Philippe > 14857587
     hop Mr Mathieu Alain Michel Philippe -> 14857587: stored 75-100%, live 75-100%: match
       live entry: Mr Mathieu Alain Michel Philippe [no tag, listed as current, born 11/1975, notified 9 May 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -956,8 +956,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14885203  VNV MARINE LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14885203/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:29:40 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14885203.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14885203/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:31:25 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14885203.html
   chain: Mr Vikrant Bhardwaj > 14885203
     hop Mr Vikrant Bhardwaj -> 14885203: stored 75-100%, live 75-100%: match
       live entry: Mr Vikrant Bhardwaj [no tag, listed as current, born 09/1986, notified 22 May 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -967,8 +967,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14969000  TDP MACHINERY LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14969000/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:29:50 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14969000.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14969000/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:31:36 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14969000.html
   chain: Mr Xingbiao Shen > 14969000
     hop Mr Xingbiao Shen -> 14969000: stored 75-100%, live 75-100%: match
       live entry: Mr Xingbiao Shen [no tag, listed as current, born 05/1985, notified 29 June 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -978,8 +978,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 14992620  DTX WINNERS CLUB LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/14992620/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:30:02 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/14992620.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/14992620/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:31:46 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/14992620.html
   chain: Mr Ka On Kong > 14992620
     hop Mr Ka On Kong -> 14992620: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 10 July 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -989,8 +989,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 15025193  WANJIANG LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15025193/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:30:14 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15025193.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15025193/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:31:57 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15025193.html
   chain: Mr Mingjing Wang > 15025193
     hop Mr Mingjing Wang -> 15025193: stored 75-100%, live 75-100%: match
       live entry: Mr Mingjing Wang [no tag, listed as current, born 02/1993, notified 24 July 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1000,19 +1000,19 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 15217074  LUFFA TECHNOLOGY NETWORK COMPANY LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15217074/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:30:49 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15217074.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15217074/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:32:07 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15217074.html
   chain: Mr Ka On Kong > 15217074
     hop Mr Ka On Kong -> 15217074: stored 75-100%, live 75-100%: match
-      live entry: Mr Ka On Kong [Active, born 06/1983, notified 17 October 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
+      live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 17 October 2023] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
   listed party: Mr Ka On Kong
     OFAC SDN ent_num 57850 (KONG, Ka On, programs TCO, matched by dob_match): still listed
     UK Sanctions List: no UK designation linked to this party in the store; the OFAC 50% verdict does not rely on one
   chain intact today: yes
 
 15738209  NIPPON ZAKKAYA LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15738209/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:31:46 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15738209.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15738209/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:32:18 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15738209.html
   chain: Mr Ka On Kong > 15738209
     hop Mr Ka On Kong -> 15738209: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 24 May 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1022,8 +1022,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 15789438  POKER WORLD LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15789438/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:31:59 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15789438.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15789438/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:32:30 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15789438.html
   chain: Mr Ka On Kong > 15789438
     hop Mr Ka On Kong -> 15789438: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 19 June 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1033,8 +1033,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 15817972  CHARCO CHARCO HOLBORN LIMITED  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15817972/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:32:10 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15817972.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15817972/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:32:40 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15817972.html
   chain: Mr Ka On Kong > 15817972
     hop Mr Ka On Kong -> 15817972: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [Active, born 06/1983, notified 3 July 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1044,8 +1044,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 15828824  Serac Investment Limited  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15828824/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:32:22 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15828824.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15828824/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:32:51 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15828824.html
   chain: Mr Yves Demasure > 15828824
     hop Mr Yves Demasure -> 15828824: stored 75-100%, live 75-100%: match
       live entry: Mr Yves Demasure [no tag, listed as current, born 09/1975, notified 9 July 2024] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1055,8 +1055,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 15928462  CUCUMBER SWEET WAVES LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/15928462/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:32:56 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/15928462.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/15928462/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:33:01 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/15928462.html
   chain: Mr Oscar Guillermo Juraidini Silva > 15928462
     hop Mr Oscar Guillermo Juraidini Silva -> 15928462: stored 75-100%, live 75-100%: match
       live entry: Mr Oscar Guillermo Juraidini Silva [Active, born 09/1984, notified 8 January 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more
@@ -1066,8 +1066,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16068295  CLOUDSCAPE LONDON LIMITED  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16068295/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:33:07 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16068295.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16068295/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:33:11 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16068295.html
   chain: Mr Ka On Kong > 16068295
     hop Mr Ka On Kong -> 16068295: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 15 November 2024] Ownership of shares – 75% or more; Ownership of shares – More than 25% but not more than 50% with control over the trustees of a trust; Ownership of shares – More than 25% but not more than 50% as a member of a firm; Right to appoint or remove directors; Has significant influence or control as a member of a firm
@@ -1077,8 +1077,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16177824  FORTUNE NETWORK TECHNOLOGY LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16177824/persons-with-significant-control (HTTP 200, fetched 2026-12-08 13:33:19 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16177824.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16177824/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:33:24 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16177824.html
   chain: Mr Ka On Kong > 16177824
     hop Mr Ka On Kong -> 16177824: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 12 January 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1088,8 +1088,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16187338  HALO NETWORK TECHNOLOGY LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16187338/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:49:17 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16187338.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16187338/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:33:35 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16187338.html
   chain: Mr Ka On Kong > 16187338
     hop Mr Ka On Kong -> 16187338: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 15 January 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1099,8 +1099,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16197847  VAXXO GROUP LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16197847/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:49:36 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16197847.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16197847/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:33:45 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16197847.html
   chain: Mateo Andres Duque Botero > 16197847
     hop Mateo Andres Duque Botero -> 16197847: stored 75-100%, live 75-100%: match
       live entry: Mateo Andres Duque Botero [no tag, listed as current, born 04/1975, notified 21 January 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1110,8 +1110,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16222045  BL HOSPITALITY LTD  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16222045/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:49:55 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16222045.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16222045/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:33:55 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16222045.html
   chain: Mr Brendon Luo > 16222045
     hop Mr Brendon Luo -> 16222045: stored 75-100%, live 75-100%: match
       live entry: Mr Brendon Luo [no tag, listed as current, born 11/1987, notified 31 January 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1121,8 +1121,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16229981  CUBAN TRADING UK LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16229981/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:50:12 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16229981.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16229981/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:34:06 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16229981.html
   chain: Mr Ka On Kong > 16229981
     hop Mr Ka On Kong -> 16229981: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 5 February 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1132,8 +1132,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 16649099  ROCKET SANDBOX LTD  directly listed: yes  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/16649099/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:50:29 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/16649099.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/16649099/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:34:16 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/16649099.html
   chain: Mr Ka On Kong > 16649099
     hop Mr Ka On Kong -> 16649099: stored 75-100%, live 75-100%: match
       live entry: Mr Ka On Kong [no tag, listed as current, born 06/1983, notified 13 August 2025] Ownership of shares – 75% or more; Ownership of voting rights - 75% or more; Right to appoint or remove directors
@@ -1143,8 +1143,8 @@ receipts: results/receipts/2026-12-09/manifest.json, sha256 cb2aec87d3f81cf78aff
   chain intact today: yes
 
 SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/SE000102/persons-with-significant-control (HTTP 200, fetched 2026-12-09 03:57:18 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/SE000102.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/SE000102/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:17:00 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/SE000102.html
   chain: Mr Alexey Mordashov > SE000102
   chain: Kirill Mordashov > SE000102
   chain: Nikita Mordashov > SE000102
@@ -1166,8 +1166,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 08227698  ALCARDINAL GENERAL TRADING LIMITED  directly listed: yes  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08227698/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:50:46 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08227698.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08227698/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:34:31 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08227698.html
   chain: Mr Ashraf Hussein Ali > 08227698
     hop Mr Ashraf Hussein Ali -> 08227698: stored 50-75%, live 50-75%: match
       live entry: Mr Ashraf Hussein Ali [no tag, listed as current, born 01/1957, notified 6 April 2016] Ownership of shares – More than 50% but less than 75%
@@ -1177,8 +1177,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 08431623  BENTO MINERALS EUROPE LIMITED  directly listed: no  stored OFAC aggregate 50.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08431623/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:51:04 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08431623.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08431623/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:34:42 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08431623.html
   chain: Mrs Alla Fedorovna Baban > 08431623
   chain: Mr Mkrtich Okroyan > 08431623
     hop Mrs Alla Fedorovna Baban -> 08431623: stored 25-50%, live 25-50%: match
@@ -1194,8 +1194,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 08527079  ADVANCED TECHNOLOGY COMPANY LONDON LTD  directly listed: no  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/08527079/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:51:21 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/08527079.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/08527079/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:34:52 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/08527079.html
   chain: Tom Maria De Geetere > 08527079
     hop Tom Maria De Geetere -> 08527079: stored 50-75%, live 50-75%: match
       live entry: Tom Maria De Geetere [no tag, listed as current, born 02/1964, notified 6 April 2016] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%
@@ -1205,8 +1205,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 09314228  CYTO CORD MANAGEMENT LTD  directly listed: no  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/09314228/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:51:38 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/09314228.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/09314228/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:35:03 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/09314228.html
   chain: Mr Valerii Copeichin > 09314228
     hop Mr Valerii Copeichin -> 09314228: stored 50-75%, live 50-75%: match
       live entry: Mr Valerii Copeichin [Active, born 07/1961, notified 17 December 2019] Ownership of shares – More than 50% but less than 75%
@@ -1216,8 +1216,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 11349695  GLOBAL KINGPIN (IP HOLDCO) LIMITED  directly listed: no  stored OFAC aggregate 50.0-100.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/11349695/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:51:55 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/11349695.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/11349695/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:35:13 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/11349695.html
   chain: Mr David Thackray > 11349695
   chain: Mr Rokas Karpis > 11349695
     hop Mr David Thackray -> 11349695: stored 25-50%, live 25-50%: match
@@ -1233,8 +1233,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 12146985  NABAH LTD  directly listed: yes  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/12146985/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:52:12 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/12146985.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/12146985/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:35:24 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/12146985.html
   chain: Mr Ashraf Seedahmed Hussein Ali > 12146985
     hop Mr Ashraf Seedahmed Hussein Ali -> 12146985: stored 50-75%, live 50-75%: match
       live entry: Mr Ashraf Seedahmed Hussein Ali [no tag, listed as current, born 01/1957, notified 8 August 2019] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%
@@ -1244,8 +1244,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 13355537  GRANTEDGE TRADING INVESTMENT LTD  directly listed: no  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13355537/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:52:47 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13355537.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13355537/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:35:34 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13355537.html
   chain: Mr Alisher Burkhanovich Usmanov > 13355537
     hop Mr Alisher Burkhanovich Usmanov -> 13355537: stored 50-75%, live 50-75%: match
       live entry: Mr Alisher Burkhanovich Usmanov [no tag, listed as current, born 09/1953, notified 23 April 2021] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%; Right to appoint or remove directors
@@ -1255,8 +1255,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 13525095  PETRO WHITE LTD  directly listed: no  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13525095/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:53:06 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13525095.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13525095/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:35:44 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13525095.html
   chain: Morteza Rajabieslami > 13525095
     hop Morteza Rajabieslami -> 13525095: stored 50-75%, live 50-75%: match
       live entry: Mr Morteza Rajabieslami [no tag, listed as current, born 07/1969, notified 22 July 2021] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%; Right to appoint or remove directors
@@ -1266,8 +1266,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 13604253  VASSILIADES LEGAL LIMITED  directly listed: no  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/13604253/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:53:23 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/13604253.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/13604253/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:35:55 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/13604253.html
   chain: Mr Giorgos Vassiliades > 13604253
     hop Mr Giorgos Vassiliades -> 13604253: stored 50-75%, live 50-75%: match
       live entry: Mr Giorgos Vassiliades [no tag, listed as current, born 02/1991, notified 6 September 2021] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%; Right to appoint or remove directors
@@ -1277,8 +1277,8 @@ SE000102  Nord Gold Se  directly listed: no  stored OFAC aggregate 75.0-100.0%
   chain intact today: yes
 
 17049990  ATAVITA FOODS LTD  directly listed: no  stored OFAC aggregate 50.0-75.0%
-  live page: https://find-and-update.company-information.service.gov.uk/company/17049990/persons-with-significant-control (HTTP 200, fetched 2026-12-08 17:53:40 UTC)
-  receipt: results/receipts/2026-12-09/companies_house/17049990.html
+  live page: https://find-and-update.company-information.service.gov.uk/company/17049990/persons-with-significant-control (HTTP 200, fetched 2026-12-10 03:36:05 UTC)
+  receipt: results/receipts/2026-12-10/companies_house/17049990.html
   chain: Mr Yusuf Ibrahimi > 17049990
     hop Mr Yusuf Ibrahimi -> 17049990: stored 50-75%, live 50-75%: match
       live entry: Mr Yusuf Ibrahimi [Active, born 12/1977, notified 24 February 2026] Ownership of shares – More than 50% but less than 75%; Ownership of voting rights - More than 50% but less than 75%; Right to appoint or remove directors

@@ -65,7 +65,7 @@ The install script has given Relate v1.6.0 since 8 Dec. LinkMap was built on v1.
 
 The 109 verdicts rest on 192 of the store's 1,396,346 relationships. All but 2 of the 109 have an ownership record or list match whose removal alone takes the aggregate below 50%, and for 8 companies there is exactly one. The 2 others, CREW DEVELOPMENT LIMITED (04651294) and Nord Gold SE (SE000102), are held by several listed parties at once, so no single record unblocks them (`scripts/support_set.py`, `results/support_set.txt`, store hash unchanged before and after).
 
-We checked them against the live sources. All 125 hops behind the 109 still match the Companies House register with the same share band, every one of the 109 chains is intact, and all 77 listed parties at the top of those chains are still listed. We fetched the register pages on 8 and 9 Dec and saved them whole as receipts in `results/receipts/2026-12-09/`, and fetched the OFAC SDN list on 8 Dec, last modified 7 Dec (`scripts/live_source_check.py`, `results/live_source_check.txt`). Each blocked company's memo page shows both checks for that company: how many records its block rests on, which of them would unblock it if removed alone, and when its chain was checked live (`web/scripts/build_proof_data.mjs` writes them from the two results files).
+We checked them against the live sources. All 125 hops behind the 109 still match the Companies House register with the same share band, every one of the 109 chains is intact, and all 77 listed parties at the top of those chains are still listed. We fetched the register pages and the OFAC SDN list again on 10 Dec, the list last modified 9 Dec, and saved every page whole as receipts in `results/receipts/2026-12-10/` (`scripts/live_source_check.py`, `results/live_source_check.txt`). Each blocked company's memo page shows both checks for that company: how many records its block rests on, which of them would unblock it if removed alone, and when its chain was checked live (`web/scripts/build_proof_data.mjs` writes them from the two results files).
 
 **An agent gets more answers right with the graph tools.** On 60 frozen questions, two models on Amazon Bedrock answered 59 and 58 right with LinkMap's eight graph tools. With a sanctions list search and the raw register rows, they answered 45 and 49. The arms differ in tools as well as data: the graph tools run the ownership rule, while the other arm has to work it out from rows, as a screener with a list lookup and the register would. The answer key comes from the raw register files, not from the graph (`results/agent_ab_summary_deepseek-v3.2.txt`, `results/agent_ab_summary_glm-5.txt`, every transcript in `results/agent_ab/`). [The A/B](#the-ab-one-model-with-and-without-linkmaps-graph-tools) has the method.
 
@@ -119,7 +119,7 @@ The idea comes from judge Michael Hunger's [relate-ideas](https://github.com/jex
 
 **Contest period and reuse.** Built for the Relate by Neo4j Hackathon. The first commit is dated 2026-12-01, after the 11 Nov start (`git log --reverse`). Everything in `scripts/`, `queries/`, `agent/`, `web/src/` and `extension/` was written for this entry during the contest period. Reused material is third-party only: Relate, `relate-db`, networkx, `neo4j-viz`, the packages in `web/package.json`, and the open data under [Data sources and licences](#data-sources-and-licences).
 
-**Newly blocked since yesterday's lists.** `scripts/list_diff.py` answers the question in Michael Hunger's relate-ideas, which of my counterparties became exposed with this morning's list update: it diffs today's OFAC and UK lists against yesterday's and reruns the store's own screens in a rolled-back transaction. On 9 Dec, 35 OFAC changes since 8 Dec reach no party in the store, so no company is newly blocked (`results/list_diff.txt`). [The full section](#which-companies-are-newly-blocked-since-yesterdays-lists).
+**Newly blocked since yesterday's lists.** `scripts/list_diff.py` answers the question in Michael Hunger's relate-ideas, which of my counterparties became exposed with this morning's list update: it diffs today's OFAC and UK lists against yesterday's and reruns the store's own screens in a rolled-back transaction. On 10 Dec, 33 OFAC changes since 9 Dec reach no party in the store and the UK list did not change, so no company is newly blocked (`results/list_diff.txt`). [The full section](#which-companies-are-newly-blocked-since-yesterdays-lists).
 
 ## How it uses Relate
 
@@ -906,12 +906,12 @@ Limits: `what_if_designate` covers the OFAC rule only. `ownership_chain` follows
 ```bash
 ./setup.sh
 python3 -m venv .venv-diff && .venv-diff/bin/pip install relate-db==1.6.0
-.venv-diff/bin/python scripts/list_diff.py --since 2026-12-08
+.venv-diff/bin/python scripts/list_diff.py --since 2026-12-09
 ```
 
 `--since <day>` compares against the copy saved on that day in `data/work/forecast_lists/<day>/`. Each run saves its own download there, so a daily run always has yesterday's copy to diff against. Without `--since`, the older side is the copy the store was built from (`data/raw/`, 1 Dec), and the answer covers everything since the build. The output goes to `results/list_diff.txt`.
 
-Lists on 9 Dec, parsed with the store's own parsers: the OFAC SDN gained 33 entries and lost 2 since 8 Dec. Since the store's 1 Dec copy, it gained 34 and lost 57, and the UK list gained 17 and lost none. On the full store on 9 Dec, none of the 35 changes since 8 Dec matches a party in the store, so no company is newly blocked or unblocked (`results/list_diff.txt`). Since the build, 4 store parties match changed OFAC SDN entries, and still no company changes its answer (`results/list_diff_since_store.txt`). The run takes about a minute after `./setup.sh`.
+Lists on 10 Dec, parsed with the store's own parsers: the OFAC SDN gained 33 entries and lost none since 9 Dec, and the UK list did not change. On the full store, none of the 33 changes matches a party in the store, so no company is newly blocked or unblocked (`results/list_diff.txt`). On 9 Dec, measured against the store's 1 Dec copy, the OFAC SDN had gained 34 and lost 57 and the UK list had gained 17; 4 store parties matched changed OFAC SDN entries, and still no company changed its answer (`results/list_diff_since_store.txt`). The run takes about a minute after `./setup.sh`.
 
 ### What it does
 
