@@ -7,7 +7,7 @@ const both = twoHopCase.uk === twoHopCase.eu;
 const matchedLists = twoHopCase.ukDob && twoHopCase.euDob ? 'the UK and EU list entries' : 'the UK list entry';
 const demoText = [
   `is ${twoHopCase.onList ? 'on a list' : 'on no list'}, and its register page names ${twoHopCase.directOwners === 1 ? 'one owner' : `${twoHopCase.directOwners} owners`}, ${twoHopCase.via}.`,
-  `Above it, ${twoHopCase.party} holds ${stake(twoHopCase.top)}, and his name and birth month and year match ${matchedLists} (a match to review).`,
+  `Above it, a person filed as ${twoHopCase.party} holds ${stake(twoHopCase.top)}, and the name and birth month and year match ${matchedLists} for him (a match to review).`,
   both ? `So the UK and EU tests find it ${twoHopCase.uk}.` : `So the UK test finds it ${twoHopCase.uk} and the EU test ${twoHopCase.eu}.`,
   !twoHopCase.ofacListed && /^not blocked$/.test(twoHopCase.ofac) ? 'The US never listed him, so OFAC does not block it.' : '',
 ].filter(Boolean).join(' ');
