@@ -1,4 +1,4 @@
-LinkMap is ready: Relate is installed and the 1,013,613-company UK store opened.
+LinkMap is ready: Relate is installed and the 1,014,829-company UK store opened.
 
 A blocked company's memo, every rule with its paths:
   python3 scripts/memo.py "$(python3 -c "import json; print(json.load(open('facts/identity.json'))['demo_company']['number'])")"

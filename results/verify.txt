@@ -1,7 +1,7 @@
-verify: 2026-12-09T19:29:29Z, Relate v1.6.0, store linkmap.rl
+verify: 2026-12-10T05:15:41Z, Relate v1.6.0, store linkmap.rl
 PASS store sha256 equals results/store_info.json: cf4a7734fc8e7846
 PASS store size equals results/store_info.json: 102,264,832 bytes
-store read: 7 statements in one read-only relate process, 6.6 s
+store read: 7 statements in one read-only relate process, 7.0 s
 PASS nodes by label equal results/schema_counts.json: 10 labels, 1,476,598 nodes
 PASS relationships by label equal results/schema_counts.json: 11 labels, 1,396,346 relationships
 PASS OFAC 50% screen (queries/ofac_50_all.cypher) reproduces every all-blockers line of results/ofac50_counts.txt: 13 of 13 lines
@@ -15,6 +15,6 @@ PASS plain-Python walk (scripts/support_set.py) gives the same verdicts as the C
 PASS set-aside: the records that alone unblock 03818835 equal results/support_set.txt: 2 records, each removed alone and the walk rerun
 PASS blind fixture (tests/blind/cases.json, written from the official texts by a separate agent): tests rerun into a fresh fixture store agree with results/blind_check.txt: 30 cases, 174 expected verdicts, 0 disagreements in Python, Cypher and store-wide Cypher
 PASS OFAC FAQ 398/399/401, OFSI and EU worked examples (tests/ofac_faq401_fixture): tests rerun into a fresh fixture store agree with results/ofac_faq401_check.txt: 18 cases, 123 expected verdicts, 0 disagreements in Python, Cypher and store-wide Cypher
-PASS every README number matches its results/ file (scripts/readme_numbers.py): 50 checks, 74 statements in README.md and 0 docs/ files read against results/, 0 disagreements
+PASS every README number matches its results/ file (scripts/readme_numbers.py): 51 checks, 75 statements in README.md and 0 docs/ files read against results/, 0 disagreements
 took 10.6 s
 16 of 16 checks hold

@@ -194,7 +194,7 @@
           "in_readme": true
         },
         {
-          "readme_text": "186 UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three.",
+          "readme_text": "186 UK companies have a verdict under the OFAC, UK or EU rule, and all three reach only 3 of them: 84 are blocked under OFAC only, 21 under OFAC and the UK test, 44 under the UK test only, 11 under the EU test only, 7 under the UK and EU tests, 1 under OFAC and the EU test, and 3 under all three.",
           "in_readme": true
         }
       ]
@@ -483,7 +483,7 @@
       },
       "claims": [
         {
-          "readme_text": "| Chains still standing on the live Companies House pages | 20 of 20 |",
+          "readme_text": "| Chains still standing on the live Companies House pages (the country guard now marks the list match behind 18 of them as a lead) | 20 of 20 |",
           "in_readme": true
         }
       ]

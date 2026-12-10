@@ -141,7 +141,7 @@ CHECKS = [
         "claims": [
             "| UK companies owned or controlled under the EU test with no OFAC or UK verdict | {eu_only} |",
             "{any} companies have a verdict under at least one of OFAC, UK and EU: {ofac} OFAC blocked, {uk} UK owned or controlled, {eu} EU owned or controlled. {all_three} have a verdict under all three",
-            "{any} UK companies have a verdict under the OFAC, UK or EU rule, and the three agree on only {all_three} of them: {ofac_only} are blocked under OFAC only, {ofac_uk} under OFAC and the UK test, {uk_only} under the UK test only, {eu_pattern} under the EU test only, {uk_eu} under the UK and EU tests, {ofac_eu} under OFAC and the EU test, and {all_three} under all three.",
+            "{any} UK companies have a verdict under the OFAC, UK or EU rule, and all three reach only {all_three} of them: {ofac_only} are blocked under OFAC only, {ofac_uk} under OFAC and the UK test, {uk_only} under the UK test only, {eu_pattern} under the EU test only, {uk_eu} under the UK and EU tests, {ofac_eu} under OFAC and the EU test, and {all_three} under all three.",
         ],
         "zero": ["disagree"],
     },
@@ -291,7 +291,7 @@ CHECKS = [
         "name": "Live Companies House hand-check",
         "source": "handcheck_live.txt",
         "values": {"standing": r"^(\d+) of (\d+) still standing$"},
-        "claims": ["| Chains still standing on the live Companies House pages | {standing} of {standing_2} |"],
+        "claims": ["| Chains still standing on the live Companies House pages (the country guard now marks the list match behind 18 of them as a lead) | {standing} of {standing_2} |"],
         "equal": [("standing", "standing_2")],
     },
     {
