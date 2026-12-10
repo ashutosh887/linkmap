@@ -2,7 +2,7 @@
 
 LinkMap tells a compliance analyst, a sanctions lawyer or a journalist who owns a company, through chains of other companies, and whether the US, UK or EU sanctions rules reach it when no list names it.
 
-**Try it:** [trylinkmap.vercel.app](https://trylinkmap.vercel.app) in the browser with nothing to install, a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1), or [`./setup.sh`](#setup-and-run) after a shallow clone. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [/judges](https://trylinkmap.vercel.app/judges).
+**Try it:** [trylinkmap.vercel.app](https://trylinkmap.vercel.app) in the browser with nothing to install, a [Codespace](https://codespaces.new/ashutosh887/linkmap?quickstart=1), or [`./setup.sh`](#setup-and-run) after a shallow clone. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [/judges](https://trylinkmap.vercel.app/judges), the [demo video](https://www.youtube.com/watch?v=qVuFu-rUARc) and the [Devpost entry](https://devpost.com/software/linkmap).
 
 **The register page names a company. LinkMap names the person.** For 460,103 UK companies, the Companies House page lists only other companies as owners. LinkMap follows the ownership chains above them, in one Relate store of 1,014,829 companies, and names a person holding 25% or more, confirmed, for 124,085 of them (`scripts/usefulness.py`, `results/usefulness.txt`, `results/schema_counts.json`). The answer is a screening memo, and every line of it is a Cypher statement you can run again.
 
