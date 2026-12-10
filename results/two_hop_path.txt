@@ -1,0 +1,7 @@
+relate 1.6.0, 2026-12-10, scripts/two_hop_path.sh
+$ relate --database ./linkmap.rl --read-only --mode table "MATCH p = (c:Company {number: '11305710'})<-[:OWNS*1..4]-(o:Person)-[:UK_LISTED_AS]->(d:UKDesignated) RETURN [n IN reverse(nodes(p))[1..] | n.name] AS chain, [r IN reverse(relationships(p))[1..] | toString(r.shares_lo) + '-' + toString(r.shares_hi) + '%'] AS stakes, d.name AS uk_list_entry"
++------------------------------------------------------------------------------+------------------------+--------------------------------+
+| chain                                                                        | stakes                 | uk_list_entry                  |
++------------------------------------------------------------------------------+------------------------+--------------------------------+
+| ["Mr Roman Abramovich", "FORDSTAM LIMITED", "FORDSTAM DEVELOPMENTS LIMITED"] | ["75-100%", "75-100%"] | "Roman Arkadyevich ABRAMOVICH" |
++------------------------------------------------------------------------------+------------------------+--------------------------------+

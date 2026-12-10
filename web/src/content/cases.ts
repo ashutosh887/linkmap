@@ -54,7 +54,14 @@ const heroVia = hero.links.slice(1).map((link) => name(link.from));
 const heroMatchedBy = hero.listed.dobMatch ? 'name and birth month and year' : 'name';
 const heroHoldings = hero.links.map((link, index) => `${index ? 'which holds' : 'holds'} ${band(link.lo, link.hi)} of ${name(link.to)}`).join(', ');
 const heroStatus = hero.status ? ` Companies House lists it as ${hero.status.charAt(0).toLowerCase()}${hero.status.slice(1)}, and its owner record is still on the register.` : '';
-const { listLookup, loop, euOnly, latvia, gleif, whatIf } = cases;
+const { listLookup, loop, euOnly, latvia, gleif, whatIf, twoHop } = cases;
+const twoHopMemo = live[cases.twoHop.number as keyof typeof live] as (typeof live)['11305710'];
+const twoHopMiddle = live[cases.twoHop.middle as keyof typeof live] as (typeof live)['04784127'];
+const [twoHopParty = '', twoHopVia = ''] = cases.twoHop.ukPath;
+const twoHopUk = twoHopMemo.uk.find((blocker) => blocker.name === twoHopParty);
+const twoHopEu = twoHopMiddle.eu.find((blocker) => blocker.name === twoHopParty);
+const twoHopTop = twoHopMemo.owners.find((owner) => owner.name === twoHopParty)?.chains[0];
+if (!twoHopUk || !twoHopTop) throw new Error('cases.json two-hop case needs its UK blocker and chain');
 const loopMemo = live[loop.numbers[0] as keyof typeof live] as (typeof live)['00238937'];
 const euMemo = live['06296371'];
 const euOwner = euMemo.owners[0];
@@ -86,6 +93,26 @@ export const caseStudies: CaseStudy[] = [
     ],
     memo: { to: `/screen/${hero.number}`, label: 'Open the live memo' },
     command: `python3 scripts/memo.py ${hero.number}`,
+  },
+  {
+    slug: 'two-hops-and-the-rules-disagree',
+    title: 'Two hops up, and the three rules disagree',
+    summary: `${name(twoHop.name)} is on no list. Two hops up is a person matched to Roman Abramovich's UK and EU entries, so the UK and EU tests reach it and the OFAC rule does not.`,
+    topic: 'Three regimes',
+    subject: { name: name(twoHop.name), id: twoHop.number, idLabel: 'Company' },
+    body: [
+      `${name(twoHop.name)} (${twoHop.number}) is on no list, and its register page names one owner, ${name(twoHopVia)} (${twoHop.middle}), also on no list. Above ${name(twoHopVia)} is ${twoHopParty}, whose name and birth month and year match the UK and EU list entries for Roman Abramovich, holding ${band(twoHopTop.lo[0] ?? 0, twoHopTop.hi[0] ?? 0)}.`,
+      `The UK test asks whether one designated person holds more than 50%, and ${twoHopParty} holds ${band(twoHopUk.lo, twoHopUk.hi)}. The EU test aggregates and finds the same. The US never listed him, so the OFAC 50% rule does not block it. One graph, three answers. A name match is a lead to review, never an identity.`,
+    ],
+    chain: { path: twoHopTop.path, lo: twoHopTop.lo, hi: twoHopTop.hi, listed: [twoHopParty], listedOn: 'UK and EU', firstIsPerson: true },
+    chainCaption: `${twoHopParty}'s share through the chain: ${band(twoHopTop.chainLo, twoHopTop.chainHi)}.`,
+    rulings: rulingsOf(twoHopMemo),
+    facts: [
+      { value: band(twoHopTop.chainLo, twoHopTop.chainHi), label: `${twoHopParty}'s share through the chain`, file: 'results/four_regime_verdicts.tsv' },
+      { value: '2', label: 'companies on the chain, neither on any list', file: 'results/four_regime_verdicts.tsv' },
+    ],
+    memo: { to: `/screen/${twoHop.number}`, label: 'Open the live memo' },
+    command: `python3 scripts/memo.py ${twoHop.number}`,
   },
   {
     slug: 'ownership-loop',
@@ -209,13 +236,6 @@ export const heroChain = {
   eu: shortWord(heroMemo.rulings.eu),
 };
 
-const twoHopMemo = live[cases.twoHop.number as keyof typeof live] as (typeof live)['11305710'];
-const twoHopMiddle = live[cases.twoHop.middle as keyof typeof live] as (typeof live)['04784127'];
-const [twoHopParty = '', twoHopVia = ''] = cases.twoHop.ukPath;
-const twoHopUk = twoHopMemo.uk.find((blocker) => blocker.name === twoHopParty);
-const twoHopEu = twoHopMiddle.eu.find((blocker) => blocker.name === twoHopParty);
-const twoHopTop = twoHopMemo.owners.find((owner) => owner.name === twoHopParty)?.chains[0];
-if (!twoHopUk || !twoHopTop) throw new Error('cases.json two-hop case needs its UK blocker and chain');
 
 export const twoHopCase = {
   number: cases.twoHop.number,
