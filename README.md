@@ -6,6 +6,13 @@ LinkMap tells a compliance analyst, a sanctions lawyer or a journalist who owns 
 
 **Two hops, and the rules disagree.** [FORDSTAM DEVELOPMENTS LIMITED (11305710)](https://trylinkmap.vercel.app/screen/11305710) is on no list, and its register page names one owner, Fordstam Limited. Above Fordstam Limited is a person whose name and birth month and year match the UK and EU list entries for Roman Abramovich, holding 75-100%. So the UK and EU tests find Fordstam Developments owned or controlled. The US never listed him, so the OFAC rule does not block it (`results/sanctions_verdicts.tsv`, `results/four_regime_verdicts.tsv`). A name match is a lead to review, never an identity.
 
+```mermaid
+flowchart LR
+  A["Mr Roman Abramovich<br/>name and birth month and year match<br/>the UK and EU entries, to review"] -->|"75-100%"| B["FORDSTAM LIMITED<br/>04784127, on no list"]
+  B -->|"75-100%"| C["FORDSTAM DEVELOPMENTS LIMITED<br/>11305710, on no list"]
+  C -.- V["held 56.25-100% through the chain<br/>OFAC: not blocked<br/>UK: owned or controlled<br/>EU: owned or controlled"]
+```
+
 **The lists will never name them.** OFSI does not list a company because a designated person owns or controls it; the asset freeze covers it without a list entry. Since 2021, UK designations have reached 84 UK companies through their owners. The UK list has named 1 of them. The other 83 are still unnamed a median 4.4 years later, and 70 of those are still owned or controlled today (`scripts/list_catchup.py`, `results/list_catchup.txt`). Only an ownership walk finds them.
 
 [![The live screening memo for FORDSTAM DEVELOPMENTS LIMITED (11305710): owned or controlled under the UK and EU tests, two hops up through Fordstam Limited](assets/readme/linkmap-memo-11305710.png)](https://trylinkmap.vercel.app/screen/11305710)
