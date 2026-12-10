@@ -233,7 +233,7 @@ LinkMap's code is under MIT (`LICENSE`), and Relate under Apache-2.0. Raw downlo
 |---|---|---|---|
 | [Companies House PSC snapshot](https://download.companieshouse.gov.uk/en_pscdata.html) (ownership, control, statements, super-secure records, exemptions) | 2026-12-01 | Open Government Licence v3.0 | `linkmap.rl` |
 | [Companies House BasicCompanyData](https://download.companieshouse.gov.uk/en_output.html) (names, numbers, status) | December 2026 | Open Government Licence v3.0 | `linkmap.rl` |
-| [OFAC SDN list](https://sanctionslistservice.ofac.treas.gov/) (`sdn.csv`, `alt.csv`, `add.csv`) | downloaded 2026-12-01 | US government work, public domain | every store |
+| [OFAC SDN list](https://ofac.treasury.gov/sanctions-list-service) (`sdn.csv`, `alt.csv`, `add.csv`) | downloaded 2026-12-01 | US government work, public domain | every store |
 | [UK Sanctions List (FCDO)](https://www.gov.uk/government/publications/the-uk-sanctions-list), XML | DateGenerated 01/12/2026 | Open Government Licence v3.0, assumed | every store |
 | [OFSI financial sanctions general guidance](https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance), section 4, quoted in part | current page | Open Government Licence v3.0 | the UK test |
 | [EU Consolidated Financial Sanctions File 1.1](https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw) | generated 2026-11-27 | European Commission reuse notice, [Decision 2011/833/EU](http://data.europa.eu/eli/dec/2011/833/oj) | every store |
