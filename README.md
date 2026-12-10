@@ -6,6 +6,8 @@ LinkMap tells a compliance analyst, a sanctions lawyer or a journalist who owns 
 
 **Two hops, and the rules disagree.** [FORDSTAM DEVELOPMENTS LIMITED (11305710)](https://trylinkmap.vercel.app/screen/11305710) is on no list, and its register page names one owner, Fordstam Limited. Above Fordstam Limited is a person whose name and birth month and year match the UK and EU list entries for Roman Abramovich, holding 75-100%. So the UK and EU tests find Fordstam Developments owned or controlled. The US never listed him, so the OFAC rule does not block it (`results/sanctions_verdicts.tsv`, `results/four_regime_verdicts.tsv`). A name match is a lead to review, never an identity.
 
+**The lists will never name them.** OFSI does not list a company because a designated person owns or controls it; the asset freeze covers it without a list entry. Since 2021, UK designations have reached 84 UK companies through their owners. The UK list has named 1 of them. The other 83 are still unnamed a median 4.4 years later, and 70 of those are still owned or controlled today (`scripts/list_catchup.py`, `results/list_catchup.txt`). Only an ownership walk finds them.
+
 [![The live screening memo for FORDSTAM DEVELOPMENTS LIMITED (11305710): owned or controlled under the UK and EU tests, two hops up through Fordstam Limited](assets/readme/linkmap-memo-11305710.png)](https://trylinkmap.vercel.app/screen/11305710)
 
 Open it at [trylinkmap.vercel.app](https://trylinkmap.vercel.app), with no install, or run `./setup.sh` after the clone. Judges: [five minutes](#five-minutes-for-judges), [each criterion](#where-each-criterion-is-answered), [the /judges page](https://trylinkmap.vercel.app/judges). Everything else is further down this page ([detail, by topic](#detail-by-topic)).
@@ -556,6 +558,9 @@ Each tool reaches companies the other does not. OpenSanctions reaches lists Link
 
 ## Registers and coverage
 
+<details>
+<summary>Open this section (3,733 words)</summary>
+
 | Scope | What LinkMap does | Store and page |
 |---|---|---|
 | UK register | Ownership chains from the Companies House PSC snapshot, as share bands, up to 4 hops for owners and 6 for sanctions tests | `linkmap.rl`, `/screen/<number>` |
@@ -722,7 +727,12 @@ Source: https://frkqbrydxwdp.compat.objectstorage.eu-frankfurt-1.oraclecloud.com
 
 It keeps 1,339 links. Into Slovakia: GB→SK 393, EE→SK 38, LV→SK 17; out of Slovakia: SK→GB 44, SK→EE 14. 1,529 companies are held through a cross-border link, and 52 chains cross two borders, for example BØLTI UK HOLDING LTD holds 0.08% of Bolt Technology OÜ in Estonia, whose chain reaches Bolt Services SK s.r.o. in Slovakia. The join is a report, not one merged graph.
 
+</details>
+
 ## The Investigator and MCP
+
+<details>
+<summary>Open this section (1,283 words)</summary>
 
 LinkMap gives an agent two ways in: the Investigator, a server of eight fixed tools over the graph, and raw MCP, where the agent writes its own Cypher.
 
@@ -837,6 +847,8 @@ Each refusal exits with code 6. `--read-only=live` is refused for a `.rl` file (
 
 </details>
 
+</details>
+
 ## The A/B: one model with and without LinkMap's graph tools
 
 `scripts/agent_ab_run.py` runs one model through 60 frozen questions twice, with the same system prompt and a 10-turn limit; only the tool list differs. The graph arm gets the eight tools (`--toolset graph`). The flat arm (`--toolset flat`) gets the lookup a compliance desk has without a graph: `sanctions_list_search`, a name or number search over the OFAC, UK and EU lists, and `psc_direct_owners`, the raw PSC rows for one company. A flat-arm model can still walk a chain one lookup at a time.
@@ -942,6 +954,9 @@ The diff itself runs anywhere, but the matching and the screens need the 102 MB 
 
 ## Query without cloning
 
+<details>
+<summary>Open this section (238 words)</summary>
+
 Relate can open a store straight from its URL, with no clone and no download step:
 
 ```bash
@@ -966,7 +981,12 @@ The UK store is 102 MB, and the download is most of its time. Measured the same 
 relate --load https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl --param number='"03818835"' "$(curl -s https://raw.githubusercontent.com/ashutosh887/linkmap/main/queries/ofac_50.cypher)"
 ```
 
+</details>
+
 ## UK public contracts
+
+<details>
+<summary>Open this section (1,363 words)</summary>
 
 `scripts/contracts_join.py` joins every UK public contract award since 2016 (Contracts Finder from 2016, Find a Tender from 2021) to the store by Companies House number. Every number below is in `results/contracts_counts.txt`.
 
@@ -1031,6 +1051,8 @@ GitHub refuses files over 100 MiB (104,857,600 bytes), so only the two "from" va
 
 </details>
 
+</details>
+
 ## Neo4j Browser, drivers, GDS and Aura
 
 `relate serve` speaks Bolt, so Neo4j Browser and the official drivers connect to `linkmap.rl` without an export.
@@ -1083,6 +1105,9 @@ Relate has no algorithm library, so `scripts/graph_algorithms.py` reads the 1,02
 Nothing here has touched Aura. `scripts/bolt/aura_push.py` and `scripts/bolt/aura_check.py` ran end to end against a local Neo4j Community 2026.10.2 in Docker (`results/aura_prep.txt`). The Latvian store pushed with every node and relationship count matching and a second push creating 0. `aura_check.py` ran the 16 memo statements on two Latvian companies in both engines: 31 identical, 1 different, the difference being the old one-designation-away statement hitting Relate's evaluation budget locally (since rewritten, see `results/budget_sweep.txt`). The whole UK store was not pushed; its Neo4j size is modelled in that file and marked as modelled.
 
 ## How LinkMap uses Relate
+
+<details>
+<summary>Open this section (1,662 words)</summary>
 
 The [summary above](#how-it-uses-relate) gives the mode, why it was chosen and the upstream work in short.
 
@@ -1166,6 +1191,8 @@ relate clone my.rl linkmap.rl
 ```
 
 `--max-companies N` builds a subset and `--keep-csv` keeps the staged CSVs. The files are in `extension/`, and `scripts/build_extension.py` builds the archive. The extension runs the full build, including person matching and ended stakes, and `scripts/extension_counts.py` finds its store matches the reference build on every count (verdict MATCH, `results/extension_counts.txt`). An extension cannot run the final `relate clone`, because that step needs the store path, so its store is 344.7 MB uncompacted against 92.7 MB, before the EU and GLEIF layers. Nobody has tested the `--github` install from a public release yet.
+
+</details>
 
 ## Testing Relate itself
 
@@ -1317,6 +1344,9 @@ vercel deploy --prebuilt --prod
 
 ## Repo layout
 
+<details>
+<summary>Open this section (515 words)</summary>
+
 | Path | What it holds |
 |---|---|
 | `linkmap.rl` | The UK store, opened read-only by everything |
@@ -1348,7 +1378,12 @@ Design rules (`web/src/index.css`): a white page set like an analyst's marked-up
 
 </details>
 
+</details>
+
 ## More limits
+
+<details>
+<summary>Open this section (608 words)</summary>
 
 The main limits are [above](#limits). These are the rest.
 
@@ -1366,7 +1401,12 @@ The main limits are [above](#limits). These are the rest.
 - **The extension store is uncompacted.** 344.7 MB against 92.7 MB (`results/extension_counts.txt`).
 - **Neo4j push is tested on one case.** The round trip covers the 02873779 closure on Neo4j Community in Docker. Whole-store push, Aura and vector properties are untested.
 
+</details>
+
 ## Licence notes
+
+<details>
+<summary>Open this section (279 words)</summary>
 
 The [summary above](#data-sources-and-licences) lists each source with its snapshot date and licence.
 
@@ -1378,3 +1418,5 @@ The [summary above](#data-sources-and-licences) lists each source with its snaps
 - **Slovakia.** Every RPO API answer (api.statistics.sk/rpo/v1) carries "medzinárodnú verejnú licenciu Creative Commons Attribution License (cc-by) 4.0".
 - **Contracts.** Each Contracts Finder response carries `"license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"`; Find a Tender states "Notice data is available under the Open Government Licence"; the registry pages give "Publisher's license: Open Government Licence v3.0".
 - **Hashes.** Every download's URL, date and SHA-256 sits in the matching import results file (`results/lv_import_counts.txt`, `results/ee_import_counts.txt`, `results/sk_import_counts.txt`, `results/global_build.txt`).
+
+</details>

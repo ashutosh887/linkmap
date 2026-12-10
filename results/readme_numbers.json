@@ -1,6 +1,6 @@
 {
-  "checks": 50,
-  "claims": 74,
+  "checks": 51,
+  "claims": 75,
   "files": [
     "README.md"
   ],
@@ -316,6 +316,25 @@
       "claims": [
         {
           "readme_text": "Of 19 kept matches checked by hand against the list text, 17 stand, 89.5% with a 95% interval of 69% to 97%",
+          "in_readme": true
+        }
+      ]
+    },
+    {
+      "name": "The lists never name owned or controlled companies",
+      "sources": [
+        "results/list_catchup.txt"
+      ],
+      "values": {
+        "reached": "84",
+        "named": "1",
+        "never": "83",
+        "still": "70",
+        "years": "4.4"
+      },
+      "claims": [
+        {
+          "readme_text": "Since 2021, UK designations have reached 84 UK companies through their owners. The UK list has named 1 of them. The other 83 are still unnamed a median 4.4 years later, and 70 of those are still owned or controlled today",
           "in_readme": true
         }
       ]
