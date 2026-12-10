@@ -1,6 +1,6 @@
 import type { Hero } from './types';
 import { twoHopCase } from './cases';
-import { formatInteger, fourRegisters, ofac50, usefulness } from './measured';
+import { formatInteger, fourRegisters, listCatchup, ofac50, usefulness } from './measured';
 
 const stake = ({ lo, hi }: { lo: number; hi: number }) => (hi === 100 ? `${lo}% or more` : `${lo}-${hi}%`);
 const both = twoHopCase.uk === twoHopCase.eu;
@@ -16,7 +16,7 @@ export const hero = {
   title: 'Check if sanctions block a company through its owners.',
   lede: `For compliance analysts. The register page names a company; LinkMap names the person. For ${formatInteger(usefulness.confirmed)} of the ${formatInteger(usefulness.population)} UK companies whose register page names only another company as owner, LinkMap follows the chain to a person holding a confirmed 25% or more.`,
   demo: { number: twoHopCase.number, name: twoHopCase.name, text: demoText },
-  headline: `The US 50% rule blocks ${ofac50.confirmed} UK companies: ${ofac50.unlisted} of them are on no list, and ${ofac50.registered} are still on the register. Across the UK, Latvian, Estonian and Slovak registers it blocks ${fourRegisters.confirmed}.`,
+  headline: `The US 50% rule blocks ${ofac50.confirmed} UK companies: ${ofac50.unlisted} of them are on no list, and ${ofac50.registered} are still on the register. Across the UK, Latvian, Estonian and Slovak registers it blocks ${fourRegisters.confirmed}. The lists never catch up: UK designations since 2021 reached ${listCatchup.reached} companies through their owners, the UK list has named ${listCatchup.named}, and the other ${listCatchup.never} are still unnamed a median ${listCatchup.medianYears} years later.`,
   primary: { label: 'Screen a company', to: '/screen' },
   secondary: { label: 'See how it works', to: '/how-it-works' },
   searchLabel: 'Company number or name',

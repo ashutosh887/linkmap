@@ -52,6 +52,7 @@ import footprintText from '../../../results/relate_footprint.txt?raw';
 import interactionLiveText from '../../../results/web_interaction_check_live.txt?raw';
 import liveSourceText from '../../../results/live_source_check.txt?raw';
 import directOwnerText from '../../../results/direct_owner_screen.txt?raw';
+import listCatchupText from '../../../results/list_catchup.txt?raw';
 import readmeNumbersFile from '../../../results/readme_numbers.json';
 import memoPlansText from '../../../results/memo_plans.txt?raw';
 import setAsideText from '../../../results/setaside_check.txt?raw';
@@ -210,6 +211,15 @@ export const directOwnerScreen = {
   chainOnly: captured(directOwnerText, DIRECT_OWNER, /^on no list, found only through a chain of companies: (\d+)$/m),
   chainOnlyRegistered: captured(directOwnerText, DIRECT_OWNER, /^on no list, found only through a chain, still on the register: (\d+)$/m),
   chainOnlyMiddleGone: captured(directOwnerText, DIRECT_OWNER, /^on no list, found only through a chain whose middle company is off the register[^:]*: (\d+)$/m),
+};
+
+const LIST_CATCHUP = 'results/list_catchup.txt';
+export const listCatchup = {
+  reached: captured(listCatchupText, LIST_CATCHUP, /^companies owned or controlled from the day of a UK designation, not the day before: (\d+)$/m),
+  named: captured(listCatchupText, LIST_CATCHUP, /^named by the UK list on the day or later: (\d+)$/m),
+  never: captured(listCatchupText, LIST_CATCHUP, /^never named by the UK list: (\d+)$/m),
+  stillOwned: captured(listCatchupText, LIST_CATCHUP, /^never named by the UK list and still owned or controlled today: (\d+)$/m),
+  medianYears: capturedText(listCatchupText, LIST_CATCHUP, /^never named: median days since the designation: \d+ \(([\d.]+) years\)$/m),
 };
 
 const WALK = 'results/independent_walk.txt';

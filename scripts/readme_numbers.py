@@ -208,6 +208,20 @@ CHECKS = [
         ],
     },
     {
+        "name": "The lists never name owned or controlled companies",
+        "source": "list_catchup.txt",
+        "values": {
+            "reached": r"^companies owned or controlled from the day of a UK designation, not the day before: (\d+)$",
+            "named": r"^named by the UK list on the day or later: (\d+)$",
+            "never": r"^never named by the UK list: (\d+)$",
+            "still": r"^never named by the UK list and still owned or controlled today: (\d+)$",
+            "years": r"^never named: median days since the designation: \d+ \(([\d.]+) years\)$",
+        },
+        "claims": [
+            "Since 2021, UK designations have reached {reached} UK companies through their owners. The UK list has named {named} of them. The other {never} are still unnamed a median {years} years later, and {still} of those are still owned or controlled today",
+        ],
+    },
+    {
         "name": "Direct-owner screen against the chain",
         "source": "direct_owner_screen.txt",
         "values": {

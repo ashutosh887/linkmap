@@ -1,0 +1,13 @@
+do the sanctions lists ever name the companies a UK designation reaches through ownership?
+source: results/asof_replay.tsv (scripts/asof_replay.py: the UK owned-or-controlled test replayed the day before and the day of every UK designation the store matches strongly)
+age: days from the designation date to the register snapshot of 2026-12-01
+policy: OFSI does not list a company because a designated person owns or controls it; the asset freeze covers it without a list entry, so only an ownership walk finds it
+
+companies owned or controlled from the day of a UK designation, not the day before: 84
+named by the UK list on the day or later: 1
+never named by the UK list: 83
+never named by the UK list, on the OFAC or EU list by registration number: 5
+never named by the UK list and still owned or controlled today: 70
+never named: median days since the designation: 1589 (4.4 years)
+never named: longest days since the designation: 2045 (5.6 years), shortest: 210
+never named: designated more than a year before the snapshot: 72
