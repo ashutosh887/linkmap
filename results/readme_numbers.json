@@ -210,11 +210,7 @@
       },
       "claims": [
         {
-          "readme_text": "| Company | 1,014,823 |",
-          "in_readme": true
-        },
-        {
-          "readme_text": "Of the 1,014,823 Company nodes, 291,398 are foreign or unresolved owners",
+          "readme_text": "On the 8 Dec build, 291,398 of 1,014,823 Company nodes were foreign or unresolved owners",
           "in_readme": true
         }
       ]
@@ -225,9 +221,14 @@
         "results/schema_counts.json"
       ],
       "values": {
-        "companies": "1014829"
+        "companies": "1014829",
+        "owns": "1029922"
       },
       "claims": [
+        {
+          "readme_text": "| Company | 1,014,829 | `OWNS` (with `shares_lo`, `shares_hi`) | 1,029,922 |",
+          "in_readme": true
+        },
         {
           "readme_text": "Search any of the 1,014,829 UK companies from the home page (`results/schema_counts.json`)",
           "in_readme": true
