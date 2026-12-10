@@ -513,8 +513,8 @@ export const forecast = {
 const UPSTREAM = 'results/relate_upstream.txt';
 export const upstream = {
   filed: captured(upstreamText, UPSTREAM, /^issues filed: (\d+);/m),
-  merged: captured(upstreamText, UPSTREAM, /^issues filed: \d+; fix merged (\d+)/m),
-  posted: captured(upstreamText, UPSTREAM, /fix posted by us (\d+)$/m),
+  merged: captured(upstreamText, UPSTREAM, /^issues filed: \d+;.*[;,] fix merged (\d+)/m),
+  coauthored: captured(upstreamText, UPSTREAM, /^issues filed: \d+;.*co-authored fix merged (\d+)/m),
 };
 
 const FOOTPRINT = 'results/relate_footprint.txt';
