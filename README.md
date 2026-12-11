@@ -587,7 +587,7 @@ Each tool reaches companies the other does not. OpenSanctions reaches lists Link
 ## Registers and coverage
 
 <details>
-<summary>Open this section (3,733 words)</summary>
+<summary>Each register and what it covers</summary>
 
 | Scope | What LinkMap does | Store and page |
 |---|---|---|
@@ -760,7 +760,7 @@ It keeps 1,339 links. Into Slovakia: GB→SK 393, EE→SK 38, LV→SK 17; out of
 ## The Investigator and MCP
 
 <details>
-<summary>Open this section (1,283 words)</summary>
+<summary>The tools and how to connect an agent</summary>
 
 LinkMap gives an agent two ways in: the Investigator, a server of eight fixed tools over the graph, and raw MCP, where the agent writes its own Cypher.
 
@@ -983,7 +983,7 @@ The diff itself runs anywhere, but the matching and the screens need the 102 MB 
 ## Query without cloning
 
 <details>
-<summary>Open this section (238 words)</summary>
+<summary>The commands</summary>
 
 Relate can open a store straight from its URL, with no clone and no download step:
 
@@ -1014,7 +1014,7 @@ relate --load https://d1y65om90qxwqj.cloudfront.net/stores/linkmap.rl --param nu
 ## UK public contracts
 
 <details>
-<summary>Open this section (1,363 words)</summary>
+<summary>The join and its numbers</summary>
 
 `scripts/contracts_join.py` joins every UK public contract award since 2016 (Contracts Finder from 2016, Find a Tender from 2021) to the store by Companies House number. Every number below is in `results/contracts_counts.txt`.
 
@@ -1137,7 +1137,7 @@ Nothing here has touched Aura. `scripts/bolt/aura_push.py` and `scripts/bolt/aur
 ## How LinkMap uses Relate
 
 <details>
-<summary>Open this section (1,662 words)</summary>
+<summary>Each Relate feature and where the code uses it</summary>
 
 The [summary above](#how-it-uses-relate) gives the mode, why it was chosen and the upstream work in short.
 
@@ -1233,7 +1233,7 @@ relate clone my.rl linkmap.rl
 
 - [Relate issue: full-text search cost](https://github.com/relatedb/relate/issues/1271): full-text `SEARCH` takes time in proportion to the index size, even for a term no node holds. A maintainer opened a fix the same day, an inverted full-text index with posting lists ([relatedb/relate#1286](https://github.com/relatedb/relate/pull/1286), merged 5 Dec). We tested both of its heads in release builds and posted the numbers on the pull request: on the merged head an absent term at 300,000 nodes takes 94.5 ms against 190.2 ms on v1.5.0, with identical results on 164 statements ([comment](https://github.com/relatedb/relate/pull/1286#issuecomment-7436152117)). On that head the cost still grew with the index (`results/relate_1286_b32b141.txt`).
   A second fix keeps the built index across statements ([relatedb/relate#1304](https://github.com/relatedb/relate/pull/1304), merged 5 Dec), and a maintainer re-ran our stores on main: a term no node holds now takes about 0.03 ms after the first statement ([comment](https://github.com/relatedb/relate/issues/1271#issuecomment-7498249478)).
-  On an earlier build of LinkMap's store, 1,013,613 companies, in one `relate serve` process, a name search takes a median 1,902.1 ms on v1.5.0 and 1.2 ms on Relate main (9edece2e); the first search on main takes 1,226 ms, and all 5 terms return the same companies in the same order (`scripts/search_timing_serve.py`, `results/search_timing_serve.txt`). Relate [v1.6.0](https://github.com/relatedb/relate/releases/tag/v1.6.0), released on 8 Dec, ships both fixes and names #1286 and #1304 in its release notes.
+  On an earlier build of LinkMap's store, 1,013,613 companies, in one `relate serve` process, a name search takes a median 1,902.1 ms on v1.5.0 and 1.2 ms on Relate main (9edece2e); the first search on main takes 1,226 ms, and all 5 terms return the same companies in the same order (`scripts/search_timing_serve.py`, `results/search_timing_serve.txt`). Relate [v1.6.0](https://github.com/relatedb/relate/releases/tag/v1.6.0), released on 8 Dec, ships both fixes and names #1286 and #1304 in its release notes. A third fix, #1483, builds the index in parallel the first time it is needed; on 11 Dec, on main at b20e1e78, the first search took 386 to 402 ms against 924 to 945 ms on v1.6.0, three runs each (`results/search_timing_serve_main.txt`).
 - [relatedb/relate-web#95](https://github.com/relatedb/relate-web/issues/95): the search reference says `+`, `-` and `!` change no result, but 1.5.0 refuses them. We posted the docs fix as a diff in the issue, the route Relate's CONTRIBUTING.md names for outside changes. A maintainer rechecked it on 1.6.0 and merged it in [relate-web#104](https://github.com/relatedb/relate-web/pull/104) with us as co-author.
 - [relatedb/relate#1276](https://github.com/relatedb/relate/issues/1276): the 8 MiB `LOAD CSV` cap can be raised from Rust but not from the CLI, and the error does not name it. The fix adds `--load-csv-max-bytes` and names the cap in the error ([relatedb/relate#1288](https://github.com/relatedb/relate/pull/1288), merged 4 Dec, which closed the issue), and Relate v1.6.0 ships it. We tested it on 20 cases and reported two small gaps on the pull request ([comment](https://github.com/relatedb/relate/pull/1288#issuecomment-7410687296)); the maintainer filed both, and our `IN TRANSACTIONS` measurement for the import guide, as follow-ups ([reply](https://github.com/relatedb/relate/pull/1288#issuecomment-7411969303)).
 - [relatedb/relate#1289](https://github.com/relatedb/relate/issues/1289): opening a folder that is not a store says "ambiguous legacy storage role … explicit offline migration required". We posted a fix as a diff in the issue, with a unit test; `cargo test -p relate-storage` passes 613 of 613 with it. A maintainer confirmed both cases on main, took our patch as the starting point and merged the fix on 8 Dec ([relatedb/relate#1426](https://github.com/relatedb/relate/pull/1426), which closed the issue). Relate v1.6.0 ships it. The error now says the folder "holds files but is not a relate store" and names the markdown snapshot format or an empty directory as the way forward ([comment](https://github.com/relatedb/relate/issues/1289#issuecomment-7498232158)).
@@ -1378,7 +1378,7 @@ vercel deploy --prebuilt --prod
 ## Repo layout
 
 <details>
-<summary>Open this section (515 words)</summary>
+<summary>Every folder</summary>
 
 | Path | What it holds |
 |---|---|
@@ -1417,7 +1417,7 @@ Design rules (`web/src/index.css`): a white page set like an analyst's marked-up
 ## More limits
 
 <details>
-<summary>Open this section (608 words)</summary>
+<summary>The rest of the limits</summary>
 
 The main limits are [above](#limits). These are the rest.
 
@@ -1430,7 +1430,7 @@ The main limits are [above](#limits). These are the rest.
 - **Legal-form and spelling differences.** The company join needs the exact normalised primary name. An owner filed under a different spelling or legal form gets no list match: MARITIME REGISTER OF SHIPPING (UK) LTD, owned by the Russian Maritime Register of Shipping, and Oriel Resources Limited, owned by MECHEL STEEL GROUP OAO, are in the store with no verdict for this reason (`results/opensanctions_control_check.txt`).
 - **An unnumbered owner spelled differently stays out.** SILPHIUM ASSET MANAGEMENT LIMITED (06952225) is filed as owned by "Libya Africa Investment Portfolio", with no registration number. The UK, EU and UN lists name "Libyan Africa Investment Portfolio". The unnumbered-owner rule needs the exact primary name, so the company is not in the store and gets no verdict (`scripts/unnumbered_owner_match.py`, `results/opensanctions_control_check.txt`).
 - **Placeholder owners are keyed by name.** A foreign owner with a placeholder number (N/A, 00000000) is keyed on number, name and country of registration (`results/placeholder_owners.txt`), so two filings that spell one owner differently make two nodes.
-- **CLI name search is slow to start.** A two-word search takes about 15 s wall (medians 14,724 ms and 15,242 ms, 47,490 ms for an unmatched term, 163,188 ms for search plus memo, `results/search_timing.txt`), because Relate rebuilds the full-text index each time it opens the store. A memo by company number does not pay this. Relate v1.6.0, released on 8 Dec, carries the fixes for our full-text search issue. On Relate main before that release (9edece2e, measured on 8 Dec), one long-lived `relate serve` answered every search after the first in a median 1.2 ms (`results/search_timing_serve.txt`). Browser search is a prefix match with a fuzzy fallback over 103 static name files (`results/shard_stats.txt`).
+- **CLI name search was slow to start on Relate v1.5.0.** On 3 Dec a two-word search took about 15 s wall (medians 14,724 ms and 15,242 ms, 47,490 ms for an unmatched term, 163,188 ms for search plus memo, `results/search_timing.txt`), because Relate rebuilt the full-text index each time it opened the store. A memo by company number does not pay this. Relate v1.6.0, released on 8 Dec, carries the fixes for our full-text search issue: on 11 Dec one long-lived `relate serve` on v1.6.0 answered the first search in 924 to 945 ms and every later one in about 1 ms, and Relate main (b20e1e78) cut the first to 386 to 402 ms (`results/search_timing_serve_main.txt`). The one-shot CLI has not been re-timed on v1.6.0. Browser search is a prefix match with a fuzzy fallback over 103 static name files (`results/shard_stats.txt`).
 - **Browsers.** We tested the site in headless Chromium only. The interaction check ran against the live URL on 10 Dec, and Lighthouse is one mobile-emulation run on each of two pages.
 - **The extension store is uncompacted.** 344.7 MB against 92.7 MB (`results/extension_counts.txt`).
 - **Neo4j push is tested on one case.** The round trip covers the 02873779 closure on Neo4j Community in Docker. Whole-store push, Aura and vector properties are untested.
@@ -1440,7 +1440,7 @@ The main limits are [above](#limits). These are the rest.
 ## Licence notes
 
 <details>
-<summary>Open this section (279 words)</summary>
+<summary>Each source's licence</summary>
 
 The [summary above](#data-sources-and-licences) lists each source with its snapshot date and licence.
 
