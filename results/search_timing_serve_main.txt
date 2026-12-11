@@ -1,5 +1,5 @@
 Three runs of scripts/search_timing_serve.py on 11 Dec 2026 (macOS 26.6.2, Apple M5), v1.6.0 against relatedb/relate main at b20e1e78, which includes #1483; each run starts a fresh relate serve --read-only per binary.
-first search: v1.6.0 938, 945, 924 ms; main 386, 402, 393 ms. Later searches, median: v1.6.0 1.0 ms; main 1.1 ms.
+first search: v1.6.0 938, 945, 924 ms; main 386, 402, 393 ms. Later searches, median per run: v1.6.0 1.0, 1.0, 1.1 ms; main 1.1, 1.1, 1.1 ms.
 
 == run: search_timing_serve_main.txt
 database: linkmap.rl, opened once by relate serve --read-only, index company_name FULLTEXT on Company.name (standard-folding)
